@@ -170,6 +170,15 @@ typedef struct Options {
      * 逐像素对账（目标 ②）。 */
     wchar_t dump_scene[PATH_CAP];
     double dump_scene_at_ms; /* 0 = 退出时导出 */
+    /* --dump-scene-prim ID[:ALPHA]：按状态触发导出（该图元 type-5 且
+     * alpha >= ALPHA 的第一帧），而不是按墙钟。墙钟在负载下会抖。 */
+    int dump_scene_prim;
+    int dump_scene_prim_alpha;
+    /* --dump-scene-xy X,Y：配合 --dump-scene-prim，要求图元自身 xy 正好是这个值
+     * （用来等"脚本把这层窗口挪到浮游旁白位置"的那一帧）。 */
+    int dump_scene_xy_set;
+    int dump_scene_x;
+    int dump_scene_y;
     /* --pctrace FILE：把每条执行过的字节码 pc 写成一行十六进制（诊断用，
      * 与 headless 的 --pctrace 同一个开关，用来比对两次运行在哪里分叉）。 */
     wchar_t pctrace_path[PATH_CAP];
@@ -524,6 +533,9 @@ static const wchar_t *usage_text(void)
            L"  --scene FILE       显示一帧已导出的渲染状态（work/scene_to_bin.py 产物；人眼验收）\n"
            L"  --dump-scene FILE  把窗口此刻这一帧导出成 FVPS（--scene 的输入；配 --dump-scene-at）\n"
            L"  --dump-scene-at MS 在运行到 MS 毫秒那一帧导出场景（默认退出时）\n"
+           L"  --dump-scene-prim ID[:A] 改成按状态触发：图元 ID 是 type-5、绑定层有文字、alpha>=A\n"
+           L"                     （默认255）的第一帧导出场景，并在同一帧截图（墙钟会抖）\n"
+           L"  --dump-scene-xy X,Y 配合 --dump-scene-prim：再要求该图元自身 xy 正好是 X,Y\n"
            L"  --hide-text-layer N  --scene 时不画第 N 层文本（可重复）\n"
            L"  --shot-every MS     运行中每 MS 毫秒抓一张（配 --shot-prefix；做动画 demo）\n"
            L"  --shot-prefix P     --shot-every 的文件名前缀（写 P-0000.bmp ..）\n"           L"  --shot-div N       抓帧时 box 降采样 N 倍（1..8，默认 1）\n"
@@ -622,6 +634,11 @@ static void defaults(Options *o)
     o->shot_every_ms = 0.0;
     o->dump_scene[0] = L'\0';
     o->dump_scene_at_ms = 0.0;
+    o->dump_scene_prim = 0;
+    o->dump_scene_prim_alpha = 255;
+    o->dump_scene_xy_set = 0;
+    o->dump_scene_x = 0;
+    o->dump_scene_y = 0;
     /* 这两个标志以前没初始化：Options 是栈上的，未指定时 `if (opts.dump_prims)`
      * 读到的是垃圾值（可能凭空在退出时打一张空的图元表）。 */
     o->dump_prims = 0;
@@ -869,6 +886,28 @@ static int parse_args(int argc, wchar_t **argv, Options *o)
             o->dump_scene[PATH_CAP - 1] = L'\0';
         } else if (wcscmp(a, L"--dump-scene-at") == 0 && i + 1 < argc) {
             o->dump_scene_at_ms = wcstod(argv[++i], NULL);
+        } else if (wcscmp(a, L"--dump-scene-prim") == 0 && i + 1 < argc) {
+            /* 形式：ID 或 ID:ALPHA（ALPHA 缺省 255）。 */
+            wchar_t *spec = argv[++i];
+            wchar_t *colon = wcschr(spec, L':');
+
+            if (colon != NULL) {
+                *colon = L'\0';
+                o->dump_scene_prim_alpha = _wtoi(colon + 1);
+                if (o->dump_scene_prim_alpha <= 0) {
+                    o->dump_scene_prim_alpha = 1;
+                }
+            }
+            o->dump_scene_prim = _wtoi(spec);
+        } else if (wcscmp(a, L"--dump-scene-xy") == 0 && i + 1 < argc) {
+            int sx = 0;
+            int sy = 0;
+
+            if (swscanf(argv[++i], L"%d,%d", &sx, &sy) == 2) {
+                o->dump_scene_xy_set = 1;
+                o->dump_scene_x = sx;
+                o->dump_scene_y = sy;
+            }
         } else if (wcscmp(a, L"--dump-text-prims") == 0) {
             o->dump_text_prims = 1;
         } else if (wcscmp(a, L"--title-no-hover") == 0) {
@@ -4811,19 +4850,84 @@ int WINAPI WinMain(HINSTANCE inst, HINSTANCE prev, LPSTR cmdline, int show)
                 }
             }
         }
-        /* --dump-scene FILE --dump-scene-at MS：在"刚渲染完这一帧"的位置导出，
-         * 保证导出状态就是画布上那一帧的状态（渲染不改图元表，所以与截图严格同帧）。 */
-        if (!scene_dumped && opts.dump_scene[0] != L'\0' &&
-            opts.dump_scene_at_ms > 0.0 && gfx != NULL &&
-            (now - t_start) * 1000.0 >= opts.dump_scene_at_ms) {
-            char u8p[PATH_CAP * 3];
+        /* --dump-scene FILE [--dump-scene-at MS] [--dump-scene-prim ID[:ALPHA]]：
+         * 在"刚渲染完这一帧"的位置导出，保证导出状态就是画布上那一帧的状态
+         * （渲染不改图元表，所以与截图严格同帧）。
+         * 给 --dump-scene-prim 时改成**按状态触发**：等到该图元是 type-5 且
+         * alpha >= ALPHA（默认 255）的第一帧才导出 —— 墙钟在负载下会抖，
+         * "27 s 时旁白一定已经淡入"不是确定事实（套件里跑就翻车过一次）。 */
+        {
+            int ready = 0;
 
-            scene_dumped = 1;
-            if (gfx_scene_export(gfx, w2u(opts.dump_scene, u8p, sizeof(u8p)))) {
-                fvp_logf("scene: %s at %.0f ms (dump-scene-at)", u8p,
-                         (now - t_start) * 1000.0);
-            } else {
-                fvp_logf("scene: cannot write %s", u8p);
+            if (!scene_dumped && opts.dump_scene[0] != L'\0' && gfx != NULL) {
+                double el = (now - t_start) * 1000.0;
+
+                if (opts.dump_scene_prim > 0) {
+                    int ptype = 0;
+                    int palpha = 0;
+                    int ptw = -1;
+                    int xok = 1;
+                    int yok = 1;
+
+                    if (gfx_get_prim(gfx, opts.dump_scene_prim, GFX_F_TYPE,
+                                     &ptype) == 0 && ptype == 5 &&
+                        gfx_get_prim(gfx, opts.dump_scene_prim, GFX_F_ALPHA,
+                                     &palpha) == 0 &&
+                        palpha >= opts.dump_scene_prim_alpha &&
+                        gfx_get_prim(gfx, opts.dump_scene_prim, GFX_F_TW,
+                                     &ptw) == 0 && ptw >= 0 &&
+                        gfx_text_total_chars(gfx, ptw) > 0 &&
+                        el >= opts.dump_scene_at_ms) {
+                        if (opts.dump_scene_xy_set) {
+                            int px = 0;
+                            int py = 0;
+
+                            xok = gfx_get_prim(gfx, opts.dump_scene_prim,
+                                               GFX_F_X, &px) == 0 &&
+                                  px == opts.dump_scene_x;
+                            yok = gfx_get_prim(gfx, opts.dump_scene_prim,
+                                               GFX_F_Y, &py) == 0 &&
+                                  py == opts.dump_scene_y;
+                        }
+                        ready = xok && yok;
+                    }
+                } else if (opts.dump_scene_at_ms > 0.0 &&
+                           el >= opts.dump_scene_at_ms) {
+                    ready = 1;
+                }
+            }
+            if (ready) {
+                char u8p[PATH_CAP * 3];
+
+                scene_dumped = 1;
+                if (gfx_scene_export(gfx, w2u(opts.dump_scene, u8p,
+                                              sizeof(u8p)))) {
+                    fvp_logf("scene: %s at %.0f ms (%s)", u8p,
+                             (now - t_start) * 1000.0,
+                             opts.dump_scene_prim > 0 ? "dump-scene-prim"
+                                                      : "dump-scene-at");
+                } else {
+                    fvp_logf("scene: cannot write %s", u8p);
+                }
+                /* --dump-scene-prim 时截图跟着这一帧走（同一次迭代、同一个
+                 * canvas），门禁才能拿"导出的那一帧"和回放逐字节比。 */
+                if (opts.dump_scene_prim > 0 && !shot_taken && canvas != NULL &&
+                    opts.screenshot[0] != L'\0') {
+                    char u8s[PATH_CAP * 3];
+
+                    shot_taken = 1;
+                    if (write_bmp32(opts.screenshot, canvas, cw, ch)) {
+                        fvp_logf("screenshot: %s 1920x1080 at %.0f ms "
+                                 "(same frame as dump-scene-prim)",
+                                 w2u(opts.screenshot, u8s, sizeof(u8s)),
+                                 (now - t_start) * 1000.0);
+                    }
+                }
+                if (opts.dump_scene_prim > 0 && shot_taken) {
+                    /* 门禁只等这一帧：导完就退，不再白等 --run-seconds。 */
+                    exit_auto = 1;
+                    break;
+                }
             }
         }
         /* --shot-every：按固定间隔抓一串（demo/GIF 用） */
@@ -5270,9 +5374,11 @@ int WINAPI WinMain(HINSTANCE inst, HINSTANCE prev, LPSTR cmdline, int show)
     fvp_logf("exit: code=%d threads=%llu steps=%llu", exit_code,
              (unsigned long long)vm.nthreads,
              (unsigned long long)vm.steps);
-    if (!scene_dumped && opts.dump_scene[0] != L'\0' && gfx != NULL) {
+    if (!scene_dumped && opts.dump_scene[0] != L'\0' && gfx != NULL &&
+        opts.dump_scene_prim <= 0) {
         /* 没给 --dump-scene-at：退出时把最后一帧导出（同样在 gfx_destroy 之前，
-         * 因为是 gfx 自己的状态）。 */
+         * 因为是 gfx 自己的状态）。--dump-scene-prim 时**不**在这儿兜底：
+         * 条件没等到就不该产出一个"看起来对"的帧。 */
         char u8p[PATH_CAP * 3];
 
         scene_dumped = 1;

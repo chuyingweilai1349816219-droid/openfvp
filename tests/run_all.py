@@ -1106,8 +1106,9 @@ def build_steps(args):
     vns = os.path.join(HERE, 'verify_narration_scene.py')
     steps.append(Step('verify_narration_scene.py', [PY, '-X', 'utf8', vns], 900,
                       skip_reason=None,
-                      note='goal 2 on the story frame: the window dumps the 27 s narration '
-                           'frame with --dump-scene/--dump-scene-at (FVPS v4), the scene must '
+                      note='goal 2 on the story frame: the window dumps the narration '
+                           'frame on a state trigger (--dump-scene-prim 551:255 '
+                           '--dump-scene-xy 461,435, FVPS v4), the scene must '
                            'carry prim 551 at (461,435) bound to layer 0 with alpha 255 and '
                            'TextFormat fmt[3]=27, layer 9 (chapter title) must stay alpha=0, '
                            'and --scene replay must reproduce the frame byte for byte'))

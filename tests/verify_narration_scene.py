@@ -11,8 +11,13 @@
 
 本门禁做三件事：
 
-  1. 窗口跑到 27 s（`--title-hover 0 --auto-click 1500`，真实点击路径），
-     在 27 s 那一帧导出场景 + 截图（同一帧：导出紧跟截图，同一循环迭代）。
+  1. 窗口跑到旁白出现（`--dump-scene-prim 551:255 --dump-scene-xy 461,435`
+     **按状态触发**：等到图元 551 是 type-5、绑定的文本层有字、alpha>=255、
+     且自身 xy 正好是脚本的浮游旁白落点 (461,435) 的那一帧才导出，并在同一帧
+     截图）。为什么不用 `--dump-scene-at 27000`：墙钟在负载下会抖，"27 s 时
+     旁白一定已经淡入"不是确定事实 —— 套件里第一次跑就因此翻车（alpha=0、
+     0 行文本）；改成"alpha=255"后又发现在旁白之前，这个图元先以**常规对话框**
+     位置 (431,880)/面板 1024×202 淡入过一次，所以还要钉住 xy。
   2. 解 FVPS：断言旁白图元 `551` 是 type-5、绑定文本层 0、`alpha=255`（在画）、
      `xy=(461,435)` —— 就是脚本 `PrimSetText` 的显式面板原点
      (246×1.875, 258×1.6875) = (461.25, 435.375) 截断到整数像素；
@@ -39,8 +44,8 @@ GAME = os.path.join(r'C:\Users\Mechrevo\Downloads',
 SCRIPT = os.path.join(GAME, 'iroseka.hcb')
 SHELL = os.path.join(ROOT, 'bin', 'fvp.exe')
 
-AT_MS = 27000
-RUN_S = 28
+AT_MS = 0          # 0 = 不等墙钟，完全按图元状态触发
+RUN_S = 60         # 状态触发，所以只是"最多等多久"；负载高时脚本走得慢
 
 fails = []
 
@@ -172,9 +177,12 @@ def main():
     argv = [SHELL, '--game', GAME, '--script', 'iroseka.hcb',
             '--title-menu', '--title-hover', '0', '--auto-click', '1500',
             '--run-seconds', str(RUN_S), '--no-audio',
-            '--shot-at', str(AT_MS), '--screenshot', shot,
-            '--dump-scene', scene, '--dump-scene-at', str(AT_MS),
+            '--screenshot', shot,
+            '--dump-scene', scene, '--dump-scene-prim', '551',
+            '--dump-scene-xy', '461,435',
             '--log', log]
+    if AT_MS > 0:
+        argv += ['--dump-scene-at', str(AT_MS)]
     try:
         proc = subprocess.run(argv, stdout=subprocess.DEVNULL,
                               stderr=subprocess.DEVNULL, timeout=180)

@@ -73,7 +73,24 @@
 | `tests/verify_exe_textbuff.py` | **PASS** |
 | `tests/verify_text_geometry.py` | **PASS** |
 | `scripts/check-docs.py` | **PASS** |
-| `tests/run_all.py --fast` | **PASS**（119 步） |
+| `tests/run_all.py --fast` | 第一次 **FAIL**（见 6b），修好后 **PASS**（119 步） |
+
+### 6b. 顺带把上一轮的门禁改成**按状态触发**（它在套件里翻车了一次）
+
+上一轮的 `verify_narration_scene.py` 用 `--shot-at/--dump-scene-at 27000`，等于假设
+"窗口跑到 27 s 墙钟时旁白一定已经淡入"。套件里第一次跑就红了：`alpha=0`、`0 行文本`
+—— 同样的 27 s 墙钟在负载下只推进了更少的脚本步数。所以给外壳加了两个诊断参数：
+
+| 参数 | 语义 |
+|---|---|
+| `--dump-scene-prim ID[:ALPHA]` | **按状态触发**：图元 ID 是 type-5、绑定的文本层有字、alpha >= ALPHA（默认 255）的第一帧才导出，并在**同一帧**截图，然后立即退出（不再白等 `--run-seconds`） |
+| `--dump-scene-xy X,Y` | 配合上一个：再要求图元自身 xy 正好是 X,Y |
+
+改成 `--dump-scene-prim 551:255 --dump-scene-xy 461,435` 之后又暴露一个事实：
+图元 551 会先用**常规对话框**位置 (431,880)/面板 1024×202 淡入到 alpha=255（那时
+文本层还是 0 行），过一会儿才被脚本挪到浮游旁白的 (461,435)/1024×540 —— 所以光等
+`alpha=255` 不够，必须同时钉住 xy。改完这个测试从"最坏 60 s 且会红"变成
+**8～30 s 稳定 PASS**。
 
 ### 7. 诚实负面
 
