@@ -4,6 +4,48 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-11-29（一百五十五续）：`--scene` 回放是纯白帧 —— 已排除"循环没渲染"，根因仍未定
+
+### 1. 现象（`verify_scene_replay.py`）
+
+```
+live  1920x1080, replay 1920x1080
+pixels 2020090/2073600 changed (97.4195%), max channel diff 532
+FAIL: replay frame != live frame
+```
+
+实测两帧：
+
+| 帧 | mean | 角落 | 中心 |
+|---|---|---|---|
+| live（headless 30k 步） | 156.8 | (6,52,175) 天空 | (8,79,223) |
+| replay（窗口 `--scene`） | **255.0** | (255,255,255) | (255,255,255) |
+
+### 2. 已排除的原因
+
+| 假设 | 证据 | 结论 |
+|---|---|---|
+| 场景文件坏了 | 头部 `FVPS v2 1920x1080`，bg=(0,0,0,255)，128 个图元（type1=17/type4=109/type5=2），父链 767/776 都在 | 否 |
+| 载入失败 | 日志 `scene: scene.bin 已载入`，窗口 `window: created 1920x1080` | 否 |
+| 背景没设上 | 载入后打印 `scene: bg=0,0,0,255` | 否 |
+| 窗口泵没进渲染 | 在截图前**显式补一次** `gfx_render()`，白帧不变 | 否 |
+
+### 3. 留下的线索
+
+`gfx_render()` 先 `clear_canvas()`（按 `g->bg`，此时应是黑），再走图元树与"未进树
+的 type-4 兜底"。补渲染后仍是纯白，说明**要么 `g->bg` 在渲染时不是黑**（被别处
+重置），**要么场景里有一个全屏白色图元**（但同一步的 headless 实时帧是天空 CG，
+不像）。下一轮直接从 `gfx_render` 内部打点（清屏后的第一个像素、draw 计数）。
+
+### 4. 本轮的代码改动（很小）
+
+- `main_win32.c`：`--scene` 分支在截图前显式 `gfx_render()` 一次（保证截图是
+  "载入后渲染的一帧"，即使窗口泵没渲染）；注释里写明本轮补渲染后仍是白帧。
+- `win32_scene.c`：载入后按 `FVP_DBG_SCENE` 打印 `bg=…`（诊断用，默认静默）。
+
+门禁：`verify_headless` / `verify_exe_frames` / `check-docs` PASS；
+`verify_scene_replay` **仍 FAIL**（未修，如实记录）。
+
 ## [未发布] — 2026-11-29（一百五十四续）：headless 能选语义了；顺手发现"场景回放"门禁是红的且没进套件
 
 ### 1. 给 headless 补三个开关

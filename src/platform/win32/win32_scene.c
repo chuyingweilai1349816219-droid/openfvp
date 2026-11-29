@@ -91,6 +91,10 @@ int fvp_scene_load(Gfx *gfx, const wchar_t *path)
             }
         }
         gfx_set_background(gfx, bg[0], bg[1], bg[2], bg[3]);
+        if (getenv("FVP_DBG_SCENE") != NULL) {
+            fprintf(stderr, "scene: bg=%d,%d,%d,%d\n", bg[0], bg[1], bg[2],
+                    bg[3]);
+        }
     }
     if (!rd_i32(&r, &n)) {
         fclose(r.fp);

@@ -3794,6 +3794,11 @@ int WINAPI WinMain(HINSTANCE inst, HINSTANCE prev, LPSTR cmdline, int show)
             fvp_logf("scene: %s 已载入（ESC / 关窗口退出%s）", "scene.bin",
                      opts.run_seconds > 0.0 ? "，或 --run-seconds 到点" : "");
             (void)fvp_scene_present_loop(gfx, &win, opts.run_seconds);
+            /* 场景模式的截图必须反映"载入后渲染的这一帧"：窗口泵有可能
+             * 一次都没进渲染（窗口被关闭/没有消息），画布还是载入前的旧内容。
+             * 截图前补一次显式渲染。注意：本轮实测补渲染后画面仍是纯白，
+             * 说明白帧另有来源（见 CHANGELOG 一百五十五续）。 */
+            gfx_render(gfx);
             if (opts.screenshot[0] != L'\0') {
                 const uint32_t *px;
                 int cw = 0;
