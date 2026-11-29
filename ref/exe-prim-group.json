@@ -1,0 +1,76 @@
+{
+ "func": "0x43d640",
+ "wrapper": "0x43d6d0",
+ "syscall": 73,
+ "args": {
+  "script_order": "PrimGroupIn(child, parent)",
+  "engine_first": "parent",
+  "engine_second": "child",
+  "why_swap": "0x43D6FD..0x43D6FF 先 push arg1 值再 push arg2 值；cdecl 下最后 push 的是第一参数"
+ },
+ "fields": {
+  "0x0a": "父 id（PrimGroupIn 写这条）",
+  "0x0e": "上一个兄弟 id",
+  "0x10": "下一个兄弟 id",
+  "0x2a": "首个子图元 id",
+  "0x2c": "末个子图元 id",
+  "0x04": "type（PrimGroupIn 不碰）",
+  "0x0c": "绘制派发 0x438AB0 读的父链字段（PrimGroupIn 不碰）"
+ },
+ "writes": [
+  {
+   "pc": "0x43D678",
+   "what": "prim[child].0x0a = parent（父链）"
+  },
+  {
+   "pc": "0x43D67C",
+   "what": "读 prim[parent].0x2a 判断首子是否为空"
+  },
+  {
+   "pc": "0x43D680",
+   "what": "prim[child].0x10 = 0xFFFF（无后兄弟）"
+  },
+  {
+   "pc": "0x43D688",
+   "what": "prim[child].0x0e = 0xFFFF（无前兄弟）"
+  },
+  {
+   "pc": "0x43D68C",
+   "what": "prim[parent].0x2a = child（首子）"
+  },
+  {
+   "pc": "0x43D690",
+   "what": "prim[parent].0x2c = child（末子）"
+  },
+  {
+   "pc": "0x43D694",
+   "what": "prim[child].0x06 |= 0x40（重画位）"
+  },
+  {
+   "pc": "0x43D69E",
+   "what": "非空分支：旧末子 0x2c 读出"
+  },
+  {
+   "pc": "0x43D6AD",
+   "what": "旧末子.0x10 = child（链尾接上）"
+  },
+  {
+   "pc": "0x43D6B5",
+   "what": "prim[parent].0x2c = child（末子更新）"
+  }
+ ],
+ "not_written": [
+  {
+   "field": "0x04",
+   "why": "PrimGroupIn 不写 type：挂孩子不会把父图元变成 type=1"
+  },
+  {
+   "field": "0x0c",
+   "why": "绘制派发 0x438AB0 的父链读的是 0x0c，本函数不写它"
+  }
+ ],
+ "open_questions": [
+  "0x0C（绘制父链）由谁写、脚本建的组是否参与绘制坐标累加，本轮仍未定论；EF_e08 白块的直接可疑点就在这里，在拿到 0x0C 的写入点之前不改渲染器。"
+ ],
+ "note": "从 exe 静态分析抄出的图元父子链事实（A 类）；由 scripts/extract-exe-prim-group.py 生成"
+}

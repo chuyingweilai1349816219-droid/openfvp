@@ -653,6 +653,15 @@ def build_steps(args):
                            ' dispatch 0x438AB0 (7 types, parent chain sums x/y) and the'
                            ' type-5 text path (layer +0x32, window table +0x98, surface +4)'))
 
+    # 6.49642 PrimGroupIn(73) 的父子链（0x43D640 + 包装 0x43D6D0；缺 work/ 时 SKIP）
+    vpg = os.path.join(HERE, 'verify_exe_prim_group.py')
+    steps.append(Step('verify_exe_prim_group.py', [PY, '-X', 'utf8', vpg], 600,
+                      skip_reason=None,
+                      note='PrimGroupIn writes 0x0A parent / 0x2A first child / 0x2C last '
+                           'child / 0x0E+0x10 siblings, never type (0x04) and never the draw '
+                           'parent 0x0C; script order is (child, parent) and the wrapper swaps '
+                           'them -- the documented suspect behind the EF_e08 white block'))
+
     # 6.49645 引擎自建对象表（14 张表的 base/size/count/ctor；缺 work/ 时 SKIP）
     veo = os.path.join(HERE, 'verify_exe_engine_objects.py')
     steps.append(Step('verify_exe_engine_objects.py', [PY, '-X', 'utf8', veo], 600,

@@ -4,6 +4,99 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-11-29（一百四十二续）：`PrimGroupIn` 的父子链和"绘制父链"不是同一条；右键白块的可疑点冻结成基线
+
+### 1. 用户报的现象：正文 CG 右下角一块白色矩形
+
+窗口跑 `--title-menu --pick 0` 到 12/15/20 s，天空 CG 正常、14 行正文在
+(461,435) 上屏，但画面右下角从 (1645,895) 起是一块纯白（截图
+`out/w16.png`、局部 `out/crop_gaiji.png`）。逐 sprite 打点后定位到：
+
+```
+sprite prim=493 name=graph/EF_e08 x=1645 y=895 w=1920 h=1080 mode=0 alpha=255
+prim 493 parent=777 / prim 777 parent=5 / prim 5 xy=1645,895
+```
+
+`EF_e08` 是 1920×1080 的转场层，坐标被父链带到 (1645,895)，于是只有左上角
+露在画面里。父链是脚本自己挂的（`PrimGroupIn` 轨迹里 `('777','5')`、
+`('493','777')` 各 1 次），所以问题不在"挂错"，而在**挂上之后我们怎么解释它**。
+
+### 2. 把 `PrimGroupIn` 读出来：它写的是另一条链
+
+新增 `scripts/extract-exe-prim-group.py` + `ref/exe-prim-group.json` +
+`tests/verify_exe_prim_group.py`（已登记进 `tests/run_all.py`），21 条关键指令：
+
+| 事实 | 出处 |
+|---|---|
+| 脚本顺序是 `PrimGroupIn(child, parent)` | 包装 `0x43D6D0` 先 `push arg1` 再 `push arg2`（`0x43D6FD..0x43D6FF`），cdecl 下最后入栈的是第一参数 |
+| 引擎第一参数是 **parent**，第二参数是 **child** | `0x43D641`/`0x43D651` 取两个 id；`0x43D678` 写 `prim[child].0x0A = parent`；`0x43D68C/0x43D690` 写 `prim[parent].0x2A/0x2C = child` |
+| 写 `0x0A` 父、`0x0E/0x10` 前/后兄弟、`0x2A/0x2C` 首/末子、`0x06` bit6 重画位 | `0x43D678..0x43D694`、非空分支 `0x43D69E..0x43D6B9` |
+| **不写 `0x04`（type）** | 全函数没有对 `+0x4` 的写 |
+| **不写 `0x0C`（绘制派发 `0x438AB0` 读的父链）** | 同上 |
+
+### 3. 由此得到的嫌疑：我们把两条链合成了一条
+
+`gfx_prim_group_in()` 现在既建 `parent/children`，又把父图元强改成
+`type = 1`，渲染端 `walk_tree()` 还用同一条链累加坐标。脚本把 `EF_e08`
+挂进 `prim 5`（外字精灵，`xy=(1645,895)`）之后，整层就被平移到右下角。
+exe 那边 `PrimGroupIn` 不碰 type、也不碰 `0x0C`，所以这条位移**至少不是
+`PrimGroupIn` 直接造成的**。
+
+### 4. 继续往下读：`PrimGroupIn` 开头那次调用会把父图元"改成组"
+
+`0x43D647..0x43D64C` 是 `push $1; push parent; call 0x439BF0`。`0x439BF0`
+是一个 **改 type 的函数**（`prim_set_type(prim, newType)`）：
+
+| 位置 | 事实 |
+|---|---|
+| `0x439BF0` | `esi = &prim[id]`，`ebx = newType` |
+| `0x439C07/0x439C0D` | 读 `prim+0x04` 与 newType 比较，**相等就直接返回**（只置 `0x06` bit6、清 `0x0C`） |
+| `0x439C11..0x439C36` | 旧 type 是 1 且 newType 不是 1：遍历 `0x2A/0x10`，对每个子调 `0x437290` 摘链 |
+| `0x439C39/0x439C3C` | `prim+0x04 = newType`、`prim+0x05 = 1`（内容标志） |
+| `0x439C40..0x439C5A` | **newType == 1 时**：`0x2A/0x2C = 0xFFFF`（清空子表）、`0x14/0x16 = 0`（**x/y 归零**） |
+| `0x439C5E..0x439C65` | `0x06 |= 0x40`、**`0x0C = 0xFFFF`**（绘制父链清空） |
+
+也就是说：**一个原本是 sprite 的图元第一次被当作"组"挂上孩子时，exe 会把它的
+x/y 归零**。我们的 `gfx_prim_group_in()` 只做 `par->type = 1`，**没有归零**，
+`prim 5` 的 (1645,895) 就留了下来，`EF_e08` 于是被搬到右下角。
+
+这条还没有实现：`0x439BF0` 的语义要先冻结进 `ref/`（下一轮），再改
+`gfx_prim_group_in()`，然后重跑像素/文本/帧三道门禁。
+
+### 5. `EF_e08` 是什么
+
+从 `graph.bin` 里按索引 554 取出来（`c_assets dump/hdr/ppm`）：
+`fmt=1 BGRA32 1920x1080`，整张图 **RGB 恒为 (255,255,255)** —— 它不是 CG，
+是全屏白色闪白/淡出层。所以右下角那块白就是"这层白色被搬到了 (1645,895)
+且 alpha 还是 255"，不是解码错误。
+
+### 6. 另一个被排除的方向
+
+尝试直接跑原版做像素对照：`iroseka_HD.exe` 直接启动会在 10 s 内退出；
+按目录里的说明走 `_StartGameZH.bat`（`FVPLoaderGui.exe iroseka_HD.exe`）
+能拉起窗口（PID 有 MainWindowHandle），但同样在十几秒内退出、没有写任何
+日志、事件日志里也没有崩溃记录。本轮**没有**拿到原版对照帧，因此所有结论
+仍然只来自 exe 字节。
+
+### 7. 补一个排除项：不是"补间没开"
+
+窗口的 `--motion` 默认关（`motion: disabled (static prims, pixel baseline kept)`），
+所以所有 MotionAlpha 淡出都不跑，`EF_e08` 的 alpha 停在 255。但本轮用
+`--motion` 重跑 16 s（`out/w16motion.png`）白块**仍然存在**，只是背景因为
+补间被缩放、四周露出黑边 —— 说明白块不是"淡出没跑"造成的，而是坐标本身。
+另外按用户 2026-11-29 的说明，**OP/ED 指的是开场/结尾两段影片（WMV）**，
+这两段影片的解码按用户要求暂缓；标题/开场**动画**（`opening.md` 里的时序）
+仍在范围内，不受此影响。
+
+### 8. 门禁
+
+| 门禁 | 结果 |
+|---|---|
+| `tests/verify_exe_prim_group.py` | **PASS**（21 条指令、参数顺序、字段、不写 0x04/0x0C、C 侧差异） |
+| `make check` | PASS |
+| `scripts/check-docs.py` | PASS |
+| `tests/run_all.py --fast` | 见本轮汇报（新增 1 步） |
+
 ## [未发布] — 2026-11-29（一百四十一续）：正文行尾 `」` 修掉 —— 卡点不是 `0x25` 极性本身，而是 `MotionMoveZTest` 恒返回 1
 
 ### 1. 上一轮的"第一处分叉"是个烟幕
