@@ -2024,6 +2024,11 @@ static void render_sprite(Gfx *g, GfxPrim *p, const GfxXf *xf)
     }
     rec_w = rw;
     rec_h = rh;
+    if (getenv("FVP_DBG_RENDER") != NULL) {
+        fprintf(stderr, "  sprite prim=%d name=%s xy=%d,%d wh=%d,%d mode=%d a=%d\n",
+                p->id, s->name != NULL ? s->name : "?", x, y, rw, rh, mode,
+                alpha_eff);
+    }
     if (x >= g->w || y >= g->h || x + rw <= 0 || y + rh <= 0) {
         return;
     }

@@ -3782,11 +3782,17 @@ int WINAPI WinMain(HINSTANCE inst, HINSTANCE prev, LPSTR cmdline, int show)
         int rc = 0;
         int k;
 
+        /* 场景里的位置/父子链已经是"跑到那一步"的最终值，装载只是把它们还原；
+         * 装载期间必须关掉 exe_leaf，否则 gfx_prim_group_in() 会把"还不是 type 1
+         * 的父图元"的 x/y 再归零一次，把已烘焙的坐标改坏。 */
+        gfx_set_exe_leaf(gfx, 0);
         if (!fvp_scene_load(gfx, opts.scene_path)) {
             fvp_logf("scene: 读取失败: %s", "scene.bin");
             show_error(L"fvp.exe", L"--scene 文件读取失败。");
             rc = 6;
         } else {
+            /* 装载完成：恢复运行期的落点语义（场景模式只还原状态，不再改它）。 */
+            gfx_set_exe_leaf(gfx, opts.legacy_frames ? 0 : 1);
             for (k = 0; k < opts.n_hide_text_layer; ++k) {
                 gfx_text_set_hidden(gfx, opts.hide_text_layer[k], 1);
                 fvp_logf("scene: 隐藏文本层 %d", opts.hide_text_layer[k]);
