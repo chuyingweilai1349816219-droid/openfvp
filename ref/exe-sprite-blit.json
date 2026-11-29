@@ -1,0 +1,32 @@
+{
+ "func": "0x42ae40",
+ "called_from": "0x438AB0 的 type-4/type-5 分支（0x438B85 / 0x438C79）",
+ "args": {
+  "this": "ecx = renderer",
+  "x": "[ebp+0x8]（调用方给的绝对 x；0x42AF55 起只做裁剪）",
+  "y": "[ebp+0xc]",
+  "prim": "[ebp+0x10]（0x42AE61 取；0x7 = alpha，0x6 = WH/OP 写过位）",
+  "surface": "[ebp+0x14]（0x42AE4D 取；0x508 = 内容标志）"
+ },
+ "surface_fields": {
+  "0x508": "内容标志（0 则整条返回）",
+  "0x510/0x512": "未写 WH 时用的宽/高",
+  "0x514/0x516": "源矩形右/下（与 prim 0x1c/0x1e 相减）",
+  "0x518/0x51a": "未写 OP 时的源偏移"
+ },
+ "prim_fields": {
+  "0x06": "bit0 = WH 写过、bit1 = OP 写过",
+  "0x07": "alpha",
+  "0x18/0x1a": "w/h",
+  "0x1c/0x1e": "右/下",
+  "0x20/0x22": "OP.x/OP.y"
+ },
+ "placement": "dest = (调用方 x, y)；随后只做画布裁剪 （x<0 裁左、y<0 裁上、越界收右/下），**没有 (W-w)/2、(H-h)/2 的居中**",
+ "no_canvas_centring": true,
+ "constants_absent": [
+  "1920/0x780",
+  "1080/0x438"
+ ],
+ "consequence": "exe 不替超尺寸图居中；docs/c-gfx.md 3.1 的 bg 锚点（(W-w)//2 + x）是参考实现的版式，属未验证规则。BG063_000 2400x1350 + prim 12 y=236 在它下面会留下顶部 101 px 黑边，见 CHANGELOG 一百四十四续。",
+ "note": "从 exe 静态分析抄出的上屏/落点事实（A 类）；由 scripts/extract-exe-sprite-blit.py 生成"
+}

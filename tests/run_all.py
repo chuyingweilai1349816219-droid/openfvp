@@ -662,6 +662,15 @@ def build_steps(args):
                            'parent 0x0C; script order is (child, parent) and the wrapper swaps '
                            'them -- the documented suspect behind the EF_e08 white block'))
 
+    # 6.49643 上屏函数 0x42AE40 的落点（只裁剪、不居中；缺 work/ 时 SKIP）
+    vsb = os.path.join(HERE, 'verify_exe_sprite_blit.py')
+    steps.append(Step('verify_exe_sprite_blit.py', [PY, '-X', 'utf8', vsb], 600,
+                      skip_reason=None,
+                      note='sprite/text blit 0x42AE40 takes the caller (x,y) and only '
+                           'clips to the canvas: no (W-w)/2 centring and no 1920/1080 '
+                           'constants, so the oversized-scenery centring in render_sprite() '
+                           'is our own heuristic and is now documented as unverified'))
+
     # 6.49645 引擎自建对象表（14 张表的 base/size/count/ctor；缺 work/ 时 SKIP）
     veo = os.path.join(HERE, 'verify_exe_engine_objects.py')
     steps.append(Step('verify_exe_engine_objects.py', [PY, '-X', 'utf8', veo], 600,
