@@ -5722,6 +5722,30 @@ static void se_str(FILE *f, const char *s)
     }
 }
 
+/* v3：按**绘制顺序**收集图元（深度优先、子按 sibling 顺序），根组 0 也收。
+ * 回放侧按文件顺序 group_in，子表顺序就与原版一致。 */
+static void se_collect_order(Gfx *g, int id, int *order, int *n,
+                             unsigned char *seen, int depth)
+{
+    const GfxPrim *p;
+    int i;
+
+    if (g == NULL || order == NULL || n == NULL || seen == NULL ||
+        id < 0 || id >= GFX_PRIM_MAX || depth > 64 || seen[id]) {
+        return;
+    }
+    seen[id] = 1;
+    p = &g->prim[id];
+    if (*n < GFX_PRIM_MAX) {
+        order[(*n)++] = id;
+    }
+    if (p->type == 1) {
+        for (i = 0; i < p->nchildren; ++i) {
+            se_collect_order(g, p->children[i], order, n, seen, depth + 1);
+        }
+    }
+}
+
 int gfx_scene_export(Gfx *g, const char *path)
 {
     FILE *f;
@@ -5736,7 +5760,7 @@ int gfx_scene_export(Gfx *g, const char *path)
         return 0;
     }
     (void)fwrite("FVPS", 1, 4, f);
-    se_i32(f, 2);
+    se_i32(f, 3);
     se_i32(f, g->w);
     se_i32(f, g->h);
     se_i32(f, (int)(g->bg & 0xff));
@@ -5766,20 +5790,25 @@ int gfx_scene_export(Gfx *g, const char *path)
         se_i32(f, 1);
         se_i32(f, sl->frame);
     }
-    /* prims */
-    n = 0;
-    for (i = 1; i < GFX_PRIM_MAX; ++i) {
-        if (g->prim[i].type != 0) {
-            n += 1;
-        }
-    }
-    se_i32(f, n);
-    for (i = 1; i < GFX_PRIM_MAX; ++i) {
-        const GfxPrim *p = &g->prim[i];
+    /* prims（v3：按**绘制顺序**写，含根组 0；父在前、子按 sibling 顺序）。
+     * 回放侧按文件顺序 group_in，子表顺序就与原版一致 —— 这是"离线帧 == 窗口帧"
+     * 的前提（v2 只写 parent、不含 0，回放只能按 id 升序兜底，顺序会错）。 */
+    {
+        int *order = (int *)calloc(GFX_PRIM_MAX, sizeof(int));
+        unsigned char *seen = (unsigned char *)calloc(GFX_PRIM_MAX, 1);
 
-        if (p->type == 0) {
-            continue;
+        n = 0;
+        if (order != NULL && seen != NULL) {
+            se_collect_order(g, 0, order, &n, seen, 0);
+            for (i = 1; i < GFX_PRIM_MAX; ++i) {
+                if (!seen[i] && g->prim[i].type != 0) {
+                    order[n++] = i;
+                }
+            }
         }
+        se_i32(f, n);
+        for (i = 0; i < n; ++i) {
+            const GfxPrim *p = &g->prim[order[i]];
         se_i32(f, p->id);
         se_i32(f, p->type);
         se_i32(f, p->draw);
@@ -5800,6 +5829,9 @@ int gfx_scene_export(Gfx *g, const char *path)
         se_i32(f, p->graph);
         se_i32(f, p->tw);
         se_i32(f, p->parent);
+        }
+        free(order);
+        free(seen);
     }
     /* texts */
     n = 0;

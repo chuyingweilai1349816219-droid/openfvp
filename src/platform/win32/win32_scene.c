@@ -73,7 +73,7 @@ int fvp_scene_load(Gfx *gfx, const wchar_t *path)
     }
     memset(magic, 0, sizeof magic);
     if (fread(magic, 1, 4, r.fp) != 4 || memcmp(magic, "FVPS", 4) != 0 ||
-        !rd_i32(&r, &version) || (version != 1 && version != 2)) {
+        !rd_i32(&r, &version) || (version != 1 && version != 2 && version != 3)) {
         fclose(r.fp);
         return 0;
     }

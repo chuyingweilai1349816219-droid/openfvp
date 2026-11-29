@@ -391,6 +391,10 @@ int main(int argc, char **argv)
      * MotionXxxTest 也永远答"没有在跑的动作"，与脚本期待相反。headless 用
      * ThreadNext 计数当帧时钟（见下），所以这里必须真记录。 */
     gfx_motion_set_enabled(gfx, 1);
+    /* 落点语义必须和窗口一致，否则"离线帧 == 窗口帧"永远比不了：
+     * 窗口默认 exe_leaf=1（叶子不叠加自身 x/y、超尺寸不居中），headless 不能停在
+     * 旧版式上。`--legacy-frames` 时两边都切回旧版式。 */
+    gfx_set_exe_leaf(gfx, legacy_frames ? 0 : 1);
     if (primhit_all) {
         gfx_set_prim_hit_all(gfx, 1);
     }
