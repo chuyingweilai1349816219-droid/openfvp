@@ -1941,6 +1941,10 @@ static void xf_identity(GfxXf *xf)
     xf->angle = 0.0;
 }
 
+/* 诊断：当前 gfx_render 处在哪个绘制阶段（0=图元树 1=孤儿前置 2=尾兜底）。 */
+static int g_render_phase;
+static unsigned long g_render_seq;
+
 static void render_sprite(Gfx *g, GfxPrim *p, const GfxXf *xf)
 {
     GfxSlot *s;
@@ -2037,9 +2041,11 @@ static void render_sprite(Gfx *g, GfxPrim *p, const GfxXf *xf)
     rec_w = rw;
     rec_h = rh;
     if (getenv("FVP_DBG_RENDER") != NULL) {
-        fprintf(stderr, "  sprite prim=%d name=%s xy=%d,%d wh=%d,%d mode=%d a=%d\n",
-                p->id, s->name != NULL ? s->name : "?", x, y, rw, rh, mode,
-                alpha_eff);
+        fprintf(stderr,
+                "  sprite seq=%lu phase=%d prim=%d name=%s xy=%d,%d "
+                "wh=%d,%d a=%d\n",
+                ++g_render_seq, g_render_phase, p->id,
+                s->name != NULL ? s->name : "?", x, y, rw, rh, alpha_eff);
     }
     if (x >= g->w || y >= g->h || x + rw <= 0 || y + rh <= 0) {
         return;
@@ -3217,10 +3223,6 @@ void gfx_set_background(Gfx *g, int r, int gr, int b, int a)
             ((uint32_t)(b & 255) << 16) | ((uint32_t)(a & 255) << 24);
 }
 
-/* 诊断：当前 gfx_render 处在哪个绘制阶段（0=图元树 1=孤儿前置 2=尾兜底）。 */
-static int g_render_phase;
-static unsigned long g_render_seq;
-
 /* 图元是否挂在根组 0 的父链上（用于 gfx_render 的"孤儿精灵"兜底判定）。 */
 static int prim_in_root_chain(const Gfx *g, int id)
 {
@@ -3295,8 +3297,8 @@ void gfx_render(Gfx *g)
              * mark_tree 标到，只可能是祖先 draw==0 被整棵跳过 —— 原版不会画，
              * 这里也不能补画（否则 --scene 回放会把隐藏子树里的全屏底图
              * 画到最上层，整帧变白；见 CHANGELOG 一百五十七续）。 */
-            if (g->scene_strict && prim_in_root_chain(g, i)) {
-                continue;
+            if (g->scene_strict) {
+                continue; /* 场景回放：孤儿已在 phase 1 画过，尾兜底一律不再补 */
             }
             render_sprite(g, p, &xf);
         }

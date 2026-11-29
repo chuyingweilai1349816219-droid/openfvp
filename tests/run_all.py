@@ -1092,6 +1092,16 @@ def build_steps(args):
                            'the story (>=4 text lines, 0 "]"), and the 13 s frame has left '
                            'the white peak'))
 
+    # 6.49697 ② 的验收：FVPS v3 场景回放 == 实时帧（逐像素；缺数据时 SKIP）
+    vsr = os.path.join(HERE, 'verify_scene_replay.py')
+    steps.append(Step('verify_scene_replay.py', [PY, '-X', 'utf8', vsr], 900,
+                      skip_reason=None,
+                      note='goal 2: headless dumps an FVPS v3 scene at 30k steps, the window '
+                           'replays it with --scene, and the two frames must be pixel-identical '
+                           '(0 differing pixels). The scene keeps prim 0 and the draw order, and '
+                           'orphan sprites are painted before the tree so the replay matches '
+                           'the live pass'))
+
     # 6.497 标题背景合成模型（18 个候选里 measured+over 最好；需 Pillow+numpy）
     vbb = os.path.join(HERE, 'verify_title_bg_blend.py')
     steps.append(Step('verify_title_bg_blend.py', [PY, '-X', 'utf8', vbb], 900,
