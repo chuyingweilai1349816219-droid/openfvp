@@ -3856,6 +3856,12 @@ int WINAPI WinMain(HINSTANCE inst, HINSTANCE prev, LPSTR cmdline, int show)
         }
         now = now_sec();
         title_bg_now = now;
+        /* 标题菜单开始显示的时刻：给 "picked ... at N ms" 一个正确基准。
+         * 以前只在渲染块里设，若点击发生在那一帧之前，日志会打印出
+         * "at 17741332 ms" 这种天文数字（title_shown_at 还是 0）。 */
+        if (title_active && !opening_active && title_shown_at == 0.0) {
+            title_shown_at = now;
+        }
     if (opts.shot_every_ms > 0.0 && shot_next_ms <= 0.0) {
         shot_next_ms = opts.shot_every_ms;
     }

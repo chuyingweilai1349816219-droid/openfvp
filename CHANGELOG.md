@@ -4,6 +4,26 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-11-29（一百五十三续）：`picked ... at 0 ms` —— 标题菜单的计时基准补上了
+
+`title: picked New Game (item 0 at 17741332 ms)` 这个天文数字来自
+`title_shown_at` 只在**渲染块**里初始化：如果点击发生在同一帧的渲染之前
+（`--title-hover` + 自动点击就是这种情况），`now - title_shown_at` 减的是 0。
+
+修法：在主循环拿到 `now` 之后、处理输入之前，补一次
+
+```c
+if (title_active && !opening_active && title_shown_at == 0.0) {
+    title_shown_at = now;
+}
+```
+
+重跑点击路径：`title: picked New Game (item 0 at 0 ms)` —— 点击发生在菜单
+出现的同一帧，0 ms 是对的。
+
+本轮同时把 `tests/verify_title_click_to_story.py` 纳入 `run_all`（全量 115 步）。
+门禁见本轮汇报。
+
 ## [未发布] — 2026-11-29（一百五十二续）：① 验收通过 —— 不靠 `--pick`，悬停+点击真的能把脚本点进正文
 
 ### 1. 以前为什么一直"验收不了"
