@@ -3234,9 +3234,10 @@ void gfx_render(Gfx *g)
     }
     clear_canvas(g);
     if (getenv("FVP_DBG_RENDER") != NULL) {
-        fprintf(stderr, "render: bg=%08X px0=%d,%d,%d,%d\n",
+        fprintf(stderr, "render: bg=%08X px0=%d,%d,%d,%d strict=%d p250.parent=%d\n",
                 (unsigned)g->bg, (int)g->canvas[0], (int)g->canvas[1],
-                (int)g->canvas[2], (int)g->canvas[3]);
+                (int)g->canvas[2], (int)g->canvas[3], g->scene_strict,
+                g->prim[250].parent);
     }
     g->ndraw = 0;
     g->stats.sprites = 0;

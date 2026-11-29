@@ -4,6 +4,32 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-11-29（一百五十九续）：`strict=1`、`p250.parent=-1` —— 它是**孤儿**，祖先判定本来就拦不住
+
+### 1. 两个数拿到了
+
+在 `gfx_render()` 的 `FVP_DBG_RENDER` 里加打印后，一次 `--scene` 运行给出：
+
+```
+render: bg=FF000000 px0=0,0,0,255 strict=1 p250.parent=-1
+```
+
+- **`strict=1`** —— 开关确实生效（排除上一轮的可能 B）；
+- **`p250.parent=-1`** —— `prim 250` 是孤儿，`prim_in_root_chain()` 返回假，
+  所以"祖先判定"本来就不该拦它（上一轮的可能 A 成立）。
+
+### 2. 那"实时不画、回放画"就只能出在别处
+
+同一份场景、同样的 `draw=1/alpha=255/type=4`，实时侧没画、回放侧画了。
+`render_sprite()` 的早退点里，最可能与两边差异对得上的是 **texture 不可用**
+（`slot[graph].tex == NULL`）——早退发生在打印之前，所以日志里干脆没有这一行。
+下一轮直接验证：在 `render_sprite()` 的早退点上也打一行（带原因），对比两侧
+`prim 250` 的 slot/texture 状态；若确属素材差异，就修导出（把"该图元当前不可
+绘制"的原因也写进场景）而不是继续改绘制顺序。
+
+本轮只加诊断（`strict`/`p250.parent` 打印），不动行为；
+`verify_scene_replay` 仍 FAIL，`verify_gfx` / `compare.py` 仍 PASS。
+
 ## [未发布] — 2026-11-29（一百五十八续）：`scene_strict` 开关没生效 —— `prim 250` 仍被画，说明它不是"根链上的隐藏子树"
 
 ### 1. 现象
