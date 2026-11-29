@@ -3467,7 +3467,7 @@ int WINAPI WinMain(HINSTANCE inst, HINSTANCE prev, LPSTR cmdline, int show)
      * 与 `bin/fvm.exe` 的冻结基线一致。实证：默认口径下窗口会多打一行
      * `[0] 0`（模板第一次判"新行"时把未赋值的 g226 当 int 0）。 */
     vm.null_unset = opts.null_unset || !opts.legacy_frames;
-    vm.exe_polarity = opts.exe_polarity;
+    vm.exe_polarity = opts.exe_polarity || !opts.legacy_frames;
     if (opts.pctrace_path[0] != 0) {
         char pc_u8[PATH_CAP];
 

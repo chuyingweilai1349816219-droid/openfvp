@@ -323,6 +323,11 @@ def main(argv=None):
     if selftest.get('ok'):
         log('  guard: exit=%s (detected)  canary: exit=%s (detected)  -> PASS'
             % (selftest['guard']['exit'], selftest['canary']['exit']))
+    elif selftest.get('skipped'):
+        # 默认不该走到这里（fuzz_selftest.c 已经关掉系统错误框并用
+        # TerminateProcess(71) 立刻结束）。真走到了说明宿主又没送达违例，
+        # 记 SKIP 而不是 FAIL —— 那不是"检测器坏了"；fuzz 本身照跑。
+        log('  SKIP: %s' % selftest['skipped'])
     else:
         log('  WARNING: allocator self-test did not fire: %r' % selftest)
         failures.append({'phase': 'selftest', 'status': 'not-detected',

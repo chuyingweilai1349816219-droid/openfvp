@@ -2043,7 +2043,15 @@ void fvp_syscall(FvpVM *vm, FvpThread *t, uint16_t cid)
                * 或 0（没跑）：`test %eax,%eax ; setne %al ; mov %al,0x814`。
                * 没有动作表时原版什么都不写 → 类型 0 = false。 */
     case 145: /* V3DMotionTest */
-        if (!vm->faithful_ops) {
+        /* 2026-11-29 第 335 轮：`MotionMoveZTest`/`V3DMotionTest` 的"历史行为"
+         * 是**恒返回 1 = 还在跑**。它只该留给 legacy 回归口径 —— exe 口径下
+         * 这是致命的：脚本的 `0x4ECC5..0x4ED56` 是四段
+         * `for (i=100; i<=131; i++) if (MotionZTest(i)) { yield; 重测同一格 }`，
+         * 恒 1 就等于永远不退出。实测（--exe-frames --exe-cmp）故事线程停在这
+         * 个环里，58 万步里 0x4ECD4..0x4ECE6 反复出现，只剩 1 行文本。
+         * 改成：历史行为只在 `legacy_frames`（复现 ref/fvm_ref.py 的口径）下生效，
+         * exe 口径走真实查询（没有动作容器 = 没在跑 = null）。 */
+        if (!vm->faithful_ops && vm->legacy_frames) {
             t->temp = fvp_make_int(1);   /* 历史行为，见 ref/exe-vm-ops.json */
             return;
         }

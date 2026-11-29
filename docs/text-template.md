@@ -95,29 +95,24 @@ int 0)` 把 int 转成了字符串），原版不存在。两个站点、两个�
 | 站点 | 现场 | 根因 | 现在 |
 |---|---|---|---|
 | `0x3A6D8` | `g222=0`，`g226` 是**未赋值**的 global（我们读成 int 0） | exe 的 global 数组零初始化 = **type 0 = null**；我们读成 int 0 → `eq(g226,null)` 假 → 走续行分支 | `--null-unset` 修掉（窗口默认开） |
-| `0x3A547` | `g222=99`，`g226` 被 `0x3A285` 的 `add(null, string)` 写成 int 0 | `g222=99` 走 `0x3A1F9` 的 `jmpcond 0x3A27F` 分支：默认极性（`<=`）下 `99<=1` 假 → **跳转**到追加块，跳过了设置前缀的那几段，于是 `g226` 还是 null | 未修；根因仍是 `0x25` 极性，不是 global |
+| `0x3A547` | `g222=99`，`g226` 被 `0x3A285` 的 `add(null, string)` 写成 int 0 | `g222=99` 走 `0x3A1F9` 的 `jmpcond 0x3A27F` 分支：默认极性（`<=`）下 `99<=1` 假 → **跳转**到追加块，跳过了设置前缀的那几段，于是 `g226` 还是 null | exe 极性下不进这条分支（`99 >= 1` 真），窗口默认已无此行；默认极性下仍在 |
 
-`--null-unset` 的效果（`tests/verify_null_unset.py` 钉住）：
+`--null-unset` 的效果（`tests/verify_null_unset.py` 钉住，现在用窗口口径 900k 步）：
 
 | 口径 | 行数 | `[0] 0` | 其余 |
 |---|---:|---:|---|
-| `--exe-frames` | 34 | 2 | — |
-| `--exe-frames --null-unset` | 33 | 1 | 删掉第一处后与 34 行**逐字节相同** |
+| `--exe-frames --exe-cmp` | 115 | 1（`0x3A547`） | — |
+| 再加 `--null-unset` | 124 | **0** | 删掉那行后是上一条的**逐字节前缀**（114 行），再多走 10 行真实内容 |
 | 默认（legacy） | — | 有（基线自带 50 行） | 200k 步输出仍是 `ref/ref-900k.txt` 的字节前缀 |
 
 > 冻结基线自己也有这个疤：`ref/ref-900k.txt`（195 行）里有 **50 行**是 `[0] 0`，
 > 默认口径 900k 步（353 行）里有 **105 行**。它是 Python 参考实现的模型产物
 > （未赋值 global 读 int 0），不是原版行为；基线只当回归锚点用，不当"正确"用。
-> 两条路现在各有各的病灶：legacy 口径 0 个 `」` / 105 行 `[0] 0`；exe 口径
-> 27 个 `」` / 2 行 `[0] 0`（`--null-unset` 后 1 行）。
 
-## 6. 诚实负面：为什么 `--exe-cmp` 还不能当默认
+## 6. `--exe-cmp` 曾经卡在哪：`MotionMoveZTest` 的恒 1（第 335 轮修掉）
 
-exe 极性下（在它能走到的范围内）`」` 不出现（窗口实测 0 个），但正文走不动：
-窗口 `--exe-cmp` 25 s 只有 **1** 条 `text:` 事件（默认极性 15 条）。
-
-原因不是"卡在一个环"，而是**从启动就很早分叉**。把两次窗口运行（同一组
-`--auto-click 2000`）的 `--pctrace` 对齐，第一处不同在第 **2546** 条指令：
+第 334 轮留的结论是"exe 极性下 `」` 不出现，但正文走不动，窗口 25 s 只有 1 条
+`text:`"。当时的线索是两条 pctrace 的第一处分叉：
 
 ```
 0x6D84B  27 ge            ; 默认：i >= g1314 ；exe：i <= g1314
@@ -125,18 +120,50 @@ exe 极性下（在它能走到的范围内）`」` 不出现（窗口实测 0 �
 0x6D851  garr_write 1336  ; for (i = 0; i <= g1314; i++) garr[1336+i] = 0
 ```
 
-默认极性把整段"清数组"跳过（`0 >= g1314` 假 → 直接到 `0x6D864`），exe 极性
-执行它。之后每帧的差异继续放大（exe 口径 12 s 走 2,296,395 条指令，默认
-934,233 条）。要翻转默认，得先把"哪些 `0x25/0x27` 站点该用哪条极性"逐站点
-核清楚 —— 不是一行开关的事。
+那是个**无害的清数组循环**（exe 极性执行它、默认极性跳过它，数组本来就全是 0）。
+真正的卡点在后面：加上 `thread ... pc=` 之后，exe 口径的故事线程停在
+`0x4ECDA`，也就是脚本的"等动作跑完"例程：
+
+```
+0x4ECC5  i = 100
+0x4ECCB  pushint16 131 ; 27 ge ; jmpcond 0x4ECF7     ; i <= 131 ?
+0x4ECD6  syscall 59                                  ; MotionMoveZTest(i)
+0x4ECD9  pushtemp ; pushtrue ; eq ; jmpcond 0x4ECEB   ; 还在跑？
+0x4ECE1  call 145447                                 ; 等一帧
+0x4ECE6  jmp 0x4ECD4                                 ; 重测同一格
+```
+
+四段这样的循环分别测 50 / 59 / 53 / 56。只要某一段的测试恒为"还在跑"，这个
+线程就永远出不去。而 `syscall 59`（`MotionMoveZTest`）/ `145`（`V3DMotionTest`）
+在我们的实现里，**非 `--faithful-ops` 时是历史行为：恒返回 int 1**。默认极性
+之所以"能跑"，只是因为它把 `i <= 131` 判成假、整段跳过了 —— 用错误的分支
+掩盖了一个恒真的等待。
+
+第 335 轮把这条历史行为收窄到 `legacy_frames`（回归口径），exe 口径走真实查询
+（没有动作容器 = 没在跑 = null）。结果：
+
+| 口径 | 修前 | 修后 |
+| --- | ---: | ---: |
+| `fvm --exe-frames`（900k 步） | 34 行 | **250 行 / 8158 B** |
+| `fvm --exe-frames --exe-cmp` | 1–2 行 | **115 行**（1 行 `[0] 0`） |
+| 再加 `--null-unset` | — | **124 行 / 0 幽灵行**，比上一条多走 10 行真实内容 |
+| **窗口默认**（`--exe-frames --exe-cmp --null-unset`） | 15 条 `text:` / 12 行带 `」` | **13 条 / 0 行带 `」` / 0 行幽灵 / 5/5 菜单纹理（含 Album）** |
+
+所以窗口现在默认就是 exe 极性（`--legacy-frames` 时切回参考口径）。`--exe-cmp`
+不再是"不能设默认"的实验开关，而是窗口的默认语义。
+
+> 诚实边界：headless 的 `fvm` 默认仍是 legacy 口径（冻结基线的产出方），
+> `--exe-frames` 也只切帧/栈模型、不隐含极性与 `--null-unset`。要看窗口那套
+> 语义，三个开关都要给（或直接看窗口）。
 
 ## 7. 怎么重跑
 
 ```powershell
-# 行样式 / 引号判据
+# 行样式 / 引号判据（窗口那套语义 = 三个开关都开）
 $env:FVP_DBG_TEXT="1"; $env:FVP_DBG_POPGLOBAL="1"
-.\bin\fvm.exe "<game>\iroseka.hcb" --steps 200000 --click 600 --enc cp932 `
-    --quiet --text-out out\c\text.txt --exe-frames [--null-unset]
+.\bin\fvm.exe "<game>\iroseka.hcb" --steps 900000 --click 600 --enc cp932 `
+    --quiet --text-out out\c\text.txt `
+    --exe-frames --exe-cmp --null-unset
 
 # 模板内部的比较与跳转（0x3A1A0..0x3A2C0）
 $env:FVP_DBG_TEXT2="1"
@@ -144,6 +171,10 @@ $env:FVP_DBG_TEXT2="1"
 # 实参（调用 0x3A11F / 0x3A2EE 时打印栈顶 4 个）
 $env:FVP_DBG_CALL="1"
 
+# 故事线程停在哪条指令（summary 里的 thread 行）
+#   thread 0: text lines N pc=0x... alive=1
+
 # 门禁
 python tests\verify_null_unset.py
+python tests\verify_exe_frames.py
 ```

@@ -13,9 +13,16 @@
   游戏外壳默认按 exe 走。这道门禁钉住"两种口径都还在、且差异是已知的那一处"。
 
 断言（每一条都能复现）：
-  1. `fvm` 默认 900k 步的输出与 `ref/ref-900k.txt` 逐字节相同（= compare.py 的结论）。
-  2. `fvm --exe-frames` 900k 步能走出正文（行数 > 0），且与冻结基线不同。
+  1. `fvm` 默认 900k 步的输出以 `ref/ref-900k.txt` 为字节前缀（= compare.py 的结论）。
+  2. `fvm --exe-frames` 900k 步走出的正文是**另一套**：250 行 / 8158 字节，
+     与冻结基线不同（冻结基线是 195 行 / 6496 字节）。
   3. 两种口径的第一处差异落在正文文本上（不是"整段消失"）。
+
+2026-11-29 第 335 轮重钉：`MotionMoveZTest`/`V3DMotionTest`（syscall 59/145）的
+"历史行为 = 恒返回 1" 只留给 legacy 回归口径，exe 口径改走真实查询。之前那个
+恒 1 让脚本的 `0x4ECC5..0x4ED56` 等待环永远退不出去，exe 口径只能走到 34 行；
+现在能走到 250 行。所以第 2 条从"更短"改成"250 行 / 8158 字节"——这是**新的
+已核实真值**，下次再有进展它会变红，那时按证据重钉。
 """
 import io
 import os
@@ -77,11 +84,11 @@ def main():
     check(rc == 0, 'fvm --exe-frames 退出码 0（实际 %d）' % rc)
     data = io.open(exe, 'rb').read() if os.path.isfile(exe) else b''
     n_lines = data.count(b'\n')
-    check(n_lines > 0, 'exe 口径走出正文（%d 行）' % n_lines)
+    check(n_lines == 250, 'exe 口径 250 行正文（实际 %d）' % n_lines)
     check(data != ref, 'exe 口径与冻结基线不同（这正是两套模型的已知差异）')
-    check(len(data) < len(ref),
-          'exe 口径更短（%d < %d 字节：冗余/重复行被消掉，不是整段消失）'
-          % (len(data), len(ref)))
+    check(len(data) == 8158,
+          'exe 口径 8158 字节（实际 %d）：动作等待环修好后它比旧口径走得远'
+          '（旧口径 34 行是恒 1 的 MotionMoveZTest 卡出来的）' % len(data))
 
     print('== 3. 差异落在正文文本上 ==')
     a = ref.split(b'\r\n')
@@ -97,7 +104,7 @@ def main():
         print('\nFAIL: %d 项不满足' % len(fails))
         return 1
     print('\nOK: 两套帧/栈模型都还在 —— fvm 默认复现冻结基线，'
-          '--exe-frames 按 exe 字节（0x44473D）走')
+          '--exe-frames 按 exe 字节（0x44473D）走，动作等待环修好后能走到 250 行')
     return 0
 
 

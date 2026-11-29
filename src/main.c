@@ -360,8 +360,14 @@ static void fvp_print_summary(const FvpVM *vm)
         size_t ti;
 
         for (ti = 0; ti < vm->nthreads; ++ti) {
-            printf("thread %d: text lines %llu\n", vm->threads[ti]->id,
-                   (unsigned long long)vm->threads[ti]->ntext);
+            /* pc/alive 也打出来：故事线程"停在哪一条指令"比"有没有台词"更能
+             * 说明它在等什么（2026-11-29 第 335 轮，排查 --exe-cmp 停在
+             * 第一条 text 之后的问题）。 */
+            printf("thread %d: text lines %llu pc=0x%x alive=%d\n",
+                   vm->threads[ti]->id,
+                   (unsigned long long)vm->threads[ti]->ntext,
+                   (unsigned)vm->threads[ti]->pc,
+                   vm->threads[ti]->alive);
         }
     }
     printf("unknown cmds: ");

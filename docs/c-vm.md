@@ -248,6 +248,12 @@ typedef struct FvpValue { uint8_t type; int64_t i; double f; FvpStr *str; } FvpV
   光标 960,540，`InputGetCursIn=1`，`InputGetUp/Event/State=0`。
 - `DissolveWait` 与 `Motion*Test`、`V3DMotionTest`、`MovieState` 返回 1，让脚本越过等待循环。
   > 2026-11-26 更正：`DissolveWait` 的忠实语义是「arg 为 null → 写 1；arg 非 null → 不写返回槽」（exe `0x437520`），已按此实现；旧的一律返回 1 会让 `0x59264` 的 `jmpcond` 走错分支。
+  > 2026-11-29（第 335 轮）更正：`MotionMoveZTest`(59) / `V3DMotionTest`(145) 的"恒返回 1"
+  > 现在**只用于 legacy 回归口径**（复现本页这份 Python 参考实现）。exe 口径走真实查询：
+  > 脚本 `0x4ECB0..0x4ED5B` 是四段 `for (i=100; i<=131; i++) if (Motion*Test(i)) yield;`，
+  > 恒 1 会让故事线程永远出不去（窗口默认极性下实测停在 `0x4ECDA`）。修掉之后
+  > `--exe-frames` 900k 步从 34 行涨到 250 行，窗口的 `」` 也随之消失。
+  > 见 `docs/text-template.md` §6。
 
 ### 6.3 为什么可信
 
