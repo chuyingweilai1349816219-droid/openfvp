@@ -4,6 +4,34 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-11-29（一百五十八续）：`scene_strict` 开关没生效 —— `prim 250` 仍被画，说明它不是"根链上的隐藏子树"
+
+### 1. 现象
+
+上一轮把孤儿兜底判定收成开关 `Gfx.scene_strict`（只在 `fvp_scene_load()` 打开），
+本轮复跑回放并抓 sprite 日志：
+
+```
+sprite prim=1534 name=graph/title_end5 ...
+sprite prim=250  name=graph/logo_bg xy=0,0 wh=1920,1080 a=255
+render done: ndraw=57 sprites=57 ... px0=255,255,255,255
+```
+
+**`prim 250` 依然被画**，说明开关没有拦住它。两种可能，下一轮先分辨：
+
+1. `prim 250` 的父链**走不到根组 0**（是孤儿/父 id 断开）→ `prim_in_root_chain()`
+   返回假，判定本来就不该拦它；那么"全局版本能让回放变绿"就是另有原因（例如它
+   同时改了实时侧某个图元），需要重新核对；
+2. `scene_strict` 在渲染时不是 1（装载后又被重置/没设上）。
+
+### 2. 怎么分辨
+
+在 `gfx_render()` 里打印 `scene_strict` 与 `prim 250` 的 `parent`（一次运行即可），
+或者在装载结束时打印 `gfx_scene_strict(gfx)`。拿到这两个值就能确定是判定条件
+还是开关状态的问题。
+
+本轮无源码改动（只补文档）。
+
 ## [未发布] — 2026-11-29（一百五十七续）：实时渲染**根本没画** `logo_bg`，回放却画了 —— 顺序问题变成"该不该画"
 
 ### 1. 同一份 57 个精灵，两边不一样
