@@ -2971,6 +2971,20 @@ static void draw_text_window(Gfx *g, int idx, const int *origin,
         }
     }
     f = pick_font(g, size);
+    if (getenv("FVP_DEBUG_TEXT") != NULL) {
+        /* 诊断：这一层**实际选中的字号/字体**（区别 tw->size 与 lay.size 的优先级），
+         * 场景回放对不齐时用它一眼看出是"字号选错"还是"落点错了"。 */
+        fprintf(stderr,
+                "textwin layer=%d size=%d font=%d builtin=%d origin=%s "
+                "panel=%dx%d panel_set=%d size_h_set=%d fmt=%d,%d,%d,%d "
+                "haspos=%d lines=%d\n",
+                idx, size, f != NULL ? f->size : -1,
+                (f != NULL && f->builtin) ? 1 : 0,
+                origin != NULL ? "prim" : "layout",
+                tw->panel_w, tw->panel_h, tw->panel_set, tw->size_h_set,
+                tw->fmt[0], tw->fmt[1], tw->fmt[2], tw->fmt[3], tw->has_pos,
+                tw->nlines);
+    }
     if (getenv("FVP_DEBUG_TOFU") != NULL && f != NULL && f->builtin) {
         fprintf(stderr,
                 "builtin-font: layer=%d size=%d nlines=%d text=\"%s\"\n", idx,
@@ -5765,19 +5779,25 @@ void gfx_text_set_hidden(Gfx *g, int layer, int hidden)
 
 /* ---- 场景状态导出（供 bin/fvp.exe --scene 回放）----------------------
  *
- * 把当前渲染状态写成 `FVPS` v4 二进制：
- *   header: "FVPS" u32 version=4, i32 canvas_w, canvas_h, i32 bg r,g,b,a
+ * 把当前渲染状态写成 `FVPS` v5 二进制：
+ *   header: "FVPS" u32 version=5, i32 canvas_w, canvas_h, i32 bg r,g,b,a
  *   graphs: u32 n;  每个 { i32 slot; u32 namelen + bytes; i32 w,h,x,y,frames,frame }
  *   prims : u32 n;  每个 { i32 id,type,draw,alpha,blend,z,x,y,w,h,u,v,op1,op2,
  *                           angle,sx,sy,graph,tw,parent }（20 个 i32）
  *   texts : u32 n;  每个 { i32 idx,r,g,b,size0,size1,out0,out1,panel_w,panel_h,
- *                           has_pos,pos0,pos1,fmt0..fmt5,nlines; 每行 u32 len + bytes }
+ *                           has_pos,pos0,pos1,fmt0..fmt5,nlines; 每行 u32 len + bytes;
+ *                           size_h_set }（v5 起 size_h_set 在**行数据之后**）
  *   layout: u32 n;  每个 { i32 idx,x,y,max_w,size,max_lines }
  *
  * v4 在 v3 的文本记录里补了 TextFormat(118) 的 6 个参数（`fmt[]`）：其中
  * `fmt[3]` 是**行首缩进**，绘制时 `x += fmt[3]`。浮游旁白那一帧 `fmt[3]=27`，
  * 少了它回放就会把整行画左 27 px（真实证据：正文帧 live/replay 差 268 px，
  * 差异恰好是 27 px 的水平位移）。
+ *
+ * v5 补 `size_h_set`：它决定绘制用 `tw->size[1]` 还是版面表 `lay.size`。
+ * 名字层（8）实测 `size[1]=32` 只是 gfx_create 的初值（flag=0）→ 实际字号是
+ * 版面表的 34；回放侧以前无条件 `gfx_text_set_size()` 把 flag 置 1 → 字号变 32，
+ * 名字牌整块差 1765 px。**只导出数值不导出这个标志，场景回放就不可能逐字节一致。**
  *
  * 为什么要 C 侧导出：Python 参考模型不跑 motion，prim 的 alpha/位置停在脚本
  * 初始化值，导出出来的图元驱动帧没有对话框；C 引擎有 motion 实现，导出的才是
@@ -5842,7 +5862,7 @@ int gfx_scene_export(Gfx *g, const char *path)
         return 0;
     }
     (void)fwrite("FVPS", 1, 4, f);
-    se_i32(f, 4);
+    se_i32(f, 5);
     se_i32(f, g->w);
     se_i32(f, g->h);
     se_i32(f, (int)(g->bg & 0xff));
@@ -5952,6 +5972,12 @@ int gfx_scene_export(Gfx *g, const char *path)
         for (k = 0; k < tw->nlines; ++k) {
             se_str(f, tw->lines[k]);
         }
+        /* v5：`size_h_set` —— TextSize(126) 的高度分量**有没有被脚本写过**。
+         * 这个标志决定绘制时用 `tw->size[1]` 还是版面表的 `lay.size`：
+         * 名字层（8）实测 `size[1]=32` 只是 gfx_create 的初值（flag=0），
+         * 实际用版面表字号 34；回放侧以前无条件 `gfx_text_set_size()` 把 flag
+         * 置 1 → 字号变 32，整块名字牌差 1765 px。 */
+        se_i32(f, tw->size_h_set);
     }
     /* text_layout */
     n = 0;

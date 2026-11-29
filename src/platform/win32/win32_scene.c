@@ -75,7 +75,8 @@ int fvp_scene_load(Gfx *gfx, const wchar_t *path)
     memset(magic, 0, sizeof magic);
     if (fread(magic, 1, 4, r.fp) != 4 || memcmp(magic, "FVPS", 4) != 0 ||
         !rd_i32(&r, &version) ||
-        (version != 1 && version != 2 && version != 3 && version != 4)) {
+        (version != 1 && version != 2 && version != 3 && version != 4 &&
+         version != 5)) {
         fclose(r.fp);
         return 0;
     }
@@ -198,7 +199,11 @@ int fvp_scene_load(Gfx *gfx, const wchar_t *path)
             if (idx >= 0 && idx < GFX_TEXT_MAX) {
                 gfx_text_clear(gfx, idx);
                 gfx_text_set_color(gfx, idx, col[0], col[1], col[2]);
-                gfx_text_set_size(gfx, idx, size[0], size[1]);
+                /* v5 起字号的**高度分量是否有意义**由 size_h_set 决定（在行数据
+                 * 之后读），所以这里不再无条件写 size；v1..v4 保持旧行为。 */
+                if (version < 5) {
+                    gfx_text_set_size(gfx, idx, size[0], size[1]);
+                }
                 gfx_text_set_out_size(gfx, idx, out[0], out[1]);
                 if (version >= 4) {
                     gfx_text_set_format(gfx, idx, fmt[0], fmt[1], fmt[2],
@@ -221,6 +226,22 @@ int fvp_scene_load(Gfx *gfx, const wchar_t *path)
                     gfx_text_append(gfx, idx, line);
                 }
                 free(line);
+            }
+            if (version >= 5 && !r.bad) {
+                /* size_h_set：1 = 脚本写过高度（字号 = size[1]）；
+                 * 0 = 没写过（size[1] 只是结构体初值，绘制用版面表字号）。 */
+                int shs = 0;
+
+                if (!rd_i32(&r, &shs)) {
+                    break;
+                }
+                if (idx >= 0 && idx < GFX_TEXT_MAX) {
+                    if (shs) {
+                        gfx_text_set_size(gfx, idx, size[0], size[1]);
+                    } else {
+                        (void)gfx_text_set_size_ex(gfx, idx, size[0], 0, 1, 0);
+                    }
+                }
             }
         }
     }

@@ -4,6 +4,78 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-11-29（一百六十八续）：常规对话框帧也能离线验了 —— 顺带揪出 **FVPS 没带 `size_h_set`**（名字牌差 1765 px）
+
+### 1. 本轮做的事
+
+`verify_narration_scene.py` 只验了「浮游旁白」那一帧（图元 551 @ (461,435)、
+面板 1024×540）。正文还有另一种形态：**常规对话框**——缺省几何 (431,880)、
+面板 1024×202，并且带**名字牌**（图元 552 / 层 8）。这一帧以前没有门禁。
+
+新门禁 `tests/verify_dialogue_scene.py`（登记 `run_all`，全量 **121 步**）：
+
+| 断言 | 实测 |
+|---|---|
+| 图元 551 | `type=5 tw=0 draw=1 alpha=255 xy=(431,880)`（缺省几何 230×1.875 / 522×1.6875） |
+| 正文层 tw0 | 字模格 39×19、面板 **1024×202**、有文字、`size_h_set=1`、`fmt[3]=27` |
+| 名字牌 552 | `type=5 tw=8 draw=1 alpha=255 xy=(375,852)`，层 8 面板 431×162、有文字 |
+| 层 9（553「空」） | `draw=1 alpha=0` → 不上屏 |
+| `--scene` 回放 | 与窗口实时帧**逐字节一致** |
+
+### 2. 第一次跑就红了：名字牌差 1765 px
+
+`pixel bytes differ: 5554 / 8294400`，差异区域 `x 439..508 / y 853..886` —— 正好是
+名字牌的文字。加了一行诊断（`FVP_DEBUG_TEXT=1` 时的 `textwin layer=… size=… font=…`）
+之后一眼看出：
+
+| 侧 | `size` | `font` | `size_h_set` |
+|---|---|---|---|
+| 实时 | **34** | font-34 图集 | **0** |
+| 回放 | **32** | font-32 图集 | **1** |
+
+原因不是"回放丢字段"，而是**回放把字段当成"设过"**：
+
+- 脚本对层 8 只调了 `TextSize(8, 39, 32)` 的**宽度**（高度分量那一项不是 int），
+  所以 `size_h_set=0`，`size[1]=32` 只是 `gfx_create()` 的**结构体初值**；
+- 绘制时 `size_h_set=0` → 用版面表的 `lay.size` = **34**；
+- FVPS v4 只导出 `size[0]/size[1]`，回放侧 `gfx_text_set_size()` 无条件把两个分量
+  都写、并把 `size_h_set` 置 1 → 字号变成 32，整块名字牌就差了。
+
+修法 = **FVPS v5**：文本记录在**行数据之后**补一个 `size_h_set`；回放侧按它决定
+`gfx_text_set_size()`（flag=1）还是只写宽度 `gfx_text_set_size_ex(w,0,1,0)`（flag=0）。
+改完回放与实时帧 **8,294,454 B 完全相同**。
+
+### 3. 顺带的结构整理
+
+- FVPS 解析器从 `verify_narration_scene.py` 抽到 `tests/fvps.py`（支持 v1..v5），
+  三个场景门禁共用，避免两份解析器漂移；
+- `FVP_DEBUG_TEXT=1` 新增 `textwin layer=… size=… font=… builtin=… origin=… panel=…
+  panel_set=… size_h_set=… fmt=…`：场景回放对不齐时一眼能分清"字号选错"还是
+  "落点错了"（这次就是靠它 5 分钟定位的）。
+
+### 4. 门禁
+
+| 门禁 | 结果 |
+|---|---|
+| `tests/verify_dialogue_scene.py` | **PASS**（新） |
+| `tests/verify_narration_scene.py` | **PASS**（v5） |
+| `tests/verify_scene_replay.py` | **PASS**（v5，0/2073600 px） |
+| `make check` | **PASS** |
+| `tests/compare.py --run` | **PASS**（6496 B 前缀，sha 不变） |
+| `tests/verify_gfx.ps1 -SkipDump` | **PASS**（289 px / 49.95 dB） |
+| `tests/run_all.py --fast` | **PASS**（121 步） |
+| `scripts/check-docs.py` | **PASS** |
+
+### 5. 诚实负面
+
+- 名字层"字号其实是 34"是**本轮才发现的**：以前文档/门禁里写的 "名字窗口
+  TextSize 39×32" 把结构体初值当成了脚本值。这也说明 `TextSize` 的**高度分量**
+  在脚本里经常不写，只有宽度是显式设的。
+- 常规对话框帧要等 ~57 s 墙钟才出现（旁白段落结束、回到对话框形态），
+  这个门禁因此是全套里最慢的一条（~58 s）。要更快只能把触发条件换成别的锚点，
+  目前没有更好的。
+- 只验了 iroseka 的这两帧；hoshimemo 的正文帧没有对应的窗口导出验证。
+
 ## [未发布] — 2026-11-29（一百六十七续）：`engine+0x43C` 在 exe 里**没有写点** —— TextSkip 的位映射拿不到，如实冻结为已知缺口
 
 ### 1. 想干什么、撞到了什么

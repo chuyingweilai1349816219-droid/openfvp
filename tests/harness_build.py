@@ -258,6 +258,15 @@ def probe_selftest(tools, timeout=180):
                                      '看到这条说明那个修法失效了）' % timeout)
                 continue
             raise
+        except OSError as exc:
+            # 宿主拒绝执行这个二进制（杀软/执行策略/WinError 5 等），不是代码缺陷。
+            # 记 SKIP 并带上原始错误，避免整条套件在第 1 步就崩掉。
+            result[key] = {'exit': None, 'expected': expect, 'detected': None,
+                           'oserror': str(exc)}
+            result['skipped'] = ('宿主拒绝执行 %s：%s'
+                                 '（执行策略/杀软问题，不是门禁能判的）'
+                                 % (exe, exc))
+            continue
         rc = proc.returncode
         if expect == 'nonzero':
             detected = rc != 0

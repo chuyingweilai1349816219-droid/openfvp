@@ -1113,6 +1113,17 @@ def build_steps(args):
                            'TextFormat fmt[3]=27, layer 9 (chapter title) must stay alpha=0, '
                            'and --scene replay must reproduce the frame byte for byte'))
 
+    # 6.49699 ② 的验收（正文常规对话框帧）：551 @ (431,880) + 名字牌 + 层 9 不画
+    vds = os.path.join(HERE, 'verify_dialogue_scene.py')
+    steps.append(Step('verify_dialogue_scene.py', [PY, '-X', 'utf8', vds], 900,
+                      skip_reason=None,
+                      note='goal 2 on the normal dialogue frame: state-triggered dump at '
+                           'prim 551 xy (431,880) (FVPS v5), the scene must carry the body '
+                           'window at 431,880 with panel 1024x202 and the name plate 552 at '
+                           '375,852 with panel 431x162, layer 8 must have size_h_set=0 (the '
+                           'height was never set by the script, so the layout size 34 is '
+                           'used), layer 9 stays alpha=0, and the replay is byte-identical'))
+
     # 6.497 标题背景合成模型（18 个候选里 measured+over 最好；需 Pillow+numpy）
     vbb = os.path.join(HERE, 'verify_title_bg_blend.py')
     steps.append(Step('verify_title_bg_blend.py', [PY, '-X', 'utf8', vbb], 900,

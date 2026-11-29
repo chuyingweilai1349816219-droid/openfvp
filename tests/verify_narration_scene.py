@@ -32,9 +32,11 @@
 缺 exe / 游戏数据时 SKIP 并返回 0。
 """
 import os
-import struct
 import subprocess
 import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from fvps import parse_scene, prim_abs_xy  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -55,101 +57,6 @@ def check(ok, msg):
     if not ok:
         fails.append(msg)
     return ok
-
-
-class Reader(object):
-    def __init__(self, data):
-        self.d = data
-        self.o = 0
-        self.bad = False
-
-    def i32(self):
-        if self.o + 4 > len(self.d):
-            self.bad = True
-            return 0
-        v = struct.unpack_from('<i', self.d, self.o)[0]
-        self.o += 4
-        return v
-
-    def s(self):
-        n = self.i32()
-        if n < 0 or self.o + n > len(self.d):
-            self.bad = True
-            return ''
-        v = self.d[self.o:self.o + n].decode('utf-8', 'replace')
-        self.o += n
-        return v
-
-
-def parse_scene(path):
-    """解 FVPS（1..4），返回 dict；解不动返回 None。"""
-    with open(path, 'rb') as f:
-        data = f.read()
-    if data[:4] != b'FVPS':
-        return None
-    r = Reader(data)
-    r.o = 4
-    ver = r.i32()
-    if ver < 1 or ver > 4:
-        return None
-    cw = r.i32()
-    ch = r.i32()
-    bg = [r.i32() for _ in range(4)]
-    out = {'version': ver, 'w': cw, 'h': ch, 'bg': bg,
-           'graphs': [], 'prims': [], 'texts': {}, 'layouts': {}}
-    n = r.i32()
-    for _ in range(n):
-        slot = r.i32()
-        name = r.s()
-        gw = r.i32()
-        gh = r.i32()
-        r.i32()
-        r.i32()
-        frames = r.i32()
-        frame = r.i32()
-        out['graphs'].append((slot, name, gw, gh, frames, frame))
-    n = r.i32()
-    fields = ('id type draw alpha blend z x y w h u v op1 op2 angle sx sy '
-              'graph tw parent').split()
-    for _ in range(n):
-        rec = {}
-        for k in fields:
-            rec[k] = r.i32()
-        out['prims'].append(rec)
-    n = r.i32()
-    for _ in range(n):
-        idx = r.i32()
-        rec = {'idx': idx}
-        for k in ('r g b s0 s1 o0 o1 pw ph haspos px py').split():
-            rec[k] = r.i32()
-        fmt = [r.i32() for _ in range(6)] if ver >= 4 else [0] * 6
-        rec['fmt'] = fmt
-        nlines = r.i32()
-        rec['lines'] = [r.s() for _ in range(max(0, nlines))]
-        out['texts'][idx] = rec
-    if not r.bad:
-        n = r.i32()
-        for _ in range(n):
-            idx = r.i32()
-            out['layouts'][idx] = (r.i32(), r.i32(), r.i32(), r.i32(), r.i32())
-    return None if r.bad else out
-
-
-def prim_abs_xy(scene, prim_id):
-    by = {p['id']: p for p in scene['prims']}
-    p = by.get(prim_id)
-    if p is None:
-        return None
-    x = y = 0
-    guard = 0
-    while p is not None and guard < 256:
-        x += p['x']
-        y += p['y']
-        if p['parent'] <= 0:
-            break
-        p = by.get(p['parent'])
-        guard += 1
-    return x, y
 
 
 def read_bytes(path):
@@ -203,7 +110,7 @@ def main():
     print('scene v%d %dx%d, graphs %d, prims %d, texts %d'
           % (sc['version'], sc['w'], sc['h'], len(sc['graphs']),
              len(sc['prims']), len(sc['texts'])))
-    check(sc['version'] == 4, 'FVPS v4（文本带 TextFormat 参数）')
+    check(sc['version'] == 5, 'FVPS v5（文本带 TextFormat 参数 + size_h_set）')
 
     by = {p['id']: p for p in sc['prims']}
     p551 = by.get(551)
@@ -227,6 +134,8 @@ def main():
               'TextSize = 39x19（实际 %dx%d）' % (tw0['s0'], tw0['s1']))
         check(tw0['pw'] == 1024 and tw0['ph'] == 540,
               'TextBuff 面板 = 1024x540（实际 %dx%d）' % (tw0['pw'], tw0['ph']))
+        check(tw0['size_h_set'] == 1,
+              '正文层 size_h_set=1（脚本 TextSize 写过高度）')
         check(tw0['fmt'][3] == 27,
               'TextFormat 行首缩进 fmt[3]=27（实际 %d）' % tw0['fmt'][3])
 
