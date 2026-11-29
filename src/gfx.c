@@ -3217,6 +3217,10 @@ void gfx_set_background(Gfx *g, int r, int gr, int b, int a)
             ((uint32_t)(b & 255) << 16) | ((uint32_t)(a & 255) << 24);
 }
 
+/* 诊断：当前 gfx_render 处在哪个绘制阶段（0=图元树 1=孤儿前置 2=尾兜底）。 */
+static int g_render_phase;
+static unsigned long g_render_seq;
+
 /* 图元是否挂在根组 0 的父链上（用于 gfx_render 的"孤儿精灵"兜底判定）。 */
 static int prim_in_root_chain(const Gfx *g, int id)
 {
@@ -3243,6 +3247,7 @@ void gfx_render(Gfx *g)
         return;
     }
     clear_canvas(g);
+    g_render_seq = 0;
     if (getenv("FVP_DBG_RENDER") != NULL) {
         fprintf(stderr, "render: bg=%08X px0=%d,%d,%d,%d strict=%d p250.parent=%d\n",
                 (unsigned)g->bg, (int)g->canvas[0], (int)g->canvas[1],
@@ -3264,6 +3269,7 @@ void gfx_render(Gfx *g)
      * 之前**画的（实时侧的兜底就是这一遍）。放在 walk_tree 之前画，才能和实时
      * 帧同序 —— 否则孤儿会被画到树之后，全屏底图把画面盖白。
      * 见 CHANGELOG 一百六十续。 */
+    g_render_phase = 1;
     if (g->scene_strict) {
         for (i = 1; i < GFX_PRIM_MAX; i++) {
             GfxPrim *p = &g->prim[i];
@@ -3274,10 +3280,12 @@ void gfx_render(Gfx *g)
             render_sprite(g, p, &xf);
         }
     }
+    g_render_phase = 0;
     walk_tree(g, 0, 0, &xf);
     seen = (unsigned char *)calloc(GFX_PRIM_MAX, 1);
     if (seen != NULL) {
         mark_tree(g, 0, seen);
+        g_render_phase = 2;
         for (i = 1; i < GFX_PRIM_MAX; i++) {
             GfxPrim *p = &g->prim[i];
             if (seen[i] || p->type != 4 || !p->draw || p->alpha == 0) {
