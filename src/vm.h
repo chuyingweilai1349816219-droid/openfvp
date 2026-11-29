@@ -353,6 +353,20 @@ typedef struct FvpVM {
      * jmpcond → 加载 title_album*`，g3 = 0）在 exe 极性下会真的加载
      * `graph/title_album`（否则整组没有纹理 → 用户看到的"只有 4 项"）。 */
     int exe_polarity;
+    /* 未赋值 global 的读出口径（默认 0 = int 0；1 = null）。
+     *
+     * exe 的 global 数组是 Variant 数组，启动时全 0 = **type 0 = null/false**；
+     * `popglobal` 才往里写。所以"脚本没写过"的 global 在原版读出来是 null
+     * （type 0），不是 int 0。我们的 FvpValue 把 int 排在 type 0、null 排在
+     * type 3，两者恰好错开 —— 不补这一条，`eq(g226, null)` 这类"新行判据"
+     * 在**第一次**进文本模板时就判错（g226 是未赋值的 int 0 → 不等于 null），
+     * 于是走了"续行"分支：`0x3A6D8 TextPrint(0, g226)` 打出 `[0] 0`，
+     * `0x3A28D` 的 `g222 <= 1` 又让 `」` 被追加。
+     *
+     * 打开本开关（`--null-unset`）后，0x0f 读未写过的 global 压 FVP_NULL，
+     * 与 exe 的零初始化完全一致；legacy 回归口径不受影响（它复现的
+     * `ref/fvm_ref.py` 本来就是 int 0 语义，冻结基线靠它）。 */
+    int null_unset;
     FvpArena arena;         /* runtime strings (concat, int -> str) */
     FvpTextLine *text;
     size_t ntext;

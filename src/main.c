@@ -43,6 +43,9 @@ static void fvp_usage(FILE *f, const char *prog)
             "  --bool-type      jmpcond 只认 type==0 为假、比较类把真假写进类型（原版语义，\n"
             "                   会改变输出；默认关，见 docs/roadmap.md 第二步）\n"
             "  --no-threads     disable coroutine slots 0..31 (A/B against the old stub)\n"
+            "  --exe-frames     帧/栈模型按 exe 字节（默认复现 Python 参考实现的口径）\n"
+            "  --exe-cmp        0x25/0x27 按 exe 极性（a>=b / a<=b；默认沿用参考实现）\n"
+            "  --null-unset     未赋值 global 读 null（exe 的 Variant 数组零初始化 = type 0）\n"
             "  --unknown-all    print every unknown command id (not just the top 15)\n"
             "  --dump-textattr  print every configured text window (color/size/speed)\n"
             "  --dump-savedata  print every SaveData(95) record (kind/idx/value)\n"
@@ -559,6 +562,7 @@ int main(int argc, char **argv)
     int cmp_matrix = 0;
     int legacy_frames = 1; /* 回归跑分口径：复现 ref/fvm_ref.py（见 --exe-frames） */
     int exe_polarity = 0;  /* --exe-cmp：0x25/0x27 按 exe 极性（见 src/vm.h） */
+    int null_unset = 0;    /* --null-unset：未赋值 global 读 null（见 src/vm.h） */
     int threads = 1; /* 1/0 = 开/关协程槽；-1 表示命令行显式 --no-threads */
     int crlf = 1;
     int i;
@@ -636,6 +640,10 @@ int main(int argc, char **argv)
             /* 0x25/0x27 按 exe 的 `!(a<b)` / `!(a>b)` 极性（默认沿用 Python
              * 参考实现的 le/ge）。见 src/vm.h 的 exe_polarity。 */
             exe_polarity = 1;
+        } else if (strcmp(a, "--null-unset") == 0) {
+            /* 未赋值 global 读成 null（exe 的 Variant 数组零初始化 = type 0）。
+             * 见 src/vm.h 的 null_unset。 */
+            null_unset = 1;
         } else if (strcmp(a, "--exe-frames") == 0) {
             /* 帧/栈模型按 exe 字节（`0x44473D`：sp = 标记槽 - A，不减 B）。
              * fvm 默认走 Python 参考实现的口径（legacy_frames=1）以保住
@@ -746,6 +754,7 @@ int main(int argc, char **argv)
     vm.cmp_matrix = cmp_matrix;
     vm.legacy_frames = legacy_frames;
     vm.exe_polarity = exe_polarity;
+    vm.null_unset = null_unset;
     vm.threads_on = (threads < 0) ? 0 : threads;
     if (save_history_path != NULL &&
         !fvp_seed_history(save_history_path, &vm, enc)) {

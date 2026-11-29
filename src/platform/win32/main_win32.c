@@ -174,6 +174,9 @@ typedef struct Options {
     /* --exe-cmp：0x25/0x27 按 exe 极性（a>=b / a<=b），默认沿用参考实现口径。
      * 见 src/vm.h 的 exe_polarity；实证收益是标题菜单的 album 分支。 */
     int exe_polarity;
+    /* --null-unset：未赋值 global 读成 null（exe 的 Variant 全局数组零初始化
+     * = type 0）。见 src/vm.h 的 null_unset。 */
+    int null_unset;
     int cmp_matrix;   /* --cmp-matrix：eq/neq 走 exe 的 7x7 类型对矩阵 */
     int bool_type;    /* --bool-type：jmpcond 只认 type0 为假（原版语义） */
     /* --auto-click MS：每 MS 毫秒注入一次合成点击（与 --no-input 一起用，
@@ -840,6 +843,8 @@ static int parse_args(int argc, wchar_t **argv, Options *o)
         o->legacy_frames = 1;
     } else if (wcscmp(a, L"--exe-cmp") == 0) {
         o->exe_polarity = 1;
+    } else if (wcscmp(a, L"--null-unset") == 0) {
+        o->null_unset = 1;
     } else if (wcscmp(a, L"--cmp-matrix") == 0) {
         o->cmp_matrix = 1;
     } else if (wcscmp(a, L"--bool-type") == 0) {
@@ -3457,6 +3462,11 @@ int WINAPI WinMain(HINSTANCE inst, HINSTANCE prev, LPSTR cmdline, int show)
     /* 窗口默认按 exe 字节的帧/栈模型（0x44473D：sp = 标记槽 - A）。
      * --legacy-frames 切回 Python 参考实现口径，用来和 fvm 的冻结基线对齐。 */
     vm.legacy_frames = opts.legacy_frames;
+    /* 游戏外壳默认按 exe 的 global 零初始化语义：没写过的 global 读出来是
+     * null（type 0）。--legacy-frames 切回 Python 参考口径时保持 int 0，
+     * 与 `bin/fvm.exe` 的冻结基线一致。实证：默认口径下窗口会多打一行
+     * `[0] 0`（模板第一次判"新行"时把未赋值的 g226 当 int 0）。 */
+    vm.null_unset = opts.null_unset || !opts.legacy_frames;
     vm.exe_polarity = opts.exe_polarity;
     if (opts.pctrace_path[0] != 0) {
         char pc_u8[PATH_CAP];

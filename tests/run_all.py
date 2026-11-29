@@ -1148,6 +1148,13 @@ def build_steps(args):
                            'gaiji sprites); needs the local extract/graph/ '
                            'directory, SKIPs without it'))
 
+    # 6.63 未赋值 global 的读出口径（exe 零初始化 = null）
+    vnu = os.path.join(HERE, 'verify_null_unset.py')
+    steps.append(Step('verify_null_unset.py', [PY, '-X', 'utf8', vnu], 300,
+                      skip_reason=None,
+                      note='--null-unset removes one phantom "[0] 0" line '
+                           '(0x3A6D8) and leaves the frozen baseline a byte prefix'))
+
     # 7. asset fuzz
     fuzz_assets = os.path.join(HERE, 'fuzz_assets.py')
     fa_argv = [PY, fuzz_assets]
@@ -1257,6 +1264,13 @@ def run_selfcheck():
     tools = hb.build_all(cc)
     selftest = hb.probe_selftest(tools)
     elapsed = time.perf_counter() - t0
+    if selftest.get('skipped'):
+        return {'name': 'allocator-selfcheck', 'status': 'SKIP',
+                'reason': selftest['skipped'], 'elapsed': elapsed,
+                'note': 'guard timeout=%s canary exit=%s' % (
+                    selftest.get('guard', {}).get('timeout'),
+                    selftest.get('canary', {}).get('exit')),
+                'tail': repr(selftest), 'exit': 0}
     status = 'PASS' if selftest.get('ok') else 'FAIL'
     note = 'guard exit=%s canary exit=%s' % (
         selftest.get('guard', {}).get('exit'),

@@ -703,6 +703,18 @@ static void fvp_binop(FvpVM *vm, FvpThread *t, uint8_t op)
                 (unsigned)b.type, (long long)b.i, (unsigned)r.type,
                 (long long)r.i);
     }
+    /* 诊断（FVP_DBG_TEXT2=1）：正文模板 0x3A11F 里所有比较 + 跳转的实况。
+     * 用来把「」/幽灵行算在哪个判据上钉死，而不是靠读反汇编猜。
+     * 见 docs/text-template.md §7。 */
+    if (getenv("FVP_DBG_TEXT2") != NULL &&
+        t->pc >= 0x3A1A0u && t->pc <= 0x3A2C0u) {
+        fprintf(stderr,
+                "T2 op=0x%02x pc=0x%x a=t%u(%lld) b=t%u(%lld) r=t%u(%lld) sp=%d\n",
+                (unsigned)op, (unsigned)t->pc,
+                (unsigned)a.type, (long long)a.i,
+                (unsigned)b.type, (long long)b.i,
+                (unsigned)r.type, (long long)r.i, (int)t->sp);
+    }
     fvp_thread_push(t, r);
 }
 
@@ -910,6 +922,12 @@ static void fvp_step(FvpVM *vm, FvpThread *t)
             fprintf(stderr, "jmpcond@0x%x c.type=%u c.i=%lld cond=%d\n",
                     (unsigned)t->pc, (unsigned)c.type, (long long)c.i, cond);
         }
+        if (getenv("FVP_DBG_TEXT2") != NULL &&
+            t->pc >= 0x3A1A0u && t->pc <= 0x3A2C0u) {
+            fprintf(stderr, "T2 jmpcond pc=0x%x c=t%u(%lld) cond=%d target=0x%x\n",
+                    (unsigned)t->pc, (unsigned)c.type, (long long)c.i, cond,
+                    (unsigned)ins->u);
+        }
         if (cond) {
             t->pc = ins->u;
         } else {
@@ -962,7 +980,7 @@ static void fvp_step(FvpVM *vm, FvpThread *t)
         if (ins->w < FVP_GLOBAL_COUNT) {
             /* 忠实模式（bool_type）：未赋值过的 global 在原版里读出来是 null
              * （Variant type 0），不是 int 0 —— 见 docs/roadmap.md 第二步。 */
-            if (vm->bool_type && !vm->globals_set[ins->w]) {
+            if ((vm->bool_type || vm->null_unset) && !vm->globals_set[ins->w]) {
                 fvp_thread_push(t, fvp_make_null());
             } else {
                 fvp_thread_push(t, vm->globals[ins->w]);
