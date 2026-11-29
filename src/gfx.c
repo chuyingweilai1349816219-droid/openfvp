@@ -3210,6 +3210,11 @@ void gfx_render(Gfx *g)
         return;
     }
     clear_canvas(g);
+    if (getenv("FVP_DBG_RENDER") != NULL) {
+        fprintf(stderr, "render: bg=%08X px0=%d,%d,%d,%d\n",
+                (unsigned)g->bg, (int)g->canvas[0], (int)g->canvas[1],
+                (int)g->canvas[2], (int)g->canvas[3]);
+    }
     g->ndraw = 0;
     g->stats.sprites = 0;
     g->stats.texts = 0;
@@ -3235,6 +3240,15 @@ void gfx_render(Gfx *g)
         free(seen);
     }
     draw_text_all(g);
+    if (getenv("FVP_DBG_RENDER") != NULL) {
+        fprintf(stderr,
+                "render done: ndraw=%d sprites=%lu texts=%lu textprims=%lu "
+                "px0=%d,%d,%d,%d\n",
+                g->ndraw, (unsigned long)g->stats.sprites,
+                (unsigned long)g->stats.texts,
+                (unsigned long)g->stats.text_prims, (int)g->canvas[0],
+                (int)g->canvas[1], (int)g->canvas[2], (int)g->canvas[3]);
+    }
 }
 
 int gfx_draw_count(const Gfx *g)
