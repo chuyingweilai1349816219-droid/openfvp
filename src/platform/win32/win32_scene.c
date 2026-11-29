@@ -66,6 +66,7 @@ int fvp_scene_load(Gfx *gfx, const wchar_t *path)
     if (gfx == NULL || path == NULL) {
         return 0;
     }
+    gfx_set_scene_strict(gfx, 1);
     r.fp = _wfopen(path, L"rb");
     r.bad = 0;
     if (r.fp == NULL) {

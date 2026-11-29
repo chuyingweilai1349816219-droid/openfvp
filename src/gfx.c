@@ -562,6 +562,8 @@ struct Gfx {
      *      （见 ref/exe-prim-group.json）。
      * 关掉时保持旧的版式（居中 + 父链求和），冻结像素基线走这条。 */
     int exe_leaf;
+    /* 场景回放专用：兜底只画"不在根链上"的孤儿精灵（冻结基线走旧规则） */
+    int scene_strict;
     int typewriter_on; /* 逐字显示总开关（外壳 --typewriter，默认关） */
     /* 诊断开关：1 = PrimHit 一律答"命中"。给
      * headless 用：它没有真光标，PrimHit 永远 0 会让脚本卡在
@@ -3205,6 +3207,22 @@ void gfx_set_background(Gfx *g, int r, int gr, int b, int a)
             ((uint32_t)(b & 255) << 16) | ((uint32_t)(a & 255) << 24);
 }
 
+/* 图元是否挂在根组 0 的父链上（用于 gfx_render 的"孤儿精灵"兜底判定）。 */
+static int prim_in_root_chain(const Gfx *g, int id)
+{
+    int p;
+    int guard = 0;
+
+    if (g == NULL || id <= 0 || id >= GFX_PRIM_MAX) {
+        return 0;
+    }
+    p = g->prim[id].parent;
+    while (p > 0 && p < GFX_PRIM_MAX && guard++ < 64) {
+        p = g->prim[p].parent;
+    }
+    return p == 0;
+}
+
 void gfx_render(Gfx *g)
 {
     unsigned char *seen;
@@ -3238,6 +3256,13 @@ void gfx_render(Gfx *g)
         for (i = 1; i < GFX_PRIM_MAX; i++) {
             GfxPrim *p = &g->prim[i];
             if (seen[i] || p->type != 4 || !p->draw || p->alpha == 0) {
+                continue;
+            }
+            /* 兜底只服务"根本不在任何组里"的精灵。挂在根链上的图元没被
+             * mark_tree 标到，只可能是祖先 draw==0 被整棵跳过 —— 原版不会画，
+             * 这里也不能补画（否则 --scene 回放会把隐藏子树里的全屏底图
+             * 画到最上层，整帧变白；见 CHANGELOG 一百五十七续）。 */
+            if (g->scene_strict && prim_in_root_chain(g, i)) {
                 continue;
             }
             render_sprite(g, p, &xf);
@@ -3565,6 +3590,13 @@ void gfx_set_exe_leaf(Gfx *g, int on)
 int gfx_exe_leaf(const Gfx *g)
 {
     return (g != NULL) ? g->exe_leaf : 0;
+}
+
+void gfx_set_scene_strict(Gfx *g, int on)
+{
+    if (g != NULL) {
+        g->scene_strict = on ? 1 : 0;
+    }
 }
 
 void gfx_motion_advance(Gfx *g, int dt_ms)

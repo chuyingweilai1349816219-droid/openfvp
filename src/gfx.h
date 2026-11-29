@@ -272,6 +272,8 @@ int gfx_motion_enabled(const Gfx *g);
  *   叶子不叠加自身 x/y、超尺寸图不居中、父图元转组时 x/y 归零。
  * 默认关（冻结像素基线走旧版式）；窗口在非 `--legacy-frames` 时打开。 */
 void gfx_set_exe_leaf(Gfx *g, int on);
+/* 场景回放专用：孤儿精灵兜底改为"只画不在根链上的"（默认关，冻结基线不变） */
+void gfx_set_scene_strict(Gfx *g, int on);
 int gfx_exe_leaf(const Gfx *g);
 /* 推进 dt_ms；启用时把每条活跃补间的当前值写回图元字段。 */
 void gfx_motion_advance(Gfx *g, int dt_ms);
