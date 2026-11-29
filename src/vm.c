@@ -612,14 +612,30 @@ static void fvp_binop(FvpVM *vm, FvpThread *t, uint8_t op)
         if (vm->bool_type || vm->cmp_matrix) {
             r = fvp_make_bool(vm, fvp_pair_eq_faithful(&a, &b));
         } else {
-            r = fvp_make_bool(vm, fvp_value_eq(&a, &b));
+            /* 窄规则（2026-11-27 第 330 轮）：只有一个操作数是 null（原版 type 0）
+             * 时一定**不等**。依据是 eq 表 C（0x481518）：(0,0) 是"恒返回 1"的
+             * 谓词，而 (0,1)..(0,6) 与 (1,0)..(6,0) 全部未覆盖 → 落默认 helper
+             * 0x444F50 = 恒 0 = 假。
+             *
+             * 为什么只加这一条、不开整个矩阵：正文模板 `0x3A22B` 用
+             * `pushstack 254`（arg4 = pushfalse = null）与 int 0 比较，
+             * 宽松的数值比较会判等 → 每行多追加一个「」」。整张矩阵一开
+             * （--cmp-matrix）会连带改变别的循环（900k 行数 195→146，组合更差），
+             * 所以这里只按表 C 把 null 这一行/列补对。 */
+            int an = a.type == (uint8_t)FVP_NULL;
+            int bn = b.type == (uint8_t)FVP_NULL;
+
+            r = fvp_make_bool(vm, (an != bn) ? 0 : fvp_value_eq(&a, &b));
         }
         break;
     case 0x23:
         if (vm->bool_type || vm->cmp_matrix) {
             r = fvp_make_bool(vm, !fvp_pair_eq_faithful(&a, &b));
         } else {
-            r = fvp_make_bool(vm, !fvp_value_eq(&a, &b));
+            int an = a.type == (uint8_t)FVP_NULL;
+            int bn = b.type == (uint8_t)FVP_NULL;
+
+            r = fvp_make_bool(vm, (an != bn) ? 1 : !fvp_value_eq(&a, &b));
         }
         break;
     case 0x24:
@@ -648,14 +664,29 @@ static void fvp_binop(FvpVM *vm, FvpThread *t, uint8_t op)
                 v = ok ? (c <= 0) : 1;
             }
         } else if (ok) {
+            /* 2026-11-27 第 330 轮：exe 的 0x25 = 表 A + `sete` → `!(a<b)` =
+             * **a>=b**；0x27 = 表 B + `sete` → `!(a>b)` = **a<=b**。
+             * 旧默认把这两条写反（0x25 当 le、0x27 当 ge）—— 那是 Python 参考
+             * 实现的口径，`--bool-type` 分支里早就按 exe 写对了。
+             *
+             * 实证：标题菜单的 album 判据 `pushglobal 3; pushint8 1; le;
+             * jmpcond → 加载 title_album*`（0x587BB..0x587CB）；g3 = 0（体验版
+             * 开关恒 0）。exe 口径下 `0 >= 1` 为假 → 跳转 → **加载 Album**；
+             * 旧极性算 `0 <= 1` 为真 → 不跳 → Album 整组没纹理（"只有 4 项"）。
+             *
+             * 但旧极性同时撑着参考实现的整条控制流：直接全局翻会让 fvm 的
+             * 900k 输出变成 **0 行**（实测）。所以按双口径分叉：exe 口径
+             * （窗口 / --exe-frames）用 exe 极性，回归口径保持 Python 参考的极性。 */
+            int exe_polarity = vm->exe_polarity;
+
             if (op == 0x24) {
                 v = c > 0;
             } else if (op == 0x25) {
-                v = c <= 0;
+                v = exe_polarity ? (c >= 0) : (c <= 0);
             } else if (op == 0x26) {
                 v = c < 0;
             } else {
-                v = c >= 0;
+                v = exe_polarity ? (c <= 0) : (c >= 0);
             }
         }
         r = fvp_make_bool(vm, v);
@@ -665,7 +696,7 @@ static void fvp_binop(FvpVM *vm, FvpThread *t, uint8_t op)
         break;
     }
     if (getenv("FVP_DBG_EQALL") != NULL &&
-        (t->pc == 0x37C60u || t->pc == 0x592E7u)) {
+        (t->pc == 0x37C60u || t->pc == 0x592E7u || t->pc == 0x3A29Cu)) {
         fprintf(stderr,
                 "eq@0x%x a.type=%u a.i=%lld b.type=%u b.i=%lld r.type=%u r.i=%lld\n",
                 (unsigned)t->pc, (unsigned)a.type, (long long)a.i,
@@ -982,6 +1013,25 @@ static void fvp_step(FvpVM *vm, FvpThread *t)
                 fprintf(stderr, " str=\"%.40s\"", v->str->data);
             } else {
                 fprintf(stderr, " i=%lld", (long long)v->i);
+            }
+            if (getenv("FVP_DBG_ARGS") != NULL && f != NULL) {
+                int32_t q;
+
+                fprintf(stderr, " | args:");
+                for (q = f->sbase - 6; q < f->sbase; ++q) {
+                    if (q < 0 || q >= t->sp) {
+                        fprintf(stderr, " [%d]=oob", (int)q);
+                        continue;
+                    }
+                    fprintf(stderr, " [%d]=t%u", (int)q,
+                            (unsigned)t->stack[q].type);
+                    if (t->stack[q].type == (uint8_t)FVP_STR &&
+                        t->stack[q].str != NULL) {
+                        fprintf(stderr, "(\"%.12s\")", t->stack[q].str->data);
+                    } else {
+                        fprintf(stderr, "(%lld)", (long long)t->stack[q].i);
+                    }
+                }
             }
             fputc('\n', stderr);
         }

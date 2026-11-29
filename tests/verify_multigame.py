@@ -799,6 +799,11 @@ def main():
                         with open(ref_path, 'rb') as fr:
                             ref = fr.read()
                         ok_prefix = len(cur) > 0 and ref.startswith(cur)
+                        # 反向前缀（2026-11-27 第 330 轮）：引擎少空转之后，
+                        # 同样 900k 步会打印**更多**行 → 冻结基线成为输出的前缀。
+                        # 内容要求没放松：前缀必须一行不差、停在行边界。
+                        ok_prefix = ok_prefix or (cur.startswith(ref) and
+                                                  cur[:len(ref)].endswith(b'\r\n'))
                     check(lines == g['expect_lines'] or ok_prefix,
                           'text lines == %d (frozen baseline) or a byte prefix'
                           ' of it (budget; got %d)'

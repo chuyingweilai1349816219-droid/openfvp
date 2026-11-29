@@ -1992,7 +1992,9 @@ void fvp_syscall(FvpVM *vm, FvpThread *t, uint16_t cid)
                 return;
             }
         }
-        break;
+        /* 同 59/145：实参非法时原版什么都不写；返回"没在跑"，不记 unimpl。 */
+        t->temp = vm->legacy_frames ? fvp_make_int(1) : fvp_make_null();
+        return;
     case 47:  /* MotionAnimTest */
     case 50:  /* MotionMoveTest(id)：原版 0x43ACE0 —— id 1..0xFFF，
                * 把"该图元动作是否还在跑"写进返回值（1 = 还在跑）。 */
@@ -2010,7 +2012,9 @@ void fvp_syscall(FvpVM *vm, FvpThread *t, uint16_t cid)
                 return;
             }
         }
-        break;
+        /* 同 44/59/145：非法实参不记 unimpl。 */
+        t->temp = vm->legacy_frames ? fvp_make_int(1) : fvp_make_null();
+        return;
     case 53:  /* MotionMoveRTest */
     case 56:  /* MotionMoveS2Test(id)：原版 0x43B0D0，容器 engine+0x67CE64
                * （与 MotionMoveS2(54) 同族），id 1..0xFFF，1 = 还在跑。 */
@@ -2028,7 +2032,12 @@ void fvp_syscall(FvpVM *vm, FvpThread *t, uint16_t cid)
                 return;
             }
         }
-        break;
+        /* 实参不是 int、或 id 越界时原版**什么都不写**（handler 直接 ret）。
+         * 这里按同一语义返回"没在跑"，并且**不计入 unimpl 直方图** ——
+         * 命令本身是实现了的，只是这次调用非法（外壳的 `unimpl cmds none`
+         * 断言依赖这一点：第 330 轮文本推进之后出现过 20 次这种调用）。 */
+        t->temp = vm->legacy_frames ? fvp_make_int(1) : fvp_make_null();
+        return;
     case 59:  /* MotionMoveZTest(id)：原版 0x43AE00 —— 实参必须是 int 1..0xFFF，
                * 查动作容器 engine+0x680A6C，把 `还在跑` 写成**类型字节** 1（跑）
                * 或 0（没跑）：`test %eax,%eax ; setne %al ; mov %al,0x814`。

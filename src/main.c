@@ -558,6 +558,7 @@ int main(int argc, char **argv)
     int faithful_ops = 0;
     int cmp_matrix = 0;
     int legacy_frames = 1; /* 回归跑分口径：复现 ref/fvm_ref.py（见 --exe-frames） */
+    int exe_polarity = 0;  /* --exe-cmp：0x25/0x27 按 exe 极性（见 src/vm.h） */
     int threads = 1; /* 1/0 = 开/关协程槽；-1 表示命令行显式 --no-threads */
     int crlf = 1;
     int i;
@@ -631,6 +632,10 @@ int main(int argc, char **argv)
                 return 2;
             }
             pctrace_path = argv[++i];
+        } else if (strcmp(a, "--exe-cmp") == 0) {
+            /* 0x25/0x27 按 exe 的 `!(a<b)` / `!(a>b)` 极性（默认沿用 Python
+             * 参考实现的 le/ge）。见 src/vm.h 的 exe_polarity。 */
+            exe_polarity = 1;
         } else if (strcmp(a, "--exe-frames") == 0) {
             /* 帧/栈模型按 exe 字节（`0x44473D`：sp = 标记槽 - A，不减 B）。
              * fvm 默认走 Python 参考实现的口径（legacy_frames=1）以保住
@@ -740,6 +745,7 @@ int main(int argc, char **argv)
     vm.faithful_ops = faithful_ops;
     vm.cmp_matrix = cmp_matrix;
     vm.legacy_frames = legacy_frames;
+    vm.exe_polarity = exe_polarity;
     vm.threads_on = (threads < 0) ? 0 : threads;
     if (save_history_path != NULL &&
         !fvp_seed_history(save_history_path, &vm, enc)) {

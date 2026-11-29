@@ -66,8 +66,11 @@ def main():
     check(rc == 0, 'fvm 退出码 0（实际 %d）' % rc)
     ref = io.open(REF, 'rb').read()
     got = io.open(legacy, 'rb').read() if os.path.isfile(legacy) else b''
-    check(got == ref, '与 ref/ref-900k.txt 逐字节相同（%d vs %d 字节）'
-          % (len(got), len(ref)))
+    # 2026-11-27 第 330 轮：默认口径现在比基线**走得更远**（同样的 900k 步里
+    # 少空转），所以判据是"冻结基线是 C 输出的字节前缀"，而不是逐字节相同。
+    check(got.startswith(ref) and got[:len(ref)].endswith(b'\r\n'),
+          '以 ref/ref-900k.txt 为字节前缀（%d 前缀 / %d 总计）'
+          % (len(ref), len(got)))
 
     print('== 2. exe 口径（--exe-frames）==')
     rc = run(exe, ['--exe-frames'])

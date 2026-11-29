@@ -400,7 +400,12 @@ static void test_bool_type_jmpcond(void)
         remove(path);
     }
 
-    /* eq(int 0, null)：默认模型 = 真（int 1），忠实模型 = 假（FVP_NULL） */
+    /* eq(int 0, null)：**两种语义现在都判假**。
+     *
+     * 第 330 轮起默认模型也补上了 eq 表 C 的 null 行/列：表 C 里 (0,0) 是
+     * "恒返回 1"的谓词，而 (0,1)..(0,6) 与 (1,0)..(6,0) 全部未覆盖 → 落默认
+     * helper 0x444F50 = 恒 0 = 假。以前默认模型把 null 当数值 0 比，`eq(0,null)`
+     * 因此为真，正文模板 `0x3A22B` 的模式位判据就多追加一个「」」。 */
     {
         const char *p2 = "bin/_nullvalue_eqintnull.hcb";
         FvpValue top_off = fvp_make_int(-1);
@@ -419,8 +424,8 @@ static void test_bool_type_jmpcond(void)
         if (vm.cur != NULL && vm.cur->sp == 1) {
             top_off = vm.cur->stack[0];
         }
-        CHECK(fvp_value_truth(&top_off) == 1,
-              "numeric eq(0, null) is true (type=%u)",
+        CHECK(fvp_value_truth(&top_off) == 0,
+              "numeric eq(0, null) is false (type=%u)",
               (unsigned)top_off.type);
         fvp_vm_free(&vm);
 

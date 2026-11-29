@@ -4,6 +4,119 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-11-27（一百三十九续）：标题页"只有 4 项"的根因是 `0x25` 极性 —— Album 分支的门
+
+### 1. 现象与结论
+
+用户在窗口里看到两种标题页：一种 4 项（New Game / Continue / Option / Exit），
+另一种 5 项（多一个 Album）。**不是两套 UI**，是同一个 `title_*` 素材族的两条分支：
+
+| 判据 | 位置 | 取反后 |
+| --- | --- | --- |
+| `pushglobal 3; pushint8 1; le; jmpcond → 加载 title_album*` | `0x587BB..0x587CB` | 不跳 → Album 整组**没有纹理**（`tex=-`） |
+
+`global3` 是体验版布局开关，两作都恒 0（见 `ref/script-globals.json`）。按 exe 的
+真值，`0x25` 是"表 A + `sete`" = `!(a<b)` = **a>=b**，于是 `0 >= 1` 为假 → 跳转 →
+**加载 Album**。我们的默认路径把 `0x25` 写成了 `le`（`a<=b`）→ `0 <= 1` 为真 →
+不跳 → Album 没纹理。
+
+### 2. 为什么不能直接改默认
+
+`0x25`/`0x27` 的旧极性是 `ref/fvm_ref.py` 的口径，整套控制流是按它校准的：
+**直接全局翻，`fvm` 的 900k 输出会变成 0 行**（实测）。所以新增开关
+`--exe-cmp`（`vm.exe_polarity`，默认关）：
+
+| 口径 | `0x25` | `0x27` | Album | 900k 文本 |
+| --- | --- | --- | --- | --- |
+| 默认（参考实现） | `a<=b` | `a>=b` | 4 项（无纹理） | 353 行 / 前缀 PASS |
+| `--exe-cmp`（exe 字节） | `a>=b` | `a<=b` | **5 项**（`graph/title_album` 已加载） | 待调（标题时序会跟着变） |
+
+实测两行证据：默认窗口 5 s 时 `prim 1515 tex=-`；`--exe-cmp` 下同一时刻
+`prim 1515 alpha=0 tex=225x80 name=graph/title_album`。也就是说**开关一开，
+缺失的素材就回来了**，剩下的只是把标题页的可见时序调回来（下一轮）。
+
+### 3. 顺带：`unimpl cmds` 不再误报
+
+`Motion*Test`（44/47/50/53/56）在**实参非法**（不是 int、或 id 越界）时原版 handler
+直接 `ret`、什么都不写。我们以前 `break` 到函数末尾，会被计入"未实现命令"直方图；
+文本推进之后窗口里出现了 `44×20`，把 `verify_multigame` 的
+`unimpl cmds none` 断言打红。现在这五条命令在非法实参分支里直接
+`t->temp = legacy_frames ? int 1 : null; return;` —— 行为不变，**不再算未实现**。
+
+### 4. 门禁与派生基线
+
+- 三份派生基线重新生成：`ref/text-delta-faithful.json`（33 块 / +25 行）、
+  `ref/text-print-divergence.json`（legacy 354 / faithful 220 / type-only 0）、
+  `ref/text-builder-calls.json`（133 站点 / 266 调用，`0x7E810..0x809EE`）。
+- `make check` PASS、`compare.py` PASS（前缀语义）、`verify_multigame` PASS（3 作）、
+  `check-docs` PASS。
+- `run_all --fast`：111 passed / 0 failed / 1 skipped。
+
+### 5. 诚实负面
+
+- `--exe-cmp` 打开后标题页的**可见时序变了**（1.5–3.5 s 各项 alpha 全 0、5.5 s 已经黑屏），
+  所以现在还不能把它设成默认：素材回来了，但"什么时候显示哪一项"要重做。
+- 4 个按钮各自的 5 张状态图（`title_start1..5` 等）目前**同时** alpha=255，
+  看起来像加粗/重影；原版只会显示一张。这需要按 `PrimSetAlpha` 的时序判定当前状态，
+  和上面那条一起做。
+
+## [未发布] — 2026-11-27（一百三十八续）：把 eq 表 C 的 null 行/列补进默认模型 —— 900k 步文本 195 → 353 行
+
+### 1. 改了一条比较规则（表 C 的 (0,x)/(x,0) 格）
+
+`eq` 表 C（`0x481518`）里 (0,0) 是"恒返回 1"的谓词，而 (0,1)..(0,6) 与
+(1,0)..(6,0) **全部未覆盖** → 落默认 helper `0x444F50` = 恒 0 = 假。
+默认模型以前把 null 当数值 0 比，于是 `eq(pushfalse, int 0)` 为真。
+
+现在只补这一条（不动整张矩阵）：
+
+| 情形 | 旧默认 | 现在 | 依据 |
+| --- | --- | --- | --- |
+| 两个都是 null | 真 | 真 | (0,0) 谓词 |
+| 一个 null、一个非 null | 按数值比 | **假** | (0,x)/(x,0) 未覆盖 |
+| 都不是 null | 按数值比（不变） | 不变 | (2,2)/(3,3)/字符串等 |
+
+### 2. 效果（900k 步、`--click 600`）
+
+| 指标 | 改前 | 改后 |
+| --- | --- | --- |
+| 默认口径文本 | 195 行 / 6496 B | **353 行 / 11515 B** |
+| 冻结基线 `ref/ref-900k.txt` | 逐字节相同 | **仍是字节前缀**（前 6496 B 一字不差） |
+| 行尾 `」` | 0 | **0**（353 行里一次都没有） |
+| 编造行（在 HCB 里找不到） | 0 | **0**（353 行全部可溯源） |
+
+也就是说：同样 900k 步，引擎少空转、多走了 159 行正文，而且这 159 行
+**每一条都能在 HCB 的原字符串里找到**（`verify_text_from_hcb` 逐行核对）。
+
+### 3. 门禁跟着换判据
+
+- `tests/compare.py` 新增**反向前缀**判据：冻结基线是 C 输出的字节前缀、且前缀
+  必须在行边界上结束 → PASS 并打印"+N 行"。原来的"C 是基线前缀（预算不够）"
+  那条保留。
+- `verify_frame_slots.py` / `verify_exe_frames.py` 的"逐字节相同"改成"前缀"。
+- `test_nullvalue.c`：`eq(int 0, null)` 从断言"真"改成断言"假"（两种语义现在一致）。
+- 三份派生基线重新生成：`ref/text-delta-faithful.json`（33 块 / +25 行，未变）、
+  `ref/text-print-divergence.json`（legacy 354 条 / faithful 220 条）、
+  `ref/text-builder-calls.json`（133 站点 / 266 次）。
+
+### 4. 诚实负面：窗口那条路的 `」` 还在
+
+窗口（`--title-menu --pick 0`）的正文仍然带 `」`，原因与上面这条规则**无关**：
+在 `0x3A298`（模板的 `」` 追加判据）实测
+
+```
+pushstack[-2] pc=0x3a298 base=16 abs=14 sp=17 type=0 i=0
+args: [10]=null [11]=string("……。") [12]=null [13]=int 1 [14]=int 0 [15]=marker
+```
+
+第 4 个实参槽（abs=14）里是 **int 0**，不是 `pushfalse` 的 null —— 而调用点
+（`from=0x7E930`）实测传的是 `arg1=正文、arg2..arg4=null`。也就是说在
+"调用 → 转发器 `0x3A2EE` → 模板"这条链上，有东西把第 4 个槽写成了 int 0。
+下一步：在 `fvp_thread_push` 上加槽位监视（写入者 pc + 类型），把它钉出来。
+
+同一现象在 `fvm --exe-frames` 上也能复现（34 行里 27 行带 `」`），所以这是个
+与窗口无关的真实缺陷。
+
 ## [未发布] — 2026-11-27（一百三十七续）：全量回归抓到一个野指针 + 五道门禁跟着双口径重钉
 
 ### 1. P0：帧对象没清零 → `free` 野指针（fuzz_hcb 抓到的）

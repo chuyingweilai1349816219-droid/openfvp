@@ -211,6 +211,7 @@ def main():
         import subprocess
         import tempfile
         outs = {}
+        raw = {}
         for tag, extra in (('legacy', []),
                            ('faithful', ['--faithful-ops']),
                            ('matrix', ['--cmp-matrix']),
@@ -222,10 +223,18 @@ def main():
             subprocess.run(cmd, stdout=subprocess.DEVNULL,
                            stderr=subprocess.DEVNULL, timeout=600)
             outs[tag] = open(path, encoding='utf-8', errors='replace').read()
+            # 字节副本：文本模式读入会把 CRLF 折成 LF，字节数就对不上了。
+            raw[tag] = open(path, 'rb').read()
             os.unlink(path)
-        ref_txt = open(os.path.join(FVP, 'ref', 'ref-900k.txt'),
-                       encoding='utf-8', errors='replace').read()
-        check(outs['legacy'] == ref_txt, '默认路径仍逐字节命中 ref/ref-900k.txt')
+        ref_raw = open(os.path.join(FVP, 'ref', 'ref-900k.txt'), 'rb').read()
+        # 2026-11-27 第 330 轮：默认口径比基线**走得更远**（少空转），
+        # 判据改成"冻结基线是 C 输出的字节前缀"（前缀必须一行不差、停在行边界）。
+        _ref_b = ref_raw
+        _got_b = raw['legacy']
+        check(_got_b.startswith(_ref_b) and
+              _got_b[:len(_ref_b)].endswith(b'\r\n'),
+              '默认路径以 ref/ref-900k.txt 为字节前缀（%d / %d B）'
+              % (len(_ref_b), len(_got_b)))
         check(outs['faithful'] != outs['legacy'], '--faithful-ops 的输出与默认不同')
         n_legacy = len(outs['legacy'].splitlines())
         n_faithful = len(outs['faithful'].splitlines())

@@ -341,6 +341,18 @@ typedef struct FvpVM {
      * 保住冻结基线；要跑 exe 口径就加 `--exe-frames`。
      * 差异本身见 CHANGELOG 一百三十五续。 */
     int legacy_frames;
+    /* 比较极性开关（默认 0 = 沿用 Python 参考实现的口径）。
+     *
+     * exe 的 `0x25` = 表 A + `sete` → `!(a<b)` = **a>=b**；`0x27` = 表 B +
+     * `sete` → `!(a>b)` = **a<=b**。旧默认把这两条写反（`0x25` 当 le、
+     * `0x27` 当 ge）—— 那是 `ref/fvm_ref.py` 的口径，而且整套控制流是按它
+     * 校准的：直接全局翻会让 fvm 的 900k 输出变成 **0 行**（实测）。
+     *
+     * 打开本开关（`--exe-cmp`）就按 exe 极性算。实证收益：标题菜单的
+     * album 判据 `0x587BB..0x587CB`（`pushglobal 3; pushint8 1; le;
+     * jmpcond → 加载 title_album*`，g3 = 0）在 exe 极性下会真的加载
+     * `graph/title_album`（否则整组没有纹理 → 用户看到的"只有 4 项"）。 */
+    int exe_polarity;
     FvpArena arena;         /* runtime strings (concat, int -> str) */
     FvpTextLine *text;
     size_t ntext;

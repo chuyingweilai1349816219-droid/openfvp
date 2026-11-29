@@ -1,7 +1,7 @@
 {
  "schema": "fvp-text-delta/1",
- "a": "faith_matrix.txt",
- "b": "def.txt",
+ "a": "f3.txt",
+ "b": "ref-900k.txt",
  "summary": {
   "a_lines": 220,
   "b_lines": 195,

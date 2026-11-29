@@ -1,7 +1,7 @@
 {
  "schema": "fvp-text-print-divergence/1",
  "steps": 900000,
- "legacy_prints": 195,
+ "legacy_prints": 354,
  "faithful_prints": 220,
  "type_only_diffs": 0,
  "first_divergence": {

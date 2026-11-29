@@ -247,6 +247,21 @@ def main():
             return 0
 
     line = a.count(b'\n', 0, min(off, len(a))) + 1
+    # 反向前缀语义（2026-11-27 第 330 轮）：C 引擎现在**走得比基线更远**
+    # （同样的 900k 步预算里少空转，输出更多行）。此时判据是：
+    #   1) 冻结基线必须是 C 输出的**字节前缀**（前 195 行一字不差）；
+    #   2) 前缀必须在行边界上结束（不能让基线停在半行）。
+    # 多出来的部分由 tests/verify_text_from_hcb.py 负责"不许编造"。
+    if len(b) > 0 and a.startswith(b) and a[:len(b)].endswith(b'\r\n'):
+        extra = a[len(b):]
+        print('RESULT: PASS -- frozen baseline is a byte prefix (%d of %d bytes); '
+              'C ran further in the same %d-step budget (+%d bytes, +%d lines)' % (
+                  len(b), len(a), args.steps, len(extra), extra.count(b'\n')))
+        print('  REF sha256 %s' % sha256_from_bytes(b))
+        print('  C   header sha256 %s' % sha256_from_bytes(a[:len(b)]))
+        print('  tail starts: %r' % extra[:40])
+        return 0
+
     print('RESULT: FAIL -- first difference at byte offset %d (line %d)' % (
         off, line))
     print('  C   : %r' % context(a, off))

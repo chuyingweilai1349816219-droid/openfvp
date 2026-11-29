@@ -115,8 +115,15 @@ def main():
 
     print('== 1. 默认模式：文本输出 == 冻结基线 ==')
     sha, n, out = text_sha()
-    check(sha in (FROZEN_SHA, PREFIX_SHA),
-          '默认模式 sha256 == 冻结基线（实际 %s, %d B）' % (sha, n))
+    # 2026-11-27 第 330 轮：默认口径现在比基线**走得更远**（少空转），
+    # 判据改成"冻结基线是 C 输出的字节前缀"（前 195 行一字不差）。
+    ref_bytes = open(REF, 'rb').read()
+    got_path = os.path.join(OUT, 'frame-slots-text.txt')
+    got = open(got_path, 'rb').read() if os.path.isfile(got_path) else b''
+    check(got.startswith(ref_bytes) and got[:len(ref_bytes)].endswith(b'\r\n'),
+          '默认模式以冻结基线为字节前缀（%d 前缀 / %d 总计）'
+          % (len(ref_bytes), len(got)))
+    print('     C 输出 %d B（基线 %d B），sha256 %s' % (len(got), len(ref_bytes), sha))
 
     print('== 2. 正文窗口图元 551：不允许再出现 (1,1) ==')
     xy, out = body_prim()
