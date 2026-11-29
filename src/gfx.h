@@ -268,6 +268,11 @@ int gfx_motion_add(Gfx *g, int prim_id, int kind, int from_x, int from_y,
                    int to_x, int to_y, int dur_ms, int mode);
 void gfx_motion_set_enabled(Gfx *g, int on);
 int gfx_motion_enabled(const Gfx *g);
+/* exe 落点语义（见 src/gfx.c 里 Gfx.exe_leaf 的注释）：
+ *   叶子不叠加自身 x/y、超尺寸图不居中、父图元转组时 x/y 归零。
+ * 默认关（冻结像素基线走旧版式）；窗口在非 `--legacy-frames` 时打开。 */
+void gfx_set_exe_leaf(Gfx *g, int on);
+int gfx_exe_leaf(const Gfx *g);
 /* 推进 dt_ms；启用时把每条活跃补间的当前值写回图元字段。 */
 void gfx_motion_advance(Gfx *g, int dt_ms);
 int gfx_motion_active(const Gfx *g);

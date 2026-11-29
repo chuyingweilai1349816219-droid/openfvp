@@ -554,6 +554,14 @@ struct Gfx {
     unsigned long tex_evictions; /* 因上限被淘汰的图像数 */
     FvpMotion motion; /* 动画补间表；motion_on = 0 时只走时间轴、不动图元 */
     int motion_on;
+    /* exe 落点语义（窗口默认开，`--legacy-frames` 关）：
+     *   1) 叶子图元不叠加自身 x/y —— 0x42AE40 的 dest 就是调用方给的 (x,y)
+     *      （见 ref/exe-sprite-blit.json，函数体只做裁剪）；
+     *   2) 超尺寸图**不居中**，1:1 画在 (x,y)；
+     *   3) 父图元被挂孩子、且当时不是 type 1 时，按 0x439BF0 把它的 x/y 归零
+     *      （见 ref/exe-prim-group.json）。
+     * 关掉时保持旧的版式（居中 + 父链求和），冻结像素基线走这条。 */
+    int exe_leaf;
     int typewriter_on; /* 逐字显示总开关（外壳 --typewriter，默认关） */
     /* 诊断开关：1 = PrimHit 一律答"命中"。给
      * headless 用：它没有真光标，PrimHit 永远 0 会让脚本卡在
@@ -722,6 +730,7 @@ Gfx *gfx_create(int w, int h, const GfxHost *host)
         g->tw[i].lay = gfx_layout_default(i);
     }
     g->group_xform = 1;
+    g->exe_leaf = 0;
     fvp_motion_init(&g->motion);
     if (host != NULL) {
         g->host = *host;
@@ -1968,8 +1977,15 @@ static void render_sprite(Gfx *g, GfxPrim *p, const GfxXf *xf)
     }
     scx *= xf->sx;
     scy *= xf->sy;
-    gax = xf->tx + (double)(s->tex->img.x + p->x);
-    gay = xf->ty + (double)(s->tex->img.y + p->y);
+    if (g->exe_leaf && p->parent >= 0) {
+        /* exe 落点：叶子不叠加自身 x/y —— 0x42AE40 的 dest 只用调用方给的
+         * (x,y)（见 ref/exe-sprite-blit.json）。父链的组偏移已经累加在 xf 里。 */
+        gax = xf->tx + (double)s->tex->img.x;
+        gay = xf->ty + (double)s->tex->img.y;
+    } else {
+        gax = xf->tx + (double)(s->tex->img.x + p->x);
+        gay = xf->ty + (double)(s->tex->img.y + p->y);
+    }
     angle_eff = (int)(p->angle + xf->angle * 10.0);
 
     if (ch > cw) {
@@ -1982,9 +1998,15 @@ static void render_sprite(Gfx *g, GfxPrim *p, const GfxXf *xf)
         mode = GFX_MODE_CHAR;
     } else if (cw > (int)((double)g->w * 1.15) ||
                ch > (int)((double)g->h * 1.15)) {
-        /* oversized scenery: centred, 1:1 */
-        x = py_floordiv(g->w - cw, 2) + (int)floor(gax);
-        y = py_floordiv(g->h - ch, 2) + (int)floor(gay);
+        /* oversized scenery: centred, 1:1（旧的拟合版式）。
+         * exe_leaf 时按 0x42AE40 直接 1:1 画在 (x,y)，不居中。 */
+        if (g->exe_leaf) {
+            x = (int)floor(gax);
+            y = (int)floor(gay);
+        } else {
+            x = py_floordiv(g->w - cw, 2) + (int)floor(gax);
+            y = py_floordiv(g->h - ch, 2) + (int)floor(gay);
+        }
         rw = cw;
         rh = ch;
         mode = GFX_MODE_BG;
@@ -3513,6 +3535,19 @@ int gfx_motion_enabled(const Gfx *g)
     return (g != NULL) ? g->motion_on : 0;
 }
 
+/* exe 落点语义开关（见 Gfx.exe_leaf 的注释）。外壳在 `--legacy-frames` 时关。 */
+void gfx_set_exe_leaf(Gfx *g, int on)
+{
+    if (g != NULL) {
+        g->exe_leaf = on ? 1 : 0;
+    }
+}
+
+int gfx_exe_leaf(const Gfx *g)
+{
+    return (g != NULL) ? g->exe_leaf : 0;
+}
+
 void gfx_motion_advance(Gfx *g, int dt_ms)
 {
     size_t i;
@@ -3657,7 +3692,16 @@ int gfx_prim_group_in(Gfx *g, int child, int parent)
     prim_detach(g, c);
     c->parent = parent;
     par = &g->prim[parent];
-    par->type = 1;
+    if (g->exe_leaf && par->type != 1) {
+        /* 0x439BF0(parent, 1)：图元第一次被当成组时，改 type，并把子表清空、
+         * x/y 归零（`0x439C39..0x439C5A`）。我们保留自己的 parent 字段，
+         * 只复现"归零"这一步的渲染效果。 */
+        par->type = 1;
+        par->x = 0;
+        par->y = 0;
+    } else {
+        par->type = 1;
+    }
     return prim_append_child(g, par, child);
 }
 

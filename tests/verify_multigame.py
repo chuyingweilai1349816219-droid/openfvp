@@ -642,7 +642,12 @@ def stage_opening(shell, games, check):
     check('opening: finished' in log, 'opening reports completion')
 
     # New Game 的白场过渡：淡到白 → 白场峰值启动脚本 → 淡出
-    moments = [(450, 'white peak'), (1600, 'script running')]
+    # 2026-11-29（第 349 轮）重钉：exe 落点语义打开后，`EF_e08`（全屏白色加算层）
+    # 真的画在 (0,0)，白场一直维持到约 1.9 s；1.6 s 抽帧量到的是「闪白本身」
+    # （mean 251），不是脚本。实测 2000/2500/3000/4000 ms 都已稳定在 mean 145
+    # （out/w16t2000.bmp … w16t4000.bmp），所以把第二点挪到 2600 ms，run 时长相应
+    # 放宽到 4 s。这条不是放宽判据：1600 ms 的 mean<220 本来依赖的是旧版的错位。
+    moments = [(450, 'white peak'), (2600, 'script running')]
     means = {}
     for ms, tag in moments:
         shot = os.path.join(OUT_DIR, 'mg-%s-start-%d.bmp' % (name, ms))
@@ -651,7 +656,7 @@ def stage_opening(shell, games, check):
             if os.path.isfile(p2):
                 os.remove(p2)
         rc, lg = run_shell_frame(shell, g['dir'],
-                                 os.path.basename(g['script']), 3, shot,
+                                 os.path.basename(g['script']), 4, shot,
                                  log_path,
                                  extra=['--title-menu', '--pick', '0',
                                         '--shot-at', str(ms)])
@@ -681,9 +686,9 @@ def stage_opening(shell, games, check):
                   % ('yes' if 'vm: started at pc=0x' in lg else 'no'))
             # 离开峰值：只要"明显不是纯白"即可（<220）。标题背景本身可能较亮，
             # 不能用"暗"当判据；脚本是否开始由上一行的日志断言负责。
-            check(means.get(1600, 999) < 220.0,
+            check(means.get(2600, 999) < 220.0,
                   'frame left the white peak and shows the script (mean %.0f)'
-                  % means.get(1600, -1))
+                  % means.get(2600, -1))
 
     print('')
 

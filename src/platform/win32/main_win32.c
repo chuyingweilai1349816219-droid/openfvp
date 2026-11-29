@@ -3726,6 +3726,9 @@ int WINAPI WinMain(HINSTANCE inst, HINSTANCE prev, LPSTR cmdline, int show)
     fvp_logf("gfx: attached to vm (syscall -> gfx bridge active)");
     /* 动画补间：默认关闭，--motion 才让 Motion* 真正改图元字段。 */
     gfx_motion_set_enabled(gfx, opts.motion);
+    /* exe 落点语义：叶子不叠加自身 x/y、超尺寸图不居中、转组时 x/y 归零。
+     * 窗口默认开（= exe），`--legacy-frames` 关掉以保持旧版式/参考帧。 */
+    gfx_set_exe_leaf(gfx, !opts.legacy_frames);
     fvp_logf("motion: %s",
              opts.motion ? "enabled (tweens modify prims)"
                          : "disabled (static prims, pixel baseline kept)");
