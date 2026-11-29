@@ -47,6 +47,9 @@ static void usage(FILE *f, const char *argv0)
     fprintf(f, "  --primhit-all     PrimHit always answers hit "
                "(diagnostic: push the script past the title menu)\n");
     fprintf(f, "  --click N         synthetic click every N steps\n");
+    fprintf(f, "  --exe-frames      single-stack frame model (exe 0x44473D: sp = marker - A)\n");
+    fprintf(f, "  --exe-cmp         0x25/0x27 use the exe polarity (see src/vm.h)\n");
+    fprintf(f, "  --null-unset      an unset global reads null (exe zero-initialised array)\n");
     fprintf(f, "  --text-fixed-layout  legacy text layout (synthetic box;\n");
     fprintf(f, "                    used by tests/verify_headless.py to exercise\n");
     fprintf(f, "                    the renderer without an asset host)\n");
@@ -193,6 +196,10 @@ int main(int argc, char **argv)
     int bool_type = 0; /* --bool-type：原版的“类型即真假”语义（默认关，影响冻结基线） */ /* --primhit-all：诊断用，PrimHit 一律命中 */
     int cmp_matrix = 0; /* --cmp-matrix：只换 0x22..0x27 的类型对矩阵 */
     int faithful_ops = 0; /* --faithful-ops：按 exe 字节执行 0x08/0x09 等（见 ref/exe-vm-ops.json） */
+    int exe_frames = 0;  /* --exe-frames：单一栈帧模型（exe 0x44473D） */
+    int exe_cmp = 0;     /* --exe-cmp：0x25/0x27 按 exe 极性 */
+    int null_unset = 0;  /* --null-unset：未赋值 global 读 null */
+    int legacy_frames = 0;  /* 默认沿用 headless 原有行为（exe 单一栈）；--legacy-frames 切回 */
     int click_mask = 0x0B;
     int frame_ms = 16;
     int i;
@@ -239,6 +246,15 @@ int main(int argc, char **argv)
             cmp_matrix = 1;
         } else if (strcmp(a, "--faithful-ops") == 0) {
             faithful_ops = 1;
+        } else if (strcmp(a, "--exe-frames") == 0) {
+            exe_frames = 1;
+            legacy_frames = 0;
+        } else if (strcmp(a, "--legacy-frames") == 0) {
+            legacy_frames = 1;
+        } else if (strcmp(a, "--exe-cmp") == 0) {
+            exe_cmp = 1;
+        } else if (strcmp(a, "--null-unset") == 0) {
+            null_unset = 1;
         } else if (strcmp(a, "--quiet") == 0) {
             quiet = 1;
         } else if (a[0] == '-' && a[1] != '\0') {
@@ -381,6 +397,9 @@ int main(int argc, char **argv)
     vm.bool_type = bool_type;
     vm.faithful_ops = faithful_ops;
     vm.cmp_matrix = cmp_matrix;
+    vm.legacy_frames = legacy_frames;
+    vm.exe_polarity = exe_cmp;
+    vm.null_unset = null_unset;
     fvp_vm_attach_gfx(&vm, gfx);
     if (text_out != NULL) {
         sink.f = fopen(text_out, "wb");

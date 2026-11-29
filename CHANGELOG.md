@@ -4,6 +4,51 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-11-29（一百五十四续）：headless 能选语义了；顺手发现"场景回放"门禁是红的且没进套件
+
+### 1. 给 headless 补三个开关
+
+`bin/fvp-headless.exe` 以前只有 `--faithful-ops` / `--bool-type` / `--cmp-matrix`，
+没有窗口那套 `--exe-frames / --exe-cmp / --null-unset`，所以离线场景永远是
+旧口径。现在补上（默认保持 headless 原有行为：`legacy_frames = 0`，另加
+`--legacy-frames` 切回）：
+
+| 开关 | 作用 |
+|---|---|
+| `--exe-frames` | 单一栈帧模型（`0x44473D`：`sp = 标记槽 - A`） |
+| `--exe-cmp` | `0x25/0x27` 用 exe 极性 |
+| `--null-unset` | 未赋值 global 读 null |
+| `--legacy-frames` | 切回 Python 参考口径 |
+
+### 2. 证据：同一份脚本，两种口径导出的文本窗口状态不同
+
+900k 步、`--click 2000 --primhit-all`、`--dump-scene`：
+
+| 口径 | text 0 的字模格 | panel |
+|---|---|---|
+| 旧（不加开关） | `64x32` | 1024x1024 |
+| `--exe-frames --exe-cmp --null-unset` | **`39x19`** | **1024x202** |
+
+`39x19` 正是窗口里脚本给的那组值（`TextSize(0,39,19)`），说明开关真的把
+离线导出切到了 exe 口径。
+
+### 3. 顺手发现的红门禁
+
+`tests/verify_scene_replay.py`（"离线帧 == 窗口帧"，目标 ② 的核心）
+**当前是红的**：
+
+```
+pixels 2020090/2073600 changed (97.4195%), max channel diff 532
+FAIL: replay frame != live frame
+```
+
+而且它**没有登记在 `tests/run_all.py`** 里 —— 所以全量套件一直是绿的，
+这条红被藏住了。下一步就是把这条修绿、再登记进套件。
+
+**诚实负面**：headless 在 900k 步到的场景（`真紅`、`学校・屋上`）与窗口
+16 s 到的场景（`空から羽根が降っている`）不是同一处，输入序列不同；所以
+"离线帧 == 窗口帧"目前连"同一个场景"都还没对齐。
+
 ## [未发布] — 2026-11-29（一百五十三续）：`picked ... at 0 ms` —— 标题菜单的计时基准补上了
 
 `title: picked New Game (item 0 at 17741332 ms)` 这个天文数字来自
