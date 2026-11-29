@@ -120,14 +120,22 @@ def main():
     check(defaults == {250: 230, 251: 522},
           '正文窗口默认设计坐标 (230, 522)（实际 %r）' % (defaults,))
 
-    print('== 6. TextBuff 面板尺寸下限 ==')
-    sz = ref.get('textbuff_min_size') or {}
+    print('== 6. TextBuff 面板尺寸上限 ==')
+    sz = ref.get('textbuff_max_size') or {}
     check(sz.get('width') == 1024 and sz.get('height') == 1024,
-          'TextBuff helper 的尺寸下限是 1024（实际 %r, %r）'
+          'TextBuff helper 的上限是 1024（实际 %r, %r）'
           % (sz.get('width'), sz.get('height')))
-    check(sz.get('pc') == '0x035da0', '下限判断指令在 0x035da0')
-    check('1380' in (sz.get('note') or ''),
-          'note 里记着实测 1380×1024（宽 > 1024 时原样传下去）')
+    check(sz.get('pc') == '0x035da0', '钳位写 1024 的指令在 0x035da0')
+    check('min(' in (sz.get('rule') or ''),
+          '规则是 min(换算值, 1024)（不是下限）')
+    cl = sz.get('clamp_pcs') or {}
+    check(cl.get('w') == ['0x035d97', '0x035d9a', '0x035d9b', '0x035da0',
+                          '0x035da3'], 'w 轴钳位指令序列与基线一致')
+    check(cl.get('h') == ['0x035da7', '0x035daa', '0x035dab', '0x035db0',
+                          '0x035db3'], 'h 轴钳位指令序列与基线一致')
+    check('1024×202' in (sz.get('note') or '') and
+          '1024×540' in (sz.get('note') or ''),
+          'note 里记着运行期实测 1024×202（缺省）与 1024×540（显式）')
 
     print('== 7. 帧模型（initstack A|B 与绝对槽号）==')
     fm = ref.get('frame_model') or {}

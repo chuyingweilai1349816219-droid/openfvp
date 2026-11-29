@@ -11,6 +11,14 @@
     `800 - ((26+2*30+2)*2) + 26*2` 这个算式）、h=120；
   * 函数内部把坐标交给 helper `0x35C10/(89)/(90)/94/(110)`，helper 再乘
     **x×1.875 = 1920/1024**、**y×1.6875 = 1080/640**（`pushfloat 0x3FF00000 / 0x3FD80000`）；
+  * TextBuff 包装 `0x35D76` 在换算之后对两个分量各做一次**上限 1024 的钳位**：
+    `pushstack 0; pushint16 1024; le; jmpcond 0x35DA5; pushint16 1024; copystack 0`
+    （h 同构，在 `0x35DA5..0x35DB3`）。`le` 在这里的成立条件是"1024 <= 换算值"
+    （栈上先压换算值、再压 1024），`jmpcond` 只在条件**不成立**时跳；所以
+    换算值 >= 1024 时落到"写 1024"那一支 —— **生效面板 = min(换算值, 1024)**。
+    运行期实测印证（`FVP_DEBUG_TEXT=1` 的 `TextBuff layer=…`）：缺省几何
+    (1380, 202.5) → (1024, 202)、显式几何 (1500, 540) → (1024, 540)。所以画布上的
+    (1500, 540) 是钳位**之前**的换算值，真正进 `TextBuff(110)` 的是 (1024, 540)。
   * 全部 6 个调用点里**只有 1 个**传了显式几何（`0x0367BD`：246,258,800,320），
     其余 5 个都用 `pushfalse` 哨兵吃缺省值。
 
@@ -50,8 +58,18 @@ SCALE_X_AT = 0x35C24
 SCALE_Y_AT = 0x35C3B
 CANVAS_W, CANVAS_H = 1920, 1080
 DESIGN_W, DESIGN_H = 1024, 640
-# TextBuff(110) 的钳位：每个分量下限 1024（0x35DA0 pushint16 1024 + le）
-TEXTBUFF_MIN = 1024
+# TextBuff(110) 的钳位（在脚本包装 0x35D76 里做，不是 exe 的 >0x400 抛异常那条）：
+#   pushstack 0; pushint16 1024; le; jmpcond 0x35DA5 → 条件(1024 <= 换算值)不成立
+#   才跳过 0x35DA0 的"写 1024"。所以生效面板每个分量 = min(换算值, 1024)。
+# 运行期实测：缺省 (1380,202.5) → (1024,202)；显式 (1500,540) → (1024,540)。
+TEXTBUFF_MAX = 1024
+CLAMP_W = {'pushstack0': 0x35D95, 'limit': 0x35D97, 'le': 0x35D9A,
+           'jmpcond': 0x35D9B, 'jmp_target': 0x35DA5, 'store': 0x35DA0,
+           'copystack': 0x35DA3}
+CLAMP_H = {'pushstack1': 0x35DA5, 'limit': 0x35DA7, 'le': 0x35DAA,
+           'jmpcond': 0x35DAB, 'jmp_target': 0x35DB5, 'store': 0x35DB0,
+           'copystack': 0x35DB3}
+TEXTBUFF_WRAPPER = 0x35D76
 
 
 def f32(imm):
@@ -126,6 +144,43 @@ def eval_expr(code, lo, hi):
     if len(stack) != 1:
         raise SystemExit('FAIL: 算式 0x%06x..0x%06x 求值后栈深 %d' % (lo, hi, len(stack)))
     return stack[0], parts[0][0]
+
+
+def extract_clamp(code):
+    """抄出 TextBuff 包装 0x35D76 里的上限钳位（脚本事实，不是 exe 侧）。"""
+    ins = code.instr.get(TEXTBUFF_WRAPPER)
+    if ins is None or ins[1] != 'initstack':
+        perr('0x%06x 不是 initstack（实际 %r）' % (TEXTBUFF_WRAPPER, ins))
+    facts = []
+    for axis, blk in (('w', CLAMP_W), ('h', CLAMP_H)):
+        seq = []
+        for key in ('limit', 'le', 'jmpcond', 'store', 'copystack'):
+            pc = blk[key]
+            i = code.instr.get(pc)
+            if i is None:
+                perr('0x%06x 没有指令' % pc)
+            seq.append([('0x%06x' % pc), i[1],
+                        [int(k) for k in i[2] if isinstance(k, int)]])
+        want = [
+            ['0x%06x' % blk['limit'], 'pushint16', [TEXTBUFF_MAX]],
+            ['0x%06x' % blk['le'], 'le', []],
+            ['0x%06x' % blk['jmpcond'], 'jmpcond', [blk['jmp_target']]],
+            ['0x%06x' % blk['store'], 'pushint16', [TEXTBUFF_MAX]],
+            ['0x%06x' % blk['copystack'], 'copystack',
+             [0 if axis == 'w' else 1]],
+        ]
+        if seq != want:
+            perr('%s 轴的钳位序列与基线不一致：%r vs %r' % (axis, seq, want))
+        facts.append({'axis': axis, 'ops': want})
+    return {
+        'wrapper': '0x%06x' % TEXTBUFF_WRAPPER,
+        'limit': TEXTBUFF_MAX,
+        'rule': 'effective = min(converted_canvas_value, 1024) per axis',
+        'ops': facts,
+        'why': 'le 的成立条件是"1024 <= 换算值"，jmpcond 只在条件不成立时跳（跳过'
+               '0x35DA0 的写 1024）；所以换算值 >= 1024 时被改写成 1024，画布 '
+               '(1500,540) 进 TextBuff 后是 (1024,540)',
+    }
 
 
 def extract(code):
@@ -214,8 +269,8 @@ def extract(code):
                 'w': round(w * sx, 3), 'h': round(h * sy, 3),
             }
             rec['panel'] = {
-                'w': max(int(round(w * sx)), TEXTBUFF_MIN),
-                'h': max(int(round(h * sy)), TEXTBUFF_MIN),
+                'w': min(int(round(w * sx)), TEXTBUFF_MAX),
+                'h': min(int(round(h * sy)), TEXTBUFF_MAX),
             }
         sites.append(rec)
 
@@ -234,7 +289,8 @@ def extract(code):
         'scale': {'x': sx, 'y': sy,
                   'design': [DESIGN_W, DESIGN_H],
                   'canvas': [CANVAS_W, CANVAS_H]},
-        'textbuff_min': TEXTBUFF_MIN,
+        'textbuff_max': TEXTBUFF_MAX,
+        'textbuff_clamp': extract_clamp(code),
         'call_sites': sites,
         'unknown': [
             '5 个缺省调用点分别在什么场景触发（要运行期才能确定执行顺序）',

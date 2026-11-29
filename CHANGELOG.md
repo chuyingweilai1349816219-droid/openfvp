@@ -4,6 +4,88 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-11-29（一百六十五续）：「1500×540」与「1024×540」的差 —— TextBuff 包装里的**上限 1024** 钳位（方向以前写反了）
+
+### 1. 起因
+
+上一轮把正文帧导出后发现 `tw0` 的面板是 **1024×540**，而旧基线/文档写的是
+**1500×1024**（"画布换算值 1500×540、TextBuff 下限 1024 把高抬到 1024"）。
+两个数字对不上，说明至少有一边错了。
+
+### 2. 静态分析：钳位在脚本包装 `0x35D76` 里，而且是**上限**
+
+```
+0x35D76  initstack 3,2
+0x35D79  pushstack 253 ; pushfloat 1.875  ; mul ; syscall 20  ; copystack 0   ; w 换算
+0x35D87  pushstack 254 ; pushfloat 1.6875 ; mul ; syscall 20  ; copystack 1   ; h 换算
+0x35D95  pushstack 0 ; pushint16 1024 ; le ; jmpcond 0x35DA5
+0x35DA0  pushint16 1024 ; copystack 0                    ; ← 条件成立时把 w 写成 1024
+0x35DA5  pushstack 1 ; pushint16 1024 ; le ; jmpcond 0x35DB5
+0x35DB0  pushint16 1024 ; copystack 1                    ; ← 同上，h
+0x35DB5  pushstack 252 ; pushstack 0 ; pushstack 1 ; syscall 110   ; TextBuff(layer,w,h)
+```
+
+两个关键点都靠脚本自身的语义定死，不靠猜：
+
+| 事实 | 依据 |
+|---|---|
+| `jmpcond` 只在条件**不成立**时跳 | `0x39F27` 的缺省值惯用法：`pushstack 250; pushfalse; eq; jmpcond X; pushint16 230; copystack 250`。只有"条件成立才落进默认值写入"才能让 `pushfalse` 哨兵真的吃到 230 |
+| `le` 的成立条件是 **1024 <= 换算值** | 栈上先压换算值、后压 1024；运行期实测 `w=1380 → 1024`（成立→写 1024）、`h=202 → 202`（不成立→跳过改写） |
+
+⇒ **生效面板 = min(换算值, 1024)**。
+
+### 3. 运行期印证（`FVP_DEBUG_TEXT=1` 的 `TextBuff layer=…`）
+
+| 调用点 | 设计 → 画布换算 | 生效面板 |
+|---|---|---|
+| 缺省几何 5 个调用点 | 736×120 → 1380×202.5 | **1024×202** |
+| 显式几何 `0x0367BD` | 800×320 → **1500×540** | **1024×540** |
+
+所以用户说的「面板 1500×540」和引擎里的「1024×540」**都是脚本事实**：
+1500×540 是钳位**之前**的画布换算值，1024×540 是真正进 `TextBuff(110)` 的值。
+
+### 4. 修掉的基线/门禁（都属"写反了"，不是新增语义）
+
+| 文件 | 改动 |
+|---|---|
+| `ref/script-window-calls.json` | `panel` 由 `max(v,1024)` 改为 `min(v,1024)`；新增 `textbuff_clamp`（包装 pc、两个轴的指令序列、规则） |
+| `ref/script-window-geometry.json` | `textbuff_min_size` → `textbuff_max_size`（规则写成 `min`，附 1024×202 / 1024×540 实测） |
+| `ref/exe-textbuff.json` | 结论更正：正文层**不会**越界 |
+| `tests/verify_script_window_calls.py` | 断言显式 1024×540、缺省 1024×202，并校验钳位指令序列 |
+| `tests/verify_script_window_geometry.py` | 第 6 节由"下限"改为"上限"，校验 w/h 两轴的 pc 序列 |
+| `tests/verify_exe_textbuff.py` | 断言"包装先钳到 1024、不会越界"（旧断言要求"会中断"，已作废） |
+| `docs/render-model.md` | 三处 1380×1024 / 1500×1024 / "下限 1024" 全部改成上限模型并标注更正日期 |
+| `tests/verify_text_geometry.py` | 说明 1500×540 是钳位前的换算值，生效值 1024×540 |
+
+### 5. 顺带被证伪的一条旧结论
+
+旧文档写「脚本正文层调用 `TextBuff(0,1380,1024)` 正好越界 → 原版那段窗口设置会中断」。
+按上面的钳位，正文层传进来的其实是 `(1024,202)` / `(1024,540)`，**都在上限内、不会中断**。
+`>1024` 抛异常（code 0x80）那条分支仍然成立，但要触发需要设计宽度 > 546.13
+（546.13×1.875 > 1024），脚本里目前没有任何调用点满足。
+
+### 6. 门禁
+
+| 门禁 | 结果 |
+|---|---|
+| `tests/verify_script_window_calls.py` | **PASS** |
+| `tests/verify_script_window_geometry.py` | **PASS** |
+| `tests/verify_exe_textbuff.py` | **PASS** |
+| `tests/verify_text_geometry.py` | **PASS** |
+| `scripts/check-docs.py` | **PASS** |
+| `tests/run_all.py --fast` | **PASS**（119 步） |
+
+### 7. 诚实负面
+
+- 用户给的「字面偏移 (25.5, 24.4)」：**水平**这一半现在有主了 ——
+  脚本 `TextFormat(118)` 的 arg4 是行首缩进，这一帧实测 **27 px**（上一轮）；
+  旧文档里用户截图的墨迹相对面板原点差 (+28.55, +21.4)，量级一致。
+  但那是**另一段剧情**的截图，不能当常量搬用。
+- **垂直**这一半仍无对应常量：我们画到面板原点 + 字模内偏移；原版那 21.4 px
+  究竟由哪个参数/字模度量产生，没有证据，未解。
+- 本轮没有改渲染器：改的是"我们对脚本钳位的理解"，所以 C 侧数字一个都没变
+  （像素/文本基线不动）。
+
 ## [未发布] — 2026-11-29（一百六十四续）：正文「浮游旁白」帧第一次能离线验 —— 窗口导出 FVPS v4，回放与实时帧**逐字节一致**
 
 ### 1. 缺的那一环：正文帧以前只有窗口到得了

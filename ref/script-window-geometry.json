@@ -158,10 +158,27 @@
   "scale_y": 1.6875,
   "scale_y_from": "1080/640"
  },
- "textbuff_min_size": {
+ "textbuff_max_size": {
+  "clamp_pcs": {
+   "h": [
+    "0x035da7",
+    "0x035daa",
+    "0x035dab",
+    "0x035db0",
+    "0x035db3"
+   ],
+   "w": [
+    "0x035d97",
+    "0x035d9a",
+    "0x035d9b",
+    "0x035da0",
+    "0x035da3"
+   ]
+  },
   "height": 1024,
-  "note": "TextBuff helper 对换算后的宽高各自做的其实是**下限**判断（`pushstack w; pushint16 1024; le; jmpcond`：w ≤ 1024 时把 w 设成 1024，w > 1024 时原样传下去）。实测印证：正文层 TextBuff 拿到 1380×1024（设计 736×120 → 1380×202，宽原样、高被抬到 1024），名字/章节层被抬到 1024×1024。",
+  "note": "TextBuff helper 对换算后的宽高各自做的是**上限**钳位：`pushstack w; pushint16 1024; le; jmpcond <写 1024 之后>` —— `le` 的成立条件是\"1024 <= 换算值\"，`jmpcond` 只在条件不成立时跳；所以换算值 >= 1024 时被改写成 1024，换算值 < 1024 时原样传下去，即 min(换算值, 1024)。运行期实测印证（FVP_DEBUG_TEXT=1 的 `TextBuff layer=…`）：缺省几何 1380×202 → **1024×202**，显式几何 1500×540 → **1024×540**。此前这里写反成\"下限 1024 / 1380×1024\"，与运行期日志矛盾，已按脚本字节码 + 运行期两边改正。",
   "pc": "0x035da0",
+  "rule": "effective = min(converted_canvas_value, 1024) per axis",
   "width": 1024
  },
  "windows": [

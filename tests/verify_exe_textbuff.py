@@ -95,8 +95,9 @@ def main():
     seg = seg[:seg.index('\n}')]
     check('return 0;' in seg, '越界时返回 0（VM 无异常语义，最接近的近似）')
     concl = ref.get('conclusion') or ''
-    check('不是我们引擎的 bug' in concl,
-          '结论写明"脚本的 TextBuff(0,1380,1024) 越界，原版也会中断"')
+    check('0x35D76' in concl and '不会越界' in concl,
+          '结论写明"脚本包装 0x35D76 先钳到 1024，正文层不会越界"'
+          '（2026-11-29 更正：旧结论说正文层 TextBuff(0,1380,1024) 会越界、原版会中断）')
     sysc = read(os.path.join(FVP, 'src', 'syscall.c'))
     seg = sysc[sysc.index('case 110:'):sysc.index('case 123:')]
     check('int layer = fvp_gfx_int(&a[0]);' in seg,

@@ -7,7 +7,12 @@ type-5 图元的绝对 (x,y) 上），所以位置只能来自脚本给图元的
 
   1. 重新提取脚本 → 与 ref/script-window-calls.json 逐字节一致（A 类）；
   2. 6 个调用点里只有 1 个传显式几何，其画布落点是 (461.25, 435.375)；
-     其余 5 个吃缺省 (230,522,736,120) → (431.25, 880.875)、面板 1380×1024；
+     其余 5 个吃缺省 (230,522,736,120) → (431.25, 880.875)。
+     面板尺寸要过 `TextBuff` 包装 `0x35D76` 的**上限 1024 钳位**（1024 <= 换算值
+     就写 1024，见 json 的 textbuff_clamp），所以生效面板：显式几何 **1024×540**
+     （画布换算值 1500×540 里的 1500 被钳掉），缺省几何 **1024×202**。
+     这条以前写反成"下限 1024 / 1500×1024"，与运行期实测
+     （`TextBuff layer=0 w=1024 h=540`）矛盾，已按脚本+运行期两边证据改正；
   3. C 侧：`pushfalse` 必须压 **原版 Variant type 1（FVP_BOOL）**，不能压 int 1 ——
      否则 `PrimSetXY(prim, true, y)` / `PrimSetWH(prim, true, true)` 这类
      "这一维不改" 的哨兵会把 x/y 写成 1（0x444960 只写类型字节 0x1）。
@@ -84,8 +89,8 @@ def main():
         check(abs(cv.get('x', 0) - 461.25) < 1e-6 and abs(cv.get('y', 0) - 435.375) < 1e-6,
               '显式几何 → 画布 (461.25, 435.375)')
         pn = e.get('panel') or {}
-        check(pn.get('w') == 1500 and pn.get('h') == 1024,
-              '显式几何 → 面板 1500×1024（TextBuff 下限 1024）')
+        check(pn.get('w') == 1024 and pn.get('h') == 540,
+              '显式几何 → 生效面板 1024×540（画布 1500 被 TextBuff 上限 1024 钳掉）')
     body = [s for s in sites if not s.get('explicit')]
     check(body, '缺省调用点存在')
     for s in body:
@@ -94,8 +99,28 @@ def main():
               abs(cv.get('y', 0) - 880.875) < 1e-6,
               '%s 缺省 → 画布 (431.25, 880.875)' % s['call_pc'])
         pn = s.get('panel') or {}
-        check(pn.get('w') == 1380 and pn.get('h') == 1024,
-              '%s 缺省 → 面板 1380×1024' % s['call_pc'])
+        check(pn.get('w') == 1024 and pn.get('h') == 202,
+              '%s 缺省 → 生效面板 1024×202' % s['call_pc'])
+
+    print('== 3b. TextBuff 包装 0x35D76 的上限 1024 钳位 ==')
+    cl = ref.get('textbuff_clamp') or {}
+    check(cl.get('wrapper') == '0x035d76', '钳位在脚本包装 0x035D76 里')
+    check(cl.get('limit') == 1024, '上限 1024')
+    check('min(' in (cl.get('rule') or ''),
+          '规则是 min(换算值, 1024)（不是下限）')
+    ops = cl.get('ops') or []
+    check(len(ops) == 2, 'w/h 两个轴各一组钳位指令')
+    for ax in ops:
+        seq = ax.get('ops') or []
+        want_names = ['pushint16', 'le', 'jmpcond', 'pushint16', 'copystack']
+        check([o[1] for o in seq] == want_names,
+              '%s 轴序列 = pushint16/le/jmpcond/pushint16/copystack' % ax['axis'])
+        if len(seq) == 5:
+            check(seq[0][2] == [1024] and seq[3][2] == [1024],
+                  '%s 轴两次压的都是 1024' % ax['axis'])
+            check(seq[2][2] and seq[2][2][0] > seq[3][2][0],
+                  '%s 轴 jmpcond 跳到写 1024 之后（条件不成立才跳过改写）'
+                  % ax['axis'])
 
     print('== 4. 与渲染侧基线互证 ==')
     if os.path.isfile(TEXT_DRAW):
