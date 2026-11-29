@@ -104,6 +104,14 @@
 没有 `0x5D8` 这个消费点 —— 如实记录在 `ref/exe-text-handlers.json` 的
 `textskip.semantics`，属于"已逆清、未实现"。
 
+**为什么没实现（2026-11-29 第 17 轮查清）**：要实现它需要"`engine+0x43C` 的位
+↔ 按键"映射，而这个字段在 exe 的 `.text` 里**只有 2 个读点、0 个写点**
+（`0x4310A4` 的 TextSkip 测试、`0x437770` 的输入查询），值来自 exe 之外。
+键→位机制本身在 `0x441610` 家族（读映射表 → `shl %cl,%edx` → 清/置位），但它
+操作的是 **`engine+0x308`**，不是 `0x43C`。证据与结论冻结在
+`ref/exe-input-mask.json`，门禁 `tests/verify_exe_input_mask.py`。
+所以我们的 `click_mask=0x0B` 是**显式的引擎侧输入模型**，不是从原版抄的常量。
+
 结论：
 
 1. **`TextSpace`（128）与 `TextShadowDist`（125）在原版里也只写不读**——渲染路径

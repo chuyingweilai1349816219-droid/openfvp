@@ -4,6 +4,69 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-11-29（一百六十七续）：`engine+0x43C` 在 exe 里**没有写点** —— TextSkip 的位映射拿不到，如实冻结为已知缺口
+
+### 1. 想干什么、撞到了什么
+
+上一轮把 `TextSkip(127)` 的消费者逆清了（`0x431084`：`mode&1 → 0x90`、
+`mode&2 → 0x60`，再 `test %edx,0x43c(engine)`）。要真的实现它，只差一件事：
+**`engine+0x43C` 的每一位对应哪个按键**。
+
+于是把整个 `.text`（0x5B522 字节，反汇编覆盖到 0x45C51D）里所有 `0x43C` 的引用
+扫了一遍，结果只有两条，**都是读**：
+
+| pc | 指令 | 作用 |
+|---|---|---|
+| `0x4310A4` | `test %edx,0x43c(%ecx)` | TextSkip 的掩码测试 |
+| `0x437770` | `mov 0x43c(%ecx),%edx` | 输入查询 handler 读出掩码当返回值 |
+
+**没有任何指令写这个字段**（包括 `mov %x,0x43c(%r)`、`movb`、`lea + 间接写`、
+`or/and` 到该偏移）。也就是说：这个掩码的值来自 **exe 之外**（原版外壳 / 加载器 /
+外部钩子），不是 exe 自己从消息循环或键盘 API 攒出来的。
+
+### 2. 顺带查清的三件事
+
+| 事实 | 证据 |
+|---|---|
+| 键→位机制本身是有的，但作用在 **`engine+0x308`** | `0x441610` 家族：`movsbl (%ecx,%eax,1),%ecx`（按 this 索引的映射表读"键→位号"）→ `cmp $0xffffffff`（没有位号）→ `shl %cl,%edx`（`1<<n`）→ `and %edx,0x308(%eax)` 清位 / `or` 置位。`0x308` 有 5 读 7 写 |
+| `iroseka_HD.exe` **不直接轮询键盘** | USER32 导入里只有 `GetCursorPos / SetCursorPos / GetSystemMetrics`，**没有** `GetAsyncKeyState` / `GetKeyboardState`；也没有 DINPUT8 导入 |
+| `FVPKernel.dll` 与本模型无关 | 它只 import KERNEL32（console/file/heap），而且 `iroseka_HD.exe` 的导入表里**没有**它 |
+
+### 3. 产物与门禁
+
+`scripts/audit-input-mask.py` → `ref/exe-input-mask.json`（引用点 + 键位机制 +
+结论），门禁 `tests/verify_exe_input_mask.py`（已登记 `run_all`，全量 **120 步**）。
+门禁断言：`0x43C` 恰好 2 读 0 写、两个读点的 pc 就是上表那两个、`0x441610` 家族的
+四条关键指令在、结论里写明"值来自 exe 之外"、`src/vm.h` 里 `click_mask` 仍是显式模型。
+
+**第一版脚本在这里翻过车**：我按"最后一个操作数是内存就是写"判读写，把
+`test %edx,0x43c(%ecx)` 误判成写点（于是"0 写"变成"1 写"）。改成先看助记符
+（`test/cmp/lea/push` 一律读）才得到上表 —— 这个坑写进脚本注释，免得下次再犯。
+
+### 4. 对目标清单的影响（诚实结论）
+
+- `TextSkip(127)` 现在处于 **"语义已逆清 + 缺位映射 + 未实现"**：能写但写了就是猜
+  （`0x90`/`0x60` 到底对应哪几个键，没有任何静态证据）。
+- 本引擎的合成输入掩码 `click_mask=0x0B` 继续是**显式的引擎侧输入模型**，
+  不是"从原版抄来的常量" —— 以前文档里没把这一点写死，现在冻结在 ref 里。
+- 原版**是怎么**拿到输入的（外部注入还是另有共享内存），本轮没有答案；
+  这条线索到此为止，除非能拿到原版外壳/加载器的可执行文件做同样的审计。
+
+### 5. 门禁
+
+| 门禁 | 结果 |
+|---|---|
+| `tests/verify_exe_input_mask.py` | **PASS**（新） |
+| `tests/verify_exe_text_handlers.py` | **PASS** |
+| `tests/run_all.py --fast` | **PASS**（120 步） |
+| `scripts/check-docs.py` | **PASS** |
+
+### 6. 诚实负面
+
+- 本轮**没有**实现任何新语义：产出是"证据 + 冻结的缺口"，不是功能。
+- 位映射如果非要拿，只能走动态手段（在原版运行时读 `engine+0x43C`），而原版在
+  这台机器上活不过 ~10 s（历史结论），本轮没有尝试新的启动方式。
+
 ## [未发布] — 2026-11-29（一百六十六续）：把「文本样式字段谁读谁写」冻成基线 —— 并逆清 `TextSkip` 其实是**输入掩码开关**
 
 ### 1. 为什么做这件事

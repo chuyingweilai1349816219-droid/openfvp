@@ -1,0 +1,134 @@
+{
+ "answer": "本 exe 的 .text 里**没有**对 0x43C 的写点（只有 2 个读点：0x4310A4 的 TextSkip 测试、0x437770 的输入查询 handler）。键→位机制本身在 0x441610 家族里，但它操作的是 engine+0x308，不是 0x43C。所以 **0x43C 的值来自 exe 之外**（原版外壳/加载器/外部钩子），静态分析拿不到\"位 ↔ 按键\"的映射。",
+ "fields": {
+  "0x308": {
+   "reads": 5,
+   "writes": 7
+  },
+  "0x43c": {
+   "reads": 2,
+   "writes": 0
+  }
+ },
+ "impact": "TextSkip(127) 的消费者（0x431084）在语义上已经清楚，但要真正实现\"操作上一样\"，需要这个位映射；目前只能把它记为\"已逆清、缺映射、未实现\"。本引擎的合成输入掩码 click_mask=0x0B 因此继续是一个**显式的引擎侧输入模型**，不是从原版抄来的常量。",
+ "keybit": {
+  "fields_touched": "0x308（不是 0x43C）",
+  "helper": "0x441610（键 → 位号 → 掩码；映射表按 this 索引）",
+  "sites": [
+   {
+    "instr": "movsbl (%ecx,%eax,1),%ecx",
+    "pc": "0x441616",
+    "what": "从映射表读\"键 → 位号\""
+   },
+   {
+    "instr": "cmp    $0xffffffff,%ecx",
+    "pc": "0x44161a",
+    "what": "0xFF / -1 = 该键没有位号"
+   },
+   {
+    "instr": "shl    %cl,%edx",
+    "pc": "0x441624",
+    "what": "位号 → 掩码"
+   },
+   {
+    "instr": "and    %edx,0x308(%eax)",
+    "pc": "0x441628",
+    "what": "清位（0x308 是另一个掩码字段）"
+   }
+  ]
+ },
+ "note": "引擎输入位掩码（engine+0x43C / engine+0x308）的引用点审计（A 类）；由 scripts/audit-input-mask.py 生成",
+ "question": "engine+0x43C 的每一位对应哪个按键？",
+ "side_facts": [
+  "FVPKernel.dll 只 import KERNEL32（console/file/heap），且 iroseka_HD.exe 不 import 它 —— 它不是输入/渲染内核，与本模型无关",
+  "iroseka_HD.exe 的 USER32 导入里**没有** GetAsyncKeyState / GetKeyboardState，只有 GetCursorPos / SetCursorPos / GetSystemMetrics"
+ ],
+ "sites": [
+  {
+   "field": "0x43c",
+   "instr": "test   %edx,0x43c(%ecx)",
+   "kind": "read",
+   "pc": "0x4310a4",
+   "what": "TextSkip 消费点：掩码与\"输入按下位\"求交（test %edx,0x43c(engine)）"
+  },
+  {
+   "field": "0x308",
+   "instr": "mov    %eax,0x308(%esi)",
+   "kind": "write",
+   "pc": "0x4357b4"
+  },
+  {
+   "field": "0x308",
+   "instr": "mov    0x308(%edi),%ecx",
+   "kind": "read",
+   "pc": "0x43584c"
+  },
+  {
+   "field": "0x308",
+   "instr": "mov    0x308(%edi),%eax",
+   "kind": "read",
+   "pc": "0x435885"
+  },
+  {
+   "field": "0x43c",
+   "instr": "mov    0x43c(%ecx),%edx",
+   "kind": "read",
+   "pc": "0x437770",
+   "what": "InputGetDown 类 handler：把掩码读出来当返回值"
+  },
+  {
+   "field": "0x308",
+   "instr": "and    %edx,0x308(%eax)",
+   "kind": "write",
+   "pc": "0x441628"
+  },
+  {
+   "field": "0x308",
+   "instr": "mov    0x308(%esi),%eax",
+   "kind": "read",
+   "pc": "0x441692"
+  },
+  {
+   "field": "0x308",
+   "instr": "mov    %eax,0x308(%esi)",
+   "kind": "write",
+   "pc": "0x442433"
+  },
+  {
+   "field": "0x308",
+   "instr": "and    %edx,0x308(%eax)",
+   "kind": "write",
+   "pc": "0x44246f"
+  },
+  {
+   "field": "0x308",
+   "instr": "mov    %ebx,0x308(%esi)",
+   "kind": "write",
+   "pc": "0x44253e"
+  },
+  {
+   "field": "0x308",
+   "instr": "or     %edx,0x308(%esi)",
+   "kind": "write",
+   "pc": "0x442d87"
+  },
+  {
+   "field": "0x308",
+   "instr": "mov    0x308(%esi),%esi",
+   "kind": "read",
+   "pc": "0x442dc8"
+  },
+  {
+   "field": "0x308",
+   "instr": "or     %eax,0x308(%esi)",
+   "kind": "write",
+   "pc": "0x442e1e"
+  },
+  {
+   "field": "0x308",
+   "instr": "mov    0x308(%esi),%esi",
+   "kind": "read",
+   "pc": "0x442e45"
+  }
+ ]
+}

@@ -1177,6 +1177,16 @@ def build_steps(args):
                            '(0,1,2,3,4,5,6,7,8,10,16), bit0 dominates (153/147), '
                            'ring menu openers use mask 1'))
 
+    # 6.52 引擎输入掩码 engine+0x43C 的引用点审计（2 读 0 写）
+    vim = os.path.join(HERE, 'verify_exe_input_mask.py')
+    steps.append(Step('verify_exe_input_mask.py', [PY, '-X', 'utf8', vim], 300,
+                      skip_reason=None,
+                      note='engine+0x43C has exactly two readers (0x4310A4 TextSkip '
+                           'test, 0x437770 input query) and zero writers in .text, so the '
+                           'bit-to-key mapping comes from outside the exe; the key-to-bit '
+                           'helper at 0x441610 works on engine+0x308 instead. Frozen as a '
+                           'known gap so the synthetic click_mask stays an explicit model'))
+
     # 6.5 游戏内菜单（外壳侧占位实现，--menu-at 打开）
     vg = os.path.join(HERE, 'verify_gamemenu.py')
     steps.append(Step('verify_gamemenu.py', [PY, vg], 900,
