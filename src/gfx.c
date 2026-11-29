@@ -3260,6 +3260,20 @@ void gfx_render(Gfx *g)
     g->stats.text_prims = 0;
     memset(g->text_bound, 0, sizeof g->text_bound);
     xf_identity(&xf);
+    /* 场景回放（scene_strict）：孤儿精灵在原版里是按 id 升序、且**排在图元树
+     * 之前**画的（实时侧的兜底就是这一遍）。放在 walk_tree 之前画，才能和实时
+     * 帧同序 —— 否则孤儿会被画到树之后，全屏底图把画面盖白。
+     * 见 CHANGELOG 一百六十续。 */
+    if (g->scene_strict) {
+        for (i = 1; i < GFX_PRIM_MAX; i++) {
+            GfxPrim *p = &g->prim[i];
+            if (p->type != 4 || !p->draw || p->alpha == 0 ||
+                prim_in_root_chain(g, i)) {
+                continue;
+            }
+            render_sprite(g, p, &xf);
+        }
+    }
     walk_tree(g, 0, 0, &xf);
     seen = (unsigned char *)calloc(GFX_PRIM_MAX, 1);
     if (seen != NULL) {
