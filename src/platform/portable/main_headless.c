@@ -36,7 +36,7 @@ static void usage(FILE *f, const char *argv0)
     fprintf(f, "  --pctrace FILE    write one executed pc per line (diagnostics)\\n");
     fprintf(f, "  --screenshot FILE write the canvas as a 32-bit BMP\n");
     fprintf(f, "  --savebin FILE    seed globals from a save/save.bin\n");
-    fprintf(f, "  --dump-scene FILE export the FVPS v2 scene "
+    fprintf(f, "  --dump-scene FILE export the FVPS v4 scene "
                "(input for bin/fvp.exe --scene)\n");
     fprintf(f, "  --quiet           do not echo text\n");
     fprintf(f, "  --bool-type       faithful bool semantics "
@@ -186,7 +186,7 @@ int main(int argc, char **argv)
     const char *shot = NULL;
     const char *text_steps = NULL;
     const char *savebin = NULL;
-    const char *dump_scene = NULL; /* --dump-scene: 导出 FVPS v2 场景（--scene 的输入） */
+    const char *dump_scene = NULL; /* --dump-scene: 导出 FVPS v4 场景（--scene 的输入） */
     TextSink sink;
     unsigned long long steps = 200000ULL;
     unsigned long long click = 0;

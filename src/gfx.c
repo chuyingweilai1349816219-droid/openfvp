@@ -3167,13 +3167,18 @@ static void draw_text_all(Gfx *g)
                 fprintf(stderr,
                         "text prim %d: tw=%d draw=%d alpha=%d visible=%d "
                         "lines=%d parent=%d xy=%d,%d abs=%d,%d wh=%u,%u "
-                        "cell=%dx%d panel=%dx%d\n",
+                        "cell=%dx%d panel=%dx%d pos=%d,%d haspos=%d "
+                        "fmt=%d,%d,%d,%d\n",
                         i, p->tw, p->draw, p->alpha,
                         text_visible(&g->tw[p->tw]) ? 1 : 0,
                         g->tw[p->tw].nlines, p->parent, p->x, p->y, ax, ay,
                         (unsigned)p->w, (unsigned)p->h,
                         g->tw[p->tw].size[0], g->tw[p->tw].size[1],
-                        g->tw[p->tw].panel_w, g->tw[p->tw].panel_h);
+                        g->tw[p->tw].panel_w, g->tw[p->tw].panel_h,
+                        g->tw[p->tw].pos[0], g->tw[p->tw].pos[1],
+                        g->tw[p->tw].has_pos,
+                        g->tw[p->tw].fmt[0], g->tw[p->tw].fmt[1],
+                        g->tw[p->tw].fmt[2], g->tw[p->tw].fmt[3]);
                 {
                     int q = p->parent;
                     int guard = 0;
@@ -5760,14 +5765,19 @@ void gfx_text_set_hidden(Gfx *g, int layer, int hidden)
 
 /* ---- 场景状态导出（供 bin/fvp.exe --scene 回放）----------------------
  *
- * 把当前渲染状态写成 `FVPS` v2 二进制：
- *   header: "FVPS" u32 version=2, i32 canvas_w, canvas_h, i32 bg r,g,b,a
+ * 把当前渲染状态写成 `FVPS` v4 二进制：
+ *   header: "FVPS" u32 version=4, i32 canvas_w, canvas_h, i32 bg r,g,b,a
  *   graphs: u32 n;  每个 { i32 slot; u32 namelen + bytes; i32 w,h,x,y,frames,frame }
  *   prims : u32 n;  每个 { i32 id,type,draw,alpha,blend,z,x,y,w,h,u,v,op1,op2,
  *                           angle,sx,sy,graph,tw,parent }（20 个 i32）
  *   texts : u32 n;  每个 { i32 idx,r,g,b,size0,size1,out0,out1,panel_w,panel_h,
- *                           has_pos,pos0,pos1,nlines; 每行 u32 len + bytes }
+ *                           has_pos,pos0,pos1,fmt0..fmt5,nlines; 每行 u32 len + bytes }
  *   layout: u32 n;  每个 { i32 idx,x,y,max_w,size,max_lines }
+ *
+ * v4 在 v3 的文本记录里补了 TextFormat(118) 的 6 个参数（`fmt[]`）：其中
+ * `fmt[3]` 是**行首缩进**，绘制时 `x += fmt[3]`。浮游旁白那一帧 `fmt[3]=27`，
+ * 少了它回放就会把整行画左 27 px（真实证据：正文帧 live/replay 差 268 px，
+ * 差异恰好是 27 px 的水平位移）。
  *
  * 为什么要 C 侧导出：Python 参考模型不跑 motion，prim 的 alpha/位置停在脚本
  * 初始化值，导出出来的图元驱动帧没有对话框；C 引擎有 motion 实现，导出的才是
@@ -5832,7 +5842,7 @@ int gfx_scene_export(Gfx *g, const char *path)
         return 0;
     }
     (void)fwrite("FVPS", 1, 4, f);
-    se_i32(f, 3);
+    se_i32(f, 4);
     se_i32(f, g->w);
     se_i32(f, g->h);
     se_i32(f, (int)(g->bg & 0xff));
@@ -5933,6 +5943,11 @@ int gfx_scene_export(Gfx *g, const char *path)
         se_i32(f, tw->has_pos);
         se_i32(f, tw->pos[0]);
         se_i32(f, tw->pos[1]);
+        /* v4：TextFormat(118) 的 6 个参数，绘制只消费 fmt[3]（行首缩进），
+         * 但整块一起导出，回放侧的状态才和实时一致。 */
+        for (k = 0; k < 6; ++k) {
+            se_i32(f, tw->fmt[k]);
+        }
         se_i32(f, tw->nlines);
         for (k = 0; k < tw->nlines; ++k) {
             se_str(f, tw->lines[k]);

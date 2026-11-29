@@ -74,7 +74,8 @@ int fvp_scene_load(Gfx *gfx, const wchar_t *path)
     }
     memset(magic, 0, sizeof magic);
     if (fread(magic, 1, 4, r.fp) != 4 || memcmp(magic, "FVPS", 4) != 0 ||
-        !rd_i32(&r, &version) || (version != 1 && version != 2 && version != 3)) {
+        !rd_i32(&r, &version) ||
+        (version != 1 && version != 2 && version != 3 && version != 4)) {
         fclose(r.fp);
         return 0;
     }
@@ -153,6 +154,7 @@ int fvp_scene_load(Gfx *gfx, const wchar_t *path)
         for (i = 0; i < n && !r.bad; ++i) {
             int idx = 0, col[3], size[2], out[2], has_pos = 0, pos[2] = {0, 0};
             int panel[2] = {0, 0};
+            int fmt[6] = {0, 0, 0, 0, 0, 0};
             int nlines = 0, k;
 
             if (!rd_i32(&r, &idx)) {
@@ -179,7 +181,18 @@ int fvp_scene_load(Gfx *gfx, const wchar_t *path)
                 }
             }
             if (r.bad || !rd_i32(&r, &has_pos) || !rd_i32(&r, &pos[0]) ||
-                !rd_i32(&r, &pos[1]) || !rd_i32(&r, &nlines)) {
+                !rd_i32(&r, &pos[1])) {
+                break;
+            }
+            if (version >= 4) {
+                /* TextFormat(118) 的 6 个参数（fmt[3] = 行首缩进，绘制要用）。 */
+                for (k = 0; k < 6; ++k) {
+                    if (!rd_i32(&r, &fmt[k])) {
+                        break;
+                    }
+                }
+            }
+            if (r.bad || !rd_i32(&r, &nlines)) {
                 break;
             }
             if (idx >= 0 && idx < GFX_TEXT_MAX) {
@@ -187,6 +200,10 @@ int fvp_scene_load(Gfx *gfx, const wchar_t *path)
                 gfx_text_set_color(gfx, idx, col[0], col[1], col[2]);
                 gfx_text_set_size(gfx, idx, size[0], size[1]);
                 gfx_text_set_out_size(gfx, idx, out[0], out[1]);
+                if (version >= 4) {
+                    gfx_text_set_format(gfx, idx, fmt[0], fmt[1], fmt[2],
+                                        fmt[3], fmt[4], fmt[5]);
+                }
                 if (has_pos) {
                     gfx_text_set_pos(gfx, idx, pos[0], pos[1]);
                 }

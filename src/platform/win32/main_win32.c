@@ -163,6 +163,13 @@ typedef struct Options {
      * 写进日志（诊断正文位置用，不影响渲染）。 */
     int dump_text_prims;
     int dump_prims; /* --dump-prims：退出时导出图元表（诊断） */
+    /* --dump-scene FILE [--dump-scene-at MS]：把窗口此刻渲染的这一帧的
+     * 图槽/图元/文本窗口状态导出成 FVPS（bin/fvp.exe --scene 的输入）。
+     * 为什么要在窗口侧导出：只有这边有真实素材 + motion，正文浮游旁白那一帧
+     * （prim 551 淡入中）headless 到不了；导出后就能离线验它、并且和实时帧
+     * 逐像素对账（目标 ②）。 */
+    wchar_t dump_scene[PATH_CAP];
+    double dump_scene_at_ms; /* 0 = 退出时导出 */
     /* --pctrace FILE：把每条执行过的字节码 pc 写成一行十六进制（诊断用，
      * 与 headless 的 --pctrace 同一个开关，用来比对两次运行在哪里分叉）。 */
     wchar_t pctrace_path[PATH_CAP];
@@ -515,6 +522,8 @@ static const wchar_t *usage_text(void)
            L"  --dump-text-prims   每 500 ms 把文本图元 id/层号/位置/父链绝对位置写进日志\n"
            L"  --load-restart      Load(slot) 时读槽文件 + 复位场景 + 重启脚本（保留 globals/flags）\n"
            L"  --scene FILE       显示一帧已导出的渲染状态（work/scene_to_bin.py 产物；人眼验收）\n"
+           L"  --dump-scene FILE  把窗口此刻这一帧导出成 FVPS（--scene 的输入；配 --dump-scene-at）\n"
+           L"  --dump-scene-at MS 在运行到 MS 毫秒那一帧导出场景（默认退出时）\n"
            L"  --hide-text-layer N  --scene 时不画第 N 层文本（可重复）\n"
            L"  --shot-every MS     运行中每 MS 毫秒抓一张（配 --shot-prefix；做动画 demo）\n"
            L"  --shot-prefix P     --shot-every 的文件名前缀（写 P-0000.bmp ..）\n"           L"  --shot-div N       抓帧时 box 降采样 N 倍（1..8，默认 1）\n"
@@ -611,6 +620,12 @@ static void defaults(Options *o)
     o->glyph_original = 0;
     o->shot_at_ms = 0.0;
     o->shot_every_ms = 0.0;
+    o->dump_scene[0] = L'\0';
+    o->dump_scene_at_ms = 0.0;
+    /* 这两个标志以前没初始化：Options 是栈上的，未指定时 `if (opts.dump_prims)`
+     * 读到的是垃圾值（可能凭空在退出时打一张空的图元表）。 */
+    o->dump_prims = 0;
+    o->dump_text_prims = 0;
     o->shot_div = 1;
     o->shot_prefix[0] = L'\0';
     o->title_hover_seed = -1;
@@ -849,7 +864,12 @@ static int parse_args(int argc, wchar_t **argv, Options *o)
         o->cmp_matrix = 1;
     } else if (wcscmp(a, L"--bool-type") == 0) {
         o->bool_type = 1;
-    } else if (wcscmp(a, L"--dump-text-prims") == 0) {
+    } else if (wcscmp(a, L"--dump-scene") == 0 && i + 1 < argc) {
+            wcsncpy(o->dump_scene, argv[++i], PATH_CAP - 1);
+            o->dump_scene[PATH_CAP - 1] = L'\0';
+        } else if (wcscmp(a, L"--dump-scene-at") == 0 && i + 1 < argc) {
+            o->dump_scene_at_ms = wcstod(argv[++i], NULL);
+        } else if (wcscmp(a, L"--dump-text-prims") == 0) {
             o->dump_text_prims = 1;
         } else if (wcscmp(a, L"--title-no-hover") == 0) {
             o->title_no_hover = 1;
@@ -3129,6 +3149,7 @@ int WINAPI WinMain(HINSTANCE inst, HINSTANCE prev, LPSTR cmdline, int show)
     int opening_layers_loaded = 0;
     double opening_started_at = 0.0;
     int shot_taken = 0;
+    int scene_dumped = 0;
     int shot_seq = 0;
     double shot_next_ms = 0.0;
     int save_preview_ok = 0;
@@ -4790,6 +4811,21 @@ int WINAPI WinMain(HINSTANCE inst, HINSTANCE prev, LPSTR cmdline, int show)
                 }
             }
         }
+        /* --dump-scene FILE --dump-scene-at MS：在"刚渲染完这一帧"的位置导出，
+         * 保证导出状态就是画布上那一帧的状态（渲染不改图元表，所以与截图严格同帧）。 */
+        if (!scene_dumped && opts.dump_scene[0] != L'\0' &&
+            opts.dump_scene_at_ms > 0.0 && gfx != NULL &&
+            (now - t_start) * 1000.0 >= opts.dump_scene_at_ms) {
+            char u8p[PATH_CAP * 3];
+
+            scene_dumped = 1;
+            if (gfx_scene_export(gfx, w2u(opts.dump_scene, u8p, sizeof(u8p)))) {
+                fvp_logf("scene: %s at %.0f ms (dump-scene-at)", u8p,
+                         (now - t_start) * 1000.0);
+            } else {
+                fvp_logf("scene: cannot write %s", u8p);
+            }
+        }
         /* --shot-every：按固定间隔抓一串（demo/GIF 用） */
         if (opts.shot_every_ms > 0.0 && opts.shot_prefix[0] != L'\0' &&
             canvas != NULL && (now - t_start) * 1000.0 >= shot_next_ms) {
@@ -5234,6 +5270,18 @@ int WINAPI WinMain(HINSTANCE inst, HINSTANCE prev, LPSTR cmdline, int show)
     fvp_logf("exit: code=%d threads=%llu steps=%llu", exit_code,
              (unsigned long long)vm.nthreads,
              (unsigned long long)vm.steps);
+    if (!scene_dumped && opts.dump_scene[0] != L'\0' && gfx != NULL) {
+        /* 没给 --dump-scene-at：退出时把最后一帧导出（同样在 gfx_destroy 之前，
+         * 因为是 gfx 自己的状态）。 */
+        char u8p[PATH_CAP * 3];
+
+        scene_dumped = 1;
+        if (gfx_scene_export(gfx, w2u(opts.dump_scene, u8p, sizeof(u8p)))) {
+            fvp_logf("scene: %s (exit frame)", u8p);
+        } else {
+            fvp_logf("scene: cannot write %s", u8p);
+        }
+    }
     if (opts.dump_prims) {
         /* --dump-prims：退出时把"活着"的图元打一遍（id/type/draw/alpha/
          * parent/xy/wh/graph/tw）。用来回答"标题菜单那几个图元到底在不在、

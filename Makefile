@@ -36,6 +36,10 @@ LIB_OBJ  = $(SRC:.c=.o) $(SND_SRC:.c=.o) $(RES_SRC:.c=.o) $(SAVE_OBJ) \
            $(SAVEVM_OBJ) $(FLAGS_OBJ) $(TEXTATTR_OBJ) $(THUMB_OBJ) $(TIMER_OBJ) $(HISTORY_OBJ) $(SAVEHIST_OBJ) $(SAVETAIL_OBJ)
 
 # 无窗口（headless）外壳：核心 + 渲染层 + 便携 OS 缝，不依赖 Win32。
+# GFX_OBJ 必须在引用它的规则**之前**定义：make 是在读规则时展开先决条件的，
+# 以前的写法把 GFX_OBJ 定义在后面，于是 headless 实际只依赖 $(LIB)，
+# 改了 gfx.c 也不会重建（"删掉 bin/fvp-headless.exe 才强制重链接"）。
+GFX_OBJ  = src/gfx.o src/bin.o src/hzc1.o src/inflate.o src/motion.o
 HEADLESS_BIN = bin/fvp-headless$(EXE)
 HEADLESS_SRC = src/platform/portable/main_headless.c \
                src/platform/portable/platform_portable.c
@@ -156,7 +160,7 @@ $(WIN32_BIN): $(WIN32_SRC) $(HEADERS) $(WIN32_GFX_H) | bin
 #
 #   bin/test_gfx.exe fvp/out/c/gfx-scene.json -o fvp/out/c
 # ---------------------------------------------------------------------------
-GFX_OBJ  = src/gfx.o src/bin.o src/hzc1.o src/inflate.o src/motion.o
+# GFX_OBJ 见上面 headless 一节（必须先于引用它的规则定义）。
 GFX_LIB  = bin/libfvp_gfx.a
 GFX_TEST = bin/test_gfx$(EXE)
 

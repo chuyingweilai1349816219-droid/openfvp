@@ -164,7 +164,9 @@ void gfx_render(Gfx *g);
 /* The composed canvas, valid until the next gfx_render()/gfx_destroy().
  * Do not free.  Returns NULL for w == NULL misuse.  Either w/h may be NULL. */
 const uint32_t *gfx_canvas(Gfx *g, int *w, int *h);
-/* 把当前渲染状态导出成 FVPS v2 二进制（bin/fvp.exe --scene 的输入）。
+/* 把当前渲染状态导出成 FVPS v4 二进制（bin/fvp.exe --scene 的输入）。
+ * v4 = v3（绘制顺序 + 根组 0）的文本记录再补 TextFormat(118) 的 6 个参数
+ * （fmt[3] 是行首缩进，正文浮游旁白那一帧是 27 px）。
  * C 侧导出的意义：C 有 motion 实现，导出的是“引擎真跑到这一步”的状态；Python 参考模型不跑 motion。 */
 int gfx_scene_export(Gfx *g, const char *path);
 

@@ -1096,11 +1096,21 @@ def build_steps(args):
     vsr = os.path.join(HERE, 'verify_scene_replay.py')
     steps.append(Step('verify_scene_replay.py', [PY, '-X', 'utf8', vsr], 900,
                       skip_reason=None,
-                      note='goal 2: headless dumps an FVPS v3 scene at 30k steps, the window '
+                      note='goal 2: headless dumps an FVPS scene at 30k steps, the window '
                            'replays it with --scene, and the two frames must be pixel-identical '
                            '(0 differing pixels). The scene keeps prim 0 and the draw order, and '
                            'orphan sprites are painted before the tree so the replay matches '
                            'the live pass'))
+
+    # 6.49698 ② 的验收（正文）：窗口导出的浮游旁白帧回放 == 实时帧（逐字节）
+    vns = os.path.join(HERE, 'verify_narration_scene.py')
+    steps.append(Step('verify_narration_scene.py', [PY, '-X', 'utf8', vns], 900,
+                      skip_reason=None,
+                      note='goal 2 on the story frame: the window dumps the 27 s narration '
+                           'frame with --dump-scene/--dump-scene-at (FVPS v4), the scene must '
+                           'carry prim 551 at (461,435) bound to layer 0 with alpha 255 and '
+                           'TextFormat fmt[3]=27, layer 9 (chapter title) must stay alpha=0, '
+                           'and --scene replay must reproduce the frame byte for byte'))
 
     # 6.497 标题背景合成模型（18 个候选里 measured+over 最好；需 Pillow+numpy）
     vbb = os.path.join(HERE, 'verify_title_bg_blend.py')
