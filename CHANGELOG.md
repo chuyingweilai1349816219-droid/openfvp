@@ -4,6 +4,82 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-11-29（一百六十六续）：把「文本样式字段谁读谁写」冻成基线 —— 并逆清 `TextSkip` 其实是**输入掩码开关**
+
+### 1. 为什么做这件事
+
+`docs/02-text-format.md` 早就有一张「`tw+0x5A8/0x5AA/0x5AC/…` 读点/写点」的表，
+结论是"只有 `0x5AC`（行首缩进）被读，其余只写不读"。但那张表**只在文档里**：
+`work/` 里的审计脚本不入库、没有 `ref/*.json`、没有门禁。只要有人改一次
+`extract-exe-text-handlers.py` 或加错一个字段，这句话就没有任何东西守着。
+
+本轮把它变成 **A 类基线 + 门禁**，并补上以前没进表的三个 `TextFunction` 字段和
+`TextSkip` 的字段。
+
+### 2. 做法
+
+`scripts/extract-exe-text-handlers.py` 增加 `scan_style_fields()`：扫
+`work/iroseka_HD.asm` 里 `tw+0x5A4..0x5B4 / 0x5D7` 的每个引用点，按**操作数位置**
+判读写（`mov %x,off(%r)` = 写、`mov off(%r),%x` / `cmp·test` = 读），把每个点连同
+人工分类（构造初始化 / handler 写入 / 文本复位 / 行首 / 存档 / 跳过）一起写进
+`ref/exe-text-handlers.json` 的 `style_fields`。
+
+结果（`tests/verify_exe_text_handlers.py` 断言）：
+
+| 字段 | 含义 | 读点 | 写点 |
+|---|---|---:|---:|
+| `0x5A4` / `0x5A5` / `0x5A6` | TextFunction 三个开关 | 0 / 0 / 0 | 2 / 2 / 2 |
+| `0x5A8` / `0x5AA` | TextFormat a/b ＝ TextSpace x/y（同一对槽） | 0 / 0 | 3 / 3 |
+| `0x5AC` | TextFormat d（行首缩进） | **2** | 2 |
+| `0x5AE` / `0x5B0` / `0x5B4` | TextFormat c / f / e | 0 / 0 / 0 | 2 / 2 / 2 |
+| `0x5D7` | TextSkip mode | **2** | 3 |
+
+两个读点明细：`0x430E67`（文本复位：笔位 := 0x5AC）、`0x4337A9`（行首：笔位 := 0x5AC）；
+`0x5D7` 的读点是 `0x431084`（跳过输入掩码）和 `0x42DB78`（存档序列化）。
+
+### 3. 新逆清的东西：`TextSkip`(127) 不是排版参数
+
+`0x431084..0x4310B3` 的完整逻辑：
+
+```
+mov 0x5d7(%esi),%cl        ; mode
+test $1,%cl ; je +5 ; mov $0x90,%edx        ; mode&1 → 掩码 0x90
+test $2,%cl ; je +3 ; or  $0x60,%edx        ; mode&2 → 掩码 0x60
+test %edx,0x43c(%ecx)      ; 与"输入按下位"掩码求交
+je +0x0D ; movb $1,0x5d8(%esi)              ; 命中 → "跳过中"
+```
+
+所以 `TextSkip(mode)` 选的是**哪几个输入位算跳过**（0=不跳、1=0x90、2=0x60、
+3=0xF0），命中后置 `win+0x5D8=1`。本引擎目前只存 `skip_mode`，没有这个消费点 ——
+已如实写进 `ref/exe-text-handlers.json` 的 `textskip.semantics`（"已逆清、未实现"）。
+
+另外确认了一条存档事实：`tw+0x590..0x5B7` 是**整块 0x28 字节**被 `memcpy` 进存档流
+（`0x433976`），所以那些"死字段"虽然不影响渲染，却会被存档带进带出。
+
+### 4. C 侧顺手修的实参检查
+
+`syscall.c` 的 `case 127` 以前直接取 `args[0].i / args[1].i`，**没有检查类型**；
+原版 handler `0x43CDD0` 两个分量都要求 `cmpb $0x2`（是 int），传 bool/null 时我们
+读到的是垃圾值。现在两个实参都要求 `FVP_INT`，门禁里加了对应断言。
+
+### 5. 门禁
+
+| 门禁 | 结果 |
+|---|---|
+| `tests/verify_exe_text_handlers.py` | **PASS**（新增消费者清单与 TextSkip 断言） |
+| `make check` | **PASS**（`test_textattr` 覆盖 118/119/127/128 的逐分量范围） |
+| `tests/run_all.py --fast` | **PASS**（119 步） |
+| `scripts/check-docs.py` | **PASS** |
+
+### 6. 诚实负面
+
+- 本轮**没有**实现 `TextSkip` 的消费者：需要把 `0x90`/`0x60` 的输入位映射到我们的
+  输入掩码（`vm->key_mask` 那一位是哪个键还没定），以及 `0x5D8` 置位后对推进速度的
+  影响 —— 都还没有证据，硬写就是猜。
+- `TextFunction` 的三个开关仍然**没有任何读点**：实测 `tw0 = (1,2,2)`，但原版自己不读，
+  所以"实现它"没有意义；除非以后发现它们在别处被间接消费（比如存档恢复路径）。
+- `0x5E8`（行内游标）的语义仍只到"待批准实现"：改它会动冻结文本基线。
+
 ## [未发布] — 2026-11-29（一百六十五续）：「1500×540」与「1024×540」的差 —— TextBuff 包装里的**上限 1024** 钳位（方向以前写反了）
 
 ### 1. 起因

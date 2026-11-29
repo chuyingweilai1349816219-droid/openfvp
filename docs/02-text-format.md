@@ -76,9 +76,33 @@
 | `tw+0x5AE` | TextFormat c | **0** | 2 |
 | `tw+0x5B0` | TextFormat f | **0** | 2 |
 | `tw+0x5B4` | TextFormat e | **0** | 2 |
+| `tw+0x5A4` | TextFunction arg2 | **0** | 2 |
+| `tw+0x5A5` | TextFunction arg1 | **0** | 2 |
+| `tw+0x5A6` | TextFunction arg3 | **0** | 2 |
+| `tw+0x5D7` | TextSkip mode | **2** | 3 |
 | `tw+0x596` | 阴影前置标志 | **0** | 2 |
 | `tw+0x597` | TextShadowDist | **0** | 2 |
 | `tw+0x5E8` | TextFormat d 的去向 | **8** | 10 |
+
+> **2026-11-29（第 16 轮）**：这张表以前只在文档里、没有门禁守着。现在
+> `ref/exe-text-handlers.json` 的 `style_fields` 把十个样式字段的每个读/写点都
+> 冻住了（`scripts/extract-exe-text-handlers.py` 扫 asm，按**操作数位置**判读写），
+> `tests/verify_exe_text_handlers.py` 断言"只有 0x5AC 和 0x5D7 有读点、其余 8 个
+> 只写不读"。`TextFunction` 的三个开关和 `TextSkip` 的字段也补进了表。
+
+### `TextSkip`(127) 的消费点（2026-11-29，第 16 轮，A 类）
+
+`tw+0x5D7` 的两个读点都不是渲染，而是：
+
+| 读点 | 作用 |
+|---|---|
+| `0x431084` | 按 mode 位拼**输入掩码**：`mode&1 → 0x90`、`mode&2 → 0x60`（按位或），再 `test %edx,0x43C(engine)`（输入按下位）；任一命中就 `movb $1,0x5D8(win)`（"跳过中"） |
+| `0x42DB78` | 存档序列化：把 0x5D7 当字节写进流（与 `0x433A70` 的 `style_block` 同段） |
+
+也就是说 **TextSkip 不是排版参数，而是"哪几个输入位算跳过"的开关**（0=不跳、
+1=bit0 掩码 0x90、2=bit1 掩码 0x60、3=两者）。本引擎目前**只存 `skip_mode`**，
+没有 `0x5D8` 这个消费点 —— 如实记录在 `ref/exe-text-handlers.json` 的
+`textskip.semantics`，属于"已逆清、未实现"。
 
 结论：
 

@@ -342,5 +342,288 @@
    "pc": "0x43cdaf"
   }
  ],
- "note": "从 exe 静态分析抄出的文本类 handler 实参规则（A 类）；由 scripts/extract-exe-text-handlers.py 生成"
+ "note": "从 exe 静态分析抄出的文本类 handler 实参规则（A 类）；由 scripts/extract-exe-text-handlers.py 生成",
+ "style_block_note": "tw+0x590..0x5B7 是字符串样式块：绘制时 0x43396F memcpy 0x28 字节到栈，存档时 0x433976 同样 memcpy 0x28 字节写进流（ref/exe-text-window-save.json 的 style_block），所以\"死字段\"也会被存档带进带出",
+ "style_fields": [
+  {
+   "consumed": false,
+   "offset": "0x5a4",
+   "reads": 0,
+   "sites": [
+    {
+     "instr": "mov    %bl,0x5a4(%esi)",
+     "kind": "write",
+     "pc": "0x430f5c",
+     "what": "窗口构造：按缺省值初始化样式块"
+    },
+    {
+     "instr": "mov    %dl,0x5a4(%ecx)",
+     "kind": "write",
+     "pc": "0x43cd3c",
+     "what": "TextFunction p2 写 0x5A4"
+    }
+   ],
+   "what": "TextFunction p2（0..2）",
+   "writes": 2
+  },
+  {
+   "consumed": false,
+   "offset": "0x5a5",
+   "reads": 0,
+   "sites": [
+    {
+     "instr": "mov    %bl,0x5a5(%esi)",
+     "kind": "write",
+     "pc": "0x430f62",
+     "what": "窗口构造：按缺省值初始化样式块"
+    },
+    {
+     "instr": "mov    %dl,0x5a5(%ecx)",
+     "kind": "write",
+     "pc": "0x43cd24",
+     "what": "TextFunction p1 写 0x5A5"
+    }
+   ],
+   "what": "TextFunction p1（0..1）",
+   "writes": 2
+  },
+  {
+   "consumed": false,
+   "offset": "0x5a6",
+   "reads": 0,
+   "sites": [
+    {
+     "instr": "mov    %bl,0x5a6(%esi)",
+     "kind": "write",
+     "pc": "0x430f68",
+     "what": "窗口构造：按缺省值初始化样式块"
+    },
+    {
+     "instr": "mov    %al,0x5a6(%ecx)",
+     "kind": "write",
+     "pc": "0x43cd56",
+     "what": "TextFunction p3 写 0x5A6"
+    }
+   ],
+   "what": "TextFunction p3（0..2）",
+   "writes": 2
+  },
+  {
+   "consumed": false,
+   "offset": "0x5a8",
+   "reads": 0,
+   "sites": [
+    {
+     "instr": "mov    %cx,0x5a8(%esi)",
+     "kind": "write",
+     "pc": "0x430f4e",
+     "what": "窗口构造：按缺省值初始化样式块"
+    },
+    {
+     "instr": "mov    %dx,0x5a8(%ecx)",
+     "kind": "write",
+     "pc": "0x43cc52",
+     "what": "TextFormat a 写 0x5A8"
+    },
+    {
+     "instr": "mov    %dx,0x5a8(%ecx)",
+     "kind": "write",
+     "pc": "0x43ce45",
+     "what": "TextSpace x 写 0x5A8"
+    }
+   ],
+   "what": "TextFormat a / TextSpace x（-0x20..0x20，**同一对槽**）",
+   "writes": 3
+  },
+  {
+   "consumed": false,
+   "offset": "0x5aa",
+   "reads": 0,
+   "sites": [
+    {
+     "instr": "mov    %dx,0x5aa(%esi)",
+     "kind": "write",
+     "pc": "0x430f84",
+     "what": "窗口构造：按缺省值初始化样式块"
+    },
+    {
+     "instr": "mov    %dx,0x5aa(%ecx)",
+     "kind": "write",
+     "pc": "0x43cc6b",
+     "what": "TextFormat b 写 0x5AA"
+    },
+    {
+     "instr": "mov    %ax,0x5aa(%ecx)",
+     "kind": "write",
+     "pc": "0x43ce62",
+     "what": "TextSpace y 写 0x5AA"
+    }
+   ],
+   "what": "TextFormat b / TextSpace y（-0x20..0x20，**同一对槽**）",
+   "writes": 3
+  },
+  {
+   "consumed": true,
+   "offset": "0x5ac",
+   "reads": 2,
+   "sites": [
+    {
+     "instr": "mov    0x5ac(%esi),%ax",
+     "kind": "read",
+     "pc": "0x430e67",
+     "what": "文本复位：笔位 x := 0x5AC（**唯一被消费的 TextFormat 参数**）"
+    },
+    {
+     "instr": "mov    %ax,0x5ac(%esi)",
+     "kind": "write",
+     "pc": "0x430f8d",
+     "what": "窗口构造：按缺省值初始化样式块"
+    },
+    {
+     "instr": "mov    0x5ac(%esi),%cx",
+     "kind": "read",
+     "pc": "0x4337a9",
+     "what": "行首：笔位 x := 0x5AC"
+    },
+    {
+     "instr": "mov    %dx,0x5ac(%ecx)",
+     "kind": "write",
+     "pc": "0x43cca5",
+     "what": "TextFormat d 写 0x5AC"
+    }
+   ],
+   "what": "TextFormat d = 行首缩进（0..0x40；写时还把笔位 0x5E8 抬到 >= d）",
+   "writes": 2
+  },
+  {
+   "consumed": false,
+   "offset": "0x5ae",
+   "reads": 0,
+   "sites": [
+    {
+     "instr": "mov    %cx,0x5ae(%esi)",
+     "kind": "write",
+     "pc": "0x430f55",
+     "what": "窗口构造：按缺省值初始化样式块"
+    },
+    {
+     "instr": "mov    %dx,0x5ae(%ecx)",
+     "kind": "write",
+     "pc": "0x43cc83",
+     "what": "TextFormat c 写 0x5AE"
+    }
+   ],
+   "what": "TextFormat c（0..0x40）",
+   "writes": 2
+  },
+  {
+   "consumed": false,
+   "offset": "0x5b0",
+   "reads": 0,
+   "sites": [
+    {
+     "instr": "mov    %dx,0x5b0(%esi)",
+     "kind": "write",
+     "pc": "0x430f94",
+     "what": "窗口构造：按缺省值初始化样式块"
+    },
+    {
+     "instr": "mov    %ax,0x5b0(%ecx)",
+     "kind": "write",
+     "pc": "0x43cce3",
+     "what": "TextFormat f 写 0x5B0"
+    }
+   ],
+   "what": "TextFormat f（-0x10..0x10）",
+   "writes": 2
+  },
+  {
+   "consumed": false,
+   "offset": "0x5b4",
+   "reads": 0,
+   "sites": [
+    {
+     "instr": "mov    %ax,0x5b4(%esi)",
+     "kind": "write",
+     "pc": "0x430f9b",
+     "what": "窗口构造：按缺省值初始化样式块"
+    },
+    {
+     "instr": "mov    %dx,0x5b4(%ecx)",
+     "kind": "write",
+     "pc": "0x43ccc7",
+     "what": "TextFormat e 写 0x5B4"
+    }
+   ],
+   "what": "TextFormat e（-0x10..0x10）",
+   "writes": 2
+  },
+  {
+   "consumed": true,
+   "offset": "0x5d7",
+   "reads": 2,
+   "sites": [
+    {
+     "instr": "mov    0x5d7(%edi),%al",
+     "kind": "read",
+     "pc": "0x42db78",
+     "what": "存档序列化：把 0x5D7 当字节写进流（0x433850 的 style_block 之后）"
+    },
+    {
+     "instr": "mov    0x5d7(%esi),%cl",
+     "kind": "read",
+     "pc": "0x431084",
+     "what": "TextSkip 消费点：按 mode 位拼输入掩码，命中输入位就置 win+0x5D8=1"
+    },
+    {
+     "instr": "mov    %bl,0x5d7(%esi)",
+     "kind": "write",
+     "pc": "0x432394",
+     "what": "窗口构造：0x5D7 清零"
+    },
+    {
+     "instr": "mov    %al,0x5d7(%edi)",
+     "kind": "write",
+     "pc": "0x433a70"
+    },
+    {
+     "instr": "mov    %al,0x5d7(%ecx)",
+     "kind": "write",
+     "pc": "0x43ce06",
+     "what": "TextSkip 写 0x5D7"
+    }
+   ],
+   "what": "TextSkip mode（0..3）",
+   "writes": 3
+  }
+ ],
+ "textskip": {
+  "field": "tw+0x5d7",
+  "handler": "0x43cdd0",
+  "semantics": "TextSkip(mode 0..3) 选择\"哪些输入位算跳过\"：mode&1 → 掩码 0x90、mode&2 → 掩码 0x60（按位或），再拿 (engine+0x43C) 的输入按下位去 test；命中就置 win+0x5D8=1（跳过中）。本引擎只存 skip_mode、**没有**这个消费点（如实记录）。",
+  "sites": {
+   "mask_tested_against": {
+    "instr": "test   %edx,0x43c(%ecx)",
+    "pc": "0x4310a4",
+    "value": "engine+0x43C"
+   },
+   "mode_bit0_to_mask": {
+    "instr": "test   $0x1,%cl / mov $0x90,%edx",
+    "mask": "0x90",
+    "pc": "0x43108c",
+    "test": "test $0x1,%cl"
+   },
+   "mode_bit1_to_mask": {
+    "instr": "test   $0x2,%cl / or $0x60,%edx",
+    "mask": "0x60",
+    "pc": "0x431096",
+    "test": "test $0x2,%cl"
+   },
+   "on_hit": {
+    "effect": "win+0x5D8 = 1（跳过中）",
+    "instr": "movb   $0x1,0x5d8(%esi)",
+    "pc": "0x4310ac"
+   }
+  }
+ }
 }

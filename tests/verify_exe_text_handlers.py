@@ -118,7 +118,39 @@ def main():
     check('0..1' in (r119.get('a') or '') and '0..2' in (r119.get('b') or ''),
           'TextFunction 0..1 / 0..2 / 0..2')
 
-    print('== 5. C 侧一致性 ==')
+    print('== 5. 样式块字段的消费者清单（谁读、谁只写）==')
+    fields = {f['offset']: f for f in ref.get('style_fields') or []}
+    check(len(fields) == 10, '十个样式块字段都有记录（实际 %d）' % len(fields))
+    consumed = sorted(off for off, f in fields.items() if f.get('consumed'))
+    check(consumed == ['0x5ac', '0x5d7'],
+          '只有 0x5AC（行首缩进）和 0x5D7（TextSkip）有读点（实际 %s）'
+          % consumed)
+    check(fields.get('0x5ac', {}).get('reads') == 2,
+          '0x5AC 有两个读点：文本复位 0x430E67 + 行首 0x4337A9')
+    dead = [off for off, f in fields.items()
+            if not f.get('consumed') and off not in ('0x5ac', '0x5d7')]
+    check(len(dead) == 8, '其余 8 个字段是死存储（只写不读，实际 %d）' % len(dead))
+    for off in dead:
+        check(fields[off].get('writes', 0) >= 2,
+              '%s 有写入点（构造函数 + handler）' % off)
+    check('0x433976' in (ref.get('style_block_note') or ''),
+          'note 写明死字段也会被存档当 style_block 带进带出')
+
+    print('== 5b. TextSkip 的消费点（拼输入掩码）==')
+    ts = ref.get('textskip') or {}
+    sites = ts.get('sites') or {}
+    check((sites.get('mode_bit0_to_mask') or {}).get('mask') == '0x90',
+          'mode bit0 → 掩码 0x90')
+    check((sites.get('mode_bit1_to_mask') or {}).get('mask') == '0x60',
+          'mode bit1 → 掩码 0x60')
+    check('0x43C' in ((sites.get('mask_tested_against') or {}).get('value') or ''),
+          '掩码拿去 test engine+0x43C（输入按下位）')
+    check('0x5D8' in ((sites.get('on_hit') or {}).get('effect') or ''),
+          '命中就置 win+0x5D8 = 1')
+    check('没有' in (ts.get('semantics') or ''),
+          '如实记录：本引擎只存 skip_mode，没有这个消费点')
+
+    print('== 6. C 侧一致性 ==')
     gfx = read(os.path.join(FVP, 'src', 'gfx.c'))
     i = gfx.index('void gfx_text_set_color_ex')
     seg = gfx[i:i + 900]
@@ -152,6 +184,10 @@ def main():
     check('id >= FVP_TEXT_FONT_MIN && id <= id_max' in seg4,
           'set_font_ex 用传入的动态上界')
     check('has_id &&' in seg4 and 'has_id2 &&' in seg4, '非 int 的 id 被跳过')
+    seg127 = sysc[sysc.index('case 127:'):sysc.index('case 15:')]
+    check('args[0].type == (uint8_t)FVP_INT' in seg127 and
+          'args[1].type == (uint8_t)FVP_INT' in seg127,
+          'case 127 要求两个实参都是 int（原版 cmpb $0x2）')
 
     if fails:
         print('\nFAIL: %d 项不满足' % len(fails))

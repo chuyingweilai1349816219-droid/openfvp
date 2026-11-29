@@ -1933,9 +1933,13 @@ void fvp_syscall(FvpVM *vm, FvpThread *t, uint16_t cid)
             }
         }
         return;
-    /* 127 TextSkip(twIdx, mode 0..3)：静态分析 0x43CDD0，写 tw+0x5d7。 */
+    /* 127 TextSkip(twIdx, mode 0..3)：静态分析 0x43CDD0，写 tw+0x5d7。
+     * 原版两个分量都要求 `cmpb $0x2`（是 int）才处理；以前这里直接取 .i，
+     * 传 bool/null 时读到的是垃圾值。消费点（输入掩码 → win+0x5D8）本引擎
+     * 还没实现，如实记录在 ref/exe-text-handlers.json 的 textskip.semantics。 */
     case 127:
-        if (argc >= 2) {
+        if (argc >= 2 && args[0].type == (uint8_t)FVP_INT &&
+            args[1].type == (uint8_t)FVP_INT) {
             fvp_textattr_set_skip(vm->textattr, FVP_TEXT_WINDOWS,
                                   (int)args[0].i, (int)args[1].i);
         }
