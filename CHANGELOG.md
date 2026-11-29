@@ -4,6 +4,57 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-11-29（一百五十二续）：① 验收通过 —— 不靠 `--pick`，悬停+点击真的能把脚本点进正文
+
+### 1. 以前为什么一直"验收不了"
+
+之前的每一次验收都用 `--title-menu --pick 0`：它把第 0 项当成"已经点过"，
+**绕开了点击路径**。而点击路径要经过
+`click_edges → fvp_title_profile_hit() → title_hover → picked → 白场过渡 → fvp_vm_start()`，
+其中任何一环断了，用户从窗口点进去都会没反应。
+
+### 2. 这轮怎么验的
+
+窗口运行时 `--title-hover 0` 把光标预置在 New Game 上（等价于用户把鼠标移到
+菜单项），`--auto-click 1500` 每 1.5 s 合成一次点击边沿，**不给 `--pick`**：
+
+```
+title: picked New Game (item 0 at ... ms)
+title: start transition (800 ms, white)
+vm: started at pc=0x22f48 (white transition peak)
+text: [0] 　……。
+text: [9] 空
+text: [0] 　空から羽根が降っている。
+...
+```
+
+14 s 内 7 条正文、0 条 `」`，13 s 的截图 mean 167（已经离开白场）。
+
+所以目标 ① 描述的那个"卡在 265 等待环、点不进去"的现象，在第 335 轮把
+`Motion*Test` 改成真实查询之后**已经不存在了**；缺的是**验收方式**——这一轮补上。
+
+### 3. 新门禁
+
+`tests/verify_title_click_to_story.py`（已登记 `tests/run_all.py`，14 s 一次）：
+
+| 断言 | 当前值 |
+|---|---|
+| `title: picked New Game` | 有 |
+| `title: start transition` | 有 |
+| `vm: started at pc=0x` | 有 |
+| ≥ 4 条 `text:` | 7 |
+| 正文里 `」` 条数 | 0 |
+| 13 s 截图 mean < 220 | 167 |
+
+缺 `bin/fvp.exe` 或游戏数据时 SKIP。
+
+### 4. 诚实负面
+
+- 这只证明**点击路径通**，不证明标题动画（265 的 MotionAlpha 之类）真的播了；
+  265 不在批次覆盖集合里这件事仍然成立，属于目标 ③ 的"开场/标题动画收尾"。
+- 日志里 `picked New Game (item 0 at 17741332 ms)` 的时间戳明显是错的
+  （`title_shown_at` 没初始化），下一轮顺手修。
+
 ## [未发布] — 2026-11-29（一百五十一续）：`TextSize` 读完了 —— 39 是格宽、19 是格高，笔位按字形度量前进（撤回的实验确认撤对了）
 
 ### 1. 三个地址说话

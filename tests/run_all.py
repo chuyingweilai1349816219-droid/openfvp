@@ -1083,6 +1083,15 @@ def build_steps(args):
                            'the title background (script sets the title up '
                            'before the opening), end frame == static title'))
 
+    # 6.49696 ① 的验收：不靠 --pick，用"悬停 + 点击"从标题进正文（缺数据时 SKIP）
+    vct = os.path.join(HERE, 'verify_title_click_to_story.py')
+    steps.append(Step('verify_title_click_to_story.py', [PY, '-X', 'utf8', vct], 300,
+                      skip_reason=None,
+                      note='goal 1 without --pick: --title-hover 0 + --auto-click picks New '
+                           'Game, the white transition starts the VM, 14 s of clicking reaches '
+                           'the story (>=4 text lines, 0 "]"), and the 13 s frame has left '
+                           'the white peak'))
+
     # 6.497 标题背景合成模型（18 个候选里 measured+over 最好；需 Pillow+numpy）
     vbb = os.path.join(HERE, 'verify_title_bg_blend.py')
     steps.append(Step('verify_title_bg_blend.py', [PY, '-X', 'utf8', vbb], 900,
