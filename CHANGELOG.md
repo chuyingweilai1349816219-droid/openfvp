@@ -4,6 +4,38 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-11-29（一百五十一续）：`TextSize` 读完了 —— 39 是格宽、19 是格高，笔位按字形度量前进（撤回的实验确认撤对了）
+
+### 1. 三个地址说话
+
+新增 `ref/exe-text-size.json`（`scripts/extract-exe-text-size.py`，15 条关键指令）
++ `tests/verify_exe_text_size.py`（已登记 `tests/run_all.py`）：
+
+| 地址 | 事实 |
+|---|---|
+| `0x43CD60`（handler） | arg2 必须 `0xC..0x40` → `call 0x424820`；arg3 必须 `0x8..0x20` → `call 0x424870` |
+| `0x424820` | `mov %al,0x592(%ecx)` → **宽** |
+| `0x424870` | `mov %al,0x594(%ecx)` → **高** |
+| `0x430F6E` / `0x430F75` | TextBuff 初始化把 `0x592` 置 `0x10`(16)、`0x594` 置 `0x0C`(12) |
+| `0x433029..0x433048` | `pen(0x5E8) += (edi − [esp+0x18]) / 2` —— `edi` 是**字形度量** |
+
+### 2. 结论
+
+- 脚本的 `TextSize(0, 39, 19)`：39 是格宽、19 是格高；
+- 引擎**不拿格宽当固定步进**，笔位按字形度量前进 → 我们的自然 advance 本来就是对的；
+- 上一轮"格宽当步进"的实验（字距 39 px）**撤回得对**，本轮把它钉成门禁：
+  `verify_exe_text_size.py` 第 4 节会检查 `src/gfx.c` 里**没有** `FVP_TEXT_ADV`
+  这类实验代码。
+
+### 3. 还没解决的
+
+观感上"字看起来小"仍然是事实：19 px 是脚本给的字模格高，exe 的合法区间就是
+8..32。要判断"原版是不是也这么小"，只能拿原版同场景的帧来对照 —— 目前手里
+只有标题页真帧（`work/orig_scaled.png`），没有正文帧。**不拿"我觉得小"当依据。**
+
+本轮无渲染改动；门禁：新门禁 PASS、`check-docs` PASS、`make check` PASS、
+`run_all --fast` 沿用 114 PASS / 0 FAIL / 1 SKIP（`out/runall349b.log`）。
+
 ## [未发布] — 2026-11-29（一百五十续）：试了"格宽当步进"，观感反而变差；先撤回，并说明为什么这一步还不能拍板
 
 ### 1. 这轮做了什么

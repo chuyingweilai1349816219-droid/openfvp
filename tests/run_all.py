@@ -671,6 +671,16 @@ def build_steps(args):
                            'constants, so the oversized-scenery centring in render_sprite() '
                            'is our own heuristic and is now documented as unverified'))
 
+    # 6.49644 TextSize(126) 的宽/高落点与笔位前进（缺 work/ 时 SKIP）
+    vts = os.path.join(HERE, 'verify_exe_text_size.py')
+    steps.append(Step('verify_exe_text_size.py', [PY, '-X', 'utf8', vts], 600,
+                      skip_reason=None,
+                      note='TextSize arg2 (12..64) -> tw+0x592 width, arg3 (8..32) -> '
+                           'tw+0x594 height (setters 0x424820/0x424870); the pen advances by '
+                           'glyph metrics (0x433029..0x433048), not by the cell width, so the '
+                           'natural advance is right and the "cell width as step" experiment '
+                           'stays reverted'))
+
     # 6.49645 引擎自建对象表（14 张表的 base/size/count/ctor；缺 work/ 时 SKIP）
     veo = os.path.join(HERE, 'verify_exe_engine_objects.py')
     steps.append(Step('verify_exe_engine_objects.py', [PY, '-X', 'utf8', veo], 600,

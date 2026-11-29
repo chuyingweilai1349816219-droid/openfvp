@@ -1,0 +1,24 @@
+{
+ "func": "0x43cd60",
+ "args": {
+  "layer": "arg1 int 0..0x1F，取 engine+0x98+layer*4 的窗口",
+  "w": "arg2 int 0xC..0x40（12..64）→ 0x424820 → tw+0x592",
+  "h": "arg3 int 0x8..0x20（8..32）→ 0x424870 → tw+0x594"
+ },
+ "setters": {
+  "0x424820": "tw+0x592 = 宽",
+  "0x424870": "tw+0x594 = 高"
+ },
+ "defaults": {
+  "0x592": 16,
+  "0x594": 12,
+  "where": "0x430F6E / 0x430F75（TextBuff 初始化）"
+ },
+ "pen_advance": {
+  "site": "0x433029..0x433048",
+  "formula": "pen(0x5E8) += (edi - [esp+0x18]) / 2",
+  "note": "edi 是字形度量；**没有**用 0x592（格宽）当固定步进"
+ },
+ "conclusion": "39 = 格宽、19 = 格高；笔位按字形度量前进，所以自然 advance 是对的，\"格宽当步进\"没有 exe 依据。",
+ "note": "从 exe 静态分析抄出的 TextSize 字段/笔位事实（A 类）；由 scripts/extract-exe-text-size.py 生成"
+}
