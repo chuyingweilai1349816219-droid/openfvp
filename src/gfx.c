@@ -1960,13 +1960,23 @@ static void render_sprite(Gfx *g, GfxPrim *p, const GfxXf *xf)
     }
     s = &g->slot[p->graph];
     if (s->tex == NULL) {
+        if (getenv("FVP_DBG_RENDER") != NULL) {
+            fprintf(stderr, "  skip prim=%d reason=no-tex slot=%d name=%s\\n",
+                    p->id, p->graph, s->name != NULL ? s->name : "?");
+        }
         return;
     }
     if (slot_compose(g, p->graph, &compo, &cw, &ch) != 0) {
+        if (getenv("FVP_DBG_RENDER") != NULL) {
+            fprintf(stderr, "  skip prim=%d reason=compose-fail\\n", p->id);
+        }
         return;
     }
     alpha_eff = clampi((p->alpha * xf->alpha + 127) / 255, 0, 255);
     if (alpha_eff <= 0) {
+        if (getenv("FVP_DBG_RENDER") != NULL) {
+            fprintf(stderr, "  skip prim=%d reason=alpha0\\n", p->id);
+        }
         return;
     }
     scx = (double)p->scale_x / 1000.0;
