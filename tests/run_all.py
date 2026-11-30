@@ -1165,6 +1165,15 @@ def build_steps(args):
                            'portraits 1:1 at (x,y); the gate compares a default frame with a '
                            '--legacy-frames one and requires a difference on the right side'))
 
+    # 6.49696i 标题背景四层缩放是静态非等比，titlebg.c 的 from→to 是误读
+    vms = os.path.join(HERE, 'verify_title_bg_motion_static.py')
+    steps.append(Step('verify_title_bg_motion_static.py', [PY, '-X', 'utf8', vms], 120,
+                      skip_reason=None,
+                      note='ref/title-bg-motion.json: the four MotionMoveS2 calls pass (sx,sy,sx,sy) '
+                           'with sx!=sy -- static non-uniform scale; only MotionMoveR animates. '
+                           'titlebg.c currently interpolates scale_from->scale_to, which is the '
+                           'prime suspect for the 6.84 title-background residual'))
+
     # 6.49697 ② 的验收：FVPS v3 场景回放 == 实时帧（逐像素；缺数据时 SKIP）
     vsr = os.path.join(HERE, 'verify_scene_replay.py')
     steps.append(Step('verify_scene_replay.py', [PY, '-X', 'utf8', vsr], 900,
