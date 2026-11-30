@@ -4,6 +4,57 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-11-30（一百八十三续）：`--skip-to-story` 改成"先播 logo/淡入再跳过"，另修 compare 回退口径被 Makefile 误伤
+
+### 1. 用户实测：这一版启动**没有**厂商 logo、也没有标题背景的过渡入场
+
+因为上一轮的 `--skip-to-story` 太粗暴：它把"VM 已启动但还没有正文"的**整段**都
+不上屏了，于是厂商 logo（FAVORITE / FVP）和标题背景淡入也一起被藏掉。
+
+改成按时间分段：`--skip-to-story [MS]`（默认 9000）
+- **前 MS 毫秒照常播放**：厂商 logo、标题背景淡入都在；
+- 过了 MS 毫秒且还没有正文：注入点击把补丁脚本自己的文字菜单点掉，并停止上屏；
+- 出现第一条 `text:` 立刻恢复上屏；25 s 安全阀。
+
+启动器的 ini 已改成 `args=--title-menu --skip-to-story 9000`（桌面副本同步更新）。
+
+### 2. 完整套件第一次真跑：129/130，红的那条是"假过期"
+
+| 步骤 | 结果 |
+|---|---|
+| `tests/run_all.py --fast`（带 Pillow 的解释器） | **129 passed / 1 failed / 0 skipped**（864.7 s） |
+| 失败项：`compare.py --run` | 退出码 2 = **拒绝比对一个"过期"的 fvm** |
+
+原因：`compare.py` 在没有 `make` 的环境里走 mtime 回退口径，而回退把 **Makefile 的
+mtime** 也算进"fvm 依赖"——本轮给 Makefile 加了 `play` 目标（与 fvm 无关），于是
+fvm 被判过期。修法：回退口径**不再把 Makefile 算进去**（真正影响 fvm 的改动要么改到
+OBJ 里列的源文件，要么走 `make -q` 那条权威路径）。
+
+### 3. 本轮改动
+
+| 文件 | 改动 |
+|---|---|
+| `src/platform/win32/main_win32.c` | `--skip-to-story` 支持毫秒参数（先播 logo/淡入），帮助文本更新 |
+| `tests/compare.py` | 回退口径不再把 Makefile 的 mtime 算进 fvm 依赖（修假过期） |
+| `docs/win32-shell.md` | §5d 更新 MS 语义 |
+| `play-iroseka.ini` / `play-hoshimemo.ini`（本机，不入库） | `args` 改成 `--skip-to-story 9000` |
+
+### 4. 门禁
+
+| 门禁 | 结果 |
+|---|---|
+| `tests/run_all.py --fast`（带 Pillow/numpy 的解释器） | **PASS**：130 步，**130 passed / 0 failed / 0 skipped**（851.4 s；第一次真正整跑全绿） |
+| `tests/compare.py --run` | **PASS**（sha `7f9837ff…`） |
+| `scripts/check-docs.py` | **PASS** |
+
+### 5. 诚实负面
+
+- 上一轮交付的启动器**当场就该验证"logo/淡入还在不在"**，我只验了"能进正文"，漏了这一点。
+- 测试套件的 `compare.py` 回退口径已经坑过一次（第 27 轮假失败），这次换了个触发点
+  （Makefile），说明"回退口径"本身就是脆弱设计——正解是让套件始终带 `make` 跑，
+  但本机策略所限，暂时保留回退。
+- ESC 菜单、右下角快捷菜单、CG/立绘位置、水滴图元**仍未修**。
+
 ## [未发布] — 2026-11-30（一百八十二续）：修「点 New Game 后又进了一次标题」+ 交付**双击即玩**的验收启动器
 
 ### 1. 用户实测的 bug：New Game 之后先进到「logo + 文字菜单」那屏，再点一次才进正文

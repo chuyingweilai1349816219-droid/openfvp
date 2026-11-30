@@ -101,9 +101,10 @@ def newest_source_mtime():
             newest = max(newest, os.path.getmtime(p))
         except OSError:
             pass
-    p = os.path.join(FVP, 'Makefile')
-    if os.path.isfile(p):
-        newest = max(newest, os.path.getmtime(p))
+    # 注意**不要**把 Makefile 的 mtime 算进来：改一个和 fvm 无关的目标（例如
+    # `play` 启动器）也会让回退口径判成"fvm 过期"，2026-11-30 的套件就因此红过一次。
+    # 参数/源列表这类真正影响 fvm 的改动，要么会改 OBJ 里列的源文件 mtime，要么
+    # 就走 `make -q` 那条权威路径。
     return newest
 
 

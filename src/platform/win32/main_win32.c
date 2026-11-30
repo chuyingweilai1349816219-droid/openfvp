@@ -538,7 +538,7 @@ static const wchar_t *usage_text(void)
            L"  --title-bg-static   强制关掉标题背景动画（诊断/逐帧对比用）\n"
            L"  --title-bg-div N    背景动画的内部分辨率除数（1 默认 = 全分辨率最清晰，2/4/8 更快）\n"
            L"  --auto-click MS     每 MS 毫秒注入一次合成点击（配 --no-input 可确定性推进对话）\n"
-           L"  --skip-to-story     点了 New Game 后跳过脚本自己的开场/标题，直接进正文（验收用）\n"
+           L"  --skip-to-story MS  前 MS 毫秒照常播厂商 logo/标题淡入，之后跳过补丁脚本自己的文字菜单直接进正文（默认 9000）\n"
            L"  --dump-text-prims   每 500 ms 把文本图元 id/层号/位置/父链绝对位置写进日志\n"
            L"  --load-restart      Load(slot) 时读槽文件 + 复位场景 + 重启脚本（保留 globals/flags）\n"
            L"  --scene FILE       显示一帧已导出的渲染状态（work/scene_to_bin.py 产物；人眼验收）\n"
@@ -1028,7 +1028,12 @@ static int parse_args(int argc, wchar_t **argv, Options *o)
                 return 2;
             }
         } else if (wcscmp(a, L"--skip-to-story") == 0) {
-            o->skip_to_story = 1;
+            /* 可带毫秒：先正常播放 N 毫秒（logo/淡入），再跳过脚本自己的菜单 */
+            o->skip_to_story = 9000;
+            if (i + 1 < argc && argv[i + 1][0] >= L'0' &&
+                argv[i + 1][0] <= L'9') {
+                o->skip_to_story = _wtoi(argv[++i]);
+            }
         } else if (wcscmp(a, L"--auto-click") == 0 && i + 1 < argc) {
             int ms = _wtoi(argv[++i]);
 
@@ -4405,10 +4410,12 @@ int WINAPI WinMain(HINSTANCE inst, HINSTANCE prev, LPSTR cmdline, int show)
             auto_click_next = now + (double)opts.auto_click_ms / 1000.0;
             in->mouse_pressed = 1;
         }
-        /* --skip-to-story：脚本自己的开场/标题一路点过去，直到有正文。 */
-        if (opts.skip_to_story && vm.steps > 0 && vm.ntext == 0) {
-            if (now - skip_to_story_t0 > 12.0) {
-                opts.skip_to_story = 0; /* 安全阀：12 s 还没正文就正常上屏 */
+        /* --skip-to-story MS：前 MS 毫秒**照常播放**（厂商 logo、标题背景淡入），
+         * 之后才注入点击把补丁脚本自己的文字菜单点掉，直到出现正文。 */
+        if (opts.skip_to_story > 0 && vm.steps > 0 && vm.ntext == 0 &&
+            (now - skip_to_story_t0) * 1000.0 >= (double)opts.skip_to_story) {
+            if (now - skip_to_story_t0 > 25.0) {
+                opts.skip_to_story = 0; /* 安全阀：25 s 还没正文就正常上屏 */
             } else if (now >= skip_to_story_next) {
                 skip_to_story_next = now + 0.12;
                 in->mouse_pressed = 1;
@@ -5349,7 +5356,9 @@ int WINAPI WinMain(HINSTANCE inst, HINSTANCE prev, LPSTR cmdline, int show)
         }
             /* --skip-to-story：脚本自己的开场/标题这段**不上屏**（画面停在
              * 上一帧/空白），等第一条正文出现再正常显示。 */
-            if (!(opts.skip_to_story && vm.steps > 0 && vm.ntext == 0)) {
+            if (!(opts.skip_to_story > 0 && vm.steps > 0 && vm.ntext == 0 &&
+                  (now - skip_to_story_t0) * 1000.0 >=
+                      (double)opts.skip_to_story)) {
                 fvp_win32_present(&win, canvas, cw, ch);
             }
             present_ms = (now_sec() - p0) * 1000.0;
