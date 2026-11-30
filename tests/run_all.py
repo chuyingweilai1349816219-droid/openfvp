@@ -1163,6 +1163,16 @@ def build_steps(args):
                            'layers 8/9, ruby markup never renders literally, and '
                            '--scene replay is byte-identical'))
 
+    # 6.496997 ① 的门禁（第二部作品）：星空 标题→正文 的点击路径
+    vhc = os.path.join(HERE, 'verify_hoshimemo_click_to_story.py')
+    steps.append(Step('verify_hoshimemo_click_to_story.py',
+                      [PY, '-X', 'utf8', vhc], 900, skip_reason=None,
+                      note='goal 1 on the second title: --title-hover 0 + '
+                           '--auto-click (no --pick) picks GAME START, the white '
+                           'transition starts the VM, 20 s of clicking reaches '
+                           'the story (>=5 text lines incl. the layer-6 chapter '
+                           'cards), and the 18 s frame has left the white peak'))
+
     # 6.497 标题背景合成模型（18 个候选里 measured+over 最好；需 Pillow+numpy）
     vbb = os.path.join(HERE, 'verify_title_bg_blend.py')
     if has_module('PIL') and has_module('numpy'):
