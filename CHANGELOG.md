@@ -4,6 +4,62 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-01（一百九十四续）：静态非等比缩放被像素数据否定——残差 6.84 → 28.43，已回退
+
+### 1. 实验：按上一轮的假设改实现，然后测
+
+上一轮（一百九十三续）从"四元组两两相等"推出四层缩放应是**静态非等比**
+（A 1300×900、C 2500×800、D 4000×800、B 1600×800），只有角度做动画。本轮照此改
+`src/titlebg.c`（`scale_x = def->scale_from`、`scale_y = def->scale_to`，角度仍插值），
+并同步更新 `tests/test_titlebg.c`（1799 项全过）。
+
+然后跑 `verify_title_bg_layers.py` 的真实测量：
+
+| 配置 | 改前 | 改后 |
+|---|---|---|
+| baseline | **6.84** | **28.43** |
+| skip-A | 128.56 | 139.19 |
+| skip-B | 8.84 | 27.96 |
+| skip-C | 5.96 | 27.68 |
+| skip-D | 5.38 | 28.43 |
+| skip-CD | 4.50 | 27.68 |
+| end-state | 9.15 | 28.62 |
+
+**全项恶化**。非等比拉伸（1.3×0.9 之类）让标题背景明显变形，与冻结的原版帧差
+得更远。所以"静态非等比"这个解释被数据否定。
+
+### 2. 回退与现在的结论
+
+`src/titlebg.c`、`tests/test_titlebg.c` 已回退（`make check` 恢复
+`test_titlebg: 2167 passed`），`verify_title_bg_layers` 恢复 baseline **6.84**。
+
+`MotionMoveS2(prim, 1300, 900, 1300, 900, 25000, 3)` 的四个缩放实参到底什么意思：
+
+- 不是"静态 (sx,sy)"（本轮否定，残差翻 4 倍）；
+- "from→to 插值"（1300→900 等比）在像素上明显更接近原版（6.84），但为什么
+  四个实参两两相等、而 time=25000 仍有意义，还没解释；
+- handler `0x43AF99..0x43B07A` 的 push 顺序（flag, mode, time, edx, ebx, …）
+  还没完整解出 `0x42D670` 的补间签名——下一轮从那里继续。
+
+### 3. 门禁
+
+| 门禁 | 结果 |
+|---|---|
+| `mingw32-make check` | **PASS**（`test_titlebg: 2167 passed, 0 failed`） |
+| `tests/verify_title_bg_layers.py` | **PASS**（baseline 6.84 恢复） |
+| `tests/run_all.py --fast` | **PASS**：138 步，**138 passed / 0 failed / 0 skipped**（1178.5 s） |
+| `tests/compare.py --run` | <!--CMP--> |
+| `tests/verify_gfx.ps1 -SkipDump` | **PASS**（289 px / PSNR 49.95 dB / SSIM 0.99971，与冻结基线一致） |
+| `scripts/check-docs.py` | **PASS**（0 missing path，35 份文档通知齐全） |
+
+### 4. 诚实负面
+
+- 上一轮把"四元组两两相等 ⇒ 静态"当成强推论，本轮证明它**在像素上站不住**；
+  这是典型的"静态分析线索需要像素验证"的案例，已记录在案。
+- 本轮没有改善任何指标：标题背景残差仍是 6.84，只是排除了一个错误方向。
+- 又踩了一次"`make all` 不重编 `bin/fvp.exe`"的坑（本轮的第一次测量拿到的是旧
+  二进制的 6.84，差点误判"改动无效"）；`rm bin/fvp.exe` 后才量到 28.43。
+
 ## [未发布] — 2026-12-01（一百九十三续）：标题背景四层缩放被读错——脚本给的是静态非等比，实现当成了 from→to 动画
 
 ### 1. 证据：四元组两两相等
