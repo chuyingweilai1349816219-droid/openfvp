@@ -1648,6 +1648,33 @@ int fvp_vm_color_set(FvpVM *vm, int index, int r, int g, int b, int a,
     return wrote;
 }
 
+/* ColorSet(7) 定义的调色板取色：调色板是 BGRA 四字节，这里按 R/G/B/A 输出。
+ * TextColor(112) 的三个分量是**调色板索引**（不是 RGB）：原版 handler 0x43C8D0
+ * 对每个分量做 `mov 0x6a491c(engine, idx, 4) → tw+0x598/0x59C/0x5A0`，也就是
+ * 先查表再把 32 位颜色写进窗口。返回 0 = 该条目从没被 ColorSet 定义过。 */
+int fvp_vm_color_get(const FvpVM *vm, int index, int *r, int *g, int *b, int *a)
+{
+    if (vm == NULL || index < 0 || index > 0xFF) {
+        return 0;
+    }
+    if (!vm->palette_set[index]) {
+        return 0;
+    }
+    if (r != NULL) {
+        *r = vm->palette[index][2];
+    }
+    if (g != NULL) {
+        *g = vm->palette[index][1];
+    }
+    if (b != NULL) {
+        *b = vm->palette[index][0];
+    }
+    if (a != NULL) {
+        *a = vm->palette[index][3];
+    }
+    return 1;
+}
+
 int fvp_vm_parts_motion(FvpVM *vm, const FvpValue *parts, const FvpValue *arg2,
                         const FvpValue *arg3)
 {

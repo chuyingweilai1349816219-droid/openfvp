@@ -1218,6 +1218,15 @@ def build_steps(args):
                            'match ref/script-text-calls.json: colours and sizes are '
                            'script constants, so they do not need original frames'))
 
+    # 6.49704 TextColor 的调色板索引语义（静态 + 运行期）
+    vtp = os.path.join(HERE, 'verify_text_palette.py')
+    steps.append(Step('verify_text_palette.py', [PY, '-X', 'utf8', vtp], 600,
+                      skip_reason=None,
+                      note='TextColor takes ColorSet palette indices, not RGB: the '
+                           'frozen script palette has index 10 = pure white and '
+                           'the runtime log must show TextColor layer=0 '
+                           'palette[10]=(255,255,255,255) for the narration'))
+
     # 6.497 标题背景合成模型（18 个候选里 measured+over 最好；需 Pillow+numpy）
     vbb = os.path.join(HERE, 'verify_title_bg_blend.py')
     if has_module('PIL') and has_module('numpy'):

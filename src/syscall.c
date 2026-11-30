@@ -775,20 +775,47 @@ static int fvp_sys_gfx(FvpVM *vm, FvpThread *t, const FvpValue *a,
             b->on_text(b->text_ud, id, NULL, 1);
         }
         break;
-    case 112: /* TextColor(layer, R, G, B)：原版 0x43C8D0 逐分量要求 int 且 0..0xFF，
-               * 不满足的那一个保持原值（不是钳位/取低位）。 */
+    case 112: /* TextColor(layer, c1, c2, c3)：原版 0x43C8D0 逐分量要求 int 且
+               * 0..0xFF，不满足的那一个保持原值（不是钳位/取低位）。
+               *
+               * **三个分量是 ColorSet(7) 调色板的索引，不是 RGB**：handler 对每个
+               * 分量做 `mov 0x6a491c(engine, idx, 4) → tw+0x598 / +0x59C / +0x5A0`
+               * （0x424800 / 0x424830 / 0x424890 三个 setter），也就是先查表再写
+               * 32 位颜色。2026-11-30 用户实测「旁白颜色不对」就是这条：脚本写
+               * TextColor(0, 10, 11, 100)，palette[10] = 白，我们却把 10/11/100
+               * 当成 RGB 画成了深蓝。
+               * 这里查表取**第一个分量**当文字颜色（原版 tw+0x598，绘制主色）；
+               * 调色板里没有该条目时退回按 RGB 解释，保持旧行为。 */
         if (getenv("FVP_DEBUG_TEXT") != NULL) {
-            fprintf(stderr, "TextColor layer=%d r=%d g=%d b=%d\n", id,
+            fprintf(stderr, "TextColor layer=%d idx=%d,%d,%d (pc=0x%06x)\n", id,
                     argc > 1 ? fvp_gfx_int(&a[1]) : -1,
                     argc > 2 ? fvp_gfx_int(&a[2]) : -1,
-                    argc > 3 ? fvp_gfx_int(&a[3]) : -1);
+                    argc > 3 ? fvp_gfx_int(&a[3]) : -1,
+                    (unsigned)vm->last_pc);
         }
         if (argc > 3) {
-            gfx_text_set_color_ex(g, id,
-                                  fvp_gfx_int(&a[1]), fvp_gfx_int(&a[2]),
-                                  fvp_gfx_int(&a[3]),
-                                  fvp_gfx_is_int(&a[1]), fvp_gfx_is_int(&a[2]),
-                                  fvp_gfx_is_int(&a[3]));
+            int c1 = fvp_gfx_int(&a[1]);
+            int c2 = fvp_gfx_int(&a[2]);
+            int c3 = fvp_gfx_int(&a[3]);
+            int pr = 0;
+            int pg = 0;
+            int pb = 0;
+            int pa = 0;
+
+            if (fvp_gfx_is_int(&a[1]) && fvp_vm_color_get(vm, c1, &pr, &pg, &pb,
+                                                          &pa)) {
+                gfx_text_set_color_ex(g, id, pr, pg, pb, 1, 1, 1);
+                if (getenv("FVP_DEBUG_TEXT") != NULL) {
+                    fprintf(stderr,
+                            "TextColor layer=%d palette[%d]=(%d,%d,%d,%d)\n",
+                            id, c1, pr, pg, pb, pa);
+                }
+            } else {
+                gfx_text_set_color_ex(g, id, c1, c2, c3,
+                                      fvp_gfx_is_int(&a[1]),
+                                      fvp_gfx_is_int(&a[2]),
+                                      fvp_gfx_is_int(&a[3]));
+            }
         }
         break;
     case 120: /* TextOutSize(layer, w, h)：两个分量各自要求 int 才写（原版 handler
@@ -866,9 +893,10 @@ static int fvp_sys_gfx(FvpVM *vm, FvpThread *t, const FvpValue *a,
     case 126: /* TextSize(layer, w, h)：原版 handler 0x43CD60 逐分量要求 int +
                * 范围（12..64 / 8..32），越界/非 int 的那一个保持原值。 */
         if (getenv("FVP_DEBUG_TEXT") != NULL) {
-            fprintf(stderr, "TextSize layer=%d w=%d h=%d\n", id,
+            fprintf(stderr, "TextSize layer=%d w=%d h=%d (pc=0x%06x)\n", id,
                     argc > 1 ? fvp_gfx_int(&a[1]) : -1,
-                    argc > 2 ? fvp_gfx_int(&a[2]) : -1);
+                    argc > 2 ? fvp_gfx_int(&a[2]) : -1,
+                    (unsigned)vm->last_pc);
         }
         if (argc > 1) {
             int has_w = fvp_gfx_is_int(&a[1]);

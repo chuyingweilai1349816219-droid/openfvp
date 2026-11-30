@@ -123,6 +123,38 @@ def scan(code):
     return out
 
 
+def scan_colorset(code):
+    """ColorSet(7) 的调色板定义：ColorSet(idx, R, G, B, A) → palette[idx]。
+    TextColor(112) 的三个分量是这张表的**索引**（exe setter 0x424800/0x424830/
+    0x424890 做 `mov engine+0x6a491c(idx,4) → tw+0x598/0x59C/0x5A0`）。"""
+    pcs = sorted(code.instr)
+    idx = {pc: i for i, pc in enumerate(pcs)}
+    out = []
+    for pc in pcs:
+        size, name, args = code.instr[pc]
+        if name != 'syscall' or not args or int(args[0]) != 7:
+            continue
+        i = idx[pc]
+        pushed = []
+        k = i - 1
+        while k >= 0 and len(pushed) < 5:
+            p2 = pcs[k]
+            if not code.instr[p2][1].startswith('push'):
+                break
+            pushed.append((p2, arg_of(code.instr[p2])))
+            k -= 1
+        pushed.reverse()
+        if len(pushed) != 5:
+            continue
+        vals = [v for _p, (_k, v) in pushed]
+        if not all(isinstance(v, int) for v in vals):
+            continue
+        out.append({'pc': '0x%06x' % pc,
+                    'index': vals[0],
+                    'rgba': vals[1:5]})
+    return out
+
+
 def summarise(calls):
     """按命令聚合"层号 + 字面量"的种类与次数（只含数值，不含台词）。"""
     agg = {}
@@ -144,8 +176,11 @@ def summarise(calls):
 def build(hcb, game):
     code = load_code(hcb)
     calls = scan(code)
+    palette = scan_colorset(code)
     return {
         'game': game,
+        'colorset_count': len(palette),
+        'palette': palette,
         'hcb_size': os.path.getsize(hcb),
         'call_count': len(calls),
         'by_cmd': summarise(calls),

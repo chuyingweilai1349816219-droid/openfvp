@@ -4,6 +4,65 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-11-30（一百八十一续）：`TextColor` 是**调色板索引**不是 RGB —— 修掉「旁白颜色不对」（旁白本该是纯白）
+
+### 1. 用户实测：原版旁白是**白色**，我们画成深蓝
+
+上一轮我从脚本里抄出 `TextColor(0, 10, 11, 100)` 就以为"颜色是脚本写的深蓝"，**这个
+前提错了**。用户贴出原版帧：旁白是**近白色**。继续拆 exe handler 才看清：
+
+| 事实 | 出处 |
+|---|---|
+| `TextColor` 的三个分量是 `ColorSet(7)` 调色板的**索引** | handler `0x43C8D0`：每个分量 `mov engine+0x6a491c + idx*4 → tw+0x598 / +0x59C / +0x5A0`（三个 setter `0x424800` / `0x424830` / `0x424890`）—— 先查表，再把 32 位颜色写进文本窗口 |
+| 调色板由脚本 `ColorSet(idx,R,G,B,A)` 定义 | 五彩 39 条字面量 / 星空 50 条 |
+| 五彩 layer 0 = `TextColor(0, 10, 11, 100)` | `ColorSet(10)=(255,255,255,255)` **纯白**；11=(150,150,150,200)；100=(0,64,64,180) |
+
+所以旁白是**白色**（palette[10]），我们却把 10/11/100 当 RGB 画成深蓝 —— 这就是
+"颜色不对"。
+
+### 2. 修法
+
+- `src/vm.c` / `src/vm.h`：新增 `fvp_vm_color_get()`（从 `ColorSet` 写入的 256 项
+  BGRA 调色板取色，返回 R/G/B/A；`palette_set[idx]==0` 表示该条目从未定义）；
+- `src/syscall.c` 的 `TextColor(112)`：先按索引查表，命中就把解析出的 RGB 交给
+  `gfx_text_set_color_ex()`；没命中才退回"按 RGB 解释"（旧行为，避免把未定义条目
+  画成黑色）；
+- 调试日志同时打印索引与解析结果（`TextColor layer=0 idx=10,11,100` +
+  `palette[10]=(255,255,255,255)`），便于对账。
+
+实测：旁白帧最亮像素从深蓝变成 **(255,255,254)**，截图 `out/p37/narr.png`。
+
+### 3. 本轮改动
+
+| 文件 | 改动 |
+|---|---|
+| `src/vm.c` / `src/vm.h` | 新增调色板取色 `fvp_vm_color_get()` |
+| `src/syscall.c` | `TextColor(112)` 走调色板查表（未定义条目退回旧行为）；日志带 pc/索引/解析结果 |
+| `scripts/extract-script-text-calls.py` | 同时扫 `ColorSet(7)` 的调色板定义 |
+| `ref/script-text-calls.json` | 增加两作的 `palette`（五彩 39 / 星空 50 条字面量） |
+| `tests/verify_text_palette.py` | 新增门禁：静态 palette[10]=纯白 + 运行期日志出现 `palette[10]=(255,255,255,255)` |
+| `tests/run_all.py` | 登记（全量 **130 步**） |
+| `docs/c-gfx.md` | 新增 §3a-bis：TextColor 的调色板语义 |
+
+### 4. 门禁
+
+| 门禁 | 结果 |
+|---|---|
+| `tests/verify_text_palette.py` | **PASS**（静态 5 项 + 运行期 3 项） |
+| `tests/verify_script_text_calls.py` | **PASS**（与基线逐字节一致） |
+| `tests/verify_gfx.ps1 -SkipDump` | **PASS**（289 px / 49.95 dB，未变——该帧文本颜色不在比对区域） |
+| `mingw32-make -f Makefile check` | **PASS** |
+| `tests/compare.py --run` | **PASS**（fvm 不链接 gfx，行为不变） |
+| `scripts/check-docs.py` | **PASS** |
+
+### 5. 诚实负面
+
+- 只用了**第一个**分量（tw+0x598，主色）；后两个（`+0x59C`/`+0x5A0`，可能是描边/阴影色）
+  **还没接**——`tw+0x597`（阴影距离）无读点，但这两个颜色字段的消费路径尚未定位。
+- 上一轮那条"颜色是脚本写的深蓝"是**错误结论**，已在本文更正；`cc2574f` 的提交信息
+  里那句同义表述同样作废（不回改历史提交，以此条为准）。
+- 用户报的 CG/立绘位置、水滴图元、右下角菜单、ESC 菜单**仍未修**。
+
 ## [未发布] — 2026-11-30（一百八十续）：把「旁白的字号与颜色」从 exe 与脚本里**静态拆出来**（不靠抓原版帧）
 
 ### 1. 用户提问：字号/颜色不能靠逆向拆吗？——能，而且已经拆出前半段

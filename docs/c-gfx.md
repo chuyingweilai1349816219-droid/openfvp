@@ -1017,6 +1017,23 @@ v4 在 `pos1` 之后补 **`fmt[0..5]`（6 个 i32）**；装载侧先 `gfx_text_
 （常规对话框帧）、`tests/verify_hoshimemo_story.py`（第二部作品 hoshimemo 的旁白帧，见 3c）、
 `tests/verify_hoshimemo_dialogue.py`（hoshimemo 的常规对话框帧，见 3d）。
 
+### 3a-bis. `TextColor` 是**调色板索引**，不是 RGB（2026-11-30，第 38 轮）
+
+以前把 `TextColor(layer, a, b, c)` 的三个分量当 RGB 用，正文/旁白被画成深蓝。原版不是
+这么用的：
+
+| 事实 | 出处 |
+|---|---|
+| `TextColor` 的三个分量是 `ColorSet(7)` 调色板的**索引** | exe handler `0x43C8D0`：每个分量 `mov engine+0x6a491c + idx*4 → tw+0x598 / +0x59C / +0x5A0`（setter `0x424800` / `0x424830` / `0x424890`） |
+| 调色板由脚本定义 | `ColorSet(7)`：`ColorSet(idx, R, G, B, A)`，idx 0..0xFF |
+| 五彩斑斓 layer 0 的调用 | `TextColor(0, 10, 11, 100)`；`ColorSet(10, 255,255,255,255)` → **旁白是白色**（palette 11=(150,150,150,200)、palette 100=(0,64,64,180)） |
+| 声音：没有阴影/描边 | `tw+0x597`（TextShadowDist）在全 exe **无读点** |
+
+所以渲染侧必须"先查表再上色"，而调色板来自脚本运行期的 `ColorSet` 序列。门禁：
+`tests/verify_text_palette.py`（静态基线 + 运行期日志必须出现
+`TextColor layer=0 palette[10]=(255,255,255,255)`）。
+`ref/script-text-calls.json` 里同时冻结了两作的调色板字面量条目（五彩 39 条 / 星空 50 条）。
+
 ### 3b. v5：`size_h_set`（2026-11-29，第 18 轮）
 
 常规对话框帧（551 @ (431,880)、面板 1024×202）第一次回放时差 1765 px，差异正好在

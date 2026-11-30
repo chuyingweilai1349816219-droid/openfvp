@@ -665,6 +665,10 @@ int fvp_vm_graph_rgb(FvpVM *vm, const FvpValue *slot, const FvpValue *r,
 /* PartsMotion(66) / PartsMotionPause(67) / PartsMotionStop(68)：
  * partsId 0..0x3F（Stop 是 1..0x3F）；返回 1 = 生效。 */
 /* ColorSet(7)：index 0..0xFF，四个分量各自 int 才写（BGRA），否则保持原值。 */
+/* ColorSet(7) 的调色板取色（TextColor 的三个分量是索引，不是 RGB）。 */
+int fvp_vm_color_get(const FvpVM *vm, int index, int *r, int *g, int *b,
+                     int *a);
+
 int fvp_vm_color_set(FvpVM *vm, int index, int r, int g, int b, int a,
                      int has_r, int has_g, int has_b, int has_a);
 
