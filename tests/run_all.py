@@ -1113,6 +1113,15 @@ def build_steps(args):
                            'click after the opening must start it exactly once: the title menu '
                            'cannot float back on top of the story (the 2026-11-30 report)'))
 
+    # 6.49696c 右下角快捷命令条（fc_*）的命中链路：图标坐标 + PrimHit 命中
+    vqm = os.path.join(HERE, 'verify_quick_menu_hit.py')
+    steps.append(Step('verify_quick_menu_hit.py', [PY, '-X', 'utf8', vqm], 300,
+                      skip_reason=None,
+                      note='the fc_* quick-command bar is at (1560..1810, 1010/1035) with '
+                           '40x40 icons; PrimHit on the icon centre must report a hit '
+                           '(FVP_DBG_PRIMHIT). The command dispatch after the hit is still '
+                           'unimplemented -- see CHANGELOG 一百八十五续'))
+
     # 6.49697 ② 的验收：FVPS v3 场景回放 == 实时帧（逐像素；缺数据时 SKIP）
     vsr = os.path.join(HERE, 'verify_scene_replay.py')
     steps.append(Step('verify_scene_replay.py', [PY, '-X', 'utf8', vsr], 900,

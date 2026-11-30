@@ -3959,6 +3959,17 @@ void gfx_debug_dump_prims(Gfx *g, FILE *out)
     }
 }
 
+/* 诊断开关缓存（避免每次 PrimHit 都查环境变量）。 */
+static int dbg_primhit_on(void)
+{
+    static int on = -1;
+
+    if (on < 0) {
+        on = (getenv("FVP_DBG_PRIMHIT") != NULL) ? 1 : 0;
+    }
+    return on;
+}
+
 int gfx_prim_hit(Gfx *g, int prim_id, int ignore_draw, int cx, int cy)
 {
     int parent;
@@ -4007,7 +4018,36 @@ int gfx_prim_hit(Gfx *g, int prim_id, int ignore_draw, int cx, int cy)
     if (!reached_root) {
         return 0; /* 0x43B943：链没经过根 → 未命中 */
     }
-    return prim_hit_rect(g, prim_id, accx, accy, cx, cy, 0);
+    {
+        int r = prim_hit_rect(g, prim_id, accx, accy, cx, cy, 0);
+
+        /* 诊断（FVP_DBG_PRIMHIT=1）：把"脚本问图元 X 有没有被点到"的完整输入
+         * 打出来——光标、父链累加、图元自身 x/y/WH、图片尺寸与图头偏移。
+         * 缺这组数字时只能猜"为什么点不动"；默认关，不影响渲染与门禁。 */
+        if (dbg_primhit_on()) {
+            const GfxPrim *p = &g->prim[prim_id];
+            int ix = -1;
+            int iy = -1;
+            int iw = -1;
+            int ih = -1;
+
+            if (p->graph >= 0 && p->graph < GFX_GRAPH_MAX &&
+                g->slot[p->graph].tex != NULL) {
+                ix = g->slot[p->graph].tex->img.x;
+                iy = g->slot[p->graph].tex->img.y;
+                iw = g->slot[p->graph].tex->img.w;
+                ih = g->slot[p->graph].tex->img.h;
+            }
+            fprintf(stderr,
+                    "[primhit] id=%d hit=%d cursor=(%d,%d) acc=(%d,%d) "
+                    "prim_xy=(%d,%d) wh_set=%d wh=%u,%u img=(%d,%d,%d,%d) "
+                    "type=%u draw=%u\n",
+                    prim_id, r, cx, cy, accx, accy, p->x, p->y,
+                    (int)p->wh_set, (unsigned)p->w, (unsigned)p->h, ix, iy,
+                    iw, ih, (unsigned)p->type, (unsigned)p->draw);
+        }
+        return r;
+    }
 }
 
 /* ---- text API -------------------------------------------------------- */

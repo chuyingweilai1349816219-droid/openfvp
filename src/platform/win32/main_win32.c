@@ -4871,7 +4871,15 @@ int WINAPI WinMain(HINSTANCE inst, HINSTANCE prev, LPSTR cmdline, int show)
         if (text_hold_until <= now || click_armed) {
             uint64_t target = vm.steps + (uint64_t)opts.burst_steps;
             int polls = 0;
+            int click_polled = 0;
 
+            /* 本帧点击掩码：一次点击在整段 VM 时间里对所有 InputGetDown 可见
+             * （原版每帧 engine+0x43C 的位掩码）。旧实现只让"第一条被轮询到
+             * 的 InputGetDown"看到按下，脚本"先推进对话、再分发 fc_* 快捷
+             * 命令条"的顺序使后面的分发永远读不到点击。 */
+            if (click_armed) {
+                vm.frame_click_mask = vm.click_mask > 0 ? vm.click_mask : 1;
+            }
             while (vm.steps < target && vm.nthreads > 0 && !win.quit) {
                 int is_poll = 0;
                 if (fvp_vm_stalled(&vm)) {
@@ -4890,21 +4898,12 @@ int WINAPI WinMain(HINSTANCE inst, HINSTANCE prev, LPSTR cmdline, int show)
                         }
                     }
                 }
-                if (will_poll) {
-                    /* InputGetDown (cmd 31) is the script's click poll.  The
-                     * syscall stub reports "down" only while vm->click_period
-                     * is set, so hold it for exactly the one instruction that
-                     * polls: a real mouse press becomes a single edge-triggered
-                     * click the script can see, with no busy-wait. */
-                    vm.click_period = 2;
-                }
                 before = vm.steps;
                 fvp_vm_run(&vm, before + 1u);
                 if (will_poll) {
-                    vm.click_period = 0;
-                    if (vm.steps == before + 1u) {
-                        click_armed = 0;
-                        fvp_logf("input: click consumed by InputGetDown at "
+                    if (!click_polled && vm.steps == before + 1u) {
+                        click_polled = 1;
+                        fvp_logf("input: click seen by InputGetDown at "
                                  "steps=%llu",
                                  (unsigned long long)vm.steps);
                     }
@@ -4922,6 +4921,13 @@ int WINAPI WinMain(HINSTANCE inst, HINSTANCE prev, LPSTR cmdline, int show)
                         break; /* script is waiting for a click */
                     }
                 }
+            }
+            vm.prev_frame_click_mask = vm.frame_click_mask;
+            vm.frame_click_mask = 0;
+            if (click_polled) {
+                click_armed = 0;
+                fvp_logf("input: click consumed by InputGetDown at steps=%llu",
+                         (unsigned long long)vm.steps);
             }
         }
 

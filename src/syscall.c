@@ -1730,8 +1730,14 @@ void fvp_syscall(FvpVM *vm, FvpThread *t, uint16_t cid)
                *   syscall 31; test 位  /  syscall 35; ...  （等一次变化）
                * 而不是只要按着就成立。我们以前让 600 步里有 2 步持续为按下，
                * 没有边沿 → 那些等边沿的循环 4M 步也退不出来（CHANGELOG 五十二/五十三）。
-               * 现在：第 0 步 = 按下，第 1 步 = 抬起边沿（InputGetUp），其余为 0。 */
-        if (vm->click_period > 0 &&
+               * 现在：第 0 步 = 按下，第 1 步 = 抬起边沿（InputGetUp），其余为 0。
+               *
+               * frame_click_mask 优先：点击在**本帧内**对所有调用可见（原版就是
+               * 每帧一个掩码）。只让第一次调用看到时，脚本"先处理对话推进、
+               * 再分发快捷命令条"的顺序会让后面的分发永远读不到点击。 */
+        if (vm->frame_click_mask != 0) {
+            t->temp = fvp_make_int(vm->frame_click_mask);
+        } else if (vm->click_period > 0 &&
             (vm->steps % (uint64_t)vm->click_period) == 0u) {
             t->temp = fvp_make_int(vm->click_mask > 0 ? vm->click_mask : 1);
         } else {
@@ -1739,8 +1745,12 @@ void fvp_syscall(FvpVM *vm, FvpThread *t, uint16_t cid)
         }
         return;
     case 35: /* InputGetUp（cmd_table: 35 = InputGetUp, 36 = InputGetWheel）
-               * 抬起边沿：合成点击按下的**下一步**。 */
-        if (vm->click_period > 0 &&
+               * 抬起边沿：上一帧有按下掩码、本帧没有 → 报抬起。 */
+        if (vm->prev_frame_click_mask != 0 && vm->frame_click_mask == 0) {
+            t->temp = fvp_make_int(vm->prev_frame_click_mask > 0
+                                       ? vm->prev_frame_click_mask
+                                       : 1);
+        } else if (vm->click_period > 0 &&
             (vm->steps % (uint64_t)vm->click_period) == 1u) {
             t->temp = fvp_make_int(vm->click_mask > 0 ? vm->click_mask : 1);
         } else {

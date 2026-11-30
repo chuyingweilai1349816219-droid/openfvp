@@ -260,6 +260,12 @@ defaults)`，不阻塞启动；文件损坏时打 `save: ... is not a valid save
    OP（多项用 `;` 分隔）——两个都是**逐层诊断**开关，默认不设 → 行为完全不变。
    用它们把"和原版差多少"拆到具体层：`tests/verify_title_bg_layers.py` 就是这套
    分解的门禁（五彩斑斓在相位 14200 ms 下：默认 6.84、跳过 C+D 只有 4.50）。
+    排查**点击命中**时设 `FVP_DBG_PRIMHIT=1`：每次脚本调 `PrimHit(76)` 都会在
+   stderr 打一行 `[primhit] id=… hit=… cursor=… acc=… prim_xy=… wh_set=… wh=… img=(x,y,w,h)`。
+   它同时回答三件事：脚本问的是哪个图元、光标算不算在矩形里、矩形是怎么由
+   "图头偏移 + prim.x/y + 父链累加"算出来的。`tests/verify_quick_menu_hit.py`
+   用它钉住右下角 `fc_*` 快捷命令条的命中链路（11 个 40×40 按钮，上排 y=1010、
+   下排 y=1035，x 1560..1810，图头坐标见 `docs/render-model.md` §8 的更正）。
 3. **滚轮已接**：壳把累加量交给 VM，`InputGetWheel`（36）取走并清零（`tests/test_wheel.c` 有 8 项用例）；缺的是「原版引擎取走时机的对照验证」，需要脚本真的调用它。
    同理键盘只有 Enter/空格（= 左键）有语义，其它键不转发。
 4. **音频目前是静音的**：waveOut 通路、缓冲循环、`snd_mix` 都验证过在跑

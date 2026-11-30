@@ -1224,6 +1224,8 @@ void fvp_vm_init(FvpVM *vm, FvpHcb *hcb, int quiet)
     vm->cy = 540;
     vm->click_period = 0;
     vm->click_mask = 1;
+    vm->frame_click_mask = 0;
+    vm->prev_frame_click_mask = 0;
     fvp_arena_init(&vm->arena);
     fvp_map_init(&vm->garr);
     fvp_map_init(&vm->larr);

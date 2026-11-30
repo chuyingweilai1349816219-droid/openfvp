@@ -290,6 +290,16 @@ typedef struct FvpVM {
      * 又用 	est（= (a & (1<<b)) != 0）逐位取，所以只返回 1（bit 0）永远
      * 满足不了 poll bit 1 / bit 3 的等待循环。默认 1 = 保持既有行为。 */
     int click_mask;
+    /* 帧级点击掩码：一次点击只在**当前帧**内有效。原版 InputGetDown(31) 返回
+     * engine+0x43C，那是输入子系统每帧采样的位掩码——同一帧里脚本调多少次都
+     * 是同一个值。我们过去只让"第一条被轮询到的 InputGetDown"看到按下，脚本
+     * 那种"先推进对话、再分发快捷命令条（fc_*）"的结构就永远收不到点击，
+     * 右下角图标因此点不动。非 0 时 InputGetDown 直接返回它；外层在 VM 时间片
+     * 结束时清零。 */
+    int frame_click_mask;
+    /* 上一帧的点击掩码：InputGetUp(35) 用它算"抬起边沿"（上一帧按下、本帧
+     * 没按下）。原版抬起也是输入子系统每帧采样出来的。 */
+    int prev_frame_click_mask;
     /* ThreadNext(133) 的调用次数。一次 ThreadNext = 所有线程让出一次 = 原版的一帧；
      * 没有逐帧循环的外壳（headless）用它推算动画时钟该走多少毫秒。 */
     uint64_t thread_next_calls;
