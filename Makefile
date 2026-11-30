@@ -152,6 +152,19 @@ $(WIN32_BIN): $(WIN32_SRC) $(HEADERS) $(WIN32_GFX_H) | bin
 
 .PHONY: win32
 
+# 验收用启动器：读同名 ini（game/script/scale/args）→ 设 FVP_TEXT_HD_SCALE →
+# 拉起 bin/fvp.exe。让"双击就能玩"不用记命令行与环境变量。
+#   make play    -> bin/fvp-play.exe
+PLAY_BIN = bin/fvp-play$(EXE)
+PLAY_SRC = src/platform/win32/play_launcher.c
+
+play: $(PLAY_BIN)
+
+$(PLAY_BIN): $(PLAY_SRC) | bin
+	$(CC) $(CFLAGS) -municode -o $@ $(PLAY_SRC) -mwindows -luser32 $(LDFLAGS)
+
+.PHONY: play
+
 # ---------------------------------------------------------------------------
 # gfx 渲染层（追加节，不改 all / lib / test 的语义；详见 docs/c-gfx.md）
 #

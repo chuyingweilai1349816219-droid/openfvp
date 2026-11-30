@@ -4,6 +4,62 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-11-30（一百八十二续）：修「点 New Game 后又进了一次标题」+ 交付**双击即玩**的验收启动器
+
+### 1. 用户实测的 bug：New Game 之后先进到「logo + 文字菜单」那屏，再点一次才进正文
+
+日志一看就明白：外壳点完 New Game 后 VM 从 `pc=0x22f48` 起跑，而**补丁版脚本自己
+还会演一遍开场（FAVORITE/FVP logo）和它的标题**——那屏的菜单是脚本用**文字**画的
+（HCB 里能搜到「はじめから」），不是我们那五张预渲染贴图。所以玩家看到的是"两次标题"。
+
+修法：新增 `--skip-to-story`。VM 开始跑但还没有任何正文时：
+① 每 120 ms 注入一次合成点击，把脚本自己的菜单点掉；
+② **不上屏**（画面停在原处，不闪 logo/文字菜单）；
+③ 出现第一条 `text:` 后再正常显示；12 s 安全阀，超时就放弃跳过。
+实测：正文第一句从 ~10 s 提前到 **~5.9 s**，中间那屏不再出现。
+
+### 2. 交付：双击即玩的验收启动器
+
+`src/platform/win32/play_launcher.c`（`make play` → `bin/fvp-play.exe`）：
+读同名 `.ini`（`engine/game/script/scale/args`），设好 `FVP_TEXT_HD_SCALE` 后
+拉起 `bin\fvp.exe` 并等它退出。本机成品在仓库根目录：
+
+| 文件 | 作用 |
+|---|---|
+| `play-iroseka.exe` | 双击 → 引擎侧标题（五张原版贴图）→ 点 New Game → **直接正文**；正文用 HD 字号（39×19 → 39×32）+ 脚本调色板颜色（旁白纯白） |
+| `play-hoshimemo.exe` | 同上，星空因子 2.4/1.8 |
+
+`/play-*.exe`、`/play-*.ini` 已进 `.gitignore`（含本机路径，不入库）；入库的是
+启动器源码、`make play` 目标与 ini 格式说明（`docs/win32-shell.md` §5d）。
+
+### 3. 本轮改动
+
+| 文件 | 改动 |
+|---|---|
+| `src/platform/win32/play_launcher.c` | 新增：读 ini → 设环境变量 → 拉起引擎（`-municode`） |
+| `Makefile` | 新增 `play` 目标（`bin/fvp-play.exe`） |
+| `src/platform/win32/main_win32.c` | 新增 `--skip-to-story`（注入点击 + 跳过期间不上屏 + 12 s 安全阀）；帮助文本补一行 |
+| `docs/win32-shell.md` | 新增 §5d：`--skip-to-story` 与验收启动器 |
+| `.gitignore` | `/play-*.exe`、`/play-*.ini`、`/bin/fvp-play.exe` |
+
+### 4. 门禁
+
+| 门禁 | 结果 |
+|---|---|
+| `mingw32-make -f Makefile check` | **PASS** |
+| `tests/verify_title_click_to_story.py` | **PASS**（点击路径不受影响） |
+| `tests/verify_gfx.ps1 -SkipDump` | **PASS**（289 px 未变） |
+| `scripts/check-docs.py` | **PASS** |
+| 启动器实测 | 双击 → `fvp` 进程起来、窗口标题 `五彩斑斓的世界HD - 60 FPS` |
+
+### 5. 诚实负面
+
+- 那屏"文字菜单"是**补丁版脚本**自己的标题（HCB 里有「はじめから」），不是我们画错的；
+  本轮的修法是"跳过它"，而不是把它画成原版样式——真要画成原版，需要让脚本走
+  GraphLoad 贴图分支（属于补丁脚本行为，超出我们可控范围）。
+- `--skip-to-story` 目前是**启动参数**，默认关闭；验收启动器已经带上它。
+- 完整 130+ 步套件本轮仍未整跑（被多次交互打断），下轮补跑并回填数字。
+
 ## [未发布] — 2026-11-30（一百八十一续）：`TextColor` 是**调色板索引**不是 RGB —— 修掉「旁白颜色不对」（旁白本该是纯白）
 
 ### 1. 用户实测：原版旁白是**白色**，我们画成深蓝

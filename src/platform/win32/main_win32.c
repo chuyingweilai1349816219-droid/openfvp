@@ -198,6 +198,16 @@ typedef struct Options {
     /* --auto-click MS：每 MS 毫秒注入一次合成点击（与 --no-input 一起用，
      * 让"推进对话"这件事可确定性复现）。 */
     int auto_click_ms;
+/* --skip-to-story：点了 New Game 之后，**不显示**脚本自己的开场/标题，
+ * 连续合成点击并把画面直接推进到第一条正文再上屏。为什么需要：补丁版
+ * 脚本自己会再演一遍开场（公司 logo）和标题（文字菜单），而外壳已经演过
+ * 一遍引擎侧标题，于是玩家看到"点 New Game 后又进了一次标题"。*/
+int skip_to_story;
+/* --click-xy X,Y：把合成点击/悬停固定在画布坐标（诊断用：验证脚本的
+ * PrimHit 菜单到底有没有收到这一下）。0 = 不固定（用真实鼠标位置）。 */
+int click_xy_set;
+int click_x;
+int click_y;
     int load_restart;
     /* --scene FILE：把 work/scene_to_bin.py 导出的一帧渲染状态直接在窗口里显示
      * （不跑 VM，人眼验收用）。--hide-text-layer N 可重复，指定不画哪一层文本。 */
@@ -528,6 +538,7 @@ static const wchar_t *usage_text(void)
            L"  --title-bg-static   强制关掉标题背景动画（诊断/逐帧对比用）\n"
            L"  --title-bg-div N    背景动画的内部分辨率除数（1 默认 = 全分辨率最清晰，2/4/8 更快）\n"
            L"  --auto-click MS     每 MS 毫秒注入一次合成点击（配 --no-input 可确定性推进对话）\n"
+           L"  --skip-to-story     点了 New Game 后跳过脚本自己的开场/标题，直接进正文（验收用）\n"
            L"  --dump-text-prims   每 500 ms 把文本图元 id/层号/位置/父链绝对位置写进日志\n"
            L"  --load-restart      Load(slot) 时读槽文件 + 复位场景 + 重启脚本（保留 globals/flags）\n"
            L"  --scene FILE       显示一帧已导出的渲染状态（work/scene_to_bin.py 产物；人眼验收）\n"
@@ -731,6 +742,10 @@ static void defaults(Options *o)
     o->title_bg_static = 0;
     o->title_bg_div = 1;
     o->auto_click_ms = 0;
+    o->skip_to_story = 0;
+    o->click_xy_set = 0;
+    o->click_x = 0;
+    o->click_y = 0;
     o->preview_slot = -1;
     o->scene_path[0] = L'\0';
     o->n_hide_text_layer = 0;
@@ -1000,6 +1015,20 @@ static int parse_args(int argc, wchar_t **argv, Options *o)
             o->title_no_bg = 1;
         } else if (wcscmp(a, L"--title-bg-static") == 0) {
             o->title_bg_static = 1;
+        } else if (wcscmp(a, L"--click-xy") == 0 && i + 1 < argc) {
+            int cx = 0;
+            int cy = 0;
+
+            if (swscanf(argv[++i], L"%d,%d", &cx, &cy) == 2) {
+                o->click_xy_set = 1;
+                o->click_x = cx;
+                o->click_y = cy;
+            } else {
+                bad_option("--click-xy", argv[i]);
+                return 2;
+            }
+        } else if (wcscmp(a, L"--skip-to-story") == 0) {
+            o->skip_to_story = 1;
         } else if (wcscmp(a, L"--auto-click") == 0 && i + 1 < argc) {
             int ms = _wtoi(argv[++i]);
 
@@ -2382,6 +2411,9 @@ static int title_bg_div = 1;
 /* --dump-text-prims 的节流计时（秒） */
 static double text_prim_dump_t0;
 static double auto_click_next;
+/* --skip-to-story 的节流与起始时间 */
+static double skip_to_story_next;
+static double skip_to_story_t0;
 static int text_prim_dump_on;
 
 static FvpTitleEnter title_enter;
@@ -4373,6 +4405,19 @@ int WINAPI WinMain(HINSTANCE inst, HINSTANCE prev, LPSTR cmdline, int show)
             auto_click_next = now + (double)opts.auto_click_ms / 1000.0;
             in->mouse_pressed = 1;
         }
+        /* --skip-to-story：脚本自己的开场/标题一路点过去，直到有正文。 */
+        if (opts.skip_to_story && vm.steps > 0 && vm.ntext == 0) {
+            if (now - skip_to_story_t0 > 12.0) {
+                opts.skip_to_story = 0; /* 安全阀：12 s 还没正文就正常上屏 */
+            } else if (now >= skip_to_story_next) {
+                skip_to_story_next = now + 0.12;
+                in->mouse_pressed = 1;
+            }
+        }
+        if (opts.click_xy_set) {
+            in->canvas_x = opts.click_x;
+            in->canvas_y = opts.click_y;
+        }
         vm.cx = in->canvas_x;
         vm.cy = in->canvas_y;
         click_edges = in->mouse_pressed + in->key_pressed;
@@ -5067,6 +5112,7 @@ int WINAPI WinMain(HINSTANCE inst, HINSTANCE prev, LPSTR cmdline, int show)
                 fvp_vm_start(&vm);
                 fvp_logf("vm: started at pc=0x%x (white transition peak)",
                          hcb.main_start);
+                skip_to_story_t0 = now;
                 fvp_logf("title: start transition -> vm started at %.0f ms",
                          title_fade_elapsed);
             }
@@ -5301,7 +5347,11 @@ int WINAPI WinMain(HINSTANCE inst, HINSTANCE prev, LPSTR cmdline, int show)
                 shot_next_ms = (now - t_start) * 1000.0 + opts.shot_every_ms;
             }
         }
-            fvp_win32_present(&win, canvas, cw, ch);
+            /* --skip-to-story：脚本自己的开场/标题这段**不上屏**（画面停在
+             * 上一帧/空白），等第一条正文出现再正常显示。 */
+            if (!(opts.skip_to_story && vm.steps > 0 && vm.ntext == 0)) {
+                fvp_win32_present(&win, canvas, cw, ch);
+            }
             present_ms = (now_sec() - p0) * 1000.0;
         }
         /* 动画补间：默认关闭时只走时间轴，不改图元字段。 */

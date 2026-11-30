@@ -52,3 +52,8 @@ Thumbs.db
 ehthumbs.db
 Desktop.ini
 .DS_Store
+
+# 本机验收用启动器（含本机游戏路径，不入库；源在 src/platform/win32/play_launcher.c）
+/play-*.exe
+/play-*.ini
+/bin/fvp-play.exe

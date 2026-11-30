@@ -283,6 +283,32 @@ defaults)`，不阻塞启动；文件损坏时打 `save: ... is not a valid save
 
 ---
 
+### 5d. `--skip-to-story`：点 New Game 后直接进正文（2026-11-30，第 39 轮）
+
+用户实测：点 New Game 之后会先进到一屏「FAVORITE/FVP logo + 文字菜单（带振假名）」，
+再点一次才进正文。原因是**补丁版脚本自己还会演一遍开场和标题**（HCB 里能搜到
+「はじめから」，那屏的菜单是脚本用文字画的、不是五张预渲染贴图），而外壳已经演过
+一遍引擎侧标题，于是出现"两次标题"。
+
+`--skip-to-story`：VM 一开始跑（脚本自己的开场/标题阶段、还没有任何正文时）
+① 每 120 ms 注入一次合成点击把它的菜单点掉；② **不上屏**（画面停在原处），
+直到出现第一条 `text:` 再正常显示 —— 12 s 安全阀，超时就放弃跳过。
+实测：正文第一句从 ~10 s 提前到 ~5.9 s，中间那屏不再出现。
+
+配套的**验收启动器**（`src/platform/win32/play_launcher.c`，`make play` 构建
+`bin/fvp-play.exe`）：双击即可玩，不用记命令行与环境变量。它读同名 `.ini`：
+
+```ini
+engine=<绝对路径>\bin\fvp.exe
+game=C:\...\五彩斑斓的世界HD
+script=iroseka.hcb
+scale=1.875,1.6875          # 设成 FVP_TEXT_HD_SCALE（星空 2.4,1.8）
+args=--title-menu --skip-to-story
+```
+
+本机成品：仓库根目录 `play-iroseka.exe` / `play-hoshimemo.exe`（`/play-*` 已进
+`.gitignore`，只入库源码与 ini 格式说明）。
+
 ### 5c. `FVP_TEXT_HD_SCALE`：把脚本的逻辑字号换算成 HD 画布字号（2026-11-30）
 
 原版是 720p 时代的脚本 + HD 适配层：脚本的 `TextSize(layer, w, h)` 给的是**逻辑**
