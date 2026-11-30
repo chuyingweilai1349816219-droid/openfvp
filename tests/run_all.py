@@ -1108,7 +1108,7 @@ def build_steps(args):
                       skip_reason=None,
                       note='goal 2 on the story frame: the window dumps the narration '
                            'frame on a state trigger (--dump-scene-prim 551:255 '
-                           '--dump-scene-xy 461,435, FVPS v4), the scene must '
+                           '--dump-scene-xy 461,435, FVPS v5), the scene must '
                            'carry prim 551 at (461,435) bound to layer 0 with alpha 255 and '
                            'TextFormat fmt[3]=27, layer 9 (chapter title) must stay alpha=0, '
                            'and --scene replay must reproduce the frame byte for byte'))
@@ -1204,6 +1204,16 @@ def build_steps(args):
                       skip_reason=None,
                       note='placeholder shell overlay (5 text items); the original '
                            'menu is drawn by script, see verify_ingame_menu.py'))
+
+    # 6.52 标题菜单贴图模式（五项全装、无文字退化；两作）
+    vti = os.path.join(HERE, 'verify_title_images.py')
+    steps.append(Step('verify_title_images.py', [PY, '-X', 'utf8', vti], 600,
+                      skip_reason=None,
+                      note='the title menu is five pre-rendered assets (graph.bin '
+                           'title_start/continue/album/option/end, all right edges at '
+                           '1785, pitch 100), so the shell must load 5/5 menu textures '
+                           'and never fall back to text; iroseka swaps hover images, '
+                           'hoshimemo adds glow layers'))
 
     # 6.6 headless 外壳（不依赖 Win32 窗口/D3D）
     vh = os.path.join(HERE, 'verify_headless.py')

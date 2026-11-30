@@ -4,6 +4,87 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-11-30（一百六十九续）：标题菜单字体问题的**确切答案** —— 没有字体，是五张预渲染贴图（我们的实现早就是贴图模式）
+
+### 1. 问题与答案
+
+问：标题菜单那套深蓝衬线字是什么字体？
+答：**不是字体**。原版标题菜单的五个菜单项是 `graph.bin` 里的**预渲染贴图**。
+直接从包索引 + 每张图的 HZC1 头读出来（A 类事实）：
+
+| 素材 | 尺寸 | 素材头自带坐标 (img.x, img.y) | 右边缘 |
+|---|---|---:|---:|
+| `title_start`（New Game） | 340×80 | 1445, 495 | 1785 |
+| `title_continue`（Continue） | 290×80 | 1495, 595 | 1785 |
+| `title_album`（Album） | 225×80 | 1560, 695 | 1785 |
+| `title_option`（Option） | 225×90 | 1560, 795 | 1785 |
+| `title_end`（Exit） | 140×80 | 1645, 895 | 1785 |
+
+**五项右边缘全部 = 1785、行距恰好 100 px**，坐标就写在素材头里 —— 这是"五个右对齐
+的预渲染贴图、按 100 px 排下来"的形态，衬线字与白色发光都烘焙在图里。
+
+三条旁证：
+
+1. `iroseka.hcb` 里**搜不到** `New Game` / `Continue` / `Album` / `Option`
+   （cp932 全量计数 0）→ 菜单文字不是脚本文本；
+2. exe 里唯一的字体面名是 **`MS UI Gothic`**（UTF-16 ×7，配 `CreateFontA` /
+   `EnumFontFamiliesExA` 与 `TextFont` / `FontRasterizer` / `FontList` 类）——
+   那是**正文/系统文本**的 GDI 字体；
+3. 游戏目录 `font/sarasa-gothic-sc-*.ttf` 是**汉化补丁**附带的替换字体
+   （`原版备份` 里只有 exe），不是原版资源。
+
+### 2. 更正两条旧结论
+
+| 旧说法 | 现在 |
+|---|---|
+| `docs/title-menu.md` §3.1「iroseka 只有 New Game 有贴图，其余四项是引擎用字体画的」 | **错**。五项贴图都在，且自带坐标；已按上表更正 |
+| §4.11/4.12「标题字体 ≈ Palatino Linotype Bold 61 px（相关度 0.745）」 | 那是**文字退化模式**（profile 没素材时用系统字体重画）的近似，**不是原版字体**。已标注为历史记录 |
+
+### 3. 我们的实现：早就是贴图模式
+
+窗口日志实测（`--title-menu`，两作）：
+
+```
+title: 5/5 menu textures loaded (slots 0xF00..0xF04)
+title: hover texture 'title_start1' loaded ...        （iroseka：选中态=换图）
+title: 5 glow texture(s) loaded (slots 0xF08..0xF0C)  （hoshimemo：选中态=加发光层）
+title: no usable texture, falling back to text        ← 没有出现
+```
+
+`title_load_textures()` 把五项装进 `0xF00..0xF04` 并绑成 type-4 图元，
+`title_draw_overlay()` 在 `title_textures_on` 时画贴图；文字模式只剩退化路径。
+截图（`out/run368/title2_menu.png`）里那套衬线字就是图里的像素。
+
+### 4. 本轮改动
+
+| 文件 | 改动 |
+|---|---|
+| `docs/title-menu.md` | §3.1 按素材头数据重写并标注二次更正；新增 §3.1b 说明 Palatino 是文字退化模式的历史记录 |
+| `tests/verify_title_images.py`（新） | 门禁：两作都要 `5/5 menu textures loaded`、不出现文字退化、选中态素材装上（iroseka hover / hoshimemo glow）、1.5 s 截图 1920×1080 |
+| `tests/run_all.py` | 登记新门禁（全量 **122 步**） |
+| `src/platform/win32/main_win32.c` | 新增 `FVP_DBG_TITLE=1` 诊断：打印 profile 名/素材数/对齐方式，用于区分"profile 选错"与"素材没装上" |
+| `docs/win32-shell.md` | 诊断环境变量表补 `FVP_DBG_TITLE` |
+
+### 5. 门禁
+
+| 门禁 | 结果 |
+|---|---|
+| `tests/verify_title_images.py` | **PASS**（iroseka 5/5 + hover；hoshimemo 5/5 + 5 glow） |
+| `tests/verify_vs_original.py` | **PASS**（iroseka 标题帧 vs 原版抓帧 mean abs 13.11，基线不变） |
+| `tests/verify_title_rects.py` | **PASS** |
+| `scripts/check-docs.py` | **PASS** |
+| `tests/run_all.py --fast` | **PASS**：122 步，**121 passed / 0 failed / 1 skipped**（525.2 s，干净重跑）|
+
+### 6. 诚实负面
+
+- 之前那次全量套件（121 步）跑出 **2 failed**（`verify_opening_render`、
+  `verify_dialogue_scene`），但失败信息是"外壳退出码 4294967295"= 进程被外部杀掉：
+  当时我正在并发地 `Stop-Process fvp` + 重编 `bin/fvp.exe` 做标题实验。
+  **那次结果无效**；本轮末尾做了不被打扰的干净重跑：122 步 **121 passed / 0 failed / 1 skipped**。
+- 原版标题帧 vs 我们仍差 **mean abs 13.11**（基线值），差在背景多层合成，
+  与菜单贴图无关；本轮没有改动合成顺序。
+- `FVP_DBG_TITLE` 只是诊断，不改变渲染。
+
 ## [未发布] — 2026-11-29（一百六十八续）：常规对话框帧也能离线验了 —— 顺带揪出 **FVPS 没带 `size_h_set`**（名字牌差 1765 px）
 
 ### 1. 本轮做的事

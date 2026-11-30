@@ -2999,6 +2999,20 @@ static int title_load_textures(Gfx *gfx, const FvpTitleProfile *prof)
     if (gfx == NULL || prof == NULL) {
         return 0;
     }
+    if (getenv("FVP_DBG_TITLE") != NULL) {
+        int k;
+        int with_asset = 0;
+
+        for (k = 0; k < FVP_TITLE_ITEMS; ++k) {
+            if (prof->items[k].asset[0] != '\0') {
+                with_asset += 1;
+            }
+        }
+        fprintf(stderr,
+                "title-dbg: game=%s items_with_asset=%d align=%d\n",
+                prof->game != NULL ? prof->game : "(null)", with_asset,
+                (int)prof->align);
+    }
     for (i = 0; i < FVP_TITLE_ITEMS; ++i) {
         const FvpTitleItemDef *d = &prof->items[i];
         int slot = TITLE_SLOT_BASE + i;

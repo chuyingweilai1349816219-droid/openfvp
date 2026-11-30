@@ -157,24 +157,40 @@ best match: 2243/2434 = 92.2%   文字落在 (1460, 511)
 
 ---
 
-### 3.1 更正：iroseka 的 `title_start*` 是「New Game」的状态变体，不是 5 个菜单项
+### 3.1 更正：`title_start*` 是「New Game」的状态变体（这条本身正确）；**但"其余四项用字体画"是错的**（2026-11-30 二次更正）
 
-上一版把 `title_start` / `title_start1..5` 当成 5 个菜单项的贴图，这是错的。
-2026-11-24 把 6 张图都看了一遍：
+2026-11-24 的结论分两半：前半（`title_start` 是 New Game 的常态、`title_start1..5` 是
+它的 5 个状态变体）正确；后半「iroseka 只有 New Game 有贴图，`Continue/Album/Option/Exit`
+是引擎用字体画的」**错了**。2026-11-30 直接读 `graph.bin` 索引 + 每张图的 HZC1 头核实：
 
-| 素材 | 内容 |
-|---|---|
-| `title_start`(340×80) | `New Game` 正常态（白边 + 深蓝字） |
-| `title_start1`(340×91) | `New Game` **选中态**（青色发光 + 下面带「はじめから」注音） |
-| `title_start2..5`(340×80) | `New Game` 的其它变体（不同发光/淡出） |
+| 素材 | 尺寸 | 素材头自带坐标 (img.x, img.y) | 右边缘 |
+|---|---|---:|---:|
+| `title_start`（New Game） | 340×80 | 1445, 495 | 1785 |
+| `title_continue`（Continue） | 290×80 | 1495, 595 | 1785 |
+| `title_album`（Album） | 225×80 | 1560, 695 | 1785 |
+| `title_option`（Option） | 225×90 | 1560, 795 | 1785 |
+| `title_end`（Exit） | 140×80 | 1645, 895 | 1785 |
 
-也就是说 iroseka 只有"New Game"这一项有贴图，`Continue/Album/Option/Exit` 是引擎
-**用字体画的**（这也解释了为什么 `font/` 里的字体、以及标题上那套衬线体只出现在
-文本项上）。星空的记忆则相反：`title_start`(275×40) 就是文字本身，
-`title_start_ray` 是发光层，两项分开贴。
+每一项另有 `title_*1..5` 状态变体；**五项右边缘全部 = 1785、行距恰好 100 px**，
+坐标就写在素材头里。这就是"五个右对齐的预渲染贴图、按 100 px 排下来"的形态——
+**原版标题菜单没有任何字体参与**，衬线字与白色发光都烘焙在图里。
 
-因此 profile 里 **iroseka 的 asset 全部留空 → 走文字模式**，
-hoshimemo 的 asset 指向各自贴图 → 走贴图模式。
+旁证：`iroseka.hcb` 里**搜不到**任何 `New Game` / `Continue` / `Album` / `Option`
+字符串（cp932 全量计数为 0），说明菜单文字不是脚本文本；而 exe 里唯一的字体面名是
+`MS UI Gothic`（UTF-16 ×7，配 `CreateFontA` / `EnumFontFamiliesExA` 与 `TextFont` /
+`FontRasterizer` / `FontList` 类），那是**正文/系统文本**的 GDI 字体。游戏目录的
+`font/sarasa-gothic-sc-*.ttf` 是汉化补丁附带的替换字体（`原版备份` 里只有 exe）。
+
+所以 profile 里 iroseka 的 asset **指向这五张贴图**（贴图模式），文字模式只剩
+"没有素材时的退化方案"；窗口运行日志会写 `title: 5/5 menu textures loaded`。
+门禁：`tests/verify_title_images.py`。
+
+### 3.1b §4.11/§4.12 的 Palatino 结论是**文字退化模式**的历史记录
+
+§4.11 量到的「Palatino Linotype Bold ≈61 px、相关度 0.745」是在**当时 profile 的
+asset 为空、菜单只能用系统字体重画**的前提下做的近似；它描述的是我们的退化路径，
+**不是原版字体**（原版没有字体）。这两节保留作为历史记录，不要当成"标题字体是
+Palatino"的证据。
 
 ### 3.2 外壳现在真的会贴图（`gfx_draw_image_at`）
 
