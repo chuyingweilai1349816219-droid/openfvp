@@ -266,6 +266,20 @@ defaults)`，不阻塞启动；文件损坏时打 `save: ... is not a valid save
    "图头偏移 + prim.x/y + 父链累加"算出来的。`tests/verify_quick_menu_hit.py`
    用它钉住右下角 `fc_*` 快捷命令条的命中链路（11 个 40×40 按钮，上排 y=1010、
    下排 y=1035，x 1560..1810，图头坐标见 `docs/render-model.md` §8 的更正）。
+   排查**点击之后脚本走到哪**时用 `--pctrace FILE`（每条执行过的字节码 pc 一行），
+   再用 `scripts/pctrace-report.py` 按 4 KB 页聚合、按调用次数列出函数入口：
+
+   ```powershell
+   bin\fvp.exe --game <dir> --script iroseka.hcb --opening --title-menu `
+       --pick 0 --auto-click 15000 --click-xy 1605,1030 --run-seconds 18 `
+       --no-audio --pctrace out/qm.pctrace --log out/qm.log
+   python scripts/pctrace-report.py out/qm.pctrace `
+       --script "<dir>\iroseka.hcb" --from 731500 --to 760000
+   ```
+
+   日志里的 `click edge ... steps=N` / `click seen ... steps=M` 就是 trace 的行号
+   （启动期有少量偏移），取点击之后的区间对比"点击前"，新增的页/调用目标就是
+   点击触发的路径。门禁 `tests/verify_pctrace_report.py`。
 3. **滚轮已接**：壳把累加量交给 VM，`InputGetWheel`（36）取走并清零（`tests/test_wheel.c` 有 8 项用例）；缺的是「原版引擎取走时机的对照验证」，需要脚本真的调用它。
    同理键盘只有 Enter/空格（= 左键）有语义，其它键不转发。
 4. **音频目前是静音的**：waveOut 通路、缓冲循环、`snd_mix` 都验证过在跑

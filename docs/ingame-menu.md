@@ -342,3 +342,30 @@ python tests/verify_ingame_menu.py
 图片本身按 [`work/export_menu_assets.py`](../work/export_menu_assets.py) 从 `graph.bin`
 现取（`work/`、`out/` 都不进仓库），`extract/graph/` 由 `bin_archiver` 解包
 （见 [hzc1-format.md](hzc1-format.md) §2 的命令行）。
+
+---
+
+## 附：`fc_*` 快捷命令条的点击分发调查（2026-12-01，第 44 轮）
+
+**结论：正文路径里没有 `fc_*` 的点击分发代码。** 不是"点击被吞掉"。
+
+证据（`--pctrace` + `scripts/pctrace-report.py`，五彩正文、点击 `fc_qload_1` 中心
+(1605,1030)）：
+
+| 观察 | 数字 |
+|---|---|
+| `0x37F8B`（hover/高亮函数）调用 | 全程 6 次，调用点 `0x37B68`(2)、`0x37E83`、`0x36822`、`0x37A31`、`0x37593` |
+| `PrimHit(76)` | 77 次：启动早期（trace 59737..60984）与点击后 `0x37593` 那一次 |
+| 点击后新增执行区 | `0x4E000`（2612 条）＝ `0x4EC2C`「等 Motion 动画结束」 |
+| 与 `52..82` 比较的分派 | **0 条** |
+| `Load(40)` / `SaveWrite(96)` | **0 次** |
+
+`0x37F8B` 函数体（`0x37F8B..0x38A80`）只有 11 次 `PrimHit`（配 `fc_*_2` 高亮与
+`fc_*_help` 提示条）与 `PrimSetAlpha/UV/WH`，没有 `InputGetDown`/`InputGetState`；
+被调用的 5 个不同 UI 场景路径里，调用后都立刻 `ret`，没有"按 hover 结果分派命令"。
+
+**下一步**：系统菜单入口在别处 —— exe 主循环 `0x5B596`（`InputGetState` bit1）
++ 脚本 `0x54480..0x54A00`（8 项 `sys_*` 环形菜单，已冻结到 `ref/ingame-menu.json`）。
+从那里找入口，而不是继续在 `fc_*` 的 hover 里找分派。
+
+工具用法见 [win32-shell.md](win32-shell.md) 的诊断一节（`--pctrace`）。

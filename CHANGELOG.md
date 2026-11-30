@@ -4,6 +4,66 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-01（一百八十六续）：`fc_*` 快捷条的点击分发**不在**正文 UI 路径里——用 pctrace 证伪
+
+### 1. 方法：`--pctrace` + 新工具 `scripts/pctrace-report.py`
+
+syscall 日志只能证明"点击被 `InputGetDown` 看到了"，证明不了"脚本随后执行了
+哪条路径"。`--pctrace FILE` 把每条执行过的字节码 pc 写成一行；新工具
+`scripts/pctrace-report.py` 把区间内执行**按 4 KB 页聚合**、列出调用次数最多的
+函数入口：
+
+```
+python scripts/pctrace-report.py out/qm.pctrace --script <dir>/iroseka.hcb \
+    --from 731500 --to 760000
+```
+
+### 2. 实测：点击后脚本跑到哪
+
+`--pick 0 --auto-click 15000 --click-xy 1605,1030 --run-seconds 18`，trace 共
+855,335 行（5.1 MB）。点击 edge 在 step 651243、被 `InputGetDown` 看到在 731534。
+
+| 观察 | 数字 |
+|---|---|
+| `0x37F8B`（hover/高亮函数）被调用 | 全程 6 次：`0x37B68`、`0x37E83`、`0x36822`、`0x37A31`、`0x37593`（各 1 次，`0x37B68` 2 次） |
+| `PrimHit(76)` 执行 | 77 次，集中在**启动早期**（trace 59737..60984）与点击后的 `0x37593` 一次 |
+| 点击后新出现的页 | `0x4E000`（2612 条）= `0x4EC2C`："等 `MotionMoveTest/MoveZ/MoveR` 动画结束" |
+| 点击后的调用目标 | `0x23827`（1655 次，逐帧回调）、`0x3F389`（Prim 包装）、`0x35FA0`（TextSize 包装） |
+| 与 `52..82` 比较的分派 | **0 条** |
+| `Load(40)` / `SaveWrite(96)` | **0 次** |
+
+同一个 `0x37F8B` 在对话场景的那个调用点 `0x366EE`（0x366EE→0x366F3 紧接着画
+图元 35/36/513）在本次 18 s 里**一次都没执行**；实际执行的是 `0x37xxx` 那一组
+UI 函数。
+
+### 3. 结论：证伪"分发就在 hover 旁边"
+
+- `0x37F8B` 的函数体（`0x37F8B..0x38A80`）里只有 `PrimHit`（11 个，配
+  `fc_*_2` 高亮图元与 `fc_*_help` 提示条）与 `PrimSetAlpha/UV/WH`，**没有**
+  `InputGetDown`/`InputGetState`，也没有 `Load/Save`；
+- 它被调用 6 次里 5 次是不同 UI 场景的绘制路径，调用后立刻 `ret`，
+  没有"根据 hover 结果分派命令"的代码；
+- 所以"点不动"不是"点击被吞掉"，而是**脚本这条正文路径里没有分发代码**。
+  下一步应该去 exe 侧的系统菜单入口（`0x5B596`：主循环 `InputGetState` bit1）
+  与脚本 `0x54480..0x54A00`（8 项 `sys_*` 环形菜单）找入口，而不是继续在
+  `fc_*` 的 hover 里找分派。
+
+### 4. 门禁
+
+| 门禁 | 结果 |
+|---|---|
+| `tests/verify_pctrace_report.py`（新增，7 项） | **PASS**（合成 8 行 trace → 8 条执行 / 页 `0x04e000` / 调用 `0x023827`） |
+| `tests/run_all.py --fast` | **PASS**：133 步，**133 passed / 0 failed / 0 skipped**（1030.1 s） |
+| `scripts/check-docs.py` | **PASS**（0 missing path，35 份文档通知齐全） |
+
+### 5. 诚实负面
+
+- 本轮**没有**让右下角图标变得可点，只是把"分发不在哪"证伪了；对用户来说症状不变。
+- 证据成本高：一次 18 s 运行产出 5.1 MB / 85 万行 trace，分析还得靠 pc 区间
+  手工对齐 step 号（trace 行号≈step 号，但启动期有偏移）。
+- `--pctrace` 目前没有时间戳，只能靠日志里的 `steps=` 反推行号；如果以后要长期
+  用它做回归，需要给 trace 加"每 N 步一个标记"。
+
 ## [未发布] — 2026-11-30（一百八十五续）：右下角快捷命令条点不动——命中链路已通，分发未实现
 
 ### 1. 用户报的"右下角菜单不可用"，先切成两半

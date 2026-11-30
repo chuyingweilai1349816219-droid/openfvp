@@ -1122,6 +1122,14 @@ def build_steps(args):
                            '(FVP_DBG_PRIMHIT). The command dispatch after the hit is still '
                            'unimplemented -- see CHANGELOG 一百八十五续'))
 
+    # 6.49696d --pctrace 报告工具：把"点击之后脚本执行到哪"读出来
+    vpr = os.path.join(HERE, 'verify_pctrace_report.py')
+    steps.append(Step('verify_pctrace_report.py', [PY, '-X', 'utf8', vpr], 240,
+                      skip_reason=None,
+                      note='scripts/pctrace-report.py aggregates --pctrace by 4 KB page and '
+                           'lists the most-called function entries; a synthetic 8-line trace '
+                           'must report 8 instructions, page 0x04e000 and call target 0x023827'))
+
     # 6.49697 ② 的验收：FVPS v3 场景回放 == 实时帧（逐像素；缺数据时 SKIP）
     vsr = os.path.join(HERE, 'verify_scene_replay.py')
     steps.append(Step('verify_scene_replay.py', [PY, '-X', 'utf8', vsr], 900,
