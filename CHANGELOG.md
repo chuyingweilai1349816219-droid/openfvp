@@ -4,6 +4,49 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-01（一百九十二续）：立绘落点按 exe 走 1:1——「底边中点锚」是旧版式，不是 exe 事实
+
+### 1. 用户报过"立绘位置不对"，这轮把落点语义对齐 exe
+
+`docs/render-model.md` §2.2 的三类锚点（背景居中 / 立绘底边中点 / UI 左上角）
+是早期**出图试出来**的版式（B 类）。A 类证据指向另一件事：
+
+| 证据 | 结论 |
+|---|---|
+| `ref/exe-sprite-blit.json`（`0x42AE40`） | dest 就是调用方传的 `(x,y)`，之后只做裁剪，`no_canvas_centring: true` |
+| `0x438AB0..0x438B90` 反汇编 | `0x438AB0` 只沿父链累加 `prim+0x14/0x16`，`0x438B85` 把累加后的 `(x,y)` 直接交给 `0x42AE40` |
+| `0x42B740` / `0x42B...`（type 4 的其它分支） | 同样没有居中/锚点常量 |
+
+所以窗口路径（`exe_leaf=1`，默认）现在把**立绘也按 1:1 画在
+`(图头 + prim + 父链累加)`**；旧的底边中点锚只保留在 `--legacy-frames` 里。
+
+### 2. 验证
+
+| 检查 | 结果 |
+|---|---|
+| `verify_gfx.ps1 -SkipDump` | **289 px / PSNR 49.95 / SSIM 0.99971 不变**（基线帧的立绘在旧版式下被裁出画布，落点变化不改变可见像素） |
+| 默认 vs `--legacy-frames`（16 s 截图） | 差异 **1074 px**，全在右半（立绘侧） |
+| 默认 vs `--legacy-frames`（22 s 截图） | 整屏差异（legacy 同时影响超尺寸背景的旧居中版式），右半 1036800 px |
+
+### 3. 门禁
+
+| 门禁 | 结果 |
+|---|---|
+| `tests/verify_portrait_placement.py`（新增，5 项） | **PASS**（两帧有差异、右半有差异、默认帧非黑屏） |
+| `tests/run_all.py --fast` | **PASS**：137 步，**137 passed / 0 failed / 0 skipped**（1185.5 s） |
+| `tests/compare.py --run` | <!--CMP--> |
+| `tests/verify_gfx.ps1 -SkipDump` | **PASS**（289 px / PSNR 49.95 dB / SSIM 0.99971，与冻结基线一致） |
+| `scripts/check-docs.py` | **PASS**（0 missing path，35 份文档通知齐全） |
+
+### 4. 诚实负面
+
+- 没有原版帧能对照立绘位置，**这轮的依据全部是 exe 静态分析**；"1:1"比旧锚点更
+  符合 A 类证据，但不等于已经在画面上逐像素验证过。
+- 门禁只能证明"窗口路径的落点与 legacy 不同、且立绘侧确实有差异"，不能证明
+  "新落点与原件一致"——要后者必须拿到原版同场景帧。
+- `--legacy-frames` 现在同时影响背景居中与立绘锚点，两者的差异叠在一起，22 s
+  截图无法单独归因到立绘。
+
 ## [未发布] — 2026-12-01（一百九十一续）：冻结脚本输入面——正文里只认 11 个快捷条图标
 
 ### 1. 新增基线 `ref/script-input-surface.json`

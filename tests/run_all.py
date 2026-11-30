@@ -1156,6 +1156,15 @@ def build_steps(args):
                            'loop 0x36000..0x3A000 checks exactly the 11 fc_* icons and none '
                            'of 141..164'))
 
+    # 6.49696h 立绘落点：窗口路径按 exe 1:1，与 --legacy-frames 的旧版式不同
+    vpp = os.path.join(HERE, 'verify_portrait_placement.py')
+    steps.append(Step('verify_portrait_placement.py', [PY, '-X', 'utf8', vpp], 240,
+                      skip_reason=None,
+                      note='exe blit 0x42AE40 has no centring/bottom anchor (ref/exe-sprite-blit.json) '
+                           'and 0x438AB0 only accumulates parent x/y, so the window path draws '
+                           'portraits 1:1 at (x,y); the gate compares a default frame with a '
+                           '--legacy-frames one and requires a difference on the right side'))
+
     # 6.49697 ② 的验收：FVPS v3 场景回放 == 实时帧（逐像素；缺数据时 SKIP）
     vsr = os.path.join(HERE, 'verify_scene_replay.py')
     steps.append(Step('verify_scene_replay.py', [PY, '-X', 'utf8', vsr], 900,

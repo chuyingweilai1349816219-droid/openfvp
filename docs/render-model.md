@@ -178,6 +178,20 @@ y = graph[slot].y(0x516) + prim.y(0x16) + 额外的组偏移
 `PrimSetWH/UV` 一旦被真正写过（标志 bit0=1），W/H 就是目标尺寸、U/V 是源图内偏移；
 否则用整张图。
 
+**更正（2026-12-01，第 50 轮）**：上表"立绘 = 底边中点锚"是**出图试出来的旧版式
+（B 类）**，与 exe 不符。A 类证据：
+
+- `ref/exe-sprite-blit.json`：`0x42AE40` 的 dest 就是调用方传的 `(x,y)`，之后只做
+  画布裁剪，**没有** `(W-w)/2`、也没有底边锚点（`no_canvas_centring: true`）；
+- `0x438AB0..0x438B90`：`0x438AB0` 只沿父链累加 `prim+0x14/0x16`，
+  `0x438B85` 把累加后的 `(x,y)` 直接交给 `0x42AE40`。
+
+所以窗口路径（`exe_leaf=1`）现在把**立绘也按 1:1 画在 `(图头 + prim + 父链累加)`**；
+旧的底边中点锚只保留在 `--legacy-frames` 里给冻结基线用。改后
+`verify_gfx` 仍是 289 px / PSNR 49.95（基线帧的立绘在旧版式下被裁出画布，落点
+变化不改变可见像素），窗口里与 `--legacy-frames` 的差异 1074 px（16 s）/ 整屏
+（22 s，legacy 还影响超尺寸背景的旧居中）。门禁 `tests/verify_portrait_placement.py`。
+
 ### 2.3 缩放、alpha、旋转
 
 * 缩放：`prim.scaleX/Y / 1000`（`PrimSetRS(prim, angle, scale)` 同时写 X/Y）。

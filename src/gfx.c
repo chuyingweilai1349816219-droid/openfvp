@@ -2009,8 +2009,18 @@ static void render_sprite(Gfx *g, GfxPrim *p, const GfxXf *xf)
         int rw2 = py_round((double)cw * scx);
         rh = py_round((double)ch * scx);
         rw = rw2;
-        x = (int)floor(gax) - py_floordiv(rw, 2);
-        y = (int)floor(gay) - rh;
+        if (g->exe_leaf) {
+            /* exe 的 blit（0x42AE40）dest 就是调用方给的 (x,y)，只做裁剪；
+             * 0x438AB0 里也只沿父链累加 x/y，没有 (W-w)/2 或底边锚点。
+             * docs/render-model.md §2.2 的"底边中点锚"是出图试出来的旧版式，
+             * 不是 exe 事实（ref/exe-sprite-blit.json 的 no_canvas_centring，
+             * 以及 0x438AB0..0x438B90 的反汇编）。这里按 exe 走 1:1。 */
+            x = (int)floor(gax);
+            y = (int)floor(gay);
+        } else {
+            x = (int)floor(gax) - py_floordiv(rw, 2);
+            y = (int)floor(gay) - rh;
+        }
         mode = GFX_MODE_CHAR;
     } else if (cw > (int)((double)g->w * 1.15) ||
                ch > (int)((double)g->h * 1.15)) {
