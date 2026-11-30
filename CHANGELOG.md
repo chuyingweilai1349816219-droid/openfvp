@@ -4,6 +4,70 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-11-30（一百七十九续）：修 `--help` 弹窗点不到 + 新增 `FVP_TEXT_HD_SCALE`（正文「字号太小」的根因）与两条门禁
+
+### 1. `--help` 的窗口比屏幕还高，OK 按钮被挤到屏幕外（用户实测）
+
+改成两条路：`--help --console` 用 `WriteConsoleW` 把**完整**列表打到终端（stdout 是
+管道时写 UTF-8 字节）；`--help`（双击场景）弹窗只放"用法 + 最常用 6 个开关"，并把
+完整列表写成 exe 目录下的 `fvp-help.txt`（UTF-8 BOM）。顺带修掉一个真 bug：
+`--help` 在参数解析**之前**就返回，所以 `--help --console` 仍然弹窗——现在先预扫。
+
+门禁 `tests/verify_win32_help.py`（A：console 路径 ≥50 行且含关键选项；B：无 console
+时写出 `fvp-help.txt` 且进程停在弹窗）。
+
+### 2. 「字号太小」的根因：脚本 TextSize 是**逻辑**像素，我们没做 HD 换算
+
+| 证据 | 内容 |
+|---|---|
+| 我们窗口日志 | `textwin layer=0 size=19 font=16 builtin=1` —— 正文按 19 px 挑图集，图集只有 30/32/34/56/61 → **退回内建 8×16 点阵** |
+| 原版实拍实测（`out/orig-story/frame-006` 的「はい/いいえ」） | 字带高 **33 px**（客户区 1920×1080） |
+| 冻结基线 `ref/title-enter.json` | `logical_to_hd`：五彩斑斓 **1.875 / 1.6875**、星空 2.4 / 1.8（exe 的 float32 常量） |
+| 换算 | 19 × 1.6875 = **32.06** → 正好落在图集 32 档 |
+
+新增 `FVP_TEXT_HD_SCALE="1.875,1.6875"`（星空 `2.4,1.8`）：syscall 126 先乘因子，
+正文立刻变成原版那种带描边的大字（对比图 `out/p35/text-scale-cmp.png`）。
+**只换算高度**：宽度是"格宽"，39×1.875=73 撞 `TextSize` 的 64 上限、截断后反而更小
+（实测 73→32，已写成门禁断言）。默认不设 → 行为完全不变，冻结像素基线不受影响。
+`out/play-*.bat` 已带好各自因子。
+
+门禁 `tests/verify_text_hd_scale.py`（默认 39×19 / 开关后 39×32 / 图元落点不变）。
+
+### 3. 本轮改动
+
+| 文件 | 改动 |
+|---|---|
+| `src/syscall.c` | `FVP_TEXT_HD_SCALE`：TextSize 高度乘逻辑→HD 因子（默认不设 → 不变） |
+| `src/platform/win32/main_win32.c` | `--help` 预扫 `--console`、短弹窗 + `fvp-help.txt` |
+| `tests/verify_win32_help.py` / `tests/verify_text_hd_scale.py` | 两条新门禁 |
+| `tests/run_all.py` | 登记（全量 **128 步**） |
+| `docs/win32-shell.md` | §5b 帮助用法、§5c HD 字号换算 |
+
+### 4. 门禁
+
+| 门禁 | 结果 |
+|---|---|
+| `tests/verify_win32_help.py` | **PASS**（9 项断言） |
+| `tests/verify_text_hd_scale.py` | **PASS**（7 项断言） |
+| `mingw32-make -f Makefile check` | **PASS** |
+| `tests/compare.py --run` | **PASS**（sha `7f9837ff…`，env 不设 → 行为不变） |
+| `tests/verify_gfx.ps1 -SkipDump` | **PASS**（289 px，未变） |
+| `scripts/check-docs.py` | **PASS** |
+
+### 5. 诚实负面（用户 2026-11-30 报的其余问题：**未修**）
+
+- **旁白的字号/颜色**：旁白（浮游文字）在同一层里用不同 TextSize；我在一张原版
+  实拍里量到某段旁白字带高 **22 px**、最暗像素 **(8,74,159)**，而脚本给正文层的
+  `TextColor` 是 **(10,11,100)** —— 两者是否同一个量（是否含抗锯齿/描边、是否有
+  颜色换算）**没有定论**，所以字色**没动**。
+- **CG 位置/缩放**、**立绘位置**、**「水滴」图元残留**：都需要同一场景的原版帧才能
+  定量；本轮没碰。
+- **右下角快捷菜单点不动 / ESC 菜单与原版不同**：ESC 菜单是我们外壳的**占位**（5 项
+  文字菜单，`docs/ingame-menu.md` 早就写明"原版菜单是脚本画的"）；快捷菜单是脚本画的，
+  点不动的原因还没定位。
+- 本轮**没有**把 `FVP_TEXT_HD_SCALE` 设成默认：那会改渲染像素、撞冻结基线
+  （`verify_gfx` 289 px 与 4 条场景回放基线），需要先确认口径。
+
 ## [未发布] — 2026-11-30（一百七十八续）：C/D 的残差**不是**强度、平移或缩放能解释的；线索指向"叠加层时基与 A 不同"
 
 ### 1. 想回答的问题

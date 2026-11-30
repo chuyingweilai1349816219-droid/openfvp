@@ -1190,6 +1190,25 @@ def build_steps(args):
         steps.append(Step('verify_title_bg_layers.py', None, 0,
                           skip_reason='Pillow/numpy unavailable'))
 
+    # 6.49701 --help 的可验收性：终端给完整列表、弹窗只放短说明（需 bin/fvp.exe）
+    vwh = os.path.join(HERE, 'verify_win32_help.py')
+    steps.append(Step('verify_win32_help.py', [PY, '-X', 'utf8', vwh], 120,
+                      skip_reason=None,
+                      note='--help --console prints the full option list to '
+                           'stdout (>=50 lines), while plain --help writes '
+                           'bin/fvp-help.txt (>=50 lines) and shows only a short '
+                           'box, so the OK button can no longer end up off '
+                           'screen'))
+
+    # 6.49702 FVP_TEXT_HD_SCALE：脚本逻辑字号 -> HD 画布字号（默认不设 = 不变）
+    vts = os.path.join(HERE, 'verify_text_hd_scale.py')
+    steps.append(Step('verify_text_hd_scale.py', [PY, '-X', 'utf8', vts], 600,
+                      skip_reason=None,
+                      note='FVP_TEXT_HD_SCALE scales the TextSize height by the '
+                           'logical-to-HD factor (iroseka 1.6875): the default '
+                           'scene is 39x19, with the switch 39x32, and prim 551 '
+                           'keeps its position'))
+
     # 6.497 标题背景合成模型（18 个候选里 measured+over 最好；需 Pillow+numpy）
     vbb = os.path.join(HERE, 'verify_title_bg_blend.py')
     if has_module('PIL') and has_module('numpy'):

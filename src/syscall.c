@@ -873,9 +873,36 @@ static int fvp_sys_gfx(FvpVM *vm, FvpThread *t, const FvpValue *a,
         if (argc > 1) {
             int has_w = fvp_gfx_is_int(&a[1]);
             int has_h = (argc > 2) && fvp_gfx_is_int(&a[2]);
+            int w = has_w ? fvp_gfx_int(&a[1]) : 0;
+            int h = has_h ? fvp_gfx_int(&a[2]) : 0;
+            /* FVP_TEXT_HD_SCALE="fx,fy"：把 TextSize 的**逻辑**尺寸换成 HD 画布
+             * 尺寸（五彩斑斓 1.875/1.6875、星空 2.4/1.8 —— 与
+             * ref/title-enter.json 里 exe 的 float32 因子同源）。
+             * 为什么需要这个开关：脚本的 TextSize 是逻辑坐标（19×1.6875≈32 px），
+             * 原版 HD 引擎会换到画布尺寸；我们目前直接用逻辑值挑字体，19 px 在
+             * 图集（30/32/34/56/61）里没有对应档 → 退回内建 8×16 点阵，正文显得
+             * 明显偏小（2026-11-30 用户实测）。默认不设 → 行为完全不变。 */
+            {
+                const char *hs = getenv("FVP_TEXT_HD_SCALE");
 
-            gfx_text_set_size_ex(g, id, has_w ? fvp_gfx_int(&a[1]) : 0,
-                                 has_h ? fvp_gfx_int(&a[2]) : 0, has_w, has_h);
+                if (hs != NULL && hs[0] != '\0') {
+                    double fx = 1.0;
+                    double fy = 1.0;
+
+                    if (sscanf(hs, "%lf,%lf", &fx, &fy) == 2 && fx > 0.0 &&
+                        fy > 0.0) {
+                        /* 只换算**高度**（= 字号）：宽度是"格宽"，原版
+                         * TextSize 的合法范围是 12..64，39×1.875=73 会被这个
+                         * 上限截断，截断后反而更小（实测 73→32）。宽度是否也
+                         * 需要换算还没证据，先不动它。 */
+                        (void)fx;
+                        if (has_h) {
+                            h = (int)((double)h * fy + 0.5);
+                        }
+                    }
+                }
+            }
+            gfx_text_set_size_ex(g, id, w, h, has_w, has_h);
         }
         break;
     case 129: /* TextSpeed(layer, ms)：存进 32 个窗口属性，同时交给渲染层，

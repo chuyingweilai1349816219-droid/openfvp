@@ -558,6 +558,119 @@ static void show_error(const wchar_t *title, const wchar_t *text)
     MessageBoxW(NULL, text, title, MB_OK | MB_ICONERROR);
 }
 
+/* 弹窗用的**短**帮助：完整列表比屏幕还高，MessageBox 的"确定"按钮会被挤到
+ * 屏幕外面（2026-11-30 用户实测：点了也关不掉，只能按 Enter/Esc）。所以弹窗只
+ * 放用法 + 最常用的几个开关，完整列表走 stdout（--help --console）或
+ * exe 目录下的 fvp-help.txt。 */
+static const wchar_t *usage_short_text(void)
+{
+    return L"用法:\n"
+           L"  fvp.exe --game <游戏目录> [选项]\n"
+           L"  把 fvp.exe 放进游戏目录后双击也可以（自动找目录内第一个 .hcb）。\n"
+           L"\n"
+           L"最常用的几个:\n"
+           L"  --title-menu        先显示标题菜单（New Game/Continue/Album/"
+           L"Option/Exit）\n"
+           L"  --fullscreen        启动即全屏（游戏中 F11 切换）\n"
+           L"  --scale auto|1|2    窗口比例（auto = 1280x720，超出桌面时缩小）\n"
+           L"  --no-audio          不打开音频设备\n"
+           L"  --run-seconds S     跑 S 秒后自动退出（回归测试用）\n"
+           L"  --screenshot FILE   退出时把最后一帧写成 32 位 BMP\n"
+           L"\n"
+           L"按键: 鼠标左键/Enter/空格 = 确定，F11 = 全屏，ESC = 退出。\n";
+}
+
+/* 把完整帮助写成 exe 目录下的 fvp-help.txt（UTF-8 BOM，记事本直接看中文）。
+ * 返回 1 = 写成功。 */
+static int write_help_file(const wchar_t *text)
+{
+    wchar_t path[MAX_PATH];
+    wchar_t *slash;
+    char *u8;
+    int need;
+    FILE *f;
+
+    if (GetModuleFileNameW(NULL, path, MAX_PATH) == 0) {
+        return 0;
+    }
+    slash = wcsrchr(path, L'\\');
+    if (slash == NULL) {
+        return 0;
+    }
+    wcscpy(slash + 1, L"fvp-help.txt");
+    need = WideCharToMultiByte(CP_UTF8, 0, text, -1, NULL, 0, NULL, NULL);
+    if (need <= 0) {
+        return 0;
+    }
+    u8 = (char *)malloc((size_t)need);
+    if (u8 == NULL) {
+        return 0;
+    }
+    if (WideCharToMultiByte(CP_UTF8, 0, text, -1, u8, need, NULL, NULL) <= 0) {
+        free(u8);
+        return 0;
+    }
+    f = _wfopen(path, L"wb");
+    if (f == NULL) {
+        free(u8);
+        return 0;
+    }
+    fwrite("\xef\xbb\xbf", 1, 3, f);
+    fwrite(u8, 1, (size_t)(need - 1), f);
+    fclose(f);
+    free(u8);
+    return 1;
+}
+
+/* --help --console：直接把完整帮助打到启动它的控制台。两条路都要走得通：
+ *   - stdout 是控制台 → WriteConsoleW（避开控制台代码页把中文变乱码）；
+ *   - stdout 被重定向到管道/文件（PowerShell 的 `| Out-String`、门禁就这样）→
+ *     写 UTF-8 字节，不经过 CRT 的宽字符转换。
+ * 注意**不能**调用 fvp_log_attach_console()：它会把 stdout 重定向到 CONOUT$，
+ * 重定向场景下输出就丢在控制台里、管道收不到了。 */
+static void print_help_console(const wchar_t *text)
+{
+    HANDLE h = GetStdHandle(STD_OUTPUT_HANDLE);
+    DWORD written = 0;
+    size_t len = wcslen(text);
+
+    if (h != NULL && h != INVALID_HANDLE_VALUE) {
+        DWORD type = GetFileType(h);
+
+        if (type == FILE_TYPE_CHAR) {
+            if (WriteConsoleW(h, text, (DWORD)len, &written, NULL)) {
+                return;
+            }
+        } else if (type == FILE_TYPE_PIPE || type == FILE_TYPE_DISK) {
+            int need = WideCharToMultiByte(CP_UTF8, 0, text, -1, NULL, 0, NULL,
+                                           NULL);
+
+            if (need > 1) {
+                char *u8 = (char *)malloc((size_t)need);
+
+                if (u8 != NULL) {
+                    if (WideCharToMultiByte(CP_UTF8, 0, text, -1, u8, need,
+                                            NULL, NULL) > 0) {
+                        (void)WriteFile(h, u8, (DWORD)(need - 1), &written,
+                                        NULL);
+                    }
+                    free(u8);
+                }
+            }
+            return;
+        }
+    }
+    if (AttachConsole(ATTACH_PARENT_PROCESS)) {
+        HANDLE c = CreateFileW(L"CONOUT$", GENERIC_WRITE, FILE_SHARE_WRITE,
+                               NULL, OPEN_EXISTING, 0, NULL);
+
+        if (c != INVALID_HANDLE_VALUE) {
+            (void)WriteConsoleW(c, text, (DWORD)len, &written, NULL);
+            CloseHandle(c);
+        }
+    }
+}
+
 static void show_info(const wchar_t *title, const wchar_t *text)
 {
     MessageBoxW(NULL, text, title, MB_OK | MB_ICONINFORMATION);
@@ -674,10 +787,37 @@ static int parse_args(int argc, wchar_t **argv, Options *o)
         const wchar_t *v = NULL;
 
         if (wcscmp(a, L"--help") == 0 || wcscmp(a, L"-h") == 0) {
-            wchar_t title[64];
-            wcscpy(title, L"fvp.exe ");
-            wcscat(title, L"" FVP_WIN32_VERSION);
-            show_info(title, usage_text());
+            int want_console = 0;
+            int k;
+
+            /* --console 在这里也要认：help 在处理参数之前就返回了，不预扫的话
+             * `--help --console` 仍然只会弹那个过高的窗口。 */
+            for (k = 1; k < argc; ++k) {
+                if (wcscmp(argv[k], L"--console") == 0) {
+                    want_console = 1;
+                }
+            }
+            if (want_console) {
+                print_help_console(usage_text());
+                return 1;
+            }
+            {
+                wchar_t title[64];
+                wchar_t msg[2048];
+                int wrote = write_help_file(usage_text());
+
+                wcscpy(title, L"fvp.exe ");
+                wcscat(title, L"" FVP_WIN32_VERSION);
+                wcscpy(msg, usage_short_text());
+                wcscat(msg, L"\n");
+                if (wrote) {
+                    wcscat(msg, L"完整选项列表已写入 exe 目录的 fvp-help.txt"
+                                L"（记事本可直接打开）。\n");
+                }
+                wcscat(msg, L"也可以在 PowerShell 里运行：fvp.exe --help "
+                            L"--console\n");
+                show_info(title, msg);
+            }
             return 1;
         }
         if (wcscmp(a, L"--version") == 0) {
