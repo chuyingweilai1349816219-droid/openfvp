@@ -1174,6 +1174,15 @@ def build_steps(args):
                            'titlebg.c currently interpolates scale_from->scale_to, which is the '
                            'prime suspect for the 6.84 title-background residual'))
 
+    # 6.49696j 构建覆盖面：all 不产窗口二进制，改共享源后要用 make everything
+    vmt = os.path.join(HERE, 'verify_makefile_targets.py')
+    steps.append(Step('verify_makefile_targets.py', [PY, '-X', 'utf8', vmt], 120,
+                      skip_reason=None,
+                      note='Makefile: all: $(BIN) does not build bin/fvp.exe (that is the win32 '
+                           'target), so editing shared sources and running only make all leaves '
+                           'a stale window binary -- rounds 51/52 both measured stale results. '
+                           'The new everything target = all + win32 + play'))
+
     # 6.49697 ② 的验收：FVPS v3 场景回放 == 实时帧（逐像素；缺数据时 SKIP）
     vsr = os.path.join(HERE, 'verify_scene_replay.py')
     steps.append(Step('verify_scene_replay.py', [PY, '-X', 'utf8', vsr], 900,

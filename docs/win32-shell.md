@@ -34,6 +34,18 @@ cd fvp
 mingw32-make win32          # 产物 bin\fvp.exe
 ```
 
+**改共享源（`src/syscall.c`、`src/vm.c`、`src/gfx.c`…）后请用 `make everything`**
+（= `all` + `win32` + `play`）：
+
+```powershell
+mingw32-make everything
+```
+
+原因：`all` 只产 headless/fvm（`all: $(BIN)`），`bin\fvp.exe` 属于 `win32` 目标。
+第 51/52 轮连续两次只跑 `make all`，窗口跑的还是旧二进制——一次让
+`verify_scene_replay` 差 50148 px，一次让标题背景实验看起来"改动无效"。
+门禁 `tests/verify_makefile_targets.py`（7 项）守着这个覆盖面。
+
 - `src/gfx.c` 存在时自动编进壳里（当前状态）；不存在时自动退回
   `tests/stub_gfx.c` 的测试图案。
 - 想看渲染层没落地时的测试图案：`mingw32-make -B win32 GFX_FORCE_STUB=1`

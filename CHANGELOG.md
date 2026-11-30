@@ -4,6 +4,50 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-01（一百九十五续）：`make all` 不产窗口二进制——连续两轮踩的坑，加 `make everything`
+
+### 1. 根因：不是 make 的 bug，是目标覆盖面
+
+`Makefile`：
+
+```
+all: $(BIN)        # $(BIN) = bin/fvm（headless），**不含** bin/fvp.exe
+win32: $(WIN32_BIN) # bin/fvp.exe
+```
+
+第 51、52 轮我改完 `src/gfx.c`/`src/titlebg.c` 后只跑 `make all`，窗口跑的还是
+旧 `bin/fvp.exe`：
+
+| 轮次 | 症状 |
+|---|---|
+| 51 | `verify_scene_replay` live vs replay 差 **50148 px**（窗口二进制没重编）；`rm bin/fvp.exe` 后 0 px |
+| 52 | 标题背景实验先量到 6.84（旧二进制），重编后才量到 28.43，差点误判"改动无效" |
+
+### 2. 修复
+
+- `Makefile` 新增 **`everything: all win32 play`**，一条命令重建全部验收二进制；
+- `docs/win32-shell.md` §1 写明"改共享源后用 `make everything`"以及两次踩坑的症状；
+- 新门禁 `tests/verify_makefile_targets.py`（7 项）：静态校验 `everything` 存在、
+  依赖 `all/win32/play`、`.PHONY` 声明，以及 `all:` 不直接依赖窗口二进制这一事实。
+
+### 3. 门禁
+
+| 门禁 | 结果 |
+|---|---|
+| `tests/verify_makefile_targets.py`（新增，7 项） | **PASS** |
+| `mingw32-make everything` | **PASS**（`everything: headless + win32 + play built`） |
+| `tests/run_all.py --fast` | **PASS**：139 步，**139 passed / 0 failed / 0 skipped**（1181.8 s） |
+| `tests/compare.py --run` | <!--CMP--> |
+| `tests/verify_gfx.ps1 -SkipDump` | **PASS**（289 px / PSNR 49.95 dB / SSIM 0.99971，与冻结基线一致） |
+| `scripts/check-docs.py` | **PASS**（0 missing path，35 份文档通知齐全） |
+
+### 4. 诚实负面
+
+- 这个坑的"根因"其实很简单（`all` 只编 headless），我却在两轮里都归因成
+  "make 没重编"；真正的教训是**改共享源后先确认目标覆盖面**，再看测量数字。
+- `everything` 只是把三条命令包在一起，不解决 `make all` 本身的语义；如果以后
+  有流程依赖"改源后只 make all"，同样会拿到旧窗口二进制。
+
 ## [未发布] — 2026-12-01（一百九十四续）：静态非等比缩放被像素数据否定——残差 6.84 → 28.43，已回退
 
 ### 1. 实验：按上一轮的假设改实现，然后测

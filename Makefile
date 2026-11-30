@@ -163,7 +163,16 @@ play: $(PLAY_BIN)
 $(PLAY_BIN): $(PLAY_SRC) | bin
 	$(CC) $(CFLAGS) -municode -o $@ $(PLAY_SRC) -mwindows -luser32 $(LDFLAGS)
 
+# 一键重建**所有**验收二进制。为什么需要它（2026-12-01，第 53 轮）：
+# `all` 只产 headless/fvm（`all: $(BIN)`），`bin/fvp.exe` 属于 `win32` 目标。
+# 改共享源（syscall/vm/gfx…）后只跑 `make all`，窗口跑的还是旧二进制 ——
+# 第 51/52 轮连续两次因此量到旧数据（一次让 verify_scene_replay 差 50148 px，
+# 一次让标题背景实验看起来"改动无效"）。
+everything: all win32 play
+	@echo "everything: headless + win32 + play built"
+
 .PHONY: play
+.PHONY: everything
 
 # ---------------------------------------------------------------------------
 # gfx 渲染层（追加节，不改 all / lib / test 的语义；详见 docs/c-gfx.md）
