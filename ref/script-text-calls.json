@@ -1,0 +1,7006 @@
+{
+ "games": {
+  "hoshimemo": {
+   "by_cmd": {
+    "TextBuff": [
+     {
+      "args": [
+       [
+        "stack",
+        252
+       ],
+       [
+        "stack",
+        0
+       ],
+       [
+        "stack",
+        1
+       ]
+      ],
+      "count": 1,
+      "first_pc": "0x04b14a"
+     },
+     {
+      "args": [
+       [
+        "stack",
+        253
+       ],
+       [
+        "int",
+        180
+       ],
+       [
+        "int",
+        24
+       ]
+      ],
+      "count": 1,
+      "first_pc": "0x08b193"
+     }
+    ],
+    "TextColor": [
+     {
+      "args": [
+       [
+        "pushglobal",
+        null
+       ],
+       [
+        "int",
+        10
+       ],
+       [
+        "int",
+        115
+       ],
+       [
+        "int",
+        100
+       ]
+      ],
+      "count": 3,
+      "first_pc": "0x03a46e"
+     },
+     {
+      "args": [
+       [
+        "int",
+        1
+       ],
+       [
+        "int",
+        13
+       ],
+       [
+        "int",
+        15
+       ],
+       [
+        "int",
+        100
+       ]
+      ],
+      "count": 3,
+      "first_pc": "0x068821"
+     },
+     {
+      "args": [
+       [
+        "int",
+        2
+       ],
+       [
+        "int",
+        13
+       ],
+       [
+        "int",
+        15
+       ],
+       [
+        "int",
+        100
+       ]
+      ],
+      "count": 3,
+      "first_pc": "0x068885"
+     },
+     {
+      "args": [
+       [
+        "int",
+        3
+       ],
+       [
+        "int",
+        13
+       ],
+       [
+        "int",
+        15
+       ],
+       [
+        "int",
+        100
+       ]
+      ],
+      "count": 3,
+      "first_pc": "0x0688e9"
+     },
+     {
+      "args": [
+       [
+        "int",
+        4
+       ],
+       [
+        "int",
+        13
+       ],
+       [
+        "int",
+        15
+       ],
+       [
+        "int",
+        100
+       ]
+      ],
+      "count": 3,
+      "first_pc": "0x06894d"
+     },
+     {
+      "args": [
+       [
+        "int",
+        0
+       ],
+       [
+        "int",
+        10
+       ],
+       [
+        "int",
+        11
+       ],
+       [
+        "int",
+        100
+       ]
+      ],
+      "count": 2,
+      "first_pc": "0x00120a"
+     },
+     {
+      "args": [
+       [
+        "int",
+        7
+       ],
+       [
+        "int",
+        10
+       ],
+       [
+        "int",
+        1
+       ],
+       [
+        "true",
+        null
+       ]
+      ],
+      "count": 2,
+      "first_pc": "0x04f17b"
+     },
+     {
+      "args": [
+       [
+        "int",
+        5
+       ],
+       [
+        "int",
+        10
+       ],
+       [
+        "int",
+        51
+       ],
+       [
+        "int",
+        100
+       ]
+      ],
+      "count": 1,
+      "first_pc": "0x00122d"
+     },
+     {
+      "args": [
+       [
+        "int",
+        0
+       ],
+       [
+        "int",
+        10
+       ],
+       [
+        "int",
+        51
+       ],
+       [
+        "int",
+        100
+       ]
+      ],
+      "count": 1,
+      "first_pc": "0x001242"
+     },
+     {
+      "args": [
+       [
+        "int",
+        5
+       ],
+       [
+        "int",
+        10
+       ],
+       [
+        "int",
+        52
+       ],
+       [
+        "int",
+        100
+       ]
+      ],
+      "count": 1,
+      "first_pc": "0x001265"
+     },
+     {
+      "args": [
+       [
+        "int",
+        0
+       ],
+       [
+        "int",
+        10
+       ],
+       [
+        "int",
+        52
+       ],
+       [
+        "int",
+        100
+       ]
+      ],
+      "count": 1,
+      "first_pc": "0x00127a"
+     },
+     {
+      "args": [
+       [
+        "int",
+        5
+       ],
+       [
+        "int",
+        10
+       ],
+       [
+        "int",
+        53
+       ],
+       [
+        "int",
+        100
+       ]
+      ],
+      "count": 1,
+      "first_pc": "0x00129d"
+     },
+     {
+      "args": [
+       [
+        "int",
+        0
+       ],
+       [
+        "int",
+        10
+       ],
+       [
+        "int",
+        53
+       ],
+       [
+        "int",
+        100
+       ]
+      ],
+      "count": 1,
+      "first_pc": "0x0012b2"
+     },
+     {
+      "args": [
+       [
+        "int",
+        5
+       ],
+       [
+        "int",
+        10
+       ],
+       [
+        "int",
+        54
+       ],
+       [
+        "int",
+        100
+       ]
+      ],
+      "count": 1,
+      "first_pc": "0x0012d5"
+     },
+     {
+      "args": [
+       [
+        "int",
+        0
+       ],
+       [
+        "int",
+        10
+       ],
+       [
+        "int",
+        54
+       ],
+       [
+        "int",
+        100
+       ]
+      ],
+      "count": 1,
+      "first_pc": "0x0012ea"
+     },
+     {
+      "args": [
+       [
+        "int",
+        5
+       ],
+       [
+        "int",
+        10
+       ],
+       [
+        "int",
+        55
+       ],
+       [
+        "int",
+        100
+       ]
+      ],
+      "count": 1,
+      "first_pc": "0x00130d"
+     },
+     {
+      "args": [
+       [
+        "int",
+        0
+       ],
+       [
+        "int",
+        10
+       ],
+       [
+        "int",
+        55
+       ],
+       [
+        "int",
+        100
+       ]
+      ],
+      "count": 1,
+      "first_pc": "0x001322"
+     },
+     {
+      "args": [
+       [
+        "int",
+        5
+       ],
+       [
+        "int",
+        10
+       ],
+       [
+        "int",
+        56
+       ],
+       [
+        "int",
+        100
+       ]
+      ],
+      "count": 1,
+      "first_pc": "0x001345"
+     },
+     {
+      "args": [
+       [
+        "int",
+        0
+       ],
+       [
+        "int",
+        10
+       ],
+       [
+        "int",
+        56
+       ],
+       [
+        "int",
+        100
+       ]
+      ],
+      "count": 1,
+      "first_pc": "0x00135a"
+     },
+     {
+      "args": [
+       [
+        "int",
+        5
+       ],
+       [
+        "int",
+        10
+       ],
+       [
+        "int",
+        57
+       ],
+       [
+        "int",
+        100
+       ]
+      ],
+      "count": 1,
+      "first_pc": "0x00137d"
+     },
+     {
+      "args": [
+       [
+        "int",
+        0
+       ],
+       [
+        "int",
+        10
+       ],
+       [
+        "int",
+        57
+       ],
+       [
+        "int",
+        100
+       ]
+      ],
+      "count": 1,
+      "first_pc": "0x001392"
+     },
+     {
+      "args": [
+       [
+        "int",
+        5
+       ],
+       [
+        "int",
+        10
+       ],
+       [
+        "int",
+        58
+       ],
+       [
+        "int",
+        100
+       ]
+      ],
+      "count": 1,
+      "first_pc": "0x0013b5"
+     },
+     {
+      "args": [
+       [
+        "int",
+        0
+       ],
+       [
+        "int",
+        10
+       ],
+       [
+        "int",
+        58
+       ],
+       [
+        "int",
+        100
+       ]
+      ],
+      "count": 1,
+      "first_pc": "0x0013ca"
+     },
+     {
+      "args": [
+       [
+        "int",
+        5
+       ],
+       [
+        "int",
+        10
+       ],
+       [
+        "int",
+        59
+       ],
+       [
+        "int",
+        100
+       ]
+      ],
+      "count": 1,
+      "first_pc": "0x0013ed"
+     },
+     {
+      "args": [
+       [
+        "int",
+        0
+       ],
+       [
+        "int",
+        10
+       ],
+       [
+        "int",
+        59
+       ],
+       [
+        "int",
+        100
+       ]
+      ],
+      "count": 1,
+      "first_pc": "0x001402"
+     },
+     {
+      "args": [
+       [
+        "int",
+        5
+       ],
+       [
+        "int",
+        10
+       ],
+       [
+        "int",
+        60
+       ],
+       [
+        "int",
+        100
+       ]
+      ],
+      "count": 1,
+      "first_pc": "0x001425"
+     },
+     {
+      "args": [
+       [
+        "int",
+        0
+       ],
+       [
+        "int",
+        10
+       ],
+       [
+        "int",
+        60
+       ],
+       [
+        "int",
+        100
+       ]
+      ],
+      "count": 1,
+      "first_pc": "0x00143a"
+     },
+     {
+      "args": [
+       [
+        "int",
+        5
+       ],
+       [
+        "int",
+        10
+       ],
+       [
+        "int",
+        61
+       ],
+       [
+        "int",
+        100
+       ]
+      ],
+      "count": 1,
+      "first_pc": "0x00145d"
+     },
+     {
+      "args": [
+       [
+        "int",
+        0
+       ],
+       [
+        "int",
+        10
+       ],
+       [
+        "int",
+        61
+       ],
+       [
+        "int",
+        100
+       ]
+      ],
+      "count": 1,
+      "first_pc": "0x001472"
+     },
+     {
+      "args": [
+       [
+        "int",
+        5
+       ],
+       [
+        "int",
+        10
+       ],
+       [
+        "int",
+        62
+       ],
+       [
+        "int",
+        100
+       ]
+      ],
+      "count": 1,
+      "first_pc": "0x001495"
+     },
+     {
+      "args": [
+       [
+        "int",
+        0
+       ],
+       [
+        "int",
+        10
+       ],
+       [
+        "int",
+        62
+       ],
+       [
+        "int",
+        100
+       ]
+      ],
+      "count": 1,
+      "first_pc": "0x0014aa"
+     },
+     {
+      "args": [
+       [
+        "int",
+        5
+       ],
+       [
+        "int",
+        10
+       ],
+       [
+        "int",
+        63
+       ],
+       [
+        "int",
+        100
+       ]
+      ],
+      "count": 1,
+      "first_pc": "0x0014cd"
+     },
+     {
+      "args": [
+       [
+        "int",
+        0
+       ],
+       [
+        "int",
+        10
+       ],
+       [
+        "int",
+        63
+       ],
+       [
+        "int",
+        100
+       ]
+      ],
+      "count": 1,
+      "first_pc": "0x0014e2"
+     },
+     {
+      "args": [
+       [
+        "int",
+        5
+       ],
+       [
+        "int",
+        10
+       ],
+       [
+        "int",
+        64
+       ],
+       [
+        "int",
+        100
+       ]
+      ],
+      "count": 1,
+      "first_pc": "0x001505"
+     },
+     {
+      "args": [
+       [
+        "int",
+        0
+       ],
+       [
+        "int",
+        10
+       ],
+       [
+        "int",
+        64
+       ],
+       [
+        "int",
+        100
+       ]
+      ],
+      "count": 1,
+      "first_pc": "0x00151a"
+     },
+     {
+      "args": [
+       [
+        "int",
+        5
+       ],
+       [
+        "int",
+        10
+       ],
+       [
+        "int",
+        65
+       ],
+       [
+        "int",
+        100
+       ]
+      ],
+      "count": 1,
+      "first_pc": "0x00153d"
+     },
+     {
+      "args": [
+       [
+        "int",
+        0
+       ],
+       [
+        "int",
+        10
+       ],
+       [
+        "int",
+        65
+       ],
+       [
+        "int",
+        100
+       ]
+      ],
+      "count": 1,
+      "first_pc": "0x001552"
+     },
+     {
+      "args": [
+       [
+        "int",
+        5
+       ],
+       [
+        "int",
+        10
+       ],
+       [
+        "int",
+        66
+       ],
+       [
+        "int",
+        100
+       ]
+      ],
+      "count": 1,
+      "first_pc": "0x001575"
+     },
+     {
+      "args": [
+       [
+        "int",
+        0
+       ],
+       [
+        "int",
+        10
+       ],
+       [
+        "int",
+        66
+       ],
+       [
+        "int",
+        100
+       ]
+      ],
+      "count": 1,
+      "first_pc": "0x00158a"
+     },
+     {
+      "args": [
+       [
+        "int",
+        5
+       ],
+       [
+        "int",
+        10
+       ],
+       [
+        "int",
+        67
+       ],
+       [
+        "int",
+        100
+       ]
+      ],
+      "count": 1,
+      "first_pc": "0x0015ad"
+     },
+     {
+      "args": [
+       [
+        "int",
+        0
+       ],
+       [
+        "int",
+        10
+       ],
+       [
+        "int",
+        67
+       ],
+       [
+        "int",
+        100
+       ]
+      ],
+      "count": 1,
+      "first_pc": "0x0015c2"
+     },
+     {
+      "args": [
+       [
+        "int",
+        5
+       ],
+       [
+        "int",
+        10
+       ],
+       [
+        "int",
+        68
+       ],
+       [
+        "int",
+        100
+       ]
+      ],
+      "count": 1,
+      "first_pc": "0x0015e5"
+     },
+     {
+      "args": [
+       [
+        "int",
+        0
+       ],
+       [
+        "int",
+        10
+       ],
+       [
+        "int",
+        68
+       ],
+       [
+        "int",
+        100
+       ]
+      ],
+      "count": 1,
+      "first_pc": "0x0015fa"
+     },
+     {
+      "args": [
+       [
+        "int",
+        5
+       ],
+       [
+        "int",
+        10
+       ],
+       [
+        "int",
+        69
+       ],
+       [
+        "int",
+        100
+       ]
+      ],
+      "count": 1,
+      "first_pc": "0x00161d"
+     },
+     {
+      "args": [
+       [
+        "int",
+        0
+       ],
+       [
+        "int",
+        10
+       ],
+       [
+        "int",
+        69
+       ],
+       [
+        "int",
+        100
+       ]
+      ],
+      "count": 1,
+      "first_pc": "0x001632"
+     },
+     {
+      "args": [
+       [
+        "int",
+        5
+       ],
+       [
+        "int",
+        10
+       ],
+       [
+        "int",
+        70
+       ],
+       [
+        "int",
+        100
+       ]
+      ],
+      "count": 1,
+      "first_pc": "0x001655"
+     },
+     {
+      "args": [
+       [
+        "int",
+        0
+       ],
+       [
+        "int",
+        10
+       ],
+       [
+        "int",
+        70
+       ],
+       [
+        "int",
+        100
+       ]
+      ],
+      "count": 1,
+      "first_pc": "0x00166a"
+     },
+     {
+      "args": [
+       [
+        "int",
+        5
+       ],
+       [
+        "int",
+        10
+       ],
+       [
+        "int",
+        71
+       ],
+       [
+        "int",
+        100
+       ]
+      ],
+      "count": 1,
+      "first_pc": "0x00168d"
+     },
+     {
+      "args": [
+       [
+        "int",
+        0
+       ],
+       [
+        "int",
+        10
+       ],
+       [
+        "int",
+        71
+       ],
+       [
+        "int",
+        100
+       ]
+      ],
+      "count": 1,
+      "first_pc": "0x0016a2"
+     },
+     {
+      "args": [
+       [
+        "int",
+        5
+       ],
+       [
+        "int",
+        10
+       ],
+       [
+        "int",
+        90
+       ],
+       [
+        "int",
+        100
+       ]
+      ],
+      "count": 1,
+      "first_pc": "0x0016cf"
+     },
+     {
+      "args": [
+       [
+        "int",
+        0
+       ],
+       [
+        "int",
+        10
+       ],
+       [
+        "int",
+        90
+       ],
+       [
+        "int",
+        100
+       ]
+      ],
+      "count": 1,
+      "first_pc": "0x0016e4"
+     },
+     {
+      "args": [
+       [
+        "int",
+        5
+       ],
+       [
+        "int",
+        10
+       ],
+       [
+        "int",
+        91
+       ],
+       [
+        "int",
+        100
+       ]
+      ],
+      "count": 1,
+      "first_pc": "0x0016fd"
+     },
+     {
+      "args": [
+       [
+        "int",
+        0
+       ],
+       [
+        "int",
+        10
+       ],
+       [
+        "int",
+        91
+       ],
+       [
+        "int",
+        100
+       ]
+      ],
+      "count": 1,
+      "first_pc": "0x001712"
+     },
+     {
+      "args": [
+       [
+        "int",
+        5
+       ],
+       [
+        "int",
+        10
+       ],
+       [
+        "int",
+        11
+       ],
+       [
+        "int",
+        100
+       ]
+      ],
+      "count": 1,
+      "first_pc": "0x04b90b"
+     },
+     {
+      "args": [
+       [
+        "int",
+        6
+       ],
+       [
+        "int",
+        17
+       ],
+       [
+        "int",
+        18
+       ],
+       [
+        "int",
+        100
+       ]
+      ],
+      "count": 1,
+      "first_pc": "0x04fbef"
+     },
+     {
+      "args": [
+       [
+        "int",
+        1
+       ],
+       [
+        "int",
+        10
+       ],
+       [
+        "int",
+        16
+       ],
+       [
+        "int",
+        100
+       ]
+      ],
+      "count": 1,
+      "first_pc": "0x06ac32"
+     },
+     {
+      "args": [
+       [
+        "int",
+        2
+       ],
+       [
+        "int",
+        10
+       ],
+       [
+        "int",
+        16
+       ],
+       [
+        "int",
+        100
+       ]
+      ],
+      "count": 1,
+      "first_pc": "0x06ac98"
+     },
+     {
+      "args": [
+       [
+        "int",
+        3
+       ],
+       [
+        "int",
+        10
+       ],
+       [
+        "int",
+        16
+       ],
+       [
+        "int",
+        100
+       ]
+      ],
+      "count": 1,
+      "first_pc": "0x06acfe"
+     },
+     {
+      "args": [
+       [
+        "int",
+        4
+       ],
+       [
+        "int",
+        10
+       ],
+       [
+        "int",
+        16
+       ],
+       [
+        "int",
+        100
+       ]
+      ],
+      "count": 1,
+      "first_pc": "0x06ad64"
+     },
+     {
+      "args": [
+       [
+        "stack",
+        252
+       ],
+       [
+        "int",
+        10
+       ],
+       [
+        "int",
+        11
+       ],
+       [
+        "int",
+        100
+       ]
+      ],
+      "count": 1,
+      "first_pc": "0x080e37"
+     },
+     {
+      "args": [
+       [
+        "stack",
+        253
+       ],
+       [
+        "int",
+        223
+       ],
+       [
+        "int",
+        224
+       ],
+       [
+        "int",
+        225
+       ]
+      ],
+      "count": 1,
+      "first_pc": "0x08b1a1"
+     }
+    ],
+    "TextFont": [
+     {
+      "args": [
+       [
+        "int",
+        0
+       ],
+       [
+        "stack",
+        254
+       ],
+       [
+        "true",
+        null
+       ]
+      ],
+      "count": 1,
+      "first_pc": "0x04fba0"
+     },
+     {
+      "args": [
+       [
+        "stack",
+        0
+       ],
+       [
+        "stack",
+        254
+       ],
+       [
+        "true",
+        null
+       ]
+      ],
+      "count": 1,
+      "first_pc": "0x08b129"
+     }
+    ],
+    "TextOutSize": [
+     {
+      "args": [
+       [
+        "stack",
+        252
+       ],
+       [
+        "stack",
+        0
+       ],
+       [
+        "stack",
+        1
+       ]
+      ],
+      "count": 1,
+      "first_pc": "0x04b32a"
+     },
+     {
+      "args": [
+       [
+        "stack",
+        253
+       ],
+       [
+        "int",
+        2
+       ],
+       [
+        "true",
+        null
+       ]
+      ],
+      "count": 1,
+      "first_pc": "0x08b1b1"
+     }
+    ],
+    "TextSize": [
+     {
+      "args": [
+       [
+        "stack",
+        252
+       ],
+       [
+        "stack",
+        0
+       ],
+       [
+        "stack",
+        1
+       ]
+      ],
+      "count": 1,
+      "first_pc": "0x04b3ba"
+     },
+     {
+      "args": [
+       [
+        "stack",
+        253
+       ],
+       [
+        "int",
+        21
+       ],
+       [
+        "true",
+        null
+       ]
+      ],
+      "count": 1,
+      "first_pc": "0x08b1a9"
+     }
+    ]
+   },
+   "call_count": 81,
+   "calls": [
+    {
+     "arg_pcs": [
+      "0x001202",
+      "0x001204",
+      "0x001206",
+      "0x001208"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 0
+      },
+      {
+       "kind": "int",
+       "value": 10
+      },
+      {
+       "kind": "int",
+       "value": 11
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x00120a"
+    },
+    {
+     "arg_pcs": [
+      "0x001225",
+      "0x001227",
+      "0x001229",
+      "0x00122b"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 5
+      },
+      {
+       "kind": "int",
+       "value": 10
+      },
+      {
+       "kind": "int",
+       "value": 51
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x00122d"
+    },
+    {
+     "arg_pcs": [
+      "0x00123a",
+      "0x00123c",
+      "0x00123e",
+      "0x001240"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 0
+      },
+      {
+       "kind": "int",
+       "value": 10
+      },
+      {
+       "kind": "int",
+       "value": 51
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x001242"
+    },
+    {
+     "arg_pcs": [
+      "0x00125d",
+      "0x00125f",
+      "0x001261",
+      "0x001263"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 5
+      },
+      {
+       "kind": "int",
+       "value": 10
+      },
+      {
+       "kind": "int",
+       "value": 52
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x001265"
+    },
+    {
+     "arg_pcs": [
+      "0x001272",
+      "0x001274",
+      "0x001276",
+      "0x001278"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 0
+      },
+      {
+       "kind": "int",
+       "value": 10
+      },
+      {
+       "kind": "int",
+       "value": 52
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x00127a"
+    },
+    {
+     "arg_pcs": [
+      "0x001295",
+      "0x001297",
+      "0x001299",
+      "0x00129b"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 5
+      },
+      {
+       "kind": "int",
+       "value": 10
+      },
+      {
+       "kind": "int",
+       "value": 53
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x00129d"
+    },
+    {
+     "arg_pcs": [
+      "0x0012aa",
+      "0x0012ac",
+      "0x0012ae",
+      "0x0012b0"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 0
+      },
+      {
+       "kind": "int",
+       "value": 10
+      },
+      {
+       "kind": "int",
+       "value": 53
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x0012b2"
+    },
+    {
+     "arg_pcs": [
+      "0x0012cd",
+      "0x0012cf",
+      "0x0012d1",
+      "0x0012d3"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 5
+      },
+      {
+       "kind": "int",
+       "value": 10
+      },
+      {
+       "kind": "int",
+       "value": 54
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x0012d5"
+    },
+    {
+     "arg_pcs": [
+      "0x0012e2",
+      "0x0012e4",
+      "0x0012e6",
+      "0x0012e8"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 0
+      },
+      {
+       "kind": "int",
+       "value": 10
+      },
+      {
+       "kind": "int",
+       "value": 54
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x0012ea"
+    },
+    {
+     "arg_pcs": [
+      "0x001305",
+      "0x001307",
+      "0x001309",
+      "0x00130b"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 5
+      },
+      {
+       "kind": "int",
+       "value": 10
+      },
+      {
+       "kind": "int",
+       "value": 55
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x00130d"
+    },
+    {
+     "arg_pcs": [
+      "0x00131a",
+      "0x00131c",
+      "0x00131e",
+      "0x001320"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 0
+      },
+      {
+       "kind": "int",
+       "value": 10
+      },
+      {
+       "kind": "int",
+       "value": 55
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x001322"
+    },
+    {
+     "arg_pcs": [
+      "0x00133d",
+      "0x00133f",
+      "0x001341",
+      "0x001343"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 5
+      },
+      {
+       "kind": "int",
+       "value": 10
+      },
+      {
+       "kind": "int",
+       "value": 56
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x001345"
+    },
+    {
+     "arg_pcs": [
+      "0x001352",
+      "0x001354",
+      "0x001356",
+      "0x001358"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 0
+      },
+      {
+       "kind": "int",
+       "value": 10
+      },
+      {
+       "kind": "int",
+       "value": 56
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x00135a"
+    },
+    {
+     "arg_pcs": [
+      "0x001375",
+      "0x001377",
+      "0x001379",
+      "0x00137b"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 5
+      },
+      {
+       "kind": "int",
+       "value": 10
+      },
+      {
+       "kind": "int",
+       "value": 57
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x00137d"
+    },
+    {
+     "arg_pcs": [
+      "0x00138a",
+      "0x00138c",
+      "0x00138e",
+      "0x001390"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 0
+      },
+      {
+       "kind": "int",
+       "value": 10
+      },
+      {
+       "kind": "int",
+       "value": 57
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x001392"
+    },
+    {
+     "arg_pcs": [
+      "0x0013ad",
+      "0x0013af",
+      "0x0013b1",
+      "0x0013b3"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 5
+      },
+      {
+       "kind": "int",
+       "value": 10
+      },
+      {
+       "kind": "int",
+       "value": 58
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x0013b5"
+    },
+    {
+     "arg_pcs": [
+      "0x0013c2",
+      "0x0013c4",
+      "0x0013c6",
+      "0x0013c8"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 0
+      },
+      {
+       "kind": "int",
+       "value": 10
+      },
+      {
+       "kind": "int",
+       "value": 58
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x0013ca"
+    },
+    {
+     "arg_pcs": [
+      "0x0013e5",
+      "0x0013e7",
+      "0x0013e9",
+      "0x0013eb"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 5
+      },
+      {
+       "kind": "int",
+       "value": 10
+      },
+      {
+       "kind": "int",
+       "value": 59
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x0013ed"
+    },
+    {
+     "arg_pcs": [
+      "0x0013fa",
+      "0x0013fc",
+      "0x0013fe",
+      "0x001400"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 0
+      },
+      {
+       "kind": "int",
+       "value": 10
+      },
+      {
+       "kind": "int",
+       "value": 59
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x001402"
+    },
+    {
+     "arg_pcs": [
+      "0x00141d",
+      "0x00141f",
+      "0x001421",
+      "0x001423"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 5
+      },
+      {
+       "kind": "int",
+       "value": 10
+      },
+      {
+       "kind": "int",
+       "value": 60
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x001425"
+    },
+    {
+     "arg_pcs": [
+      "0x001432",
+      "0x001434",
+      "0x001436",
+      "0x001438"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 0
+      },
+      {
+       "kind": "int",
+       "value": 10
+      },
+      {
+       "kind": "int",
+       "value": 60
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x00143a"
+    },
+    {
+     "arg_pcs": [
+      "0x001455",
+      "0x001457",
+      "0x001459",
+      "0x00145b"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 5
+      },
+      {
+       "kind": "int",
+       "value": 10
+      },
+      {
+       "kind": "int",
+       "value": 61
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x00145d"
+    },
+    {
+     "arg_pcs": [
+      "0x00146a",
+      "0x00146c",
+      "0x00146e",
+      "0x001470"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 0
+      },
+      {
+       "kind": "int",
+       "value": 10
+      },
+      {
+       "kind": "int",
+       "value": 61
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x001472"
+    },
+    {
+     "arg_pcs": [
+      "0x00148d",
+      "0x00148f",
+      "0x001491",
+      "0x001493"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 5
+      },
+      {
+       "kind": "int",
+       "value": 10
+      },
+      {
+       "kind": "int",
+       "value": 62
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x001495"
+    },
+    {
+     "arg_pcs": [
+      "0x0014a2",
+      "0x0014a4",
+      "0x0014a6",
+      "0x0014a8"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 0
+      },
+      {
+       "kind": "int",
+       "value": 10
+      },
+      {
+       "kind": "int",
+       "value": 62
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x0014aa"
+    },
+    {
+     "arg_pcs": [
+      "0x0014c5",
+      "0x0014c7",
+      "0x0014c9",
+      "0x0014cb"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 5
+      },
+      {
+       "kind": "int",
+       "value": 10
+      },
+      {
+       "kind": "int",
+       "value": 63
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x0014cd"
+    },
+    {
+     "arg_pcs": [
+      "0x0014da",
+      "0x0014dc",
+      "0x0014de",
+      "0x0014e0"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 0
+      },
+      {
+       "kind": "int",
+       "value": 10
+      },
+      {
+       "kind": "int",
+       "value": 63
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x0014e2"
+    },
+    {
+     "arg_pcs": [
+      "0x0014fd",
+      "0x0014ff",
+      "0x001501",
+      "0x001503"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 5
+      },
+      {
+       "kind": "int",
+       "value": 10
+      },
+      {
+       "kind": "int",
+       "value": 64
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x001505"
+    },
+    {
+     "arg_pcs": [
+      "0x001512",
+      "0x001514",
+      "0x001516",
+      "0x001518"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 0
+      },
+      {
+       "kind": "int",
+       "value": 10
+      },
+      {
+       "kind": "int",
+       "value": 64
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x00151a"
+    },
+    {
+     "arg_pcs": [
+      "0x001535",
+      "0x001537",
+      "0x001539",
+      "0x00153b"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 5
+      },
+      {
+       "kind": "int",
+       "value": 10
+      },
+      {
+       "kind": "int",
+       "value": 65
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x00153d"
+    },
+    {
+     "arg_pcs": [
+      "0x00154a",
+      "0x00154c",
+      "0x00154e",
+      "0x001550"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 0
+      },
+      {
+       "kind": "int",
+       "value": 10
+      },
+      {
+       "kind": "int",
+       "value": 65
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x001552"
+    },
+    {
+     "arg_pcs": [
+      "0x00156d",
+      "0x00156f",
+      "0x001571",
+      "0x001573"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 5
+      },
+      {
+       "kind": "int",
+       "value": 10
+      },
+      {
+       "kind": "int",
+       "value": 66
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x001575"
+    },
+    {
+     "arg_pcs": [
+      "0x001582",
+      "0x001584",
+      "0x001586",
+      "0x001588"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 0
+      },
+      {
+       "kind": "int",
+       "value": 10
+      },
+      {
+       "kind": "int",
+       "value": 66
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x00158a"
+    },
+    {
+     "arg_pcs": [
+      "0x0015a5",
+      "0x0015a7",
+      "0x0015a9",
+      "0x0015ab"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 5
+      },
+      {
+       "kind": "int",
+       "value": 10
+      },
+      {
+       "kind": "int",
+       "value": 67
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x0015ad"
+    },
+    {
+     "arg_pcs": [
+      "0x0015ba",
+      "0x0015bc",
+      "0x0015be",
+      "0x0015c0"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 0
+      },
+      {
+       "kind": "int",
+       "value": 10
+      },
+      {
+       "kind": "int",
+       "value": 67
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x0015c2"
+    },
+    {
+     "arg_pcs": [
+      "0x0015dd",
+      "0x0015df",
+      "0x0015e1",
+      "0x0015e3"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 5
+      },
+      {
+       "kind": "int",
+       "value": 10
+      },
+      {
+       "kind": "int",
+       "value": 68
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x0015e5"
+    },
+    {
+     "arg_pcs": [
+      "0x0015f2",
+      "0x0015f4",
+      "0x0015f6",
+      "0x0015f8"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 0
+      },
+      {
+       "kind": "int",
+       "value": 10
+      },
+      {
+       "kind": "int",
+       "value": 68
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x0015fa"
+    },
+    {
+     "arg_pcs": [
+      "0x001615",
+      "0x001617",
+      "0x001619",
+      "0x00161b"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 5
+      },
+      {
+       "kind": "int",
+       "value": 10
+      },
+      {
+       "kind": "int",
+       "value": 69
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x00161d"
+    },
+    {
+     "arg_pcs": [
+      "0x00162a",
+      "0x00162c",
+      "0x00162e",
+      "0x001630"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 0
+      },
+      {
+       "kind": "int",
+       "value": 10
+      },
+      {
+       "kind": "int",
+       "value": 69
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x001632"
+    },
+    {
+     "arg_pcs": [
+      "0x00164d",
+      "0x00164f",
+      "0x001651",
+      "0x001653"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 5
+      },
+      {
+       "kind": "int",
+       "value": 10
+      },
+      {
+       "kind": "int",
+       "value": 70
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x001655"
+    },
+    {
+     "arg_pcs": [
+      "0x001662",
+      "0x001664",
+      "0x001666",
+      "0x001668"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 0
+      },
+      {
+       "kind": "int",
+       "value": 10
+      },
+      {
+       "kind": "int",
+       "value": 70
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x00166a"
+    },
+    {
+     "arg_pcs": [
+      "0x001685",
+      "0x001687",
+      "0x001689",
+      "0x00168b"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 5
+      },
+      {
+       "kind": "int",
+       "value": 10
+      },
+      {
+       "kind": "int",
+       "value": 71
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x00168d"
+    },
+    {
+     "arg_pcs": [
+      "0x00169a",
+      "0x00169c",
+      "0x00169e",
+      "0x0016a0"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 0
+      },
+      {
+       "kind": "int",
+       "value": 10
+      },
+      {
+       "kind": "int",
+       "value": 71
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x0016a2"
+    },
+    {
+     "arg_pcs": [
+      "0x0016c7",
+      "0x0016c9",
+      "0x0016cb",
+      "0x0016cd"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 5
+      },
+      {
+       "kind": "int",
+       "value": 10
+      },
+      {
+       "kind": "int",
+       "value": 90
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x0016cf"
+    },
+    {
+     "arg_pcs": [
+      "0x0016dc",
+      "0x0016de",
+      "0x0016e0",
+      "0x0016e2"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 0
+      },
+      {
+       "kind": "int",
+       "value": 10
+      },
+      {
+       "kind": "int",
+       "value": 90
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x0016e4"
+    },
+    {
+     "arg_pcs": [
+      "0x0016f5",
+      "0x0016f7",
+      "0x0016f9",
+      "0x0016fb"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 5
+      },
+      {
+       "kind": "int",
+       "value": 10
+      },
+      {
+       "kind": "int",
+       "value": 91
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x0016fd"
+    },
+    {
+     "arg_pcs": [
+      "0x00170a",
+      "0x00170c",
+      "0x00170e",
+      "0x001710"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 0
+      },
+      {
+       "kind": "int",
+       "value": 10
+      },
+      {
+       "kind": "int",
+       "value": 91
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x001712"
+    },
+    {
+     "arg_pcs": [
+      "0x03a465",
+      "0x03a468",
+      "0x03a46a",
+      "0x03a46c"
+     ],
+     "args": [
+      {
+       "kind": "pushglobal",
+       "value": null
+      },
+      {
+       "kind": "int",
+       "value": 10
+      },
+      {
+       "kind": "int",
+       "value": 115
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x03a46e"
+    },
+    {
+     "arg_pcs": [
+      "0x03a4b3",
+      "0x03a4b6",
+      "0x03a4b8",
+      "0x03a4ba"
+     ],
+     "args": [
+      {
+       "kind": "pushglobal",
+       "value": null
+      },
+      {
+       "kind": "int",
+       "value": 10
+      },
+      {
+       "kind": "int",
+       "value": 115
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x03a4bc"
+    },
+    {
+     "arg_pcs": [
+      "0x03a501",
+      "0x03a504",
+      "0x03a506",
+      "0x03a508"
+     ],
+     "args": [
+      {
+       "kind": "pushglobal",
+       "value": null
+      },
+      {
+       "kind": "int",
+       "value": 10
+      },
+      {
+       "kind": "int",
+       "value": 115
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x03a50a"
+    },
+    {
+     "arg_pcs": [
+      "0x04b144",
+      "0x04b146",
+      "0x04b148"
+     ],
+     "args": [
+      {
+       "kind": "stack",
+       "value": 252
+      },
+      {
+       "kind": "stack",
+       "value": 0
+      },
+      {
+       "kind": "stack",
+       "value": 1
+      }
+     ],
+     "cmd": "TextBuff",
+     "id": 110,
+     "pc": "0x04b14a"
+    },
+    {
+     "arg_pcs": [
+      "0x04b324",
+      "0x04b326",
+      "0x04b328"
+     ],
+     "args": [
+      {
+       "kind": "stack",
+       "value": 252
+      },
+      {
+       "kind": "stack",
+       "value": 0
+      },
+      {
+       "kind": "stack",
+       "value": 1
+      }
+     ],
+     "cmd": "TextOutSize",
+     "id": 120,
+     "pc": "0x04b32a"
+    },
+    {
+     "arg_pcs": [
+      "0x04b3b4",
+      "0x04b3b6",
+      "0x04b3b8"
+     ],
+     "args": [
+      {
+       "kind": "stack",
+       "value": 252
+      },
+      {
+       "kind": "stack",
+       "value": 0
+      },
+      {
+       "kind": "stack",
+       "value": 1
+      }
+     ],
+     "cmd": "TextSize",
+     "id": 126,
+     "pc": "0x04b3ba"
+    },
+    {
+     "arg_pcs": [
+      "0x04b903",
+      "0x04b905",
+      "0x04b907",
+      "0x04b909"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 5
+      },
+      {
+       "kind": "int",
+       "value": 10
+      },
+      {
+       "kind": "int",
+       "value": 11
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x04b90b"
+    },
+    {
+     "arg_pcs": [
+      "0x04f0a5",
+      "0x04f0a7",
+      "0x04f0a9",
+      "0x04f0ab"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 0
+      },
+      {
+       "kind": "int",
+       "value": 10
+      },
+      {
+       "kind": "int",
+       "value": 11
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x04f0ad"
+    },
+    {
+     "arg_pcs": [
+      "0x04f174",
+      "0x04f176",
+      "0x04f178",
+      "0x04f17a"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 7
+      },
+      {
+       "kind": "int",
+       "value": 10
+      },
+      {
+       "kind": "int",
+       "value": 1
+      },
+      {
+       "kind": "true",
+       "value": null
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x04f17b"
+    },
+    {
+     "arg_pcs": [
+      "0x04f1c7",
+      "0x04f1c9",
+      "0x04f1cb",
+      "0x04f1cd"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 7
+      },
+      {
+       "kind": "int",
+       "value": 10
+      },
+      {
+       "kind": "int",
+       "value": 1
+      },
+      {
+       "kind": "true",
+       "value": null
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x04f1ce"
+    },
+    {
+     "arg_pcs": [
+      "0x04fb9b",
+      "0x04fb9d",
+      "0x04fb9f"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 0
+      },
+      {
+       "kind": "stack",
+       "value": 254
+      },
+      {
+       "kind": "true",
+       "value": null
+      }
+     ],
+     "cmd": "TextFont",
+     "id": 113,
+     "pc": "0x04fba0"
+    },
+    {
+     "arg_pcs": [
+      "0x04fbe7",
+      "0x04fbe9",
+      "0x04fbeb",
+      "0x04fbed"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 6
+      },
+      {
+       "kind": "int",
+       "value": 17
+      },
+      {
+       "kind": "int",
+       "value": 18
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x04fbef"
+    },
+    {
+     "arg_pcs": [
+      "0x068819",
+      "0x06881b",
+      "0x06881d",
+      "0x06881f"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 1
+      },
+      {
+       "kind": "int",
+       "value": 13
+      },
+      {
+       "kind": "int",
+       "value": 15
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x068821"
+    },
+    {
+     "arg_pcs": [
+      "0x06887d",
+      "0x06887f",
+      "0x068881",
+      "0x068883"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 2
+      },
+      {
+       "kind": "int",
+       "value": 13
+      },
+      {
+       "kind": "int",
+       "value": 15
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x068885"
+    },
+    {
+     "arg_pcs": [
+      "0x0688e1",
+      "0x0688e3",
+      "0x0688e5",
+      "0x0688e7"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 3
+      },
+      {
+       "kind": "int",
+       "value": 13
+      },
+      {
+       "kind": "int",
+       "value": 15
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x0688e9"
+    },
+    {
+     "arg_pcs": [
+      "0x068945",
+      "0x068947",
+      "0x068949",
+      "0x06894b"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 4
+      },
+      {
+       "kind": "int",
+       "value": 13
+      },
+      {
+       "kind": "int",
+       "value": 15
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x06894d"
+    },
+    {
+     "arg_pcs": [
+      "0x06ab83",
+      "0x06ab85",
+      "0x06ab87",
+      "0x06ab89"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 1
+      },
+      {
+       "kind": "int",
+       "value": 13
+      },
+      {
+       "kind": "int",
+       "value": 15
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x06ab8b"
+    },
+    {
+     "arg_pcs": [
+      "0x06ab8e",
+      "0x06ab90",
+      "0x06ab92",
+      "0x06ab94"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 2
+      },
+      {
+       "kind": "int",
+       "value": 13
+      },
+      {
+       "kind": "int",
+       "value": 15
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x06ab96"
+    },
+    {
+     "arg_pcs": [
+      "0x06ab99",
+      "0x06ab9b",
+      "0x06ab9d",
+      "0x06ab9f"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 3
+      },
+      {
+       "kind": "int",
+       "value": 13
+      },
+      {
+       "kind": "int",
+       "value": 15
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x06aba1"
+    },
+    {
+     "arg_pcs": [
+      "0x06aba4",
+      "0x06aba6",
+      "0x06aba8",
+      "0x06abaa"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 4
+      },
+      {
+       "kind": "int",
+       "value": 13
+      },
+      {
+       "kind": "int",
+       "value": 15
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x06abac"
+    },
+    {
+     "arg_pcs": [
+      "0x06ac2a",
+      "0x06ac2c",
+      "0x06ac2e",
+      "0x06ac30"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 1
+      },
+      {
+       "kind": "int",
+       "value": 10
+      },
+      {
+       "kind": "int",
+       "value": 16
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x06ac32"
+    },
+    {
+     "arg_pcs": [
+      "0x06ac90",
+      "0x06ac92",
+      "0x06ac94",
+      "0x06ac96"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 2
+      },
+      {
+       "kind": "int",
+       "value": 10
+      },
+      {
+       "kind": "int",
+       "value": 16
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x06ac98"
+    },
+    {
+     "arg_pcs": [
+      "0x06acf6",
+      "0x06acf8",
+      "0x06acfa",
+      "0x06acfc"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 3
+      },
+      {
+       "kind": "int",
+       "value": 10
+      },
+      {
+       "kind": "int",
+       "value": 16
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x06acfe"
+    },
+    {
+     "arg_pcs": [
+      "0x06ad5c",
+      "0x06ad5e",
+      "0x06ad60",
+      "0x06ad62"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 4
+      },
+      {
+       "kind": "int",
+       "value": 10
+      },
+      {
+       "kind": "int",
+       "value": 16
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x06ad64"
+    },
+    {
+     "arg_pcs": [
+      "0x06adc2",
+      "0x06adc4",
+      "0x06adc6",
+      "0x06adc8"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 1
+      },
+      {
+       "kind": "int",
+       "value": 13
+      },
+      {
+       "kind": "int",
+       "value": 15
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x06adca"
+    },
+    {
+     "arg_pcs": [
+      "0x06ae19",
+      "0x06ae1b",
+      "0x06ae1d",
+      "0x06ae1f"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 2
+      },
+      {
+       "kind": "int",
+       "value": 13
+      },
+      {
+       "kind": "int",
+       "value": 15
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x06ae21"
+    },
+    {
+     "arg_pcs": [
+      "0x06ae70",
+      "0x06ae72",
+      "0x06ae74",
+      "0x06ae76"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 3
+      },
+      {
+       "kind": "int",
+       "value": 13
+      },
+      {
+       "kind": "int",
+       "value": 15
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x06ae78"
+    },
+    {
+     "arg_pcs": [
+      "0x06aec7",
+      "0x06aec9",
+      "0x06aecb",
+      "0x06aecd"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 4
+      },
+      {
+       "kind": "int",
+       "value": 13
+      },
+      {
+       "kind": "int",
+       "value": 15
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x06aecf"
+    },
+    {
+     "arg_pcs": [
+      "0x080e2f",
+      "0x080e31",
+      "0x080e33",
+      "0x080e35"
+     ],
+     "args": [
+      {
+       "kind": "stack",
+       "value": 252
+      },
+      {
+       "kind": "int",
+       "value": 10
+      },
+      {
+       "kind": "int",
+       "value": 11
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x080e37"
+    },
+    {
+     "arg_pcs": [
+      "0x08b124",
+      "0x08b126",
+      "0x08b128"
+     ],
+     "args": [
+      {
+       "kind": "stack",
+       "value": 0
+      },
+      {
+       "kind": "stack",
+       "value": 254
+      },
+      {
+       "kind": "true",
+       "value": null
+      }
+     ],
+     "cmd": "TextFont",
+     "id": 113,
+     "pc": "0x08b129"
+    },
+    {
+     "arg_pcs": [
+      "0x08b18c",
+      "0x08b18e",
+      "0x08b191"
+     ],
+     "args": [
+      {
+       "kind": "stack",
+       "value": 253
+      },
+      {
+       "kind": "int",
+       "value": 180
+      },
+      {
+       "kind": "int",
+       "value": 24
+      }
+     ],
+     "cmd": "TextBuff",
+     "id": 110,
+     "pc": "0x08b193"
+    },
+    {
+     "arg_pcs": [
+      "0x08b196",
+      "0x08b198",
+      "0x08b19b",
+      "0x08b19e"
+     ],
+     "args": [
+      {
+       "kind": "stack",
+       "value": 253
+      },
+      {
+       "kind": "int",
+       "value": 223
+      },
+      {
+       "kind": "int",
+       "value": 224
+      },
+      {
+       "kind": "int",
+       "value": 225
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x08b1a1"
+    },
+    {
+     "arg_pcs": [
+      "0x08b1a4",
+      "0x08b1a6",
+      "0x08b1a8"
+     ],
+     "args": [
+      {
+       "kind": "stack",
+       "value": 253
+      },
+      {
+       "kind": "int",
+       "value": 21
+      },
+      {
+       "kind": "true",
+       "value": null
+      }
+     ],
+     "cmd": "TextSize",
+     "id": 126,
+     "pc": "0x08b1a9"
+    },
+    {
+     "arg_pcs": [
+      "0x08b1ac",
+      "0x08b1ae",
+      "0x08b1b0"
+     ],
+     "args": [
+      {
+       "kind": "stack",
+       "value": 253
+      },
+      {
+       "kind": "int",
+       "value": 2
+      },
+      {
+       "kind": "true",
+       "value": null
+      }
+     ],
+     "cmd": "TextOutSize",
+     "id": 120,
+     "pc": "0x08b1b1"
+    }
+   ],
+   "game": "hoshimemo",
+   "hcb_size": 4618610
+  },
+  "iroseka": {
+   "by_cmd": {
+    "TextBuff": [
+     {
+      "args": [
+       [
+        "stack",
+        252
+       ],
+       [
+        "stack",
+        0
+       ],
+       [
+        "stack",
+        1
+       ]
+      ],
+      "count": 1,
+      "first_pc": "0x035dbb"
+     },
+     {
+      "args": [
+       [
+        "stack",
+        253
+       ],
+       [
+        "int",
+        220
+       ],
+       [
+        "int",
+        24
+       ]
+      ],
+      "count": 1,
+      "first_pc": "0x07404a"
+     }
+    ],
+    "TextColor": [
+     {
+      "args": [
+       [
+        "pushglobal",
+        null
+       ],
+       [
+        "int",
+        10
+       ],
+       [
+        "int",
+        115
+       ],
+       [
+        "int",
+        100
+       ]
+      ],
+      "count": 3,
+      "first_pc": "0x0265e5"
+     },
+     {
+      "args": [
+       [
+        "int",
+        1
+       ],
+       [
+        "int",
+        13
+       ],
+       [
+        "int",
+        15
+       ],
+       [
+        "int",
+        100
+       ]
+      ],
+      "count": 3,
+      "first_pc": "0x04fdd3"
+     },
+     {
+      "args": [
+       [
+        "int",
+        2
+       ],
+       [
+        "int",
+        13
+       ],
+       [
+        "int",
+        15
+       ],
+       [
+        "int",
+        100
+       ]
+      ],
+      "count": 3,
+      "first_pc": "0x04fe37"
+     },
+     {
+      "args": [
+       [
+        "int",
+        3
+       ],
+       [
+        "int",
+        13
+       ],
+       [
+        "int",
+        15
+       ],
+       [
+        "int",
+        100
+       ]
+      ],
+      "count": 3,
+      "first_pc": "0x04fe9a"
+     },
+     {
+      "args": [
+       [
+        "int",
+        4
+       ],
+       [
+        "int",
+        13
+       ],
+       [
+        "int",
+        15
+       ],
+       [
+        "int",
+        100
+       ]
+      ],
+      "count": 3,
+      "first_pc": "0x04fefd"
+     },
+     {
+      "args": [
+       [
+        "int",
+        5
+       ],
+       [
+        "int",
+        13
+       ],
+       [
+        "int",
+        15
+       ],
+       [
+        "int",
+        100
+       ]
+      ],
+      "count": 3,
+      "first_pc": "0x04ff60"
+     },
+     {
+      "args": [
+       [
+        "int",
+        6
+       ],
+       [
+        "int",
+        13
+       ],
+       [
+        "int",
+        15
+       ],
+       [
+        "int",
+        100
+       ]
+      ],
+      "count": 3,
+      "first_pc": "0x04ffc3"
+     },
+     {
+      "args": [
+       [
+        "int",
+        0
+       ],
+       [
+        "int",
+        10
+       ],
+       [
+        "int",
+        11
+       ],
+       [
+        "int",
+        100
+       ]
+      ],
+      "count": 2,
+      "first_pc": "0x001495"
+     },
+     {
+      "args": [
+       [
+        "int",
+        8
+       ],
+       [
+        "int",
+        10
+       ],
+       [
+        "int",
+        51
+       ],
+       [
+        "int",
+        100
+       ]
+      ],
+      "count": 1,
+      "first_pc": "0x0014b8"
+     },
+     {
+      "args": [
+       [
+        "int",
+        0
+       ],
+       [
+        "int",
+        10
+       ],
+       [
+        "int",
+        51
+       ],
+       [
+        "int",
+        100
+       ]
+      ],
+      "count": 1,
+      "first_pc": "0x0014cd"
+     },
+     {
+      "args": [
+       [
+        "int",
+        8
+       ],
+       [
+        "int",
+        10
+       ],
+       [
+        "int",
+        52
+       ],
+       [
+        "int",
+        100
+       ]
+      ],
+      "count": 1,
+      "first_pc": "0x0014f0"
+     },
+     {
+      "args": [
+       [
+        "int",
+        0
+       ],
+       [
+        "int",
+        10
+       ],
+       [
+        "int",
+        52
+       ],
+       [
+        "int",
+        100
+       ]
+      ],
+      "count": 1,
+      "first_pc": "0x001505"
+     },
+     {
+      "args": [
+       [
+        "int",
+        8
+       ],
+       [
+        "int",
+        10
+       ],
+       [
+        "int",
+        53
+       ],
+       [
+        "int",
+        100
+       ]
+      ],
+      "count": 1,
+      "first_pc": "0x001528"
+     },
+     {
+      "args": [
+       [
+        "int",
+        0
+       ],
+       [
+        "int",
+        10
+       ],
+       [
+        "int",
+        53
+       ],
+       [
+        "int",
+        100
+       ]
+      ],
+      "count": 1,
+      "first_pc": "0x00153d"
+     },
+     {
+      "args": [
+       [
+        "int",
+        8
+       ],
+       [
+        "int",
+        10
+       ],
+       [
+        "int",
+        54
+       ],
+       [
+        "int",
+        100
+       ]
+      ],
+      "count": 1,
+      "first_pc": "0x001560"
+     },
+     {
+      "args": [
+       [
+        "int",
+        0
+       ],
+       [
+        "int",
+        10
+       ],
+       [
+        "int",
+        54
+       ],
+       [
+        "int",
+        100
+       ]
+      ],
+      "count": 1,
+      "first_pc": "0x001575"
+     },
+     {
+      "args": [
+       [
+        "int",
+        8
+       ],
+       [
+        "int",
+        10
+       ],
+       [
+        "int",
+        55
+       ],
+       [
+        "int",
+        100
+       ]
+      ],
+      "count": 1,
+      "first_pc": "0x001598"
+     },
+     {
+      "args": [
+       [
+        "int",
+        0
+       ],
+       [
+        "int",
+        10
+       ],
+       [
+        "int",
+        55
+       ],
+       [
+        "int",
+        100
+       ]
+      ],
+      "count": 1,
+      "first_pc": "0x0015ad"
+     },
+     {
+      "args": [
+       [
+        "int",
+        8
+       ],
+       [
+        "int",
+        10
+       ],
+       [
+        "int",
+        56
+       ],
+       [
+        "int",
+        100
+       ]
+      ],
+      "count": 1,
+      "first_pc": "0x0015d0"
+     },
+     {
+      "args": [
+       [
+        "int",
+        0
+       ],
+       [
+        "int",
+        10
+       ],
+       [
+        "int",
+        56
+       ],
+       [
+        "int",
+        100
+       ]
+      ],
+      "count": 1,
+      "first_pc": "0x0015e5"
+     },
+     {
+      "args": [
+       [
+        "int",
+        8
+       ],
+       [
+        "int",
+        10
+       ],
+       [
+        "int",
+        58
+       ],
+       [
+        "int",
+        100
+       ]
+      ],
+      "count": 1,
+      "first_pc": "0x001608"
+     },
+     {
+      "args": [
+       [
+        "int",
+        0
+       ],
+       [
+        "int",
+        10
+       ],
+       [
+        "int",
+        58
+       ],
+       [
+        "int",
+        100
+       ]
+      ],
+      "count": 1,
+      "first_pc": "0x00161d"
+     },
+     {
+      "args": [
+       [
+        "int",
+        8
+       ],
+       [
+        "int",
+        10
+       ],
+       [
+        "int",
+        59
+       ],
+       [
+        "int",
+        100
+       ]
+      ],
+      "count": 1,
+      "first_pc": "0x001640"
+     },
+     {
+      "args": [
+       [
+        "int",
+        0
+       ],
+       [
+        "int",
+        10
+       ],
+       [
+        "int",
+        59
+       ],
+       [
+        "int",
+        100
+       ]
+      ],
+      "count": 1,
+      "first_pc": "0x001655"
+     },
+     {
+      "args": [
+       [
+        "int",
+        8
+       ],
+       [
+        "int",
+        10
+       ],
+       [
+        "int",
+        60
+       ],
+       [
+        "int",
+        100
+       ]
+      ],
+      "count": 1,
+      "first_pc": "0x001678"
+     },
+     {
+      "args": [
+       [
+        "int",
+        0
+       ],
+       [
+        "int",
+        10
+       ],
+       [
+        "int",
+        60
+       ],
+       [
+        "int",
+        100
+       ]
+      ],
+      "count": 1,
+      "first_pc": "0x00168d"
+     },
+     {
+      "args": [
+       [
+        "int",
+        8
+       ],
+       [
+        "int",
+        10
+       ],
+       [
+        "int",
+        61
+       ],
+       [
+        "int",
+        100
+       ]
+      ],
+      "count": 1,
+      "first_pc": "0x0016b0"
+     },
+     {
+      "args": [
+       [
+        "int",
+        0
+       ],
+       [
+        "int",
+        10
+       ],
+       [
+        "int",
+        61
+       ],
+       [
+        "int",
+        100
+       ]
+      ],
+      "count": 1,
+      "first_pc": "0x0016c5"
+     },
+     {
+      "args": [
+       [
+        "int",
+        8
+       ],
+       [
+        "int",
+        10
+       ],
+       [
+        "int",
+        62
+       ],
+       [
+        "int",
+        100
+       ]
+      ],
+      "count": 1,
+      "first_pc": "0x0016e8"
+     },
+     {
+      "args": [
+       [
+        "int",
+        0
+       ],
+       [
+        "int",
+        10
+       ],
+       [
+        "int",
+        62
+       ],
+       [
+        "int",
+        100
+       ]
+      ],
+      "count": 1,
+      "first_pc": "0x0016fd"
+     },
+     {
+      "args": [
+       [
+        "int",
+        8
+       ],
+       [
+        "int",
+        10
+       ],
+       [
+        "int",
+        64
+       ],
+       [
+        "int",
+        100
+       ]
+      ],
+      "count": 1,
+      "first_pc": "0x001720"
+     },
+     {
+      "args": [
+       [
+        "int",
+        0
+       ],
+       [
+        "int",
+        10
+       ],
+       [
+        "int",
+        64
+       ],
+       [
+        "int",
+        100
+       ]
+      ],
+      "count": 1,
+      "first_pc": "0x001735"
+     },
+     {
+      "args": [
+       [
+        "int",
+        8
+       ],
+       [
+        "int",
+        10
+       ],
+       [
+        "int",
+        90
+       ],
+       [
+        "int",
+        100
+       ]
+      ],
+      "count": 1,
+      "first_pc": "0x001762"
+     },
+     {
+      "args": [
+       [
+        "int",
+        0
+       ],
+       [
+        "int",
+        10
+       ],
+       [
+        "int",
+        90
+       ],
+       [
+        "int",
+        100
+       ]
+      ],
+      "count": 1,
+      "first_pc": "0x001777"
+     },
+     {
+      "args": [
+       [
+        "int",
+        8
+       ],
+       [
+        "int",
+        10
+       ],
+       [
+        "int",
+        91
+       ],
+       [
+        "int",
+        100
+       ]
+      ],
+      "count": 1,
+      "first_pc": "0x001795"
+     },
+     {
+      "args": [
+       [
+        "int",
+        0
+       ],
+       [
+        "int",
+        10
+       ],
+       [
+        "int",
+        91
+       ],
+       [
+        "int",
+        100
+       ]
+      ],
+      "count": 1,
+      "first_pc": "0x0017aa"
+     },
+     {
+      "args": [
+       [
+        "int",
+        8
+       ],
+       [
+        "int",
+        10
+       ],
+       [
+        "int",
+        11
+       ],
+       [
+        "int",
+        100
+       ]
+      ],
+      "count": 1,
+      "first_pc": "0x03653d"
+     },
+     {
+      "args": [
+       [
+        "int",
+        10
+       ],
+       [
+        "int",
+        10
+       ],
+       [
+        "int",
+        1
+       ],
+       [
+        "true",
+        null
+       ]
+      ],
+      "count": 1,
+      "first_pc": "0x03a07b"
+     },
+     {
+      "args": [
+       [
+        "int",
+        9
+       ],
+       [
+        "int",
+        17
+       ],
+       [
+        "int",
+        18
+       ],
+       [
+        "int",
+        100
+       ]
+      ],
+      "count": 1,
+      "first_pc": "0x03aabb"
+     },
+     {
+      "args": [
+       [
+        "int",
+        1
+       ],
+       [
+        "int",
+        10
+       ],
+       [
+        "int",
+        16
+       ],
+       [
+        "int",
+        100
+       ]
+      ],
+      "count": 1,
+      "first_pc": "0x052f79"
+     },
+     {
+      "args": [
+       [
+        "int",
+        2
+       ],
+       [
+        "int",
+        10
+       ],
+       [
+        "int",
+        16
+       ],
+       [
+        "int",
+        100
+       ]
+      ],
+      "count": 1,
+      "first_pc": "0x052fe1"
+     },
+     {
+      "args": [
+       [
+        "int",
+        3
+       ],
+       [
+        "int",
+        10
+       ],
+       [
+        "int",
+        16
+       ],
+       [
+        "int",
+        100
+       ]
+      ],
+      "count": 1,
+      "first_pc": "0x053049"
+     },
+     {
+      "args": [
+       [
+        "int",
+        4
+       ],
+       [
+        "int",
+        10
+       ],
+       [
+        "int",
+        16
+       ],
+       [
+        "int",
+        100
+       ]
+      ],
+      "count": 1,
+      "first_pc": "0x0530b1"
+     },
+     {
+      "args": [
+       [
+        "int",
+        5
+       ],
+       [
+        "int",
+        10
+       ],
+       [
+        "int",
+        16
+       ],
+       [
+        "int",
+        100
+       ]
+      ],
+      "count": 1,
+      "first_pc": "0x053119"
+     },
+     {
+      "args": [
+       [
+        "int",
+        6
+       ],
+       [
+        "int",
+        10
+       ],
+       [
+        "int",
+        16
+       ],
+       [
+        "int",
+        100
+       ]
+      ],
+      "count": 1,
+      "first_pc": "0x053181"
+     },
+     {
+      "args": [
+       [
+        "stack",
+        252
+       ],
+       [
+        "int",
+        10
+       ],
+       [
+        "int",
+        11
+       ],
+       [
+        "int",
+        100
+       ]
+      ],
+      "count": 1,
+      "first_pc": "0x0699cc"
+     },
+     {
+      "args": [
+       [
+        "stack",
+        253
+       ],
+       [
+        "int",
+        223
+       ],
+       [
+        "int",
+        224
+       ],
+       [
+        "int",
+        225
+       ]
+      ],
+      "count": 1,
+      "first_pc": "0x074058"
+     }
+    ],
+    "TextFont": [
+     {
+      "args": [
+       [
+        "int",
+        0
+       ],
+       [
+        "stack",
+        254
+       ],
+       [
+        "true",
+        null
+       ]
+      ],
+      "count": 1,
+      "first_pc": "0x03aa69"
+     },
+     {
+      "args": [
+       [
+        "stack",
+        0
+       ],
+       [
+        "stack",
+        254
+       ],
+       [
+        "true",
+        null
+       ]
+      ],
+      "count": 1,
+      "first_pc": "0x073fe0"
+     }
+    ],
+    "TextOutSize": [
+     {
+      "args": [
+       [
+        "stack",
+        252
+       ],
+       [
+        "stack",
+        0
+       ],
+       [
+        "stack",
+        1
+       ]
+      ],
+      "count": 1,
+      "first_pc": "0x035f73"
+     },
+     {
+      "args": [
+       [
+        "stack",
+        253
+       ],
+       [
+        "int",
+        2
+       ],
+       [
+        "true",
+        null
+       ]
+      ],
+      "count": 1,
+      "first_pc": "0x074068"
+     }
+    ],
+    "TextSize": [
+     {
+      "args": [
+       [
+        "stack",
+        252
+       ],
+       [
+        "stack",
+        0
+       ],
+       [
+        "stack",
+        1
+       ]
+      ],
+      "count": 1,
+      "first_pc": "0x035ff9"
+     },
+     {
+      "args": [
+       [
+        "stack",
+        253
+       ],
+       [
+        "int",
+        23
+       ],
+       [
+        "true",
+        null
+       ]
+      ],
+      "count": 1,
+      "first_pc": "0x074060"
+     }
+    ]
+   },
+   "call_count": 70,
+   "calls": [
+    {
+     "arg_pcs": [
+      "0x00148d",
+      "0x00148f",
+      "0x001491",
+      "0x001493"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 0
+      },
+      {
+       "kind": "int",
+       "value": 10
+      },
+      {
+       "kind": "int",
+       "value": 11
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x001495"
+    },
+    {
+     "arg_pcs": [
+      "0x0014b0",
+      "0x0014b2",
+      "0x0014b4",
+      "0x0014b6"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 8
+      },
+      {
+       "kind": "int",
+       "value": 10
+      },
+      {
+       "kind": "int",
+       "value": 51
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x0014b8"
+    },
+    {
+     "arg_pcs": [
+      "0x0014c5",
+      "0x0014c7",
+      "0x0014c9",
+      "0x0014cb"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 0
+      },
+      {
+       "kind": "int",
+       "value": 10
+      },
+      {
+       "kind": "int",
+       "value": 51
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x0014cd"
+    },
+    {
+     "arg_pcs": [
+      "0x0014e8",
+      "0x0014ea",
+      "0x0014ec",
+      "0x0014ee"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 8
+      },
+      {
+       "kind": "int",
+       "value": 10
+      },
+      {
+       "kind": "int",
+       "value": 52
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x0014f0"
+    },
+    {
+     "arg_pcs": [
+      "0x0014fd",
+      "0x0014ff",
+      "0x001501",
+      "0x001503"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 0
+      },
+      {
+       "kind": "int",
+       "value": 10
+      },
+      {
+       "kind": "int",
+       "value": 52
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x001505"
+    },
+    {
+     "arg_pcs": [
+      "0x001520",
+      "0x001522",
+      "0x001524",
+      "0x001526"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 8
+      },
+      {
+       "kind": "int",
+       "value": 10
+      },
+      {
+       "kind": "int",
+       "value": 53
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x001528"
+    },
+    {
+     "arg_pcs": [
+      "0x001535",
+      "0x001537",
+      "0x001539",
+      "0x00153b"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 0
+      },
+      {
+       "kind": "int",
+       "value": 10
+      },
+      {
+       "kind": "int",
+       "value": 53
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x00153d"
+    },
+    {
+     "arg_pcs": [
+      "0x001558",
+      "0x00155a",
+      "0x00155c",
+      "0x00155e"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 8
+      },
+      {
+       "kind": "int",
+       "value": 10
+      },
+      {
+       "kind": "int",
+       "value": 54
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x001560"
+    },
+    {
+     "arg_pcs": [
+      "0x00156d",
+      "0x00156f",
+      "0x001571",
+      "0x001573"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 0
+      },
+      {
+       "kind": "int",
+       "value": 10
+      },
+      {
+       "kind": "int",
+       "value": 54
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x001575"
+    },
+    {
+     "arg_pcs": [
+      "0x001590",
+      "0x001592",
+      "0x001594",
+      "0x001596"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 8
+      },
+      {
+       "kind": "int",
+       "value": 10
+      },
+      {
+       "kind": "int",
+       "value": 55
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x001598"
+    },
+    {
+     "arg_pcs": [
+      "0x0015a5",
+      "0x0015a7",
+      "0x0015a9",
+      "0x0015ab"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 0
+      },
+      {
+       "kind": "int",
+       "value": 10
+      },
+      {
+       "kind": "int",
+       "value": 55
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x0015ad"
+    },
+    {
+     "arg_pcs": [
+      "0x0015c8",
+      "0x0015ca",
+      "0x0015cc",
+      "0x0015ce"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 8
+      },
+      {
+       "kind": "int",
+       "value": 10
+      },
+      {
+       "kind": "int",
+       "value": 56
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x0015d0"
+    },
+    {
+     "arg_pcs": [
+      "0x0015dd",
+      "0x0015df",
+      "0x0015e1",
+      "0x0015e3"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 0
+      },
+      {
+       "kind": "int",
+       "value": 10
+      },
+      {
+       "kind": "int",
+       "value": 56
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x0015e5"
+    },
+    {
+     "arg_pcs": [
+      "0x001600",
+      "0x001602",
+      "0x001604",
+      "0x001606"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 8
+      },
+      {
+       "kind": "int",
+       "value": 10
+      },
+      {
+       "kind": "int",
+       "value": 58
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x001608"
+    },
+    {
+     "arg_pcs": [
+      "0x001615",
+      "0x001617",
+      "0x001619",
+      "0x00161b"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 0
+      },
+      {
+       "kind": "int",
+       "value": 10
+      },
+      {
+       "kind": "int",
+       "value": 58
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x00161d"
+    },
+    {
+     "arg_pcs": [
+      "0x001638",
+      "0x00163a",
+      "0x00163c",
+      "0x00163e"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 8
+      },
+      {
+       "kind": "int",
+       "value": 10
+      },
+      {
+       "kind": "int",
+       "value": 59
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x001640"
+    },
+    {
+     "arg_pcs": [
+      "0x00164d",
+      "0x00164f",
+      "0x001651",
+      "0x001653"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 0
+      },
+      {
+       "kind": "int",
+       "value": 10
+      },
+      {
+       "kind": "int",
+       "value": 59
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x001655"
+    },
+    {
+     "arg_pcs": [
+      "0x001670",
+      "0x001672",
+      "0x001674",
+      "0x001676"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 8
+      },
+      {
+       "kind": "int",
+       "value": 10
+      },
+      {
+       "kind": "int",
+       "value": 60
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x001678"
+    },
+    {
+     "arg_pcs": [
+      "0x001685",
+      "0x001687",
+      "0x001689",
+      "0x00168b"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 0
+      },
+      {
+       "kind": "int",
+       "value": 10
+      },
+      {
+       "kind": "int",
+       "value": 60
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x00168d"
+    },
+    {
+     "arg_pcs": [
+      "0x0016a8",
+      "0x0016aa",
+      "0x0016ac",
+      "0x0016ae"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 8
+      },
+      {
+       "kind": "int",
+       "value": 10
+      },
+      {
+       "kind": "int",
+       "value": 61
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x0016b0"
+    },
+    {
+     "arg_pcs": [
+      "0x0016bd",
+      "0x0016bf",
+      "0x0016c1",
+      "0x0016c3"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 0
+      },
+      {
+       "kind": "int",
+       "value": 10
+      },
+      {
+       "kind": "int",
+       "value": 61
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x0016c5"
+    },
+    {
+     "arg_pcs": [
+      "0x0016e0",
+      "0x0016e2",
+      "0x0016e4",
+      "0x0016e6"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 8
+      },
+      {
+       "kind": "int",
+       "value": 10
+      },
+      {
+       "kind": "int",
+       "value": 62
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x0016e8"
+    },
+    {
+     "arg_pcs": [
+      "0x0016f5",
+      "0x0016f7",
+      "0x0016f9",
+      "0x0016fb"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 0
+      },
+      {
+       "kind": "int",
+       "value": 10
+      },
+      {
+       "kind": "int",
+       "value": 62
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x0016fd"
+    },
+    {
+     "arg_pcs": [
+      "0x001718",
+      "0x00171a",
+      "0x00171c",
+      "0x00171e"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 8
+      },
+      {
+       "kind": "int",
+       "value": 10
+      },
+      {
+       "kind": "int",
+       "value": 64
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x001720"
+    },
+    {
+     "arg_pcs": [
+      "0x00172d",
+      "0x00172f",
+      "0x001731",
+      "0x001733"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 0
+      },
+      {
+       "kind": "int",
+       "value": 10
+      },
+      {
+       "kind": "int",
+       "value": 64
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x001735"
+    },
+    {
+     "arg_pcs": [
+      "0x00175a",
+      "0x00175c",
+      "0x00175e",
+      "0x001760"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 8
+      },
+      {
+       "kind": "int",
+       "value": 10
+      },
+      {
+       "kind": "int",
+       "value": 90
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x001762"
+    },
+    {
+     "arg_pcs": [
+      "0x00176f",
+      "0x001771",
+      "0x001773",
+      "0x001775"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 0
+      },
+      {
+       "kind": "int",
+       "value": 10
+      },
+      {
+       "kind": "int",
+       "value": 90
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x001777"
+    },
+    {
+     "arg_pcs": [
+      "0x00178d",
+      "0x00178f",
+      "0x001791",
+      "0x001793"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 8
+      },
+      {
+       "kind": "int",
+       "value": 10
+      },
+      {
+       "kind": "int",
+       "value": 91
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x001795"
+    },
+    {
+     "arg_pcs": [
+      "0x0017a2",
+      "0x0017a4",
+      "0x0017a6",
+      "0x0017a8"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 0
+      },
+      {
+       "kind": "int",
+       "value": 10
+      },
+      {
+       "kind": "int",
+       "value": 91
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x0017aa"
+    },
+    {
+     "arg_pcs": [
+      "0x0265dc",
+      "0x0265df",
+      "0x0265e1",
+      "0x0265e3"
+     ],
+     "args": [
+      {
+       "kind": "pushglobal",
+       "value": null
+      },
+      {
+       "kind": "int",
+       "value": 10
+      },
+      {
+       "kind": "int",
+       "value": 115
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x0265e5"
+    },
+    {
+     "arg_pcs": [
+      "0x02662a",
+      "0x02662d",
+      "0x02662f",
+      "0x026631"
+     ],
+     "args": [
+      {
+       "kind": "pushglobal",
+       "value": null
+      },
+      {
+       "kind": "int",
+       "value": 10
+      },
+      {
+       "kind": "int",
+       "value": 115
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x026633"
+    },
+    {
+     "arg_pcs": [
+      "0x026678",
+      "0x02667b",
+      "0x02667d",
+      "0x02667f"
+     ],
+     "args": [
+      {
+       "kind": "pushglobal",
+       "value": null
+      },
+      {
+       "kind": "int",
+       "value": 10
+      },
+      {
+       "kind": "int",
+       "value": 115
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x026681"
+    },
+    {
+     "arg_pcs": [
+      "0x035db5",
+      "0x035db7",
+      "0x035db9"
+     ],
+     "args": [
+      {
+       "kind": "stack",
+       "value": 252
+      },
+      {
+       "kind": "stack",
+       "value": 0
+      },
+      {
+       "kind": "stack",
+       "value": 1
+      }
+     ],
+     "cmd": "TextBuff",
+     "id": 110,
+     "pc": "0x035dbb"
+    },
+    {
+     "arg_pcs": [
+      "0x035f6d",
+      "0x035f6f",
+      "0x035f71"
+     ],
+     "args": [
+      {
+       "kind": "stack",
+       "value": 252
+      },
+      {
+       "kind": "stack",
+       "value": 0
+      },
+      {
+       "kind": "stack",
+       "value": 1
+      }
+     ],
+     "cmd": "TextOutSize",
+     "id": 120,
+     "pc": "0x035f73"
+    },
+    {
+     "arg_pcs": [
+      "0x035ff3",
+      "0x035ff5",
+      "0x035ff7"
+     ],
+     "args": [
+      {
+       "kind": "stack",
+       "value": 252
+      },
+      {
+       "kind": "stack",
+       "value": 0
+      },
+      {
+       "kind": "stack",
+       "value": 1
+      }
+     ],
+     "cmd": "TextSize",
+     "id": 126,
+     "pc": "0x035ff9"
+    },
+    {
+     "arg_pcs": [
+      "0x036535",
+      "0x036537",
+      "0x036539",
+      "0x03653b"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 8
+      },
+      {
+       "kind": "int",
+       "value": 10
+      },
+      {
+       "kind": "int",
+       "value": 11
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x03653d"
+    },
+    {
+     "arg_pcs": [
+      "0x039fa4",
+      "0x039fa6",
+      "0x039fa8",
+      "0x039faa"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 0
+      },
+      {
+       "kind": "int",
+       "value": 10
+      },
+      {
+       "kind": "int",
+       "value": 11
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x039fac"
+    },
+    {
+     "arg_pcs": [
+      "0x03a074",
+      "0x03a076",
+      "0x03a078",
+      "0x03a07a"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 10
+      },
+      {
+       "kind": "int",
+       "value": 10
+      },
+      {
+       "kind": "int",
+       "value": 1
+      },
+      {
+       "kind": "true",
+       "value": null
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x03a07b"
+    },
+    {
+     "arg_pcs": [
+      "0x03aa64",
+      "0x03aa66",
+      "0x03aa68"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 0
+      },
+      {
+       "kind": "stack",
+       "value": 254
+      },
+      {
+       "kind": "true",
+       "value": null
+      }
+     ],
+     "cmd": "TextFont",
+     "id": 113,
+     "pc": "0x03aa69"
+    },
+    {
+     "arg_pcs": [
+      "0x03aab3",
+      "0x03aab5",
+      "0x03aab7",
+      "0x03aab9"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 9
+      },
+      {
+       "kind": "int",
+       "value": 17
+      },
+      {
+       "kind": "int",
+       "value": 18
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x03aabb"
+    },
+    {
+     "arg_pcs": [
+      "0x04fdcb",
+      "0x04fdcd",
+      "0x04fdcf",
+      "0x04fdd1"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 1
+      },
+      {
+       "kind": "int",
+       "value": 13
+      },
+      {
+       "kind": "int",
+       "value": 15
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x04fdd3"
+    },
+    {
+     "arg_pcs": [
+      "0x04fe2f",
+      "0x04fe31",
+      "0x04fe33",
+      "0x04fe35"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 2
+      },
+      {
+       "kind": "int",
+       "value": 13
+      },
+      {
+       "kind": "int",
+       "value": 15
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x04fe37"
+    },
+    {
+     "arg_pcs": [
+      "0x04fe92",
+      "0x04fe94",
+      "0x04fe96",
+      "0x04fe98"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 3
+      },
+      {
+       "kind": "int",
+       "value": 13
+      },
+      {
+       "kind": "int",
+       "value": 15
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x04fe9a"
+    },
+    {
+     "arg_pcs": [
+      "0x04fef5",
+      "0x04fef7",
+      "0x04fef9",
+      "0x04fefb"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 4
+      },
+      {
+       "kind": "int",
+       "value": 13
+      },
+      {
+       "kind": "int",
+       "value": 15
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x04fefd"
+    },
+    {
+     "arg_pcs": [
+      "0x04ff58",
+      "0x04ff5a",
+      "0x04ff5c",
+      "0x04ff5e"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 5
+      },
+      {
+       "kind": "int",
+       "value": 13
+      },
+      {
+       "kind": "int",
+       "value": 15
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x04ff60"
+    },
+    {
+     "arg_pcs": [
+      "0x04ffbb",
+      "0x04ffbd",
+      "0x04ffbf",
+      "0x04ffc1"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 6
+      },
+      {
+       "kind": "int",
+       "value": 13
+      },
+      {
+       "kind": "int",
+       "value": 15
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x04ffc3"
+    },
+    {
+     "arg_pcs": [
+      "0x052eb2",
+      "0x052eb4",
+      "0x052eb6",
+      "0x052eb8"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 1
+      },
+      {
+       "kind": "int",
+       "value": 13
+      },
+      {
+       "kind": "int",
+       "value": 15
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x052eba"
+    },
+    {
+     "arg_pcs": [
+      "0x052ebd",
+      "0x052ebf",
+      "0x052ec1",
+      "0x052ec3"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 2
+      },
+      {
+       "kind": "int",
+       "value": 13
+      },
+      {
+       "kind": "int",
+       "value": 15
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x052ec5"
+    },
+    {
+     "arg_pcs": [
+      "0x052ec8",
+      "0x052eca",
+      "0x052ecc",
+      "0x052ece"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 3
+      },
+      {
+       "kind": "int",
+       "value": 13
+      },
+      {
+       "kind": "int",
+       "value": 15
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x052ed0"
+    },
+    {
+     "arg_pcs": [
+      "0x052ed3",
+      "0x052ed5",
+      "0x052ed7",
+      "0x052ed9"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 4
+      },
+      {
+       "kind": "int",
+       "value": 13
+      },
+      {
+       "kind": "int",
+       "value": 15
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x052edb"
+    },
+    {
+     "arg_pcs": [
+      "0x052ede",
+      "0x052ee0",
+      "0x052ee2",
+      "0x052ee4"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 5
+      },
+      {
+       "kind": "int",
+       "value": 13
+      },
+      {
+       "kind": "int",
+       "value": 15
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x052ee6"
+    },
+    {
+     "arg_pcs": [
+      "0x052ee9",
+      "0x052eeb",
+      "0x052eed",
+      "0x052eef"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 6
+      },
+      {
+       "kind": "int",
+       "value": 13
+      },
+      {
+       "kind": "int",
+       "value": 15
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x052ef1"
+    },
+    {
+     "arg_pcs": [
+      "0x052f71",
+      "0x052f73",
+      "0x052f75",
+      "0x052f77"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 1
+      },
+      {
+       "kind": "int",
+       "value": 10
+      },
+      {
+       "kind": "int",
+       "value": 16
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x052f79"
+    },
+    {
+     "arg_pcs": [
+      "0x052fd9",
+      "0x052fdb",
+      "0x052fdd",
+      "0x052fdf"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 2
+      },
+      {
+       "kind": "int",
+       "value": 10
+      },
+      {
+       "kind": "int",
+       "value": 16
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x052fe1"
+    },
+    {
+     "arg_pcs": [
+      "0x053041",
+      "0x053043",
+      "0x053045",
+      "0x053047"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 3
+      },
+      {
+       "kind": "int",
+       "value": 10
+      },
+      {
+       "kind": "int",
+       "value": 16
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x053049"
+    },
+    {
+     "arg_pcs": [
+      "0x0530a9",
+      "0x0530ab",
+      "0x0530ad",
+      "0x0530af"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 4
+      },
+      {
+       "kind": "int",
+       "value": 10
+      },
+      {
+       "kind": "int",
+       "value": 16
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x0530b1"
+    },
+    {
+     "arg_pcs": [
+      "0x053111",
+      "0x053113",
+      "0x053115",
+      "0x053117"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 5
+      },
+      {
+       "kind": "int",
+       "value": 10
+      },
+      {
+       "kind": "int",
+       "value": 16
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x053119"
+    },
+    {
+     "arg_pcs": [
+      "0x053179",
+      "0x05317b",
+      "0x05317d",
+      "0x05317f"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 6
+      },
+      {
+       "kind": "int",
+       "value": 10
+      },
+      {
+       "kind": "int",
+       "value": 16
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x053181"
+    },
+    {
+     "arg_pcs": [
+      "0x0531e1",
+      "0x0531e3",
+      "0x0531e5",
+      "0x0531e7"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 1
+      },
+      {
+       "kind": "int",
+       "value": 13
+      },
+      {
+       "kind": "int",
+       "value": 15
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x0531e9"
+    },
+    {
+     "arg_pcs": [
+      "0x05323a",
+      "0x05323c",
+      "0x05323e",
+      "0x053240"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 2
+      },
+      {
+       "kind": "int",
+       "value": 13
+      },
+      {
+       "kind": "int",
+       "value": 15
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x053242"
+    },
+    {
+     "arg_pcs": [
+      "0x053293",
+      "0x053295",
+      "0x053297",
+      "0x053299"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 3
+      },
+      {
+       "kind": "int",
+       "value": 13
+      },
+      {
+       "kind": "int",
+       "value": 15
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x05329b"
+    },
+    {
+     "arg_pcs": [
+      "0x0532ec",
+      "0x0532ee",
+      "0x0532f0",
+      "0x0532f2"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 4
+      },
+      {
+       "kind": "int",
+       "value": 13
+      },
+      {
+       "kind": "int",
+       "value": 15
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x0532f4"
+    },
+    {
+     "arg_pcs": [
+      "0x053345",
+      "0x053347",
+      "0x053349",
+      "0x05334b"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 5
+      },
+      {
+       "kind": "int",
+       "value": 13
+      },
+      {
+       "kind": "int",
+       "value": 15
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x05334d"
+    },
+    {
+     "arg_pcs": [
+      "0x05339e",
+      "0x0533a0",
+      "0x0533a2",
+      "0x0533a4"
+     ],
+     "args": [
+      {
+       "kind": "int",
+       "value": 6
+      },
+      {
+       "kind": "int",
+       "value": 13
+      },
+      {
+       "kind": "int",
+       "value": 15
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x0533a6"
+    },
+    {
+     "arg_pcs": [
+      "0x0699c4",
+      "0x0699c6",
+      "0x0699c8",
+      "0x0699ca"
+     ],
+     "args": [
+      {
+       "kind": "stack",
+       "value": 252
+      },
+      {
+       "kind": "int",
+       "value": 10
+      },
+      {
+       "kind": "int",
+       "value": 11
+      },
+      {
+       "kind": "int",
+       "value": 100
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x0699cc"
+    },
+    {
+     "arg_pcs": [
+      "0x073fdb",
+      "0x073fdd",
+      "0x073fdf"
+     ],
+     "args": [
+      {
+       "kind": "stack",
+       "value": 0
+      },
+      {
+       "kind": "stack",
+       "value": 254
+      },
+      {
+       "kind": "true",
+       "value": null
+      }
+     ],
+     "cmd": "TextFont",
+     "id": 113,
+     "pc": "0x073fe0"
+    },
+    {
+     "arg_pcs": [
+      "0x074043",
+      "0x074045",
+      "0x074048"
+     ],
+     "args": [
+      {
+       "kind": "stack",
+       "value": 253
+      },
+      {
+       "kind": "int",
+       "value": 220
+      },
+      {
+       "kind": "int",
+       "value": 24
+      }
+     ],
+     "cmd": "TextBuff",
+     "id": 110,
+     "pc": "0x07404a"
+    },
+    {
+     "arg_pcs": [
+      "0x07404d",
+      "0x07404f",
+      "0x074052",
+      "0x074055"
+     ],
+     "args": [
+      {
+       "kind": "stack",
+       "value": 253
+      },
+      {
+       "kind": "int",
+       "value": 223
+      },
+      {
+       "kind": "int",
+       "value": 224
+      },
+      {
+       "kind": "int",
+       "value": 225
+      }
+     ],
+     "cmd": "TextColor",
+     "id": 112,
+     "pc": "0x074058"
+    },
+    {
+     "arg_pcs": [
+      "0x07405b",
+      "0x07405d",
+      "0x07405f"
+     ],
+     "args": [
+      {
+       "kind": "stack",
+       "value": 253
+      },
+      {
+       "kind": "int",
+       "value": 23
+      },
+      {
+       "kind": "true",
+       "value": null
+      }
+     ],
+     "cmd": "TextSize",
+     "id": 126,
+     "pc": "0x074060"
+    },
+    {
+     "arg_pcs": [
+      "0x074063",
+      "0x074065",
+      "0x074067"
+     ],
+     "args": [
+      {
+       "kind": "stack",
+       "value": 253
+      },
+      {
+       "kind": "int",
+       "value": 2
+      },
+      {
+       "kind": "true",
+       "value": null
+      }
+     ],
+     "cmd": "TextOutSize",
+     "id": 120,
+     "pc": "0x074068"
+    }
+   ],
+   "game": "iroseka",
+   "hcb_size": 4275282
+  }
+ },
+ "note": "脚本侧文本属性命令的调用点与实参（结构/常量，不含台词）；由 scripts/extract-script-text-calls.py 生成，tests/verify_script_text_calls.py 回归。"
+}

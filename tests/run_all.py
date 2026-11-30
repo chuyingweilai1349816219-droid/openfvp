@@ -1209,6 +1209,15 @@ def build_steps(args):
                            'scene is 39x19, with the switch 39x32, and prim 551 '
                            'keeps its position'))
 
+    # 6.49703 脚本侧文本属性（TextColor/TextSize/...）的调用点与实参冻结
+    vst = os.path.join(HERE, 'verify_script_text_calls.py')
+    steps.append(Step('verify_script_text_calls.py',
+                      [PY, '-X', 'utf8', vst], 900, skip_reason=None,
+                      note='the script-side text style calls (syscall 112/126/110/'
+                           '120/113/129) can be re-extracted from the HCB and must '
+                           'match ref/script-text-calls.json: colours and sizes are '
+                           'script constants, so they do not need original frames'))
+
     # 6.497 标题背景合成模型（18 个候选里 measured+over 最好；需 Pillow+numpy）
     vbb = os.path.join(HERE, 'verify_title_bg_blend.py')
     if has_module('PIL') and has_module('numpy'):
