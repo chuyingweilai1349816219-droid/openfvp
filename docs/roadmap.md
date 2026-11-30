@@ -15,7 +15,7 @@
 | `make check` | **39 个单测二进制 / 1,949 条 CHECK** 全过（开场序列 3800 ms 时间轴、标题背景 25 s 动画、读档列表、文字属性、帧模型等） |
 | `tests/compare.py` | 与参考实现**逐字节一致**：6,496 B / 195 行 / `7f9837ff…b3ea2` |
 | `tests/verify_gfx.ps1` | 289 px 差异（0.0139%）、PSNR **49.95 dB**、SSIM **0.99971** |
-| `tests/verify_vs_original.py` | 原版标题帧：全图 mean abs **9.98**、UI 区域 **5.82**（抓帧原点校正 (3,26) 后） |
+| `tests/verify_vs_original.py` | 原版标题帧：五彩斑斓 全图 mean abs **9.98** / UI **5.82**（静态渲染，背景 25 s 动画相位未对齐）；星空 **1.76** / UI 7.61（相位冻结 25475 ms 后，抓帧原点校正 (3,26)） |
 | `tests/run_all.py --fast` | **124 步**（123 PASS + 1 SKIP），失败自动重试一次并标 `FLAKY` |
 | `scripts/check-docs.py` | 35 篇 Markdown、5,000+ 处路径引用校验通过 |
 

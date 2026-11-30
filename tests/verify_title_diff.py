@@ -2,14 +2,14 @@
 # -*- coding: utf-8 -*-
 """标题画面"误差分布"门禁：总平均差要拆到区域上，且数字必须与基线一致。
 
-为什么：总平均差 13.11 是个标量，看不出下一步修哪里。`scripts/analyze-title-diff.py`
+为什么：总平均差 9.98 是个标量，看不出下一步修哪里。`scripts/analyze-title-diff.py`
 按**素材头矩形**把画面切成 logo / menu / copyright / rest 四块，分别算平均差。
 本门禁：
 
   1. 重新分析的结果与 `ref/title-diff-regions.json` **逐字节一致**
      （渲染或工具逻辑漂移立刻红）；
   2. 总平均差 == `tests/original-baseline.json` 里冻结的 iroseka 值（±0.05）；
-  3. **误差最大的区域必须是 copyright**（2026-11-25 的实测结论），
+  3. **误差最大的区域必须是 menu**（2026-11-30 原点校正 (3,26) 后的排名；旧结论 copyright 已变），
      一旦某个区域修好了、排名变化，本断言会显式失败，逼着更新基线而不是悄悄漂。
 
 区域矩形来自素材头（logo 1150x283@(701,149)、copyright 590x37@(1189,1043)、
@@ -85,14 +85,19 @@ def main():
     scored.sort(reverse=True)
     for mean_abs, name in scored:
         print('   %-10s mean_abs=%.2f' % (name, mean_abs))
-    check(scored and scored[0][1] == 'copyright',
-          '误差最大的区域是 copyright（实际 %s）'
+    # 2026-11-30（第 29 轮）更新：抓帧原点校正到 (3,26) 之后排名变了 —— 静态渲染
+    # 下 菜单 11.07 > copyright 10.22 > logo 4.26。旧值（原点 (3,29)）是
+    # copyright 56.86 > menu 19.09 > logo 15.67。菜单区之所以最大，是因为它包含
+    # 大量背景（标题背景 25 s 动画相位未对齐），不是标签本身；相位冻结后菜单只有
+    # 2.42（见 original-baseline.json 的 iroseka-title-phase info 用例）。
+    check(scored and scored[0][1] == 'menu',
+          '误差最大的区域是 menu（静态渲染、背景相位未对齐；实际 %s）'
           % (scored[0][1] if scored else None))
 
     if fails:
         print('\nFAIL: %d 项不满足' % len(fails))
         return 1
-    print('\nOK: 标题画面误差分布与基线一致（copyright 仍是最大头）')
+    print('\nOK: 标题画面误差分布与基线一致（静态渲染下 menu 是最大头，其次 copyright）')
     return 0
 
 

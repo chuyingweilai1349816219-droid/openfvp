@@ -9,6 +9,8 @@ Python 原型"；真正要回答"和原版差多少"必须拿原版抓的帧来�
 每个用例在 `tests/original-baseline.json` 里描述：
   frame  原版帧路径（1926x1109 全窗位图，客户区从 offset 开始）
   args   我们外壳的重现参数（例如 --title-menu --title-font ...）
+  run_seconds  外壳跑多久再截图（默认 3；标题背景动画的用例需要更长）
+  env    附加环境变量（例如 FVP_TITLE_BG_PHASE 把背景动画相位冻结成固定毫秒数）
   baseline.mean_abs  冻结的实测平均绝对差（0..255）
   baseline.tol       允许的余量（默认 1.5），超过即判回归
 
@@ -31,9 +33,13 @@ GAMES = {
 }
 
 
-def run(argv, timeout=900):
+def run(argv, timeout=900, env=None):
+    e = None
+    if env:
+        e = dict(os.environ)
+        e.update(env)
     proc = subprocess.run(argv, stdout=subprocess.PIPE,
-                          stderr=subprocess.STDOUT, timeout=timeout)
+                          stderr=subprocess.STDOUT, timeout=timeout, env=e)
     return proc.returncode, proc.stdout.decode('utf-8', 'replace')
 
 
@@ -147,8 +153,10 @@ def main():
             if os.path.isfile(p):
                 os.remove(p)
         rc, _o = run([exe, '--no-input', '--game', game[0], '--script',
-                      game[1], '--run-seconds', '3', '--no-audio', '--scale',
-                      '1', '--screenshot', shot, '--log', log] + case['args'])
+                      game[1], '--run-seconds',
+                      str(case.get('run_seconds', 3)), '--no-audio', '--scale',
+                      '1', '--screenshot', shot, '--log', log] + case['args'],
+                     env=case.get('env'))
         if rc != 0 or not os.path.isfile(shot):
             print('  FAIL  %s: shell exit %s' % (name, rc))
             fails.append(name)

@@ -4,6 +4,109 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-11-30（一百七十五续）：星空标题帧的原版像素对照 **36.01 → 1.76**（冻结背景动画相位 + 钉住 hover），用例从「只记录」变成「有断言」
+
+### 1. 想回答的问题
+
+`tests/verify_vs_original.py` 是唯一直接拿**原版像素**做差的权威门禁，但它的第二个
+用例一直是 `assert:false`：`hoshimemo-title` 记着 mean_abs **36.01**，备注写"帧的
+归属是推断的，只记录不断言"。也就是说：**第二部作品的标题画面从来没有被真正验过**。
+本轮把它从"只记录"变成"有断言"。
+
+### 2. 三个发现
+
+**(a) 帧归属可以确定。**  `out/orig-hoshi2/frame-001.png` 就是星空的记忆 HD 的标题
+画面（GAME START / CONTINUE / ALBUM / OPTION / EXIT + 版权行），客户区原点与五彩
+斑斓同一套窗框：1926 = 3+1920+3、1109 = 26+1080+3 → **偏移 (3,26)**。旧的 (3,29)
+把整帧向下切了 3 px。
+
+**(b) 36.01 几乎全是背景相位。** 这部作品的标题背景是脚本里的 40 s 缓出缩放
+（`MotionMoveS2(258, 2000, 1000, 2000, 1000, 40000, 3)`，`ref/title-bg-motion.json`），
+抓帧是动画中途的一帧；我们的默认路径是静态渲染（motion off，冻结像素基线用的就是它），
+所以量出来 33.07 是**相位差**不是渲染差。新增诊断开关 `FVP_TITLE_BG_PHASE=<ms>`
+把动画相位冻结成固定毫秒数（默认不设 = 按墙钟走，行为不变），再扫描相位：
+
+| 相位 | 20000 | 24000 | 25000 | 25250 | **25475** | 25500 | 25750 | 26000 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 全图 mean abs | 27.30 | 17.80 | 11.57 | 8.63 | **1.76** | 1.76 | 9.38 | 11.87 |
+
+极值处 **1.76**（逐像素 1.745）、logo 区 1.35。缩放按 per-mille 取整，所以 25475
+与 25500 出同一帧（证明这个开关确实只是冻结了相位，没有别的"魔法"）。
+
+**(c) `--no-input` 不关 hover。** 关掉输入事件后，外壳**仍会**按真实鼠标位置算悬停；
+鼠标偶尔落在窗口上时，ALBUM 那道 1920×20 的 `title_album_ray` 会被画上——实测 6 次
+里 1 次，全图 1.76 → 2.25，差异band 正好落在 y=768..785（`title_album_ray` 的矩形）。
+加 `--title-no-hover` 后 6/6 次逐字节相同；原版抓帧时没有悬停，所以这也是"还原原版
+那一个状态"，不是把检查改松。
+
+**(d) 五彩斑斓也扫了相位：9.98 → 6.84，但残差不再是相位。**  同一个开关用在
+五彩斑斓上（0…25000 ms，500 ms 步进后再 100 ms 细化），极小值在 **14200 ms**：
+全图 6.84（静态那格是 9.98）。拆开看：**logo 1.90、菜单 2.42**（静态那格 UI 是
+5.82 —— 相位对齐后 UI 明显变好），剩下的 6.83 全在**背景四层**。所以这部作品的
+剩余差距是"四层各自的缩放+旋转+锚点模型"与原文的出入，不是相位。为了不把
+"背景模型差异"伪装成断言通过，这一格只加 `assert:false` 的 info 用例（6.84），
+**冻结的断言基线仍是静态那格 9.98/5.82，不动**。
+
+**(e) 顺带发现一条假绿门禁。** 第一次用不带 Pillow 的解释器跑全套时，
+`verify_vs_original.py` 只花 **0.1 s** 就 PASS —— 因为它缺 Pillow 时自己打印
+`SKIP (Pillow unavailable)` 然后**返回 0**，`run_all.py` 就记成 PASS。也就是说
+"拿原版像素做差"这条最权威的门禁，在套件里**一直没真的跑**。修法：`run_all.py`
+先判 `PIL` 依赖（它本来就有 `has_module()` 给 `verify_assets` 用），缺了就如实记
+**SKIP**；本机全套改用带 Pillow 的解释器跑（`out/pillowenv/runner.exe`），这条门禁
+第一次以真实耗时进了套件。
+
+**(f) 顺着假绿又挖出两条"从没真跑过"的门禁。**  把套件换成带 Pillow/numpy
+的解释器后，`verify_assets.py --quick` 与 `verify_title_diff.py` 立刻红了——它们过去
+一直被 SKIP，所以里面的陈旧/错误一直没暴露：
+
+| 门禁 | 症状 | 修法 |
+|---|---|---|
+| `verify_assets.py --quick` | 在 12 张 `gaiji_*` 图上 `reshape` 崩掉：`cannot reshape array of size 97344 into shape (1,156,156)` | `expected_rgba()` 漏了 **fmt 4** 分支：`work/hzc1.py` 的 `array()` 已经把 1 bpp 掩码展开成 RGBA，测试又按灰度展开一次 → 4 倍大小。补上 fmt 4 走 RGBA 分支后：20 图 / 62 帧 / 22,399,832 像素 **0 差异**（fmt0=2 fmt1=10 fmt2=2 fmt3=4 fmt4=2） |
+| `verify_title_diff.py` | 总差 13.11 ≠ 基线 9.98；且"最大误差区域是 copyright"不再成立 | 它的 `ref/title-diff-regions.json` 还是**原点 (3,29) 时代**生成的。用 `scripts/analyze-title-diff.py` 重生成后总差 9.9755，区域排名变成 **menu 11.07 > copyright 10.22 > logo 4.26**（旧值 56.86 / 19.09 / 15.67）——正好是这条门禁设计时说的"排名变了就要显式更新基线，而不是悄悄漂"，所以断言改成 menu 并写明原因 |
+
+### 3. 本轮改动
+
+| 文件 | 改动 |
+|---|---|
+| `src/platform/win32/main_win32.c` | 新增 `FVP_TITLE_BG_PHASE`（冻结标题背景动画相位；默认不设 → 行为完全不变） |
+| `tests/verify_vs_original.py` | 用例支持 `run_seconds` / `env`（相位冻结要传环境变量，动画用例要跑够时间） |
+| `tests/original-baseline.json` | `hoshimemo-title` 改 `assert:true`：偏移 (3,26)、`--title-bg-anim --title-no-hover`、`FVP_TITLE_BG_PHASE=25475`、基线 1.76 + 1.5 / UI 7.61 + 1.5，并补 5 个菜单 rect；另加 `iroseka-title-phase`（`assert:false`，相位 14200 ms，6.84）只记录 | 
+| `tests/run_all.py` | 修假绿：`verify_vs_original` / `verify_title_bg_blend` 缺 Pillow 时记 **SKIP** 而不是让它们自己返回 0 冒充 PASS |
+| `tests/verify_assets.py` | 补 fmt 4 的 RGBA 分支（以前在 12 张 gaiji 图上 reshape 崩，因长期 SKIP 没暴露） |
+| `tests/verify_title_diff.py` / `ref/title-diff-regions.json` | 区域分布基线按原点 (3,26) 重生成（总差 9.9755），最大误差区域断言从 copyright 改为 menu 并写明原因 |
+| `scripts/analyze-title-diff.py` | 无代码改动，只是用现有 write 模式重生成基线 |
+| `docs/original-verification.md` | §7 表格与说明重写：相位冻结、hover 钉住、为什么 UI 7.61 比全图大（来源未定住，如实写） |
+| `docs/win32-shell.md` | 诊断变量表补 `FVP_TITLE_BG_PHASE`；给 §5 的 4/6/9 条（"音频静音/没有标题菜单/save 空实现"）加上过时更正 |
+| `docs/roadmap.md` / `docs/status.md` | 原版对照数字与第 29 轮对账行 |
+
+### 4. 门禁
+
+| 门禁 | 结果 |
+|---|---|
+| `tests/verify_vs_original.py` | **PASS**：iroseka 9.98 / UI 5.82；**星空 1.76 / UI 7.61**（新断言） |
+| `tests/run_all.py --fast`（带 Pillow/numpy 的解释器） | **PASS**：124 步，**124 passed / 0 failed / 0 skipped**（785.4 s）——第一次**零跳过**：`verify_vs_original` 21.8 s、`verify_assets --quick` 9.3 s、`verify_title_diff` 4.1 s、`verify_title_bg_blend` 41.7 s 都真的跑了 |
+| `mingw32-make -f Makefile check` | **PASS** |
+| `tests/compare.py --run` | **PASS**（sha `7f9837ff…`，fvm 不链接桌面壳，不受影响） |
+| `tests/verify_gfx.ps1 -SkipDump` | **PASS**（289 px / 49.95 dB，未变） |
+| `scripts/check-docs.py` | **PASS**（35 篇 / 6,351 条引用 / 缺失 0） |
+
+### 5. 诚实负面
+
+- **五彩斑斓那格仍是 9.98**（断言基线）。相位对齐后能到 6.84，但拆开看残差全在
+  **背景四层**（logo 1.90 / 菜单 2.42 / 背景 6.83）—— 是四层缩放+旋转+锚点模型与原文
+  的出入，不是相位。这一格只作 info 记录，不改成断言；下一轮该从背景层模型入手。
+- **`verify_vs_original` 以前的"PASS"是假的**：缺 Pillow 时它自己返回 0，套件记成
+  PASS（0.1 s），所以"拿原版像素做差"这条门禁在套件里一直没真跑。本轮修了报告口径
+  （缺依赖记 SKIP），本机全套改用带 Pillow 的解释器后它第一次真实进套件；但**历史
+  轮次的"全绿"记录里，这一条应当按"未执行"理解**——如实写在这里，不回改旧记录。
+- **UI 区域 7.61 比全图 1.76 大**：菜单标签是高对比边缘、背景是平滑渐变，误差集中
+  在字形边缘；具体来源（原版 present 路径的拉伸/取样 vs 我们合成取整）**没有定住**，
+  不写成结论。
+- 相位 25475 ms 是"让我们的帧与原版抓帧对齐"的**比较参数**，不是引擎常量：缩放的
+  数值与时间轴都来自脚本（`ref/title-bg-motion.json`），由 `verify_title_bg_motion`
+  单独验；这里只是选了一个冻结相位做像素比对。
+- 本轮没有改渲染行为，`verify_gfx` 的 289 px 与冻结基线不变。
+
 ## [未发布] — 2026-11-30（一百七十四续）：hoshimemo 的**常规对话框帧**也进离线验收 —— 正文 `551 @ (480,869)` + 名字牌 `552 @ (220,885)`，顺带第一次在真实帧里撞到 HCB 内联注音
 
 ### 1. 想回答的问题

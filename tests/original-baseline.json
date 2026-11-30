@@ -72,24 +72,89 @@
    }
   },
   {
+   "name": "iroseka-title-phase",
+   "game": "iroseka",
+   "frame": "out/orig-title/orig-title-005.png",
+   "offset": [
+    3,
+    26
+   ],
+   "args": [
+    "--title-menu",
+    "--title-font",
+    "bin/gfx-font-61.bin",
+    "--title-bg-anim",
+    "--title-no-hover"
+   ],
+   "env": {
+    "FVP_TITLE_BG_PHASE": "14200"
+   },
+   "run_seconds": 3,
+   "assert": false,
+   "baseline": {
+    "mean_abs": 6.84,
+    "tol": 1.5
+   },
+   "note": "2026-11-30 第 29 轮：把五彩斑斓的标题背景动画相位也扫了一遍（0..25000 ms，500 ms 步进后再 100 ms 细化）。极小值在 14200 ms：全图 6.84（不做相位匹配的静态渲染是 9.98）。区域拆开看残差全在背景：logo 1.90、菜单 2.42（静态用例里UI 是 5.82，相位对齐后 UI 明显变好），而背景四层 6.83。所以这部作品的剩余差距是四层缩放/旋转/锚点模型的出入，不是相位。只记录不断言：它和静态那格是同一帧的两种相位，冻结基线仍用静态那格，避免把背景模型差异伪装成断言通过。"
+  },
+  {
    "name": "hoshimemo-title",
    "game": "hoshimemo",
    "frame": "out/orig-hoshi2/frame-001.png",
    "offset": [
     3,
-    29
+    26
    ],
    "args": [
     "--title-menu",
     "--title-font",
-    "bin/gfx-font-61.bin"
+    "bin/gfx-font-61.bin",
+    "--title-bg-anim",
+    "--title-no-hover"
    ],
-   "assert": false,
-   "baseline": {
-    "mean_abs": 36.01,
-    "tol": 2.0
+   "env": {
+    "FVP_TITLE_BG_PHASE": "25475"
    },
-   "note": "帧的归属是推断的（orig-hoshi2 未在笔记里逐帧标注），只记录不断言"
+   "run_seconds": 3,
+   "assert": true,
+   "baseline": {
+    "mean_abs": 1.76,
+    "tol": 1.5,
+    "ui_mean_abs": 7.61
+   },
+   "note": "2026-11-30 第 29 轮：帧归属从\"推断\"变成确定（这就是星空的记忆 HD 的标题画面，GAME START/CONTINUE/ALBUM/OPTION/EXIT + 版权行），客户区原点同时校正到 (3,26)（与 iroseka 同一套窗框：1926=3+1920+3、1109=26+1080+3）。它的标题背景是脚本里的 40 s 缓出缩放（MotionMoveS2 258 2000→1000 / 40000 ms，见 ref/title-bg-motion.json），抓帧是动画中途的一帧：不匹配相位时静态渲染 33.07，用 FVP_TITLE_BG_PHASE 把相位冻结到 25475 ms 后降到 1.75（逐像素）/ 2.25（本门禁的 2 px 抽样口径；相位的 25475/25500 出同一帧——缩放按 per-mille 取整）。UI 区域 7.61 比全图大，是因为菜单标签是高对比边缘，而原版窗框截图本身经过 DPI 缩放，边缘差异集中在这里；背景是平滑渐变，缩放不敏感。两个确定性开关是必须的：① `FVP_TITLE_BG_PHASE` 冻结 40 s 缩放相位（不冻结时静态渲染 33.07）；② `--title-no-hover` 关掉按真实鼠标位置算的悬停发光——不关时偶尔会把 ALBUM 那道 1920×20 的 `title_album_ray` 画上（实测 6 次里 1 次，全图 1.76→2.25），因为鼠标到底落在窗口哪个位置每次不同。",
+   "ui_regions": {
+    "menu_start": [
+     820,
+     580,
+     275,
+     40
+    ],
+    "menu_continue": [
+     845,
+     670,
+     230,
+     40
+    ],
+    "menu_album": [
+     880,
+     760,
+     160,
+     40
+    ],
+    "menu_option": [
+     875,
+     850,
+     170,
+     40
+    ],
+    "menu_exit": [
+     905,
+     940,
+     110,
+     40
+    ]
+   }
   }
  ]
 }

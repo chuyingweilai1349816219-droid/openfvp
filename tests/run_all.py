@@ -593,10 +593,22 @@ def build_steps(args):
                       note='>= 20,000 mutations + fvm.exe E2E'))
 
     # 6.4 与原版实拍帧的回归（缺语料时自己打印 SKIP 并返回 0）
+    #     这条门禁要 Pillow：没有的话它会打印 "SKIP (Pillow unavailable)" 然后
+    #     返回 0 —— 在报告里就会冒充 PASS（第 29 轮发现：用不带 Pillow 的解释器
+    #     跑套件时，这条"权威像素对照"一直是 0.1 s 的假绿）。所以这里先判依赖，
+    #     缺了就明确记 SKIP，让报告如实显示"没跑"。
     vvo = os.path.join(HERE, 'verify_vs_original.py')
-    steps.append(Step('verify_vs_original.py', [PY, vvo], 900,
-                      skip_reason=None,
-                      note='title screen vs the original capture: mean abs diff baseline'))
+    if has_module('PIL'):
+        steps.append(Step('verify_vs_original.py', [PY, vvo], 900,
+                          skip_reason=None,
+                          note='title screen vs the original capture: mean abs '
+                               'diff baseline'))
+    else:
+        steps.append(Step('verify_vs_original.py', None, 0,
+                          skip_reason='Pillow unavailable: the gate compares '
+                                      'against the real captures and would '
+                                      'self-skip, so it is reported as SKIP '
+                                      'instead of a false PASS'))
 
     # 6.45 原版 exe 的 GDI 绘制协议（静态提取；缺 exe/静态分析时自己 SKIP）
     vgp = os.path.join(HERE, 'verify_exe_gdi_params.py')
@@ -1153,11 +1165,17 @@ def build_steps(args):
 
     # 6.497 标题背景合成模型（18 个候选里 measured+over 最好；需 Pillow+numpy）
     vbb = os.path.join(HERE, 'verify_title_bg_blend.py')
-    steps.append(Step('verify_title_bg_blend.py', [PY, '-X', 'utf8', vbb], 900,
-                      skip_reason=None,
-                      note='background composite model validated against the '
-                           'original frame: order A->C->D->B + straight-alpha '
-                           'over beats z-orderings and premul/add'))
+    if has_module('PIL') and has_module('numpy'):
+        steps.append(Step('verify_title_bg_blend.py',
+                          [PY, '-X', 'utf8', vbb], 900, skip_reason=None,
+                          note='background composite model validated against the '
+                               'original frame: order A->C->D->B + straight-alpha '
+                               'over beats z-orderings and premul/add'))
+    else:
+        steps.append(Step('verify_title_bg_blend.py', None, 0,
+                          skip_reason='Pillow/numpy unavailable (the gate would '
+                                      'self-skip, so it is reported as SKIP '
+                                      'instead of a false PASS)'))
 
     # 6.50 标题菜单状态变体（整幅不同的状态/动画帧，不是轻微高亮）
     vtv = os.path.join(HERE, 'verify_title_variants.py')

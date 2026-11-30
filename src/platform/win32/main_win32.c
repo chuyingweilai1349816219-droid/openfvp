@@ -2497,6 +2497,19 @@ static int title_draw_bg(Gfx *gfx, const FvpTitleProfile *prof)
     if (gfx != NULL && title_bg_anim_on) {
         int elapsed = (int)((title_bg_now - title_bg_t0) * 1000.0 + 0.5);
 
+        /* FVP_TITLE_BG_PHASE：把背景动画（25 s / 40 s 的缩放+旋转）的相位冻结成
+         * 固定毫秒数。默认不设 = 按墙钟走（行为不变）。为什么需要：原版抓帧是
+         * **动画中途**的一帧，而墙钟取样在负载下会抖 ±1 帧；相位一抖，40 s
+         * 缓出缩放就能把全图差从 12.8 推到 17。冻结相位后离线比对才可复现
+         * （见 tests/original-baseline.json 的 hoshimemo-title 用例）。 */
+        {
+            const char *phase = getenv("FVP_TITLE_BG_PHASE");
+
+            if (phase != NULL && phase[0] != '\0') {
+                elapsed = atoi(phase);
+            }
+        }
+
         if (fvp_titlebg_uses_layers(title_bg_game) && prof != NULL) {
             /* 五彩斑斓：四层各自 path A/B（脚本 MotionMoveS2 + MotionMoveR） */
             GfxAffineLayer layers[FVP_TITLEBG_MAX_LAYERS];

@@ -248,6 +248,13 @@ defaults)`，不阻塞启动；文件损坏时打 `save: ... is not a valid save
    再设 `FVP_TITLE_BG_BLEND=add` 让叠加层走**加算**混合（默认 straight-alpha over），
    用于验证"这几层的原版混合是不是 additive"——实测加算明显更差（14.67 vs 9.96），
    所以默认仍是 over，这个开关只作诊断。
+   再设 `FVP_TITLE_BG_PHASE=<毫秒>` 把标题背景动画的**相位冻结**成固定值（默认不设 =
+   按墙钟走，行为不变）。为什么需要：原版抓帧是动画中途的一帧，而墙钟取样在负载下
+   会抖；相位一抖，星空那 40 s 缓出缩放就能把全图差从 1.76 推到 17。冻结后离线像素
+   比对才可复现 —— `tests/original-baseline.json` 的 `hoshimemo-title` 用例就是
+   `FVP_TITLE_BG_PHASE=25475` + `--title-bg-anim`（配合 `--title-no-hover` 关掉
+   按真实鼠标位置算的悬停发光，否则偶尔会多画一道 1920×20 的 `title_album_ray`）。
+   还要注意 `--no-input` 只关输入事件，**不关** hover 计算。
 3. **滚轮已接**：壳把累加量交给 VM，`InputGetWheel`（36）取走并清零（`tests/test_wheel.c` 有 8 项用例）；缺的是「原版引擎取走时机的对照验证」，需要脚本真的调用它。
    同理键盘只有 Enter/空格（= 左键）有语义，其它键不转发。
 4. **音频目前是静音的**：waveOut 通路、缓冲循环、`snd_mix` 都验证过在跑
@@ -259,6 +266,12 @@ defaults)`，不阻塞启动；文件损坏时打 `save: ... is not a valid save
 6. **只跑一个脚本**：没有标题菜单/存档/读档/多脚本选择，也不处理 `.wmv` 电影
    （引擎里 Movie 是空实现）。存档目录、字体安装等原版行为都没有。
 7. **一次只能开一个实例**：没有单实例互斥，双击两次会开两个窗口。
+
+> **2026-11-30 更正（第 29 轮）**：上面 §5 的第 4、6、9 条写于更早的轮次，已过时：
+> 音频命令**已经**接到 `syscall.c`（`FvpSndBridge`，端到端见 `tests/audio_vm.c`）；
+> 标题菜单/存档/读档**已经**实现（脚本侧 `PrimHit` + 五张 `title_*` 贴图，
+> 见 `docs/title-menu.md`）；`save/` 目录的 syscall 也**已经**在用
+> （`docs/save-snapshot.md`）。保留旧文是为了可追溯，但不要按它判断现状。
 8. **双击不带参数**时依赖目录探测或目录选择框；放在游戏目录里最省事。
 9. 启动日志/截图写在 exe 目录或 `--screenshot` 指定处；游戏目录只读，不写任何文件
    （`save/` 存档等由引擎 syscall 负责，目前是空实现）。

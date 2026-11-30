@@ -3,33 +3,33 @@
  "note": "标题画面与原版帧的分区域差异（区域矩形来自素材头）；由 scripts/analyze-title-diff.py 生成",
  "regions": {
   "copyright": {
-   "diff_px": 5371,
-   "max_channel": 251,
-   "mean_abs": 56.8637,
+   "diff_px": 4703,
+   "max_channel": 236,
+   "mean_abs": 10.2181,
    "px": 5605
   },
   "logo": {
-   "diff_px": 64452,
-   "max_channel": 255,
-   "mean_abs": 15.6714,
+   "diff_px": 57952,
+   "max_channel": 234,
+   "mean_abs": 4.258,
    "px": 81650
   },
   "menu": {
-   "diff_px": 39205,
-   "max_channel": 255,
-   "mean_abs": 19.0913,
+   "diff_px": 37582,
+   "max_channel": 196,
+   "mean_abs": 11.0733,
    "px": 41650
   },
   "rest": {
-   "diff_px": 344531,
+   "diff_px": 339379,
    "mean_abs": null,
    "px": 389495
   }
  },
  "total": {
-  "diff_px": 453559,
-  "max_channel": 255,
-  "mean_abs": 13.1107,
+  "diff_px": 439616,
+  "max_channel": 248,
+  "mean_abs": 9.9755,
   "px": 518400
  }
 }

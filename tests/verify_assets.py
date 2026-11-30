@@ -515,6 +515,13 @@ def expected_rgba(hz):
         return out
     if hz.fmt in (1, 2):
         return arr.reshape(hz.frames, hz.height, hz.width, 4)
+    if hz.fmt == 4:
+        # fmt 4 的 hzc1.py `array()` **已经**把 1 bpp 掩码展开成 RGBA
+        # （RGB=alpha=m*255，与 src/hzc1.c 的 case 4 一致），所以这里不能再按
+        # 灰度展开。2026-11-30（第 29 轮）修：以前漏了这一支，套件里只要有
+        # numpy 就会在 fmt-4 的 12 张 gaiji 图上 reshape 崩掉——而这条门禁在
+        # 缺 numpy 的环境里一直被 SKIP，所以这个 bug 一直没暴露。
+        return arr.reshape(hz.frames, hz.height, hz.width, 4)
     a = arr.reshape(hz.frames, hz.height, hz.width)
     out = np.empty((hz.frames, hz.height, hz.width, 4), np.uint8)
     out[..., 0] = a
