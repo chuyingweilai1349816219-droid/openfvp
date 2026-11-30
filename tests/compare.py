@@ -40,20 +40,67 @@ def _make_tool():
     return None
 
 
-def newest_source_mtime():
-    """（回退用）最新源文件 mtime；只有在找不到 make 时才用。"""
-    newest = 0.0
-    skip = os.path.join(FVP, 'src', 'platform', 'win32')
-    for root, _dirs, files in os.walk(os.path.join(FVP, 'src')):
-        if os.path.abspath(root).startswith(skip):
+FVM_OBJ_VARS = ('CORE_SRC', 'SAVE_OBJ', 'SAVEVM_OBJ', 'FLAGS_OBJ',
+                'TEXTATTR_OBJ', 'THUMB_OBJ', 'TIMER_OBJ', 'HISTORY_OBJ',
+                'SAVEHIST_OBJ', 'SAVETAIL_OBJ')
+# 这些模块只进 bin/libfvp.a / 桌面壳，**不**链接进 bin/fvm.exe（见 Makefile 的
+# LIB_OBJ vs OBJ）；它们对应的头文件也不算进 fvm 的新鲜度。
+FVM_NOT_LINKED_HDR = ('gfx.h', 'motion.h', 'snd.h', 'bin.h', 'inflate.h',
+                      'hzc1.h', 'platform.h')
+
+
+def _makefile_vars():
+    """把 Makefile 里的 `NAME = ...`（含续行）读成 dict；读不到返回 {}。"""
+    p = os.path.join(FVP, 'Makefile')
+    out = {}
+    try:
+        with open(p, 'r', encoding='utf-8', errors='replace') as f:
+            text = f.read()
+    except OSError:
+        return out
+    text = text.replace('\\\n', ' ')
+    for line in text.splitlines():
+        if '=' not in line or line.lstrip().startswith('#'):
             continue
-        for name in files:
-            if name.endswith(('.c', '.h')):
-                p = os.path.join(root, name)
-                try:
-                    newest = max(newest, os.path.getmtime(p))
-                except OSError:
-                    pass
+        k, v = line.split('=', 1)
+        k = k.strip()
+        if k and all(c.isalnum() or c == '_' for c in k):
+            out[k] = v.strip()
+    return out
+
+
+def newest_source_mtime():
+    """（回退用）fvm 真正依赖的最新源文件 mtime；只有在找不到 make 时才用。
+
+    判据要和 make 的依赖图对齐：Makefile 的 `OBJ`（CORE_SRC + 若干单文件模块）
+    加上它们会包含的 `src/*.h`。`src/gfx.c`、`src/platform/win32/*`、`src/snd.c`
+    这些**不进** bin/fvm.exe，改它们不该把 compare 判成"比旧二进制"——
+    第 27 轮（2026-11-30）就踩到过：套件里没带 w64devkit 的 PATH → 找不到 make
+    → 回退口径把上一轮改的 gfx.c/main_win32.c 当成过期，跑出一次假 FAIL。
+    """
+    newest = 0.0
+    mv = _makefile_vars()
+    files = []
+    for name in FVM_OBJ_VARS:
+        for tok in mv.get(name, '').split():
+            if tok.endswith('.c'):
+                files.append(tok)
+            elif tok.endswith('.o'):
+                files.append(tok[:-2] + '.c')
+    if not files:  # Makefile 读不到：退回最小核心集（保守但不会乱报）
+        files = [os.path.join('src', n) for n in (
+            'fvp.c', 'encoding.c', 'hcb.c', 'vm.c', 'syscall.c', 'main.c')]
+    hdr_dir = os.path.join(FVP, 'src')
+    if os.path.isdir(hdr_dir):
+        for name in sorted(os.listdir(hdr_dir)):
+            if name.endswith('.h') and name not in FVM_NOT_LINKED_HDR:
+                files.append(os.path.join('src', name))
+    for rel in files:
+        p = os.path.join(FVP, rel)
+        try:
+            newest = max(newest, os.path.getmtime(p))
+        except OSError:
+            pass
     p = os.path.join(FVP, 'Makefile')
     if os.path.isfile(p):
         newest = max(newest, os.path.getmtime(p))

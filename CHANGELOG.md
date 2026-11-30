@@ -4,6 +4,99 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-11-30（一百七十三续）：第二部作品的正文帧也进离线验收 —— hoshimemo 旁白 `551 @ (480,431)`、面板 `1024×215`，章节标题在**层 6**且 `alpha=0`
+
+### 1. 想回答的问题
+
+`docs/roadmap.md` 的已知缺口里一直挂着「hoshimemo 正文帧没有对应验证」（第 18 轮
+写下的）。正文门禁原先只钉 iroseka 的两帧（浮游旁白 `551 @ (461,435)`、常规对话框
+`551 @ (431,880)`）—— 如果"文本按图元绝对坐标画"只在第一部作品成立，那还是
+**看起来一样**。于是本轮把同一套「状态触发导出 + FVPS v5 回放」验收扩到
+《星空的记忆 HD》。
+
+### 2. 实测（画布时间 9.1 s，脚本第一句正文）
+
+窗口状态触发：`--dump-scene-prim 551:255 --dump-scene-xy 480,431`，等到图元 551 是
+type-5、绑定层有字、`alpha=255`、且自身 xy 正好 `(480,431)` 的那一帧才导出（同一帧
+截图后立即退出），不依赖墙钟。两部作品的几何**完全不同**：
+
+| 项 | iroseka（浮游旁白） | hoshimemo（开场旁白） |
+|---|---|---|
+| 正文图元 | `551` / `tw=0` / `alpha=255` | `551` / `tw=0` / `alpha=255` |
+| 画布落点 | `(461,435)` | `(480,431)`（父链 767） |
+| `TextBuff` 面板 | `1024×540` | `1024×215` |
+| 字模格 | `39×19` | `42×20` |
+| `TextFormat` | `-4,-1,13,27`（缩进 27） | `-3,0,12,12,-3,-1`（缩进 12） |
+| 章节标题 | 层 **9**「空」，`alpha=0` | 层 **6**「丘の上」，`alpha=0`、面板 `374×35` |
+| 名牌 | 层 8（常规对话框帧 `375,852`） | 层 5（开场 `alpha=0`） |
+| 回放 vs 实时 | 8,294,454 B 相同 | 8,294,454 B 相同 |
+
+结论：几何确实跟着脚本的 `PrimSetText` 走，不是固定版面表 —— 同一份渲染代码在
+两部作品上得到两套互不相同的落点/面板/缩进。hoshimemo 这一帧里**没有任何
+`tw>=7` 的文本图元**（它的标题层是 6），所以 iroseka 的"8/9 层不许画"在这部作品里
+对应的是"层 6 的图元 `alpha=0`"。
+
+确定性：同参数独立跑两次，**场景文件与实时截图都逐字节相同**（8,294,454 B；
+场景 13,622 B），所以这个触发点是确定性的，门禁不会因为负载抖动。
+
+### 3. 本轮改动
+
+| 文件 | 改动 |
+|---|---|
+| `tests/verify_hoshimemo_story.py` | 新增：hoshimemo 正文帧的状态触发导出 + FVPS v5 断言 + `--scene` 回放逐字节比对 |
+| `tests/run_all.py` | 登记新门禁（全量 **123 步**） |
+| `tests/compare.py` | 修回退口径：找不到 `make` 时不再拿 `src/` 下**所有** `.c/.h` 的 mtime 判「二进制过期」，改成解析 Makefile 的 `OBJ`（`CORE_SRC` + 那几个单文件模块）+ 它们包含的 `src/*.h`，并排除 `gfx.c`/`motion`/`snd`/`bin`/`inflate`/`hzc1`/`platform` 这些**不链接进 `fvm.exe`** 的模块 |
+| `docs/c-gfx.md` | 新增 §3c：两部作品正文几何对照表 + hoshimemo 的层 6 标题 + 诚实负面 |
+| `docs/roadmap.md` | "正文渲染"段落改成三部作品共三帧门禁，并写明 hoshimemo 的独立几何 |
+| `docs/status.md` | 第 27 轮对账行 |
+
+### 4. 顺带修掉一次**假 FAIL**：`compare.py` 的过期判定口径
+
+第一次跑全量套件时 `compare.py --run` 报 FAIL（exit 2，0.14 s）：
+
+```
+compare: refusing to compare a stale binary: bin/fvm.exe is older than the newest source file
+```
+
+但 `bin/fvm.exe` **并不链接** `src/gfx.c` / `src/platform/win32/main_win32.c`——
+上一轮改的是渲染层，fvm 根本不含它们。问题在回退口径：`compare.py` 优先用
+`make -q all` 判新鲜度（对，make 知道依赖图），但套件这次是在**没把 w64devkit 放进
+PATH** 的环境里跑的 → 找不到 make → 退回"`src/` 下所有 `.c/.h` 取最大 mtime"，
+于是被渲染层文件误伤。修法：回退时解析 Makefile 的 `OBJ` 变量（只含
+`CORE_SRC` + `save/save_vm/flags/textattr/thumb/timer/history/savehist/savetail`），
+再并上它们包含的 `src/*.h`，排除上表那些不链接的模块。
+
+验证（两条路径都测了）：
+
+| 场景 | 结果 |
+|---|---|
+| PATH 带 w64devkit（走 `make -q`） | PASS，sha `7f9837ff…` |
+| PATH **不带** w64devkit（走新回退） | PASS，sha `7f9837ff…` |
+| 回退路径 + 故意做一个"旧 fvm 副本" | 正确报 `is older than the newest source file`（没有把检查改松） |
+
+### 4. 门禁
+
+| 门禁 | 结果 |
+|---|---|
+| `tests/verify_hoshimemo_story.py` | **PASS**（30 项断言全 ok；回放 8,294,454 B 相同） |
+| `mingw32-make -f Makefile check` | **PASS**（39 个单测） |
+| `tests/compare.py --run` | **PASS**（冻结前缀 sha256 `7f9837ff…`） |
+| `tests/verify_gfx.ps1 -SkipDump` | **PASS**（289 px / PSNR 49.95 dB / SSIM 0.99971，基线未变） |
+| `tests/run_all.py --fast` | **PASS**：123 步，**122 passed / 0 failed / 1 skipped**（621.0 s；第一次跑出的 1 条 FAIL 是 compare.py 回退口径的假失败，见 §4，修完干净重跑） |
+| `scripts/check-docs.py` | **PASS**（35 篇 / 6,268 条引用 / 缺失 0） |
+
+### 5. 诚实负面
+
+- 章节标题（hoshimemo 层 6）与名牌不上屏**仍然只靠脚本把 `alpha` 写成 0**，引擎里
+  没有硬屏蔽 —— 与 iroseka 层 9 同一类限制。本门禁钉住 `alpha=0` 这个**事实**，
+  钉不住"将来脚本把 alpha 设成 255 时引擎也不画"。
+- 正文字模格 `42×20` 在字体图集（30/32/34/56/61）里没有 20 px 档，实际走内建点阵字
+  （窗口日志 `textwin … builtin=1`），与原版 GDI（`MS UI Gothic`）字形形状的差异
+  本轮**没验**。
+- 门禁只验「第一句正文」那一帧；hoshimemo 随后的常规对话框帧（框体滑动、
+  `y=869` 段）没有单独钉住。
+- 本轮没有改任何渲染行为，冻结像素基线与原版对比数字（289 px / 9.98）都不变。
+
 ## [未发布] — 2026-11-30（一百七十二续）：标题背景叠加层**不是加算**（静态分析 0 条 PrimSetBlend + 像素实验 9.96 vs 14.67），标题帧也确认是确定性的
 
 ### 1. 排掉了"混合模式"这个嫌疑

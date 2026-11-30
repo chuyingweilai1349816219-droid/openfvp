@@ -1124,6 +1124,20 @@ def build_steps(args):
                            'height was never set by the script, so the layout size 34 is '
                            'used), layer 9 stays alpha=0, and the replay is byte-identical'))
 
+    # 6.496995 ② 的验收（第二部作品的正文帧）：hoshimemo 551 @ (480,431)/面板 1024x215
+    vhs = os.path.join(HERE, 'verify_hoshimemo_story.py')
+    steps.append(Step('verify_hoshimemo_story.py', [PY, '-X', 'utf8', vhs], 900,
+                      skip_reason=None,
+                      note='goal 2 on the second title: the window dumps the '
+                           'hoshimemo narration frame on a state trigger '
+                           '(--dump-scene-prim 551:255 --dump-scene-xy 480,431), '
+                           'so the body must sit at (480,431) with panel 1024x215 '
+                           'and fmt[3]=12 (sheet geometry differs from iroseka '
+                           '461,435 / 1024x540 / 27), the chapter title '
+                           '"On the hill" is layer 6 with alpha=0 (not drawn), '
+                           'there is no text prim on layers 8/9, and --scene '
+                           'replay is byte-identical to the live frame'))
+
     # 6.497 标题背景合成模型（18 个候选里 measured+over 最好；需 Pillow+numpy）
     vbb = os.path.join(HERE, 'verify_title_bg_blend.py')
     steps.append(Step('verify_title_bg_blend.py', [PY, '-X', 'utf8', vbb], 900,
