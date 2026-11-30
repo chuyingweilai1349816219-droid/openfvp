@@ -1,32 +1,25 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""门禁：点右下角「系统」图标（fc_system_1, 图元 73）能走到菜单打开链的最后一道检查。
+"""门禁：系统菜单检查所在的 UI 函数在**正文路径里根本不执行**（对第 47 轮的更正）。
 
-背景（2026-12-01，第 47 轮）：原版打开系统菜单**不是按 ESC/右键**，而是
-点击图元 73（`fc_system_1`，图头 (1785,1010,40,40)，中心 (1805,1030)）。
-脚本 `0x3BFEC..0x3C052`：
+第 47 轮把 `0x3BFEC..0x3C052`（`PrimHit(73)` + 一串 global → `global[121]=8`
+打开菜单）当成"点图元 73 就能开菜单"。第 48 轮用 pctrace 更正：
 
-```
-PrimHit(73) && global[131]!=true && global[1566]==0 && global[124]!=true
-            && global[150]==true  && global[24]!=true
-            && global[114]!=true  && global[116]!=true
-            && (InputGetState/Down bit0)
-=> global[121] = 8        # 进入系统菜单 UI 场景（0x3D17D -> 0x54C68）
-```
+| 事实 | 证据 |
+|---|---|
+| 那个检查在函数 `0x3BBC2` 里，唯一调用者是 `0x5B127`（主循环区） | `initstack` + `call` 扫描 |
+| 20 s 正文 trace 里 `0x3BBC2` 调用 **0 次**；`0x5Bxxx` 页 **0 次** | `--pctrace` 统计 |
+| `PrimHit(73)` 的 4 次命中来自 hover 表（`0x38239`，`0x37F8B` 函数） | 0x38200..0x38292 反汇编 |
+| exe 里没有 `sys_save_1` / `sys_load_1` / `menu_bg` 字符串（`find()` 返回 -1），也没有 `0x54C68`/`0x54520` 的引用 | exe 反汇编 + 字符串扫描 |
 
-实测（本门禁，`FVP_DBG_MENU=1` 打印那串 global）：
+所以：菜单检查代码在正文路径里**从没被执行**，"点 73 打开菜单"不成立；
+`FVP_DBG_MENU` 打出来的那串 global 是 hover 调用时的快照，不能当作"卡在
+g114/g116"的结论。
 
-    [menu-dbg] hit73 g131=t0/0 g1566=t0/0 g124=t3/0 g150=t4/0 g24=t0/0
-               g114=t4/0 g116=t4/0 ...
-    PrimHit(73) 命中 4 次，但 0x54C68 调用 0 次
+本门禁钉住当前事实（将来正文路径接上菜单入口时，第 2、3 条会显式失败）：
 
-类型表：0=int、3=null、4=true。所以 `g150` 是 true（✓），**`g114`/`g116` 也是
-true（✗）** —— 它们是"对话显示中"的忙标志，把菜单挡在最后一道门上。
-
-本门禁钉住当前事实（将来修好 `g114/g116` 的清除时机时，第 3 条会显式失败）：
-
-  1. 点击坐标进日志，`PrimHit(73)` 命中 >= 4 次；
-  2. `FVP_DBG_MENU` 打出 `g150=t4`（true）与 `g114=t4`/`g116=t4`（挡路）；
+  1. 点击 (1805,1030) 后 `PrimHit(73)` 命中 >= 4 次（hover 表）；
+  2. `0x3BBC2`（含菜单检查的 UI 函数）调用 0 次；
   3. `0x54C68`（菜单主函数）调用 0 次。
 
 缺 `bin/fvp.exe` 或游戏数据时 SKIP 并返回 0。
@@ -43,8 +36,9 @@ FVP = os.path.dirname(HERE)
 OUT = os.path.join(FVP, 'out')
 GAME = os.path.join(r'C:\Users\Mechrevo\Downloads', '五彩斑斓的世界HD')
 SHELL = os.path.join(FVP, 'bin', 'fvp.exe')
-RUN_S = 18
-MENU_FN = 0x54C68
+RUN_S = 20
+MENU_UI_FN = 0x3BBC2
+MENU_MAIN_FN = 0x54C68
 
 fails = []
 
@@ -106,15 +100,13 @@ def main():
     check(m is not None, '日志里有 prim hit 汇总')
     if m is not None:
         check(int(m.group(2)) >= 4,
-              'PrimHit 命中 >= 4 次（实际 %s）' % m.group(2))
+              'PrimHit(73) 命中 >= 4 次（实际 %s）' % m.group(2))
+    check('[menu-dbg] hit73' in dbgtext,
+          'FVP_DBG_MENU 打出了 hit73（hover 调用时的 global 快照）')
 
-    # FVP_DBG_MENU 打出的条件值
-    check('[menu-dbg] hit73' in dbgtext, 'FVP_DBG_MENU 打出了 hit73 诊断')
-    check('g150=t4/' in dbgtext, 'g150 是 true（允许输入的标志已就绪）')
-    check('g114=t4/' in dbgtext, 'g114 是 true（对话显示中，挡住菜单）')
-    check('g116=t4/' in dbgtext, 'g116 是 true（同上）')
-
+    ui_calls = 0
     menu_calls = 0
+    pages_5b = 0
     if os.path.isfile(trace):
         with open(trace, 'r', encoding='ascii', errors='replace') as f:
             for line in f:
@@ -125,13 +117,21 @@ def main():
                     pc = int(s, 16)
                 except ValueError:
                     continue
+                if pc >> 12 == 0x5B:
+                    pages_5b += 1
                 ins = code.instr.get(pc)
-                if (ins is not None and ins[1] == 'call'
-                        and ins[2][0] == MENU_FN):
-                    menu_calls += 1
+                if ins is not None and ins[1] == 'call':
+                    if ins[2][0] == MENU_UI_FN:
+                        ui_calls += 1
+                    elif ins[2][0] == MENU_MAIN_FN:
+                        menu_calls += 1
+    check(ui_calls == 0,
+          '含菜单检查的 UI 函数 0x3BBC2 调用 0 次（实际 %d）' % ui_calls)
     check(menu_calls == 0,
-          '系统菜单主函数 0x54C68 调用 0 次（实际 %d）——被 g114/g116 挡住'
-          % menu_calls)
+          '菜单主函数 0x54C68 调用 0 次（实际 %d）' % menu_calls)
+    check(pages_5b <= 2,
+          'trace 里 0x5Bxxx 页 <= 2 条（主循环在正文里几乎不执行，实际 %d）'
+          % pages_5b)
 
     for p in (log, dbg, trace):
         if os.path.isfile(p):
@@ -139,8 +139,8 @@ def main():
     if fails:
         print('\nFAIL: %d 项不满足' % len(fails))
         return 1
-    print('\nOK: 系统菜单的打开链定位到"最后一道门"——PrimHit(73) 命中、'
-          'g150 已就绪，但 g114/g116（对话忙标志）把菜单挡住')
+    print('\nOK: 正文路径不执行主循环 UI（0x3BBC2）；PrimHit(73) 的命中来自 '
+          'hover 表——"点 73 打开菜单"已被证伪（见 CHANGELOG 一百九十续）')
     return 0
 
 
