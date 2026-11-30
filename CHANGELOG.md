@@ -4,6 +4,46 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-01（一百九十七续）：把「层表 ↔ 脚本实参」钉成双向门禁
+
+### 1. 为什么还要一条门禁
+
+第 54 轮解出 `(sx0,sx1,sy0,sy1)` 分组后，`titlebg.c` 的 `IROSEKA_LAYERS` 表与
+`ref/title-bg-motion.json` 是同一个事实的两个副本：脚本实参改动而表没跟上（或
+反过来）都不会被现有门禁发现——`verify_motion_s2_args.py` 只看 ref，
+`test_titlebg.c` 只看表。
+
+新增 `tests/verify_titlebg_table_matches_ref.py`：解析 `src/titlebg.c` 的 4 行表项
+（`scale_from/scale_to/angle_from/angle_to`），按 A=258 / B=259 / C=260 / D=261
+的槽位映射到 `MotionMoveS2` / `MotionMoveR` 的实参逐项比对。
+
+实测 4 层全部一致：
+
+| 层 | scale | 角度 |
+|---|---|---|
+| A (258) | 1300→900 | 150→0 |
+| B (259) | 1600→800 | 250→0 |
+| C (260) | 2500→800 | 550→0 |
+| D (261) | 4000→800 | 1250→0 |
+
+### 2. 门禁
+
+| 门禁 | 结果 |
+|---|---|
+| `tests/verify_titlebg_table_matches_ref.py`（新增，20 项） | **PASS**（表 ↔ ref 双向一致） |
+| `tests/run_all.py --fast` | **PASS**：141 步，**141 passed / 0 failed / 0 skipped**（1177.0 s） |
+| `tests/compare.py --run` | <!--CMP--> |
+| `tests/verify_gfx.ps1 -SkipDump` | **PASS**（289 px / PSNR 49.95 dB / SSIM 0.99971，与冻结基线一致） |
+| `scripts/check-docs.py` | **PASS**（0 missing path，35 份文档通知齐全） |
+
+### 3. 诚实负面
+
+- 本轮没有推进 6.84 残差；补间的**推进函数**仍未定位（搜 `0x67ce64` 的 10 处引用，
+  都是补间表的初始化/析构/handler 入口，没有"每帧读四个 u16 做插值"的那段）。
+  这属于已知缺口，写在这里而不是假装已坐实。
+- 表解析是正则硬编码 C 源码格式，`IROSEKA_LAYERS` 一旦改写格式（比如拆成多个宏）
+  这条门禁会先红——这是刻意的，避免表悄悄漂移。
+
 ## [未发布] — 2026-12-01（一百九十六续）：补间结构解出来了——四元组是 (sx0,sx1,sy0,sy1)，四层是等比收缩；6.84 残差与参数无关
 
 ### 1. `0x42D670` 的 8 参数映射（补间创建，`ret $0x20`）

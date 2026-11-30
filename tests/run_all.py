@@ -1193,6 +1193,15 @@ def build_steps(args):
                            '(sx0,sx1,sy0,sy1), so iroseka\'s four layers are uniform shrink '
                            'animations (1300->900 etc.) and titlebg.c\'s from->to reading stands'))
 
+    # 6.49696l titlebg.c 的层表与脚本实参一致（表 ↔ ref 双向钉住）
+    vtb = os.path.join(HERE, 'verify_titlebg_table_matches_ref.py')
+    steps.append(Step('verify_titlebg_table_matches_ref.py', [PY, '-X', 'utf8', vtb], 120,
+                      skip_reason=None,
+                      note='parses IROSEKA_LAYERS in src/titlebg.c and compares scale_from/'
+                           'scale_to/angle_from/angle_to with the script MotionMoveS2/MoveR '
+                           'arguments in ref/title-bg-motion.json, so the table and the script '
+                           'baseline cannot drift apart'))
+
     # 6.49697 ② 的验收：FVPS v3 场景回放 == 实时帧（逐像素；缺数据时 SKIP）
     vsr = os.path.join(HERE, 'verify_scene_replay.py')
     steps.append(Step('verify_scene_replay.py', [PY, '-X', 'utf8', vsr], 900,
