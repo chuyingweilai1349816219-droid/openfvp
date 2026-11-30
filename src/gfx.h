@@ -369,6 +369,8 @@ void gfx_text_append(Gfx *g, int layer, const char *utf8);
 int gfx_text_width(Gfx *g, const char *utf8, int px);
 /* 把图形槽里的图直接贴到画布（引擎侧 UI 用；返回 0 = 槽里没图）。 */
 int gfx_draw_image_at(Gfx *g, int slot, int x, int y);
+/* 同 gfx_draw_image_at，但走加算混合（诊断：标题背景叠加层的混合模式 A/B）。 */
+int gfx_draw_image_add(Gfx *g, int slot, int x, int y);
 
 /* 取图形槽里那张图的像素尺寸（0 = 槽里没图）。UI 排发光层/按钮时要用。 */
 int gfx_image_size(const Gfx *g, int slot, int *w, int *h);

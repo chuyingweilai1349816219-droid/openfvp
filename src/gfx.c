@@ -5038,6 +5038,33 @@ int gfx_draw_image_at(Gfx *g, int slot, int x, int y)
     return 1;
 }
 
+/* 与 gfx_draw_image_at 相同，但走**加算**混合（dst = dst + src*src.a）。
+ * 诊断用：`FVP_TITLE_BG_BLEND=add` 时标题背景的叠加层用它画，
+ * 用来验证"这几层的原版混合是不是 additive"（静态分析里没查到
+ * PrimSetBlend(78) 对 258..261 的写入，所以先量再决定要不要改默认）。 */
+int gfx_draw_image_add(Gfx *g, int slot, int x, int y)
+{
+    const uint8_t *compo = NULL;
+    int cw = 0;
+    int ch = 0;
+    GfxPrim tmp;
+
+    if (g == NULL) {
+        return 0;
+    }
+    if (slot_compose(g, slot, &compo, &cw, &ch) != 0) {
+        return 0;
+    }
+    if (compo == NULL || cw <= 0 || ch <= 0) {
+        return 0;
+    }
+    memset(&tmp, 0, sizeof tmp);
+    tmp.alpha = 255;
+    blit_sprite(g, x, y, cw, ch, compo, 1, &tmp);
+    g->stats.sprites += 1;
+    return 1;
+}
+
 /* 在 (x, y) 画一行文本：x = 左边界，y = 墨迹上沿。返回画出来的宽度。
  * 不带文本窗口的排版/换行/对话框，也没有层概念——按字号挑字体后逐字画，
  * 字号不同就用 draw_glyph_scaled() 等比放大（内建 8x16 → 56 px 时一个字 28 px

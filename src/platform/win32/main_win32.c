@@ -2573,6 +2573,16 @@ static int title_draw_bg(Gfx *gfx, const FvpTitleProfile *prof)
     return 0;
 }
 
+
+/* 诊断：标题背景叠加层是否走加算混合（FVP_TITLE_BG_BLEND=add）。
+ * 不加这个开关就是原来的 straight-alpha over。 */
+static int title_ovl_additive(void)
+{
+    const char *v = getenv("FVP_TITLE_BG_BLEND");
+
+    return (v != NULL && (v[0] == 'a' || v[0] == 'A')) ? 1 : 0;
+}
+
 /* 背景叠加层：素材头里的坐标是"未裁剪大图"坐标系，要减掉背景裁剪起点 */
 static void title_draw_overlays(Gfx *gfx, const FvpTitleProfile *prof)
 {
@@ -2602,8 +2612,13 @@ static void title_draw_overlays(Gfx *gfx, const FvpTitleProfile *prof)
         slot = (tag >= 1 && tag <= 3) ? TITLE_OVL_SLOT + tag - 1
                                       : TITLE_OVL_SLOT + li;
         (void)gfx_image_offset(gfx, slot, &ox, &oy);
-        (void)gfx_draw_image_at(gfx, slot, ox - prof->bg_src_x,
-                                oy - prof->bg_src_y);
+        if (title_ovl_additive()) {
+            (void)gfx_draw_image_add(gfx, slot, ox - prof->bg_src_x,
+                                     oy - prof->bg_src_y);
+        } else {
+            (void)gfx_draw_image_at(gfx, slot, ox - prof->bg_src_x,
+                                    oy - prof->bg_src_y);
+        }
     }
 }
 
@@ -2690,9 +2705,15 @@ static void title_draw_overlay(Gfx *gfx, const FvpTitleMenu *m,
                     (void)gfx_image_offset(gfx, slot, &ox, &oy);
                     (void)gfx_image_size(gfx, slot, &bsw, &bsh);
                     if (bsw > 0) {
-                        (void)gfx_draw_image_at(gfx, slot,
-                                                ox - prof->bg_src_x,
-                                                oy - prof->bg_src_y);
+                        if (title_ovl_additive()) {
+                            (void)gfx_draw_image_add(gfx, slot,
+                                                     ox - prof->bg_src_x,
+                                                     oy - prof->bg_src_y);
+                        } else {
+                            (void)gfx_draw_image_at(gfx, slot,
+                                                    ox - prof->bg_src_x,
+                                                    oy - prof->bg_src_y);
+                        }
                     }
                 }
             }
