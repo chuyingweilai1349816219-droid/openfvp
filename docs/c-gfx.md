@@ -1014,7 +1014,8 @@ v4 在 `pos1` 之后补 **`fmt[0..5]`（6 个 i32）**；装载侧先 `gfx_text_
 | 回放 vs 实时 | 8,294,454 B 逐字节相同 |
 
 门禁：`tests/verify_narration_scene.py`（旁白帧）、`tests/verify_dialogue_scene.py`
-（常规对话框帧）、`tests/verify_hoshimemo_story.py`（第二部作品 hoshimemo 的旁白帧，见 3c）。
+（常规对话框帧）、`tests/verify_hoshimemo_story.py`（第二部作品 hoshimemo 的旁白帧，见 3c）、
+`tests/verify_hoshimemo_dialogue.py`（hoshimemo 的常规对话框帧，见 3d）。
 
 ### 3b. v5：`size_h_set`（2026-11-29，第 18 轮）
 
@@ -1072,3 +1073,26 @@ FVPS v4 只导出数值，回放侧 `gfx_text_set_size()` 无条件把两个分�
 图元 alpha=0」。诚实负面：这两处都只靠脚本把 `alpha` 写成 0，引擎里没有硬屏蔽；
 且字模格 `42×20` 在字体图集（30/32/34/56/61）里没有 20 px 档，正文实际用内建
 点阵字（`textwin … builtin=1`），与原版 GDI 字体形状的差异未验。
+
+### 3d. 同一部作品的另一种形态：hoshimemo 的常规对话框帧（第 28 轮）
+
+浮游旁白只是正文的一种形态。hoshimemo 开场的三张章节卡过完之后（画布时间约
+86.7 s），框体落下来、出现说话人，这时是**常规对话框帧**。`tests/verify_hoshimemo_dialogue.py`
+用**名字牌**做状态触发（`--dump-scene-prim 552:255 --dump-scene-xy 220,885`：
+框体滑动时名牌的 y 会在 885/912 之间动，所以 xy 一起钉住）：
+
+| 项 | 浮游旁白帧（9.1 s） | 常规对话框帧（86.7 s） |
+|---|---|---|
+| 正文 `551` | `(480,431)`、面板 1024×215 | `(480,869)`、面板 1024×215 |
+| 名字牌 `552`（层 5） | `alpha=0`、空 | `alpha=255`、`(220,885)`、面板 441×57、`size_h_set=0` |
+| 章节标题 `553`（层 6） | 「丘の上」`alpha=0` | 「展望台の小屋の中」`alpha=0` |
+| 回放 vs 实时 | 8,294,454 B 相同 | 8,294,454 B 相同 |
+
+`size_h_set=0` 这一条与 iroseka 层 8 的名字牌是**同一个坑**（脚本只写了 `TextSize`
+的宽度，高度用版面表），FVPS v5 的 `size_h_set` 正是为它加的。
+
+**注音标记**：这一幕的原稿是 `「着いたよ、[よう|洋]くん」` —— HCB 的内联注音
+`[读音|正文]`。`ruby_strip()` 保留正文 `洋`、丢掉读音 `よう`，所以画面上只会出现
+`洋`（门禁断言"不出现 `[`/`|` 字面"）。原版是否在 `洋` 上方画小号振假名
+**没有验证**（无原版帧可比），见 `docs/02-text-format.md`、`docs/render-model.md` §
+「注音只保留正文、不画小字」——这是既有的已知缺口，不是本轮修好的东西。

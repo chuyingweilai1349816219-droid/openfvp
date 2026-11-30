@@ -1138,6 +1138,19 @@ def build_steps(args):
                            'there is no text prim on layers 8/9, and --scene '
                            'replay is byte-identical to the live frame'))
 
+    # 6.496996 ② 的验收（第二部作品的常规对话框帧）：名字牌 552 + 章节标题层 6 不画
+    vhd = os.path.join(HERE, 'verify_hoshimemo_dialogue.py')
+    steps.append(Step('verify_hoshimemo_dialogue.py', [PY, '-X', 'utf8', vhd],
+                      900, skip_reason=None,
+                      note='goal 2 on the second title, the other text shape: the '
+                           'window dumps the hoshimemo dialogue frame on a name-plate '
+                           'trigger (--dump-scene-prim 552:255 --dump-scene-xy 220,885), '
+                           'so the body must sit at (480,869) with panel 1024x215, the '
+                           'name plate 552 at (220,885) on layer 5 with size_h_set=0, '
+                           'the layer-6 chapter title stays alpha=0, no text prim on '
+                           'layers 8/9, ruby markup never renders literally, and '
+                           '--scene replay is byte-identical'))
+
     # 6.497 标题背景合成模型（18 个候选里 measured+over 最好；需 Pillow+numpy）
     vbb = os.path.join(HERE, 'verify_title_bg_blend.py')
     steps.append(Step('verify_title_bg_blend.py', [PY, '-X', 'utf8', vbb], 900,
