@@ -1147,6 +1147,15 @@ def build_steps(args):
                            '(1805,1030), not by ESC: FVP_DBG_MENU shows g150=true but '
                            'g114/g116=true still block it, so 0x54C68 stays uncalled'))
 
+    # 6.49696g 脚本输入面基线：正文对话循环只检查 11 个 fc_ 图标
+    vsi = os.path.join(HERE, 'verify_script_input_surface.py')
+    steps.append(Step('verify_script_input_surface.py', [PY, '-X', 'utf8', vsi], 240,
+                      skip_reason=None,
+                      note='ref/script-input-surface.json pins every PrimHit target: iroseka '
+                           'has 211, including the 8 sys_* menu ids 141..162, but the story '
+                           'loop 0x36000..0x3A000 checks exactly the 11 fc_* icons and none '
+                           'of 141..164'))
+
     # 6.49697 ② 的验收：FVPS v3 场景回放 == 实时帧（逐像素；缺数据时 SKIP）
     vsr = os.path.join(HERE, 'verify_scene_replay.py')
     steps.append(Step('verify_scene_replay.py', [PY, '-X', 'utf8', vsr], 900,

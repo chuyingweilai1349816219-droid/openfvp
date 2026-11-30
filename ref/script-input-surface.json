@@ -1,0 +1,4283 @@
+{
+ "games": {
+  "hoshimemo": {
+   "input_down": [
+    {
+     "bit": null,
+     "op": "InputGetDown",
+     "pc": 255270
+    },
+    {
+     "bit": 6,
+     "op": "InputGetDown",
+     "pc": 255308
+    },
+    {
+     "bit": 1,
+     "op": "InputGetDown",
+     "pc": 255333
+    },
+    {
+     "bit": 7,
+     "op": "InputGetDown",
+     "pc": 255355
+    },
+    {
+     "bit": 5,
+     "op": "InputGetDown",
+     "pc": 255377
+    },
+    {
+     "bit": 1,
+     "op": "InputGetDown",
+     "pc": 324971
+    },
+    {
+     "bit": 1,
+     "op": "InputGetDown",
+     "pc": 325059
+    },
+    {
+     "bit": 1,
+     "op": "InputGetDown",
+     "pc": 325154
+    },
+    {
+     "bit": 1,
+     "op": "InputGetDown",
+     "pc": 325372
+    },
+    {
+     "bit": 1,
+     "op": "InputGetDown",
+     "pc": 325467
+    },
+    {
+     "bit": 1,
+     "op": "InputGetDown",
+     "pc": 325562
+    },
+    {
+     "bit": 1,
+     "op": "InputGetDown",
+     "pc": 325993
+    },
+    {
+     "bit": 1,
+     "op": "InputGetDown",
+     "pc": 326099
+    },
+    {
+     "bit": null,
+     "op": "InputGetDown",
+     "pc": 327446
+    },
+    {
+     "bit": 1,
+     "op": "InputGetDown",
+     "pc": 327458
+    },
+    {
+     "bit": 1,
+     "op": "InputGetDown",
+     "pc": 330973
+    },
+    {
+     "bit": 1,
+     "op": "InputGetDown",
+     "pc": 331110
+    },
+    {
+     "bit": 1,
+     "op": "InputGetDown",
+     "pc": 331266
+    },
+    {
+     "bit": 1,
+     "op": "InputGetDown",
+     "pc": 331403
+    },
+    {
+     "bit": 1,
+     "op": "InputGetDown",
+     "pc": 331529
+    },
+    {
+     "bit": 1,
+     "op": "InputGetDown",
+     "pc": 331699
+    },
+    {
+     "bit": 1,
+     "op": "InputGetDown",
+     "pc": 331887
+    },
+    {
+     "bit": 1,
+     "op": "InputGetDown",
+     "pc": 332027
+    },
+    {
+     "bit": 1,
+     "op": "InputGetDown",
+     "pc": 332153
+    },
+    {
+     "bit": 1,
+     "op": "InputGetDown",
+     "pc": 332348
+    },
+    {
+     "bit": 1,
+     "op": "InputGetDown",
+     "pc": 332503
+    },
+    {
+     "bit": 2,
+     "op": "InputGetDown",
+     "pc": 332733
+    },
+    {
+     "bit": null,
+     "op": "InputGetDown",
+     "pc": 434156
+    },
+    {
+     "bit": null,
+     "op": "InputGetDown",
+     "pc": 443281
+    },
+    {
+     "bit": null,
+     "op": "InputGetDown",
+     "pc": 452844
+    },
+    {
+     "bit": 3,
+     "op": "InputGetDown",
+     "pc": 455332
+    },
+    {
+     "bit": 1,
+     "op": "InputGetDown",
+     "pc": 455339
+    },
+    {
+     "bit": 3,
+     "op": "InputGetDown",
+     "pc": 455379
+    },
+    {
+     "bit": 1,
+     "op": "InputGetDown",
+     "pc": 455386
+    },
+    {
+     "bit": 3,
+     "op": "InputGetDown",
+     "pc": 455576
+    },
+    {
+     "bit": 1,
+     "op": "InputGetDown",
+     "pc": 455583
+    },
+    {
+     "bit": 3,
+     "op": "InputGetDown",
+     "pc": 458186
+    },
+    {
+     "bit": 1,
+     "op": "InputGetDown",
+     "pc": 458193
+    },
+    {
+     "bit": 3,
+     "op": "InputGetDown",
+     "pc": 458225
+    },
+    {
+     "bit": 1,
+     "op": "InputGetDown",
+     "pc": 458232
+    },
+    {
+     "bit": 3,
+     "op": "InputGetDown",
+     "pc": 458270
+    },
+    {
+     "bit": 1,
+     "op": "InputGetDown",
+     "pc": 458277
+    },
+    {
+     "bit": 3,
+     "op": "InputGetDown",
+     "pc": 458390
+    },
+    {
+     "bit": 1,
+     "op": "InputGetDown",
+     "pc": 458397
+    },
+    {
+     "bit": 3,
+     "op": "InputGetDown",
+     "pc": 458434
+    },
+    {
+     "bit": 1,
+     "op": "InputGetDown",
+     "pc": 458441
+    },
+    {
+     "bit": 3,
+     "op": "InputGetDown",
+     "pc": 458720
+    },
+    {
+     "bit": 1,
+     "op": "InputGetDown",
+     "pc": 458727
+    },
+    {
+     "bit": 3,
+     "op": "InputGetDown",
+     "pc": 458803
+    },
+    {
+     "bit": 1,
+     "op": "InputGetDown",
+     "pc": 458810
+    },
+    {
+     "bit": 3,
+     "op": "InputGetDown",
+     "pc": 458885
+    },
+    {
+     "bit": 1,
+     "op": "InputGetDown",
+     "pc": 458892
+    },
+    {
+     "bit": 3,
+     "op": "InputGetDown",
+     "pc": 458967
+    },
+    {
+     "bit": 1,
+     "op": "InputGetDown",
+     "pc": 458974
+    },
+    {
+     "bit": 3,
+     "op": "InputGetDown",
+     "pc": 459049
+    },
+    {
+     "bit": 1,
+     "op": "InputGetDown",
+     "pc": 459056
+    },
+    {
+     "bit": 3,
+     "op": "InputGetDown",
+     "pc": 459206
+    },
+    {
+     "bit": 1,
+     "op": "InputGetDown",
+     "pc": 459213
+    },
+    {
+     "bit": null,
+     "op": "InputGetDown",
+     "pc": 459443
+    },
+    {
+     "bit": 8,
+     "op": "InputGetDown",
+     "pc": 463607
+    },
+    {
+     "bit": 2,
+     "op": "InputGetDown",
+     "pc": 463614
+    },
+    {
+     "bit": 3,
+     "op": "InputGetDown",
+     "pc": 463622
+    },
+    {
+     "bit": null,
+     "op": "InputGetDown",
+     "pc": 463945
+    },
+    {
+     "bit": 1,
+     "op": "InputGetDown",
+     "pc": 465513
+    },
+    {
+     "bit": 1,
+     "op": "InputGetDown",
+     "pc": 466173
+    },
+    {
+     "bit": 1,
+     "op": "InputGetDown",
+     "pc": 466320
+    },
+    {
+     "bit": 1,
+     "op": "InputGetDown",
+     "pc": 466477
+    },
+    {
+     "bit": 1,
+     "op": "InputGetDown",
+     "pc": 466611
+    },
+    {
+     "bit": 1,
+     "op": "InputGetDown",
+     "pc": 466990
+    },
+    {
+     "bit": 1,
+     "op": "InputGetDown",
+     "pc": 467256
+    },
+    {
+     "bit": 1,
+     "op": "InputGetDown",
+     "pc": 467442
+    },
+    {
+     "bit": 16,
+     "op": "InputGetDown",
+     "pc": 468327
+    },
+    {
+     "bit": 1,
+     "op": "InputGetDown",
+     "pc": 469095
+    },
+    {
+     "bit": 0,
+     "op": "InputGetDown",
+     "pc": 485537
+    },
+    {
+     "bit": 0,
+     "op": "InputGetDown",
+     "pc": 485960
+    },
+    {
+     "bit": 0,
+     "op": "InputGetDown",
+     "pc": 486364
+    },
+    {
+     "bit": 0,
+     "op": "InputGetDown",
+     "pc": 486795
+    },
+    {
+     "bit": 0,
+     "op": "InputGetDown",
+     "pc": 487199
+    },
+    {
+     "bit": 0,
+     "op": "InputGetDown",
+     "pc": 487630
+    },
+    {
+     "bit": 0,
+     "op": "InputGetDown",
+     "pc": 488059
+    },
+    {
+     "bit": 0,
+     "op": "InputGetDown",
+     "pc": 488490
+    },
+    {
+     "bit": 0,
+     "op": "InputGetDown",
+     "pc": 488894
+    },
+    {
+     "bit": 0,
+     "op": "InputGetDown",
+     "pc": 489325
+    },
+    {
+     "bit": 0,
+     "op": "InputGetDown",
+     "pc": 489729
+    },
+    {
+     "bit": 0,
+     "op": "InputGetDown",
+     "pc": 490160
+    },
+    {
+     "bit": 0,
+     "op": "InputGetDown",
+     "pc": 490564
+    },
+    {
+     "bit": 0,
+     "op": "InputGetDown",
+     "pc": 491004
+    },
+    {
+     "bit": 0,
+     "op": "InputGetDown",
+     "pc": 494966
+    },
+    {
+     "bit": 0,
+     "op": "InputGetDown",
+     "pc": 495672
+    },
+    {
+     "bit": 0,
+     "op": "InputGetDown",
+     "pc": 496359
+    },
+    {
+     "bit": 0,
+     "op": "InputGetDown",
+     "pc": 497073
+    },
+    {
+     "bit": 0,
+     "op": "InputGetDown",
+     "pc": 497760
+    },
+    {
+     "bit": 0,
+     "op": "InputGetDown",
+     "pc": 498474
+    },
+    {
+     "bit": 0,
+     "op": "InputGetDown",
+     "pc": 499161
+    },
+    {
+     "bit": 0,
+     "op": "InputGetDown",
+     "pc": 499875
+    },
+    {
+     "bit": 0,
+     "op": "InputGetDown",
+     "pc": 500562
+    },
+    {
+     "bit": 0,
+     "op": "InputGetDown",
+     "pc": 501276
+    },
+    {
+     "bit": 0,
+     "op": "InputGetDown",
+     "pc": 501963
+    },
+    {
+     "bit": 0,
+     "op": "InputGetDown",
+     "pc": 502677
+    },
+    {
+     "bit": 0,
+     "op": "InputGetDown",
+     "pc": 503364
+    },
+    {
+     "bit": 0,
+     "op": "InputGetDown",
+     "pc": 504018
+    },
+    {
+     "bit": 3,
+     "op": "InputGetDown",
+     "pc": 519247
+    },
+    {
+     "bit": 4,
+     "op": "InputGetDown",
+     "pc": 519255
+    },
+    {
+     "bit": 3,
+     "op": "InputGetDown",
+     "pc": 519560
+    },
+    {
+     "bit": 3,
+     "op": "InputGetDown",
+     "pc": 519633
+    },
+    {
+     "bit": 2,
+     "op": "InputGetDown",
+     "pc": 519641
+    },
+    {
+     "bit": 4,
+     "op": "InputGetDown",
+     "pc": 519672
+    },
+    {
+     "bit": 7,
+     "op": "InputGetDown",
+     "pc": 519679
+    },
+    {
+     "bit": 3,
+     "op": "InputGetDown",
+     "pc": 520226
+    },
+    {
+     "bit": 2,
+     "op": "InputGetDown",
+     "pc": 520396
+    },
+    {
+     "bit": 3,
+     "op": "InputGetDown",
+     "pc": 524954
+    },
+    {
+     "bit": 10,
+     "op": "InputGetDown",
+     "pc": 525337
+    },
+    {
+     "bit": 1,
+     "op": "InputGetDown",
+     "pc": 525344
+    },
+    {
+     "bit": 10,
+     "op": "InputGetDown",
+     "pc": 525513
+    },
+    {
+     "bit": 1,
+     "op": "InputGetDown",
+     "pc": 525520
+    },
+    {
+     "bit": 10,
+     "op": "InputGetDown",
+     "pc": 525700
+    },
+    {
+     "bit": 1,
+     "op": "InputGetDown",
+     "pc": 525707
+    },
+    {
+     "bit": 2,
+     "op": "InputGetDown",
+     "pc": 526562
+    },
+    {
+     "bit": 0,
+     "op": "InputGetDown",
+     "pc": 526569
+    },
+    {
+     "bit": 2,
+     "op": "InputGetDown",
+     "pc": 526671
+    },
+    {
+     "bit": 2,
+     "op": "InputGetDown",
+     "pc": 526765
+    },
+    {
+     "bit": 2,
+     "op": "InputGetDown",
+     "pc": 526899
+    },
+    {
+     "bit": 2,
+     "op": "InputGetDown",
+     "pc": 527023
+    },
+    {
+     "bit": 4,
+     "op": "InputGetDown",
+     "pc": 527109
+    },
+    {
+     "bit": 2,
+     "op": "InputGetDown",
+     "pc": 527158
+    },
+    {
+     "bit": 3,
+     "op": "InputGetDown",
+     "pc": 546377
+    },
+    {
+     "bit": 3,
+     "op": "InputGetDown",
+     "pc": 546488
+    },
+    {
+     "bit": 2,
+     "op": "InputGetDown",
+     "pc": 549076
+    },
+    {
+     "bit": 3,
+     "op": "InputGetDown",
+     "pc": 560114
+    },
+    {
+     "bit": 3,
+     "op": "InputGetDown",
+     "pc": 562188
+    },
+    {
+     "bit": 2,
+     "op": "InputGetDown",
+     "pc": 562825
+    },
+    {
+     "bit": 2,
+     "op": "InputGetDown",
+     "pc": 563635
+    },
+    {
+     "bit": 4,
+     "op": "InputGetDown",
+     "pc": 563920
+    },
+    {
+     "bit": 2,
+     "op": "InputGetDown",
+     "pc": 565972
+    },
+    {
+     "bit": 4,
+     "op": "InputGetDown",
+     "pc": 567375
+    },
+    {
+     "bit": 5,
+     "op": "InputGetDown",
+     "pc": 567382
+    },
+    {
+     "bit": 2,
+     "op": "InputGetDown",
+     "pc": 568830
+    },
+    {
+     "bit": 2,
+     "op": "InputGetDown",
+     "pc": 568935
+    },
+    {
+     "bit": 4,
+     "op": "InputGetDown",
+     "pc": 569044
+    },
+    {
+     "bit": 2,
+     "op": "InputGetDown",
+     "pc": 569070
+    },
+    {
+     "bit": 0,
+     "op": "InputGetDown",
+     "pc": 569077
+    },
+    {
+     "bit": 3,
+     "op": "InputGetDown",
+     "pc": 569123
+    },
+    {
+     "bit": 2,
+     "op": "InputGetDown",
+     "pc": 569144
+    }
+   ],
+   "input_state": [
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 226455
+    },
+    {
+     "bit": 0,
+     "op": "InputGetState",
+     "pc": 226590
+    },
+    {
+     "bit": null,
+     "op": "InputGetState",
+     "pc": 255274
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 314250
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 322742
+    },
+    {
+     "bit": 2,
+     "op": "InputGetState",
+     "pc": 322749
+    },
+    {
+     "bit": 3,
+     "op": "InputGetState",
+     "pc": 322757
+    },
+    {
+     "bit": 8,
+     "op": "InputGetState",
+     "pc": 322765
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 322939
+    },
+    {
+     "bit": 2,
+     "op": "InputGetState",
+     "pc": 322946
+    },
+    {
+     "bit": 3,
+     "op": "InputGetState",
+     "pc": 322954
+    },
+    {
+     "bit": 8,
+     "op": "InputGetState",
+     "pc": 322962
+    },
+    {
+     "bit": 10,
+     "op": "InputGetState",
+     "pc": 322970
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 324964
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 325052
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 325147
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 325365
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 325460
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 325555
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 325986
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 326092
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 326732
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 326820
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 327452
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 330966
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 331103
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 331259
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 331396
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 331522
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 331692
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 331880
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 332020
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 332146
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 332341
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 332496
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 333722
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 347139
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 347738
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 347996
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 348221
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 348446
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 348671
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 349670
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 349853
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 350019
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 350185
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 350351
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 351898
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 352000
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 352085
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 352170
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 352255
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 352670
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 353123
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 353216
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 353276
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 353336
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 353396
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 357343
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 357808
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 357930
+    },
+    {
+     "bit": 3,
+     "op": "InputGetState",
+     "pc": 357937
+    },
+    {
+     "bit": 3,
+     "op": "InputGetState",
+     "pc": 358648
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 358655
+    },
+    {
+     "bit": 0,
+     "op": "InputGetState",
+     "pc": 434162
+    },
+    {
+     "bit": null,
+     "op": "InputGetState",
+     "pc": 443287
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 452850
+    },
+    {
+     "bit": null,
+     "op": "InputGetState",
+     "pc": 459449
+    },
+    {
+     "bit": null,
+     "op": "InputGetState",
+     "pc": 463939
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 465506
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 466166
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 466313
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 466470
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 466604
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 466642
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 466983
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 467249
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 467435
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 467989
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 468588
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 469112
+    },
+    {
+     "bit": 3,
+     "op": "InputGetState",
+     "pc": 569158
+    }
+   ],
+   "primhit": [
+    {
+     "flag": 1,
+     "id": 52,
+     "pc": 316374
+    },
+    {
+     "flag": 0,
+     "id": 55,
+     "pc": 316397
+    },
+    {
+     "flag": 0,
+     "id": 58,
+     "pc": 316420
+    },
+    {
+     "flag": 0,
+     "id": 61,
+     "pc": 316443
+    },
+    {
+     "flag": 0,
+     "id": 64,
+     "pc": 316466
+    },
+    {
+     "flag": 0,
+     "id": 67,
+     "pc": 316489
+    },
+    {
+     "flag": 0,
+     "id": 70,
+     "pc": 316512
+    },
+    {
+     "flag": 0,
+     "id": 73,
+     "pc": 316535
+    },
+    {
+     "flag": 0,
+     "id": 76,
+     "pc": 316558
+    },
+    {
+     "flag": 0,
+     "id": 79,
+     "pc": 316581
+    },
+    {
+     "flag": 0,
+     "id": 82,
+     "pc": 316604
+    },
+    {
+     "flag": 0,
+     "id": 64,
+     "pc": 327893
+    },
+    {
+     "flag": 0,
+     "id": 52,
+     "pc": 327938
+    },
+    {
+     "flag": 0,
+     "id": 52,
+     "pc": 330926
+    },
+    {
+     "flag": 1,
+     "id": 55,
+     "pc": 331052
+    },
+    {
+     "flag": 1,
+     "id": 58,
+     "pc": 331189
+    },
+    {
+     "flag": 1,
+     "id": 61,
+     "pc": 331356
+    },
+    {
+     "flag": 1,
+     "id": 64,
+     "pc": 331482
+    },
+    {
+     "flag": 1,
+     "id": 70,
+     "pc": 331659
+    },
+    {
+     "flag": 1,
+     "id": 67,
+     "pc": 331834
+    },
+    {
+     "flag": 1,
+     "id": 73,
+     "pc": 331966
+    },
+    {
+     "flag": 1,
+     "id": 76,
+     "pc": 332106
+    },
+    {
+     "flag": 1,
+     "id": 79,
+     "pc": 332301
+    },
+    {
+     "flag": 1,
+     "id": 82,
+     "pc": 332438
+    },
+    {
+     "flag": 255,
+     "id": 52,
+     "pc": 333113
+    },
+    {
+     "flag": 255,
+     "id": 55,
+     "pc": 333234
+    },
+    {
+     "flag": 255,
+     "id": 58,
+     "pc": 333355
+    },
+    {
+     "flag": 255,
+     "id": 61,
+     "pc": 333465
+    },
+    {
+     "flag": 255,
+     "id": 64,
+     "pc": 333671
+    },
+    {
+     "flag": 255,
+     "id": 70,
+     "pc": 334042
+    },
+    {
+     "flag": 255,
+     "id": 67,
+     "pc": 334164
+    },
+    {
+     "flag": 255,
+     "id": 73,
+     "pc": 334274
+    },
+    {
+     "flag": 255,
+     "id": 76,
+     "pc": 334579
+    },
+    {
+     "flag": 255,
+     "id": 79,
+     "pc": 334713
+    },
+    {
+     "flag": 255,
+     "id": 82,
+     "pc": 334823
+    },
+    {
+     "flag": 1,
+     "id": 40,
+     "pc": 433131
+    },
+    {
+     "flag": 40,
+     "id": 411,
+     "pc": 433141
+    },
+    {
+     "flag": 2,
+     "id": 42,
+     "pc": 433190
+    },
+    {
+     "flag": 42,
+     "id": 413,
+     "pc": 433200
+    },
+    {
+     "flag": 3,
+     "id": 44,
+     "pc": 433249
+    },
+    {
+     "flag": 44,
+     "id": 415,
+     "pc": 433259
+    },
+    {
+     "flag": 4,
+     "id": 46,
+     "pc": 433308
+    },
+    {
+     "flag": 46,
+     "id": 417,
+     "pc": 433318
+    },
+    {
+     "flag": 0,
+     "id": 39,
+     "pc": 433418
+    },
+    {
+     "flag": 39,
+     "id": 40,
+     "pc": 433427
+    },
+    {
+     "flag": 40,
+     "id": 41,
+     "pc": 433437
+    },
+    {
+     "flag": 41,
+     "id": 42,
+     "pc": 433447
+    },
+    {
+     "flag": 42,
+     "id": 43,
+     "pc": 433457
+    },
+    {
+     "flag": 43,
+     "id": 44,
+     "pc": 433467
+    },
+    {
+     "flag": 44,
+     "id": 46,
+     "pc": 433477
+    },
+    {
+     "flag": 46,
+     "id": 410,
+     "pc": 433488
+    },
+    {
+     "flag": 410,
+     "id": 411,
+     "pc": 433499
+    },
+    {
+     "flag": 411,
+     "id": 412,
+     "pc": 433510
+    },
+    {
+     "flag": 412,
+     "id": 413,
+     "pc": 433521
+    },
+    {
+     "flag": 413,
+     "id": 414,
+     "pc": 433532
+    },
+    {
+     "flag": 414,
+     "id": 415,
+     "pc": 433543
+    },
+    {
+     "flag": 415,
+     "id": 416,
+     "pc": 433554
+    },
+    {
+     "flag": 416,
+     "id": 417,
+     "pc": 433565
+    },
+    {
+     "flag": 1,
+     "id": 52,
+     "pc": 433701
+    },
+    {
+     "flag": 52,
+     "id": 55,
+     "pc": 433710
+    },
+    {
+     "flag": 55,
+     "id": 58,
+     "pc": 433720
+    },
+    {
+     "flag": 58,
+     "id": 61,
+     "pc": 433730
+    },
+    {
+     "flag": 61,
+     "id": 64,
+     "pc": 433740
+    },
+    {
+     "flag": 64,
+     "id": 67,
+     "pc": 433750
+    },
+    {
+     "flag": 67,
+     "id": 70,
+     "pc": 433760
+    },
+    {
+     "flag": 70,
+     "id": 73,
+     "pc": 433770
+    },
+    {
+     "flag": 73,
+     "id": 76,
+     "pc": 433780
+    },
+    {
+     "flag": 76,
+     "id": 82,
+     "pc": 433790
+    },
+    {
+     "flag": 82,
+     "id": 79,
+     "pc": 433800
+    },
+    {
+     "flag": 1,
+     "id": 52,
+     "pc": 434611
+    },
+    {
+     "flag": 52,
+     "id": 55,
+     "pc": 434620
+    },
+    {
+     "flag": 55,
+     "id": 58,
+     "pc": 434630
+    },
+    {
+     "flag": 58,
+     "id": 61,
+     "pc": 434640
+    },
+    {
+     "flag": 61,
+     "id": 64,
+     "pc": 434650
+    },
+    {
+     "flag": 64,
+     "id": 67,
+     "pc": 434660
+    },
+    {
+     "flag": 67,
+     "id": 70,
+     "pc": 434670
+    },
+    {
+     "flag": 70,
+     "id": 73,
+     "pc": 434680
+    },
+    {
+     "flag": 73,
+     "id": 76,
+     "pc": 434690
+    },
+    {
+     "flag": 76,
+     "id": 82,
+     "pc": 434700
+    },
+    {
+     "flag": 82,
+     "id": 79,
+     "pc": 434710
+    },
+    {
+     "flag": 79,
+     "id": 40,
+     "pc": 434738
+    },
+    {
+     "flag": 40,
+     "id": 42,
+     "pc": 434747
+    },
+    {
+     "flag": 42,
+     "id": 44,
+     "pc": 434757
+    },
+    {
+     "flag": 44,
+     "id": 46,
+     "pc": 434767
+    },
+    {
+     "flag": 46,
+     "id": 411,
+     "pc": 434778
+    },
+    {
+     "flag": 411,
+     "id": 413,
+     "pc": 434789
+    },
+    {
+     "flag": 413,
+     "id": 415,
+     "pc": 434800
+    },
+    {
+     "flag": 415,
+     "id": 417,
+     "pc": 434811
+    },
+    {
+     "flag": 9,
+     "id": 52,
+     "pc": 434846
+    },
+    {
+     "flag": 52,
+     "id": 55,
+     "pc": 434855
+    },
+    {
+     "flag": 55,
+     "id": 58,
+     "pc": 434865
+    },
+    {
+     "flag": 58,
+     "id": 61,
+     "pc": 434875
+    },
+    {
+     "flag": 61,
+     "id": 64,
+     "pc": 434885
+    },
+    {
+     "flag": 64,
+     "id": 67,
+     "pc": 434895
+    },
+    {
+     "flag": 67,
+     "id": 70,
+     "pc": 434905
+    },
+    {
+     "flag": 70,
+     "id": 73,
+     "pc": 434915
+    },
+    {
+     "flag": 73,
+     "id": 76,
+     "pc": 434925
+    },
+    {
+     "flag": 76,
+     "id": 82,
+     "pc": 434935
+    },
+    {
+     "flag": 82,
+     "id": 79,
+     "pc": 434945
+    },
+    {
+     "flag": 10,
+     "id": 52,
+     "pc": 435282
+    },
+    {
+     "flag": 52,
+     "id": 55,
+     "pc": 435291
+    },
+    {
+     "flag": 55,
+     "id": 58,
+     "pc": 435301
+    },
+    {
+     "flag": 58,
+     "id": 61,
+     "pc": 435311
+    },
+    {
+     "flag": 61,
+     "id": 64,
+     "pc": 435321
+    },
+    {
+     "flag": 64,
+     "id": 67,
+     "pc": 435331
+    },
+    {
+     "flag": 67,
+     "id": 70,
+     "pc": 435341
+    },
+    {
+     "flag": 70,
+     "id": 73,
+     "pc": 435351
+    },
+    {
+     "flag": 73,
+     "id": 76,
+     "pc": 435361
+    },
+    {
+     "flag": 76,
+     "id": 82,
+     "pc": 435371
+    },
+    {
+     "flag": 82,
+     "id": 79,
+     "pc": 435381
+    },
+    {
+     "flag": 1,
+     "id": 39,
+     "pc": 435703
+    },
+    {
+     "flag": 39,
+     "id": 410,
+     "pc": 435713
+    },
+    {
+     "flag": 2,
+     "id": 41,
+     "pc": 435760
+    },
+    {
+     "flag": 41,
+     "id": 412,
+     "pc": 435770
+    },
+    {
+     "flag": 3,
+     "id": 43,
+     "pc": 435817
+    },
+    {
+     "flag": 43,
+     "id": 414,
+     "pc": 435827
+    },
+    {
+     "flag": 4,
+     "id": 45,
+     "pc": 435874
+    },
+    {
+     "flag": 45,
+     "id": 416,
+     "pc": 435884
+    },
+    {
+     "flag": 255,
+     "id": 141,
+     "pc": 443394
+    },
+    {
+     "flag": 1,
+     "id": 144,
+     "pc": 443457
+    },
+    {
+     "flag": 2,
+     "id": 147,
+     "pc": 443520
+    },
+    {
+     "flag": 3,
+     "id": 150,
+     "pc": 443576
+    },
+    {
+     "flag": 4,
+     "id": 153,
+     "pc": 443652
+    },
+    {
+     "flag": 5,
+     "id": 156,
+     "pc": 443708
+    },
+    {
+     "flag": 6,
+     "id": 159,
+     "pc": 443764
+    },
+    {
+     "flag": 7,
+     "id": 162,
+     "pc": 443820
+    },
+    {
+     "flag": 0,
+     "id": 137,
+     "pc": 452974
+    },
+    {
+     "flag": 1,
+     "id": 95,
+     "pc": 453423
+    },
+    {
+     "flag": 1,
+     "id": 97,
+     "pc": 453448
+    },
+    {
+     "flag": 0,
+     "id": 266,
+     "pc": 459508
+    },
+    {
+     "flag": 1,
+     "id": 268,
+     "pc": 459536
+    },
+    {
+     "flag": 2,
+     "id": 270,
+     "pc": 459564
+    },
+    {
+     "flag": 3,
+     "id": 272,
+     "pc": 459627
+    },
+    {
+     "flag": 4,
+     "id": 274,
+     "pc": 459655
+    },
+    {
+     "flag": 1,
+     "id": 71,
+     "pc": 464609
+    },
+    {
+     "flag": 0,
+     "id": 71,
+     "pc": 464792
+    },
+    {
+     "flag": 0,
+     "id": 64,
+     "pc": 467618
+    },
+    {
+     "flag": 4,
+     "id": 52,
+     "pc": 468661
+    },
+    {
+     "flag": 52,
+     "id": 55,
+     "pc": 468670
+    },
+    {
+     "flag": 55,
+     "id": 58,
+     "pc": 468680
+    },
+    {
+     "flag": 58,
+     "id": 61,
+     "pc": 468690
+    },
+    {
+     "flag": 61,
+     "id": 64,
+     "pc": 468700
+    },
+    {
+     "flag": 64,
+     "id": 67,
+     "pc": 468710
+    },
+    {
+     "flag": 67,
+     "id": 70,
+     "pc": 468720
+    },
+    {
+     "flag": 70,
+     "id": 73,
+     "pc": 468730
+    },
+    {
+     "flag": 73,
+     "id": 76,
+     "pc": 468740
+    },
+    {
+     "flag": 76,
+     "id": 82,
+     "pc": 468750
+    },
+    {
+     "flag": 82,
+     "id": 79,
+     "pc": 468760
+    },
+    {
+     "flag": 4,
+     "id": 1,
+     "pc": 519373
+    },
+    {
+     "flag": 1,
+     "id": 2516,
+     "pc": 525769
+    },
+    {
+     "flag": 1,
+     "id": 2517,
+     "pc": 525809
+    },
+    {
+     "flag": 2,
+     "id": 2518,
+     "pc": 525849
+    },
+    {
+     "flag": 3,
+     "id": 2519,
+     "pc": 525889
+    },
+    {
+     "flag": 4,
+     "id": 2520,
+     "pc": 525929
+    },
+    {
+     "flag": 5,
+     "id": 2521,
+     "pc": 525969
+    },
+    {
+     "flag": 2521,
+     "id": 2525,
+     "pc": 525989
+    },
+    {
+     "flag": 10,
+     "id": 2526,
+     "pc": 526014
+    },
+    {
+     "flag": 20,
+     "id": 2527,
+     "pc": 526039
+    },
+    {
+     "flag": 30,
+     "id": 2528,
+     "pc": 526064
+    },
+    {
+     "flag": 40,
+     "id": 2524,
+     "pc": 526089
+    },
+    {
+     "flag": 60,
+     "id": 2522,
+     "pc": 526114
+    },
+    {
+     "flag": 100,
+     "id": 2523,
+     "pc": 526139
+    },
+    {
+     "flag": 99999,
+     "id": 0,
+     "pc": 546232
+    },
+    {
+     "flag": 128,
+     "id": 0,
+     "pc": 559797
+    },
+    {
+     "flag": 4,
+     "id": 1,
+     "pc": 559839
+    },
+    {
+     "flag": 1,
+     "id": 2525,
+     "pc": 568125
+    },
+    {
+     "flag": 1,
+     "id": 2526,
+     "pc": 568150
+    },
+    {
+     "flag": 2,
+     "id": 2527,
+     "pc": 568175
+    },
+    {
+     "flag": 3,
+     "id": 2528,
+     "pc": 568200
+    },
+    {
+     "flag": 4,
+     "id": 2529,
+     "pc": 568225
+    },
+    {
+     "flag": 5,
+     "id": 2530,
+     "pc": 568250
+    },
+    {
+     "flag": 6,
+     "id": 2531,
+     "pc": 568275
+    },
+    {
+     "flag": 7,
+     "id": 2532,
+     "pc": 568300
+    },
+    {
+     "flag": 8,
+     "id": 2533,
+     "pc": 568325
+    },
+    {
+     "flag": 9,
+     "id": 2534,
+     "pc": 568350
+    },
+    {
+     "flag": 10,
+     "id": 2521,
+     "pc": 568375
+    },
+    {
+     "flag": 100,
+     "id": 2522,
+     "pc": 568400
+    },
+    {
+     "flag": 101,
+     "id": 2524,
+     "pc": 568425
+    }
+   ]
+  },
+  "iroseka": {
+   "input_down": [
+    {
+     "bit": null,
+     "op": "InputGetDown",
+     "pc": 172756
+    },
+    {
+     "bit": 6,
+     "op": "InputGetDown",
+     "pc": 172794
+    },
+    {
+     "bit": 1,
+     "op": "InputGetDown",
+     "pc": 172819
+    },
+    {
+     "bit": 7,
+     "op": "InputGetDown",
+     "pc": 172841
+    },
+    {
+     "bit": 5,
+     "op": "InputGetDown",
+     "pc": 172863
+    },
+    {
+     "bit": 1,
+     "op": "InputGetDown",
+     "pc": 238640
+    },
+    {
+     "bit": 1,
+     "op": "InputGetDown",
+     "pc": 238728
+    },
+    {
+     "bit": 1,
+     "op": "InputGetDown",
+     "pc": 238823
+    },
+    {
+     "bit": 1,
+     "op": "InputGetDown",
+     "pc": 239041
+    },
+    {
+     "bit": 1,
+     "op": "InputGetDown",
+     "pc": 239136
+    },
+    {
+     "bit": 1,
+     "op": "InputGetDown",
+     "pc": 239231
+    },
+    {
+     "bit": 1,
+     "op": "InputGetDown",
+     "pc": 239662
+    },
+    {
+     "bit": 1,
+     "op": "InputGetDown",
+     "pc": 239768
+    },
+    {
+     "bit": null,
+     "op": "InputGetDown",
+     "pc": 241122
+    },
+    {
+     "bit": 1,
+     "op": "InputGetDown",
+     "pc": 241134
+    },
+    {
+     "bit": 1,
+     "op": "InputGetDown",
+     "pc": 244750
+    },
+    {
+     "bit": 1,
+     "op": "InputGetDown",
+     "pc": 244887
+    },
+    {
+     "bit": 1,
+     "op": "InputGetDown",
+     "pc": 245043
+    },
+    {
+     "bit": 1,
+     "op": "InputGetDown",
+     "pc": 245180
+    },
+    {
+     "bit": 1,
+     "op": "InputGetDown",
+     "pc": 245306
+    },
+    {
+     "bit": 1,
+     "op": "InputGetDown",
+     "pc": 245476
+    },
+    {
+     "bit": 1,
+     "op": "InputGetDown",
+     "pc": 245664
+    },
+    {
+     "bit": 1,
+     "op": "InputGetDown",
+     "pc": 245804
+    },
+    {
+     "bit": 1,
+     "op": "InputGetDown",
+     "pc": 245930
+    },
+    {
+     "bit": 1,
+     "op": "InputGetDown",
+     "pc": 246125
+    },
+    {
+     "bit": 1,
+     "op": "InputGetDown",
+     "pc": 246280
+    },
+    {
+     "bit": 2,
+     "op": "InputGetDown",
+     "pc": 246510
+    },
+    {
+     "bit": null,
+     "op": "InputGetDown",
+     "pc": 335588
+    },
+    {
+     "bit": null,
+     "op": "InputGetDown",
+     "pc": 348424
+    },
+    {
+     "bit": null,
+     "op": "InputGetDown",
+     "pc": 358907
+    },
+    {
+     "bit": 3,
+     "op": "InputGetDown",
+     "pc": 361306
+    },
+    {
+     "bit": 1,
+     "op": "InputGetDown",
+     "pc": 361313
+    },
+    {
+     "bit": 3,
+     "op": "InputGetDown",
+     "pc": 361353
+    },
+    {
+     "bit": 1,
+     "op": "InputGetDown",
+     "pc": 361360
+    },
+    {
+     "bit": 3,
+     "op": "InputGetDown",
+     "pc": 361550
+    },
+    {
+     "bit": 1,
+     "op": "InputGetDown",
+     "pc": 361557
+    },
+    {
+     "bit": 3,
+     "op": "InputGetDown",
+     "pc": 365089
+    },
+    {
+     "bit": 1,
+     "op": "InputGetDown",
+     "pc": 365096
+    },
+    {
+     "bit": 3,
+     "op": "InputGetDown",
+     "pc": 365128
+    },
+    {
+     "bit": 1,
+     "op": "InputGetDown",
+     "pc": 365135
+    },
+    {
+     "bit": 3,
+     "op": "InputGetDown",
+     "pc": 365173
+    },
+    {
+     "bit": 1,
+     "op": "InputGetDown",
+     "pc": 365180
+    },
+    {
+     "bit": 3,
+     "op": "InputGetDown",
+     "pc": 365293
+    },
+    {
+     "bit": 1,
+     "op": "InputGetDown",
+     "pc": 365300
+    },
+    {
+     "bit": 3,
+     "op": "InputGetDown",
+     "pc": 365337
+    },
+    {
+     "bit": 1,
+     "op": "InputGetDown",
+     "pc": 365344
+    },
+    {
+     "bit": 3,
+     "op": "InputGetDown",
+     "pc": 365603
+    },
+    {
+     "bit": 1,
+     "op": "InputGetDown",
+     "pc": 365610
+    },
+    {
+     "bit": 3,
+     "op": "InputGetDown",
+     "pc": 365686
+    },
+    {
+     "bit": 1,
+     "op": "InputGetDown",
+     "pc": 365693
+    },
+    {
+     "bit": 3,
+     "op": "InputGetDown",
+     "pc": 365768
+    },
+    {
+     "bit": 1,
+     "op": "InputGetDown",
+     "pc": 365775
+    },
+    {
+     "bit": 3,
+     "op": "InputGetDown",
+     "pc": 365850
+    },
+    {
+     "bit": 1,
+     "op": "InputGetDown",
+     "pc": 365857
+    },
+    {
+     "bit": 3,
+     "op": "InputGetDown",
+     "pc": 365969
+    },
+    {
+     "bit": 1,
+     "op": "InputGetDown",
+     "pc": 365976
+    },
+    {
+     "bit": 3,
+     "op": "InputGetDown",
+     "pc": 366163
+    },
+    {
+     "bit": 1,
+     "op": "InputGetDown",
+     "pc": 366170
+    },
+    {
+     "bit": null,
+     "op": "InputGetDown",
+     "pc": 366427
+    },
+    {
+     "bit": 8,
+     "op": "InputGetDown",
+     "pc": 370670
+    },
+    {
+     "bit": 2,
+     "op": "InputGetDown",
+     "pc": 370677
+    },
+    {
+     "bit": 3,
+     "op": "InputGetDown",
+     "pc": 370685
+    },
+    {
+     "bit": null,
+     "op": "InputGetDown",
+     "pc": 371490
+    },
+    {
+     "bit": 1,
+     "op": "InputGetDown",
+     "pc": 372953
+    },
+    {
+     "bit": 1,
+     "op": "InputGetDown",
+     "pc": 374148
+    },
+    {
+     "bit": 1,
+     "op": "InputGetDown",
+     "pc": 374295
+    },
+    {
+     "bit": 1,
+     "op": "InputGetDown",
+     "pc": 374452
+    },
+    {
+     "bit": 1,
+     "op": "InputGetDown",
+     "pc": 374586
+    },
+    {
+     "bit": 1,
+     "op": "InputGetDown",
+     "pc": 374965
+    },
+    {
+     "bit": 1,
+     "op": "InputGetDown",
+     "pc": 375231
+    },
+    {
+     "bit": 1,
+     "op": "InputGetDown",
+     "pc": 375417
+    },
+    {
+     "bit": 16,
+     "op": "InputGetDown",
+     "pc": 376302
+    },
+    {
+     "bit": 1,
+     "op": "InputGetDown",
+     "pc": 377073
+    },
+    {
+     "bit": 0,
+     "op": "InputGetDown",
+     "pc": 392694
+    },
+    {
+     "bit": 0,
+     "op": "InputGetDown",
+     "pc": 393074
+    },
+    {
+     "bit": 0,
+     "op": "InputGetDown",
+     "pc": 393438
+    },
+    {
+     "bit": 0,
+     "op": "InputGetDown",
+     "pc": 393834
+    },
+    {
+     "bit": 0,
+     "op": "InputGetDown",
+     "pc": 394198
+    },
+    {
+     "bit": 0,
+     "op": "InputGetDown",
+     "pc": 394594
+    },
+    {
+     "bit": 0,
+     "op": "InputGetDown",
+     "pc": 394958
+    },
+    {
+     "bit": 0,
+     "op": "InputGetDown",
+     "pc": 395354
+    },
+    {
+     "bit": 0,
+     "op": "InputGetDown",
+     "pc": 395718
+    },
+    {
+     "bit": 0,
+     "op": "InputGetDown",
+     "pc": 396114
+    },
+    {
+     "bit": 0,
+     "op": "InputGetDown",
+     "pc": 396478
+    },
+    {
+     "bit": 0,
+     "op": "InputGetDown",
+     "pc": 396874
+    },
+    {
+     "bit": 0,
+     "op": "InputGetDown",
+     "pc": 397238
+    },
+    {
+     "bit": 0,
+     "op": "InputGetDown",
+     "pc": 397628
+    },
+    {
+     "bit": 0,
+     "op": "InputGetDown",
+     "pc": 400741
+    },
+    {
+     "bit": 0,
+     "op": "InputGetDown",
+     "pc": 401376
+    },
+    {
+     "bit": 0,
+     "op": "InputGetDown",
+     "pc": 402003
+    },
+    {
+     "bit": 0,
+     "op": "InputGetDown",
+     "pc": 402654
+    },
+    {
+     "bit": 0,
+     "op": "InputGetDown",
+     "pc": 403281
+    },
+    {
+     "bit": 0,
+     "op": "InputGetDown",
+     "pc": 403932
+    },
+    {
+     "bit": 0,
+     "op": "InputGetDown",
+     "pc": 404559
+    },
+    {
+     "bit": 0,
+     "op": "InputGetDown",
+     "pc": 405210
+    },
+    {
+     "bit": 0,
+     "op": "InputGetDown",
+     "pc": 405837
+    },
+    {
+     "bit": 0,
+     "op": "InputGetDown",
+     "pc": 406488
+    },
+    {
+     "bit": 0,
+     "op": "InputGetDown",
+     "pc": 407115
+    },
+    {
+     "bit": 0,
+     "op": "InputGetDown",
+     "pc": 407766
+    },
+    {
+     "bit": 0,
+     "op": "InputGetDown",
+     "pc": 408393
+    },
+    {
+     "bit": 0,
+     "op": "InputGetDown",
+     "pc": 409048
+    },
+    {
+     "bit": 3,
+     "op": "InputGetDown",
+     "pc": 424385
+    },
+    {
+     "bit": 4,
+     "op": "InputGetDown",
+     "pc": 424393
+    },
+    {
+     "bit": 3,
+     "op": "InputGetDown",
+     "pc": 424698
+    },
+    {
+     "bit": 3,
+     "op": "InputGetDown",
+     "pc": 424771
+    },
+    {
+     "bit": 2,
+     "op": "InputGetDown",
+     "pc": 424779
+    },
+    {
+     "bit": 4,
+     "op": "InputGetDown",
+     "pc": 424810
+    },
+    {
+     "bit": 7,
+     "op": "InputGetDown",
+     "pc": 424817
+    },
+    {
+     "bit": 3,
+     "op": "InputGetDown",
+     "pc": 425344
+    },
+    {
+     "bit": 2,
+     "op": "InputGetDown",
+     "pc": 425514
+    },
+    {
+     "bit": 3,
+     "op": "InputGetDown",
+     "pc": 429616
+    },
+    {
+     "bit": 10,
+     "op": "InputGetDown",
+     "pc": 429999
+    },
+    {
+     "bit": 1,
+     "op": "InputGetDown",
+     "pc": 430006
+    },
+    {
+     "bit": 10,
+     "op": "InputGetDown",
+     "pc": 430175
+    },
+    {
+     "bit": 1,
+     "op": "InputGetDown",
+     "pc": 430182
+    },
+    {
+     "bit": 10,
+     "op": "InputGetDown",
+     "pc": 430362
+    },
+    {
+     "bit": 1,
+     "op": "InputGetDown",
+     "pc": 430369
+    },
+    {
+     "bit": 2,
+     "op": "InputGetDown",
+     "pc": 431224
+    },
+    {
+     "bit": 0,
+     "op": "InputGetDown",
+     "pc": 431231
+    },
+    {
+     "bit": 2,
+     "op": "InputGetDown",
+     "pc": 431333
+    },
+    {
+     "bit": 2,
+     "op": "InputGetDown",
+     "pc": 431427
+    },
+    {
+     "bit": 2,
+     "op": "InputGetDown",
+     "pc": 431561
+    },
+    {
+     "bit": 2,
+     "op": "InputGetDown",
+     "pc": 431685
+    },
+    {
+     "bit": 4,
+     "op": "InputGetDown",
+     "pc": 431771
+    },
+    {
+     "bit": 2,
+     "op": "InputGetDown",
+     "pc": 431820
+    },
+    {
+     "bit": 3,
+     "op": "InputGetDown",
+     "pc": 452228
+    },
+    {
+     "bit": 3,
+     "op": "InputGetDown",
+     "pc": 452339
+    },
+    {
+     "bit": 2,
+     "op": "InputGetDown",
+     "pc": 454927
+    },
+    {
+     "bit": 3,
+     "op": "InputGetDown",
+     "pc": 465860
+    },
+    {
+     "bit": 3,
+     "op": "InputGetDown",
+     "pc": 467738
+    },
+    {
+     "bit": 2,
+     "op": "InputGetDown",
+     "pc": 468347
+    },
+    {
+     "bit": 2,
+     "op": "InputGetDown",
+     "pc": 469200
+    },
+    {
+     "bit": 4,
+     "op": "InputGetDown",
+     "pc": 469485
+    },
+    {
+     "bit": 2,
+     "op": "InputGetDown",
+     "pc": 471621
+    },
+    {
+     "bit": 4,
+     "op": "InputGetDown",
+     "pc": 472838
+    },
+    {
+     "bit": 5,
+     "op": "InputGetDown",
+     "pc": 472845
+    },
+    {
+     "bit": 2,
+     "op": "InputGetDown",
+     "pc": 474293
+    },
+    {
+     "bit": 2,
+     "op": "InputGetDown",
+     "pc": 474398
+    },
+    {
+     "bit": 4,
+     "op": "InputGetDown",
+     "pc": 474507
+    },
+    {
+     "bit": 2,
+     "op": "InputGetDown",
+     "pc": 474533
+    },
+    {
+     "bit": 0,
+     "op": "InputGetDown",
+     "pc": 474540
+    },
+    {
+     "bit": 3,
+     "op": "InputGetDown",
+     "pc": 474586
+    },
+    {
+     "bit": 2,
+     "op": "InputGetDown",
+     "pc": 474607
+    },
+    {
+     "bit": 3,
+     "op": "InputGetDown",
+     "pc": 476391
+    },
+    {
+     "bit": 3,
+     "op": "InputGetDown",
+     "pc": 476964
+    },
+    {
+     "bit": 8,
+     "op": "InputGetDown",
+     "pc": 477022
+    },
+    {
+     "bit": 2,
+     "op": "InputGetDown",
+     "pc": 477029
+    }
+   ],
+   "input_state": [
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 145528
+    },
+    {
+     "bit": 0,
+     "op": "InputGetState",
+     "pc": 145663
+    },
+    {
+     "bit": null,
+     "op": "InputGetState",
+     "pc": 172760
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 227619
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 233747
+    },
+    {
+     "bit": 2,
+     "op": "InputGetState",
+     "pc": 233754
+    },
+    {
+     "bit": 3,
+     "op": "InputGetState",
+     "pc": 233762
+    },
+    {
+     "bit": 8,
+     "op": "InputGetState",
+     "pc": 233770
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 233872
+    },
+    {
+     "bit": 2,
+     "op": "InputGetState",
+     "pc": 233879
+    },
+    {
+     "bit": 3,
+     "op": "InputGetState",
+     "pc": 233887
+    },
+    {
+     "bit": 8,
+     "op": "InputGetState",
+     "pc": 233895
+    },
+    {
+     "bit": 10,
+     "op": "InputGetState",
+     "pc": 233903
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 236478
+    },
+    {
+     "bit": 2,
+     "op": "InputGetState",
+     "pc": 236485
+    },
+    {
+     "bit": 3,
+     "op": "InputGetState",
+     "pc": 236493
+    },
+    {
+     "bit": 8,
+     "op": "InputGetState",
+     "pc": 236501
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 236622
+    },
+    {
+     "bit": 2,
+     "op": "InputGetState",
+     "pc": 236629
+    },
+    {
+     "bit": 3,
+     "op": "InputGetState",
+     "pc": 236637
+    },
+    {
+     "bit": 8,
+     "op": "InputGetState",
+     "pc": 236645
+    },
+    {
+     "bit": 10,
+     "op": "InputGetState",
+     "pc": 236653
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 238633
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 238721
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 238816
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 239034
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 239129
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 239224
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 239655
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 239761
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 240408
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 240496
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 241128
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 244743
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 244880
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 245036
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 245173
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 245299
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 245469
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 245657
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 245797
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 245923
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 246118
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 246273
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 247510
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 261221
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 261820
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 262078
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 262303
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 262528
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 262753
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 263752
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 263935
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 264101
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 264267
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 264433
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 265778
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 265880
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 265965
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 266050
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 266135
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 266550
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 267003
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 267096
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 267156
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 267216
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 267276
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 271135
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 271535
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 271717
+    },
+    {
+     "bit": 3,
+     "op": "InputGetState",
+     "pc": 271724
+    },
+    {
+     "bit": 3,
+     "op": "InputGetState",
+     "pc": 272400
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 272407
+    },
+    {
+     "bit": 0,
+     "op": "InputGetState",
+     "pc": 335594
+    },
+    {
+     "bit": null,
+     "op": "InputGetState",
+     "pc": 348430
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 358913
+    },
+    {
+     "bit": null,
+     "op": "InputGetState",
+     "pc": 366433
+    },
+    {
+     "bit": null,
+     "op": "InputGetState",
+     "pc": 371484
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 372946
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 374141
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 374288
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 374445
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 374579
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 374617
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 374958
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 375224
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 375410
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 375964
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 376553
+    },
+    {
+     "bit": 1,
+     "op": "InputGetState",
+     "pc": 377090
+    },
+    {
+     "bit": 3,
+     "op": "InputGetState",
+     "pc": 474621
+    }
+   ],
+   "primhit": [
+    {
+     "flag": 1,
+     "id": 52,
+     "pc": 229784
+    },
+    {
+     "flag": 0,
+     "id": 55,
+     "pc": 229807
+    },
+    {
+     "flag": 0,
+     "id": 58,
+     "pc": 229830
+    },
+    {
+     "flag": 0,
+     "id": 61,
+     "pc": 229853
+    },
+    {
+     "flag": 0,
+     "id": 64,
+     "pc": 229876
+    },
+    {
+     "flag": 0,
+     "id": 67,
+     "pc": 229899
+    },
+    {
+     "flag": 0,
+     "id": 70,
+     "pc": 229922
+    },
+    {
+     "flag": 0,
+     "id": 73,
+     "pc": 229945
+    },
+    {
+     "flag": 0,
+     "id": 76,
+     "pc": 229968
+    },
+    {
+     "flag": 0,
+     "id": 79,
+     "pc": 229991
+    },
+    {
+     "flag": 0,
+     "id": 82,
+     "pc": 230014
+    },
+    {
+     "flag": 0,
+     "id": 64,
+     "pc": 241569
+    },
+    {
+     "flag": 0,
+     "id": 52,
+     "pc": 241614
+    },
+    {
+     "flag": 0,
+     "id": 52,
+     "pc": 244703
+    },
+    {
+     "flag": 1,
+     "id": 55,
+     "pc": 244829
+    },
+    {
+     "flag": 1,
+     "id": 58,
+     "pc": 244966
+    },
+    {
+     "flag": 1,
+     "id": 61,
+     "pc": 245133
+    },
+    {
+     "flag": 1,
+     "id": 64,
+     "pc": 245259
+    },
+    {
+     "flag": 1,
+     "id": 70,
+     "pc": 245436
+    },
+    {
+     "flag": 1,
+     "id": 67,
+     "pc": 245611
+    },
+    {
+     "flag": 1,
+     "id": 73,
+     "pc": 245743
+    },
+    {
+     "flag": 1,
+     "id": 76,
+     "pc": 245883
+    },
+    {
+     "flag": 1,
+     "id": 79,
+     "pc": 246078
+    },
+    {
+     "flag": 1,
+     "id": 82,
+     "pc": 246215
+    },
+    {
+     "flag": 255,
+     "id": 52,
+     "pc": 246892
+    },
+    {
+     "flag": 255,
+     "id": 55,
+     "pc": 247015
+    },
+    {
+     "flag": 255,
+     "id": 58,
+     "pc": 247138
+    },
+    {
+     "flag": 255,
+     "id": 61,
+     "pc": 247250
+    },
+    {
+     "flag": 255,
+     "id": 64,
+     "pc": 247459
+    },
+    {
+     "flag": 255,
+     "id": 70,
+     "pc": 247839
+    },
+    {
+     "flag": 255,
+     "id": 67,
+     "pc": 247963
+    },
+    {
+     "flag": 255,
+     "id": 73,
+     "pc": 248075
+    },
+    {
+     "flag": 255,
+     "id": 76,
+     "pc": 248388
+    },
+    {
+     "flag": 255,
+     "id": 79,
+     "pc": 248524
+    },
+    {
+     "flag": 255,
+     "id": 82,
+     "pc": 248636
+    },
+    {
+     "flag": 1,
+     "id": 302,
+     "pc": 334050
+    },
+    {
+     "flag": 302,
+     "id": 306,
+     "pc": 334060
+    },
+    {
+     "flag": 2,
+     "id": 309,
+     "pc": 334110
+    },
+    {
+     "flag": 309,
+     "id": 313,
+     "pc": 334120
+    },
+    {
+     "flag": 3,
+     "id": 316,
+     "pc": 334170
+    },
+    {
+     "flag": 316,
+     "id": 320,
+     "pc": 334180
+    },
+    {
+     "flag": 4,
+     "id": 323,
+     "pc": 334230
+    },
+    {
+     "flag": 323,
+     "id": 327,
+     "pc": 334240
+    },
+    {
+     "flag": 5,
+     "id": 330,
+     "pc": 334290
+    },
+    {
+     "flag": 330,
+     "id": 334,
+     "pc": 334300
+    },
+    {
+     "flag": 6,
+     "id": 337,
+     "pc": 334350
+    },
+    {
+     "flag": 337,
+     "id": 341,
+     "pc": 334360
+    },
+    {
+     "flag": 0,
+     "id": 301,
+     "pc": 334471
+    },
+    {
+     "flag": 301,
+     "id": 302,
+     "pc": 334481
+    },
+    {
+     "flag": 302,
+     "id": 305,
+     "pc": 334492
+    },
+    {
+     "flag": 305,
+     "id": 306,
+     "pc": 334503
+    },
+    {
+     "flag": 306,
+     "id": 308,
+     "pc": 334519
+    },
+    {
+     "flag": 308,
+     "id": 309,
+     "pc": 334529
+    },
+    {
+     "flag": 309,
+     "id": 312,
+     "pc": 334540
+    },
+    {
+     "flag": 312,
+     "id": 313,
+     "pc": 334551
+    },
+    {
+     "flag": 313,
+     "id": 315,
+     "pc": 334567
+    },
+    {
+     "flag": 315,
+     "id": 316,
+     "pc": 334577
+    },
+    {
+     "flag": 316,
+     "id": 319,
+     "pc": 334588
+    },
+    {
+     "flag": 319,
+     "id": 320,
+     "pc": 334599
+    },
+    {
+     "flag": 320,
+     "id": 322,
+     "pc": 334615
+    },
+    {
+     "flag": 322,
+     "id": 323,
+     "pc": 334625
+    },
+    {
+     "flag": 323,
+     "id": 326,
+     "pc": 334636
+    },
+    {
+     "flag": 326,
+     "id": 327,
+     "pc": 334647
+    },
+    {
+     "flag": 327,
+     "id": 329,
+     "pc": 334663
+    },
+    {
+     "flag": 329,
+     "id": 330,
+     "pc": 334673
+    },
+    {
+     "flag": 330,
+     "id": 333,
+     "pc": 334684
+    },
+    {
+     "flag": 333,
+     "id": 334,
+     "pc": 334695
+    },
+    {
+     "flag": 334,
+     "id": 336,
+     "pc": 334711
+    },
+    {
+     "flag": 336,
+     "id": 337,
+     "pc": 334721
+    },
+    {
+     "flag": 337,
+     "id": 340,
+     "pc": 334732
+    },
+    {
+     "flag": 340,
+     "id": 341,
+     "pc": 334743
+    },
+    {
+     "flag": 1,
+     "id": 52,
+     "pc": 334879
+    },
+    {
+     "flag": 52,
+     "id": 55,
+     "pc": 334888
+    },
+    {
+     "flag": 55,
+     "id": 58,
+     "pc": 334898
+    },
+    {
+     "flag": 58,
+     "id": 61,
+     "pc": 334908
+    },
+    {
+     "flag": 61,
+     "id": 64,
+     "pc": 334918
+    },
+    {
+     "flag": 64,
+     "id": 67,
+     "pc": 334928
+    },
+    {
+     "flag": 67,
+     "id": 70,
+     "pc": 334938
+    },
+    {
+     "flag": 70,
+     "id": 73,
+     "pc": 334948
+    },
+    {
+     "flag": 73,
+     "id": 76,
+     "pc": 334958
+    },
+    {
+     "flag": 76,
+     "id": 82,
+     "pc": 334968
+    },
+    {
+     "flag": 82,
+     "id": 79,
+     "pc": 334978
+    },
+    {
+     "flag": 1,
+     "id": 52,
+     "pc": 336043
+    },
+    {
+     "flag": 52,
+     "id": 55,
+     "pc": 336052
+    },
+    {
+     "flag": 55,
+     "id": 58,
+     "pc": 336062
+    },
+    {
+     "flag": 58,
+     "id": 61,
+     "pc": 336072
+    },
+    {
+     "flag": 61,
+     "id": 64,
+     "pc": 336082
+    },
+    {
+     "flag": 64,
+     "id": 67,
+     "pc": 336092
+    },
+    {
+     "flag": 67,
+     "id": 70,
+     "pc": 336102
+    },
+    {
+     "flag": 70,
+     "id": 73,
+     "pc": 336112
+    },
+    {
+     "flag": 73,
+     "id": 76,
+     "pc": 336122
+    },
+    {
+     "flag": 76,
+     "id": 82,
+     "pc": 336132
+    },
+    {
+     "flag": 82,
+     "id": 79,
+     "pc": 336142
+    },
+    {
+     "flag": 79,
+     "id": 302,
+     "pc": 336171
+    },
+    {
+     "flag": 302,
+     "id": 309,
+     "pc": 336181
+    },
+    {
+     "flag": 309,
+     "id": 316,
+     "pc": 336192
+    },
+    {
+     "flag": 316,
+     "id": 323,
+     "pc": 336203
+    },
+    {
+     "flag": 323,
+     "id": 330,
+     "pc": 336214
+    },
+    {
+     "flag": 330,
+     "id": 337,
+     "pc": 336225
+    },
+    {
+     "flag": 337,
+     "id": 306,
+     "pc": 336236
+    },
+    {
+     "flag": 306,
+     "id": 313,
+     "pc": 336247
+    },
+    {
+     "flag": 313,
+     "id": 320,
+     "pc": 336258
+    },
+    {
+     "flag": 320,
+     "id": 327,
+     "pc": 336269
+    },
+    {
+     "flag": 327,
+     "id": 334,
+     "pc": 336280
+    },
+    {
+     "flag": 334,
+     "id": 341,
+     "pc": 336291
+    },
+    {
+     "flag": 9,
+     "id": 52,
+     "pc": 336326
+    },
+    {
+     "flag": 52,
+     "id": 55,
+     "pc": 336335
+    },
+    {
+     "flag": 55,
+     "id": 58,
+     "pc": 336345
+    },
+    {
+     "flag": 58,
+     "id": 61,
+     "pc": 336355
+    },
+    {
+     "flag": 61,
+     "id": 64,
+     "pc": 336365
+    },
+    {
+     "flag": 64,
+     "id": 67,
+     "pc": 336375
+    },
+    {
+     "flag": 67,
+     "id": 70,
+     "pc": 336385
+    },
+    {
+     "flag": 70,
+     "id": 73,
+     "pc": 336395
+    },
+    {
+     "flag": 73,
+     "id": 76,
+     "pc": 336405
+    },
+    {
+     "flag": 76,
+     "id": 82,
+     "pc": 336415
+    },
+    {
+     "flag": 82,
+     "id": 79,
+     "pc": 336425
+    },
+    {
+     "flag": 10,
+     "id": 52,
+     "pc": 336929
+    },
+    {
+     "flag": 52,
+     "id": 55,
+     "pc": 336938
+    },
+    {
+     "flag": 55,
+     "id": 58,
+     "pc": 336948
+    },
+    {
+     "flag": 58,
+     "id": 61,
+     "pc": 336958
+    },
+    {
+     "flag": 61,
+     "id": 64,
+     "pc": 336968
+    },
+    {
+     "flag": 64,
+     "id": 67,
+     "pc": 336978
+    },
+    {
+     "flag": 67,
+     "id": 70,
+     "pc": 336988
+    },
+    {
+     "flag": 70,
+     "id": 73,
+     "pc": 336998
+    },
+    {
+     "flag": 73,
+     "id": 76,
+     "pc": 337008
+    },
+    {
+     "flag": 76,
+     "id": 82,
+     "pc": 337018
+    },
+    {
+     "flag": 82,
+     "id": 79,
+     "pc": 337028
+    },
+    {
+     "flag": 1,
+     "id": 301,
+     "pc": 337532
+    },
+    {
+     "flag": 301,
+     "id": 305,
+     "pc": 337542
+    },
+    {
+     "flag": 2,
+     "id": 308,
+     "pc": 337590
+    },
+    {
+     "flag": 308,
+     "id": 312,
+     "pc": 337600
+    },
+    {
+     "flag": 3,
+     "id": 315,
+     "pc": 337648
+    },
+    {
+     "flag": 315,
+     "id": 319,
+     "pc": 337658
+    },
+    {
+     "flag": 4,
+     "id": 322,
+     "pc": 337706
+    },
+    {
+     "flag": 322,
+     "id": 326,
+     "pc": 337716
+    },
+    {
+     "flag": 5,
+     "id": 329,
+     "pc": 337764
+    },
+    {
+     "flag": 329,
+     "id": 333,
+     "pc": 337774
+    },
+    {
+     "flag": 6,
+     "id": 336,
+     "pc": 337822
+    },
+    {
+     "flag": 336,
+     "id": 340,
+     "pc": 337832
+    },
+    {
+     "flag": 255,
+     "id": 141,
+     "pc": 348537
+    },
+    {
+     "flag": 1,
+     "id": 144,
+     "pc": 348600
+    },
+    {
+     "flag": 2,
+     "id": 147,
+     "pc": 348663
+    },
+    {
+     "flag": 3,
+     "id": 150,
+     "pc": 348719
+    },
+    {
+     "flag": 4,
+     "id": 153,
+     "pc": 348795
+    },
+    {
+     "flag": 5,
+     "id": 156,
+     "pc": 348851
+    },
+    {
+     "flag": 6,
+     "id": 159,
+     "pc": 348907
+    },
+    {
+     "flag": 7,
+     "id": 162,
+     "pc": 348963
+    },
+    {
+     "flag": 160,
+     "id": 141,
+     "pc": 351901
+    },
+    {
+     "flag": 4,
+     "id": 144,
+     "pc": 352103
+    },
+    {
+     "flag": 6,
+     "id": 150,
+     "pc": 352641
+    },
+    {
+     "flag": 3,
+     "id": 153,
+     "pc": 352843
+    },
+    {
+     "flag": 3,
+     "id": 156,
+     "pc": 353074
+    },
+    {
+     "flag": 528,
+     "id": 159,
+     "pc": 353302
+    },
+    {
+     "flag": 0,
+     "id": 137,
+     "pc": 359037
+    },
+    {
+     "flag": 1,
+     "id": 95,
+     "pc": 359486
+    },
+    {
+     "flag": 1,
+     "id": 97,
+     "pc": 359511
+    },
+    {
+     "flag": 0,
+     "id": 1501,
+     "pc": 366494
+    },
+    {
+     "flag": 1,
+     "id": 1508,
+     "pc": 366519
+    },
+    {
+     "flag": 2,
+     "id": 1515,
+     "pc": 366544
+    },
+    {
+     "flag": 3,
+     "id": 1522,
+     "pc": 366606
+    },
+    {
+     "flag": 4,
+     "id": 1529,
+     "pc": 366631
+    },
+    {
+     "flag": 0,
+     "id": 1501,
+     "pc": 368420
+    },
+    {
+     "flag": 0,
+     "id": 1508,
+     "pc": 368442
+    },
+    {
+     "flag": 0,
+     "id": 1515,
+     "pc": 368464
+    },
+    {
+     "flag": 0,
+     "id": 1522,
+     "pc": 368486
+    },
+    {
+     "flag": 0,
+     "id": 1529,
+     "pc": 368508
+    },
+    {
+     "flag": 1,
+     "id": 71,
+     "pc": 372049
+    },
+    {
+     "flag": 0,
+     "id": 71,
+     "pc": 372232
+    },
+    {
+     "flag": 0,
+     "id": 64,
+     "pc": 375593
+    },
+    {
+     "flag": 4,
+     "id": 52,
+     "pc": 376626
+    },
+    {
+     "flag": 52,
+     "id": 55,
+     "pc": 376635
+    },
+    {
+     "flag": 55,
+     "id": 58,
+     "pc": 376645
+    },
+    {
+     "flag": 58,
+     "id": 61,
+     "pc": 376655
+    },
+    {
+     "flag": 61,
+     "id": 64,
+     "pc": 376665
+    },
+    {
+     "flag": 64,
+     "id": 67,
+     "pc": 376675
+    },
+    {
+     "flag": 67,
+     "id": 70,
+     "pc": 376685
+    },
+    {
+     "flag": 70,
+     "id": 73,
+     "pc": 376695
+    },
+    {
+     "flag": 73,
+     "id": 76,
+     "pc": 376705
+    },
+    {
+     "flag": 76,
+     "id": 82,
+     "pc": 376715
+    },
+    {
+     "flag": 82,
+     "id": 79,
+     "pc": 376725
+    },
+    {
+     "flag": 4,
+     "id": 1,
+     "pc": 424511
+    },
+    {
+     "flag": 1,
+     "id": 2516,
+     "pc": 430431
+    },
+    {
+     "flag": 1,
+     "id": 2517,
+     "pc": 430471
+    },
+    {
+     "flag": 2,
+     "id": 2518,
+     "pc": 430511
+    },
+    {
+     "flag": 3,
+     "id": 2519,
+     "pc": 430551
+    },
+    {
+     "flag": 4,
+     "id": 2520,
+     "pc": 430591
+    },
+    {
+     "flag": 5,
+     "id": 2521,
+     "pc": 430631
+    },
+    {
+     "flag": 2521,
+     "id": 2525,
+     "pc": 430651
+    },
+    {
+     "flag": 10,
+     "id": 2526,
+     "pc": 430676
+    },
+    {
+     "flag": 20,
+     "id": 2527,
+     "pc": 430701
+    },
+    {
+     "flag": 30,
+     "id": 2528,
+     "pc": 430726
+    },
+    {
+     "flag": 40,
+     "id": 2524,
+     "pc": 430751
+    },
+    {
+     "flag": 60,
+     "id": 2522,
+     "pc": 430776
+    },
+    {
+     "flag": 100,
+     "id": 2523,
+     "pc": 430801
+    },
+    {
+     "flag": 99999,
+     "id": 0,
+     "pc": 452083
+    },
+    {
+     "flag": 128,
+     "id": 0,
+     "pc": 465580
+    },
+    {
+     "flag": 4,
+     "id": 1,
+     "pc": 465622
+    },
+    {
+     "flag": 1,
+     "id": 2525,
+     "pc": 473588
+    },
+    {
+     "flag": 1,
+     "id": 2526,
+     "pc": 473613
+    },
+    {
+     "flag": 2,
+     "id": 2527,
+     "pc": 473638
+    },
+    {
+     "flag": 3,
+     "id": 2528,
+     "pc": 473663
+    },
+    {
+     "flag": 4,
+     "id": 2529,
+     "pc": 473688
+    },
+    {
+     "flag": 5,
+     "id": 2530,
+     "pc": 473713
+    },
+    {
+     "flag": 6,
+     "id": 2531,
+     "pc": 473738
+    },
+    {
+     "flag": 7,
+     "id": 2532,
+     "pc": 473763
+    },
+    {
+     "flag": 8,
+     "id": 2533,
+     "pc": 473788
+    },
+    {
+     "flag": 9,
+     "id": 2534,
+     "pc": 473813
+    },
+    {
+     "flag": 10,
+     "id": 2521,
+     "pc": 473838
+    },
+    {
+     "flag": 100,
+     "id": 2522,
+     "pc": 473863
+    },
+    {
+     "flag": 101,
+     "id": 2524,
+     "pc": 473888
+    },
+    {
+     "flag": 1,
+     "id": 0,
+     "pc": 476336
+    }
+   ]
+  }
+ },
+ "generated_by": "scripts/scan-script-input.py",
+ "note": "脚本的输入面：PrimHit 的图元号、InputGetState/Down 之后被 test 的位。正文对话循环（0x36000..0x3A000）只检查 fc_* 的 11 个图元，系统菜单 8 项（141..164）不在其中。",
+ "schema": 1
+}
