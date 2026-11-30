@@ -1721,7 +1721,25 @@ OP 轴心缩放时显示哪一块"（现在标题背景是静态中心裁剪 240
 - 诊断里"跳过 C+D 反而更好（4.50）""C/D 放大到 4000‰ 与不画打平（4.51）
   ""B 层 1000‰ 更好（5.76）"全部与"该层应更大、更静态"方向一致。
 
-修复方向（下一轮）：`IROSEKA_LAYERS` 的 `scale_from/scale_to` 改成
-`scale_x/scale_y` 两个静态值，`fvp_titlebg_layer_state()` 里缩放不插值、只对角度
-插值；然后重跑 `verify_title_bg_layers.py` 的 15 个分解数字并按新结果更新基线。
+修复方向（下一轮）：`IROSEKA_LAYERS` 的 `scale_from/scale_to` 改成 `scale_x/scale_y`
+静态值，`fvp_titlebg_layer_state()` 里缩放不插值、只对角度插值；然后重跑
+`verify_title_bg_layers.py` 的 15 个分解数字并按新结果更新基线。
 门禁 `tests/verify_title_bg_motion_static.py`（12 项）钉住脚本事实。
+
+**更正（第 52/54 轮）**：上面的"静态非等比"推断**被像素数据否定**——照它改实现后
+残差从 6.84 变成 28.43（全项恶化），已回退。第 54 轮把 exe 的补间结构解出来
+（`0x42D670`，`ret $0x20`）：
+
+| 参数 | 写入补间结构 |
+|---|---|
+| primId | +0x08 (u16) |
+| arg1…arg4 | +0x0a / +0x0c / +0x0e / +0x10（四个 u16） |
+| time | +0x18 (u32) |
+| mode | +0x04 (u8) |
+| flag | +0x05 (u8) |
+
+四个 u16 的分组是 **(sx0, sx1, sy0, sy1)**——X 轴起止、Y 轴起止。五彩四层恰好
+`sx0 == sy0`、`sx1 == sy1`（A (1300,900,1300,900)…），所以是**等比收缩动画**
+（1300→900 等），`titlebg.c` 旧的 `scale_from→scale_to`、`scale_y = scale_x`
+读法**与之一致**。因此 6.84 的残差不是参数误读，C/D 层的几何/时基仍是待查项。
+基线 `ref/exe-tween-struct.json`，门禁 `tests/verify_motion_s2_args.py`（20 项）。

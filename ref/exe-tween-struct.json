@@ -1,0 +1,26 @@
+{
+ "schema": 1,
+ "source": "iroseka_HD.exe 0x42D670（补间创建函数，ret $0x20）+ 0x43AF99..0x43B08E（MotionMoveS2 handler）",
+ "claim": "MotionMoveS2 的 8 个 push 实参按顺序落到补间结构：primId→+0x08(u16)、arg1→+0x0a、arg2→+0x0c、arg3→+0x0e、arg4→+0x10、time→+0x18(u32)、mode→+0x04(u8)、flag→+0x05(u8)",
+ "push_order": ["flag", "mode", "time", "arg4", "arg3", "arg2", "arg1", "primId"],
+ "field_map": {
+  "prim": "+0x08 (u16)",
+  "arg1": "+0x0a (u16)",
+  "arg2": "+0x0c (u16)",
+  "arg3": "+0x0e (u16)",
+  "arg4": "+0x10 (u16)",
+  "time": "+0x18 (u32)",
+  "mode": "+0x04 (u8)",
+  "flag": "+0x05 (u8)"
+ },
+ "grouping": "(sx0, sx1, sy0, sy1)：X 轴的起止与 Y 轴的起止（不是 sx/sy/sx/sy 的静态对）",
+ "evidence": [
+  "0x42D670 用 ret $0x20（8 参数）；0x42d671 mov 0x8(%esp),%esi 后 0x42d6e6 mov %si,0x8(%eax) —— 第一个参数写 +0x08",
+  "0x42d6bc mov 0xc(%esp),%dx → 0x42d6cc mov %dx,0xa(%eax)；0x10→0xc、0x14→0xe、0x18→0x10（四个 u16 依次写入）",
+  "0x42d6e2 mov 0x1c(%esp),%edx → 0x42d6f5 mov %edx,0x18(%eax)（time）",
+  "0x42d6a8 cmpb $0x0,0x24(%esp) → setne %cl → 0x5(%eax)（flag）；0x42d6b1 mov 0x20(%esp),%cl → 0x4(%eax)（mode）",
+  "0x43B068..0x43B07D 的 push 顺序（flag, mode, time, edx, ebx, esi, ebp, edx2）决定栈序",
+  "像素（第 52 轮）：把四元组当静态非等比 → 残差 6.84→28.43（否定）；按等比 from→to（a1→a2）读 → 6.84（接受）"
+ ],
+ "note": "五彩四层恰好 a1==a3、a2==a4（A (1300,900,1300,900)…），所以按 (sx0,sx1,sy0,sy1) 分组时 X/Y 的起止相同 → 等比收缩动画；titlebg.c 旧的 scale_y=scale_x 实现与该分组一致。"
+}

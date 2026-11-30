@@ -1183,6 +1183,16 @@ def build_steps(args):
                            'a stale window binary -- rounds 51/52 both measured stale results. '
                            'The new everything target = all + win32 + play'))
 
+    # 6.49696k MotionMoveS2 四元组 = (sx0,sx1,sy0,sy1)，四层等比收缩
+    vma = os.path.join(HERE, 'verify_motion_s2_args.py')
+    steps.append(Step('verify_motion_s2_args.py', [PY, '-X', 'utf8', vma], 120,
+                      skip_reason=None,
+                      note='ref/exe-tween-struct.json pins how 0x42D670 stores the eight '
+                           'MotionMoveS2 arguments (prim->+0x08, arg1..arg4->+0x0a/+0x0c/+0x0e/'
+                           '+0x10, time->+0x18, mode->+0x04, flag->+0x05); the four u16 are '
+                           '(sx0,sx1,sy0,sy1), so iroseka\'s four layers are uniform shrink '
+                           'animations (1300->900 etc.) and titlebg.c\'s from->to reading stands'))
+
     # 6.49697 ② 的验收：FVPS v3 场景回放 == 实时帧（逐像素；缺数据时 SKIP）
     vsr = os.path.join(HERE, 'verify_scene_replay.py')
     steps.append(Step('verify_scene_replay.py', [PY, '-X', 'utf8', vsr], 900,
