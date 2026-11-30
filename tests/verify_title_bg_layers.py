@@ -64,6 +64,14 @@ CASES = [
     ('end-state', {'FVP_TITLE_BG_OVERRIDE':
                    'B:scale=800:angle=0;C:scale=800:angle=0;D:scale=800:angle=0'},
      9.15),
+    # 第 32 轮加的四组：证明 C/D 的问题不是"强度/平移/缩放可达"
+    ('C-alpha-25', {'FVP_TITLE_BG_OVERRIDE': 'C:alpha=25'}, 6.04),
+    ('C-shift', {'FVP_TITLE_BG_OVERRIDE': 'C:dx=-60:dy=-60'}, 6.82),
+    ('CD-scale-2500', {'FVP_TITLE_BG_OVERRIDE':
+                       'C:scale=2500:angle=0;D:scale=2500:angle=0'}, 5.27),
+    ('CD-scale-4000', {'FVP_TITLE_BG_OVERRIDE':
+                       'C:scale=4000:angle=0;D:scale=4000:angle=0'}, 4.51),
+    ('B-scale-1000', {'FVP_TITLE_BG_OVERRIDE': 'B:scale=1000'}, 5.76),
 ]
 
 fails = []
@@ -155,6 +163,30 @@ def main():
         check(got['end-state'] > got['baseline'] + 1.0,
               '直接取终态更差（%.2f > %.2f + 1）⇒ 25000 ms 的时长是对的'
               % (got['end-state'], got['baseline']))
+    # 第 32 轮的四条：C/D 的问题"不是强度、不是平移、缩放也救不回来"。
+    if 'C-alpha-25' in got and 'skip-C' in got and 'baseline' in got:
+        # 强度确实有影响（6.84 → 6.04），但**任何正强度都不如不画**（6.04 > 5.96）：
+        # 所以 C 的"正确画法"不是"淡一点"，而是位置/变换本身不对。
+        check(got['C-alpha-25'] < got['baseline'] - 0.5 and
+              got['C-alpha-25'] > got['skip-C'] + 0.03,
+              'C 降到 alpha 25 有改善（%.2f < %.2f）但**仍不如不画**'
+              '（%.2f > %.2f）⇒ 不是"太浓"，而是内容不在对的位置'
+              % (got['C-alpha-25'], got['baseline'],
+                 got['C-alpha-25'], got['skip-C']))
+    if 'baseline' in got and 'C-shift' in got:
+        check(abs(got['C-shift'] - got['baseline']) < 0.15,
+              'C 整体平移 (−60,−60) 几乎没变化（%.2f vs %.2f）⇒ 不是平移'
+              % (got['C-shift'], got['baseline']))
+    if 'skip-CD' in got and 'CD-scale-4000' in got:
+        check(abs(got['CD-scale-4000'] - got['skip-CD']) < 0.10,
+              'C/D 放大到 4000‰ 与"不画"打平（%.2f vs %.2f）'
+              '⇒ 内容被推出屏幕，不是"放大到正确位置"'
+              % (got['CD-scale-4000'], got['skip-CD']))
+    if 'baseline' in got and 'B-scale-1000' in got:
+        check(got['B-scale-1000'] < got['baseline'] - 1.0,
+              'B 用 1000‰（不缩放）反而更好（%.2f < %.2f − 1）'
+              '⇒ 相位 14200 ms 对叠加层来说"太晚"：A 与 B/C/D 的时基不同'
+              % (got['B-scale-1000'], got['baseline']))
 
     if fails:
         print('\nFAIL: %d 项不满足' % len(fails))

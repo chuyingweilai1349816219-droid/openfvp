@@ -2520,7 +2520,7 @@ static int title_bg_skip_layer(const char *name)
 }
 
 static void title_bg_patch_layer(const char *name, FvpTitleBgLayerState *lst,
-                                 int *op_x, int *op_y)
+                                 int *op_x, int *op_y, int *alpha)
 {
     const char *spec = getenv("FVP_TITLE_BG_OVERRIDE");
     const char *p;
@@ -2557,6 +2557,12 @@ static void title_bg_patch_layer(const char *name, FvpTitleBgLayerState *lst,
             *op_x = atoi(p + 4);
         } else if (strncmp(p, "opy=", 4) == 0) {
             *op_y = atoi(p + 4);
+        } else if (strncmp(p, "alpha=", 6) == 0) {
+            *alpha = atoi(p + 6);
+        } else if (strncmp(p, "dx=", 3) == 0) {
+            *op_x += atoi(p + 3); /* 内容整体平移：等价于把 OP 反向挪 */
+        } else if (strncmp(p, "dy=", 3) == 0) {
+            *op_y += atoi(p + 3);
         }
         while (*p != '\0' && *p != ':' && *p != ',') {
             p++;
@@ -2602,6 +2608,7 @@ static int title_draw_bg(Gfx *gfx, const FvpTitleProfile *prof)
                 GfxAffineLayer *L;
                 int op_x;
                 int op_y;
+                int layer_alpha;
 
                 if (def == NULL ||
                     !fvp_titlebg_layer_state(title_bg_game, li, elapsed,
@@ -2613,7 +2620,9 @@ static int title_draw_bg(Gfx *gfx, const FvpTitleProfile *prof)
                 }
                 op_x = def->op_x;
                 op_y = def->op_y;
-                title_bg_patch_layer(def->name, &lst, &op_x, &op_y);
+                layer_alpha = 255;
+                title_bg_patch_layer(def->name, &lst, &op_x, &op_y,
+                                     &layer_alpha);
                 L = &layers[cnt++];
                 memset(L, 0, sizeof *L);
                 L->slot = (def->slot_tag == 0)
@@ -2642,7 +2651,7 @@ static int title_draw_bg(Gfx *gfx, const FvpTitleProfile *prof)
                 L->scale_x1000 = lst.scale_x1000;
                 L->scale_y1000 = lst.scale_y1000;
                 L->angle_units = lst.angle_units;
-                L->alpha = 255;
+                L->alpha = layer_alpha;
             }
             if (cnt > 0 &&
                 gfx_draw_affine_layers(gfx, layers, cnt, title_bg_div)) {
