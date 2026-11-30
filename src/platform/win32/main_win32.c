@@ -1047,7 +1047,7 @@ static int parse_args(int argc, wchar_t **argv, Options *o)
             o->auto_click_ms = ms < 50 ? 50 : (ms > 60000 ? 60000 : ms);
         } else if (wcscmp(a, L"--key-mask") == 0 && i + 1 < argc) {
             wchar_t *end = NULL;
-            long v = wcstol(argv[++i], &end, 0);
+            unsigned long v = wcstoul(argv[++i], &end, 0);
 
             o->key_mask = (int)v;
         } else if (wcscmp(a, L"--dump-prims") == 0) {
