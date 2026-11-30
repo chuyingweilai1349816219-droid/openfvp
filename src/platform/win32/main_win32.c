@@ -2581,6 +2581,13 @@ static void title_draw_overlays(Gfx *gfx, const FvpTitleProfile *prof)
     if (title_ovl_loaded <= 0 || prof == NULL) {
         return;
     }
+    if (getenv("FVP_DBG_TITLE") != NULL) {
+        fprintf(stderr, "title-dbg: overlay draw order:");
+        for (li = 0; li < prof->bg_overlay_count; ++li) {
+            fprintf(stderr, " %s", prof->bg_overlay[li]);
+        }
+        fprintf(stderr, "\n");
+    }
     for (li = 0; li < prof->bg_overlay_count && li < 4; ++li) {
         int ox = 0;
         int oy = 0;
@@ -2627,7 +2634,69 @@ static void title_draw_overlay(Gfx *gfx, const FvpTitleMenu *m,
          * 整组画完；这时**必须跳过静态叠加层**，否则叠加层会被画两遍：用户实测
          * 的「风车后面多出一道黑色柱状剪影」就是静态那份 B 没动、叠在动的那份
          * 后面。静态路径（动画关）行为完全不变。 */
-        if (!bg_on_top) {
+        /* 诊断：FVP_TITLE_BG_ORDER="D,C,B,A" 时按给定顺序画四层（A=底图，
+         * B/C/D=叠加层），只用于比较"脚本 z 顺序"与默认顺序的像素差；
+         * 不设该环境变量时行为与之前完全一致。 */
+        if (getenv("FVP_TITLE_BG_ORDER") != NULL && prof != NULL) {
+            const char *ord = getenv("FVP_TITLE_BG_ORDER");
+            int k;
+
+            for (k = 0; ord[k] != '\0'; ++k) {
+                int slot = -1;
+
+                switch (ord[k]) {
+                case 'A':
+                case 'a':
+                    slot = TITLE_BG_SLOT;
+                    break;
+                case 'B':
+                case 'b':
+                    slot = TITLE_OVL_SLOT;       /* title_bg1_B 装进 0xFF3 */
+                    break;
+                case 'C':
+                case 'c':
+                    slot = TITLE_OVL_SLOT + 1;   /* title_bg1_C → 0xFF4 */
+                    break;
+                case 'D':
+                case 'd':
+                    slot = TITLE_OVL_SLOT + 2;   /* title_bg1_D → 0xFF5 */
+                    break;
+                case ',':
+                case ' ':
+                    continue;
+                default:
+                    continue;
+                }
+                if (slot == TITLE_BG_SLOT) {
+                    int bsw = 0;
+                    int bsh = 0;
+
+                    if (gfx_image_size(gfx, slot, &bsw, &bsh) &&
+                        (bsw != prof->client_w || bsh != prof->client_h)) {
+                        (void)gfx_draw_image_cropped(gfx, slot, 0, 0,
+                                                      prof->bg_src_x,
+                                                      prof->bg_src_y,
+                                                      prof->client_w,
+                                                      prof->client_h);
+                    } else {
+                        (void)gfx_draw_image_at(gfx, slot, 0, 0);
+                    }
+                } else {
+                    int ox = 0;
+                    int oy = 0;
+                    int bsw = 0;
+                    int bsh = 0;
+
+                    (void)gfx_image_offset(gfx, slot, &ox, &oy);
+                    (void)gfx_image_size(gfx, slot, &bsw, &bsh);
+                    if (bsw > 0) {
+                        (void)gfx_draw_image_at(gfx, slot,
+                                                ox - prof->bg_src_x,
+                                                oy - prof->bg_src_y);
+                    }
+                }
+            }
+        } else if (!bg_on_top) {
             if (!title_draw_bg(gfx, prof)) {
                 title_draw_overlays(gfx, prof);
             }

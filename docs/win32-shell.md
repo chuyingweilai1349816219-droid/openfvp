@@ -241,7 +241,10 @@ defaults)`，不阻塞启动；文件损坏时打 `save: ... is not a valid save
    排查**标题菜单贴图**时设 `FVP_DBG_TITLE=1`：stderr 会多出一行
    `title-dbg: game=… items_with_asset=… align=…`，配合日志里的
    `title: 5/5 menu textures loaded` / `title: no usable texture, falling back to
-   text` 就能分清"profile 选错"和"素材没装上"。
+   text` 就能分清"profile 选错"和"素材没装上"；还会打印
+   `title-dbg: overlay draw order: …`（标题背景四层的实际绘制顺序）。
+   再设 `FVP_TITLE_BG_ORDER="A,C,D,B"` 可以按指定顺序画这四层（A=底图，
+   B/C/D=叠加层），用于比较不同叠放顺序的像素差 —— 不设时行为完全不变。
 3. **滚轮已接**：壳把累加量交给 VM，`InputGetWheel`（36）取走并清零（`tests/test_wheel.c` 有 8 项用例）；缺的是「原版引擎取走时机的对照验证」，需要脚本真的调用它。
    同理键盘只有 Enter/空格（= 左键）有语义，其它键不转发。
 4. **音频目前是静音的**：waveOut 通路、缓冲循环、`snd_mix` 都验证过在跑
