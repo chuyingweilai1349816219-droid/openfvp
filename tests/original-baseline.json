@@ -1,50 +1,95 @@
 {
-  "_comment": [
-    "与原版实拍帧的回归基线（docs/original-verification.md §7）。",
-    "frame/offset 指向 out/ 下的本地位图（不入库）；数值是本文件冻结的实测值，",
-    "门禁允许 mean_abs 有 +1.5 的余量，超过即判回归。",
-    "assert=false 的用例只打印数值（帧的来源是推断的），不做断言。"
-  ],
-  "cases": [
-    {
-      "name": "iroseka-title",
-      "game": "iroseka",
-      "frame": "out/orig-title/orig-title-005.png",
-      "offset": [
-        3,
-        29
-      ],
-      "args": [
-        "--title-menu",
-        "--title-font",
-        "bin/gfx-font-61.bin"
-      ],
-      "assert": true,
-      "baseline": {
-        "mean_abs": 13.11,
-        "tol": 1.5
-      },
-      "note": "2026-11-25 更新：iroseka 菜单改贴图 + hover 变体 + 补上版权行素材（此前贴图模式下版权行被过早 return 跳过）→ 13.13 → 13.11"
-    },
-    {
-      "name": "hoshimemo-title",
-      "game": "hoshimemo",
-      "frame": "out/orig-hoshi2/frame-001.png",
-      "offset": [
-        3,
-        29
-      ],
-      "args": [
-        "--title-menu",
-        "--title-font",
-        "bin/gfx-font-61.bin"
-      ],
-      "assert": false,
-      "baseline": {
-        "mean_abs": 36.01,
-        "tol": 2.0
-      },
-      "note": "帧的归属是推断的（orig-hoshi2 未在笔记里逐帧标注），只记录不断言"
-    }
-  ]
+ "_comment": [
+  "与原版实拍帧的回归基线（docs/original-verification.md §7）。",
+  "frame/offset 指向 out/ 下的本地位图（不入库）；数值是本文件冻结的实测值，",
+  "门禁允许 mean_abs 有 +1.5 的余量，超过即判回归。",
+  "assert=false 的用例只打印数值（帧的来源是推断的），不做断言。"
+ ],
+ "cases": [
+  {
+   "name": "iroseka-title",
+   "game": "iroseka",
+   "frame": "out/orig-title/orig-title-005.png",
+   "offset": [
+    3,
+    26
+   ],
+   "args": [
+    "--title-menu",
+    "--title-font",
+    "bin/gfx-font-61.bin"
+   ],
+   "assert": true,
+   "baseline": {
+    "mean_abs": 9.98,
+    "tol": 1.5,
+    "ui_mean_abs": 5.82
+   },
+   "note": "2026-11-30 校正：抓帧 1926x1109 = 左3+1920+右3 宽、上26+1080+下3 高，真正的客户区原点是 (3,26)。旧值 (3,29) 把整帧向下切了 3 px，mean_abs 13.11 -> 9.98。背景带 25 s 动画，抓帧相位不同残差会变（实测 t≈12 s 时 8.55、静态 9.98），所以另外断言 \"UI 区域\"（菜单 5 项 / logo / 版权行）<= ui_mean_abs + tol。",
+   "ui_regions": {
+    "menu_new_game": [
+     1445,
+     495,
+     340,
+     80
+    ],
+    "menu_continue": [
+     1495,
+     595,
+     290,
+     80
+    ],
+    "menu_album": [
+     1560,
+     695,
+     225,
+     80
+    ],
+    "menu_option": [
+     1560,
+     795,
+     225,
+     90
+    ],
+    "menu_exit": [
+     1645,
+     895,
+     140,
+     80
+    ],
+    "logo": [
+     701,
+     149,
+     1150,
+     283
+    ],
+    "copyright": [
+     1189,
+     1043,
+     590,
+     37
+    ]
+   }
+  },
+  {
+   "name": "hoshimemo-title",
+   "game": "hoshimemo",
+   "frame": "out/orig-hoshi2/frame-001.png",
+   "offset": [
+    3,
+    29
+   ],
+   "args": [
+    "--title-menu",
+    "--title-font",
+    "bin/gfx-font-61.bin"
+   ],
+   "assert": false,
+   "baseline": {
+    "mean_abs": 36.01,
+    "tol": 2.0
+   },
+   "note": "帧的归属是推断的（orig-hoshi2 未在笔记里逐帧标注），只记录不断言"
+  }
+ ]
 }

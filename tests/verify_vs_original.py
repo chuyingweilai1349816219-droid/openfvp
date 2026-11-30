@@ -92,6 +92,30 @@ def mean_abs_diff(a, b):
     return total / float(n) if n else 0.0
 
 
+def mean_abs_diff_rects(a, b, rects):
+    """只在给定矩形（UI 元素）里算 mean abs。
+
+    为什么单独一个指标：标题背景带 25 s 的动画（脚本建标题场景时就排好），
+    抓帧相位与我们的取样时刻不同时，背景几何天然对不齐（实测同一帧
+    静态 9.98 / 动画 t≈12 s 8.55 / t=0 27.5），全图 mean abs 会被背景相位主导。
+    菜单/logo/版权行是**静态元素**，它们的误差才反映真实的渲染差异。
+    """
+    total = 0
+    n = 0
+    for name, rect in rects.items():
+        x, y, w, h = rect
+        for yy in range(max(0, y), min(1080, y + h)):
+            ra = a[yy]
+            rb = b[yy]
+            for xx in range(max(0, x), min(1920, x + w)):
+                pa = ra[xx]
+                pb = rb[xx]
+                total += (abs(pa[0] - pb[0]) + abs(pa[1] - pb[1]) +
+                          abs(pa[2] - pb[2]))
+                n += 3
+    return total / float(n) if n else 0.0
+
+
 def main():
     try:
         from PIL import Image  # noqa: F401
@@ -146,6 +170,21 @@ def main():
             print('  info  %s: mean abs diff %.2f (baseline %.2f, 不断言%s)'
                   % (name, mean_abs, base,
                      '：' + case['note'] if case.get('note') else ''))
+        # UI 区域指标（只有给了 ui_regions + ui_mean_abs 的用例才算）
+        ui_base = case['baseline'].get('ui_mean_abs')
+        ui_rects = case.get('ui_regions') or {}
+        if ui_base is not None and ui_rects:
+            ui = mean_abs_diff_rects(ours, theirs, ui_rects)
+            if case.get('assert', True):
+                ok = ui <= ui_base + tol
+                print(('  ok    ' if ok else '  FAIL  ') +
+                      '%s: UI 区域 mean abs %.2f (baseline %.2f + %.1f)'
+                      % (name, ui, ui_base, tol))
+                if not ok:
+                    fails.append(name + '-ui')
+            else:
+                print('  info  %s: UI 区域 mean abs %.2f (baseline %.2f)'
+                      % (name, ui, ui_base))
     if ran == 0:
         print('verify_vs_original: SKIP (没有可用的原版帧语料，见 '
               'docs/original-verification.md §7)')
