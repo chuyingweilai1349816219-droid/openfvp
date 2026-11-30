@@ -1139,6 +1139,14 @@ def build_steps(args):
                            'times in 16 s: the menu entry is a state-machine product, not a '
                            'single key (see docs/ingame-menu.md)'))
 
+    # 6.49696f 系统菜单打开链：点 fc_system_1（图元 73）→ g150 就绪，但 g114/g116 挡住
+    vsm = os.path.join(HERE, 'verify_system_menu_probe.py')
+    steps.append(Step('verify_system_menu_probe.py', [PY, '-X', 'utf8', vsm], 240,
+                      skip_reason=None,
+                      note='the system menu opens by clicking prim 73 (fc_system_1) at '
+                           '(1805,1030), not by ESC: FVP_DBG_MENU shows g150=true but '
+                           'g114/g116=true still block it, so 0x54C68 stays uncalled'))
+
     # 6.49697 ② 的验收：FVPS v3 场景回放 == 实时帧（逐像素；缺数据时 SKIP）
     vsr = os.path.join(HERE, 'verify_scene_replay.py')
     steps.append(Step('verify_scene_replay.py', [PY, '-X', 'utf8', vsr], 900,

@@ -2599,6 +2599,31 @@ void fvp_syscall(FvpVM *vm, FvpThread *t, uint16_t cid)
                 vm->prim_hit_calls += 1u;
                 if (hit) {
                     vm->prim_hit_hits += 1u;
+                    /* 诊断（FVP_DBG_MENU=1）：脚本打开系统菜单前会
+                     * `PrimHit(73)`（fc_system_1 按钮）再过一串 global 条件
+                     * （0x3BFF5..0x3C01F）。命中时把这些 global 打出来，
+                     * 就能看出是哪一条把菜单挡掉了。 */
+                    if (id == 73 && getenv("FVP_DBG_MENU") != NULL) {
+                        static const int gids[] = {131, 1566, 124, 150, 24,
+                                                   114, 116, 158, 55, 152,
+                                                   121, 126, 83};
+                        size_t gi;
+
+                        fprintf(stderr, "[menu-dbg] hit73");
+                        for (gi = 0; gi < sizeof(gids) / sizeof(gids[0]);
+                             ++gi) {
+                            const FvpValue *v = &vm->globals[gids[gi]];
+
+                            /* type: 0=null/false, 1=true, 2=int, 3=float… */
+                            fprintf(stderr, " g%d=t%u/%lld", gids[gi],
+                                    (unsigned)v->type,
+                                    (long long)((v->type ==
+                                                 (uint8_t)FVP_INT)
+                                                    ? v->i
+                                                    : 0));
+                        }
+                        fprintf(stderr, "\n");
+                    }
                 }
                 t->temp = fvp_make_int(hit ? 1 : 0);
             }

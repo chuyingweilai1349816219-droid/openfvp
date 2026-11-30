@@ -4,6 +4,66 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-01（一百八十九续）：系统菜单原来是**点图元 73**打开的——打开链只剩最后一道门
+
+### 1. 不是 ESC/右键，是点 `fc_system_1`
+
+脚本 `0x3BFEC..0x3C052`：
+
+```
+PrimHit(73, true)
+  && global[131] != true && global[1566] == 0 && global[124] != true
+  && global[150] == true  && global[24]  != true
+  && global[114] != true  && global[116] != true
+  && (InputGetState bit0 || InputGetDown bit0)
+=> global[121] = 8          # 进入系统菜单 UI 场景
+=> 0x3D17D（global[121]==8 的 UI 分派）-> 0x54C68（菜单主函数）-> 0x54520（装 8 项 sys_*）
+```
+
+图元 73 的图头 `(1785,1010,40,40)`（`fc_system_1`），中心 `(1805,1030)`。
+
+### 2. 实测：命中、就绪、但被两个忙标志挡住
+
+新增诊断 `FVP_DBG_MENU=1`（`src/syscall.c` 的 `PrimHit` 命中分支）：命中图元 73
+时打印 13 个相关 global 的**类型/值**（类型表 `0=int / 3=null / 4=true`）。
+
+点击 (1805,1030) 后：
+
+| 观察 | 值 |
+|---|---|
+| `PrimHit(73)` | 命中 **4 次**（`img=(1785,1010,40,40)`） |
+| `g131` / `g1566` / `g124` / `g24` | `0` / `0` / `null` / `0` —— 都满足 |
+| `g150` | **`true`** —— "允许输入"已就绪 |
+| `g114` / `g116` | **`true` / `true`** —— 卡住 |
+| `0x54C68`（菜单主函数） | **0 次** |
+
+所以打开链只剩最后一道门：`g114`/`g116` 这两个"对话显示中"的忙标志在文本
+显示期间一直是 true。写入点：`g114` 13 处、`g116` 9 处
+（`0x363E8/0x3665C/0x36859…`、`0x3A53F/0x3A6D0/0x3AD15…`）。
+
+### 3. 门禁
+
+| 门禁 | 结果 |
+|---|---|
+| `tests/verify_system_menu_probe.py`（新增，9 项） | **PASS**（点击坐标、命中 4 次、`g150=t4`、`g114/g116=t4`、`0x54C68` 0 次） |
+| `tests/run_all.py --fast` | **PASS**：135 步，**135 passed / 0 failed / 0 skipped**（1053.7 s） |
+| `tests/compare.py --run` | **PASS**（冻结基线仍是字节前缀，sha `7f9837ff…`） |
+| `tests/verify_gfx.ps1 -SkipDump` | **PASS**（289 px / PSNR 49.95 dB / SSIM 0.99971，与冻结基线一致） |
+| `scripts/check-docs.py` | **PASS**（0 missing path，35 份文档通知齐全） |
+
+### 4. 诚实负面
+
+- **菜单仍然打不开**：本轮把"从哪打开、卡在哪一条"定位到了单个 global 对，
+  但没解决 `g114/g116` 的清除时机。
+- `FVP_DBG_MENU` 是诊断开关（只在 `PrimHit(73)` 命中时打印），默认关。
+- exe 反汇编产物 `out/iroseka-dis.txt`（3.6 MB）只是本机诊断中间物，不入库。
+- 推送仍未完成（GitHub 连接被重置，已连续多轮），本地 `main == 712acee` + 本轮
+  提交待推。
+- 第一次跑套件时 `compare.py --run` 红了（exit 2 = 拒绝比对一个"过期"的 fvm）：
+  本轮改了 `src/syscall.c` 却只 `make win32`，没重建 `bin/fvm.exe`。`make all`
+  之后 compare 单独 PASS，重跑套件 135/135。**改任何共享源（syscall/vm/gfx）后
+  要先 `make all` 再跑套件**——这是第 4 次踩同类坑（27/40/42/47 轮）。
+
 ## [未发布] — 2026-12-01（一百八十八续）：满键掩码也打不开系统菜单——键位不是瓶颈，入口在状态网里
 
 ### 1. 实验：把 `InputGetState` 固定成"所有键都按下"
