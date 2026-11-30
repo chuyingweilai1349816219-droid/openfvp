@@ -1104,6 +1104,15 @@ def build_steps(args):
                            'the story (>=4 text lines, 0 "]"), and the 13 s frame has left '
                            'the white peak'))
 
+    # 6.49696b New Game 只消费一次标题（2026-11-30 用户报告的"点了 New Game 又
+    # 冒出标题菜单"）：开场期间点击不能启动 VM，之后点一次只进正文一次
+    vto = os.path.join(HERE, 'verify_title_once.py')
+    steps.append(Step('verify_title_once.py', [PY, '-X', 'utf8', vto], 300,
+                      skip_reason=None,
+                      note='clicking during the --opening logo must not start the VM, and one '
+                           'click after the opening must start it exactly once: the title menu '
+                           'cannot float back on top of the story (the 2026-11-30 report)'))
+
     # 6.49697 ② 的验收：FVPS v3 场景回放 == 实时帧（逐像素；缺数据时 SKIP）
     vsr = os.path.join(HERE, 'verify_scene_replay.py')
     steps.append(Step('verify_scene_replay.py', [PY, '-X', 'utf8', vsr], 900,

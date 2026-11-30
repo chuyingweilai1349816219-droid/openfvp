@@ -538,7 +538,7 @@ static const wchar_t *usage_text(void)
            L"  --title-bg-static   强制关掉标题背景动画（诊断/逐帧对比用）\n"
            L"  --title-bg-div N    背景动画的内部分辨率除数（1 默认 = 全分辨率最清晰，2/4/8 更快）\n"
            L"  --auto-click MS     每 MS 毫秒注入一次合成点击（配 --no-input 可确定性推进对话）\n"
-           L"  --skip-to-story MS  前 MS 毫秒照常播厂商 logo/标题淡入，之后跳过补丁脚本自己的文字菜单直接进正文（默认 9000）\n"
+           L"  --skip-to-story MS  前 MS 毫秒照常播；之后若还没有正文就注入点击加速脚本开场（默认 9000，仅调试用）\n"
            L"  --dump-text-prims   每 500 ms 把文本图元 id/层号/位置/父链绝对位置写进日志\n"
            L"  --load-restart      Load(slot) 时读槽文件 + 复位场景 + 重启脚本（保留 globals/flags）\n"
            L"  --scene FILE       显示一帧已导出的渲染状态（work/scene_to_bin.py 产物；人眼验收）\n"
@@ -3592,6 +3592,7 @@ int WINAPI WinMain(HINSTANCE inst, HINSTANCE prev, LPSTR cmdline, int show)
     int title_fade_active = 0;  /* New Game 后的白场过渡中 */
     double title_fade_elapsed = 0.0;
     int title_fade_started_vm = 0;
+    int title_done = 0;         /* 标题菜单的 New Game 已被消费：不再浮回来 */
     char save_preview_name[64];
     double opening_ms = 0.0;
     double title_shown_at = 0.0;
@@ -4513,7 +4514,11 @@ int WINAPI WinMain(HINSTANCE inst, HINSTANCE prev, LPSTR cmdline, int show)
                 click_edges = 0;
             }
         }
-        if (title_active && !save_list_active) {
+        /* 开场序列（--opening）期间标题菜单只是"画背景"用的：logo/白场还
+         * 在播，屏幕上没有菜单，此时点击不能算数。以前这里没有 !opening_active，
+         * 用户在厂商 logo 期间随手点一下 New Game，白场过渡就把脚本启动了，
+         * 随后开场结束又把标题菜单浮回正文上——就是"点 New Game 后标题又冒出来"。*/
+        if (title_active && !save_list_active && !opening_active) {
             int pick = -1;
 
             if (in->nav & FVP_NAV_DOWN) {
@@ -4572,6 +4577,12 @@ int WINAPI WinMain(HINSTANCE inst, HINSTANCE prev, LPSTR cmdline, int show)
             if (pick >= 0) {
                 title_picked = pick;
                 title_active = 0;
+                /* Continue 只是打开读档列表，标题还归外壳；其余选择
+                 * （New Game / Exit）都表示"标题用完了"，之后任何路径都
+                 * 不允许再把标题菜单浮回来。 */
+                if (pick != FVP_TITLE_CONTINUE) {
+                    title_done = 1;
+                }
                 fvp_logf("title: picked %s (item %d at %d ms)",
                          fvp_title_label(pick), pick,
                          (int)((now - title_shown_at) * 1000.0));
@@ -5098,13 +5109,17 @@ int WINAPI WinMain(HINSTANCE inst, HINSTANCE prev, LPSTR cmdline, int show)
                 }
             }
             if (fvp_openseq_done(&opening)) {
+                int may_reopen = opts.title_menu && !title_done &&
+                                 !title_fade_active && !title_fade_started_vm &&
+                                 vm.steps == 0;
+
                 opening_active = 0;
-                title_active = opts.title_menu ? 1 : 0;
+                title_active = may_reopen ? 1 : 0;
                 title_shown_at = now;
                 fvp_logf("opening: finished in %.0f ms (%d layers) -> "
                          "title menu %s",
                          opening_ms, opening_layers_loaded,
-                         title_active ? "on" : "off (script)");
+                         title_active ? "on" : "off (story already started)");
             }
         }
         /* ---- New Game 的白场过渡 ---- */
@@ -5354,13 +5369,13 @@ int WINAPI WinMain(HINSTANCE inst, HINSTANCE prev, LPSTR cmdline, int show)
                 shot_next_ms = (now - t_start) * 1000.0 + opts.shot_every_ms;
             }
         }
-            /* --skip-to-story：脚本自己的开场/标题这段**不上屏**（画面停在
-             * 上一帧/空白），等第一条正文出现再正常显示。 */
-            if (!(opts.skip_to_story > 0 && vm.steps > 0 && vm.ntext == 0 &&
-                  (now - skip_to_story_t0) * 1000.0 >=
-                      (double)opts.skip_to_story)) {
-                fvp_win32_present(&win, canvas, cw, ch);
-            }
+            /* 画面始终上屏。`--skip-to-story` 曾经在这里把"VM 已启动但
+             * 还没有正文"的整段藏起来（当时的诊断是"脚本自己会再画一屏
+             * 文字标题菜单"）——但那个诊断是错的：那一屏是**外壳**的标题，
+             * 脚本从 pc=0x22f48 起直接进开场动画。藏起来只会让玩家看到几秒
+             * 静止画面，所以这里不再抑制上屏，skip 只保留"注入点击加速开场"。
+             */
+            fvp_win32_present(&win, canvas, cw, ch);
             present_ms = (now_sec() - p0) * 1000.0;
         }
         /* 动画补间：默认关闭时只走时间轴，不改图元字段。 */

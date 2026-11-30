@@ -4,6 +4,90 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-11-30（一百八十四续）：点 New Game 后又冒出标题菜单——两处时序 bug，外加对上一轮诊断的更正
+
+### 1. 用户实测（附截图）：点 New Game 之后不是正文，而是又跳出标题菜单
+
+截图里是一屏带振假名的 `New Game / Continue / Album / Option / Exit`。
+**上一轮我把这一屏判成"补丁脚本自己用文字画的标题"，这是错的**（更正见 §2）。
+实测日志直接给出证据（`out/rep-skip.log`）：
+
+| 时刻 | 日志 |
+|---|---|
+| 0.168 s | `title: picked New Game`（`--title-hover 0` + auto-click 首帧） |
+| 0.597 s | `vm: started at pc=0x22f48` ← 第一次启动 |
+| 3.942 s | `opening: finished in 3815 ms (6 layers) -> title menu on` |
+| 5.206 s | `title: picked New Game`（第二次） |
+| 5.782 s | `vm: started at pc=0x22f48` ← 第二次启动，正文被标题盖回去 |
+
+根因两处，都在 `src/platform/win32/main_win32.c`：
+
+| # | 位置 | 问题 |
+|---|---|---|
+| 1 | 标题菜单点击处理（`if (title_active && !save_list_active)`） | `--opening` 播放期间（3.8 s 的厂商 logo + 淡入）标题菜单的 logo/菜单 alpha 被强制为 0，**画面上没有菜单**，点击判定却仍然有效。玩家在 logo 期间随手一点 New Game，白场过渡就把 VM 拉起来了 |
+| 2 | 开场结束分支（`fvp_openseq_done`） | 无条件 `title_active = opts.title_menu ? 1 : 0`。VM 已经被拉起来时也照旧把标题菜单浮回正文上——用户看到的就是这一屏 |
+
+修法：
+
+- 点击处理加 `&& !opening_active`：开场期间的点击不算数（画面上本来就没菜单）；
+- 新增 `title_done`：New Game / Exit 被选中后永久置位；
+- 开场结束改成 `may_reopen = opts.title_menu && !title_done && !title_fade_active && !title_fade_started_vm && vm.steps == 0`，不满足就打印 `title menu off (story already started)`；
+- 顺手去掉 `--skip-to-story` 的"不上屏"分支（原因见 §2）：现在画面始终上屏。
+
+修后同一条命令（`out/rep-fix.log`）：开场结束时 `title menu on`（此时 VM 还没启动）、
+5.215 s 才第一次 picked、5.600 s `vm: started` **一次**、12.65 s 第一条正文，之后再没
+出现 `title menu on` 或 `title: script entrance started`。
+
+### 2. 更正：上一轮"补丁脚本自己画文字标题菜单"的诊断是错的
+
+一百八十二续写的是"HCB 里能搜到「はじめから」，那屏的菜单是脚本用文字画的"。
+本轮的静态扫描推翻了这个结论：
+
+| 检查 | 结果 |
+|---|---|
+| HCB 里搜 `New Game` / `Continue` / `Album` / `Option` / `Exit`（cp932 / UTF-16LE / UTF-8） | **0 条** |
+| HCB 里搜「はじめから」 | 2 条，都是**台词**（`pc=0x22970c`「……俺との出会いなんて、はじめからなかったかのように。」与 `pc=0x392dcc`），不是菜单项 |
+| 那屏的五个项 | 就是外壳自己加载的五张预渲染贴图（`title_start1`…`title_end1`，日志 `5/5 menu textures loaded`） |
+
+所以从来没有"脚本自己的标题"，只有外壳的标题被自己的开场序列浮了两次。
+`--skip-to-story` 的前提也就不成立：它实际的动作只是"VM 起来后、还没有正文时注入点击
+加速脚本开场"，而"不上屏"会把脚本真正的开场动画（约 7 s）藏成静止画面。本轮删掉
+"不上屏"（画面始终上屏），参数保留但降级为调试用；验收启动器的 ini 已去掉它。
+
+### 3. 门禁
+
+| 门禁 | 结果 |
+|---|---|
+| `tests/verify_title_once.py`（新增，2 个场景） | **PASS**：A 开场 3.2 s 内点击不让 VM 启动；B 40 s 内 `vm: started` 1 次、`picked New Game` 1 次、`script entrance` 1 次、正文 18 条 |
+| `tests/verify_title_click_to_story.py` | **PASS**（14 s 内 7 条正文，13 s 截图 mean 167） |
+| `tests/verify_hoshimemo_click_to_story.py` | **PASS**（20 s 内 9 条正文，层 6 章节卡在） |
+| `tests/verify_win32_help.py` | **PASS**（9 项全过；`--console` 61 行，`fvp-help.txt` 4954 B） |
+| `tests/run_all.py --fast`（带 Pillow 的解释器） | **PASS**：131 步，**131 passed / 0 failed / 0 skipped**（1098.2 s） |
+| `tests/compare.py --run` | **PASS**（冻结基线仍是字节前缀，sha `7f9837ff…`） |
+| `tests/verify_gfx.ps1 -SkipDump` | **PASS**（289 px / PSNR 49.95 dB / SSIM 0.99971，与冻结基线一致） |
+| `scripts/check-docs.py` | **PASS**（0 missing path，35 份文档通知齐全） |
+| 单次点击实测（`--auto-click 7000`） | 7.208 s picked → 7.577 s VM 启动 1 次 → 14.245 s 第一条正文；24 s 截图 `out/rep-single.png`（浮游旁白「空のように真っ白で、」） |
+
+### 4. 本轮改动
+
+| 文件 | 改动 |
+|---|---|
+| `src/platform/win32/main_win32.c` | 开场期间点击不生效；`title_done` 一次性消费标题；开场结束不再覆盖已启动的 VM；删掉 `--skip-to-story` 的"不上屏"分支；帮助文本更正 |
+| `tests/verify_title_once.py` | 新增门禁（两个场景共 8 项断言） |
+| `tests/run_all.py` | 套件多一步 |
+| `docs/win32-shell.md` | §5d 更正 |
+| `play-iroseka.ini` / `play-hoshimemo.ini`（本机） | 去掉 `--skip-to-story` |
+
+### 5. 诚实负面
+
+- 上一轮（一百八十二续）把外壳标题误判成脚本标题，还据此做了 `--skip-to-story` 绕路修法。
+  当时只要核对"贴图槽位来自外壳、HCB 搜不到菜单字符串"就能定位，本轮这两个时序 bug
+  在第一轮就该修掉。
+- 本轮验证用的是 `--title-hover 0 + --auto-click` 的合成点击，真实鼠标路径（含 hover
+  移动）仍只靠同一套合成机制覆盖。
+- ESC 菜单（外壳占位 vs 原版脚本画）、右下角快捷菜单点击、CG/立绘位置、水滴图元
+  **仍未修**，本轮没碰渲染。
+
 ## [未发布] — 2026-11-30（一百八十三续）：`--skip-to-story` 改成"先播 logo/淡入再跳过"，另修 compare 回退口径被 Makefile 误伤
 
 ### 1. 用户实测：这一版启动**没有**厂商 logo、也没有标题背景的过渡入场

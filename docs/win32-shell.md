@@ -283,22 +283,36 @@ defaults)`，不阻塞启动；文件损坏时打 `save: ... is not a valid save
 
 ---
 
-### 5d. `--skip-to-story`：点 New Game 后直接进正文（2026-11-30，第 39 轮）
+### 5d. 点 New Game 之后不要再冒出标题（2026-11-30 晚间更正，第 40 轮）
 
-用户实测：点 New Game 之后会先进到一屏「FAVORITE/FVP logo + 文字菜单（带振假名）」，
-再点一次才进正文。原因是**补丁版脚本自己还会演一遍开场和标题**（HCB 里能搜到
-「はじめから」，那屏的菜单是脚本用文字画的、不是五张预渲染贴图），而外壳已经演过
-一遍引擎侧标题，于是出现"两次标题"。
+**先更正上一版这一节的诊断**：用户点完 New Game 又看到一屏带振假名的
+`New Game / Continue / Album / Option / Exit`，上一版说"那是补丁脚本自己用文字
+画的标题，HCB 里能搜到「はじめから」"——**这个结论是错的**。那一屏的五个项是
+**外壳**自己加载的五张预渲染贴图（`title_start1`…`title_end1`，日志
+`5/5 menu textures loaded`）；HCB 里搜 `New Game`/`Continue`/`Album`/`Option`/`Exit`
+是 **0 条**，「はじめから」只出现在两句台词里（`pc=0x22970c`、`pc=0x392dcc`）。
+从来没有"脚本自己的标题"。
+
+真正的 bug 是两处时序（`src/platform/win32/main_win32.c`），实测日志
+（`out/rep-skip.log`）里 `vm: started at pc=0x22f48` 出现了**两次**：
+
+| 位置 | 问题 | 修法 |
+|---|---|---|
+| 标题菜单点击处理 | `--opening` 播放期间（厂商 logo + 淡入，脚本时间轴 3800 ms）标题的 logo/菜单 alpha 被强制为 0，**画面上没有菜单**，点击判定却仍然有效——玩家在 logo 期间随手一点，白场过渡就把 VM 拉起来了 | 加 `&& !opening_active`：开场期间点击不算数 |
+| `fvp_openseq_done` 分支 | 无条件 `title_active = opts.title_menu ? 1 : 0`，VM 已经启动也照样把标题菜单浮回正文上 | 只有 `!title_done && !title_fade_active && !title_fade_started_vm && vm.steps == 0` 才重开，否则日志打印 `title menu off (story already started)` |
+| New Game / Exit 被选中 | 标题可能被后续路径重新打开 | 置 `title_done`，标题从此只消费一次 |
 
 **厂商 logo 与标题背景淡入来自 `--opening`**（外壳的开场序列：6 层、脚本时间轴
 3800 ms，日志 `opening: script timeline (iroseka, 3800 ms)`），不是脚本画的——
 不带 `--opening` 时会直接从标题开始，所以"没有 logo/淡入"是参数没开，不是功能丢了。
 
-`--skip-to-story [MS]`：VM 起来后**前 MS 毫秒照常播放**（厂商 logo、标题背景淡入都
-保留），过了 MS 毫秒、且还没有任何正文时：① 每 120 ms 注入一次合成点击把脚本自己的
-文字菜单点掉；② **不上屏**（画面停在原处），出现第一条 `text:` 后再正常显示。
-25 s 安全阀，超时就放弃跳过。默认 `--skip-to-story` = 9000 ms。
-实测：正文第一句从 ~10 s 提前到 ~5.9 s，中间那屏不再出现，而 logo/淡入照播。
+门禁：`tests/verify_title_once.py`（A：开场 3.2 s 内的点击不让 VM 启动；B：40 s 内
+`vm: started` 恰好 1 次、`picked New Game` 1 次、正文出现且标题不回流）。
+
+`--skip-to-story [MS]` 保留但**降级为调试用**：它在"VM 起来、还没有正文"时每 120 ms
+注入一次合成点击，加速脚本自己的开场动画（五彩从启动到第一句正文约 7 s）；它**不再
+"不上屏"**——那个行为是基于错误诊断加的，会把脚本真正的开场藏成静止画面。
+验收启动器不再带这个参数。
 
 配套的**验收启动器**（`src/platform/win32/play_launcher.c`，`make play` 构建
 `bin/fvp-play.exe`）：双击即可玩，不用记命令行与环境变量。它读同名 `.ini`：
@@ -308,7 +322,7 @@ engine=<绝对路径>\bin\fvp.exe
 game=C:\...\五彩斑斓的世界HD
 script=iroseka.hcb
 scale=1.875,1.6875          # 设成 FVP_TEXT_HD_SCALE（星空 2.4,1.8）
-args=--title-menu --skip-to-story
+args=--opening --title-menu
 ```
 
 本机成品：仓库根目录 `play-iroseka.exe` / `play-hoshimemo.exe`（`/play-*` 已进
