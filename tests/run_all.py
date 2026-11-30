@@ -1130,6 +1130,15 @@ def build_steps(args):
                            'lists the most-called function entries; a synthetic 8-line trace '
                            'must report 8 instructions, page 0x04e000 and call target 0x023827'))
 
+    # 6.49696e --key-mask：固定 InputGetState 掩码；单键不会打开脚本侧系统菜单
+    vkm = os.path.join(HERE, 'verify_key_mask.py')
+    steps.append(Step('verify_key_mask.py', [PY, '-X', 'utf8', vkm], 240,
+                      skip_reason=None,
+                      note='--key-mask N fixes InputGetState(34). With mask 2 the story still '
+                           'advances, and the script-side system menu (0x54C68) is called 0 '
+                           'times in 16 s: the menu entry is a state-machine product, not a '
+                           'single key (see docs/ingame-menu.md)'))
+
     # 6.49697 ② 的验收：FVPS v3 场景回放 == 实时帧（逐像素；缺数据时 SKIP）
     vsr = os.path.join(HERE, 'verify_scene_replay.py')
     steps.append(Step('verify_scene_replay.py', [PY, '-X', 'utf8', vsr], 900,

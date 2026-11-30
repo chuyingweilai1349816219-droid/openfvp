@@ -198,6 +198,11 @@ typedef struct Options {
     /* --auto-click MS：每 MS 毫秒注入一次合成点击（与 --no-input 一起用，
      * 让"推进对话"这件事可确定性复现）。 */
     int auto_click_ms;
+    /* --key-mask N：把 InputGetState(34) 的位掩码固定成 N（诊断用）。
+     * 原版引擎把输入子系统采到的键位掩码交给脚本；脚本用它判断"右键/菜单键
+     * 有没有按下"（系统菜单打开点在 0x5B596：`InputGetState` 与 `InputGetDown`
+     * 各测一个位）。外壳还没把真实按键映射进去之前，用这个开关做实验。 */
+    int key_mask;
 /* --skip-to-story：点了 New Game 之后，**不显示**脚本自己的开场/标题，
  * 连续合成点击并把画面直接推进到第一条正文再上屏。为什么需要：补丁版
  * 脚本自己会再演一遍开场（公司 logo）和标题（文字菜单），而外壳已经演过
@@ -538,6 +543,7 @@ static const wchar_t *usage_text(void)
            L"  --title-bg-static   强制关掉标题背景动画（诊断/逐帧对比用）\n"
            L"  --title-bg-div N    背景动画的内部分辨率除数（1 默认 = 全分辨率最清晰，2/4/8 更快）\n"
            L"  --auto-click MS     每 MS 毫秒注入一次合成点击（配 --no-input 可确定性推进对话）\n"
+           L"  --key-mask N        把 InputGetState(34) 的键位掩码固定成 N（诊断；0 = 不按键）\n"
            L"  --skip-to-story MS  前 MS 毫秒照常播；之后若还没有正文就注入点击加速脚本开场（默认 9000，仅调试用）\n"
            L"  --dump-text-prims   每 500 ms 把文本图元 id/层号/位置/父链绝对位置写进日志\n"
            L"  --load-restart      Load(slot) 时读槽文件 + 复位场景 + 重启脚本（保留 globals/flags）\n"
@@ -742,6 +748,7 @@ static void defaults(Options *o)
     o->title_bg_static = 0;
     o->title_bg_div = 1;
     o->auto_click_ms = 0;
+    o->key_mask = 0;
     o->skip_to_story = 0;
     o->click_xy_set = 0;
     o->click_x = 0;
@@ -1038,6 +1045,11 @@ static int parse_args(int argc, wchar_t **argv, Options *o)
             int ms = _wtoi(argv[++i]);
 
             o->auto_click_ms = ms < 50 ? 50 : (ms > 60000 ? 60000 : ms);
+        } else if (wcscmp(a, L"--key-mask") == 0 && i + 1 < argc) {
+            wchar_t *end = NULL;
+            long v = wcstol(argv[++i], &end, 0);
+
+            o->key_mask = (int)v;
         } else if (wcscmp(a, L"--dump-prims") == 0) {
         o->dump_prims = 1;
     } else if (wcscmp(a, L"--pctrace") == 0 && i + 1 < argc) {
@@ -3918,6 +3930,12 @@ int WINAPI WinMain(HINSTANCE inst, HINSTANCE prev, LPSTR cmdline, int show)
      * `[0] 0`（模板第一次判"新行"时把未赋值的 g226 当 int 0）。 */
     vm.null_unset = opts.null_unset || !opts.legacy_frames;
     vm.exe_polarity = opts.exe_polarity || !opts.legacy_frames;
+    /* --key-mask：固定 InputGetState(34) 的返回值（诊断；0 = 不按任何键）。 */
+    vm.key_mask = (int64_t)opts.key_mask;
+    if (opts.key_mask != 0) {
+        fvp_logf("input: key mask fixed to 0x%x (InputGetState)",
+                 (unsigned)opts.key_mask);
+    }
     if (opts.pctrace_path[0] != 0) {
         char pc_u8[PATH_CAP];
 

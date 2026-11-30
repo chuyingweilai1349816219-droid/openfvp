@@ -280,6 +280,10 @@ defaults)`，不阻塞启动；文件损坏时打 `save: ... is not a valid save
    日志里的 `click edge ... steps=N` / `click seen ... steps=M` 就是 trace 的行号
    （启动期有少量偏移），取点击之后的区间对比"点击前"，新增的页/调用目标就是
    点击触发的路径。门禁 `tests/verify_pctrace_report.py`。
+   排查**按键/菜单**时用 `--key-mask N`：把 `InputGetState(34)` 的键位掩码固定成
+   N（默认 0 = 不按键）。实测五彩正文里 1/2/4/8 都不会打开脚本侧系统菜单
+   （`0x54C68` 0 次调用），说明菜单入口由 `global[55]` 等前置状态决定，不是单键；
+   见 [ingame-menu.md](ingame-menu.md) 附二。门禁 `tests/verify_key_mask.py`。
 3. **滚轮已接**：壳把累加量交给 VM，`InputGetWheel`（36）取走并清零（`tests/test_wheel.c` 有 8 项用例）；缺的是「原版引擎取走时机的对照验证」，需要脚本真的调用它。
    同理键盘只有 Enter/空格（= 左键）有语义，其它键不转发。
 4. **音频目前是静音的**：waveOut 通路、缓冲循环、`snd_mix` 都验证过在跑
