@@ -255,6 +255,11 @@ defaults)`，不阻塞启动；文件损坏时打 `save: ... is not a valid save
    `FVP_TITLE_BG_PHASE=25475` + `--title-bg-anim`（配合 `--title-no-hover` 关掉
    按真实鼠标位置算的悬停发光，否则偶尔会多画一道 1920×20 的 `title_album_ray`）。
    还要注意 `--no-input` 只关输入事件，**不关** hover 计算。
+   再设 `FVP_TITLE_BG_SKIP="B,D"` 跳过指定背景层（字母 = 资产名末位）、
+   `FVP_TITLE_BG_OVERRIDE="C:scale=800:angle=0"` 强制某一层的缩放(‰)/角度(1/20°)/
+   OP（多项用 `;` 分隔）——两个都是**逐层诊断**开关，默认不设 → 行为完全不变。
+   用它们把"和原版差多少"拆到具体层：`tests/verify_title_bg_layers.py` 就是这套
+   分解的门禁（五彩斑斓在相位 14200 ms 下：默认 6.84、跳过 C+D 只有 4.50）。
 3. **滚轮已接**：壳把累加量交给 VM，`InputGetWheel`（36）取走并清零（`tests/test_wheel.c` 有 8 项用例）；缺的是「原版引擎取走时机的对照验证」，需要脚本真的调用它。
    同理键盘只有 Enter/空格（= 左键）有语义，其它键不转发。
 4. **音频目前是静音的**：waveOut 通路、缓冲循环、`snd_mix` 都验证过在跑

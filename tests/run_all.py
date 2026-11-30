@@ -1173,6 +1173,23 @@ def build_steps(args):
                            'the story (>=5 text lines incl. the layer-6 chapter '
                            'cards), and the 18 s frame has left the white peak'))
 
+    # 6.4970 五彩斑斓标题背景的逐层分解（需 Pillow+numpy + 原版帧）
+    tbl = os.path.join(HERE, 'verify_title_bg_layers.py')
+    if has_module('PIL') and has_module('numpy'):
+        steps.append(Step('verify_title_bg_layers.py',
+                          [PY, '-X', 'utf8', tbl], 900, skip_reason=None,
+                          note='per-layer decomposition of the iroseka title '
+                               'background with FVP_TITLE_BG_SKIP / '
+                               'FVP_TITLE_BG_OVERRIDE (phase frozen at 14200 ms): '
+                               'baseline 6.84, skipping C+D 4.50 (the residual '
+                               'sits in C/D), B is a net contributor, the '
+                               'rotation sign and the 25000 ms duration are both '
+                               'disproved variants, and the old "C,D,A,B best" '
+                               'order claim was phase-confounded'))
+    else:
+        steps.append(Step('verify_title_bg_layers.py', None, 0,
+                          skip_reason='Pillow/numpy unavailable'))
+
     # 6.497 标题背景合成模型（18 个候选里 measured+over 最好；需 Pillow+numpy）
     vbb = os.path.join(HERE, 'verify_title_bg_blend.py')
     if has_module('PIL') and has_module('numpy'):

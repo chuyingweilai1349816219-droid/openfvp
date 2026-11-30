@@ -2486,6 +2486,84 @@ static void dump_text_prims(Gfx *g, double now)
  * **不能**再走静态叠加层（否则叠加层被画两遍：2026-11-26 用户实测「风车后面
  * 多出一道黑色柱状剪影」就是这个重复——静态那份 B 没跟着动）。
  * 返回 0 = 没画（动画关/该作不走分层），走原来的静态路径。 */
+/* 逐层诊断开关（默认都不设 → 行为完全不变）：
+ *
+ *   FVP_TITLE_BG_SKIP="B,D"     跳过指定层（字母 = 资产名末位，如 title_bg1_B）
+ *   FVP_TITLE_BG_OVERRIDE="C:scale=980:angle=28:opx=1200:opy=675"
+ *     强制某一层的缩放(per-mille)/角度(1/20°)/OP
+ *
+ * 为什么需要：五彩斑斓标题背景四层相位对齐后仍有 6.83 的全图差（第 30 轮），
+ * 分区位移显示是"逐层几何差异"，但看不出是哪一层、错在 OP 还是缓动曲线。
+ * 有了这两个开关就能做**单层灵敏度分析**：改一层的参数、看全图差降多少，
+ * 把整幅差拆到具体的层与具体的量。 */
+static int title_bg_skip_layer(const char *name)
+{
+    const char *skip = getenv("FVP_TITLE_BG_SKIP");
+    char key;
+
+    if (skip == NULL || name == NULL || name[0] == '\0') {
+        return 0;
+    }
+    key = name[strlen(name) - 1];
+    while (*skip != '\0') {
+        while (*skip == ',' || *skip == ' ') {
+            skip++;
+        }
+        if (*skip == key) {
+            return 1;
+        }
+        while (*skip != '\0' && *skip != ',') {
+            skip++;
+        }
+    }
+    return 0;
+}
+
+static void title_bg_patch_layer(const char *name, FvpTitleBgLayerState *lst,
+                                 int *op_x, int *op_y)
+{
+    const char *spec = getenv("FVP_TITLE_BG_OVERRIDE");
+    const char *p;
+    char key;
+
+    if (spec == NULL || name == NULL || name[0] == '\0') {
+        return;
+    }
+    key = name[strlen(name) - 1];
+    /* spec 可以写多项，用 ; 分隔：FVP_TITLE_BG_OVERRIDE="C:angle=-102;D:angle=-233" */
+    p = spec;
+    while (*p != '\0' && !(p[0] == key && p[1] == ':')) {
+        while (*p != '\0' && *p != ';') {
+            p++;
+        }
+        if (*p == ';') {
+            p++;
+        }
+    }
+    if (*p == '\0') {
+        return;
+    }
+    p += 2;
+    while (*p != '\0' && *p != ';') {
+        while (*p == ':' || *p == ',' || *p == ' ') {
+            p++;
+        }
+        if (strncmp(p, "scale=", 6) == 0) {
+            lst->scale_x1000 = atoi(p + 6);
+            lst->scale_y1000 = lst->scale_x1000;
+        } else if (strncmp(p, "angle=", 6) == 0) {
+            lst->angle_units = atoi(p + 6);
+        } else if (strncmp(p, "opx=", 4) == 0) {
+            *op_x = atoi(p + 4);
+        } else if (strncmp(p, "opy=", 4) == 0) {
+            *op_y = atoi(p + 4);
+        }
+        while (*p != '\0' && *p != ':' && *p != ',') {
+            p++;
+        }
+    }
+}
+
 static int title_draw_bg(Gfx *gfx, const FvpTitleProfile *prof)
 {
     int bsw = 0;
@@ -2522,12 +2600,20 @@ static int title_draw_bg(Gfx *gfx, const FvpTitleProfile *prof)
                     fvp_titlebg_layer_def(title_bg_game, li);
                 FvpTitleBgLayerState lst;
                 GfxAffineLayer *L;
+                int op_x;
+                int op_y;
 
                 if (def == NULL ||
                     !fvp_titlebg_layer_state(title_bg_game, li, elapsed,
                                              &lst)) {
                     continue;
                 }
+                if (title_bg_skip_layer(def->name)) {
+                    continue;
+                }
+                op_x = def->op_x;
+                op_y = def->op_y;
+                title_bg_patch_layer(def->name, &lst, &op_x, &op_y);
                 L = &layers[cnt++];
                 memset(L, 0, sizeof *L);
                 L->slot = (def->slot_tag == 0)
@@ -2535,8 +2621,8 @@ static int title_draw_bg(Gfx *gfx, const FvpTitleProfile *prof)
                               : TITLE_OVL_SLOT + def->slot_tag - 1;
                 L->img_x = def->img_x;
                 L->img_y = def->img_y;
-                L->op_x = def->op_x;
-                L->op_y = def->op_y;
+                L->op_x = op_x;
+                L->op_y = op_y;
                 L->anchor_center = def->anchor_center;
                 if (def->anchor_center) {
                     L->anchor_x = prof->client_w / 2;
@@ -2550,8 +2636,8 @@ static int title_draw_bg(Gfx *gfx, const FvpTitleProfile *prof)
                      * "风车剪影的入场位置太靠中" 就是它（风车整体右移 240 px）。
                      * 一致性自检：缩放 1000‰、角度 0 时该公式必须退化成静态路径的
                      * `img + src − 裁剪原点`；带裁剪偏移才能相等。 */
-                    L->anchor_x = def->op_x - prof->bg_src_x;
-                    L->anchor_y = def->op_y - prof->bg_src_y;
+                    L->anchor_x = op_x - prof->bg_src_x;
+                    L->anchor_y = op_y - prof->bg_src_y;
                 }
                 L->scale_x1000 = lst.scale_x1000;
                 L->scale_y1000 = lst.scale_y1000;
