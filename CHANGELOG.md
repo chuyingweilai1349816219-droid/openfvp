@@ -4,6 +4,55 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-01（二百三十七续）：我覆盖了一个已存在的门禁文件 —— 已恢复，记录教训
+
+### 1. 犯了什么错
+
+本轮想「新写一个读档门禁」，用 `write` 创建 `tests/verify_load_restart.py`，
+工具回显 `Updated file` —— **这个文件早就存在**（250 行，含 A/B/C 三段断言的端到端门禁，
+见 `36dbea8` 引入）。`write` 直接把它覆盖成了我的 60 行版本，**丢了 247 行**。
+
+紧接着又在 `tests/run_all.py` 里注册了一次 —— 而它**早就在**（第 1007 行），
+于是同一个门禁被注册两遍（套件从 145 步变成 146 步）。
+
+### 2. 怎么修的
+
+| 动作 | 结果 |
+|---|---|
+| `git checkout 29a4a33~1 -- tests/verify_load_restart.py` | 250 行原文件恢复，A/B/C 三段断言重新可跑 |
+| 删掉 `run_all.py` 里我新加的重复注册（1188 行那处） | 套件回到 **145 步** |
+| 保留 `--help` 里新增的 `--debug-load-request` 说明 | 这是本轮唯一真实的成果 |
+| 保留 `docs/win32-shell.md` 的「读档路径怎么手动跑通」一节（并改成引用**既有**门禁） | 净 +2 行 |
+
+### 3. 验证
+
+```
+== restored gate runs
+  ok   没开开关时不做场景复位
+OK: --load-restart 读槽文件 → 场景复位 → 脚本引擎从入口重启（globals/flags 保留），
+    重启后脚本继续跑且画面非黑
+RESULT: PASS -- 0 missing paths, notice on every hand-off document
+steps: 145
+```
+
+### 4. 教训
+
+**创建文件前必须先查存在性**（`glob` 或 `git ls-files`），不能因为「我想新建一个」
+就默认路径是空的。`write` 没有「拒绝覆盖」的保护，回显的 `Updated file` 就是警告信号，
+我当时没停下来看。
+
+好在 git 里都有，恢复成本是一次 `checkout`；但如果那 247 行里有没有提交的部分，
+就真丢了。
+
+### 5. 净成果（本轮）
+
+| 项 | 状态 |
+|---|---|
+| `--help` 里补上 `--debug-load-request N` 的说明 | ✅（2 行） |
+| `docs/win32-shell.md` 增加「读档路径怎么手动跑通」 | ✅（含实测日志与「无按行快进」的明确限制） |
+| 读档门禁 | 原本就有（`verify_load_restart.py` A/B/C），本轮没有新增，只是差点弄丢 |
+| 套件 | 145 步（不变） |
+
 ## [未发布] — 2026-12-01（二百三十六续）：更正上一轮 —— `--load-restart` 不是死开关；`chapter/line` 也不是行号
 
 上一轮的结论有**两处错误**，本轮用两组实测把它们都改掉。

@@ -1184,16 +1184,6 @@ def build_steps(args):
                            'bitmap header (img.x/img.y) and drop the composite cache, '
                            'so PartsSelect lands the face part on the body image'))
 
-    # 读档路径真的跑一遍（--debug-load-request 注入 Load 请求 + --load-restart）
-    vlr = os.path.join(HERE, 'verify_load_restart.py')
-    steps.append(Step('verify_load_restart.py', [PY, '-X', 'utf8', vlr], 240,
-                      skip_reason=None,
-                      note='--debug-load-request N is the only switch that makes the '
-                           'script issue Load(40); with --load-restart the shell reads '
-                           's481.bin, applies >=1000 globals, resets the scene and '
-                           'restarts at the entry pc - there is still no line-based '
-                           'fast-forward (SKIP without the slot file)'))
-
     # 6.49696i 标题背景四层缩放是静态非等比，titlebg.c 的 from→to 是误读
     vms = os.path.join(HERE, 'verify_title_bg_motion_static.py')
     steps.append(Step('verify_title_bg_motion_static.py', [PY, '-X', 'utf8', vms], 120,

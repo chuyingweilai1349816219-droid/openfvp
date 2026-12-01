@@ -291,7 +291,7 @@ defaults)`，不阻塞启动；文件损坏时打 `save: ... is not a valid save
    前两个配合使用最有效：`FVP_DEBUG_DRAW` 看到异常矩形，`FVP_DBG_XY` 追到设置它的脚本 pc。
 
    **读档路径怎么手动跑通（2026-12-01 补）**：`--load-restart` 本身只会「等脚本发
-   `Load(40)`」，命令行里让脚本发请求的开关是 **`--debug-load-request N`**（以前没写进
+   `Load(40)`」，让脚本发请求的开关是 **`--debug-load-request N`**（以前没写进
    `--help`，容易以为这条路是死的）。完整命令：
 
    ```powershell
@@ -303,7 +303,7 @@ defaults)`，不阻塞启动；文件损坏时打 `save: ... is not a valid save
    `load: globals applied 1484 cell(s)`、`load: scene reset`、
    `script engine restarted at entry pc=0x22f48`。**注意**：仍然**没有按行快进** ——
    读档只是「恢复 globals + 复位场景 + 从脚本入口重放」，不是从存档位置续玩
-   （存档里还没定位到剧情行号）。门禁：`tests/verify_load_restart.py`。
+   （存档里还没定位到剧情行号）。既有门禁：`tests/verify_load_restart.py`（A/B/C 三段）。
 
    排查**点击之后脚本走到哪**时用 `--pctrace FILE`（每条执行过的字节码 pc 一行），
    再用 `scripts/pctrace-report.py` 按 4 KB 页聚合、按调用次数列出函数入口：
