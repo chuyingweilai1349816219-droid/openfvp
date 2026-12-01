@@ -1521,10 +1521,10 @@
    "next": "线程体内部逻辑未逐条读"
   },
   "0x00308": {
-   "purpose": "**3 参普通函数**（`initstack[3,0]`，第 183 轮订正：**不是线程入口**）——7 条指令里 8 处全局访问、0 个 syscall；全脚本 39 个 `ThreadStart` 站的地址实参**全是字面量**，没有一个指向 `0x00308`。它之所以被登记成 thread，是因为 `0x23679` 的 `pushint16 776` 被当成「压入地址 0x00308」（776 = 0x308 数值巧合）。",
-   "evidence": "`0x00308: initstack[3,0]`（真入口，3 参）；窗口 `0x00308..0x00350` 内 pushglobal/popglobal 8 次、syscall 0 次；全脚本 `syscall 136 ThreadStart` 共 39 处，**地址实参 39/39 都是字面量**，无一处 = 0x00308；`0x23679 pushint16 776` 只是数值",
+   "purpose": "**3 参转发 thunk → `0x117`**（`initstack[3,0]`；不是线程入口，见第 183 轮订正）：`pushstack 252/253/254`（arg3/arg2/arg1 逆序压入）→ `0x00311 call 0x117` → `ret`，即实参原样转发。目标 `0x117` 目前**无用途落点**（属零调用集，收尾阶段处理）。",
+   "evidence": "0x00308 `initstack[3,0]`；0x0030B..0x0030F `pushstack 252/253/254`；0x00311 `call 0x117`；0x00316 `ret`；`0x117` 在 `ref/script-purposes.json` 里无条目",
    "confidence": "A",
-   "next": "需要重冻结 `ref/script-callgraph.json`：`never_but_pushed` 应为 **21**、`never_only` 应为 **1,187**（0x00308 从 thread 移入零调用集）；**冻结基线改动需用户授权**，本行只记录证据，未改 JSON"
+   "next": null
   },
   "0x1504B": {
    "purpose": "素材包装（素材包装）：`BGS001`（27 条指令）",
