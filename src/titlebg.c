@@ -20,7 +20,15 @@
 #define HOSHIMEMO_BG_MS 40000
 #define HOSHIMEMO_BG_EASE_MODE 3
 
-/* 五彩斑斓四层：绘制顺序与静态路径一致（A 底 → C → D → B 顶）。 */
+/* 五彩斑斓四层：绘制顺序与静态路径一致（A 底 → C → D → B 顶）。
+ *
+ * **待解冲突（2026-12-01）**：脚本确实对 258..261 调 `PrimSetOP(id, 0, 0)`
+ * （`0x58614/0x58639/0x5865e/0x58683`，FVP_DBG_XY 实测），所以这里的 1200,675
+ * 不是脚本值。但把 OP 改成 (0,0) 之后，`--title-bg-anim` 的残差从 6.84 崩到
+ * 117.85（静态路径不变，因为静态不缩放）。说明**错的不是 OP 的数值，而是我们
+ * 的锚点模型**（`title_draw_bg` 里 path B 用 `OP − bg_src` 当缩放锚点）。
+ * 在把「OP=(0,0) 时锚点应该是什么」从 exe 的 OP 分支（`0x42B41F` 起）定死之前，
+ * 暂时保留旧值，避免把一个已知不完美但可控的版本改成明显错误的版本。 */
 static const FvpTitleBgLayerDef IROSEKA_LAYERS[FVP_TITLEBG_MAX_LAYERS] = {
     {"title_bg1_A", 0, 0, 0, 1200, 675, 1, 1300, 900, 150, 0},
     {"title_bg1_C", 2, 0, 0, 1200, 675, 0, 2500, 800, 550, 0},
