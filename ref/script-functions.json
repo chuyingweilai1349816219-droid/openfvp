@@ -1022,7 +1022,10 @@
    "immediates_n": 0,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "线程入口：最小线程（7 条指令，无 syscall）",
+   "purpose_evidence": "被 `0x2363E` 在 0x23679 作为线程入口压栈（initstack 入口，无任何 call 指向）；7 条指令",
+   "purpose_next": "线程体内部逻辑未逐条读",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x00318",
@@ -1076,7 +1079,10 @@
    "immediates_n": 1,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 0x00318",
+   "purpose_evidence": "0x004CE..0x004DD 共 7 条指令；1 个调用点；globals_written=无；callees=0x00318",
+   "purpose_next": "逐条读 0x004CE..0x004DD（7 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x004DE",
@@ -1688,7 +1694,10 @@
    "immediates_n": 73,
    "strings": [],
    "sig": "ColorSet",
-   "purpose": null
+   "purpose": "调色板设置（ColorSet×35；219 条指令）",
+   "purpose_evidence": "syscall 统计：ColorSet×35；1 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x01A1E",
@@ -21593,7 +21602,10 @@
    "immediates_n": 3,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 g862；调 0x150CD,0x157A1,0x23827",
+   "purpose_evidence": "0x0E79F..0x0E7E2 共 28 条指令；4 个调用点；globals_written=g862；callees=0x150CD,0x157A1,0x23827,0x3793D",
+   "purpose_next": "逐条读 0x0E79F..0x0E7E2（28 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x0E7E3",
@@ -21620,7 +21632,10 @@
    "immediates_n": 3,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 g862；调 0x150CD,0x157A1,0x23827",
+   "purpose_evidence": "0x0E7E3..0x0E826 共 28 条指令；1 个调用点；globals_written=g862；callees=0x150CD,0x157A1,0x23827,0x3793D",
+   "purpose_next": "逐条读 0x0E7E3..0x0E826（28 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x0E827",
@@ -23539,7 +23554,10 @@
     "BGS001"
    ],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "素材包装（素材包装）：`BGS001`（27 条指令）",
+   "purpose_evidence": "体内 pushstring：0x1505A 'BGS001'；syscall：（无）；2 个调用点",
+   "purpose_next": "只有素材串、没有 syscall：实际演出由被调者做，下一步读其 callees",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x150CD",
@@ -23583,7 +23601,10 @@
    "immediates_n": 7,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "线程入口：无 syscall 的小线程（43 条指令）",
+   "purpose_evidence": "被 `0x150EF` 在 0x151A5 作为线程入口压栈（initstack 入口，无任何 call 指向）；43 条指令",
+   "purpose_next": "线程体内部逻辑未逐条读",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x1539B",
@@ -23602,7 +23623,10 @@
    "immediates_n": 6,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "线程入口：无 syscall 的小线程（43 条指令）",
+   "purpose_evidence": "被 `0x150EF` 在 0x15267 作为线程入口压栈（initstack 入口，无任何 call 指向）；43 条指令",
+   "purpose_next": "线程体内部逻辑未逐条读",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x153FD",
@@ -23621,7 +23645,10 @@
    "immediates_n": 9,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "线程入口：无 syscall 的小线程（61 条指令）",
+   "purpose_evidence": "被 `0x150EF` 在 0x15330 作为线程入口压栈（initstack 入口，无任何 call 指向）；61 条指令",
+   "purpose_next": null,
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x15486",
@@ -38855,7 +38882,10 @@
    "immediates_n": 0,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 0x7DC5F",
+   "purpose_evidence": "0x23376..0x2337F 共 4 条指令；1 个调用点；globals_written=无；callees=0x7DC5F",
+   "purpose_next": "逐条读 0x23376..0x2337F（4 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x23380",
@@ -38892,7 +38922,10 @@
     "本編テスト"
    ],
    "sig": "ColorSet|PrimSetTile",
-   "purpose": null
+   "purpose": "调色板设置 + 图元 tile（背景）配置（ColorSet×1、PrimSetTile×1；86 条指令）",
+   "purpose_evidence": "syscall 统计：ColorSet×1、PrimSetTile×1；1 个调用点；写全局 g236",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x0E717, 0x2361E 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x234A3",
@@ -39058,7 +39091,10 @@
    "immediates_n": 44,
    "strings": [],
    "sig": "PrimGroupIn",
-   "purpose": null
+   "purpose": "图元加入父组（PrimGroupIn×43；160 条指令）",
+   "purpose_evidence": "syscall 统计：PrimGroupIn×43；3 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x235C9 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x23804",
@@ -39126,7 +39162,10 @@
    "immediates_n": 0,
    "strings": [],
    "sig": "ThreadNext",
-   "purpose": null
+   "purpose": "线程让出（ThreadNext×1；5 条指令）",
+   "purpose_evidence": "syscall 统计：ThreadNext×1；2 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x2363E 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x2383C",
@@ -39197,7 +39236,10 @@
    "immediates_n": 1,
    "strings": [],
    "sig": "SaveWrite",
-   "purpose": null
+   "purpose": "引擎命令组合（SaveWrite×1；5 条指令）",
+   "purpose_evidence": "syscall 统计：SaveWrite×1；1 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x23977",
@@ -39218,7 +39260,10 @@
    "immediates_n": 2,
    "strings": [],
    "sig": "Load|SaveData",
-   "purpose": null
+   "purpose": "存档写入 + 读档（SaveData×1、Load×1；13 条指令）",
+   "purpose_evidence": "syscall 统计：SaveData×1、Load×1；1 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x23993",
@@ -39243,7 +39288,10 @@
    "immediates_n": 3,
    "strings": [],
    "sig": "SaveCreate|ThreadNext",
-   "purpose": null
+   "purpose": "存档创建 + 线程让出（SaveCreate×1、ThreadNext×1；19 条指令）",
+   "purpose_evidence": "syscall 统计：SaveCreate×1、ThreadNext×1；2 个调用点；写全局 g236,g237",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x239BC",
@@ -39267,7 +39315,10 @@
    "immediates_n": 2,
    "strings": [],
    "sig": "Load|SaveData",
-   "purpose": null
+   "purpose": "存档写入 + 读档（SaveData×1、Load×1；20 条指令）",
+   "purpose_evidence": "syscall 统计：SaveData×1、Load×1；2 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x23827, 0x23C56 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x239F2",
@@ -39291,7 +39342,10 @@
    "immediates_n": 3,
    "strings": [],
    "sig": "SaveCreate|ThreadNext",
-   "purpose": null
+   "purpose": "存档创建 + 线程让出（SaveCreate×1、ThreadNext×1；17 条指令）",
+   "purpose_evidence": "syscall 统计：SaveCreate×1、ThreadNext×1；1 个调用点；写全局 g237",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x23A4C",
@@ -39314,7 +39368,10 @@
    "immediates_n": 2,
    "strings": [],
    "sig": "Load|SaveData",
-   "purpose": null
+   "purpose": "存档写入 + 读档（SaveData×1、Load×1；14 条指令）",
+   "purpose_evidence": "syscall 统计：SaveData×1、Load×1；1 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x23827 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x23A6D",
@@ -39338,7 +39395,10 @@
    "immediates_n": 3,
    "strings": [],
    "sig": "SaveCreate|ThreadNext",
-   "purpose": null
+   "purpose": "存档创建 + 线程让出（SaveCreate×1、ThreadNext×1；24 条指令）",
+   "purpose_evidence": "syscall 统计：SaveCreate×1、ThreadNext×1；1 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x23CB6 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x23B9A",
@@ -39360,7 +39420,10 @@
    "immediates_n": 3,
    "strings": [],
    "sig": "SaveData",
-   "purpose": null
+   "purpose": "存档写入（SaveData×1；9 条指令）",
+   "purpose_evidence": "syscall 统计：SaveData×1；1 个调用点；写全局 g1580",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x23BAE",
@@ -39383,7 +39446,10 @@
    "immediates_n": 2,
    "strings": [],
    "sig": "Load|SaveData",
-   "purpose": null
+   "purpose": "存档写入 + 读档（SaveData×1、Load×1；15 条指令）",
+   "purpose_evidence": "syscall 统计：SaveData×1、Load×1；2 个调用点；写全局 g1580",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x23BCE",
@@ -39405,7 +39471,10 @@
    "immediates_n": 2,
    "strings": [],
    "sig": "SaveData",
-   "purpose": null
+   "purpose": "存档写入（SaveData×1；13 条指令）",
+   "purpose_evidence": "syscall 统计：SaveData×1；1 个调用点；写全局 g1580",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x23BEA",
@@ -39425,7 +39494,10 @@
    "immediates_n": 2,
    "strings": [],
    "sig": "SaveCreate",
-   "purpose": null
+   "purpose": "存档创建（SaveCreate×2；13 条指令）",
+   "purpose_evidence": "syscall 统计：SaveCreate×2；3 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x23C05",
@@ -39451,7 +39523,10 @@
    "immediates_n": 3,
    "strings": [],
    "sig": "SaveCreate|ThreadNext",
-   "purpose": null
+   "purpose": "存档创建 + 线程让出（SaveCreate×1、ThreadNext×1；20 条指令）",
+   "purpose_evidence": "syscall 统计：SaveCreate×1、ThreadNext×1；2 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x23804, 0x23BEA 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x23C56",
@@ -39475,7 +39550,10 @@
    "immediates_n": 1,
    "strings": [],
    "sig": "SaveWrite|ThreadNext",
-   "purpose": null
+   "purpose": "线程让出（SaveWrite×1、ThreadNext×1；13 条指令）",
+   "purpose_evidence": "syscall 统计：SaveWrite×1、ThreadNext×1；3 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x23CB6 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x23C91",
@@ -39495,7 +39573,10 @@
    "immediates_n": 2,
    "strings": [],
    "sig": "SaveData",
-   "purpose": null
+   "purpose": "存档写入（SaveData×1；7 条指令）",
+   "purpose_evidence": "syscall 统计：SaveData×1；2 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x23C9F",
@@ -39515,7 +39596,10 @@
    "immediates_n": 3,
    "strings": [],
    "sig": "SaveData",
-   "purpose": null
+   "purpose": "存档写入（SaveData×2；11 条指令）",
+   "purpose_evidence": "syscall 统计：SaveData×2；1 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x23CB6",
@@ -39548,7 +39632,10 @@
    "immediates_n": 10,
    "strings": [],
    "sig": "ControlPulse",
-   "purpose": null
+   "purpose": "控制脉冲（ControlPulse×1；46 条指令）",
+   "purpose_evidence": "syscall 统计：ControlPulse×1；5 个调用点；写全局 g83,g84,g85,g86",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x235C9, 0x23827 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x23D43",
@@ -39590,7 +39677,10 @@
     "menu_byebye"
    ],
    "sig": "PrimExitGroup|PrimSetAlpha|PrimSetBlend|Rand|ThreadExit",
-   "purpose": null
+   "purpose": "图元 alpha/淡入淡出设置 + 图元混合模式设置（PrimSetAlpha×2、PrimSetBlend×1、PrimExitGroup×1、Rand×1、ThreadExit×1；236 条指令）",
+   "purpose_evidence": "syscall 统计：PrimSetAlpha×2、PrimSetBlend×1、PrimExitGroup×1、Rand×1、ThreadExit×1；3 个调用点；写全局 g284",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x2354B, 0x2361E 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x23FD1",
@@ -39660,7 +39750,10 @@
    "immediates_n": 5,
    "strings": [],
    "sig": "PrimSetAlpha|PrimSetNull",
-   "purpose": null
+   "purpose": "图元 alpha/淡入淡出设置 + 图元清空（PrimSetAlpha×1、PrimSetNull×1；43 条指令）",
+   "purpose_evidence": "syscall 统计：PrimSetAlpha×1、PrimSetNull×1；1 个调用点；写全局 g283",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x234E5, 0x2361E 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x24072",
@@ -39759,7 +39852,10 @@
     "[DB_CODE] not Found."
    ],
    "sig": "Debmess",
-   "purpose": null
+   "purpose": "调试输出（Debmess×1；34 条指令）",
+   "purpose_evidence": "syscall 统计：Debmess×1；4 个调用点；写全局 g1422",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x242D7, 0x2560A 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x242D7",
@@ -39785,7 +39881,10 @@
     "opt_001"
    ],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "场景内联片段：含台词『』（1992 条指令）",
+   "purpose_evidence": "体内 pushstring 0x24307、0x24338、0x24367；无 syscall ⇒ 演出全部通过调用其它函数完成；1 个调用点",
+   "purpose_next": "所属章节/子场景未定：下一步沿调用者往上找（本章体或子场景体）",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x2560A",
@@ -39812,7 +39911,10 @@
     ""
    ],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "场景内联片段：含台词『』（182 条指令）",
+   "purpose_evidence": "体内 pushstring 0x25640、0x25671、0x256A1；无 syscall ⇒ 演出全部通过调用其它函数完成；1 个调用点",
+   "purpose_next": "所属章节/子场景未定：下一步沿调用者往上找（本章体或子场景体）",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x2578C",
@@ -39841,7 +39943,10 @@
     ""
    ],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "场景内联片段：含台词『』（787 条指令）",
+   "purpose_evidence": "体内 pushstring 0x257BC、0x257ED、0x2581C；无 syscall ⇒ 演出全部通过调用其它函数完成；2 个调用点",
+   "purpose_next": "所属章节/子场景未定：下一步沿调用者往上找（本章体或子场景体）",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x25E93",
@@ -39933,7 +40038,10 @@
    "immediates_n": 2,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 g3012；调 0x709B4,0x71821",
+   "purpose_evidence": "0x26965..0x269E2 共 47 条指令；4 个调用点；globals_written=g3012；callees=0x709B4,0x71821",
+   "purpose_next": "逐条读 0x26965..0x269E2（47 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x269E3",
@@ -39951,7 +40059,10 @@
    "immediates_n": 0,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 0x73060",
+   "purpose_evidence": "0x269E3..0x269EE 共 5 条指令；1 个调用点；globals_written=无；callees=0x73060",
+   "purpose_next": "逐条读 0x269E3..0x269EE（5 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x269EF",
@@ -39976,7 +40087,10 @@
    "immediates_n": 4,
    "strings": [],
    "sig": "PrimSetDraw",
-   "purpose": null
+   "purpose": "图元可见性设置（PrimSetDraw×2；48 条指令）",
+   "purpose_evidence": "syscall 统计：PrimSetDraw×2；1 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x26A63",
@@ -40060,7 +40174,10 @@
    "immediates_n": 170,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 g1437；调 0x2822D,0x6D830",
+   "purpose_evidence": "0x28312..0x29018 共 1549 条指令；2 个调用点；globals_written=g1437；callees=0x2822D,0x6D830",
+   "purpose_next": "逐条读 0x28312..0x29018（1549 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x29019",
@@ -40111,7 +40228,10 @@
     "　　 澪　　 "
    ],
    "sig": "PrimSetUV",
-   "purpose": null
+   "purpose": "图元 UV 设置（PrimSetUV×1；449 条指令）",
+   "purpose_evidence": "syscall 统计：PrimSetUV×1；1 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x69A3E 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x2977D",
@@ -40132,7 +40252,10 @@
     "　　加奈　　"
    ],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "场景内联片段：含台词『　？真紅　　』（266 条指令）",
+   "purpose_evidence": "体内 pushstring 0x29782、0x29794、0x297B4；无 syscall ⇒ 演出全部通过调用其它函数完成；2 个调用点",
+   "purpose_next": "所属章节/子场景未定：下一步沿调用者往上找（本章体或子场景体）",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x29C1F",
@@ -40148,7 +40271,10 @@
    "immediates_n": 2,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 （无）",
+   "purpose_evidence": "0x29C1F..0x29C65 共 36 条指令；2 个调用点；globals_written=无；callees=无",
+   "purpose_next": "逐条读 0x29C1F..0x29C65（36 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x29C66",
@@ -40169,7 +40295,10 @@
    "immediates_n": 49,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 g1436；调 0x24124,0x6D830",
+   "purpose_evidence": "0x29C66..0x29FD4 共 446 条指令；1 个调用点；globals_written=g1436；callees=0x24124,0x6D830",
+   "purpose_next": "逐条读 0x29C66..0x29FD4（446 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x29FD5",
@@ -40188,7 +40317,10 @@
    "immediates_n": 0,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 g1410,g1411；调 （无）",
+   "purpose_evidence": "0x29FD5..0x29FE2 共 7 条指令；1 个调用点；globals_written=g1410,g1411；callees=无",
+   "purpose_next": "逐条读 0x29FD5..0x29FE2（7 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x29FE3",
@@ -40209,7 +40341,10 @@
    "immediates_n": 6,
    "strings": [],
    "sig": "PrimGroupIn|PrimSetDraw",
-   "purpose": null
+   "purpose": "图元加入父组 + 图元可见性设置（PrimGroupIn×2、PrimSetDraw×1；17 条指令）",
+   "purpose_evidence": "syscall 统计：PrimGroupIn×2、PrimSetDraw×1；5 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x2A010",
@@ -40225,7 +40360,10 @@
    "immediates_n": 0,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 （无）",
+   "purpose_evidence": "0x2A010..0x2A030 共 17 条指令；3 个调用点；globals_written=无；callees=无",
+   "purpose_next": "逐条读 0x2A010..0x2A030（17 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x2A031",
@@ -40243,7 +40381,10 @@
    "immediates_n": 2,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 （无）",
+   "purpose_evidence": "0x2A031..0x2A060 共 23 条指令；3 个调用点；globals_written=无；callees=无",
+   "purpose_next": "逐条读 0x2A031..0x2A060（23 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x2A061",
@@ -40334,7 +40475,10 @@
    "immediates_n": 9,
    "strings": [],
    "sig": "InputGetCursX|InputGetCursY|InputGetDown|InputGetState|PrimSetDraw",
-   "purpose": null
+   "purpose": "按键按下读取 + 图元可见性设置（InputGetDown×5、PrimSetDraw×2、InputGetState×1、InputGetCursX×1、InputGetCursY×1；182 条指令）",
+   "purpose_evidence": "syscall 统计：InputGetDown×5、PrimSetDraw×2、InputGetState×1、InputGetCursX×1、InputGetCursY×1；1 个调用点；写全局 g7,g79,g915",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x23827, 0x34FB5 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x2A3A0",
@@ -40401,7 +40545,10 @@
    "immediates_n": 5,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "**个别イベント（子场景）分派器**：置 `global[833]=1`，按 `global[896]` 与 arg1 选 10 个子场景体之一",
+   "purpose_evidence": "0x2A3B2 global[833]=1；0x2A3B7/0x2A3CC/0x2A3FF… 对 global[896] 逐值比较，再按 arg1 分派；被调 4018227=0x3D5033、4059061=0x3DEFB5、4090010=0x3E689A… 共 10 个子场景体；80 条指令、1 调用点",
+   "purpose_next": "global[896] 的取值来源（选择支？回想？）未定，下一步找 pushglobal 896 的写入者",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x2A4A9",
@@ -40435,7 +40582,10 @@
    "immediates_n": 6,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 g899,g900,g902；调 0x2A61F,0x2A787,0x2B4FA",
+   "purpose_evidence": "0x2A4A9..0x2A5ED 共 113 条指令；1 个调用点；globals_written=g899,g900,g902；callees=0x2A61F,0x2A787,0x2B4FA,0x2C08A",
+   "purpose_next": "逐条读 0x2A4A9..0x2A5ED（113 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x2A5EE",
@@ -40456,7 +40606,10 @@
    "immediates_n": 3,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 g903,g904；调 （无）",
+   "purpose_evidence": "0x2A5EE..0x2A61E 共 22 条指令；2 个调用点；globals_written=g903,g904；callees=无",
+   "purpose_next": "逐条读 0x2A5EE..0x2A61E（22 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x2A61F",
@@ -40482,7 +40635,10 @@
    "immediates_n": 3,
    "strings": [],
    "sig": "Rand",
-   "purpose": null
+   "purpose": "引擎命令组合（Rand×2；94 条指令）",
+   "purpose_evidence": "syscall 统计：Rand×2；4 个调用点；写全局 g903",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x2A712, 0x2A739 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x2A712",
@@ -40502,7 +40658,10 @@
    "immediates_n": 3,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 g904；调 （无）",
+   "purpose_evidence": "0x2A712..0x2A738 共 16 条指令；1 个调用点；globals_written=g904；callees=无",
+   "purpose_next": "逐条读 0x2A712..0x2A738（16 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x2A739",
@@ -40522,7 +40681,10 @@
    "immediates_n": 2,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 g902；调 （无）",
+   "purpose_evidence": "0x2A739..0x2A786 共 36 条指令；1 个调用点；globals_written=g902；callees=无",
+   "purpose_next": "逐条读 0x2A739..0x2A786（36 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x2A787",
@@ -40565,7 +40727,10 @@
    "immediates_n": 2,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 （无）",
+   "purpose_evidence": "0x2A7B5..0x2A7EC 共 26 条指令；1 个调用点；globals_written=无；callees=无",
+   "purpose_next": "逐条读 0x2A7B5..0x2A7EC（26 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x2A7ED",
@@ -40584,7 +40749,10 @@
    "immediates_n": 2,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 （无）",
+   "purpose_evidence": "0x2A7ED..0x2A83A 共 34 条指令；1 个调用点；globals_written=无；callees=无",
+   "purpose_next": "逐条读 0x2A7ED..0x2A83A（34 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x2A83B",
@@ -40602,7 +40770,10 @@
    "immediates_n": 1,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 （无）",
+   "purpose_evidence": "0x2A83B..0x2A88C 共 37 条指令；1 个调用点；globals_written=无；callees=无",
+   "purpose_next": "逐条读 0x2A83B..0x2A88C（37 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x2A88D",
@@ -40618,7 +40789,10 @@
    "immediates_n": 1,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 （无）",
+   "purpose_evidence": "0x2A88D..0x2A8C3 共 26 条指令；1 个调用点；globals_written=无；callees=无",
+   "purpose_next": "逐条读 0x2A88D..0x2A8C3（26 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x2A8C4",
@@ -40638,7 +40812,10 @@
    "immediates_n": 46,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 0x6D830,0x6DCD9,0x70A1C",
+   "purpose_evidence": "0x2A8C4..0x2AA0E 共 146 条指令；1 个调用点；globals_written=无；callees=0x6D830,0x6DCD9,0x70A1C",
+   "purpose_next": "逐条读 0x2A8C4..0x2AA0E（146 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x2AA0F",
@@ -40666,7 +40843,10 @@
    "immediates_n": 96,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 0x2A061,0x2A0E6,0x6D830",
+   "purpose_evidence": "0x2AA0F..0x2B0AB 共 816 条指令；2 个调用点；globals_written=无；callees=0x2A061,0x2A0E6,0x6D830,0x6DCD9",
+   "purpose_next": "逐条读 0x2AA0F..0x2B0AB（816 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x2B0AC",
@@ -40690,7 +40870,10 @@
    "immediates_n": 69,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 0x2A061,0x6D830,0x6DCD9",
+   "purpose_evidence": "0x2B0AC..0x2B4F9 共 529 条指令；1 个调用点；globals_written=无；callees=0x2A061,0x6D830,0x6DCD9,0x70A1C",
+   "purpose_next": "逐条读 0x2B0AC..0x2B4F9（529 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x2B4FA",
@@ -40740,7 +40923,10 @@
    "immediates_n": 50,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 0x6D830,0x6DCD9,0x70A1C",
+   "purpose_evidence": "0x2B89C..0x2BAB6 共 267 条指令；1 个调用点；globals_written=无；callees=0x6D830,0x6DCD9,0x70A1C",
+   "purpose_next": "逐条读 0x2B89C..0x2BAB6（267 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x2BAB7",
@@ -40765,7 +40951,10 @@
    "immediates_n": 86,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 0x2A7B5,0x2A7ED,0x2A83B",
+   "purpose_evidence": "0x2BAB7..0x2C089 共 747 条指令；1 个调用点；globals_written=无；callees=0x2A7B5,0x2A7ED,0x2A83B,0x6D830",
+   "purpose_next": "逐条读 0x2BAB7..0x2C089（747 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x2C08A",
@@ -40789,7 +40978,10 @@
     "SHINKU_e02a"
    ],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "场景内联片段：含台词『SHINKU_e01a』（8508 条指令）",
+   "purpose_evidence": "体内 pushstring 0x2C095、0x2C0B7、0x2C0D9；无 syscall ⇒ 演出全部通过调用其它函数完成；4 个调用点",
+   "purpose_next": "所属章节/子场景未定：下一步沿调用者往上找（本章体或子场景体）",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x321EA",
@@ -40808,7 +41000,10 @@
    "immediates_n": 5,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 0x6DF99,0x6E1BA",
+   "purpose_evidence": "0x321EA..0x322B2 共 115 条指令；4 个调用点；globals_written=无；callees=0x6DF99,0x6E1BA",
+   "purpose_next": "逐条读 0x321EA..0x322B2（115 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x322B3",
@@ -40863,7 +41058,10 @@
     "BG048_000"
    ],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "场景内联片段：含台词『BG050_000』（1893 条指令）",
+   "purpose_evidence": "体内 pushstring 0x32F35、0x32F53、0x32F71；无 syscall ⇒ 演出全部通过调用其它函数完成；3 个调用点",
+   "purpose_next": "所属章节/子场景未定：下一步沿调用者往上找（本章体或子场景体）",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x33B33",
@@ -40884,7 +41082,10 @@
    "immediates_n": 8,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 g891,g892；调 0x34356",
+   "purpose_evidence": "0x33B33..0x33BBF 共 52 条指令；1 个调用点；globals_written=g891,g892；callees=0x34356",
+   "purpose_next": "逐条读 0x33B33..0x33BBF（52 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x33BC0",
@@ -40927,7 +41128,10 @@
    "immediates_n": 27,
    "strings": [],
    "sig": "PrimGroupIn|PrimGroupOut|PrimSetAlpha|PrimSetDraw",
-   "purpose": null
+   "purpose": "图元移出父组 + 图元加入父组（PrimGroupOut×3、PrimGroupIn×3、PrimSetDraw×2、PrimSetAlpha×1；217 条指令）",
+   "purpose_evidence": "syscall 统计：PrimGroupOut×3、PrimGroupIn×3、PrimSetDraw×2、PrimSetAlpha×1；1 个调用点；写全局 g892,g894,g895,g916",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x29FE3, 0x2A1ED 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x33E17",
@@ -40965,7 +41169,10 @@
    "immediates_n": 30,
    "strings": [],
    "sig": "GraphLoad|Load",
-   "purpose": null
+   "purpose": "图形装载 + 读档（GraphLoad×5、Load×1；165 条指令）",
+   "purpose_evidence": "syscall 统计：GraphLoad×5、Load×1；1 个调用点；写全局 g892,g896,g897",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x23804, 0x29FE3 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x33FC4",
@@ -41004,7 +41211,10 @@
     "[ALBUM SOUND MODE] Not Open Sound."
    ],
    "sig": "Debmess",
-   "purpose": null
+   "purpose": "调试输出（Debmess×1；325 条指令）",
+   "purpose_evidence": "syscall 统计：Debmess×1；1 个调用点；写全局 g892,g899,g900,g901",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x2A61F, 0x2A787 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x34356",
@@ -41090,7 +41300,10 @@
    "immediates_n": 27,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 g892,g906,g907,g908；调 0x34356,0x3DB1F,0x42E9C",
+   "purpose_evidence": "0x34721..0x34FB4 共 841 条指令；1 个调用点；globals_written=g892,g906,g907,g908,g909,g914；callees=0x34356,0x3DB1F,0x42E9C,0x474AD",
+   "purpose_next": "逐条读 0x34721..0x34FB4（841 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x34FB5",
@@ -41142,7 +41355,10 @@
    "immediates_n": 55,
    "strings": [],
    "sig": "InputGetCursIn|InputGetCursX|InputGetCursY|InputGetWheel|PrimGroupIn|PrimSetAlpha|PrimSetRS|PrimSetXY|TimerGet|TimerSet",
-   "purpose": null
+   "purpose": "计时器读取 + 图元 alpha/淡入淡出设置（TimerGet×6、PrimSetAlpha×6、TimerSet×5、InputGetWheel×3、InputGetCursIn×2、PrimSetRS×1；848 条指令）",
+   "purpose_evidence": "syscall 统计：TimerGet×6、PrimSetAlpha×6、TimerSet×5、InputGetWheel×3、InputGetCursIn×2、PrimSetRS×1；1 个调用点；写全局 g90,g163,g172,g174",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x23804, 0x24093 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x3574C",
@@ -41180,7 +41396,10 @@
    "immediates_n": 12,
    "strings": [],
    "sig": "MotionAnimStop|PrimSetAlpha",
-   "purpose": null
+   "purpose": "帧动画停止 + 图元 alpha/淡入淡出设置（MotionAnimStop×2、PrimSetAlpha×1；181 条指令）",
+   "purpose_evidence": "syscall 统计：MotionAnimStop×2、PrimSetAlpha×1；4 个调用点；写全局 g90,g155,g163,g165",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x23804, 0x35A37 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x35933",
@@ -41221,7 +41440,10 @@
    "immediates_n": 0,
    "strings": [],
    "sig": "Dissolve|FloatToInt",
-   "purpose": null
+   "purpose": "浮点转整数（FloatToInt×4、Dissolve×2；92 条指令）",
+   "purpose_evidence": "syscall 统计：FloatToInt×4、Dissolve×2；3 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x35A0D",
@@ -41360,7 +41582,10 @@
    "immediates_n": 0,
    "strings": [],
    "sig": "FloatToInt|PrimSetSprt",
-   "purpose": null
+   "purpose": "浮点转整数 + 图元 sprite 配置（FloatToInt×2、PrimSetSprt×1；32 条指令）",
+   "purpose_evidence": "syscall 统计：FloatToInt×2、PrimSetSprt×1；5 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x35C10",
@@ -41381,7 +41606,10 @@
    "immediates_n": 0,
    "strings": [],
    "sig": "FloatToInt|PrimSetText",
-   "purpose": null
+   "purpose": "浮点转整数 + 图元文本设置（FloatToInt×2、PrimSetText×1；32 条指令）",
+   "purpose_evidence": "syscall 统计：FloatToInt×2、PrimSetText×1；4 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x35C54",
@@ -41426,7 +41654,10 @@
    "immediates_n": 0,
    "strings": [],
    "sig": "FloatToInt|PrimSetWH",
-   "purpose": null
+   "purpose": "浮点转整数 + 图元宽高设置（FloatToInt×2、PrimSetWH×1；15 条指令）",
+   "purpose_evidence": "syscall 统计：FloatToInt×2、PrimSetWH×1；4 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x35D14",
@@ -41493,7 +41724,10 @@
    "immediates_n": 3,
    "strings": [],
    "sig": "FloatToInt|TextFormat",
-   "purpose": null
+   "purpose": "浮点转整数（FloatToInt×6、TextFormat×1；155 条指令）",
+   "purpose_evidence": "syscall 统计：FloatToInt×6、TextFormat×1；3 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x35F1A",
@@ -41584,7 +41818,10 @@
    "immediates_n": 1,
    "strings": [],
    "sig": "FloatToInt|TextSpace",
-   "purpose": null
+   "purpose": "浮点转整数（FloatToInt×2、TextSpace×1；61 条指令）",
+   "purpose_evidence": "syscall 统计：FloatToInt×2、TextSpace×1；1 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x36086",
@@ -41603,7 +41840,10 @@
    "immediates_n": 0,
    "strings": [],
    "sig": "FloatToInt|V3DMotion",
-   "purpose": null
+   "purpose": "浮点转整数（FloatToInt×2、V3DMotion×1；18 条指令）",
+   "purpose_evidence": "syscall 统计：FloatToInt×2、V3DMotion×1；2 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x360B3",
@@ -41622,7 +41862,10 @@
    "immediates_n": 0,
    "strings": [],
    "sig": "FloatToInt|V3DSet",
-   "purpose": null
+   "purpose": "浮点转整数（FloatToInt×2、V3DSet×1；15 条指令）",
+   "purpose_evidence": "syscall 统计：FloatToInt×2、V3DSet×1；2 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x360D5",
@@ -41678,7 +41921,10 @@
    "immediates_n": 1,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 0x360D5",
+   "purpose_evidence": "0x3631F..0x36330 共 9 条指令；5 个调用点；globals_written=无；callees=0x360D5",
+   "purpose_next": "逐条读 0x3631F..0x36330（9 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x36331",
@@ -41715,7 +41961,10 @@
    "immediates_n": 0,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 （无）",
+   "purpose_evidence": "0x3635D..0x36363 共 4 条指令；3 个调用点；globals_written=无；callees=无",
+   "purpose_next": "逐条读 0x3635D..0x36363（4 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x36364",
@@ -41733,7 +41982,10 @@
    "immediates_n": 3,
    "strings": [],
    "sig": "FloatToInt",
-   "purpose": null
+   "purpose": "浮点转整数（FloatToInt×2；25 条指令）",
+   "purpose_evidence": "syscall 统计：FloatToInt×2；3 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x3639B",
@@ -41790,7 +42042,10 @@
    "immediates_n": 9,
    "strings": [],
    "sig": "TextClear|ThreadStart|TimerSet",
-   "purpose": null
+   "purpose": "计时器设置 + 线程启动（TimerSet×6、ThreadStart×2、TextClear×1；66 条指令）",
+   "purpose_evidence": "syscall 统计：TimerSet×6、ThreadStart×2、TextClear×1；2 个调用点；写全局 g74,g94,g114",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x23804, 0x3646D 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x3645D",
@@ -41809,7 +42064,10 @@
    "immediates_n": 0,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 0x414BF,0x4236E",
+   "purpose_evidence": "0x3645D..0x3646C 共 6 条指令；1 个调用点；globals_written=无；callees=0x414BF,0x4236E",
+   "purpose_next": "逐条读 0x3645D..0x3646C（6 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x3646D",
@@ -41851,7 +42109,10 @@
     "sidewindow"
    ],
    "sig": "PrimGroupIn|PrimSetAlpha|TextColor|TextFont|TextSpeed",
-   "purpose": null
+   "purpose": "图元 alpha/淡入淡出设置 + 图元加入父组（PrimSetAlpha×4、PrimGroupIn×1、TextFont×1、TextColor×1、TextSpeed×1；115 条指令）",
+   "purpose_evidence": "syscall 统计：PrimSetAlpha×4、PrimGroupIn×1、TextFont×1、TextColor×1、TextSpeed×1；1 个调用点；写全局 g52,g1312",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x2354B, 0x235E8 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x365AC",
@@ -41940,7 +42201,10 @@
     "prompt3"
    ],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "场景内联片段：含台词『prompt1』（126 条指令）",
+   "purpose_evidence": "体内 pushstring 0x36964、0x3698D、0x369A1；无 syscall ⇒ 演出全部通过调用其它函数完成；1 个调用点",
+   "purpose_next": "所属章节/子场景未定：下一步沿调用者往上找（本章体或子场景体）",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x36B56",
@@ -41966,7 +42230,10 @@
    "immediates_n": 27,
    "strings": [],
    "sig": "MotionAnim|PrimSetAlpha",
-   "purpose": null
+   "purpose": "帧动画 + 图元 alpha/淡入淡出设置（MotionAnim×22、PrimSetAlpha×1；125 条指令）",
+   "purpose_evidence": "syscall 统计：MotionAnim×22、PrimSetAlpha×1；3 个调用点；写全局 g119",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x36CA6 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x36C84",
@@ -41991,7 +42258,10 @@
    "immediates_n": 3,
    "strings": [],
    "sig": "MotionAnimStop|PrimSetAlpha",
-   "purpose": null
+   "purpose": "帧动画停止 + 图元 alpha/淡入淡出设置（MotionAnimStop×1、PrimSetAlpha×1；13 条指令）",
+   "purpose_evidence": "syscall 统计：MotionAnimStop×1、PrimSetAlpha×1；5 个调用点；写全局 g119",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x23804 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x36CA6",
@@ -42015,7 +42285,10 @@
    "immediates_n": 7,
    "strings": [],
    "sig": "MotionAlpha",
-   "purpose": null
+   "purpose": "alpha 动画（MotionAlpha×1；45 条指令）",
+   "purpose_evidence": "syscall 统计：MotionAlpha×1；5 个调用点；写全局 g56",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x23804 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x36D10",
@@ -42037,7 +42310,10 @@
    "immediates_n": 5,
    "strings": [],
    "sig": "MotionAlpha",
-   "purpose": null
+   "purpose": "alpha 动画（MotionAlpha×1；42 条指令）",
+   "purpose_evidence": "syscall 统计：MotionAlpha×1；4 个调用点；写全局 g56",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x36D6E",
@@ -42066,7 +42342,10 @@
     "x1.6"
    ],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "场景内联片段：含台词『x1.0』（151 条指令）",
+   "purpose_evidence": "体内 pushstring 0x36D9C、0x36DAD、0x36DBE；无 syscall ⇒ 演出全部通过调用其它函数完成；5 个调用点",
+   "purpose_next": "所属章节/子场景未定：下一步沿调用者往上找（本章体或子场景体）",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x36F72",
@@ -42113,7 +42392,10 @@
    "immediates_n": 9,
    "strings": [],
    "sig": "MotionAnim",
-   "purpose": null
+   "purpose": "帧动画（MotionAnim×12；70 条指令）",
+   "purpose_evidence": "syscall 统计：MotionAnim×12；2 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x23804 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x37084",
@@ -42136,7 +42418,10 @@
     "graph/gaiji_ase"
    ],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "场景内联片段：含台词『怒』（51 条指令）",
+   "purpose_evidence": "体内 pushstring 0x37087、0x3708E、0x370A7；无 syscall ⇒ 演出全部通过调用其它函数完成；1 个调用点",
+   "purpose_next": "所属章节/子场景未定：下一步沿调用者往上找（本章体或子场景体）",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x37217",
@@ -42190,7 +42475,10 @@
    "immediates_n": 3,
    "strings": [],
    "sig": "MotionAlphaTest",
-   "purpose": null
+   "purpose": "alpha 测试（等待）（MotionAlphaTest×2；41 条指令）",
+   "purpose_evidence": "syscall 统计：MotionAlphaTest×2；2 个调用点；写全局 g66,g120,g124",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x23827, 0x374E8 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x3746B",
@@ -42382,7 +42670,10 @@
    "immediates_n": 15,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 g65,g120,g151；调 0x23804,0x24072,0x37217",
+   "purpose_evidence": "0x37CF3..0x37F8A 共 281 条指令；2 个调用点；globals_written=g65,g120,g151；callees=0x23804,0x24072,0x37217,0x37F8B",
+   "purpose_next": "逐条读 0x37CF3..0x37F8A（281 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x37F8B",
@@ -42455,7 +42746,10 @@
    "immediates_n": 2,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 g859；调 （无）",
+   "purpose_evidence": "0x384DE..0x38504 共 20 条指令；2 个调用点；globals_written=g859；callees=无",
+   "purpose_next": "逐条读 0x384DE..0x38504（20 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x38505",
@@ -42517,7 +42811,10 @@
     "icon_play_bar"
    ],
    "sig": "PrimSetUV|PrimSetWH",
-   "purpose": null
+   "purpose": "图元 UV 设置 + 图元宽高设置（PrimSetUV×1、PrimSetWH×1；402 条指令）",
+   "purpose_evidence": "syscall 统计：PrimSetUV×1、PrimSetWH×1；1 个调用点；写全局 g123,g124,g129,g133",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x2354B, 0x235E8 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x38B22",
@@ -42646,7 +42943,10 @@
     "help_sys"
    ],
    "sig": "GraphLoad|PrimSetAlpha|PrimSetNull",
-   "purpose": null
+   "purpose": "图元 alpha/淡入淡出设置 + 图形装载（PrimSetAlpha×1、GraphLoad×1、PrimSetNull×1；24 条指令）",
+   "purpose_evidence": "syscall 统计：PrimSetAlpha×1、GraphLoad×1、PrimSetNull×1；3 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x2354B, 0x23804 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x39D8E",
@@ -42873,7 +43173,10 @@
    "immediates_n": 8,
    "strings": [],
    "sig": "ControlPulse|HistorySet|InputGetDown|InputGetState|PrimSetAlpha|TextClear|TextPrint|TextTest",
-   "purpose": null
+   "purpose": "控制脉冲 + 图元 alpha/淡入淡出设置（ControlPulse×10、PrimSetAlpha×10、HistorySet×6、InputGetState×6、InputGetDown×6、TextTest×2；420 条指令）",
+   "purpose_evidence": "syscall 统计：ControlPulse×10、PrimSetAlpha×10、HistorySet×6、InputGetState×6、InputGetDown×6、TextTest×2；3 个调用点；写全局 g71,g116,g222,g223",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x23827, 0x23BEA 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x3A76D",
@@ -42907,7 +43210,10 @@
    "immediates_n": 8,
    "strings": [],
    "sig": "ControlPulse|HistorySet|InputGetDown|InputGetState|PrimSetAlpha|TextClear",
-   "purpose": null
+   "purpose": "控制脉冲 + 图元 alpha/淡入淡出设置（ControlPulse×4、PrimSetAlpha×4、InputGetState×2、InputGetDown×2、TextClear×1、HistorySet×1；168 条指令）",
+   "purpose_evidence": "syscall 统计：ControlPulse×4、PrimSetAlpha×4、InputGetState×2、InputGetDown×2、TextClear×1、HistorySet×1；1 个调用点；写全局 g35,g250,g1454",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x36D10, 0x3F389 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x3A900",
@@ -42925,7 +43231,10 @@
    "immediates_n": 9,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 0x35FA0",
+   "purpose_evidence": "0x3A900..0x3AA01 共 108 条指令；3 个调用点；globals_written=无；callees=0x35FA0",
+   "purpose_next": "逐条读 0x3A900..0x3AA01（108 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x3AA02",
@@ -42945,7 +43254,10 @@
    "immediates_n": 5,
    "strings": [],
    "sig": "TextSpeed",
-   "purpose": null
+   "purpose": "文本速度（TextSpeed×1；41 条指令）",
+   "purpose_evidence": "syscall 统计：TextSpeed×1；4 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x3AA6E",
@@ -42963,7 +43275,10 @@
    "immediates_n": 0,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 g232；调 （无）",
+   "purpose_evidence": "0x3AA6E..0x3AA77 共 5 条指令；3 个调用点；globals_written=g232；callees=无",
+   "purpose_next": "逐条读 0x3AA6E..0x3AA77（5 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x3AA78",
@@ -42994,7 +43309,10 @@
    "immediates_n": 16,
    "strings": [],
    "sig": "PrimSetAlpha|TextColor|TextFont|TextSpeed",
-   "purpose": null
+   "purpose": "图元 alpha/淡入淡出设置 + 文本字体（PrimSetAlpha×1、TextFont×1、TextColor×1、TextSpeed×1；52 条指令）",
+   "purpose_evidence": "syscall 统计：PrimSetAlpha×1、TextFont×1、TextColor×1、TextSpeed×1；1 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x35C10, 0x35D76 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x3AAEF",
@@ -43120,7 +43438,10 @@
    "immediates_n": 7,
    "strings": [],
    "sig": "AudioSilentOn|PrimSetUV|PrimSetWH",
-   "purpose": null
+   "purpose": "图元 UV 设置 + 图元宽高设置（PrimSetUV×1、PrimSetWH×1、AudioSilentOn×1；61 条指令）",
+   "purpose_evidence": "syscall 统计：PrimSetUV×1、PrimSetWH×1、AudioSilentOn×1；1 个调用点；写全局 g121,g222,g223,g234",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x36D10, 0x39F27 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x3B216",
@@ -43191,7 +43512,10 @@
    "immediates_n": 52,
    "strings": [],
    "sig": "InputGetCursIn|InputGetCursX|InputGetCursY|InputGetWheel|PrimSetRS|PrimSetXY|TimerGet|TimerSet",
-   "purpose": null
+   "purpose": "计时器读取 + 计时器设置（TimerGet×6、TimerSet×5、InputGetWheel×3、InputGetCursIn×2、PrimSetRS×1、InputGetCursX×1；871 条指令）",
+   "purpose_evidence": "syscall 统计：TimerGet×6、TimerSet×5、InputGetWheel×3、InputGetCursIn×2、PrimSetRS×1、InputGetCursX×1；3 个调用点；写全局 g90,g163,g172,g174",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x23804, 0x24093 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x3B9DC",
@@ -43227,7 +43551,10 @@
    "immediates_n": 11,
    "strings": [],
    "sig": "MotionAnimStop",
-   "purpose": null
+   "purpose": "帧动画停止（MotionAnimStop×2；180 条指令）",
+   "purpose_evidence": "syscall 统计：MotionAnimStop×2；4 个调用点；写全局 g90,g155,g163,g165",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x23804, 0x35A37 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x3BBC2",
@@ -43270,7 +43597,10 @@
    "immediates_n": 50,
    "strings": [],
    "sig": "InputGetDown|InputGetState|MotionMoveTest|PrimHit",
-   "purpose": null
+   "purpose": "prim 命中测试 + 输入状态读取（PrimHit×11、InputGetState×11、InputGetDown×11、MotionMoveTest×10；785 条指令）",
+   "purpose_evidence": "syscall 统计：PrimHit×11、InputGetState×11、InputGetDown×11、MotionMoveTest×10；1 个调用点；写全局 g86,g121,g122,g123",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x23804, 0x23827 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x3C277",
@@ -43325,7 +43655,10 @@
    "immediates_n": 12,
    "strings": [],
    "sig": "InputGetDown",
-   "purpose": null
+   "purpose": "按键按下读取（InputGetDown×1；102 条指令）",
+   "purpose_evidence": "syscall 统计：InputGetDown×1；1 个调用点；写全局 g86",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x3CB65, 0x3CBD5 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x3C415",
@@ -43389,7 +43722,10 @@
    "immediates_n": 6,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 0x23804,0x23890,0x35D14",
+   "purpose_evidence": "0x3CB65..0x3CBD4 共 40 条指令；1 个调用点；globals_written=无；callees=0x23804,0x23890,0x35D14,0x3D788",
+   "purpose_next": "逐条读 0x3CB65..0x3CBD4（40 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x3CBD5",
@@ -43415,7 +43751,10 @@
    "immediates_n": 8,
    "strings": [],
    "sig": "SaveData",
-   "purpose": null
+   "purpose": "存档写入（SaveData×1；67 条指令）",
+   "purpose_evidence": "syscall 统计：SaveData×1；2 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x23804, 0x23890 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x3CC87",
@@ -43441,7 +43780,10 @@
    "immediates_n": 6,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 g188,g199；调 0x23804,0x23890,0x23FD1",
+   "purpose_evidence": "0x3CC87..0x3CD25 共 59 条指令；2 个调用点；globals_written=g188,g199；callees=0x23804,0x23890,0x23FD1,0x35D14",
+   "purpose_next": "逐条读 0x3CC87..0x3CD25（59 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x3CD26",
@@ -43463,7 +43805,10 @@
    "immediates_n": 6,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 0x23804,0x23827,0x23890",
+   "purpose_evidence": "0x3CD26..0x3CD9B 共 41 条指令；1 个调用点；globals_written=无；callees=0x23804,0x23827,0x23890,0x35D14",
+   "purpose_next": "逐条读 0x3CD26..0x3CD9B（41 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x3CD9C",
@@ -43492,7 +43837,10 @@
    "immediates_n": 3,
    "strings": [],
    "sig": "InputFlash",
-   "purpose": null
+   "purpose": "输入闪烁（InputFlash×1；66 条指令）",
+   "purpose_evidence": "syscall 统计：InputFlash×1；3 个调用点；写全局 g204",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x24093, 0x36CA6 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x3CE35",
@@ -43517,7 +43865,10 @@
    "immediates_n": 8,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 g203；调 0x23804,0x23827,0x23890",
+   "purpose_evidence": "0x3CE35..0x3CFDF 共 149 条指令；2 个调用点；globals_written=g203；callees=0x23804,0x23827,0x23890,0x35D14",
+   "purpose_next": "逐条读 0x3CE35..0x3CFDF（149 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x3CFE0",
@@ -43541,7 +43892,10 @@
    "immediates_n": 7,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 g202；调 0x23804,0x23827,0x23890",
+   "purpose_evidence": "0x3CFE0..0x3D0FB 共 99 条指令；3 个调用点；globals_written=g202；callees=0x23804,0x23827,0x23890,0x35D14",
+   "purpose_next": "逐条读 0x3CFE0..0x3D0FB（99 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x3D0FC",
@@ -43563,7 +43917,10 @@
    "immediates_n": 6,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 0x23804,0x23827,0x23890",
+   "purpose_evidence": "0x3D0FC..0x3D17C 共 45 条指令；1 个调用点；globals_written=无；callees=0x23804,0x23827,0x23890,0x35D14",
+   "purpose_next": "逐条读 0x3D0FC..0x3D17C（45 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x3D17D",
@@ -43590,7 +43947,10 @@
    "immediates_n": 10,
    "strings": [],
    "sig": "ControlPulse",
-   "purpose": null
+   "purpose": "控制脉冲（ControlPulse×1；74 条指令）",
+   "purpose_evidence": "syscall 统计：ControlPulse×1；1 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x23804, 0x23827 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x3D253",
@@ -43614,7 +43974,10 @@
    "immediates_n": 9,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 g1600；调 0x23804,0x23827,0x23890",
+   "purpose_evidence": "0x3D253..0x3D381 共 107 条指令；1 个调用点；globals_written=g1600；callees=0x23804,0x23827,0x23890,0x35D14",
+   "purpose_next": "逐条读 0x3D253..0x3D381（107 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x3D382",
@@ -43647,7 +44010,10 @@
    "immediates_n": 6,
    "strings": [],
    "sig": "ControlPulse",
-   "purpose": null
+   "purpose": "控制脉冲（ControlPulse×1；104 条指令）",
+   "purpose_evidence": "syscall 统计：ControlPulse×1；1 个调用点；写全局 g34,g86,g152,g158",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x23804, 0x23827 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x3D4A4",
@@ -43676,7 +44042,10 @@
    "immediates_n": 6,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 g34,g152,g158；调 0x23804,0x23827,0x23890",
+   "purpose_evidence": "0x3D4A4..0x3D55B 共 66 条指令；1 个调用点；globals_written=g34,g152,g158；callees=0x23804,0x23827,0x23890,0x24093",
+   "purpose_next": "逐条读 0x3D4A4..0x3D55B（66 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x3D55C",
@@ -43706,7 +44075,10 @@
    "immediates_n": 28,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 g134,g135,g136,g137；调 0x23804",
+   "purpose_evidence": "0x3D55C..0x3D787 共 200 条指令；2 个调用点；globals_written=g134,g135,g136,g137,g138,g139；callees=0x23804",
+   "purpose_next": "逐条读 0x3D55C..0x3D787（200 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x3D788",
@@ -43768,7 +44140,10 @@
    "immediates_n": 3,
    "strings": [],
    "sig": "SaveData",
-   "purpose": null
+   "purpose": "存档写入（SaveData×1；23 条指令）",
+   "purpose_evidence": "syscall 统计：SaveData×1；1 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x23977, 0x577C8 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x3D989",
@@ -43786,7 +44161,10 @@
    "immediates_n": 1,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 g147；调 （无）",
+   "purpose_evidence": "0x3D989..0x3D99D 共 10 条指令；1 个调用点；globals_written=g147；callees=无",
+   "purpose_next": "逐条读 0x3D989..0x3D99D（10 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x3D99E",
@@ -43810,7 +44188,10 @@
    "immediates_n": 5,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 g136,g187,g199；调 0x23804,0x23827,0x3D989",
+   "purpose_evidence": "0x3D99E..0x3D9EA 共 29 条指令；1 个调用点；globals_written=g136,g187,g199；callees=0x23804,0x23827,0x3D989",
+   "purpose_next": "逐条读 0x3D99E..0x3D9EA（29 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x3D9EB",
@@ -43835,7 +44216,10 @@
    "immediates_n": 1,
    "strings": [],
    "sig": "HistoryGet",
-   "purpose": null
+   "purpose": "引擎命令组合（HistoryGet×1；25 条指令）",
+   "purpose_evidence": "syscall 统计：HistoryGet×1；1 个调用点；写全局 g282",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x2977D, 0x423D1 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x3DA2E",
@@ -43855,7 +44239,10 @@
    "immediates_n": 3,
    "strings": [],
    "sig": "TimerSet",
-   "purpose": null
+   "purpose": "计时器设置（TimerSet×2；35 条指令）",
+   "purpose_evidence": "syscall 统计：TimerSet×2；3 个调用点；写全局 g200",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x3DA80",
@@ -43874,7 +44261,10 @@
    "immediates_n": 3,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 0x23FDB,0x415AE",
+   "purpose_evidence": "0x3DA80..0x3DAB3 共 20 条指令；3 个调用点；globals_written=无；callees=0x23FDB,0x415AE",
+   "purpose_next": "逐条读 0x3DA80..0x3DAB3（20 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x3DB12",
@@ -44078,7 +44468,10 @@
     "graph_bg/"
    ],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "场景内联片段：含台词『graph/』（56 条指令）",
+   "purpose_evidence": "体内 pushstring 0x3E256、0x3E269；无 syscall ⇒ 演出全部通过调用其它函数完成；1 个调用点",
+   "purpose_next": "所属章节/子场景未定：下一步沿调用者往上找（本章体或子场景体）",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x3E2C7",
@@ -44100,7 +44493,10 @@
    "immediates_n": 15,
    "strings": [],
    "sig": "ColorSet",
-   "purpose": null
+   "purpose": "调色板设置（ColorSet×1；156 条指令）",
+   "purpose_evidence": "syscall 统计：ColorSet×1；1 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x35AB7, 0x35C54 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x3E429",
@@ -44119,7 +44515,10 @@
    "immediates_n": 6,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 0x2361E,0x47385",
+   "purpose_evidence": "0x3E429..0x3E4B0 共 50 条指令；1 个调用点；globals_written=无；callees=0x2361E,0x47385",
+   "purpose_next": "逐条读 0x3E429..0x3E4B0（50 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x3E64F",
@@ -44199,7 +44598,10 @@
    "immediates_n": 7,
    "strings": [],
    "sig": "DissolveWait|GraphLoad|PrimSetNull",
-   "purpose": null
+   "purpose": "图元清空 + 图形装载（PrimSetNull×2、GraphLoad×2、DissolveWait×1；73 条指令）",
+   "purpose_evidence": "syscall 统计：PrimSetNull×2、GraphLoad×2、DissolveWait×1；1 个调用点；写全局 g74,g610",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x235C9, 0x3EB50 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x3EB50",
@@ -44218,7 +44620,10 @@
    "immediates_n": 5,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 0x234A3,0x234E5",
+   "purpose_evidence": "0x3EB50..0x3EBB7 共 41 条指令；1 个调用点；globals_written=无；callees=0x234A3,0x234E5",
+   "purpose_next": "逐条读 0x3EB50..0x3EBB7（41 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x3EBB8",
@@ -44237,7 +44642,10 @@
    "immediates_n": 6,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 0x2361E,0x47385",
+   "purpose_evidence": "0x3EBB8..0x3EC3F 共 50 条指令；1 个调用点；globals_written=无；callees=0x2361E,0x47385",
+   "purpose_next": "逐条读 0x3EBB8..0x3EC3F（50 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x3EC40",
@@ -44340,7 +44748,10 @@
    "immediates_n": 3,
    "strings": [],
    "sig": "MotionMoveRTest|MotionMoveTest|MotionMoveZTest",
-   "purpose": null
+   "purpose": "位移测试（等待） + 位移 Z 测试（等待）（MotionMoveTest×2、MotionMoveZTest×2、MotionMoveRTest×2；57 条指令）",
+   "purpose_evidence": "syscall 统计：MotionMoveTest×2、MotionMoveZTest×2、MotionMoveRTest×2；1 个调用点；写全局 g14",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x23827 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x3F2FE",
@@ -44383,7 +44794,10 @@
    "immediates_n": 0,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 0x3F25A",
+   "purpose_evidence": "0x3F33C..0x3F345 共 4 条指令；5 个调用点；globals_written=无；callees=0x3F25A",
+   "purpose_next": "逐条读 0x3F33C..0x3F345（4 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x3F389",
@@ -44532,7 +44946,10 @@
    "immediates_n": 3,
    "strings": [],
    "sig": "V3DMotionStop",
-   "purpose": null
+   "purpose": "引擎命令组合（V3DMotionStop×1；45 条指令）",
+   "purpose_evidence": "syscall 统计：V3DMotionStop×1；3 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x360B3, 0x3F8CA 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x3F6A0",
@@ -44619,7 +45036,10 @@
    "immediates_n": 6,
    "strings": [],
    "sig": "PrimSetAlpha",
-   "purpose": null
+   "purpose": "图元 alpha/淡入淡出设置（PrimSetAlpha×1；56 条指令）",
+   "purpose_evidence": "syscall 统计：PrimSetAlpha×1；3 个调用点；写全局 g70",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x3F389 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x3F94E",
@@ -44664,7 +45084,10 @@
    "immediates_n": 1,
    "strings": [],
    "sig": "MotionAlphaStop|V3DMotionStop",
-   "purpose": null
+   "purpose": "alpha 动画停止（MotionAlphaStop×1、V3DMotionStop×1；6 条指令）",
+   "purpose_evidence": "syscall 统计：MotionAlphaStop×1、V3DMotionStop×1；1 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x3FA27",
@@ -44764,7 +45187,10 @@
    "immediates_n": 2,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 g22；调 （无）",
+   "purpose_evidence": "0x3FB5D..0x3FB7A 共 12 条指令；1 个调用点；globals_written=g22；callees=无",
+   "purpose_next": "逐条读 0x3FB5D..0x3FB7A（12 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x3FB7B",
@@ -44825,7 +45251,10 @@
    "immediates_n": 16,
    "strings": [],
    "sig": "InputGetState|MotionMoveTest",
-   "purpose": null
+   "purpose": "位移测试（等待） + 输入状态读取（MotionMoveTest×30、InputGetState×6；867 条指令）",
+   "purpose_evidence": "syscall 统计：MotionMoveTest×30、InputGetState×6；1 个调用点；写全局 g20",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x23827, 0x35A37 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x403BD",
@@ -44853,7 +45282,10 @@
    "immediates_n": 11,
    "strings": [],
    "sig": "InputGetState|MotionMoveTest",
-   "purpose": null
+   "purpose": "位移测试（等待） + 输入状态读取（MotionMoveTest×20、InputGetState×5；751 条指令）",
+   "purpose_evidence": "syscall 统计：MotionMoveTest×20、InputGetState×5；1 个调用点；写全局 g20",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x23827, 0x35A37 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x40A53",
@@ -44881,7 +45313,10 @@
    "immediates_n": 41,
    "strings": [],
    "sig": "InputGetState|MotionMoveTest",
-   "purpose": null
+   "purpose": "位移测试（等待） + 输入状态读取（MotionMoveTest×10、InputGetState×5；696 条指令）",
+   "purpose_evidence": "syscall 统计：MotionMoveTest×10、InputGetState×5；1 个调用点；写全局 g20",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x23827, 0x35A37 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x410D1",
@@ -44909,7 +45344,10 @@
    "immediates_n": 12,
    "strings": [],
    "sig": "InputGetState|MotionMoveTest",
-   "purpose": null
+   "purpose": "输入状态读取 + 位移测试（等待）（InputGetState×6、MotionMoveTest×5；405 条指令）",
+   "purpose_evidence": "syscall 统计：InputGetState×6、MotionMoveTest×5；1 个调用点；写全局 g20",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x23827, 0x35A37 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x4148A",
@@ -44950,7 +45388,10 @@
    "immediates_n": 2,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 g21；调 0x23827",
+   "purpose_evidence": "0x41493..0x414BE 共 15 条指令；3 个调用点；globals_written=g21；callees=0x23827",
+   "purpose_next": "逐条读 0x41493..0x414BE（15 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x414BF",
@@ -44975,7 +45416,10 @@
     "se_sys/004"
    ],
    "sig": "SoundLoad",
-   "purpose": null
+   "purpose": "音效装载（SoundLoad×13；42 条指令）",
+   "purpose_evidence": "syscall 统计：SoundLoad×13；1 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x415AE",
@@ -45249,7 +45693,10 @@
    "immediates_n": 1,
    "strings": [],
    "sig": "AudioStop",
-   "purpose": null
+   "purpose": "音频停止（AudioStop×1；17 条指令）",
+   "purpose_evidence": "syscall 统计：AudioStop×1；1 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x42255",
@@ -45293,7 +45740,10 @@
    "immediates_n": 1,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 0x42255",
+   "purpose_evidence": "0x4228F..0x4229A 共 5 条指令；1 个调用点；globals_written=无；callees=0x42255",
+   "purpose_next": "逐条读 0x4228F..0x4229A（5 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x422FC",
@@ -45315,7 +45765,10 @@
    "immediates_n": 4,
    "strings": [],
    "sig": "AudioVol|InputGetState",
-   "purpose": null
+   "purpose": "音量设置 + 输入状态读取（AudioVol×2、InputGetState×1；45 条指令）",
+   "purpose_evidence": "syscall 统计：AudioVol×2、InputGetState×1；3 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x4236E",
@@ -45343,7 +45796,10 @@
    "immediates_n": 5,
    "strings": [],
    "sig": "AudioType|AudioVol",
-   "purpose": null
+   "purpose": "音量设置（AudioType×4、AudioVol×4；43 条指令）",
+   "purpose_evidence": "syscall 统计：AudioType×4、AudioVol×4；1 个调用点；写全局 g207,g209,g211,g212",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x423D1",
@@ -45406,7 +45862,10 @@
     "voice2/"
    ],
    "sig": "AudioLoad|AudioPlay|AudioState|AudioStop|AudioVol|InputGetState|IntToText",
-   "purpose": null
+   "purpose": "输入状态读取 + 音频停止（InputGetState×3、AudioStop×2、IntToText×1、AudioVol×1、AudioLoad×1、AudioPlay×1；110 条指令）",
+   "purpose_evidence": "syscall 统计：InputGetState×3、AudioStop×2、IntToText×1、AudioVol×1、AudioLoad×1、AudioPlay×1；3 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x23827 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x42606",
@@ -45428,7 +45887,10 @@
    "immediates_n": 1,
    "strings": [],
    "sig": "AudioLoad|AudioStop|AudioVol",
-   "purpose": null
+   "purpose": "音量设置 + 音频停止（AudioVol×2、AudioStop×2、AudioLoad×2；23 条指令）",
+   "purpose_evidence": "syscall 统计：AudioVol×2、AudioStop×2、AudioLoad×2；1 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x4263B",
@@ -45448,7 +45910,10 @@
    "immediates_n": 0,
    "strings": [],
    "sig": "AudioLoad",
-   "purpose": null
+   "purpose": "音频装载（AudioLoad×2；13 条指令）",
+   "purpose_evidence": "syscall 统计：AudioLoad×2；1 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x4267D",
@@ -45468,7 +45933,10 @@
    "immediates_n": 1,
    "strings": [],
    "sig": "AudioStop",
-   "purpose": null
+   "purpose": "音频停止（AudioStop×2；9 条指令）",
+   "purpose_evidence": "syscall 统计：AudioStop×2；2 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x42694",
@@ -45488,7 +45956,10 @@
    "immediates_n": 0,
    "strings": [],
    "sig": "AudioLoad",
-   "purpose": null
+   "purpose": "音频装载（AudioLoad×2；9 条指令）",
+   "purpose_evidence": "syscall 统计：AudioLoad×2；2 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x426A7",
@@ -45530,7 +46001,10 @@
     ".mpg"
    ],
    "sig": "InputGetState|IntToText|Movie|MovieState|MovieStop",
-   "purpose": null
+   "purpose": "整数转文本 + 输入状态读取（MovieState×3、IntToText×2、Movie×2、InputGetState×2、MovieStop×2；257 条指令）",
+   "purpose_evidence": "syscall 统计：MovieState×3、IntToText×2、Movie×2、InputGetState×2、MovieStop×2；4 个调用点；写全局 g285",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x0E75B, 0x234E5 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x42AC6",
@@ -45640,7 +46114,10 @@
    "immediates_n": 13,
    "strings": [],
    "sig": "ColorSet",
-   "purpose": null
+   "purpose": "调色板设置（ColorSet×1；169 条指令）",
+   "purpose_evidence": "syscall 统计：ColorSet×1；2 个调用点；写全局 g16,g116",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x35955, 0x36C84 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x42E14",
@@ -45804,7 +46281,10 @@
    "immediates_n": 7,
    "strings": [],
    "sig": "ThreadExit|ThreadStart",
-   "purpose": null
+   "purpose": "线程退出 + 线程启动（ThreadExit×1、ThreadStart×1；30 条指令）",
+   "purpose_evidence": "syscall 统计：ThreadExit×1、ThreadStart×1；1 个调用点；写全局 g839,g840,g841,g842",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x235C9 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x43ECC",
@@ -45862,7 +46342,10 @@
     "bu_effect2_F_1"
    ],
    "sig": "PrimSetAlpha|PrimSetRS|PrimSetZ",
-   "purpose": null
+   "purpose": "线程入口：背景特效线程（`bu_effect1_F_1`/`bu_effect1_N_1`）：PrimSetZ/PrimSetRS/PrimSetAlpha 组",
+   "purpose_evidence": "被 `0x43E73` 在 0x43EC2 作为线程入口压栈（initstack 入口，无任何 call 指向）；4821 条指令",
+   "purpose_next": null,
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x47385",
@@ -45885,7 +46368,10 @@
    "immediates_n": 9,
    "strings": [],
    "sig": "ThreadExit",
-   "purpose": null
+   "purpose": "线程退出（ThreadExit×1；71 条指令）",
+   "purpose_evidence": "syscall 统计：ThreadExit×1；4 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x235C9, 0x3F389 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x47431",
@@ -45926,7 +46412,10 @@
    "immediates_n": 6,
    "strings": [],
    "sig": "PrimSetDraw",
-   "purpose": null
+   "purpose": "图元可见性设置（PrimSetDraw×5；22 条指令）",
+   "purpose_evidence": "syscall 统计：PrimSetDraw×5；1 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x47475",
@@ -45946,7 +46435,10 @@
    "immediates_n": 7,
    "strings": [],
    "sig": "PrimSetDraw",
-   "purpose": null
+   "purpose": "图元可见性设置（PrimSetDraw×5；22 条指令）",
+   "purpose_evidence": "syscall 统计：PrimSetDraw×5；1 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x474AD",
@@ -46304,7 +46796,10 @@
    "immediates_n": 3,
    "strings": [],
    "sig": "PartsMotionTest",
-   "purpose": null
+   "purpose": "引擎命令组合（PartsMotionTest×1；22 条指令）",
+   "purpose_evidence": "syscall 统计：PartsMotionTest×1；2 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x23827 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x4F0B9",
@@ -46354,7 +46849,10 @@
    "immediates_n": 0,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 g12；调 （无）",
+   "purpose_evidence": "0x4F3AE..0x4F3B7 共 5 条指令；3 个调用点；globals_written=g12；callees=无",
+   "purpose_next": "逐条读 0x4F3AE..0x4F3B7（5 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x4F4B6",
@@ -46376,7 +46874,10 @@
    "immediates_n": 5,
    "strings": [],
    "sig": "MotionMoveRStop|MotionMoveStop|MotionMoveZStop",
-   "purpose": null
+   "purpose": "位移动画停止 + 位移 Z 停止（MotionMoveStop×2、MotionMoveZStop×2、MotionMoveRStop×2；118 条指令）",
+   "purpose_evidence": "syscall 统计：MotionMoveStop×2、MotionMoveZStop×2、MotionMoveRStop×2；3 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x235C9 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x4F5E3",
@@ -46398,7 +46899,10 @@
    "immediates_n": 5,
    "strings": [],
    "sig": "MotionMoveRStop|MotionMoveStop|MotionMoveZStop",
-   "purpose": null
+   "purpose": "位移动画停止 + 位移 Z 停止（MotionMoveStop×2、MotionMoveZStop×2、MotionMoveRStop×2；118 条指令）",
+   "purpose_evidence": "syscall 统计：MotionMoveStop×2、MotionMoveZStop×2、MotionMoveRStop×2；2 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x235C9 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x4F710",
@@ -46442,7 +46946,10 @@
    "immediates_n": 3,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 g838；调 （无）",
+   "purpose_evidence": "0x4F87F..0x4F8B0 共 19 条指令；1 个调用点；globals_written=g838；callees=无",
+   "purpose_next": "逐条读 0x4F87F..0x4F8B0（19 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x4F8B1",
@@ -46481,7 +46988,10 @@
    "immediates_n": 0,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 g115；调 （无）",
+   "purpose_evidence": "0x4F8BB..0x4F8C4 共 5 条指令；2 个调用点；globals_written=g115；callees=无",
+   "purpose_next": "逐条读 0x4F8BB..0x4F8C4（5 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x4F8C5",
@@ -46504,7 +47014,10 @@
    "immediates_n": 7,
    "strings": [],
    "sig": "GraphLoad|PrimSetNull",
-   "purpose": null
+   "purpose": "图元清空 + 图形装载（PrimSetNull×4、GraphLoad×4；38 条指令）",
+   "purpose_evidence": "syscall 统计：PrimSetNull×4、GraphLoad×4；1 个调用点；写全局 g16",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x4AFC8 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x4F92F",
@@ -46550,7 +47063,10 @@
     "sel_bunner2"
    ],
    "sig": "PrimSetOP|PrimSetText|PrimSetZ|TextColor|TextFont|TextSpeed",
-   "purpose": null
+   "purpose": "图元 OP（叠加）设置 + 图元文本设置（PrimSetOP×18、PrimSetText×6、TextFont×6、TextColor×6、TextSpeed×6、PrimSetZ×6；607 条指令）",
+   "purpose_evidence": "syscall 统计：PrimSetOP×18、PrimSetText×6、TextFont×6、TextColor×6、TextSpeed×6、PrimSetZ×6；3 个调用点；写全局 g93,g94,g103,g105",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x234A3, 0x234E5 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x5004D",
@@ -46722,7 +47238,10 @@
    "immediates_n": 10,
    "strings": [],
    "sig": "TextClear|TextColor|TextPrint",
-   "purpose": null
+   "purpose": "文本颜色 + 文本清空（TextColor×1、TextClear×1、TextPrint×1；39 条指令）",
+   "purpose_evidence": "syscall 统计：TextColor×1、TextClear×1、TextPrint×1；4 个调用点；写全局 g101,g108,g251",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x23804 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x5300B",
@@ -46750,7 +47269,10 @@
    "immediates_n": 10,
    "strings": [],
    "sig": "TextClear|TextColor|TextPrint",
-   "purpose": null
+   "purpose": "文本颜色 + 文本清空（TextColor×1、TextClear×1、TextPrint×1；39 条指令）",
+   "purpose_evidence": "syscall 统计：TextColor×1、TextClear×1、TextPrint×1；4 个调用点；写全局 g101,g109,g251",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x23804 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x53073",
@@ -46778,7 +47300,10 @@
    "immediates_n": 10,
    "strings": [],
    "sig": "TextClear|TextColor|TextPrint",
-   "purpose": null
+   "purpose": "文本颜色 + 文本清空（TextColor×1、TextClear×1、TextPrint×1；39 条指令）",
+   "purpose_evidence": "syscall 统计：TextColor×1、TextClear×1、TextPrint×1；4 个调用点；写全局 g101,g110,g251",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x23804 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x530DB",
@@ -46806,7 +47331,10 @@
    "immediates_n": 10,
    "strings": [],
    "sig": "TextClear|TextColor|TextPrint",
-   "purpose": null
+   "purpose": "文本颜色 + 文本清空（TextColor×1、TextClear×1、TextPrint×1；39 条指令）",
+   "purpose_evidence": "syscall 统计：TextColor×1、TextClear×1、TextPrint×1；4 个调用点；写全局 g101,g111,g251",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x23804 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x53143",
@@ -46834,7 +47362,10 @@
    "immediates_n": 10,
    "strings": [],
    "sig": "TextClear|TextColor|TextPrint",
-   "purpose": null
+   "purpose": "文本颜色 + 文本清空（TextColor×1、TextClear×1、TextPrint×1；39 条指令）",
+   "purpose_evidence": "syscall 统计：TextColor×1、TextClear×1、TextPrint×1；3 个调用点；写全局 g101,g112,g251",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x23804 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x531AB",
@@ -47038,7 +47569,10 @@
    "immediates_n": 12,
    "strings": [],
    "sig": "MotionMoveS2|MotionMoveTest",
-   "purpose": null
+   "purpose": "线程入口：菜单选项动画线程：MotionMoveS2 + MotionMoveTest",
+   "purpose_evidence": "被 `0x50B96（主菜单输入循环）` 在 0x52CD9 作为线程入口压栈（initstack 入口，无任何 call 指向）；486 条指令",
+   "purpose_next": null,
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x53797",
@@ -47120,7 +47654,10 @@
    "immediates_n": 50,
    "strings": [],
    "sig": "PrimSetAlpha",
-   "purpose": null
+   "purpose": "图元 alpha/淡入淡出设置（PrimSetAlpha×48；1182 条指令）",
+   "purpose_evidence": "syscall 统计：PrimSetAlpha×48；5 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x23804, 0x3F389 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x54520",
@@ -47153,7 +47690,10 @@
     "sys_load_1"
    ],
    "sig": "PrimSetAlpha|PrimSetBlend",
-   "purpose": null
+   "purpose": "图元 alpha/淡入淡出设置 + 图元混合模式设置（PrimSetAlpha×12、PrimSetBlend×3；481 条指令）",
+   "purpose_evidence": "syscall 统计：PrimSetAlpha×12、PrimSetBlend×3；1 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x2354B, 0x235E8 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x54C68",
@@ -47213,7 +47753,10 @@
    "immediates_n": 75,
    "strings": [],
    "sig": "ControlPulse|InputFlash|InputGetCursX|InputGetCursY|InputGetDown|InputGetState|MotionAlpha|MotionAlphaTest|MotionMoveS2|MotionMoveTest|PrimHit|PrimSetAlpha|PrimSetWH|SaveData|TimerSet",
-   "purpose": null
+   "purpose": "alpha 动画 + prim 命中测试（MotionAlpha×26、PrimHit×14、InputGetCursX×10、InputGetCursY×10、MotionAlphaTest×5、ControlPulse×5；2757 条指令）",
+   "purpose_evidence": "syscall 统计：MotionAlpha×26、PrimHit×14、InputGetCursX×10、InputGetCursY×10、MotionAlphaTest×5、ControlPulse×5；5 个调用点；写全局 g83,g152,g153,g155",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x23804, 0x23827 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x56903",
@@ -47235,7 +47778,10 @@
    "immediates_n": 32,
    "strings": [],
    "sig": "PrimSetAlpha",
-   "purpose": null
+   "purpose": "图元 alpha/淡入淡出设置（PrimSetAlpha×1；66 条指令）",
+   "purpose_evidence": "syscall 统计：PrimSetAlpha×1；4 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x235C9 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x569FF",
@@ -47253,7 +47799,10 @@
    "immediates_n": 33,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 0x3F389",
+   "purpose_evidence": "0x569FF..0x56C20 共 284 条指令；1 个调用点；globals_written=无；callees=0x3F389",
+   "purpose_next": "逐条读 0x569FF..0x56C20（284 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x56C21",
@@ -47316,7 +47865,10 @@
    "immediates_n": 27,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 0x23804,0x35D14",
+   "purpose_evidence": "0x56FBA..0x57139 共 139 条指令；2 个调用点；globals_written=无；callees=0x23804,0x35D14",
+   "purpose_next": "逐条读 0x56FBA..0x57139（139 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x5713A",
@@ -47365,7 +47917,10 @@
    "immediates_n": 10,
    "strings": [],
    "sig": "MotionAlpha|PrimSetAlpha",
-   "purpose": null
+   "purpose": "图元 alpha/淡入淡出设置 + alpha 动画（PrimSetAlpha×1、MotionAlpha×1；39 条指令）",
+   "purpose_evidence": "syscall 统计：PrimSetAlpha×1、MotionAlpha×1；1 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x2361E, 0x35C54 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x57325",
@@ -47387,7 +47942,10 @@
    "immediates_n": 6,
    "strings": [],
    "sig": "MotionAlpha",
-   "purpose": null
+   "purpose": "alpha 动画（MotionAlpha×1；40 条指令）",
+   "purpose_evidence": "syscall 统计：MotionAlpha×1；4 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x23804 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x57383",
@@ -47420,7 +47978,10 @@
     "menu_title_mes"
    ],
    "sig": "PrimExitGroup|PrimSetAlpha",
-   "purpose": null
+   "purpose": "图元 alpha/淡入淡出设置（PrimSetAlpha×1、PrimExitGroup×1；345 条指令）",
+   "purpose_evidence": "syscall 统计：PrimSetAlpha×1、PrimExitGroup×1；1 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x2354B, 0x235C9 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x577C8",
@@ -47501,7 +48062,10 @@
    "immediates_n": 6,
    "strings": [],
    "sig": "InputFlash",
-   "purpose": null
+   "purpose": "输入闪烁（InputFlash×1；58 条指令）",
+   "purpose_evidence": "syscall 统计：InputFlash×1；2 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x3F436 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x58026",
@@ -47591,7 +48155,10 @@
     "logo_favo_view_p1"
    ],
    "sig": "ControlPulse|InputGetDown|MotionAlpha|MotionAlphaTest|MotionMoveR|MotionMoveS2|MotionMoveZ|PrimSetAlpha|PrimSetOP|PrimSetZ",
-   "purpose": null
+   "purpose": "alpha 动画 + 按键按下读取（MotionAlpha×19、InputGetDown×6、PrimSetAlpha×5、PrimSetOP×3、MotionMoveR×3、MotionMoveS2×3；420 条指令）",
+   "purpose_evidence": "syscall 统计：MotionAlpha×19、InputGetDown×6、PrimSetAlpha×5、PrimSetOP×3、MotionMoveR×3、MotionMoveS2×3；1 个调用点；写全局 g9",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x22BD6, 0x2354B 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x584D8",
@@ -47638,7 +48205,10 @@
     "title_bg1_D"
    ],
    "sig": "MotionAnimStop|MotionMoveRStop|MotionMoveS2Stop|MotionMoveZStop|PrimSetAlpha|PrimSetDraw|PrimSetOP|PrimSetRS|PrimSetXY|PrimSetZ",
-   "purpose": null
+   "purpose": "图元可见性设置 + 图元 alpha/淡入淡出设置（PrimSetDraw×10、PrimSetAlpha×8、MotionMoveS2Stop×7、MotionMoveRStop×7、MotionAnimStop×5、PrimSetZ×4；727 条指令）",
+   "purpose_evidence": "syscall 统计：PrimSetDraw×10、PrimSetAlpha×8、MotionMoveS2Stop×7、MotionMoveRStop×7、MotionAnimStop×5、PrimSetZ×4；4 个调用点；写全局 g10,g74,g238",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x234E5, 0x2354B 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x59087",
@@ -47693,7 +48263,10 @@
    "immediates_n": 55,
    "strings": [],
    "sig": "ControlPulse|DissolveWait|InputGetCursX|InputGetCursY|InputGetDown|InputGetState|MotionAlpha|MotionAlphaStop|MotionAlphaTest|MotionMoveR|MotionMoveS2|MotionMoveS2Test|PrimHit|ThreadExit",
-   "purpose": null
+   "purpose": "按键按下读取 + 控制脉冲（InputGetDown×23、ControlPulse×11、MotionAlpha×11、PrimHit×5、MotionMoveS2×4、MotionMoveR×4；1537 条指令）",
+   "purpose_evidence": "syscall 统计：InputGetDown×23、ControlPulse×11、MotionAlpha×11、PrimHit×5、MotionMoveS2×4、MotionMoveR×4；1 个调用点；写全局 g10,g74,g236,g237",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x22BD6, 0x23804 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x59F13",
@@ -47780,7 +48353,10 @@
    "immediates_n": 41,
    "strings": [],
    "sig": "MotionAlpha|MotionAlphaStop|ThreadExit",
-   "purpose": null
+   "purpose": "alpha 动画 + alpha 动画停止（MotionAlpha×32、MotionAlphaStop×1、ThreadExit×1；232 条指令）",
+   "purpose_evidence": "syscall 统计：MotionAlpha×32、MotionAlphaStop×1、ThreadExit×1；1 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x23827 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x5A722",
@@ -47804,7 +48380,10 @@
     "taiken_start"
    ],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "场景内联片段：含台词『taiken_start』（32 条指令）",
+   "purpose_evidence": "体内 pushstring 0x5A736；无 syscall ⇒ 演出全部通过调用其它函数完成；1 个调用点",
+   "purpose_next": "所属章节/子场景未定：下一步沿调用者往上找（本章体或子场景体）",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x5A862",
@@ -47826,7 +48405,10 @@
    "immediates_n": 10,
    "strings": [],
    "sig": "MotionAnim",
-   "purpose": null
+   "purpose": "帧动画（MotionAnim×6；51 条指令）",
+   "purpose_evidence": "syscall 统计：MotionAnim×6；5 个调用点；写全局 g844",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x5A8E4",
@@ -47873,7 +48455,10 @@
    "immediates_n": 10,
    "strings": [],
    "sig": "MotionAnim",
-   "purpose": null
+   "purpose": "帧动画（MotionAnim×6；51 条指令）",
+   "purpose_evidence": "syscall 统计：MotionAnim×6；5 个调用点；写全局 g846",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x5A9E8",
@@ -48001,7 +48586,10 @@
     "Out"
    ],
    "sig": "AudioState|ControlPulse|DissolveWait|InputFlash|InputGetCursX|InputGetCursY|InputGetDown|InputGetState|InputGetWheel|MotionAlpha|MotionAlphaTest|MotionMove|MotionMoveRTest|MotionMoveTest|MotionMoveZTest|PrimHit|PrimSetUV|PrimSetWH|SaveData|TextSkip|TextSpeed|TimerGet|TimerSet|V3DMotionTest",
-   "purpose": null
+   "purpose": "线程入口：场景进/出过渡线程（字符串 In/Out；InputGetCursX/Y、InputGetState 轮询）",
+   "purpose_evidence": "被 `0x363AC` 在 0x36439 作为线程入口压栈（initstack 入口，无任何 call 指向）；2046 条指令",
+   "purpose_next": null,
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x5BD98",
@@ -48028,7 +48616,10 @@
    "immediates_n": 5,
    "strings": [],
    "sig": "InputGetDown|WindowMode",
-   "purpose": null
+   "purpose": "按键按下读取（WindowMode×3、InputGetDown×1；70 条指令）",
+   "purpose_evidence": "syscall 统计：WindowMode×3、InputGetDown×1；4 个调用点；写全局 g63,g1305",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x23804, 0x7088D 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x5BE4F",
@@ -48056,7 +48647,10 @@
    "immediates_n": 22,
    "strings": [],
    "sig": "InputGetState|PrimHit",
-   "purpose": null
+   "purpose": "prim 命中测试 + 输入状态读取（PrimHit×11、InputGetState×1；217 条指令）",
+   "purpose_evidence": "syscall 统计：PrimHit×11、InputGetState×1；1 个调用点；写全局 g150,g278",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x23804, 0x35A37 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x5C001",
@@ -48080,7 +48674,10 @@
    "immediates_n": 7,
    "strings": [],
    "sig": "CursorShow|InputGetCursX|InputGetCursY|TimerGet|TimerSet",
-   "purpose": null
+   "purpose": "计时器读取 + 光标 X 读取（CursorShow×4、TimerGet×3、InputGetCursX×1、InputGetCursY×1、TimerSet×1；57 条指令）",
+   "purpose_evidence": "syscall 统计：CursorShow×4、TimerGet×3、InputGetCursX×1、InputGetCursY×1、TimerSet×1；5 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x5C079",
@@ -48120,7 +48717,10 @@
    "immediates_n": 18,
    "strings": [],
    "sig": "ControlPulse|ExitMode|InputGetDown|InputGetState|MotionMoveTest|TextPause",
-   "purpose": null
+   "purpose": "线程入口：退出/脉冲线程：ControlPulse、ExitMode、InputGetDown",
+   "purpose_evidence": "被 `0x363AC` 在 0x36443 作为线程入口压栈（initstack 入口，无任何 call 指向）；551 条指令",
+   "purpose_next": null,
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x5C52C",
@@ -48212,7 +48812,10 @@
    "immediates_n": 7,
    "strings": [],
    "sig": "MotionMoveTest|V3DMotionTest",
-   "purpose": null
+   "purpose": "位移测试（等待） + 3D 动画测试（等待）（MotionMoveTest×4、V3DMotionTest×1；134 条指令）",
+   "purpose_evidence": "syscall 统计：MotionMoveTest×4、V3DMotionTest×1；1 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x23827, 0x3F436 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x5CEAB",
@@ -48235,7 +48838,10 @@
    "immediates_n": 6,
    "strings": [],
    "sig": "MotionMoveTest",
-   "purpose": null
+   "purpose": "位移测试（等待）（MotionMoveTest×8；210 条指令）",
+   "purpose_evidence": "syscall 统计：MotionMoveTest×8；1 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x23827, 0x3F436 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x5D041",
@@ -48259,7 +48865,10 @@
    "immediates_n": 8,
    "strings": [],
    "sig": "MotionMoveTest|V3DMotionTest",
-   "purpose": null
+   "purpose": "位移测试（等待） + 3D 动画测试（等待）（MotionMoveTest×4、V3DMotionTest×1；138 条指令）",
+   "purpose_evidence": "syscall 统计：MotionMoveTest×4、V3DMotionTest×1；1 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x23827, 0x3F436 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x5D156",
@@ -48283,7 +48892,10 @@
    "immediates_n": 7,
    "strings": [],
    "sig": "MotionMoveTest|V3DMotionTest",
-   "purpose": null
+   "purpose": "位移测试（等待） + 3D 动画测试（等待）（MotionMoveTest×4、V3DMotionTest×1；138 条指令）",
+   "purpose_evidence": "syscall 统计：MotionMoveTest×4、V3DMotionTest×1；1 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x23827, 0x3F436 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x5D269",
@@ -48306,7 +48918,10 @@
    "immediates_n": 7,
    "strings": [],
    "sig": "MotionMoveTest",
-   "purpose": null
+   "purpose": "位移测试（等待）（MotionMoveTest×6；174 条指令）",
+   "purpose_evidence": "syscall 统计：MotionMoveTest×6；1 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x23827, 0x3F436 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x5D3B9",
@@ -48329,7 +48944,10 @@
    "immediates_n": 7,
    "strings": [],
    "sig": "MotionMoveTest",
-   "purpose": null
+   "purpose": "位移测试（等待）（MotionMoveTest×10；270 条指令）",
+   "purpose_evidence": "syscall 统计：MotionMoveTest×10；1 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x23827, 0x3F436 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x5D5B9",
@@ -48352,7 +48970,10 @@
    "immediates_n": 6,
    "strings": [],
    "sig": "MotionMoveTest",
-   "purpose": null
+   "purpose": "位移测试（等待）（MotionMoveTest×4；126 条指令）",
+   "purpose_evidence": "syscall 统计：MotionMoveTest×4；1 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x23827, 0x3F436 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x5D6B3",
@@ -48375,7 +48996,10 @@
    "immediates_n": 6,
    "strings": [],
    "sig": "MotionMoveTest",
-   "purpose": null
+   "purpose": "位移测试（等待）（MotionMoveTest×10；270 条指令）",
+   "purpose_evidence": "syscall 统计：MotionMoveTest×10；1 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x23827, 0x3F436 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x5D8B2",
@@ -48398,7 +49022,10 @@
    "immediates_n": 6,
    "strings": [],
    "sig": "MotionMoveTest",
-   "purpose": null
+   "purpose": "位移测试（等待）（MotionMoveTest×4；126 条指令）",
+   "purpose_evidence": "syscall 统计：MotionMoveTest×4；1 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x23827, 0x3F436 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x5D9AC",
@@ -48421,7 +49048,10 @@
    "immediates_n": 6,
    "strings": [],
    "sig": "MotionMoveTest",
-   "purpose": null
+   "purpose": "位移测试（等待）（MotionMoveTest×4；126 条指令）",
+   "purpose_evidence": "syscall 统计：MotionMoveTest×4；1 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x23827, 0x3F436 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x5DAA4",
@@ -48444,7 +49074,10 @@
    "immediates_n": 6,
    "strings": [],
    "sig": "MotionMoveTest",
-   "purpose": null
+   "purpose": "位移测试（等待）（MotionMoveTest×8；210 条指令）",
+   "purpose_evidence": "syscall 统计：MotionMoveTest×8；1 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x23827, 0x3F436 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x5DC3A",
@@ -48467,7 +49100,10 @@
    "immediates_n": 6,
    "strings": [],
    "sig": "MotionMoveTest",
-   "purpose": null
+   "purpose": "位移测试（等待）（MotionMoveTest×8；210 条指令）",
+   "purpose_evidence": "syscall 统计：MotionMoveTest×8；1 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x23827, 0x3F436 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x5DDD0",
@@ -48488,7 +49124,10 @@
    "immediates_n": 8,
    "strings": [],
    "sig": "MotionMoveS2Test",
-   "purpose": null
+   "purpose": "位移 S2 测试（等待）（MotionMoveS2Test×4；164 条指令）",
+   "purpose_evidence": "syscall 统计：MotionMoveS2Test×4；1 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x23827, 0x3F53E 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x5DF29",
@@ -48509,7 +49148,10 @@
    "immediates_n": 8,
    "strings": [],
    "sig": "MotionMoveS2Test",
-   "purpose": null
+   "purpose": "位移 S2 测试（等待）（MotionMoveS2Test×8；260 条指令）",
+   "purpose_evidence": "syscall 统计：MotionMoveS2Test×8；1 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x23827, 0x3F53E 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x5E13D",
@@ -48530,7 +49172,10 @@
    "immediates_n": 8,
    "strings": [],
    "sig": "MotionMoveS2Test",
-   "purpose": null
+   "purpose": "位移 S2 测试（等待）（MotionMoveS2Test×8；244 条指令）",
+   "purpose_evidence": "syscall 统计：MotionMoveS2Test×8；1 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x23827, 0x3F53E 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x5E332",
@@ -48551,7 +49196,10 @@
    "immediates_n": 8,
    "strings": [],
    "sig": "MotionMoveS2Test",
-   "purpose": null
+   "purpose": "位移 S2 测试（等待）（MotionMoveS2Test×8；260 条指令）",
+   "purpose_evidence": "syscall 统计：MotionMoveS2Test×8；1 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x23827, 0x3F53E 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x5E547",
@@ -48572,7 +49220,10 @@
    "immediates_n": 8,
    "strings": [],
    "sig": "MotionMoveS2Test",
-   "purpose": null
+   "purpose": "位移 S2 测试（等待）（MotionMoveS2Test×4；164 条指令）",
+   "purpose_evidence": "syscall 统计：MotionMoveS2Test×4；1 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x23827, 0x3F53E 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x5E6A0",
@@ -48593,7 +49244,10 @@
    "immediates_n": 8,
    "strings": [],
    "sig": "MotionMoveS2Test",
-   "purpose": null
+   "purpose": "位移 S2 测试（等待）（MotionMoveS2Test×4；164 条指令）",
+   "purpose_evidence": "syscall 统计：MotionMoveS2Test×4；1 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x23827, 0x3F53E 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x5E7F9",
@@ -48615,7 +49269,10 @@
    "immediates_n": 9,
    "strings": [],
    "sig": "MotionMoveRTest",
-   "purpose": null
+   "purpose": "位移 R 测试（等待）（MotionMoveRTest×4；208 条指令）",
+   "purpose_evidence": "syscall 统计：MotionMoveRTest×4；1 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x23827, 0x3F53E 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x5E9A4",
@@ -48637,7 +49294,10 @@
    "immediates_n": 9,
    "strings": [],
    "sig": "MotionMoveRTest",
-   "purpose": null
+   "purpose": "位移 R 测试（等待）（MotionMoveRTest×4；208 条指令）",
+   "purpose_evidence": "syscall 统计：MotionMoveRTest×4；1 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x23827, 0x3F53E 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x5EB4F",
@@ -48659,7 +49319,10 @@
    "immediates_n": 9,
    "strings": [],
    "sig": "MotionMoveRTest",
-   "purpose": null
+   "purpose": "位移 R 测试（等待）（MotionMoveRTest×4；208 条指令）",
+   "purpose_evidence": "syscall 统计：MotionMoveRTest×4；1 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x23827, 0x3F53E 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x5ECFA",
@@ -48681,7 +49344,10 @@
    "immediates_n": 9,
    "strings": [],
    "sig": "MotionMoveRTest",
-   "purpose": null
+   "purpose": "位移 R 测试（等待）（MotionMoveRTest×4；208 条指令）",
+   "purpose_evidence": "syscall 统计：MotionMoveRTest×4；1 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x23827, 0x3F53E 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x5EEA5",
@@ -48704,7 +49370,10 @@
    "immediates_n": 6,
    "strings": [],
    "sig": "MotionMoveTest",
-   "purpose": null
+   "purpose": "位移测试（等待）（MotionMoveTest×4；126 条指令）",
+   "purpose_evidence": "syscall 统计：MotionMoveTest×4；1 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x23827, 0x3F436 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x5EF9F",
@@ -48726,7 +49395,10 @@
    "immediates_n": 10,
    "strings": [],
    "sig": "MotionMoveS2Test",
-   "purpose": null
+   "purpose": "位移 S2 测试（等待）（MotionMoveS2Test×4；206 条指令）",
+   "purpose_evidence": "syscall 统计：MotionMoveS2Test×4；1 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x23827, 0x3F53E 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x5F144",
@@ -48748,7 +49420,10 @@
    "immediates_n": 10,
    "strings": [],
    "sig": "MotionMoveS2Test",
-   "purpose": null
+   "purpose": "位移 S2 测试（等待）（MotionMoveS2Test×4；204 条指令）",
+   "purpose_evidence": "syscall 统计：MotionMoveS2Test×4；1 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x23827, 0x3F53E 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x5F2E7",
@@ -48782,7 +49457,10 @@
    "immediates_n": 11,
    "strings": [],
    "sig": "ThreadStart",
-   "purpose": null
+   "purpose": "线程启动（ThreadStart×11；237 条指令）",
+   "purpose_evidence": "syscall 统计：ThreadStart×11；1 个调用点；写全局 g816,g817,g818,g819",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x23827, 0x5C52C 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x5F589",
@@ -48887,7 +49565,10 @@
     "staff_bg1_3"
    ],
    "sig": "AudioLoad|AudioPlay|AudioState|AudioVol|DissolveWait|InputGetDown|MotionAlpha|MotionMove|MotionMoveR|MotionMoveS2|MotionMoveStop|MotionMoveTest|MotionMoveZ|MotionMoveZStop|PrimSetAlpha|PrimSetOP|PrimSetRS|PrimSetXY|PrimSetZ|TitleMenu",
-   "purpose": null
+   "purpose": "素材包装（显示/播放）：`BGM/050`（3378 条指令）",
+   "purpose_evidence": "体内 pushstring：0x5F627 'BGM/050'、0x5F64B 'staff_bg1'、0x5F688 'staff_bg1_2'；syscall：TitleMenu×2, DissolveWait×1, AudioLoad×1, AudioVol×1；4 个调用点",
+   "purpose_next": null,
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x6134C",
@@ -48953,7 +49634,10 @@
     "staff_bg2_3"
    ],
    "sig": "AudioLoad|AudioPlay|AudioState|AudioVol|DissolveWait|InputGetDown|MotionAlpha|MotionMove|MotionMoveR|MotionMoveS2|MotionMoveStop|MotionMoveTest|MotionMoveZ|MotionMoveZStop|PrimSetAlpha|PrimSetBlend|PrimSetOP|PrimSetRS|PrimSetXY|PrimSetZ|TitleMenu",
-   "purpose": null
+   "purpose": "素材包装（显示/播放）：`BGM/051`（5474 条指令）",
+   "purpose_evidence": "体内 pushstring：0x613D3 'BGM/051'、0x613F7 'staff_bg2'、0x61434 'staff_bg2_2'；syscall：TitleMenu×2, DissolveWait×1, AudioLoad×1, AudioVol×1；1 个调用点",
+   "purpose_next": null,
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x64082",
@@ -48987,7 +49671,10 @@
     "スキップフラグ:"
    ],
    "sig": "InputGetCursX|InputGetCursY|IntToText|TextClear|TextPrint",
-   "purpose": null
+   "purpose": "整数转文本 + 文本打印（IntToText×16、TextPrint×16、InputGetCursX×2、InputGetCursY×2、TextClear×1；273 条指令）",
+   "purpose_evidence": "syscall 统计：IntToText×16、TextPrint×16、InputGetCursX×2、InputGetCursY×2、TextClear×1；1 个调用点；写全局 g244",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x3FA4B 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x64408",
@@ -49016,7 +49703,10 @@
     "~澪ルートエンド:"
    ],
    "sig": "IntToText|TextClear|TextPrint",
-   "purpose": null
+   "purpose": "整数转文本 + 文本清空（IntToText×17、TextClear×2、TextPrint×2；222 条指令）",
+   "purpose_evidence": "syscall 统计：IntToText×17、TextClear×2、TextPrint×2；1 个调用点；写全局 g244",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x64789",
@@ -49067,7 +49757,10 @@
     "graph/particle000"
    ],
    "sig": "GraphLoad|PrimSetNull",
-   "purpose": null
+   "purpose": "图形装载 + 图元清空（GraphLoad×76、PrimSetNull×2；2671 条指令）",
+   "purpose_evidence": "syscall 统计：GraphLoad×76、PrimSetNull×2；1 个调用点；写全局 g852",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x2361E, 0x35B08 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x66751",
@@ -49087,7 +49780,10 @@
    "immediates_n": 2,
    "strings": [],
    "sig": "SnowStop",
-   "purpose": null
+   "purpose": "引擎命令组合（SnowStop×2；20 条指令）",
+   "purpose_evidence": "syscall 统计：SnowStop×2；1 个调用点；写全局 g852",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x667BF",
@@ -49107,7 +49803,10 @@
    "immediates_n": 4,
    "strings": [],
    "sig": "PrimSetDraw",
-   "purpose": null
+   "purpose": "图元可见性设置（PrimSetDraw×6；39 条指令）",
+   "purpose_evidence": "syscall 统计：PrimSetDraw×6；2 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x66823",
@@ -49125,7 +49824,10 @@
    "immediates_n": 0,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 0x67542",
+   "purpose_evidence": "0x66823..0x6682C 共 4 条指令；1 个调用点；globals_written=无；callees=0x67542",
+   "purpose_next": "逐条读 0x66823..0x6682C（4 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x6682D",
@@ -49174,7 +49876,10 @@
    "immediates_n": 2,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 g894,g895,g896,g898；调 0x2A5EE,0x66958",
+   "purpose_evidence": "0x66838..0x6686F 共 22 条指令；1 个调用点；globals_written=g894,g895,g896,g898,g899,g900；callees=0x2A5EE,0x66958",
+   "purpose_next": "逐条读 0x66838..0x6686F（22 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x66870",
@@ -49218,7 +49923,10 @@
     "a_top_s1"
    ],
    "sig": "PrimGroupIn|PrimSetDraw|PrimSetSprt",
-   "purpose": null
+   "purpose": "图元 sprite 配置 + 图元加入父组（PrimSetSprt×1、PrimGroupIn×1、PrimSetDraw×1；77 条指令）",
+   "purpose_evidence": "syscall 统计：PrimSetSprt×1、PrimGroupIn×1、PrimSetDraw×1；2 个调用点；写全局 g886,g887,g888,g889",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x2A031, 0x2A88D 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x66958",
@@ -49239,7 +49947,10 @@
    "immediates_n": 2,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 0x322B3,0x6DF99",
+   "purpose_evidence": "0x66958..0x669A3 共 30 条指令；2 个调用点；globals_written=无；callees=0x322B3,0x6DF99",
+   "purpose_next": "逐条读 0x66958..0x669A3（30 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x669A4",
@@ -49272,7 +49983,10 @@
     "a_cg_s1"
    ],
    "sig": "PrimGroupIn|PrimSetAlpha|PrimSetDraw|PrimSetSprt",
-   "purpose": null
+   "purpose": "图元 sprite 配置 + 图元加入父组（PrimSetSprt×2、PrimGroupIn×1、PrimSetDraw×1、PrimSetAlpha×1；41 条指令）",
+   "purpose_evidence": "syscall 统计：PrimSetSprt×2、PrimGroupIn×1、PrimSetDraw×1、PrimSetAlpha×1；1 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x2C08A, 0x66A34 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x66A34",
@@ -49300,7 +50014,10 @@
     "a_cg_cp4"
    ],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "场景内联片段：含台词『a_cg_cp1』（149 条指令）",
+   "purpose_evidence": "体内 pushstring 0x66A90、0x66ABB、0x66AE6；无 syscall ⇒ 演出全部通过调用其它函数完成；3 个调用点",
+   "purpose_next": "所属章节/子场景未定：下一步沿调用者往上找（本章体或子场景体）",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x66C05",
@@ -49332,7 +50049,10 @@
     "a_mas_mcp1"
    ],
    "sig": "PrimGroupIn|PrimSetDraw|PrimSetSprt",
-   "purpose": null
+   "purpose": "图元 sprite 配置 + 图元加入父组（PrimSetSprt×1、PrimGroupIn×1、PrimSetDraw×1；41 条指令）",
+   "purpose_evidence": "syscall 统计：PrimSetSprt×1、PrimGroupIn×1、PrimSetDraw×1；1 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x321EA, 0x66CB3 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x66CB3",
@@ -49360,7 +50080,10 @@
     "a_mem_cp4"
    ],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "场景内联片段：含台词『a_mem_cp1』（104 条指令）",
+   "purpose_evidence": "体内 pushstring 0x66D08、0x66D2D、0x66D52；无 syscall ⇒ 演出全部通过调用其它函数完成；2 个调用点",
+   "purpose_next": "所属章节/子场景未定：下一步沿调用者往上找（本章体或子场景体）",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x66E29",
@@ -49397,7 +50120,10 @@
     "a_snd_cp1"
    ],
    "sig": "PrimGroupIn|PrimSetDraw|PrimSetSprt",
-   "purpose": null
+   "purpose": "图元可见性设置 + 图元 sprite 配置（PrimSetDraw×2、PrimSetSprt×1、PrimGroupIn×1；58 条指令）",
+   "purpose_evidence": "syscall 统计：PrimSetDraw×2、PrimSetSprt×1、PrimGroupIn×1；1 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x2A5EE, 0x2A787 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x66F0A",
@@ -49429,7 +50155,10 @@
     "a_mov_s1"
    ],
    "sig": "PrimGroupIn|PrimSetDraw|PrimSetSprt",
-   "purpose": null
+   "purpose": "图元 sprite 配置 + 图元加入父组（PrimSetSprt×1、PrimGroupIn×1、PrimSetDraw×1；33 条指令）",
+   "purpose_evidence": "syscall 统计：PrimSetSprt×1、PrimGroupIn×1、PrimSetDraw×1；1 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x2B89C, 0x678A7 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x66F8D",
@@ -49466,7 +50195,10 @@
     "a_bus_s1"
    ],
    "sig": "PrimSetDraw",
-   "purpose": null
+   "purpose": "图元可见性设置（PrimSetDraw×1；95 条指令）",
+   "purpose_evidence": "syscall 统计：PrimSetDraw×1；1 个调用点；写全局 g906,g907,g908,g909",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x3DB1F, 0x67076 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x67076",
@@ -49570,7 +50302,10 @@
     "[ALBModeChange] Error Code."
    ],
    "sig": "Debmess|GraphLoad|MotionAnimStop|ThreadNext",
-   "purpose": null
+   "purpose": "图形装载 + 帧动画停止（GraphLoad×9、MotionAnimStop×1、Debmess×1、ThreadNext×1；200 条指令）",
+   "purpose_evidence": "syscall 统计：GraphLoad×9、MotionAnimStop×1、Debmess×1、ThreadNext×1；1 个调用点；写全局 g897,g914",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x29FE3, 0x3E0E5 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x67313",
@@ -49598,7 +50333,10 @@
    "immediates_n": 1,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 0x68073,0x70707",
+   "purpose_evidence": "0x67313..0x6734F 共 24 条指令；4 个调用点；globals_written=无；callees=0x68073,0x70707",
+   "purpose_next": "逐条读 0x67313..0x6734F（24 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x67350",
@@ -49635,7 +50373,10 @@
    "immediates_n": 3,
    "strings": [],
    "sig": "PrimGroupIn|PrimSetDraw|PrimSetSprt|PrimSetXY",
-   "purpose": null
+   "purpose": "图元可见性设置 + 图元 sprite 配置（PrimSetDraw×2、PrimSetSprt×1、PrimSetXY×1、PrimGroupIn×1；85 条指令）",
+   "purpose_evidence": "syscall 统计：PrimSetDraw×2、PrimSetSprt×1、PrimSetXY×1、PrimGroupIn×1；1 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x68073, 0x70707 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x6741E",
@@ -49662,7 +50403,10 @@
    "immediates_n": 1,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 0x70707",
+   "purpose_evidence": "0x6741E..0x67452 共 21 条指令；1 个调用点；globals_written=无；callees=0x70707",
+   "purpose_next": "逐条读 0x6741E..0x67452（21 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x67453",
@@ -49689,7 +50433,10 @@
    "immediates_n": 1,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 0x70707",
+   "purpose_evidence": "0x67453..0x67487 共 21 条指令；1 个调用点；globals_written=无；callees=0x70707",
+   "purpose_next": "逐条读 0x67453..0x67487（21 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x67488",
@@ -49718,7 +50465,10 @@
    "immediates_n": 3,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 0x2A0E6,0x68471,0x70707",
+   "purpose_evidence": "0x67488..0x67541 共 74 条指令；1 个调用点；globals_written=无；callees=0x2A0E6,0x68471,0x70707",
+   "purpose_next": "逐条读 0x67488..0x67541（74 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x67542",
@@ -49771,7 +50521,10 @@
    "immediates_n": 29,
    "strings": [],
    "sig": "GraphLoad|InputGetRepeat|MotionAnimStop|PrimGroupIn|SaveData|ThreadNext",
-   "purpose": null
+   "purpose": "图形装载 + 图元加入父组（GraphLoad×11、PrimGroupIn×6、ThreadNext×1、InputGetRepeat×1、MotionAnimStop×1、SaveData×1；293 条指令）",
+   "purpose_evidence": "syscall 统计：GraphLoad×11、PrimGroupIn×6、ThreadNext×1、InputGetRepeat×1、MotionAnimStop×1、SaveData×1；1 个调用点；写全局 g891,g892,g893,g1405",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x23804, 0x36959 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x6783F",
@@ -49798,7 +50551,10 @@
    "immediates_n": 3,
    "strings": [],
    "sig": "MotionAnimStop",
-   "purpose": null
+   "purpose": "帧动画停止（MotionAnimStop×1；41 条指令）",
+   "purpose_evidence": "syscall 统计：MotionAnimStop×1；1 个调用点；写全局 g1409",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x67FEA, 0x709B4 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x678A7",
@@ -49884,7 +50640,10 @@
    "immediates_n": 8,
    "strings": [],
    "sig": "InputGetDown|PrimHit",
-   "purpose": null
+   "purpose": "按键按下读取 + prim 命中测试（InputGetDown×3、PrimHit×1；156 条指令）",
+   "purpose_evidence": "syscall 统计：InputGetDown×3、PrimHit×1；1 个调用点；写全局 g891,g892,g914,g1406",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x415AE, 0x670B3 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x67B21",
@@ -49917,7 +50676,10 @@
    "immediates_n": 14,
    "strings": [],
    "sig": "InputGetDown",
-   "purpose": null
+   "purpose": "按键按下读取（InputGetDown×5；253 条指令）",
+   "purpose_evidence": "syscall 统计：InputGetDown×5；1 个调用点；写全局 g891,g892,g914,g1406",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x415AE, 0x670B3 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x67DB0",
@@ -49938,7 +50700,10 @@
    "immediates_n": 3,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 （无）",
+   "purpose_evidence": "0x67DB0..0x67E14 共 44 条指令；1 个调用点；globals_written=无；callees=无",
+   "purpose_next": "逐条读 0x67DB0..0x67E14（44 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x67E15",
@@ -49978,7 +50743,10 @@
    "immediates_n": 10,
    "strings": [],
    "sig": "InputGetDown",
-   "purpose": null
+   "purpose": "按键按下读取（InputGetDown×1；163 条指令）",
+   "purpose_evidence": "syscall 统计：InputGetDown×1；1 个调用点；写全局 g1409",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x33B33, 0x33BC0 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x67FEA",
@@ -49996,7 +50764,10 @@
    "immediates_n": 2,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 0x68073",
+   "purpose_evidence": "0x67FEA..0x6801A 共 20 条指令；4 个调用点；globals_written=无；callees=0x68073",
+   "purpose_next": "逐条读 0x67FEA..0x6801A（20 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x6801B",
@@ -50021,7 +50792,10 @@
    "immediates_n": 1,
    "strings": [],
    "sig": "MotionAnim",
-   "purpose": null
+   "purpose": "帧动画（MotionAnim×1；39 条指令）",
+   "purpose_evidence": "syscall 统计：MotionAnim×1；1 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x68073",
@@ -50068,7 +50842,10 @@
     "No BUTTON cmd TableCount"
    ],
    "sig": "Debmess|MotionMoveStop|PrimSetAlpha|PrimSetDraw|PrimSetUV|PrimSetXY",
-   "purpose": null
+   "purpose": "图元 UV 设置 + 调试输出（PrimSetUV×17、Debmess×3、PrimSetDraw×2、PrimSetAlpha×2、MotionMoveStop×1、PrimSetXY×1；342 条指令）",
+   "purpose_evidence": "syscall 统计：PrimSetUV×17、Debmess×3、PrimSetDraw×2、PrimSetAlpha×2、MotionMoveStop×1、PrimSetXY×1；4 个调用点；写全局 g893",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x6801B 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x68431",
@@ -50096,7 +50873,10 @@
    "immediates_n": 3,
    "strings": [],
    "sig": "AudioState|SaveCreate|ThreadNext",
-   "purpose": null
+   "purpose": "存档创建 + 线程让出（SaveCreate×1、ThreadNext×1、AudioState×1；28 条指令）",
+   "purpose_evidence": "syscall 统计：SaveCreate×1、ThreadNext×1、AudioState×1；2 个调用点；写全局 g209,g897",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x2A4A9 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x68471",
@@ -50125,7 +50905,10 @@
     "[ALB_NUMBER_SET Error] Table Number not Found."
    ],
    "sig": "Debmess|PrimSetDraw|PrimSetUV",
-   "purpose": null
+   "purpose": "图元可见性设置 + 图元 UV 设置（PrimSetDraw×5、PrimSetUV×3、Debmess×1；112 条指令）",
+   "purpose_evidence": "syscall 统计：PrimSetDraw×5、PrimSetUV×3、Debmess×1；1 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x68597",
@@ -50151,7 +50934,10 @@
    "immediates_n": 3,
    "strings": [],
    "sig": "CursorMove",
-   "purpose": null
+   "purpose": "光标移动（CursorMove×1；35 条指令）",
+   "purpose_evidence": "syscall 统计：CursorMove×1；3 个调用点；写全局 g1423,g1424",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x685E4",
@@ -50174,7 +50960,10 @@
    "immediates_n": 4,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 （无）",
+   "purpose_evidence": "0x685E4..0x686BF 共 99 条指令；2 个调用点；globals_written=无；callees=无",
+   "purpose_next": "逐条读 0x685E4..0x686BF（99 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x686C0",
@@ -50220,7 +51009,10 @@
     "bl_sheet2"
    ],
    "sig": "GraphLoad|HistoryGet|PrimGroupIn|PrimGroupOut|PrimSetDraw|PrimSetNull|PrimSetXY",
-   "purpose": null
+   "purpose": "图元加入父组 + 图元可见性设置（PrimGroupIn×39、PrimSetDraw×7、PrimSetXY×5、HistoryGet×1、GraphLoad×1、PrimGroupOut×1；377 条指令）",
+   "purpose_evidence": "syscall 统计：PrimGroupIn×39、PrimSetDraw×7、PrimSetXY×5、HistoryGet×1、GraphLoad×1、PrimGroupOut×1；1 个调用点；写全局 g920,g922",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x2354B, 0x685E4 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x68BA7",
@@ -50246,7 +51038,10 @@
    "immediates_n": 32,
    "strings": [],
    "sig": "GraphLoad|PrimGroupOut|PrimSetNull|TextClear",
-   "purpose": null
+   "purpose": "图形装载 + 文本清空（GraphLoad×18、TextClear×12、PrimGroupOut×1、PrimSetNull×1；98 条指令）",
+   "purpose_evidence": "syscall 统计：GraphLoad×18、TextClear×12、PrimGroupOut×1、PrimSetNull×1；1 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x685E4 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x68C92",
@@ -50276,7 +51071,10 @@
    "immediates_n": 24,
    "strings": [],
    "sig": "PrimSetDraw|PrimSetUV",
-   "purpose": null
+   "purpose": "图元可见性设置 + 图元 UV 设置（PrimSetDraw×12、PrimSetUV×1；84 条指令）",
+   "purpose_evidence": "syscall 统计：PrimSetDraw×12、PrimSetUV×1；1 个调用点；写全局 g934,g935",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x69A70, 0x69B66 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x68D79",
@@ -50326,7 +51124,10 @@
    "immediates_n": 5,
    "strings": [],
    "sig": "AudioStop|InputGetCursX|InputGetCursY|InputGetDown|ThreadNext",
-   "purpose": null
+   "purpose": "光标 X 读取 + 光标 Y 读取（InputGetCursX×1、InputGetCursY×1、ThreadNext×1、InputGetDown×1、AudioStop×1；118 条指令）",
+   "purpose_evidence": "syscall 统计：InputGetCursX×1、InputGetCursY×1、ThreadNext×1、InputGetDown×1、AudioStop×1；1 个调用点；写全局 g918,g919,g930,g931",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x42E9C, 0x686C0 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x68EA3",
@@ -50358,7 +51159,10 @@
    "immediates_n": 6,
    "strings": [],
    "sig": "InputGetDown|InputGetRepeat",
-   "purpose": null
+   "purpose": "按键按下读取（InputGetDown×6、InputGetRepeat×1；299 条指令）",
+   "purpose_evidence": "syscall 统计：InputGetDown×6、InputGetRepeat×1；1 个调用点；写全局 g918,g921,g932,g933",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x6977B, 0x69CDC 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x69158",
@@ -50383,7 +51187,10 @@
    "immediates_n": 26,
    "strings": [],
    "sig": "PrimHit",
-   "purpose": null
+   "purpose": "prim 命中测试（PrimHit×13；160 条指令）",
+   "purpose_evidence": "syscall 统计：PrimHit×13；1 个调用点；写全局 g918",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x692E3",
@@ -50427,7 +51234,10 @@
    "immediates_n": 32,
    "strings": [],
    "sig": "InputGetDown|InputGetWheel|PrimSetDraw|PrimSetUV",
-   "purpose": null
+   "purpose": "图元可见性设置 + 按键按下读取（PrimSetDraw×12、InputGetDown×8、InputGetWheel×1、PrimSetUV×1；405 条指令）",
+   "purpose_evidence": "syscall 统计：PrimSetDraw×12、InputGetDown×8、InputGetWheel×1、PrimSetUV×1；2 个调用点；写全局 g921,g930,g931,g934",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x415AE, 0x696E7 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x696E7",
@@ -50459,7 +51269,10 @@
     "voice/"
    ],
    "sig": "AudioLoad|AudioPlay|AudioStop|AudioVol|IntToText",
-   "purpose": null
+   "purpose": "整数转文本 + 音频停止（IntToText×1、AudioStop×1、AudioVol×1、AudioLoad×1、AudioPlay×1；63 条指令）",
+   "purpose_evidence": "syscall 统计：IntToText×1、AudioStop×1、AudioVol×1、AudioLoad×1、AudioPlay×1；1 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x2977D, 0x29C1F 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x6977B",
@@ -50512,7 +51325,10 @@
    "immediates_n": 4,
    "strings": [],
    "sig": "PrimSetDraw|PrimSetXY",
-   "purpose": null
+   "purpose": "图元可见性设置 + 图元坐标设置（PrimSetDraw×2、PrimSetXY×1；37 条指令）",
+   "purpose_evidence": "syscall 统计：PrimSetDraw×2、PrimSetXY×1；1 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x6996F",
@@ -50537,7 +51353,10 @@
    "immediates_n": 3,
    "strings": [],
    "sig": "InputGetUp|ThreadNext",
-   "purpose": null
+   "purpose": "按键抬起读取 + 线程让出（InputGetUp×1、ThreadNext×1；16 条指令）",
+   "purpose_evidence": "syscall 统计：InputGetUp×1、ThreadNext×1；1 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x6977B, 0x69CDC 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x699A0",
@@ -50572,7 +51391,10 @@
     "“”。、？！」』☆）…　"
    ],
    "sig": "PrimSetText|PrimSetZ|TextColor|TextFont|TextFunction|TextSpeed|TextSuspendChr",
-   "purpose": null
+   "purpose": "图元文本设置 + 文本字体（PrimSetText×1、TextFont×1、TextColor×1、TextSpeed×1、TextSuspendChr×1、TextFunction×1；58 条指令）",
+   "purpose_evidence": "syscall 统计：PrimSetText×1、TextFont×1、TextColor×1、TextSpeed×1、TextSuspendChr×1、TextFunction×1；5 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x35D76, 0x35DC0 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x69A3E",
@@ -50615,7 +51437,10 @@
    "immediates_n": 6,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 （无）",
+   "purpose_evidence": "0x69A70..0x69AE7 共 44 条指令；2 个调用点；globals_written=无；callees=无",
+   "purpose_next": "逐条读 0x69A70..0x69AE7（44 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x69AE8",
@@ -50638,7 +51463,10 @@
    "immediates_n": 6,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 g936,g937,g938,g939；调 （无）",
+   "purpose_evidence": "0x69AE8..0x69B65 共 44 条指令；2 个调用点；globals_written=g936,g937,g938,g939,g940,g941；callees=无",
+   "purpose_next": "逐条读 0x69AE8..0x69B65（44 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x69B66",
@@ -50720,7 +51548,10 @@
     ""
    ],
    "sig": "PrimSetDraw|TextClear",
-   "purpose": null
+   "purpose": "文本清空 + 图元可见性设置（TextClear×2、PrimSetDraw×1；39 条指令）",
+   "purpose_evidence": "syscall 统计：TextClear×2、PrimSetDraw×1；2 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x69C2E",
@@ -50752,7 +51583,10 @@
     ""
    ],
    "sig": "HistoryGet|PrimSetDraw|TextPrint",
-   "purpose": null
+   "purpose": "图元可见性设置 + 文本打印（HistoryGet×3、PrimSetDraw×3、TextPrint×1；77 条指令）",
+   "purpose_evidence": "syscall 统计：HistoryGet×3、PrimSetDraw×3、TextPrint×1；1 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x291EB, 0x69AE8 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x69CDC",
@@ -50801,7 +51635,10 @@
    "immediates_n": 1,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 g1667；调 （无）",
+   "purpose_evidence": "0x69E20..0x69E2A 共 6 条指令；1 个调用点；globals_written=g1667；callees=无",
+   "purpose_next": "逐条读 0x69E20..0x69E2A（6 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x69E2B",
@@ -50862,7 +51699,10 @@
    "immediates_n": 64,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 g2632,g2638,g2644,g2650；调 （无）",
+   "purpose_evidence": "0x6A98C..0x6AE8B 共 450 条指令；2 个调用点；globals_written=g2632,g2638,g2644,g2650,g2656,g2662；callees=无",
+   "purpose_next": "逐条读 0x6A98C..0x6AE8B（450 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x6AE8C",
@@ -50891,7 +51731,10 @@
    "immediates_n": 64,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 g988,g993,g998,g1003；调 （无）",
+   "purpose_evidence": "0x6AE8C..0x6B4CB 共 578 条指令；2 个调用点；globals_written=g988,g993,g998,g1003,g1008,g1013；callees=无",
+   "purpose_next": "逐条读 0x6AE8C..0x6B4CB（578 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x6B4CC",
@@ -50947,7 +51790,10 @@
    "immediates_n": 64,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 （无）",
+   "purpose_evidence": "0x6C18E..0x6C6A5 共 463 条指令；3 个调用点；globals_written=无；callees=无",
+   "purpose_next": "逐条读 0x6C18E..0x6C6A5（463 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x6CBE6",
@@ -50973,7 +51819,10 @@
    "immediates_n": 0,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 g943,g944,g950,g951；调 （无）",
+   "purpose_evidence": "0x6CBE6..0x6CC17 共 21 条指令；1 个调用点；globals_written=g943,g944,g950,g951,g954,g955；callees=无",
+   "purpose_next": "逐条读 0x6CBE6..0x6CC17（21 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x6CC18",
@@ -51000,7 +51849,10 @@
    "immediates_n": 0,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 g959,g960,g961,g962；调 （无）",
+   "purpose_evidence": "0x6CC18..0x6CC4E 共 23 条指令；1 个调用点；globals_written=g959,g960,g961,g962,g963,g964；callees=无",
+   "purpose_next": "逐条读 0x6CC18..0x6CC4E（23 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x6CC4F",
@@ -51024,7 +51876,10 @@
    "immediates_n": 0,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 g946,g947,g948,g952；调 （无）",
+   "purpose_evidence": "0x6CC4F..0x6CC76 共 17 条指令；1 个调用点；globals_written=g946,g947,g948,g952,g953,g969；callees=无",
+   "purpose_next": "逐条读 0x6CC4F..0x6CC76（17 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x6CC77",
@@ -51045,7 +51900,10 @@
    "immediates_n": 0,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 g1306,g1307,g1308,g1309；调 （无）",
+   "purpose_evidence": "0x6CC77..0x6CC8F 共 11 条指令；1 个调用点；globals_written=g1306,g1307,g1308,g1309；callees=无",
+   "purpose_next": "逐条读 0x6CC77..0x6CC8F（11 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x6CC90",
@@ -51074,7 +51932,10 @@
    "immediates_n": 0,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 g945,g971,g972,g973；调 （无）",
+   "purpose_evidence": "0x6CC90..0x6CCDF 共 33 条指令；1 个调用点；globals_written=g945,g971,g972,g973,g974,g975；callees=无",
+   "purpose_next": "逐条读 0x6CC90..0x6CCDF（33 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x6CCE0",
@@ -51121,7 +51982,10 @@
    "immediates_n": 24,
    "strings": [],
    "sig": "ColorSet|SaveThumbSize|SoundMasterVol|SoundTypeVol|TextFontSet|WindowMode",
-   "purpose": null
+   "purpose": "调色板设置（ColorSet×6、SoundTypeVol×5、WindowMode×3、SaveThumbSize×1、TextFontSet×1、SoundMasterVol×1；159 条指令）",
+   "purpose_evidence": "syscall 统计：ColorSet×6、SoundTypeVol×5、WindowMode×3、SaveThumbSize×1、TextFontSet×1、SoundMasterVol×1；1 个调用点；写全局 g942,g949,g1305,g1311",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x69E20, 0x6CC90 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x6CE71",
@@ -51159,7 +52023,10 @@
    "immediates_n": 5,
    "strings": [],
    "sig": "CursorChange|SoundMasterVol|SoundTypeVol|TextFontSet",
-   "purpose": null
+   "purpose": "引擎命令组合（SoundTypeVol×5、CursorChange×1、TextFontSet×1、SoundMasterVol×1；769 条指令）",
+   "purpose_evidence": "syscall 统计：SoundTypeVol×5、CursorChange×1、TextFontSet×1、SoundMasterVol×1；4 个调用点；写全局 g1549,g1550,g1551,g1552",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x6D75B 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x6D75B",
@@ -51180,7 +52047,10 @@
     "メイリオ"
    ],
    "sig": "TextFontCount|TextFontName",
-   "purpose": null
+   "purpose": "引擎命令组合（TextFontCount×2、TextFontName×1；36 条指令）",
+   "purpose_evidence": "syscall 统计：TextFontCount×2、TextFontName×1；2 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x6D7B7",
@@ -51211,7 +52081,10 @@
    "immediates_n": 1,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 g1314,g1315,g1316,g1317；调 0x6D830",
+   "purpose_evidence": "0x6D7B7..0x6D82F 共 49 条指令；1 个调用点；globals_written=g1314,g1315,g1316,g1317,g1318,g1319；callees=0x6D830",
+   "purpose_next": "逐条读 0x6D7B7..0x6D82F（49 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x6D830",
@@ -51350,7 +52223,10 @@
    "immediates_n": 1,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 g1358,g1359,g1360,g1361；调 0x6DF99",
+   "purpose_evidence": "0x6DF5C..0x6DF98 共 25 条指令；1 个调用点；globals_written=g1358,g1359,g1360,g1361,g1362,g1363；callees=0x6DF99",
+   "purpose_next": "逐条读 0x6DF5C..0x6DF98（25 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x6DF99",
@@ -51461,7 +52337,10 @@
     "slf_save_bg"
    ],
    "sig": "PrimGroupIn|PrimSetSprt|SaveData",
-   "purpose": null
+   "purpose": "图元加入父组 + 存档写入（PrimGroupIn×5、SaveData×1、PrimSetSprt×1；44 条指令）",
+   "purpose_evidence": "syscall 统计：PrimGroupIn×5、SaveData×1、PrimSetSprt×1；1 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x706CB 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x6E37B",
@@ -51485,7 +52364,10 @@
    "immediates_n": 5,
    "strings": [],
    "sig": "GraphLoad|PrimGroupOut|PrimSetNull|TextClear",
-   "purpose": null
+   "purpose": "文本清空 + 图元移出父组（TextClear×1、PrimGroupOut×1、PrimSetNull×1、GraphLoad×1；45 条指令）",
+   "purpose_evidence": "syscall 统计：TextClear×1、PrimGroupOut×1、PrimSetNull×1、GraphLoad×1；1 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x6E3E7",
@@ -51512,7 +52394,10 @@
    "immediates_n": 1,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 0x70707",
+   "purpose_evidence": "0x6E3E7..0x6E41B 共 21 条指令；1 个调用点；globals_written=无；callees=0x70707",
+   "purpose_next": "逐条读 0x6E3E7..0x6E41B（21 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x6E41C",
@@ -51540,7 +52425,10 @@
    "immediates_n": 1,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 0x6F220,0x70707",
+   "purpose_evidence": "0x6E41C..0x6E458 共 24 条指令；3 个调用点；globals_written=无；callees=0x6F220,0x70707",
+   "purpose_next": "逐条读 0x6E41C..0x6E458（24 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x6E459",
@@ -51558,7 +52446,10 @@
    "immediates_n": 0,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 0x6FBA3",
+   "purpose_evidence": "0x6E459..0x6E464 共 5 条指令；2 个调用点；globals_written=无；callees=0x6FBA3",
+   "purpose_next": "逐条读 0x6E459..0x6E464（5 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x6E465",
@@ -51621,7 +52512,10 @@
    "immediates_n": 6,
    "strings": [],
    "sig": "InputGetRepeat",
-   "purpose": null
+   "purpose": "引擎命令组合（InputGetRepeat×1；129 条指令）",
+   "purpose_evidence": "syscall 统计：InputGetRepeat×1；2 个调用点；写全局 g1399,g1405,g1410,g1438",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x28312, 0x42E9C 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x6E5DB",
@@ -51655,7 +52549,10 @@
    "immediates_n": 6,
    "strings": [],
    "sig": "InputGetDown|PrimHit",
-   "purpose": null
+   "purpose": "prim 命中测试 + 按键按下读取（PrimHit×1、InputGetDown×1；109 条指令）",
+   "purpose_evidence": "syscall 统计：PrimHit×1、InputGetDown×1；1 个调用点；写全局 g1406,g1410,g1411,g1438",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x6F220 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x6E6EB",
@@ -51687,7 +52584,10 @@
    "immediates_n": 12,
    "strings": [],
    "sig": "InputGetDown",
-   "purpose": null
+   "purpose": "按键按下读取（InputGetDown×1；194 条指令）",
+   "purpose_evidence": "syscall 统计：InputGetDown×1；1 个调用点；写全局 g1406,g1410,g1411,g1438",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x6E8FE, 0x6F220 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x6E8FE",
@@ -51720,7 +52620,10 @@
     "[FileSystem] Check Arg error."
    ],
    "sig": "Debmess",
-   "purpose": null
+   "purpose": "调试输出（Debmess×3；218 条指令）",
+   "purpose_evidence": "syscall 统计：Debmess×3；4 个调用点；写全局 g1406",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x6F10C",
@@ -51746,7 +52649,10 @@
    "immediates_n": 3,
    "strings": [],
    "sig": "InputGetDown",
-   "purpose": null
+   "purpose": "按键按下读取（InputGetDown×1；22 条指令）",
+   "purpose_evidence": "syscall 统计：InputGetDown×1；1 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x6F220, 0x6F4A7 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x6F14D",
@@ -51770,7 +52676,10 @@
    "immediates_n": 8,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 0x6E3E7,0x6E41C,0x6E459",
+   "purpose_evidence": "0x6F14D..0x6F21F 共 74 条指令；2 个调用点；globals_written=无；callees=0x6E3E7,0x6E41C,0x6E459,0x6E465",
+   "purpose_next": "逐条读 0x6F14D..0x6F21F（74 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x6F220",
@@ -51830,7 +52739,10 @@
    "immediates_n": 4,
    "strings": [],
    "sig": "PrimSetNull",
-   "purpose": null
+   "purpose": "图元清空（PrimSetNull×1；30 条指令）",
+   "purpose_evidence": "syscall 统计：PrimSetNull×1；1 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x6F461",
@@ -51851,7 +52763,10 @@
    "immediates_n": 3,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 0x6E459",
+   "purpose_evidence": "0x6F461..0x6F4A6 共 27 条指令；2 个调用点；globals_written=无；callees=0x6E459",
+   "purpose_next": "逐条读 0x6F461..0x6F4A6（27 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x6F4A7",
@@ -51875,7 +52790,10 @@
    "immediates_n": 6,
    "strings": [],
    "sig": "PrimSetDraw|PrimSetUV",
-   "purpose": null
+   "purpose": "图元可见性设置 + 图元 UV 设置（PrimSetDraw×6、PrimSetUV×5；89 条指令）",
+   "purpose_evidence": "syscall 统计：PrimSetDraw×6、PrimSetUV×5；4 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x6F581",
@@ -51912,7 +52830,10 @@
    "immediates_n": 11,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 g1410,g1411,g1438,g1441；调 0x28312,0x415AE,0x6F14D",
+   "purpose_evidence": "0x6F581..0x6F7C2 共 199 条指令；1 个调用点；globals_written=g1410,g1411,g1438,g1441,g3018；callees=0x28312,0x415AE,0x6F14D,0x6F220",
+   "purpose_next": "逐条读 0x6F581..0x6F7C2（199 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x6F7F9",
@@ -51945,7 +52866,10 @@
    "immediates_n": 8,
    "strings": [],
    "sig": "SaveData",
-   "purpose": null
+   "purpose": "存档写入（SaveData×3；113 条指令）",
+   "purpose_evidence": "syscall 统计：SaveData×3；1 个调用点；写全局 g1438,g1439,g1440,g1441",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x415AE, 0x577C8 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x6F911",
@@ -51978,7 +52902,10 @@
    "immediates_n": 9,
    "strings": [],
    "sig": "SaveData",
-   "purpose": null
+   "purpose": "存档写入（SaveData×4；129 条指令）",
+   "purpose_evidence": "syscall 统计：SaveData×4；1 个调用点；写全局 g1438,g1439,g1440,g1441",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x415AE, 0x577C8 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x6FA47",
@@ -52010,7 +52937,10 @@
    "immediates_n": 9,
    "strings": [],
    "sig": "SaveData",
-   "purpose": null
+   "purpose": "存档写入（SaveData×2；74 条指令）",
+   "purpose_evidence": "syscall 统计：SaveData×2；1 个调用点；写全局 g1438,g1439,g1441,g3017",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x415AE, 0x577C8 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x6FAF3",
@@ -52042,7 +52972,10 @@
    "immediates_n": 6,
    "strings": [],
    "sig": "SaveData|SaveWrite|ThreadNext",
-   "purpose": null
+   "purpose": "存档写入 + 线程让出（SaveData×1、SaveWrite×1、ThreadNext×1；55 条指令）",
+   "purpose_evidence": "syscall 统计：SaveData×1、SaveWrite×1、ThreadNext×1；1 个调用点；写全局 g1439,g1441,g3017",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x23CB6, 0x415AE 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x6FB72",
@@ -52065,7 +52998,10 @@
    "immediates_n": 3,
    "strings": [],
    "sig": "Load|SaveData",
-   "purpose": null
+   "purpose": "存档写入 + 读档（SaveData×1、Load×1；22 条指令）",
+   "purpose_evidence": "syscall 统计：SaveData×1、Load×1；1 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x415AE 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x6FBA3",
@@ -52126,7 +53062,10 @@
     "”。、？！」』☆）―…　"
    ],
    "sig": "GraphLoad|PrimGroupIn|PrimGroupOut|PrimSetDraw|PrimSetNull|PrimSetSprt|PrimSetText|PrimSetUV|PrimSetWH|PrimSetXY|SaveData|TextBuff|TextClear|TextColor|TextFont|TextFunction|TextOutSize|TextPrint|TextShadowDist|TextSize|TextSpace|TextSpeed|TextSuspendChr",
-   "purpose": null
+   "purpose": "图元加入父组 + 图元坐标设置（PrimGroupIn×25、PrimSetXY×25、SaveData×9、PrimSetSprt×5、PrimSetUV×4、PrimSetWH×4；1269 条指令）",
+   "purpose_evidence": "syscall 统计：PrimGroupIn×25、PrimSetXY×25、SaveData×9、PrimSetSprt×5、PrimSetUV×4、PrimSetWH×4；1 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x29019, 0x6F4A7 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x70545",
@@ -52179,7 +53118,10 @@
    "immediates_n": 6,
    "strings": [],
    "sig": "CursorMove",
-   "purpose": null
+   "purpose": "光标移动（CursorMove×1；101 条指令）",
+   "purpose_evidence": "syscall 统计：CursorMove×1；2 个调用点；写全局 g1423,g1424",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x70698",
@@ -52201,7 +53143,10 @@
    "immediates_n": 4,
    "strings": [],
    "sig": "SaveCreate",
-   "purpose": null
+   "purpose": "存档创建（SaveCreate×1；22 条指令）",
+   "purpose_evidence": "syscall 统计：SaveCreate×1；1 个调用点；写全局 g3016",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x706CB",
@@ -52268,7 +53213,10 @@
    "immediates_n": 0,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 （无）",
+   "purpose_evidence": "0x70749..0x70769 共 17 条指令；1 个调用点；globals_written=无；callees=无",
+   "purpose_next": "逐条读 0x70749..0x70769（17 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x7076A",
@@ -52299,7 +53247,10 @@
     "[OPTION_MASTER] error code."
    ],
    "sig": "Debmess|PrimSetAlpha",
-   "purpose": null
+   "purpose": "调试输出 + 图元 alpha/淡入淡出设置（Debmess×1、PrimSetAlpha×1；59 条指令）",
+   "purpose_evidence": "syscall 统计：Debmess×1、PrimSetAlpha×1；3 个调用点；写全局 g1411",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x42E9C, 0x667BF 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x70834",
@@ -52317,7 +53268,10 @@
    "immediates_n": 2,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 g1398；调 （无）",
+   "purpose_evidence": "0x70834..0x70868 共 22 条指令；1 个调用点；globals_written=g1398；callees=无",
+   "purpose_next": "逐条读 0x70834..0x70868（22 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x70869",
@@ -52335,7 +53289,10 @@
    "immediates_n": 1,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 0x7076A",
+   "purpose_evidence": "0x70869..0x70874 共 5 条指令；3 个调用点；globals_written=无；callees=0x7076A",
+   "purpose_next": "逐条读 0x70869..0x70874（5 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x70875",
@@ -52353,7 +53310,10 @@
    "immediates_n": 1,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 0x7076A",
+   "purpose_evidence": "0x70875..0x70880 共 5 条指令；3 个调用点；globals_written=无；callees=0x7076A",
+   "purpose_next": "逐条读 0x70875..0x70880（5 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x70881",
@@ -52371,7 +53331,10 @@
    "immediates_n": 1,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 0x7076A",
+   "purpose_evidence": "0x70881..0x7088C 共 5 条指令；4 个调用点；globals_written=无；callees=0x7076A",
+   "purpose_next": "逐条读 0x70881..0x7088C（5 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x7088D",
@@ -52396,7 +53359,10 @@
    "immediates_n": 3,
    "strings": [],
    "sig": "WindowMode",
-   "purpose": null
+   "purpose": "引擎命令组合（WindowMode×6；68 条指令）",
+   "purpose_evidence": "syscall 统计：WindowMode×6；3 个调用点；写全局 g2626",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x709B4, 0x71985 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x70944",
@@ -52493,7 +53459,10 @@
    "immediates_n": 2,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 （无）",
+   "purpose_evidence": "0x709E8..0x70A1B 共 22 条指令；4 个调用点；globals_written=无；callees=无",
+   "purpose_next": "逐条读 0x709E8..0x70A1B（22 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x70A1C",
@@ -52544,7 +53513,10 @@
    "immediates_n": 1,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 0x70707",
+   "purpose_evidence": "0x70A66..0x70A9A 共 21 条指令；1 个调用点；globals_written=无；callees=0x70707",
+   "purpose_next": "逐条读 0x70A66..0x70A9A（21 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x70A9B",
@@ -52580,7 +53552,10 @@
    "immediates_n": 5,
    "strings": [],
    "sig": "PrimSetDraw",
-   "purpose": null
+   "purpose": "图元可见性设置（PrimSetDraw×2；56 条指令）",
+   "purpose_evidence": "syscall 统计：PrimSetDraw×2；2 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x26A63, 0x70707 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x70B27",
@@ -52608,7 +53583,10 @@
    "immediates_n": 3,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 0x70707,0x7291D",
+   "purpose_evidence": "0x70B27..0x70B9F 共 49 条指令；1 个调用点；globals_written=无；callees=0x70707,0x7291D",
+   "purpose_next": "逐条读 0x70B27..0x70B9F（49 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x70BA0",
@@ -52649,7 +53627,10 @@
    "immediates_n": 13,
    "strings": [],
    "sig": "PrimSetAlpha|PrimSetDraw",
-   "purpose": null
+   "purpose": "图元 alpha/淡入淡出设置 + 图元可见性设置（PrimSetAlpha×1、PrimSetDraw×1；175 条指令）",
+   "purpose_evidence": "syscall 统计：PrimSetAlpha×1、PrimSetDraw×1；2 个调用点；写全局 g1416",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x70707, 0x72BFE 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x70D5F",
@@ -52700,7 +53681,10 @@
    "immediates_n": 11,
    "strings": [],
    "sig": "PrimGroupIn|PrimSetText|PrimSetZ|TextBuff|TextClear|TextColor|TextFont|TextFontGet|TextFontName|TextOutSize|TextPrint|TextShadowDist|TextSize|TextSpace|TextSpeed",
-   "purpose": null
+   "purpose": "图元文本设置 + 文本缓冲（TextFontGet×2、PrimSetText×1、TextBuff×1、TextFont×1、TextColor×1、TextSize×1；101 条指令）",
+   "purpose_evidence": "syscall 统计：TextFontGet×2、PrimSetText×1、TextBuff×1、TextFont×1、TextColor×1、TextSize×1；1 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x70707 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x70E50",
@@ -52739,7 +53723,10 @@
    "immediates_n": 3,
    "strings": [],
    "sig": "PrimGroupIn|PrimSetTile",
-   "purpose": null
+   "purpose": "图元 tile（背景）配置 + 图元加入父组（PrimSetTile×1、PrimGroupIn×1；44 条指令）",
+   "purpose_evidence": "syscall 统计：PrimSetTile×1、PrimGroupIn×1；1 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x25E93, 0x70707 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x70EC3",
@@ -52778,7 +53765,10 @@
    "immediates_n": 3,
    "strings": [],
    "sig": "PrimGroupIn|PrimSetSprt|PrimSetXY",
-   "purpose": null
+   "purpose": "图元 sprite 配置 + 图元加入父组（PrimSetSprt×1、PrimGroupIn×1、PrimSetXY×1；53 条指令）",
+   "purpose_evidence": "syscall 统计：PrimSetSprt×1、PrimGroupIn×1、PrimSetXY×1；1 个调用点；写全局 g1389",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x25E93, 0x70707 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x70F4A",
@@ -52824,7 +53814,10 @@
    "immediates_n": 14,
    "strings": [],
    "sig": "PrimGroupIn|PrimSetText|PrimSetZ|TextBuff|TextClear|TextColor|TextFont|TextFontGet|TextFormat|TextFunction|TextOutSize|TextShadowDist|TextSize|TextSkip|TextSpeed|ThreadStart",
-   "purpose": null
+   "purpose": "文本字号 + 图元文本设置（TextSize×2、PrimSetText×1、TextBuff×1、TextFontGet×1、TextFont×1、TextColor×1；102 条指令）",
+   "purpose_evidence": "syscall 统计：TextSize×2、PrimSetText×1、TextBuff×1、TextFontGet×1、TextFont×1、TextColor×1；1 个调用点；写全局 g1429",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x7103F",
@@ -52873,7 +53866,10 @@
    "immediates_n": 12,
    "strings": [],
    "sig": "PrimGroupIn|PrimSetText|PrimSetZ|TextBuff|TextClear|TextColor|TextFont|TextFontGet|TextFormat|TextFunction|TextOutSize|TextShadowDist|TextSize|TextSkip|TextSpeed|ThreadStart",
-   "purpose": null
+   "purpose": "文本字号 + 图元文本设置（TextSize×2、PrimSetText×1、TextBuff×1、TextFontGet×1、TextFont×1、TextColor×1；105 条指令）",
+   "purpose_evidence": "syscall 统计：TextSize×2、PrimSetText×1、TextBuff×1、TextFontGet×1、TextFont×1、TextColor×1；1 个调用点；写全局 g1429",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x25E93 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x71141",
@@ -52895,7 +53891,10 @@
    "immediates_n": 2,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 g1408；调 （无）",
+   "purpose_evidence": "0x71141..0x7118F 共 33 条指令；1 个调用点；globals_written=g1408；callees=无",
+   "purpose_next": "逐条读 0x71141..0x7118F（33 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x71190",
@@ -52924,7 +53923,10 @@
     "MaskPrim Error."
    ],
    "sig": "Debmess|PrimSetDraw",
-   "purpose": null
+   "purpose": "图元可见性设置 + 调试输出（PrimSetDraw×2、Debmess×1；42 条指令）",
+   "purpose_evidence": "syscall 统计：PrimSetDraw×2、Debmess×1；1 个调用点；写全局 g1428",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x70707 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x7120B",
@@ -52952,7 +53954,10 @@
    "immediates_n": 7,
    "strings": [],
    "sig": "PrimSetDraw",
-   "purpose": null
+   "purpose": "图元可见性设置（PrimSetDraw×2；45 条指令）",
+   "purpose_evidence": "syscall 统计：PrimSetDraw×2；1 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x6BCCD, 0x70707 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x71277",
@@ -53016,7 +54021,10 @@
     "opt_sheet2"
    ],
    "sig": "AudioLoad|AudioStop|GraphLoad|InputGetRepeat|PrimGroupIn|SoundLoad|SoundStop|TextClear|ThreadExit|ThreadNext",
-   "purpose": null
+   "purpose": "图形装载 + 图元加入父组（GraphLoad×20、PrimGroupIn×5、ThreadNext×1、InputGetRepeat×1、ThreadExit×1、TextClear×1；376 条指令）",
+   "purpose_evidence": "syscall 统计：GraphLoad×20、PrimGroupIn×5、ThreadNext×1、InputGetRepeat×1、ThreadExit×1、TextClear×1；1 个调用点；写全局 g1390,g1404,g1405,g1409",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x2426A, 0x269E3 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x71739",
@@ -53036,7 +54044,10 @@
    "immediates_n": 2,
    "strings": [],
    "sig": "PrimSetSprt",
-   "purpose": null
+   "purpose": "图元 sprite 配置（PrimSetSprt×1；8 条指令）",
+   "purpose_evidence": "syscall 统计：PrimSetSprt×1；1 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x71749",
@@ -53059,7 +54070,10 @@
    "immediates_n": 2,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 g1409；调 0x709B4,0x71985",
+   "purpose_evidence": "0x71749..0x7179B 共 33 条指令；1 个调用点；globals_written=g1409；callees=0x709B4,0x71985",
+   "purpose_next": "逐条读 0x71749..0x7179B（33 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x7179C",
@@ -53081,7 +54095,10 @@
    "immediates_n": 4,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 0x709B4,0x71985",
+   "purpose_evidence": "0x7179C..0x71820 共 50 条指令；1 个调用点；globals_written=无；callees=0x709B4,0x71985",
+   "purpose_next": "逐条读 0x7179C..0x71820（50 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x71821",
@@ -53173,7 +54190,10 @@
    "immediates_n": 10,
    "strings": [],
    "sig": "InputGetDown|PrimHit",
-   "purpose": null
+   "purpose": "prim 命中测试 + 按键按下读取（PrimHit×2、InputGetDown×1；145 条指令）",
+   "purpose_evidence": "syscall 统计：PrimHit×2、InputGetDown×1；1 个调用点；写全局 g1406,g1410,g1411",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x71BDE",
@@ -53209,7 +54229,10 @@
    "immediates_n": 16,
    "strings": [],
    "sig": "InputGetDown",
-   "purpose": null
+   "purpose": "按键按下读取（InputGetDown×1；679 条指令）",
+   "purpose_evidence": "syscall 统计：InputGetDown×1；1 个调用点；写全局 g1406,g1410,g1411",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x72334, 0x72ADB 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x72334",
@@ -53233,7 +54256,10 @@
    "immediates_n": 4,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 g1406；调 （无）",
+   "purpose_evidence": "0x72334..0x724E5 共 166 条指令；1 个调用点；globals_written=g1406；callees=无",
+   "purpose_next": "逐条读 0x72334..0x724E5（166 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x724E6",
@@ -53255,7 +54281,10 @@
    "immediates_n": 6,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 （无）",
+   "purpose_evidence": "0x724E6..0x72577 共 66 条指令；1 个调用点；globals_written=无；callees=无",
+   "purpose_next": "逐条读 0x724E6..0x72577（66 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x72578",
@@ -53290,7 +54319,10 @@
    "immediates_n": 5,
    "strings": [],
    "sig": "InputGetDown",
-   "purpose": null
+   "purpose": "按键按下读取（InputGetDown×1；100 条指令）",
+   "purpose_evidence": "syscall 统计：InputGetDown×1；1 个调用点；写全局 g1409",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x25E93, 0x415AE 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x7268A",
@@ -53326,7 +54358,10 @@
     "No BUTTON cmd target"
    ],
    "sig": "Debmess|PrimSetUV",
-   "purpose": null
+   "purpose": "图元 UV 设置 + 调试输出（PrimSetUV×12、Debmess×2；213 条指令）",
+   "purpose_evidence": "syscall 统计：PrimSetUV×12、Debmess×2；3 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x728CD",
@@ -53355,7 +54390,10 @@
    "immediates_n": 2,
    "strings": [],
    "sig": "InputGetDown",
-   "purpose": null
+   "purpose": "按键按下读取（InputGetDown×1；28 条指令）",
+   "purpose_evidence": "syscall 统计：InputGetDown×1；1 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x25E93, 0x415AE 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x7291D",
@@ -53382,7 +54420,10 @@
    "immediates_n": 6,
    "strings": [],
    "sig": "PrimSetAlpha|PrimSetUV",
-   "purpose": null
+   "purpose": "图元 UV 设置 + 图元 alpha/淡入淡出设置（PrimSetUV×4、PrimSetAlpha×2；71 条指令）",
+   "purpose_evidence": "syscall 统计：PrimSetUV×4、PrimSetAlpha×2；3 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x729C4",
@@ -53422,7 +54463,10 @@
    "immediates_n": 5,
    "strings": [],
    "sig": "InputGetCursX|InputGetDown|InputGetUp|ThreadNext",
-   "purpose": null
+   "purpose": "按键按下读取 + 光标 X 读取（InputGetDown×1、InputGetCursX×1、InputGetUp×1、ThreadNext×1；112 条指令）",
+   "purpose_evidence": "syscall 统计：InputGetDown×1、InputGetCursX×1、InputGetUp×1、ThreadNext×1；1 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x25E93, 0x415AE 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x72ADB",
@@ -53448,7 +54492,10 @@
    "immediates_n": 5,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 0x25E93,0x709B4,0x72BFE",
+   "purpose_evidence": "0x72ADB..0x72BA2 共 78 条指令；1 个调用点；globals_written=无；callees=0x25E93,0x709B4,0x72BFE,0x72E04",
+   "purpose_next": "逐条读 0x72ADB..0x72BA2（78 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x72BA3",
@@ -53466,7 +54513,10 @@
    "immediates_n": 1,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 0x72FA3",
+   "purpose_evidence": "0x72BA3..0x72BBD 共 15 条指令；1 个调用点；globals_written=无；callees=0x72FA3",
+   "purpose_next": "逐条读 0x72BA3..0x72BBD（15 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x72BBE",
@@ -53482,7 +54532,10 @@
    "immediates_n": 0,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 （无）",
+   "purpose_evidence": "0x72BBE..0x72BCB 共 9 条指令；2 个调用点；globals_written=无；callees=无",
+   "purpose_next": "逐条读 0x72BBE..0x72BCB（9 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x72BCC",
@@ -53504,7 +54557,10 @@
    "immediates_n": 1,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 0x72EF3",
+   "purpose_evidence": "0x72BCC..0x72BFD 共 24 条指令；1 个调用点；globals_written=无；callees=0x72EF3",
+   "purpose_next": "逐条读 0x72BCC..0x72BFD（24 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x72BFE",
@@ -53537,7 +54593,10 @@
    "immediates_n": 2,
    "strings": [],
    "sig": "PrimSetWH|PrimSetXY",
-   "purpose": null
+   "purpose": "图元坐标设置 + 图元宽高设置（PrimSetXY×1、PrimSetWH×1；54 条指令）",
+   "purpose_evidence": "syscall 统计：PrimSetXY×1、PrimSetWH×1；4 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x72BBE, 0x72BCC 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x72C82",
@@ -53567,7 +54626,10 @@
    "immediates_n": 7,
    "strings": [],
    "sig": "PrimSetDraw|PrimSetUV",
-   "purpose": null
+   "purpose": "图元 UV 设置 + 图元可见性设置（PrimSetUV×9、PrimSetDraw×2；158 条指令）",
+   "purpose_evidence": "syscall 统计：PrimSetUV×9、PrimSetDraw×2；4 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x72EF3 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x72E04",
@@ -53591,7 +54653,10 @@
     "[NUMBER_SET Error] Prim not found"
    ],
    "sig": "Debmess|PrimSetDraw|PrimSetUV",
-   "purpose": null
+   "purpose": "图元可见性设置 + 图元 UV 设置（PrimSetDraw×5、PrimSetUV×3、Debmess×1；95 条指令）",
+   "purpose_evidence": "syscall 统计：PrimSetDraw×5、PrimSetUV×3、Debmess×1；4 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x72EF3",
@@ -53620,7 +54685,10 @@
     "[SLIDER_THUMN_SET] ThumNumber Error"
    ],
    "sig": "Debmess",
-   "purpose": null
+   "purpose": "调试输出（Debmess×1；53 条指令）",
+   "purpose_evidence": "syscall 统计：Debmess×1；5 个调用点；写全局 g1414,g1415,g1416,g1417",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x72FA3",
@@ -53636,7 +54704,10 @@
    "immediates_n": 4,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 （无）",
+   "purpose_evidence": "0x72FA3..0x72FD6 共 26 条指令；2 个调用点；globals_written=无；callees=无",
+   "purpose_next": "逐条读 0x72FA3..0x72FD6（26 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x72FD7",
@@ -53661,7 +54732,10 @@
     "それは例えば、今にも真冬の雪のように真っ白な羽根が、降ってきそうな―"
    ],
    "sig": "TextClear|TextPrint|ThreadNext",
-   "purpose": null
+   "purpose": "线程入口：旁白文本线程：TextClear/TextPrint 打印一句长旁白（『それは例えば…』），ThreadNext 让出",
+   "purpose_evidence": "被 `0x70F4A` 在 0x71035 作为线程入口压栈（initstack 入口，无任何 call 指向）；12 条指令",
+   "purpose_next": "线程体内部逻辑未逐条读",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x7303E",
@@ -53683,7 +54757,10 @@
    "immediates_n": 2,
    "strings": [],
    "sig": "PrimGroupOut|PrimSetDraw|PrimSetNull",
-   "purpose": null
+   "purpose": "图元移出父组 + 图元清空（PrimGroupOut×1、PrimSetNull×1、PrimSetDraw×1；14 条指令）",
+   "purpose_evidence": "syscall 统计：PrimGroupOut×1、PrimSetNull×1、PrimSetDraw×1；3 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x73060",
@@ -53718,7 +54795,10 @@
     ""
    ],
    "sig": "PrimGroupIn|PrimSetDraw|PrimSetSprt|PrimSetXY",
-   "purpose": null
+   "purpose": "图元 sprite 配置 + 图元加入父组（PrimSetSprt×1、PrimGroupIn×1、PrimSetDraw×1、PrimSetXY×1；64 条指令）",
+   "purpose_evidence": "syscall 统计：PrimSetSprt×1、PrimGroupIn×1、PrimSetDraw×1、PrimSetXY×1；1 个调用点；写全局 g1430",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x706CB, 0x7303E 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x73104",
@@ -53745,7 +54825,10 @@
    "immediates_n": 5,
    "strings": [],
    "sig": "CursorMove",
-   "purpose": null
+   "purpose": "光标移动（CursorMove×1；62 条指令）",
+   "purpose_evidence": "syscall 统计：CursorMove×1；5 个调用点；写全局 g1423,g1424",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x7318C",
@@ -53763,7 +54846,10 @@
    "immediates_n": 0,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 0x5C001",
+   "purpose_evidence": "0x7318C..0x73195 共 4 条指令；4 个调用点；globals_written=无；callees=0x5C001",
+   "purpose_next": "逐条读 0x7318C..0x73195（4 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x73196",
@@ -53789,7 +54875,10 @@
    "immediates_n": 0,
    "strings": [],
    "sig": "InputGetCursX|InputGetCursY",
-   "purpose": null
+   "purpose": "光标 X 读取 + 光标 Y 读取（InputGetCursX×1、InputGetCursY×1；13 条指令）",
+   "purpose_evidence": "syscall 统计：InputGetCursX×1、InputGetCursY×1；4 个调用点；写全局 g179,g180,g183,g184",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x731B5",
@@ -53814,7 +54903,10 @@
    "immediates_n": 1,
    "strings": [],
    "sig": "PrimSetUV",
-   "purpose": null
+   "purpose": "图元 UV 设置（PrimSetUV×2；22 条指令）",
+   "purpose_evidence": "syscall 统计：PrimSetUV×2；2 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x731EE",
@@ -53844,7 +54936,10 @@
    "immediates_n": 2,
    "strings": [],
    "sig": "TextClear|TextFont|TextFontGet|TextFontName|TextPrint|TextRepaint|ThreadExit|ThreadStart",
-   "purpose": null
+   "purpose": "文本字体 + 文本清空（TextFontGet×3、TextFont×2、TextClear×2、TextFontName×1、TextPrint×1、ThreadExit×1；34 条指令）",
+   "purpose_evidence": "syscall 统计：TextFontGet×3、TextFont×2、TextClear×2、TextFontName×1、TextPrint×1、ThreadExit×1；2 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x73242",
@@ -53869,7 +54964,10 @@
    "immediates_n": 1,
    "strings": [],
    "sig": "InputGetDown|TextFontGet",
-   "purpose": null
+   "purpose": "按键按下读取（TextFontGet×2、InputGetDown×1；22 条指令）",
+   "purpose_evidence": "syscall 统计：TextFontGet×2、InputGetDown×1；1 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x71985, 0x731EE 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x7327D",
@@ -53891,7 +54989,10 @@
    "immediates_n": 39,
    "strings": [],
    "sig": "PrimSetDraw",
-   "purpose": null
+   "purpose": "图元可见性设置（PrimSetDraw×10；114 条指令）",
+   "purpose_evidence": "syscall 统计：PrimSetDraw×10；1 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x70707 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x733A6",
@@ -53913,7 +55014,10 @@
    "immediates_n": 6,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 （无）",
+   "purpose_evidence": "0x733A6..0x73458 共 81 条指令；1 个调用点；globals_written=无；callees=无",
+   "purpose_next": "逐条读 0x733A6..0x73458（81 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x73459",
@@ -53946,7 +55050,10 @@
    "immediates_n": 29,
    "strings": [],
    "sig": "PrimGroupIn|PrimSetDraw|PrimSetUV|TextFontCount|TextFontGet",
-   "purpose": null
+   "purpose": "图元加入父组 + 图元可见性设置（PrimGroupIn×10、PrimSetDraw×2、PrimSetUV×1、TextFontCount×1、TextFontGet×1；137 条指令）",
+   "purpose_evidence": "syscall 统计：PrimGroupIn×10、PrimSetDraw×2、PrimSetUV×1、TextFontCount×1、TextFontGet×1；1 个调用点；写全局 g1391,g1392",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x7327D, 0x733A6 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x735D8",
@@ -53967,7 +55074,10 @@
    "immediates_n": 18,
    "strings": [],
    "sig": "PrimSetDraw|PrimSetUV",
-   "purpose": null
+   "purpose": "图元可见性设置 + 图元 UV 设置（PrimSetDraw×10、PrimSetUV×3；45 条指令）",
+   "purpose_evidence": "syscall 统计：PrimSetDraw×10、PrimSetUV×3；2 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x73651",
@@ -54009,7 +55119,10 @@
    "immediates_n": 11,
    "strings": [],
    "sig": "InputGetDown|InputGetUp|PrimGroupIn|PrimGroupOut|ThreadNext",
-   "purpose": null
+   "purpose": "图元加入父组 + 线程让出（PrimGroupIn×2、ThreadNext×2、InputGetDown×2、PrimGroupOut×2、InputGetUp×1；94 条指令）",
+   "purpose_evidence": "syscall 统计：PrimGroupIn×2、ThreadNext×2、InputGetDown×2、PrimGroupOut×2、InputGetUp×1；2 个调用点；写全局 g930,g1387,g1388,g1424",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x415AE, 0x70944 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x73750",
@@ -54040,7 +55153,10 @@
    "immediates_n": 7,
    "strings": [],
    "sig": "InputGetRepeat|InputGetWheel",
-   "purpose": null
+   "purpose": "滚轮读取（InputGetRepeat×1、InputGetWheel×1；271 条指令）",
+   "purpose_evidence": "syscall 统计：InputGetRepeat×1、InputGetWheel×1；1 个调用点；写全局 g930,g1387,g1392",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x73E10, 0x74090 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x739ED",
@@ -54062,7 +55178,10 @@
    "immediates_n": 27,
    "strings": [],
    "sig": "PrimHit",
-   "purpose": null
+   "purpose": "prim 命中测试（PrimHit×13；135 条指令）",
+   "purpose_evidence": "syscall 统计：PrimHit×13；1 个调用点；写全局 g1387",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x73B3C",
@@ -54098,7 +55217,10 @@
    "immediates_n": 33,
    "strings": [],
    "sig": "InputGetDown|InputGetState|PrimSetDraw|PrimSetUV|TextFontSet",
-   "purpose": null
+   "purpose": "图元可见性设置 + 按键按下读取（PrimSetDraw×10、InputGetDown×7、PrimSetUV×3、TextFontSet×1、InputGetState×1；293 条指令）",
+   "purpose_evidence": "syscall 统计：PrimSetDraw×10、InputGetDown×7、PrimSetUV×3、TextFontSet×1、InputGetState×1；1 个调用点；写全局 g1388,g1392",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x415AE, 0x73E10 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x73E10",
@@ -54153,7 +55275,10 @@
    "immediates_n": 3,
    "strings": [],
    "sig": "InputGetUp|ThreadNext",
-   "purpose": null
+   "purpose": "按键抬起读取 + 线程让出（InputGetUp×1、ThreadNext×1；16 条指令）",
+   "purpose_evidence": "syscall 统计：InputGetUp×1、ThreadNext×1；1 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x73E10, 0x74090 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x73F9E",
@@ -54177,7 +55302,10 @@
    "immediates_n": 2,
    "strings": [],
    "sig": "TextClear",
-   "purpose": null
+   "purpose": "文本清空（TextClear×1；18 条指令）",
+   "purpose_evidence": "syscall 统计：TextClear×1；2 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x73FC2",
@@ -54201,7 +55329,10 @@
    "immediates_n": 1,
    "strings": [],
    "sig": "TextFont|TextFontName|TextPrint",
-   "purpose": null
+   "purpose": "文本字体 + 文本打印（TextFontName×1、TextFont×1、TextPrint×1；20 条指令）",
+   "purpose_evidence": "syscall 统计：TextFontName×1、TextFont×1、TextPrint×1；1 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x73F9E 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x73FEC",
@@ -54224,7 +55355,10 @@
    "immediates_n": 4,
    "strings": [],
    "sig": "PrimSetDraw|PrimSetXY",
-   "purpose": null
+   "purpose": "图元坐标设置 + 图元可见性设置（PrimSetXY×1、PrimSetDraw×1；32 条指令）",
+   "purpose_evidence": "syscall 统计：PrimSetXY×1、PrimSetDraw×1；1 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x74036",
@@ -54306,7 +55440,10 @@
    "immediates_n": 0,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 g1411；调 0x7421D",
+   "purpose_evidence": "0x74185..0x74195 共 7 条指令；1 个调用点；globals_written=g1411；callees=0x7421D",
+   "purpose_next": "逐条读 0x74185..0x74195（7 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x74196",
@@ -54327,7 +55464,10 @@
    "immediates_n": 3,
    "strings": [],
    "sig": "PrimGroupOut|PrimSetNull",
-   "purpose": null
+   "purpose": "图元移出父组 + 图元清空（PrimGroupOut×1、PrimSetNull×1；31 条指令）",
+   "purpose_evidence": "syscall 统计：PrimGroupOut×1、PrimSetNull×1；1 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x741E0",
@@ -54355,7 +55495,10 @@
    "immediates_n": 1,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 0x70707,0x7480A",
+   "purpose_evidence": "0x741E0..0x7421C 共 24 条指令；1 个调用点；globals_written=无；callees=0x70707,0x7480A",
+   "purpose_next": "逐条读 0x741E0..0x7421C（24 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x7421D",
@@ -54407,7 +55550,10 @@
     "ssel_ps3"
    ],
    "sig": "GraphLoad|InputGetRepeat|PrimGroupIn|PrimSetSprt|ThreadNext",
-   "purpose": null
+   "purpose": "图形装载 + 图元加入父组（GraphLoad×6、PrimGroupIn×5、PrimSetSprt×1、ThreadNext×1、InputGetRepeat×1；163 条指令）",
+   "purpose_evidence": "syscall 统计：GraphLoad×6、PrimGroupIn×5、PrimSetSprt×1、ThreadNext×1、InputGetRepeat×1；1 个调用点；写全局 g1404,g1405,g1409,g1410",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x29C66, 0x415AE 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x743FF",
@@ -54430,7 +55576,10 @@
    "immediates_n": 2,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 g1409；调 0x709B4,0x74501",
+   "purpose_evidence": "0x743FF..0x74451 共 33 条指令；1 个调用点；globals_written=g1409；callees=0x709B4,0x74501",
+   "purpose_next": "逐条读 0x743FF..0x74451（33 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x74452",
@@ -54450,7 +55599,10 @@
    "immediates_n": 4,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 0x741E0",
+   "purpose_evidence": "0x74452..0x74497 共 31 条指令；1 个调用点；globals_written=无；callees=0x741E0",
+   "purpose_next": "逐条读 0x74452..0x74497（31 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x74498",
@@ -54478,7 +55630,10 @@
    "immediates_n": 3,
    "strings": [],
    "sig": "InputGetDown|PrimHit",
-   "purpose": null
+   "purpose": "prim 命中测试 + 按键按下读取（PrimHit×1、InputGetDown×1；42 条指令）",
+   "purpose_evidence": "syscall 统计：PrimHit×1、InputGetDown×1；1 个调用点；写全局 g1406,g1410,g1411",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x74501",
@@ -54498,7 +55653,10 @@
    "immediates_n": 4,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 0x7480A",
+   "purpose_evidence": "0x74501..0x74544 共 29 条指令；4 个调用点；globals_written=无；callees=0x7480A",
+   "purpose_next": "逐条读 0x74501..0x74544（29 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x74545",
@@ -54525,7 +55683,10 @@
    "immediates_n": 8,
    "strings": [],
    "sig": "InputGetDown",
-   "purpose": null
+   "purpose": "按键按下读取（InputGetDown×1；192 条指令）",
+   "purpose_evidence": "syscall 统计：InputGetDown×1；1 个调用点；写全局 g1406,g1410,g1411",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x7473E",
@@ -54545,7 +55706,10 @@
    "immediates_n": 2,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 g1406；调 （无）",
+   "purpose_evidence": "0x7473E..0x7475A 共 15 条指令；1 个调用点；globals_written=g1406；callees=无",
+   "purpose_next": "逐条读 0x7473E..0x7475A（15 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x7475B",
@@ -54579,7 +55743,10 @@
    "immediates_n": 4,
    "strings": [],
    "sig": "InputGetDown",
-   "purpose": null
+   "purpose": "按键按下读取（InputGetDown×2；68 条指令）",
+   "purpose_evidence": "syscall 统计：InputGetDown×2；1 个调用点；写全局 g1409",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x29FD5, 0x415AE 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x7480A",
@@ -54616,7 +55783,10 @@
     "No BUTTON cmd target"
    ],
    "sig": "Debmess|PrimSetUV|PrimSetXY",
-   "purpose": null
+   "purpose": "图元 UV 设置 + 图元坐标设置（PrimSetUV×12、PrimSetXY×12、Debmess×2；296 条指令）",
+   "purpose_evidence": "syscall 统计：PrimSetUV×12、PrimSetXY×12、Debmess×2；3 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x74B23",
@@ -54632,7 +55802,10 @@
    "immediates_n": 1,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 （无）",
+   "purpose_evidence": "0x74B23..0x74B3F 共 12 条指令；1 个调用点；globals_written=无；callees=无",
+   "purpose_next": "逐条读 0x74B23..0x74B3F（12 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x74B40",
@@ -54661,7 +55834,10 @@
    "immediates_n": 7,
    "strings": [],
    "sig": "MotionAlpha|MotionAlphaTest|PrimSetXY|ThreadNext",
-   "purpose": null
+   "purpose": "alpha 动画 + alpha 测试（等待）（MotionAlpha×3、MotionAlphaTest×3、ThreadNext×3、PrimSetXY×1；72 条指令）",
+   "purpose_evidence": "syscall 统计：MotionAlpha×3、MotionAlphaTest×3、ThreadNext×3、PrimSetXY×1；1 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x74C04",
@@ -54693,7 +55869,10 @@
     "NoMote"
    ],
    "sig": "Debmess",
-   "purpose": null
+   "purpose": "调试输出（Debmess×1；116 条指令）",
+   "purpose_evidence": "syscall 统计：Debmess×1；1 个调用点；写全局 g1442,g1443,g1447,g1451",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x7534B, 0x75E1A 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x74E07",
@@ -54717,7 +55896,10 @@
     "StayDestroy"
    ],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "场景内联片段：含台词『Hide』（33 条指令）",
+   "purpose_evidence": "体内 pushstring 0x74E17、0x74E24、0x74E39；无 syscall ⇒ 演出全部通过调用其它函数完成；1 个调用点",
+   "purpose_next": "所属章节/子场景未定：下一步沿调用者往上找（本章体或子场景体）",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x74E9C",
@@ -54748,7 +55930,10 @@
     "In"
    ],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "场景内联片段：含台词『Standby』（238 条指令）",
+   "purpose_evidence": "体内 pushstring 0x74EBA、0x74EC8、0x74ED6；无 syscall ⇒ 演出全部通过调用其它函数完成；5 个调用点",
+   "purpose_next": "所属章节/子场景未定：下一步沿调用者往上找（本章体或子场景体）",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x752E4",
@@ -54774,7 +55959,10 @@
     "Stay"
    ],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "场景内联片段：含台词『Stay』（29 条指令）",
+   "purpose_evidence": "体内 pushstring 0x752F8、0x75305、0x7530F；无 syscall ⇒ 演出全部通过调用其它函数完成；1 个调用点",
+   "purpose_next": "所属章节/子场景未定：下一步沿调用者往上找（本章体或子场景体）",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x7534B",
@@ -54823,7 +56011,10 @@
     "None"
    ],
    "sig": "Debmess|GraphLoad|GraphRGB|IntToText|PartsAssign|PartsLoad|PartsSelect|PrimGroupIn|PrimSetAlpha|PrimSetSprt|PrimSetXY",
-   "purpose": null
+   "purpose": "整数转文本 + 图元坐标设置（IntToText×3、PrimSetXY×2、Debmess×1、GraphLoad×1、PartsLoad×1、PrimSetSprt×1；181 条指令）",
+   "purpose_evidence": "syscall 统计：IntToText×3、PrimSetXY×2、Debmess×1、GraphLoad×1、PartsLoad×1、PrimSetSprt×1；3 个调用点；写全局 g1442,g1443,g1444,g1445",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x755CF 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x755CF",
@@ -54931,7 +56122,10 @@
    "immediates_n": 0,
    "strings": [],
    "sig": "PartsMotion",
-   "purpose": null
+   "purpose": "角色部件动画（PartsMotion×1；7 条指令）",
+   "purpose_evidence": "syscall 统计：PartsMotion×1；4 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x756F0",
@@ -55002,7 +56196,10 @@
    "immediates_n": 31,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 g1459,g1460,g1461,g1462；调 （无）",
+   "purpose_evidence": "0x75702..0x75A95 共 341 条指令；1 个调用点；globals_written=g1459,g1460,g1461,g1462,g1463,g1464；callees=无",
+   "purpose_next": "逐条读 0x75702..0x75A95（341 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x75A96",
@@ -55034,7 +56231,10 @@
     "None"
    ],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "场景内联片段：含台词『None』（459 条指令）",
+   "purpose_evidence": "体内 pushstring 0x75ABA、0x75AC4；无 syscall ⇒ 演出全部通过调用其它函数完成；1 个调用点",
+   "purpose_next": "所属章节/子场景未定：下一步沿调用者往上找（本章体或子场景体）",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x75E1A",
@@ -55054,7 +56254,10 @@
    "immediates_n": 30,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 g1456,g1457,g1458；调 （无）",
+   "purpose_evidence": "0x75E1A..0x7618C 共 325 条指令；1 个调用点；globals_written=g1456,g1457,g1458；callees=无",
+   "purpose_next": "逐条读 0x75E1A..0x7618C（325 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x7618D",
@@ -55132,7 +56335,10 @@
     "fin1"
    ],
    "sig": "PrimSetAlpha",
-   "purpose": null
+   "purpose": "素材包装（显示/播放）：`endback1`（240 条指令）",
+   "purpose_evidence": "体内 pushstring：0x761FF 'endback1'、0x7621D 'fin1'、0x76246 'endback2'；syscall：PrimSetAlpha×12；5 个调用点",
+   "purpose_next": null,
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x76467",
@@ -55236,7 +56442,10 @@
     "sd_e013_40"
    ],
    "sig": "PrimSetAlpha|ThreadExit|ThreadStart",
-   "purpose": null
+   "purpose": "素材包装（显示/播放）：`sd_e013_10`（181 条指令）",
+   "purpose_evidence": "体内 pushstring：0x76658 'sd_e013_10'、0x76670 'sd_e013_20'、0x766ED 'sd_e013_30'；syscall：PrimSetAlpha×3, ThreadStart×1, ThreadExit×1；4 个调用点",
+   "purpose_next": null,
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x7680D",
@@ -55254,7 +56463,10 @@
    "immediates_n": 6,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "线程入口：立绘差分附带的动画线程（26 条指令）",
+   "purpose_evidence": "被 `0x7663F` 在 0x7670C 作为线程入口压栈（initstack 入口，无任何 call 指向）；26 条指令",
+   "purpose_next": null,
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x7683D",
@@ -55287,7 +56499,10 @@
     "sd_e021_30"
    ],
    "sig": "PrimSetAlpha",
-   "purpose": null
+   "purpose": "素材包装（显示/播放）：`sd_e021_10`（97 条指令）",
+   "purpose_evidence": "体内 pushstring：0x76856 'sd_e021_10'、0x768A7 'sd_e021_20'、0x768F8 'sd_e021_30'；syscall：PrimSetAlpha×3；4 个调用点",
+   "purpose_next": null,
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x76944",
@@ -55324,7 +56539,10 @@
     "sd_e032_30"
    ],
    "sig": "PrimSetAlpha|ThreadExit|ThreadStart",
-   "purpose": null
+   "purpose": "素材包装（显示/播放）：`sd_e032_10`（139 条指令）",
+   "purpose_evidence": "体内 pushstring：0x7695D 'sd_e032_10'、0x76975 'sd_e032_20'、0x76A06 'sd_e032_30'；syscall：PrimSetAlpha×2, ThreadStart×1, ThreadExit×1；3 个调用点",
+   "purpose_next": null,
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x76AA2",
@@ -55342,7 +56560,10 @@
    "immediates_n": 6,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "线程入口：立绘差分附带的动画线程（26 条指令）",
+   "purpose_evidence": "被 `0x76944` 在 0x76A25 作为线程入口压栈（initstack 入口，无任何 call 指向）；26 条指令",
+   "purpose_next": null,
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x76AD4",
@@ -55374,7 +56595,10 @@
     "sd_e051_11"
    ],
    "sig": "PrimSetAlpha",
-   "purpose": null
+   "purpose": "素材包装（显示/播放）：`sd_e051_10`（96 条指令）",
+   "purpose_evidence": "体内 pushstring：0x76AF5 'sd_e051_10'、0x76B0D 'sd_e051_11'；syscall：PrimSetAlpha×1；2 个调用点",
+   "purpose_next": null,
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x76BBF",
@@ -55417,7 +56641,10 @@
     "sd_e052_20"
    ],
    "sig": "PrimSetAlpha|ThreadExit|ThreadStart",
-   "purpose": null
+   "purpose": "素材包装（显示/播放）：`sd_e052_10`（196 条指令）",
+   "purpose_evidence": "体内 pushstring：0x76BD8 'sd_e052_10'、0x76BF0 'sd_e052_11'、0x76C08 'sd_e052_12'；syscall：PrimSetAlpha×7, ThreadStart×1, ThreadExit×1；4 个调用点",
+   "purpose_next": null,
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x76DE1",
@@ -55436,7 +56663,10 @@
    "immediates_n": 6,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "线程入口：立绘差分附带的动画线程（42 条指令）",
+   "purpose_evidence": "被 `0x76BBF` 在 0x76C37 作为线程入口压栈（initstack 入口，无任何 call 指向）；42 条指令",
+   "purpose_next": null,
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x76E44",
@@ -55556,7 +56786,10 @@
     "sd_e091_20"
    ],
    "sig": "PrimSetAlpha|ThreadExit|ThreadStart",
-   "purpose": null
+   "purpose": "素材包装（显示/播放）：`sd_e091_10`（128 条指令）",
+   "purpose_evidence": "体内 pushstring：0x7730C 'sd_e091_10'、0x77324 'sd_e091_11'、0x7733C 'sd_e091_12'；syscall：PrimSetAlpha×5, ThreadStart×1, ThreadExit×1；3 个调用点",
+   "purpose_next": null,
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x77464",
@@ -55575,7 +56808,10 @@
    "immediates_n": 5,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "线程入口：立绘差分附带的动画线程（25 条指令）",
+   "purpose_evidence": "被 `0x772F3` 在 0x7736B 作为线程入口压栈（initstack 入口，无任何 call 指向）；25 条指令",
+   "purpose_next": null,
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x774A1",
@@ -55635,7 +56871,10 @@
    "immediates_n": 6,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "线程入口：立绘差分附带的动画线程（26 条指令，两个压栈点）",
+   "purpose_evidence": "被 `0x774A1` 在 0x7760D 作为线程入口压栈（initstack 入口，无任何 call 指向）；26 条指令",
+   "purpose_next": null,
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x7781E",
@@ -55676,7 +56915,10 @@
     "sd_e203_20"
    ],
    "sig": "PrimSetAlpha|ThreadExit|ThreadStart",
-   "purpose": null
+   "purpose": "素材包装（显示/播放）：`sd_e203_10`（227 条指令）",
+   "purpose_evidence": "体内 pushstring：0x77837 'sd_e203_10'、0x7784F 'sd_e203_11'、0x77867 'sd_e203_12'；syscall：PrimSetAlpha×5, ThreadStart×1, ThreadExit×1；5 个调用点",
+   "purpose_next": null,
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x77A8D",
@@ -55695,7 +56937,10 @@
    "immediates_n": 5,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "线程入口：立绘差分附带的动画线程（25 条指令）",
+   "purpose_evidence": "被 `0x7781E` 在 0x778EB 作为线程入口压栈（initstack 入口，无任何 call 指向）；25 条指令",
+   "purpose_next": null,
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x77ACA",
@@ -55724,7 +56969,10 @@
     "sd_e301_10"
    ],
    "sig": "PrimSetAlpha",
-   "purpose": null
+   "purpose": "素材包装（显示/播放）：`sd_e301_10`（34 条指令）",
+   "purpose_evidence": "体内 pushstring：0x77AE3 'sd_e301_10'；syscall：PrimSetAlpha×1；2 个调用点",
+   "purpose_next": null,
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x77B26",
@@ -55790,7 +57038,10 @@
    "immediates_n": 6,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "线程入口：立绘差分附带的动画线程（49 条指令，无 syscall）",
+   "purpose_evidence": "被 `0x77B26（sd_e401 包装）` 在 0x7804A 作为线程入口压栈（initstack 入口，无任何 call 指向）；49 条指令",
+   "purpose_next": null,
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x780D4",
@@ -55869,7 +57120,10 @@
     "sd_e501_20"
    ],
    "sig": "PrimSetAlpha|ThreadExit|ThreadStart",
-   "purpose": null
+   "purpose": "素材包装（显示/播放）：`sd_e501_10`（279 条指令）",
+   "purpose_evidence": "体内 pushstring：0x7822B 'sd_e501_10'、0x78243 'sd_e501_11'、0x7825B 'sd_e501_12'；syscall：PrimSetAlpha×7, ThreadStart×1, ThreadExit×1；5 个调用点",
+   "purpose_next": null,
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x784ED",
@@ -55888,7 +57142,10 @@
    "immediates_n": 5,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "线程入口：立绘差分附带的动画线程（25 条指令）",
+   "purpose_evidence": "被 `0x78212` 在 0x78323 作为线程入口压栈（initstack 入口，无任何 call 指向）；25 条指令",
+   "purpose_next": null,
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x7852A",
@@ -55917,7 +57174,10 @@
     "cut_e01_30"
    ],
    "sig": "PrimSetAlpha",
-   "purpose": null
+   "purpose": "素材包装（显示/播放）：`cut_e01_10`（117 条指令）",
+   "purpose_evidence": "体内 pushstring：0x7853A 'cut_e01_10'、0x78590 'cut_e01_20'、0x785E6 'cut_e01_30'；syscall：PrimSetAlpha×3；5 个调用点",
+   "purpose_next": null,
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x78675",
@@ -55979,7 +57239,10 @@
     "cut_e03_30"
    ],
    "sig": "PrimSetAlpha",
-   "purpose": null
+   "purpose": "素材包装（显示/播放）：`cut_e03_10`（104 条指令）",
+   "purpose_evidence": "体内 pushstring：0x7883A 'cut_e03_10'、0x78890 'cut_e03_20'、0x788E6 'cut_e03_30'；syscall：PrimSetAlpha×3；4 个调用点",
+   "purpose_next": null,
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x7894F",
@@ -56007,7 +57270,10 @@
     "cut_e04_10"
    ],
    "sig": "PrimSetAlpha",
-   "purpose": null
+   "purpose": "素材包装（显示/播放）：`cut_e04_10`（57 条指令）",
+   "purpose_evidence": "体内 pushstring：0x7895F 'cut_e04_10'；syscall：PrimSetAlpha×1；4 个调用点",
+   "purpose_next": null,
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x789DE",
@@ -56035,7 +57301,10 @@
     "cut_e05_10"
    ],
    "sig": "PrimSetAlpha",
-   "purpose": null
+   "purpose": "素材包装（显示/播放）：`cut_e05_10`（57 条指令）",
+   "purpose_evidence": "体内 pushstring：0x789EE 'cut_e05_10'；syscall：PrimSetAlpha×1；2 个调用点",
+   "purpose_next": null,
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x78A6C",
@@ -56063,7 +57332,10 @@
     "cut_e06_10"
    ],
    "sig": "PrimSetAlpha",
-   "purpose": null
+   "purpose": "素材包装（显示/播放）：`cut_e06_10`（72 条指令）",
+   "purpose_evidence": "体内 pushstring：0x78A7C 'cut_e06_10'；syscall：PrimSetAlpha×1；2 个调用点",
+   "purpose_next": null,
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x78B1A",
@@ -56126,7 +57398,10 @@
     "cut_e08_10"
    ],
    "sig": "PrimSetAlpha",
-   "purpose": null
+   "purpose": "素材包装（显示/播放）：`cut_e08_10`（74 条指令）",
+   "purpose_evidence": "体内 pushstring：0x78CF0 'cut_e08_10'；syscall：PrimSetAlpha×1；2 个调用点",
+   "purpose_next": null,
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x78D94",
@@ -56154,7 +57429,10 @@
     "cut_e09_10"
    ],
    "sig": "PrimSetAlpha",
-   "purpose": null
+   "purpose": "素材包装（显示/播放）：`cut_e09_10`（81 条指令）",
+   "purpose_evidence": "体内 pushstring：0x78DA4 'cut_e09_10'；syscall：PrimSetAlpha×1；4 个调用点",
+   "purpose_next": null,
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x78E5A",
@@ -56182,7 +57460,10 @@
     "cut_e10_10"
    ],
    "sig": "PrimSetAlpha",
-   "purpose": null
+   "purpose": "素材包装（显示/播放）：`cut_e10_10`（61 条指令）",
+   "purpose_evidence": "体内 pushstring：0x78E6A 'cut_e10_10'；syscall：PrimSetAlpha×1；2 个调用点",
+   "purpose_next": null,
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x78EF2",
@@ -56209,7 +57490,10 @@
     "cut_e11_10"
    ],
    "sig": "PrimSetAlpha",
-   "purpose": null
+   "purpose": "素材包装（显示/播放）：`cut_e11_10`（52 条指令）",
+   "purpose_evidence": "体内 pushstring：0x78F02 'cut_e11_10'；syscall：PrimSetAlpha×1；2 个调用点",
+   "purpose_next": null,
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x78F78",
@@ -56237,7 +57521,10 @@
     "cut_e12_10"
    ],
    "sig": "PrimSetAlpha",
-   "purpose": null
+   "purpose": "素材包装（显示/播放）：`cut_e12_10`（61 条指令）",
+   "purpose_evidence": "体内 pushstring：0x78F88 'cut_e12_10'；syscall：PrimSetAlpha×1；2 个调用点",
+   "purpose_next": null,
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x79011",
@@ -56265,7 +57552,10 @@
     "cut_e13_10"
    ],
    "sig": "PrimSetAlpha",
-   "purpose": null
+   "purpose": "素材包装（显示/播放）：`cut_e13_10`（61 条指令）",
+   "purpose_evidence": "体内 pushstring：0x79021 'cut_e13_10'；syscall：PrimSetAlpha×1；2 个调用点",
+   "purpose_next": null,
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x790A9",
@@ -56293,7 +57583,10 @@
     "cut_e14_10"
    ],
    "sig": "PrimSetAlpha",
-   "purpose": null
+   "purpose": "素材包装（显示/播放）：`cut_e14_10`（61 条指令）",
+   "purpose_evidence": "体内 pushstring：0x790B9 'cut_e14_10'；syscall：PrimSetAlpha×1；2 个调用点",
+   "purpose_next": null,
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x79142",
@@ -56322,7 +57615,10 @@
     "cut_e15_10"
    ],
    "sig": "PrimSetAlpha",
-   "purpose": null
+   "purpose": "素材包装（显示/播放）：`cut_e15_10`（59 条指令）",
+   "purpose_evidence": "体内 pushstring：0x79152 'cut_e15_10'；syscall：PrimSetAlpha×1；2 个调用点",
+   "purpose_next": null,
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x791D7",
@@ -56350,7 +57646,10 @@
     "cut_e16_10"
    ],
    "sig": "PrimSetAlpha",
-   "purpose": null
+   "purpose": "素材包装（显示/播放）：`cut_e16_10`（61 条指令）",
+   "purpose_evidence": "体内 pushstring：0x791E7 'cut_e16_10'；syscall：PrimSetAlpha×1；2 个调用点",
+   "purpose_next": null,
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x7926F",
@@ -56379,7 +57678,10 @@
     "cut_e17_20"
    ],
    "sig": "PrimSetAlpha",
-   "purpose": null
+   "purpose": "素材包装（显示/播放）：`cut_e17_10`（101 条指令）",
+   "purpose_evidence": "体内 pushstring：0x7927F 'cut_e17_10'、0x792EB 'cut_e17_20'；syscall：PrimSetAlpha×2；4 个调用点",
+   "purpose_next": null,
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x7945A",
@@ -56440,7 +57742,10 @@
     "cut_e20_10"
    ],
    "sig": "PrimSetAlpha",
-   "purpose": null
+   "purpose": "素材包装（显示/播放）：`cut_e20_10`（61 条指令）",
+   "purpose_evidence": "体内 pushstring：0x795C3 'cut_e20_10'；syscall：PrimSetAlpha×1；2 个调用点",
+   "purpose_next": null,
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x7964C",
@@ -56468,7 +57773,10 @@
     "cut_e21_10"
    ],
    "sig": "PrimSetAlpha",
-   "purpose": null
+   "purpose": "素材包装（显示/播放）：`cut_e21_10`（80 条指令）",
+   "purpose_evidence": "体内 pushstring：0x7965C 'cut_e21_10'；syscall：PrimSetAlpha×1；4 个调用点",
+   "purpose_next": null,
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x79712",
@@ -56496,7 +57804,10 @@
     "cut_e22_20"
    ],
    "sig": "PrimSetAlpha",
-   "purpose": null
+   "purpose": "素材包装（显示/播放）：`cut_e22_10`（79 条指令）",
+   "purpose_evidence": "体内 pushstring：0x79722 'cut_e22_10'、0x79778 'cut_e22_20'；syscall：PrimSetAlpha×2；4 个调用点",
+   "purpose_next": null,
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x797EB",
@@ -56523,7 +57834,10 @@
     "cut_e23_10"
    ],
    "sig": "PrimSetAlpha",
-   "purpose": null
+   "purpose": "素材包装（显示/播放）：`cut_e23_10`（50 条指令）",
+   "purpose_evidence": "体内 pushstring：0x797FB 'cut_e23_10'；syscall：PrimSetAlpha×1；2 个调用点",
+   "purpose_next": null,
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x798EF",
@@ -56583,7 +57897,10 @@
     "cut_e100_10"
    ],
    "sig": "PrimSetAlpha",
-   "purpose": null
+   "purpose": "素材包装（显示/播放）：`cut_e100_10`（56 条指令）",
+   "purpose_evidence": "体内 pushstring：0x79A58 'cut_e100_10'；syscall：PrimSetAlpha×1；2 个调用点",
+   "purpose_next": null,
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x79AD7",
@@ -56611,7 +57928,10 @@
     "cut_e101_10"
    ],
    "sig": "PrimSetAlpha",
-   "purpose": null
+   "purpose": "素材包装（显示/播放）：`cut_e101_10`（61 条指令）",
+   "purpose_evidence": "体内 pushstring：0x79AE7 'cut_e101_10'；syscall：PrimSetAlpha×1；2 个调用点",
+   "purpose_next": null,
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x79B71",
@@ -56639,7 +57959,10 @@
     "cut_e102_10"
    ],
    "sig": "PrimSetAlpha",
-   "purpose": null
+   "purpose": "素材包装（显示/播放）：`cut_e102_10`（61 条指令）",
+   "purpose_evidence": "体内 pushstring：0x79B81 'cut_e102_10'；syscall：PrimSetAlpha×1；2 个调用点",
+   "purpose_next": null,
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x79C0A",
@@ -56668,7 +57991,10 @@
     "cut_e103_10"
    ],
    "sig": "PrimSetAlpha",
-   "purpose": null
+   "purpose": "素材包装（显示/播放）：`cut_e103_10`（90 条指令）",
+   "purpose_evidence": "体内 pushstring：0x79C1A 'cut_e103_10'、0x79C87 'cut_e103_10'；syscall：PrimSetAlpha×2；4 个调用点",
+   "purpose_next": null,
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x79CFB",
@@ -56696,7 +58022,10 @@
     "cut_e104_10"
    ],
    "sig": "PrimSetAlpha",
-   "purpose": null
+   "purpose": "素材包装（显示/播放）：`cut_e104_10`（61 条指令）",
+   "purpose_evidence": "体内 pushstring：0x79D0B 'cut_e104_10'；syscall：PrimSetAlpha×1；2 个调用点",
+   "purpose_next": null,
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x79D94",
@@ -56724,7 +58053,10 @@
     "cut_e105_10"
    ],
    "sig": "PrimSetAlpha",
-   "purpose": null
+   "purpose": "素材包装（显示/播放）：`cut_e105_10`（61 条指令）",
+   "purpose_evidence": "体内 pushstring：0x79DA4 'cut_e105_10'；syscall：PrimSetAlpha×1；2 个调用点",
+   "purpose_next": null,
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x79E2D",
@@ -56752,7 +58084,10 @@
     "cut_e201_10"
    ],
    "sig": "PrimSetAlpha",
-   "purpose": null
+   "purpose": "素材包装（显示/播放）：`cut_e201_10`（61 条指令）",
+   "purpose_evidence": "体内 pushstring：0x79E3D 'cut_e201_10'；syscall：PrimSetAlpha×1；4 个调用点",
+   "purpose_next": null,
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x79F5F",
@@ -56780,7 +58115,10 @@
     "cut_e203_10"
    ],
    "sig": "PrimSetAlpha",
-   "purpose": null
+   "purpose": "素材包装（显示/播放）：`cut_e203_10`（72 条指令）",
+   "purpose_evidence": "体内 pushstring：0x79F6F 'cut_e203_10'；syscall：PrimSetAlpha×1；2 个调用点",
+   "purpose_next": null,
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x7A00E",
@@ -56808,7 +58146,10 @@
     "cut_e204_10"
    ],
    "sig": "PrimSetAlpha",
-   "purpose": null
+   "purpose": "素材包装（显示/播放）：`cut_e204_10`（61 条指令）",
+   "purpose_evidence": "体内 pushstring：0x7A01E 'cut_e204_10'；syscall：PrimSetAlpha×1；2 个调用点",
+   "purpose_next": null,
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x7A0A8",
@@ -56836,7 +58177,10 @@
     "cut_e205_10"
    ],
    "sig": "PrimSetAlpha",
-   "purpose": null
+   "purpose": "素材包装（显示/播放）：`cut_e205_10`（61 条指令）",
+   "purpose_evidence": "体内 pushstring：0x7A0B8 'cut_e205_10'；syscall：PrimSetAlpha×1；2 个调用点",
+   "purpose_next": null,
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x7A3AD",
@@ -56868,7 +58212,10 @@
     "cut_e208_10"
    ],
    "sig": "PrimSetAlpha",
-   "purpose": null
+   "purpose": "素材包装（显示/播放）：`cut_e208_10`（135 条指令）",
+   "purpose_evidence": "体内 pushstring：0x7A3BD 'cut_e208_10'、0x7A42A 'cut_e208_20'、0x7A48B 'cut_e208_10'；syscall：PrimSetAlpha×3；1 个调用点",
+   "purpose_next": null,
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x7A520",
@@ -56896,7 +58243,10 @@
     "cut_e209_10"
    ],
    "sig": "PrimSetAlpha",
-   "purpose": null
+   "purpose": "素材包装（显示/播放）：`cut_e209_10`（61 条指令）",
+   "purpose_evidence": "体内 pushstring：0x7A530 'cut_e209_10'；syscall：PrimSetAlpha×1；2 个调用点",
+   "purpose_next": null,
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x7A5BA",
@@ -56956,7 +58306,10 @@
     "cut_e211_10"
    ],
    "sig": "PrimSetAlpha",
-   "purpose": null
+   "purpose": "素材包装（显示/播放）：`cut_e211_10`（61 条指令）",
+   "purpose_evidence": "体内 pushstring：0x7A6F5 'cut_e211_10'；syscall：PrimSetAlpha×1；4 个调用点",
+   "purpose_next": null,
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x7A77F",
@@ -56984,7 +58337,10 @@
     "cut_e212_10"
    ],
    "sig": "PrimSetAlpha",
-   "purpose": null
+   "purpose": "素材包装（显示/播放）：`cut_e212_10`（61 条指令）",
+   "purpose_evidence": "体内 pushstring：0x7A78F 'cut_e212_10'；syscall：PrimSetAlpha×1；2 个调用点",
+   "purpose_next": null,
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x7A819",
@@ -57013,7 +58369,10 @@
     "cut_e213_20"
    ],
    "sig": "PrimSetAlpha",
-   "purpose": null
+   "purpose": "素材包装（显示/播放）：`cut_e213_10`（101 条指令）",
+   "purpose_evidence": "体内 pushstring：0x7A829 'cut_e213_10'、0x7A896 'cut_e213_20'；syscall：PrimSetAlpha×2；4 个调用点",
+   "purpose_next": null,
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x7A9BA",
@@ -57041,7 +58400,10 @@
     "cut_e215_10"
    ],
    "sig": "PrimSetAlpha",
-   "purpose": null
+   "purpose": "素材包装（显示/播放）：`cut_e215_10`（61 条指令）",
+   "purpose_evidence": "体内 pushstring：0x7A9CA 'cut_e215_10'；syscall：PrimSetAlpha×1；2 个调用点",
+   "purpose_next": null,
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x7AA53",
@@ -57071,7 +58433,10 @@
     "cut_e250_20"
    ],
    "sig": "PrimSetAlpha",
-   "purpose": null
+   "purpose": "素材包装（显示/播放）：`cut_e250_10`（92 条指令）",
+   "purpose_evidence": "体内 pushstring：0x7AA63 'cut_e250_10'、0x7AAD0 'cut_e250_20'；syscall：PrimSetAlpha×2；2 个调用点",
+   "purpose_next": null,
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x7AB4A",
@@ -57132,7 +58497,10 @@
     "cut_e302_10"
    ],
    "sig": "PrimSetAlpha",
-   "purpose": null
+   "purpose": "素材包装（显示/播放）：`cut_e302_10`（61 条指令）",
+   "purpose_evidence": "体内 pushstring：0x7AD5D 'cut_e302_10'；syscall：PrimSetAlpha×1；2 个调用点",
+   "purpose_next": null,
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x7ADE7",
@@ -57297,7 +58665,10 @@
     "cut_e402_10"
    ],
    "sig": "PrimSetAlpha",
-   "purpose": null
+   "purpose": "素材包装（显示/播放）：`cut_e402_10`（63 条指令）",
+   "purpose_evidence": "体内 pushstring：0x7B33D 'cut_e402_10'；syscall：PrimSetAlpha×1；2 个调用点",
+   "purpose_next": null,
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x7B3CD",
@@ -57326,7 +58697,10 @@
     "cut_e403_10"
    ],
    "sig": "PrimSetAlpha",
-   "purpose": null
+   "purpose": "素材包装（显示/播放）：`cut_e403_10`（63 条指令）",
+   "purpose_evidence": "体内 pushstring：0x7B3DD 'cut_e403_10'；syscall：PrimSetAlpha×1；2 个调用点",
+   "purpose_next": null,
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x7B46D",
@@ -57387,7 +58761,10 @@
     "cut_e405_10"
    ],
    "sig": "PrimSetAlpha",
-   "purpose": null
+   "purpose": "素材包装（显示/播放）：`cut_e405_10`（63 条指令）",
+   "purpose_evidence": "体内 pushstring：0x7B56D 'cut_e405_10'；syscall：PrimSetAlpha×1；4 个调用点",
+   "purpose_next": null,
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x7B5FD",
@@ -57415,7 +58792,10 @@
     "cut_e406_10"
    ],
    "sig": "PrimSetAlpha",
-   "purpose": null
+   "purpose": "素材包装（显示/播放）：`cut_e406_10`（57 条指令）",
+   "purpose_evidence": "体内 pushstring：0x7B60D 'cut_e406_10'；syscall：PrimSetAlpha×1；2 个调用点",
+   "purpose_next": null,
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x7B68D",
@@ -57444,7 +58824,10 @@
     "cut_e501_10"
    ],
    "sig": "PrimSetAlpha",
-   "purpose": null
+   "purpose": "素材包装（显示/播放）：`cut_e501_10`（63 条指令）",
+   "purpose_evidence": "体内 pushstring：0x7B69D 'cut_e501_10'；syscall：PrimSetAlpha×1；2 个调用点",
+   "purpose_next": null,
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x7B72D",
@@ -57472,7 +58855,10 @@
     "cut_e502_10"
    ],
    "sig": "PrimSetAlpha",
-   "purpose": null
+   "purpose": "素材包装（显示/播放）：`cut_e502_10`（61 条指令）",
+   "purpose_evidence": "体内 pushstring：0x7B73D 'cut_e502_10'；syscall：PrimSetAlpha×1；3 个调用点",
+   "purpose_next": null,
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x7B7C6",
@@ -57501,7 +58887,10 @@
     "cut_e503_10"
    ],
    "sig": "PrimSetAlpha",
-   "purpose": null
+   "purpose": "素材包装（显示/播放）：`cut_e503_10`（102 条指令）",
+   "purpose_evidence": "体内 pushstring：0x7B7D6 'cut_e503_10'、0x7B843 'cut_e503_10'；syscall：PrimSetAlpha×2；4 个调用点",
+   "purpose_next": null,
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x7B8CD",
@@ -57530,7 +58919,10 @@
     "cut_e504_10"
    ],
    "sig": "PrimSetAlpha",
-   "purpose": null
+   "purpose": "素材包装（显示/播放）：`cut_e504_10`（102 条指令）",
+   "purpose_evidence": "体内 pushstring：0x7B8DD 'cut_e504_10'、0x7B94A 'cut_e504_10'；syscall：PrimSetAlpha×2；2 个调用点",
+   "purpose_next": null,
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x7B9D4",
@@ -57559,7 +58951,10 @@
     "cut_e505_10"
    ],
    "sig": "PrimSetAlpha",
-   "purpose": null
+   "purpose": "素材包装（显示/播放）：`cut_e505_10`（102 条指令）",
+   "purpose_evidence": "体内 pushstring：0x7B9E4 'cut_e505_10'、0x7BA51 'cut_e505_10'；syscall：PrimSetAlpha×2；2 个调用点",
+   "purpose_next": null,
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x7BC0B",
@@ -57614,7 +59009,10 @@
    "immediates_n": 6,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "线程入口：特效 `EF_e08` 的动画线程（29 条指令）",
+   "purpose_evidence": "被 `0x7BC0B` 在 0x7BCB6 作为线程入口压栈（initstack 入口，无任何 call 指向）；29 条指令",
+   "purpose_next": null,
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x7C04A",
@@ -57699,7 +59097,10 @@
    "immediates_n": 6,
    "strings": [],
    "sig": "MotionMoveTest",
-   "purpose": null
+   "purpose": "线程入口：特效 `EF_syouki` 的 MotionMoveTest 等待线程",
+   "purpose_evidence": "被 `0x7C0E4` 在 0x7C17F 作为线程入口压栈（initstack 入口，无任何 call 指向）；41 条指令",
+   "purpose_next": null,
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x7C227",
@@ -57722,7 +59123,10 @@
    "immediates_n": 5,
    "strings": [],
    "sig": "MotionMoveTest",
-   "purpose": null
+   "purpose": "线程入口：特效 `EF_syouki` 的 MotionMoveTest 等待线程（第二支）",
+   "purpose_evidence": "被 `0x7C0E4` 在 0x7C189 作为线程入口压栈（initstack 入口，无任何 call 指向）；41 条指令",
+   "purpose_next": null,
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x7C296",
@@ -57776,7 +59180,10 @@
     "EF_e02_2"
    ],
    "sig": "MotionMoveStop|PrimSetZ",
-   "purpose": null
+   "purpose": "素材包装（显示/播放）：`EF_e02_1`（121 条指令）",
+   "purpose_evidence": "体内 pushstring：0x7C2DC 'EF_e02_1'、0x7C31B 'EF_e02_2'；syscall：PrimSetZ×2, MotionMoveStop×2；2 个调用点",
+   "purpose_next": null,
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x7C425",
@@ -57819,7 +59226,10 @@
     "mag_ef100_4"
    ],
    "sig": "MotionAnim|MotionAnimStop|MotionAnimTest|PrimSetAlpha|PrimSetBlend|PrimSetDraw|PrimSetRS2|PrimSetTile",
-   "purpose": null
+   "purpose": "图元混合模式设置 + 图元旋转/缩放设置（第二套）（PrimSetBlend×9、PrimSetRS2×8、MotionAnim×8、PrimSetTile×1、PrimSetAlpha×1、MotionAnimTest×1；413 条指令）",
+   "purpose_evidence": "syscall 统计：PrimSetBlend×9、PrimSetRS2×8、MotionAnim×8、PrimSetTile×1、PrimSetAlpha×1、MotionAnimTest×1；1 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x234E5, 0x2354B 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x7CD88",
@@ -57862,7 +59272,10 @@
     "mag_ef201_4"
    ],
    "sig": "MotionAnim|MotionAnimStop|MotionAnimTest|PrimSetAlpha|PrimSetBlend|PrimSetDraw|PrimSetRS2|PrimSetTile",
-   "purpose": null
+   "purpose": "图元混合模式设置 + 图元旋转/缩放设置（第二套）（PrimSetBlend×9、PrimSetRS2×8、MotionAnim×8、PrimSetTile×1、PrimSetAlpha×1、MotionAnimTest×1；413 条指令）",
+   "purpose_evidence": "syscall 统计：PrimSetBlend×9、PrimSetRS2×8、MotionAnim×8、PrimSetTile×1、PrimSetAlpha×1、MotionAnimTest×1；1 个调用点；写全局 （无）",
+   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x234E5, 0x2354B 与函数体",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x7DBC3",
@@ -57960,7 +59373,10 @@
    "immediates_n": 3,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 g1616,g2625；调 0x0E75B,0x2383C,0x426A7",
+   "purpose_evidence": "0x7DFB9..0x7E000 共 33 条指令；1 个调用点；globals_written=g1616,g2625；callees=0x0E75B,0x2383C,0x426A7,0x42B98",
+   "purpose_next": "逐条读 0x7DFB9..0x7E000（33 条指令）确定它算的是什么",
+   "purpose_confidence": "?"
   },
   {
    "fn": "0x7E001",
@@ -58756,7 +60172,10 @@
     "ん？"
    ],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "个别イベント子场景体：首句台词『悠馬……』（7465 条指令，由 0x2A3AF 分派）",
+   "purpose_evidence": "0x2A3AF 的 switch 分支直接 call 本函数；体内台词串（如 『悠馬……』、『真紅の小さな身体をベッドに横たえる。』）；3 个调用点（分派器 + 2 处）",
+   "purpose_next": "该子场景的进入条件（global[896] 的哪个值）未定，下一步读 0x2A3AF 对应分支",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x3DEFB5",
@@ -58792,7 +60211,10 @@
     "どうしよう"
    ],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "个别イベント子场景体：首句台词『ぐす……』（5723 条指令，由 0x2A3AF 分派）",
+   "purpose_evidence": "0x2A3AF 的 switch 分支直接 call 本函数；体内台词串（如 『ぐす……』、『どれくらいの時間が過ぎたのか。』）；3 个调用点（分派器 + 2 处）",
+   "purpose_next": "该子场景的进入条件（global[896] 的哪个值）未定，下一步读 0x2A3AF 对应分支",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x3E689A",
@@ -58828,7 +60250,10 @@
     "すごく可愛いって思うよ、うん"
    ],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "个别イベント子场景体：首句台词『ずぶ濡れで帰宅した俺たちは着替えを済ませ、加奈の部屋に集まった。』（3775 条指令，由 0x2A3AF 分派）",
+   "purpose_evidence": "0x2A3AF 的 switch 分支直接 call 本函数；体内台词串（如 『ずぶ濡れで帰宅した俺たちは着替えを済ませ、加奈の部屋に集まった。』、『どうでしょうか。悠馬さんの好きなおさげです』）；3 个调用点（分派器 + 2 处）",
+   "purpose_next": "该子场景的进入条件（global[896] 的哪个值）未定，下一步读 0x2A3AF 对应分支",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x3EB61A",
@@ -58864,7 +60289,10 @@
     "俺はいまさら澪に触れていいものかどうかを考えていた。"
    ],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "个别イベント子场景体：首句台词『あ……』（4686 条指令，由 0x2A3AF 分派）",
+   "purpose_evidence": "0x2A3AF 的 switch 分支直接 call 本函数；体内台词串（如 『あ……』、『目と目が合う。』）；3 个调用点（分派器 + 2 处）",
+   "purpose_next": "该子场景的进入条件（global[896] 的哪个值）未定，下一步读 0x2A3AF 对应分支",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x3F14E5",
@@ -58900,7 +60328,10 @@
     "んぅ……は、ん……"
    ],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "个别イベント子场景体：首句台词『――人目につかないよう俺たちは移動し、岩場と防波堤との間にある狭い場所を見つけた。』（4057 条指令，由 0x2A3AF 分派）",
+   "purpose_evidence": "0x2A3AF 的 switch 分支直接 call 本函数；体内台词串（如 『――人目につかないよう俺たちは移動し、岩場と防波堤との間にある狭い場所を見つけた。』、『ん……』）；3 个调用点（分派器 + 2 处）",
+   "purpose_next": "该子场景的进入条件（global[896] 的哪个值）未定，下一步读 0x2A3AF 对应分支",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x3F709C",
@@ -58936,7 +60367,10 @@
     "ん……"
    ],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "个别イベント子场景体：首句台词『澪が俺の足元へしゃがみ込み、ズボンの前をあけようと、手で触れる。』（3151 条指令，由 0x2A3AF 分派）",
+   "purpose_evidence": "0x2A3AF 的 switch 分支直接 call 本函数；体内台词串（如 『澪が俺の足元へしゃがみ込み、ズボンの前をあけようと、手で触れる。』、『やっぱり、まだ大きくないのね』）；3 个调用点（分派器 + 2 处）",
+   "purpose_next": "该子场景的进入条件（global[896] 的哪个值）未定，下一步读 0x2A3AF 对应分支",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x3FBB12",
@@ -58972,7 +60406,10 @@
     "……ああ"
    ],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "个别イベント子场景体：首句台词『ゆーま……』（4219 条指令，由 0x2A3AF 分派）",
+   "purpose_evidence": "0x2A3AF 的 switch 分支直接 call 本函数；体内台词串（如 『ゆーま……』、『のしかかるような体勢にある俺を見上げ、鏡が呟く。』）；3 个调用点（分派器 + 2 处）",
+   "purpose_next": "该子场景的进入条件（global[896] 的哪个值）未定，下一步读 0x2A3AF 对应分支",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x401314",
@@ -59008,7 +60445,10 @@
     "制服、似合ってる。とっても可愛いよ"
    ],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "个别イベント子场景体：首句台词『……。』（4119 条指令，由 0x2A3AF 分派）",
+   "purpose_evidence": "0x2A3AF 的 switch 分支直接 call 本函数；体内台词串（如 『……。』、『鏡……』）；3 个调用点（分派器 + 2 处）",
+   "purpose_next": "该子场景的进入条件（global[896] 的哪个值）未定，下一步读 0x2A3AF 对应分支",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x4068C4",
@@ -59044,7 +60484,10 @@
     "あ、ああ……"
    ],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "个别イベント子场景体：首句台词『管理人室の本で組み上げられたベッドの上。』（5897 条指令，由 0x2A3AF 分派）",
+   "purpose_evidence": "0x2A3AF 的 switch 分支直接 call 本函数；体内台词串（如 『管理人室の本で組み上げられたベッドの上。』、『つかさと向かい合い、座る。』）；3 个调用点（分派器 + 2 处）",
+   "purpose_next": "该子场景的进入条件（global[896] 的哪个值）未定，下一步读 0x2A3AF 对应分支",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x40E37E",
@@ -59080,7 +60523,10 @@
     "頑張りたいときはこの服でってそう決めているのですよ"
    ],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "个别イベント子场景体：首句台词『つかさ、どうして制服に……？』（3821 条指令，由 0x2A3AF 分派）",
+   "purpose_evidence": "0x2A3AF 的 switch 分支直接 call 本函数；体内台词串（如 『つかさ、どうして制服に……？』、『はい。それはもちろん、これが私の戦闘服ですので』）；3 个调用点（分派器 + 2 处）",
+   "purpose_next": "该子场景的进入条件（global[896] 的哪个值）未定，下一步读 0x2A3AF 对应分支",
+   "purpose_confidence": "G"
   }
  ]
 }
