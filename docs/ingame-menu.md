@@ -660,3 +660,75 @@ popglobal[121] type=0 i=0 pc=0x3B1AB（ x3B180 写 0）；而把它写成 **8** 
 `tests/verify_menu_confirm.py` 回到字节码逐条核对上面每一条（有游戏数据时），
 没有数据时只校验 `ref/script-menu-confirm.json` 的内部一致性并打印 SKIP。
 它会在「有人把 `global[153]` 改回 0..7」时立刻红。
+
+---
+
+## 附七：OPTION 子界面的入口与骨架（第 119 轮，字节码级）
+
+> 以下内容由 DeepSeek 生成,不一定代表作者个人意愿
+
+上一轮把 8 个确认门定死之后，剩下的问题是「save / load / config / return 按下后去哪」。
+这一轮找到了前三项的去向 —— 它们都指向**同一个 OPTION master**。
+
+### 一、`0x7076A` = OPTION master（模式分派器）
+
+`initstack [1,1]`，唯一参数写进 `global[1411]`（`0x7076D/0x7076F`）：
+
+| mode | 动作 | 证据 |
+|---|---|---|
+| **1** | `call 0x71277` —— **OPTION 设置界面** | `0x70781 pushint8[1]` / `0x70789 call` |
+| **2** | `call 0x6E46B(2)` —— **セーブ界面** | `0x70796`/`0x7079E`/`0x707A0` |
+| **3** | `call 0x6E46B(1)` —— **ロード界面** | `0x707AD`/`0x707B5`/`0x707B7` |
+| `0xFFFF` | 直接返回 | `0x707EA pushint32[65535]` / `0x707F3` |
+| 其它 | `Debmess('[OPTION_MASTER] error code.')` | `0x707C1 pushstring` / `0x707E2 syscall[13]` |
+
+那条错误字符串是**脚本里写死的模块名**，等于原版自己承认这块叫 `OPTION_MASTER`。
+
+### 二、三个 wrapper：菜单项与正文走同一入口
+
+| wrapper | mode | 谁调它 |
+|---|---|---|
+| `0x70869` | 1（OPTION） | 系统菜单第 5 项 config（`0x56233`） |
+| `0x70875` | 2（save） | 系统菜单第 1 项（`0x55E88`）、**正文场景 `0x3D483`** |
+| `0x70881` | 3（load） | 系统菜单第 2 项（`0x55F4F`）、**正文场景 `0x3D541`** |
+
+每个 wrapper 只有三条指令：`pushint8[mode]` → `call 0x7076A` → `ret`。
+**正文的快捷存读档和菜单项是同一套代码**，这也说明这三项不存在「外壳自造」的空间。
+
+### 三、OPTION 屏 `0x71277..0x71739`（1218 字节）的骨架
+
+- 页号在 `global[1422]`（`0x71477` 读、`0x7147A` 与 3 比较）：
+  - 第 1 页 → `opt_sheet1` 进图元 **2500**、`opt_parts` 进 **2501**、`opt_parts_w1` 进 **2502**（`0x71288/0x7129E/0x712B0`）
+  - 第 2 页 → `opt_sheet2` + `opt_parts` + `opt_parts_w2`（`0x712E1/0x712F7/0x71350`）
+- 指针素材 8 个：`opt_m_pts1/2`、`opt_v_pts1/2`、`opt_s_pts1/2`、`opt_o_pts1/2`
+  （m/v/s/o 四组 × 两个状态或两页 —— **具体是哪种还没定**）。
+- 数值项 6 个，渲染入口 `0x709B4(prim, value)`：
+
+| prim | 值全局 | 证据 |
+|---|---|---|
+| 33 | `global[1408]` | `0x71495/0x71497/0x7149A`（另有 `== -1` 特判 `0x7148E`） |
+| 35 | `global[1380]` | `0x714A8` |
+| 36 | `global[1382]` | `0x714B2` |
+| 37 | `global[1383]` | `0x714BC` |
+| 38 | `global[1384]` | `0x714C6` |
+| 58 | `global[1385]` | `0x714D0` |
+
+- 初始状态：`global[1404]=true`、`1410=false`、`1426=false`、`1427=false`、`1409=false`、
+  **`1429=-1`**（`0x71455..0x7146C`）。
+- 选中项索引 `global[1406]`（13 次读）。
+- 进组：`PrimGroupIn(2500, 21)`（`0x71445/0x71447`）。
+
+### 四、还没定的（照实列，不猜）
+
+1. 六个数值项（prim 33/35/36/37/38/58）**各自是什么设置**、取值范围、默认值；
+2. `opt_m/v/s/o` 四组对应哪个音量组（m=master? v=voice? s=se? o=?）；
+3. `global[1422]` 两页各是什么内容、怎么翻页；
+4. `0x6E46B`（save/load 界面，`0x6E46B..0x6E5DB`）的段结构与 `slf_*` 素材的对应
+   （该函数体内 0 条 asset 字符串，素材由别处加载）。
+
+### 五、门禁
+
+`ref/script-option-screen.json`（schema `fvp-script-option-screen/1`）冻结上面全部地址；
+`tests/verify_menu_confirm.py` 新增 `check_option()`，回字节码核对：模式表 `1/2/3/0xFFFF`、
+错误字符串、三个 wrapper 的 mode、两页素材名、8 个指针素材名、6 个数值项的
+`pushint8[prim] + pushglobal[g] + call 0x709B4` 三元组、`PrimGroupIn(2500,21)`、`1429=-1`。

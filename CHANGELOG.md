@@ -4,6 +4,54 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-01（二百六十二续）：OPTION 子界面的入口找到了
+
+上一轮定死 8 个确认门后，剩下「save/load/config/return 按下后去哪」。这一轮找到前三项。
+
+### 1. `0x7076A` = OPTION master（A 类）
+
+模式在 `global[1411]`（`0x7076F` 写入）：
+
+| mode | 目标 | 证据 |
+|---|---|---|
+| 1 | `0x71277`（**OPTION 设置界面**） | `0x70781/0x70789` |
+| 2 | `0x6E46B(2)`（save 界面） | `0x70796/0x7079E/0x707A0` |
+| 3 | `0x6E46B(1)`（load 界面） | `0x707AD/0x707B5/0x707B7` |
+| `0xFFFF` | 直接返回 | `0x707EA` |
+| 其它 | `Debmess('[OPTION_MASTER] error code.')` | `0x707C1/0x707E2` |
+
+那条错误字符串是脚本里写死的模块名 —— 原版自己管这块叫 `OPTION_MASTER`。
+
+### 2. 三个 wrapper，菜单项与正文共用（A 类）
+
+`0x70869`(mode 1) / `0x70875`(2) / `0x70881`(3)，各三条指令。
+系统菜单第 5/1/2 项在 `0x56233`/`0x55E88`/`0x55F4F` 调它们；**正文场景**
+`0x3D483`/`0x3D541` 也调 `0x70875`/`0x70881` ⇒ 快捷存读档与菜单项是同一套代码。
+
+### 3. OPTION 屏 `0x71277..0x71739` 的骨架（A 类）
+
+- 页号 `global[1422]`：第 1 页 `opt_sheet1`→图元 2500、`opt_parts`→2501、`opt_parts_w1`→2502；
+  第 2 页 `opt_sheet2` + `opt_parts` + `opt_parts_w2`。
+- 指针素材 8 个：`opt_{m,v,s,o}_pts{1,2}`（四组 × 两态/两页，**未定**）。
+- 数值项 6 个，`0x709B4(prim, value)` 渲染：
+  prim 33/35/36/37/38/58 ← `global[1408/1380/1382/1383/1384/1385]`。
+- 初始状态 `global[1404]=true / 1410=false / 1426=false / 1427=false / 1409=false / 1429=-1`；
+  选中项 `global[1406]`；进组 `PrimGroupIn(2500,21)`。
+
+### 4. 还没定的（照实写）
+
+六个数值项各自是什么设置/范围/默认值；`opt_m/v/s/o` 对应哪个音量组；
+两页内容与翻页输入；`0x6E46B`（save/load 界面）的段结构与 `slf_*` 的对应
+（该函数体内 0 条 asset 字符串）。第 8 项 return 的去向也还没找到。
+
+### 5. 冻结与门禁
+
+- 新增 `ref/script-option-screen.json`（schema `fvp-script-option-screen/1`）。
+- `tests/verify_menu_confirm.py` 增加 `check_option()`：回字节码核对模式表、错误字符串、
+  三个 wrapper 的 mode、两页素材名、8 个指针素材名、6 个数值项三元组、`PrimGroupIn(2500,21)`、
+  `1429=-1`。
+- `docs/ingame-menu.md` 新增「附七」；`docs/status.md` §1.5 加 3 行；套件仍 **148 步**（扩充同一道门禁）。
+
 ## [未发布] — 2026-12-01（二百六十一续）：确认门找到了，并更正上一轮的两处说法
 
 上一轮（二百六十续）说「`global[153]` 是悬停索引 **0..7**、点击动作还没找到」。

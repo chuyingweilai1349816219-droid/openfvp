@@ -1,0 +1,86 @@
+{
+  "schema": "fvp-script-option-screen/1",
+  "note": "OPTION 设置界面（以及复用同一入口的 save/load 界面）的入口与骨架。全部由 iroseka.hcb 字节码静态读出（pc 为脚本偏移），不跑游戏、不抓帧。本轮只把「进哪个函数、加载哪些素材、哪些全局变量是数值项」定死；每项的名称/取值范围/默认值仍未解（见 open）。",
+  "game": "iroseka.hcb",
+  "dispatcher": {
+    "entry": "0x7076A",
+    "args": 1,
+    "locals": 1,
+    "mode_global": 1411,
+    "modes": [
+      {"mode": 1, "target": "0x71277", "pc": "0x70789", "meaning": "OPTION 设置界面"},
+      {"mode": 2, "target": "0x6E46B", "arg": 2, "pc": "0x7079E", "meaning": "セーブ（save）界面"},
+      {"mode": 3, "target": "0x6E46B", "arg": 1, "pc": "0x707B5", "meaning": "ロード（load）界面"},
+      {"mode": 65535, "target": null, "pc": "0x707EA", "meaning": "直接返回（0xFFFF = 取消/无模式）"}
+    ],
+    "error_path": {
+      "pc": "0x707C1",
+      "string": "[OPTION_MASTER] error code.",
+      "syscall": 13,
+      "note": "非法 mode 走 Debmess；这条字符串是 exe 之外的第二个「模块名自证」"
+    },
+    "post": {
+      "pc": "0x70802",
+      "summary": "call 0x70734(?) + call 0x667BF(?)，然后 global[1312] 分支里 PrimSetAlpha(36, global[1557]) + 一段 9 参数 250 ms 动画"
+    }
+  },
+  "wrappers": [
+    {"entry": "0x70869", "mode": 1, "name": "config", "called_from": ["0x56233"]},
+    {"entry": "0x70875", "mode": 2, "name": "save", "called_from": ["0x55E88", "0x3D483"]},
+    {"entry": "0x70881", "mode": 3, "name": "load", "called_from": ["0x55F4F", "0x3D541"]}
+  ],
+  "wrapper_note": "三个 wrapper 都是 initstack[0,0] + pushint8[mode] + call 0x7076A + ret。菜单第 1/2/5 项与正文场景（0x3D483/0x3D541，快捷存读档）走同一入口 ⇒ 原版只有一套存读档/设置界面。",
+  "option_screen": {
+    "entry": "0x71277",
+    "extent": ["0x71277", "0x71739"],
+    "bytes": 1218,
+    "page_global": 1422,
+    "pages": [1, 2],
+    "assets": {
+      "0x71288": {"prim": 2500, "name": "opt_sheet1", "when": "page 1"},
+      "0x7129E": {"prim": 2501, "name": "opt_parts", "when": "page 1"},
+      "0x712B0": {"prim": 2502, "global_string": 1390, "name": "opt_parts_w1", "when": "page 1"},
+      "0x712E1": {"prim": 2500, "name": "opt_sheet2", "when": "page 2"},
+      "0x712F7": {"prim": 2501, "name": "opt_parts", "when": "page 2"},
+      "0x71328": {"prim": 2500, "name": "opt_sheet2", "when": "重复设置（同 page 2 分支）"},
+      "0x7133E": {"prim": 2501, "name": "opt_parts", "when": "同 page 2 分支"},
+      "0x71350": {"prim": 2502, "global_string": 1390, "name": "opt_parts_w2", "when": "page 2"}
+    },
+    "pointer_assets": ["opt_m_pts1", "opt_m_pts2", "opt_v_pts1", "opt_v_pts2",
+                       "opt_s_pts1", "opt_s_pts2", "opt_o_pts1", "opt_o_pts2"],
+    "pointer_note": "m/v/s/o 四组 × pts1/pts2；从命名只能确定是 4 组滑块的指针素材，pts1/pts2 是「两个状态」还是「两页」尚未定（?）",
+    "group": {"pc": "0x71445", "call": "PrimGroupIn(2500, 21)"},
+    "value_items": [
+      {"prim": 33, "global": 1408, "pc": "0x71495", "note": "0x7148E 先做 global[1408]==-1 的特判"},
+      {"prim": 35, "global": 1380, "pc": "0x714A8"},
+      {"prim": 36, "global": 1382, "pc": "0x714B2"},
+      {"prim": 37, "global": 1383, "pc": "0x714BC"},
+      {"prim": 38, "global": 1384, "pc": "0x714C6"},
+      {"prim": 58, "global": 1385, "pc": "0x714D0"}
+    ],
+    "value_render": {"entry": "0x709B4", "signature": "(prim_id, value)", "pc_examples": ["0x7149A", "0x714AD"]},
+    "init_state": {
+      "0x71455": "global[1404] = true",
+      "0x7145A": "global[1410] = false",
+      "0x7145E": "global[1426] = false",
+      "0x71462": "global[1427] = false",
+      "0x71466": "global[1409] = false",
+      "0x7146C": "global[1429] = -1"
+    },
+    "cursor": {
+      "index_global": 1406,
+      "reads": 13,
+      "note": "global[1406] 是当前选中项；0x71581/0x71589 用它调 0x730? 与 0x269E3(?) 更新指针"
+    }
+  },
+  "reuse": {
+    "story_sites": {"save": "0x3D483", "load": "0x3D541"},
+    "note": "正文场景也直接调 0x70875/0x70881 ⇒ 原版的快捷存读档与菜单项是同一套代码"
+  },
+  "open": [
+    "六个数值项（prim 33/35/36/37/38/58）各自代表什么设置、取值范围、默认值",
+    "opt_m/v/s/o 四组分别对应哪个音量组（m=master? v=voice? s=se? o=?）",
+    "global[1422] 的取值语义（1/2 两页分别是什么）与翻页输入",
+    "0x6E46B（save/load 界面）的段结构与 slf_* 素材的对应"
+  ]
+}

@@ -35,6 +35,18 @@ HCB = os.path.join(GAME, 'iroseka.hcb')
 MENU_LO = 0x54C68
 MENU_HI = 0x56800
 
+_INS = None
+
+
+def _load_ins():
+    """整个 iroseka.hcb 的指令表（只解析一次）。"""
+    global _INS
+    if _INS is None:
+        sys.path.insert(0, os.path.join(ROOT, 'ref'))
+        import fvm_ref
+        _INS = fvm_ref.Code(io.open(HCB, 'rb').read(), 'cp932').instr
+    return _INS
+
 
 def check_frozen(d):
     """冻结 JSON 的内部一致性（与游戏数据无关）。"""
@@ -181,6 +193,71 @@ def check_bytecode(d):
     return fails
 
 
+def check_option(d, ins):
+    """OPTION 设置界面的入口与骨架（ref/script-option-screen.json）。"""
+    fails = []
+
+    def want(pc, name, arg=None, label=''):
+        e = ins.get(pc)
+        if e is None:
+            fails.append('%s: no instruction at 0x%05X' % (label, pc))
+            return
+        if e[1] != name:
+            fails.append('%s: 0x%05X is %s, expected %s' % (label, pc, e[1], name))
+            return
+        if arg is not None and (not e[2] or e[2][0] != arg):
+            fails.append('%s: 0x%05X arg %r, expected %r' % (label, pc, e[2], arg))
+
+    # 分派器 0x7076A：mode 在 global[1411]
+    want(0x7076A, 'initstack', None, 'option master')
+    want(0x7076F, 'popglobal', 1411, 'option master mode')
+    want(0x70781, 'pushint8', 1, 'mode 1')
+    want(0x70789, 'call', 0x71277, 'mode 1 -> option screen')
+    want(0x70796, 'pushint8', 2, 'mode 2')
+    want(0x7079E, 'pushint8', 2, 'mode 2 arg')
+    want(0x707A0, 'call', 0x6E46B, 'mode 2 -> save screen')
+    want(0x707AD, 'pushint8', 3, 'mode 3')
+    want(0x707B5, 'pushint8', 1, 'mode 3 arg')
+    want(0x707B7, 'call', 0x6E46B, 'mode 3 -> load screen')
+    want(0x707C1, 'pushstring', '[OPTION_MASTER] error code.', 'error string')
+    want(0x707E2, 'syscall', 13, 'error Debmess')
+
+    # 三个 wrapper：0x70869/0x70875/0x70881 -> 0x7076A(1/2/3)
+    for pc, mode in ((0x70869, 1), (0x70875, 2), (0x70881, 3)):
+        want(pc, 'initstack', None, 'wrapper mode %d' % mode)
+        want(pc + 3, 'pushint8', mode, 'wrapper mode %d' % mode)
+        want(pc + 5, 'call', 0x7076A, 'wrapper mode %d' % mode)
+
+    # OPTION 屏 0x71277：两页素材
+    want(0x71288, 'pushstring', 'opt_sheet1', 'option page 1')
+    want(0x7129E, 'pushstring', 'opt_parts', 'option parts')
+    want(0x712B0, 'pushstring', 'opt_parts_w1', 'option page 1 width')
+    want(0x712E1, 'pushstring', 'opt_sheet2', 'option page 2')
+    want(0x71350, 'pushstring', 'opt_parts_w2', 'option page 2 width')
+    names = set()
+    for pc in sorted(ins):
+        if 0x71277 <= pc < 0x71739 and ins[pc][1] == 'pushstring':
+            names.add(ins[pc][2][0])
+    for p in d['option_screen']['pointer_assets']:
+        if p not in names:
+            fails.append('pointer asset %r missing from 0x71277..0x71739' % p)
+
+    # 6 个数值项：pushint8[prim] + pushglobal[g] + call 0x709B4
+    for it in d['option_screen']['value_items']:
+        pc = int(it['pc'], 16)
+        want(pc, 'pushint8', it['prim'], 'value item prim %d' % it['prim'])
+        want(pc + 2, 'pushglobal', it['global'], 'value item global %d' % it['global'])
+        want(pc + 5, 'call', 0x709B4, 'value item render')
+
+    # 分组 + 初始状态
+    want(0x71442, 'pushint16', 2500, 'option group')
+    want(0x71447, 'syscall', 73, 'option PrimGroupIn')
+    want(0x7146C, 'popglobal', 1429, 'option init -1')
+    want(0x71477, 'pushglobal', 1422, 'page global read')
+    want(0x7147A, 'pushint8', 3, 'page global compare')
+    return fails
+
+
 def main():
     d = json.load(io.open(REF, encoding='utf-8'))
     if d.get('schema') != 'fvp-script-menu-confirm/1':
@@ -188,9 +265,16 @@ def main():
         return 1
 
     fails = check_frozen(d)
+    opt = json.load(io.open(os.path.join(ROOT, 'ref', 'script-option-screen.json'),
+                            encoding='utf-8'))
+    if opt.get('schema') != 'fvp-script-option-screen/1':
+        fails.append('unexpected option schema %r' % opt.get('schema'))
+    if [m['mode'] for m in opt['dispatcher']['modes']] != [1, 2, 3, 65535]:
+        fails.append('option dispatcher modes are not 1/2/3/0xFFFF')
     have_game = os.path.isfile(HCB) and os.path.isfile(FVM_REF)
     if have_game:
         fails += check_bytecode(d)
+        fails += check_option(opt, _load_ins())
         mode = 'bytecode'
     else:
         mode = 'frozen-json-only (SKIP bytecode re-check: no iroseka.hcb)'

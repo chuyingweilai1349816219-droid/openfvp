@@ -55,6 +55,9 @@
 | 菜单确认门 | `(InputGetDown & (bit1\|bit3)) && global[153]==k && global[155]!=true`，8 个门 | 脚本 `0x55E69/0x55F30/0x55FFA/0x5612D/0x56214/0x562DE/0x563C5/0x564A9` |
 | 菜单三个动作 | undo → `Load(903)`（重放快照，`global[1580]` 一次即清）、title → `Load(901)`、exit → 3000 ms 淡出 + `menu_byebye` | 脚本 `0x23BAE` / `0x239BC` / `0x23D43` |
 | 菜单体不读写存档 | `0x54C68..0x56800` 内 `Load(40)`/`SaveWrite(96)` **各 0 处**；save/load/config/return 的动作不在菜单函数里 | 字节码扫描 + `ref/script-menu-confirm.json` |
+| OPTION master | `0x7076A`，模式在 `global[1411]`：1→`0x71277`（设置）、2→`0x6E46B(2)`（save）、3→`0x6E46B(1)`（load）、`0xFFFF`→返回、其它→`Debmess('[OPTION_MASTER] error code.')` | 脚本 `0x7076A..0x707E2`（第 119 轮） |
+| 存/读/设置同一入口 | wrapper `0x70869/0x70875/0x70881` 各只有 3 条指令；系统菜单第 5/1/2 项与正文 `0x3D483/0x3D541` 都调它们 | `ref/script-option-screen.json` |
+| OPTION 屏骨架 | `0x71277..0x71739`：两页 `opt_sheet1/2`→图元 2500、`opt_parts`→2501、`opt_parts_w{1,2}`→2502；6 个数值项 prim 33/35/36/37/38/58 ← `global[1408/1380/1382/1383/1384/1385]`，渲染 `0x709B4(prim,value)` | 脚本 `0x71277..0x714D0` |
 
 ### 主动降级（缺最后一环，不猜、不改坏）
 
