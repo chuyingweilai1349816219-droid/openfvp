@@ -5169,6 +5169,68 @@ int WINAPI WinMain(HINSTANCE inst, HINSTANCE prev, LPSTR cmdline, int show)
                 if (qhit >= 0) {
                     fvp_logf("quick-bar: clicked %d ('%s') at (%d,%d)",
                              qhit, FC_BUTTON_ACTIONS[qhit], vm.cx, vm.cy);
+                    switch (qhit) {
+                    case 0: /* qsave */
+                    case 7: /* save：两条都走「模板槽 + 预览档」这条已实现的路径 */
+                        if (opts.save_template[0] != L'\0' &&
+                            opts.save_preview[0] != L'\0' && gfx != NULL) {
+                            int cw4 = 0, ch4 = 0;
+                            const uint32_t *cv4 = gfx_canvas(gfx, &cw4, &ch4);
+                            char u8d[PATH_CAP * 3];
+
+                            if (cv4 != NULL &&
+                                write_save_preview(
+                                    opts.save_template, opts.save_preview,
+                                    (const unsigned char *)cv4, cw4, ch4,
+                                    &vm, opts.enc_mode)) {
+                                fvp_logf("quick-bar: SAVE -> %s",
+                                         w2u(opts.save_preview, u8d,
+                                             sizeof(u8d)));
+                            } else {
+                                fvp_logf("quick-bar: SAVE failed");
+                            }
+                        } else {
+                            fvp_logf("quick-bar: SAVE needs --save-template "
+                                     "and --save-preview");
+                        }
+                        break;
+                    case 1: /* qload */
+                    case 8: /* load */
+                        quick_bar_set_visible(gfx, 0);
+                        save_list_active = 1;
+                        title_active = 1;
+                        fvp_logf("quick-bar: LOAD -> save list (%d slot(s))",
+                                 save_list.count);
+                        break;
+                    case 9: /* system：打开系统菜单 */
+                        system_menu_set_visible(gfx, 1);
+                        fvp_logf("quick-bar: SYSTEM menu opened");
+                        break;
+                    case 2: /* play */
+                        fvp_logf("quick-bar: play (auto mode) is not implemented "
+                                 "yet (state machine unverified)");
+                        break;
+                    case 3: /* skip */
+                        fvp_logf("quick-bar: skip is not implemented yet "
+                                 "(state machine unverified)");
+                        break;
+                    case 5: /* voice */
+                        fvp_logf("quick-bar: voice toggle is not implemented yet "
+                                 "(needs the sound-bridge flag)");
+                        break;
+                    case 6: /* wincls */
+                        fvp_logf("quick-bar: wincls is not implemented yet "
+                                 "(hide-textbox semantics unverified)");
+                        break;
+                    case 4: /* back */
+                        fvp_logf("quick-bar: back is not implemented yet "
+                                 "(return-to-previous-branch semantics unverified)");
+                        break;
+                    default: /* 10 lock */
+                        fvp_logf("quick-bar: lock is not implemented yet "
+                                 "(four-state semantics unverified)");
+                        break;
+                    }
                     click_edges = 0;
                 }
             }

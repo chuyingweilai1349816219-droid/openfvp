@@ -66,12 +66,15 @@ def runtime_check():
     os.makedirs(OUT, exist_ok=True)
     shot = os.path.join(OUT, 'shot.bmp')
     log = os.path.join(OUT, 'run.log')
-    for p in (shot, log):
+    preview = os.path.join(OUT, 'preview.bin')
+    for p in (shot, log, preview):
         if os.path.isfile(p):
             os.remove(p)
     cmd = [exe, '--game', GAME, '--script', 'iroseka.hcb', '--opening',
            '--title-menu', '--pick', '0', '--skip-to-story', '1',
            '--quick-bar', '--click-xy', '1735,1030', '--auto-click', '400',
+           '--save-template', os.path.join(GAME, 'save', 's481.bin'),
+           '--save-preview', os.path.join(OUT, 'preview.bin'),
            '--log', log, '--screenshot', shot, '--run-seconds', '22',
            '--scale', '1']
     try:
@@ -99,6 +102,10 @@ def runtime_check():
             fails.append('%s at (%d,%d) looks empty (%d nonzero)' % (name, x, y, nz))
     if ("quick-bar: clicked %d ('save')" % SAVE_INDEX) not in text:
         fails.append('click on the save button was not recognised')
+    if 'quick-bar: SAVE ->' not in text:
+        fails.append('save action did not run after the click')
+    if not os.path.isfile(preview) or os.path.getsize(preview) < 500000:
+        fails.append('save action did not produce a >500KB preview file')
     return fails
 
 
