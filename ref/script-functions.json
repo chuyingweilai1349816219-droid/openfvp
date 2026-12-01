@@ -43512,9 +43512,9 @@
    "immediates_n": 52,
    "strings": [],
    "sig": "InputGetCursIn|InputGetCursX|InputGetCursY|InputGetWheel|PrimSetRS|PrimSetXY|TimerGet|TimerSet",
-   "purpose": "计时器读取 + 计时器设置（TimerGet×6、TimerSet×5、InputGetWheel×3、InputGetCursIn×2、PrimSetRS×1、InputGetCursX×1；871 条指令）",
-   "purpose_evidence": "syscall 统计：TimerGet×6、TimerSet×5、InputGetWheel×3、InputGetCursIn×2、PrimSetRS×1、InputGetCursX×1；3 个调用点；写全局 g90,g163,g172,g174",
-   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x23804, 0x24093 与函数体",
+   "purpose": "**模态等待/确认循环**（8 参、21 局部）：入口 `call 0x36D6E(1)`，门控 `g74 == 1` 与 `g75 == true`；随后用 `test` 掩码在输入位上等确认（bit 0 / 13 / 5 / 4 逐个 OR），`g160 == 1` 也并入条件。系统菜单里「弹出一个模态、等玩家确认后继续」的循环。",
+   "purpose_evidence": "0x3B220 `initstack[8,21]`；0x3B223 local19 = false；0x3B228 `call 0x36D6E(1)`；0x3B22D `g74 == 1`、0x3B238 `g75 == true` 两道门；0x3B242..0x3B258 对 `slot 247`(arg9) 依次 `test` 掩码 0/13/5/4 并 OR；0x3B259 `g160 == 1` 并入",
+   "purpose_next": "8 个形参与 21 个局部的角色未定：下一步读 0x3B260..0x3B420（确认后走哪条分支、写哪些全局），并查 `0x36D6E` 的用途",
    "purpose_confidence": "G"
   },
   {
