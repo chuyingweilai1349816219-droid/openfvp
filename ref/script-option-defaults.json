@@ -1,0 +1,79 @@
+{
+ "schema": "fvp-script-option-defaults/1",
+ "note": "出厂默认值的写入点：5 个批量 setter（写 global[943..984]）与其调用者。args 为 null 表示实参含非 push 指令，未能机械展开。",
+ "chain": [
+  "脚本初始化区 0x22F48 附近",
+  "setter 0x6CBE6/0x6CC18/0x6CC4F/0x6CC90/0x6CCE0",
+  "global[943..984]",
+  "0x6CE71 拷贝到运行时 global[1551..1599]"
+ ],
+ "sites": [
+  {
+   "caller": "0x22FB1",
+   "setter": "0x6CBE6",
+   "argc": 9,
+   "args": null
+  },
+  {
+   "caller": "0x22FC4",
+   "setter": "0x6CC4F",
+   "argc": 9,
+   "args": [
+    0,
+    0,
+    0,
+    true,
+    true,
+    1,
+    0,
+    true,
+    true
+   ]
+  },
+  {
+   "caller": "0x23016",
+   "setter": "0x6CC18",
+   "argc": 10,
+   "args": [
+    100,
+    100,
+    90,
+    70,
+    65,
+    70,
+    "voice/01001530",
+    "se/201",
+    "se_sys/001",
+    "se_env/001"
+   ]
+  },
+  {
+   "caller": "0x6CD17",
+   "setter": "0x6CC90",
+   "argc": 15,
+   "args": [
+    2,
+    2,
+    2,
+    2,
+    1,
+    0,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    0,
+    0
+   ]
+  },
+  {
+   "caller": "0x23195",
+   "setter": "0x6CCE0",
+   "argc": 15,
+   "args": null
+  }
+ ]
+}

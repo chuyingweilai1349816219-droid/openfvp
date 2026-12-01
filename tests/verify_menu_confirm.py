@@ -568,6 +568,47 @@ def check_option(d, ins):
           and ins[pc][2][0] == 918]
     if len(lv) != 13:
         fails.append('global[918] level table has %d sites, expected 13' % len(lv))
+
+    # 第 136 轮：出厂默认值的写入点（5 个批量 setter 的调用实参）
+    PUSH2 = ('pushint8', 'pushint16', 'pushint32', 'pushtrue', 'pushfalse',
+             'pushstring', 'pushglobal', 'pushstack', 'pushfloat')
+
+    def eav(e):
+        n, a = e[1], e[2]
+        if n == 'pushstring':
+            return a[0]
+        if n == 'pushglobal':
+            return 'g%d' % a[0]
+        if n == 'pushstack':
+            return 's%d' % a[0]
+        if n == 'pushtrue':
+            return True
+        if n == 'pushfalse':
+            return False
+        if n == 'pushfloat':
+            return 'f'
+        return a[0]
+
+    def argv(callpc, argc):
+        got = []
+        j = pos[callpc] - 1
+        while len(got) < argc and j >= 0 and ins[order[j]][1] in PUSH2:
+            got.append(ins[order[j]])
+            j -= 1
+        return [eav(e) for e in reversed(got)] if len(got) == argc else None
+
+    dv = json.load(io.open(os.path.join(ROOT, 'ref', 'script-option-defaults.json'),
+                           encoding='utf-8'))
+    if dv.get('schema') != 'fvp-script-option-defaults/1':
+        fails.append('unexpected defaults schema')
+    for s in dv['sites']:
+        live_args = argv(int(s['caller'], 16), s['argc'])
+        if live_args != s['args']:
+            fails.append('defaults args mismatch at %s: %r vs %r'
+                         % (s['caller'], live_args, s['args']))
+    d23016 = [s for s in dv['sites'] if s['caller'] == '0x23016'][0]['args']
+    if d23016[:6] != [100, 100, 90, 70, 65, 70]:
+        fails.append('volume defaults changed: %r' % (d23016[:6],))
     return fails
 
 
