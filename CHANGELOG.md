@@ -4,6 +4,58 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-01（二百五十八续）：`FVPLoaderGui.exe` / `FVPKernel.dll` 是**汉化补丁**，不属于原版引擎
+
+用户提示「`FVPLoaderGui.exe` 大概是汉化版的启动器」。查证后确认：**两个文件都是汉化补丁**，
+逆向范围应当把它们排除。
+
+### 1. A 类证据
+
+**`FVPKernel.dll`（101,376 B）**：
+
+| 项 | 值 |
+|---|---|
+| PDB 路径 | **`D:\projects\FVPLoader\source\Release\FVPKernel.pdb`** → 属于「FVPLoader」项目 |
+| 导出表 | **无**（`export dir rva=0`）⇒ 注入式 hook DLL，不是给游戏调用的库 |
+| 导入 | `GdiGetCodePage` / `NtGdiHfontCreate` / `CreateFontW/A` / `CreateFontIndirectW` / `GetTextMetricsA/W` / `GetTextCharset` / `GetFontData` / `EnumFontFamiliesExW` / `LdrLoadDll` / `LoadLibraryExW` |
+
+⇒ 它是**劫持 GDI 字体创建与文本度量**的钩子，用途是让日文引擎能显示中文。
+
+**`FVPLOG.ini`（51 B）** 内容：
+
+```
+STmoeSTmoe      iroseka_HD.exe
+```
+
+`STmoe` 是汉化组的标记，配合 `iroseka_HD.exe` 说明这是补丁的配置。
+
+### 2. 结论
+
+| 文件 | 判定 | 是否纳入复现 |
+|---|---|---|
+| `iroseka_HD.exe`（817,664 B） | **原版引擎** | ✅ 复现目标 |
+| `FVPKernel.dll`（101,376 B） | 汉化补丁的 GDI hook | ❌ 排除 |
+| `FVPLoaderGui.exe`（693,760 B） | 汉化补丁的启动器 | ❌ 排除 |
+| `原版备份\iroseka_HD.exe` | 与原版同尺寸，应为未打补丁的原件 | 参考 |
+
+### 3. 一个有用的副产品
+
+`FVPKernel.dll` 的导入表**反证了原版是用 GDI 画字的**（它必须 hook `CreateFontW` /
+`GetTextMetricsW` / `GetFontData` 才能改字）。这与我们 `docs/` 里「原版 GDI 协议」的记录
+互相印证 —— 那套协议不是猜的，是补丁作者按原版调用写出来的钩子点。
+
+**反向意义**：我们自己的渲染器**不需要** hook GDI，只要按原版 GDI 参数（字体/度量/编码）
+画出同样的字形即可；补丁的 hook 点正好是一份「原版调了哪些 GDI 函数」的清单。
+
+### 4. 逆向范围据此收窄
+
+原定的「1b. FVPKernel.dll / FVPLoaderGui.exe 尚未逆向」**作废**，改为：
+
+- 只需确认 **`Movie` handler（`0x43B120`）后半段**最终交给谁（自带解码器 / 系统 API）；
+- 汉化补丁的两个文件不再投入逆向时间。
+
+门禁：`make check` 全绿；`verify_gfx` 289 px / PSNR 49.95 / SSIM 0.99971（未动）。
+
 ## [未发布] — 2026-12-01（二百五十七续）：更正 —— `global[864]` 是**章节号**，不是配置项索引
 
 上一轮把 `sys_cap_000..016` 当成「17 个配置项」，**错了**。本轮顺着 `global[864]` 的
