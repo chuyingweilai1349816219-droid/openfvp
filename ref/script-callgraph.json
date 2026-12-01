@@ -1,0 +1,23 @@
+{
+ "hcb_bytes": 4275282,
+ "instructions": 948219,
+ "functions": 3435,
+ "call_instructions": 184798,
+ "distinct_call_targets": 2227,
+ "entry_targets": 2227,
+ "instr_total": 948219,
+ "instr_called": 914171,
+ "instr_never_called": 34048,
+ "never_called": 1208,
+ "never_but_pushed": 22,
+ "never_only": 1186,
+ "instr_never_only": 25587,
+ "caller_distribution": {
+  "21+": 324,
+  "0": 1208,
+  "1": 616,
+  "6-20": 469,
+  "2-5": 818
+ },
+ "share_called_pct": 96.4
+}
