@@ -165,10 +165,10 @@
    "next": "被调的 0x3DB12/0x3F53E/0x2374C/0x157A1/0x150CD 各自职责未定"
   },
   "0x3E64F": {
-   "purpose": "立绘差分包装族第二步「装载素材 + 建 prim」：10 个实参；被 732 个包装器与 948 处调用",
-   "evidence": "0x3E64F initstack[10,0]；syscall GraphLoad（字符串 graph_vis1/、graph_vis2/）、PrimSetNull、PrimSetZ、PrimSetRS；0x3E657 global[116]=true、0x3E65B global[16]=1、0x3E660 global[8]=0、0x3E66E global[161]=2、0x3EA91 global[242]=true",
+   "purpose": "**立绘差分装载器**（10 参）：对 prim **190 / 191** 做 `GraphLoad`/`PrimSetNull`，然后 **arg5 → `PrimSetZ`**、**arg4 → `PrimSetRS`**，坐标经 `0x35AB7`（x×1.0 / y×0.375 换算）；arg3 选表页（`global[161]`）；732 个差分包装器 + 674 条立绘语句共用",
+   "evidence": "initstack[10,0]；0x3E886/0x3E893 `GraphLoad`+`PrimSetNull` prim 190/191；0x3E9DF `pushstack 251 = arg5` → 0x3E9E1 `PrimSetZ`；0x3E9E7 `pushstack 252 = arg4` + 1000 → 0x3E9EC `PrimSetRS`；0x3E9D7 `call 0x35AB7`（已定：o/p 坐标换算 x×1.0、y×0.375）；0x3E65B g16=1、0x3E660 g8=0、0x3E66E g161=2",
    "confidence": "G",
-   "next": "10 个实参逐个定名，下一步读 0x3E678..0x3E9A0 的分支与 GraphLoad/PrimSetZ 的实参来源"
+   "next": "arg1/arg2/arg6..arg10 的逐个语义未定：下一步读 0x3E670..0x3E880 与 0x3E9F0..0x3EA96"
   },
   "0x0E514": {
    "purpose": "立绘差分包装族第三步「显示 / 等待」：缺省化 arg2/arg3 后显示，结束时 global[15]=false",
