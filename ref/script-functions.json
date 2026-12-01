@@ -46640,10 +46640,10 @@
    "immediates_n": 41,
    "strings": [],
    "sig": "GraphLoad|GraphRGB|MotionAlpha|MotionAlphaTest|MotionMoveStop|MotionMoveZ|PartsLoad|PartsMotion|PartsRGB|PrimSetNull",
-   "purpose": "**立绘槽批量重载器（36 槽）**：逐槽 `PrimSetNull(prim)` → `PartsLoad(prim-99,false)` → `GraphLoad(prim-99,false)`，并把当前立绘状态 `global[329]/[355]/[381]/[407]` 快照到该槽的状态块；槽 n 的 prim = `global[612 + 2(n-1)]`（612/614/616…），状态块 = `global[341+n]/[367+n]/[393+n]`",
-   "purpose_evidence": "槽 1：0x4DA4C `PrimSetNull(g612)`、0x4DA56 `PartsLoad(g612-99,false)`、0x4DA60 `GraphLoad(g612-99,false)`；0x4DA37/0x4DA3D/0x4DA43 把 g329→g342、g355→g368、g381→g394（0x4DA31 起 le/jmpcond 作槽循环）；槽 2：0x4DA83 `PrimSetNull(g614)`、0x4DA6E/0x4DA74/0x4DA7A 写 g343/g369/g395；syscall 统计 PartsLoad×36、GraphLoad×36、PrimSetNull×36、MotionAlpha×72、PartsRGB/GraphRGB×12、PartsMotion×12、MotionMoveZ×24、MotionAlphaTest×20、MotionMoveStop×16；8 个调用点：0x3A0D3（0x3A0A0 名前窗口设置后）、0x3749C（0x37492 空闲状态变化后）、0x4AFB5（0x4AFAC 3 参 thunk，758 调用点）等；槽 prim g612.. 也由本函数自己写（0x4B3C1/0x4B633/0x4B64D popglobal）",
-   "purpose_next": "槽 → 角色/位置 的对应未定：8 个调用点只是「状态变化后重载」，槽语义要在 0x4B3C1..0x4B660 的分配逻辑里读；下一步读该区间",
-   "purpose_confidence": "A"
+   "purpose": "**立绘槽清零/重载器**：先把 `global[611..646]`（36 槽）与 `global[784..790]` 清成 false；再按 `global[316]` 把 `global[611]/[612]` 置成 **100/101 表页号**（g316==1 → 100/101，否则 101/100）；随后对槽 id 做 `PrimSetNull` → `PartsLoad(id-99,false)` → `GraphLoad(id-99,false)`。**槽 → 角色/位置 的对应仍未定（?）**",
+   "purpose_evidence": "清零点 0x4B3A0..0x4B431：`F G784`…`F G790`、`F G611`…`F G640`…（连续 36 槽）；表页赋值 0x4B621..0x4B64D：`g316==1` → `100 G611`、`101 G612`；`g316==0` → `101 G611`、`100 G612`；重载 0x4DA4C/0x4DA56/0x4DA60：`PrimSetNull(g612)`、`PartsLoad(g612-99,false)`、`GraphLoad(g612-99,false)`；8 个调用点均为「状态变化后重载」；syscall 计数 PartsLoad/GraphLoad/PrimSetNull 各 36",
+   "purpose_next": "槽 prim 的真实取值：g613..g646 在哪被赋成非 100/101 的值？下一步读 0x4B440..0x4B630 与 0x4DA00..0x4DA50，确认「槽 n ↔ 角色/位置」的映射",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x4E35C",
