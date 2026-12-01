@@ -4,6 +4,22 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-02（三百零二续）：**立绘槽映射定死**——`0x4B189` 是 36 槽批量重载器
+
+第 158 轮（深度缺口收官）。
+
+| 项 | 结论 | 证据 |
+|---|---|---|
+| 槽数 | **36** | PartsLoad/GraphLoad/PrimSetNull 各 36 次 |
+| 槽 n 的 prim | `global[612 + 2(n−1)]`（612/614/616…） | 槽 1 `g612`（`0x4DA4C`）、槽 2 `g614`（`0x4DA83`） |
+| 每槽动作 | `PrimSetNull(prim)` → `PartsLoad(prim−99,false)` → `GraphLoad(prim−99,false)` | `0x4DA4C`/`0x4DA56`/`0x4DA60` |
+| 每槽状态块 | `global[341+n] / [367+n] / [393+n]`（快照自 `g329/g355/g381`） | `0x4DA37`/`0x4DA3D`/`0x4DA43`（槽 1）、`0x4DA6E/0x4DA74/0x4DA7A`（槽 2） |
+| 动画 | 每槽再挂 alpha/位移/部件动画 | MotionAlpha×72、MotionMoveZ×24、PartsMotion×12 |
+
+⇒ 之前缺的「立绘槽位分配」现在有完整公式：**槽 n = prim `612+2n` + 状态块 `341+n / 367+n / 393+n`**。
+仍缺「槽 → 角色/位置」的对应（下一步按 8 个调用点实参与 `g612..` 的写入者反推）。
+覆盖 2,249/2,249（A 100 / G 2,149 / ? 0）；`check-docs` PASS。
+
 ## [未发布] — 2026-12-02（三百零一续）：argN 编号回扫 0 处不一致 + `0x3E64F` arg7 = 装载开关
 
 第 157 轮。

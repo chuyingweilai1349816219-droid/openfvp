@@ -46640,10 +46640,10 @@
    "immediates_n": 41,
    "strings": [],
    "sig": "GraphLoad|GraphRGB|MotionAlpha|MotionAlphaTest|MotionMoveStop|MotionMoveZ|PartsLoad|PartsMotion|PartsRGB|PrimSetNull",
-   "purpose": "**立绘 parts 合成主函数**：36 组 PartsLoad/GraphLoad/PrimSetNull + 12 组 RGB + 72 条 alpha 动画 + PartsMotion/MotionMoveZ/MotionAlphaTest",
-   "purpose_evidence": "0x4B189 5,289 条指令；syscall 统计 PartsLoad×36、GraphLoad×36、PrimSetNull×36、PartsRGB×12、GraphRGB×12、MotionAlpha×72、MotionMoveZ×24、PartsMotion×12、MotionAlphaTest×20、MotionMoveStop×16、ThreadStart；8 个调用点（含 0x3A11F、0x4AFAC）",
-   "purpose_next": "36 组装载的「槽位/角色」分配未定，下一步读函数头 0x4B189..0x4B400 的循环与 8 个调用点的实参",
-   "purpose_confidence": "G"
+   "purpose": "**立绘槽批量重载器（36 槽）**：逐槽 `PrimSetNull(prim)` → `PartsLoad(prim-99,false)` → `GraphLoad(prim-99,false)`，并把当前立绘状态 `global[329]/[355]/[381]/[407]` 快照到该槽的状态块；槽 n 的 prim = `global[612 + 2(n-1)]`（612/614/616…），状态块 = `global[341+n]/[367+n]/[393+n]`",
+   "purpose_evidence": "槽 1：0x4DA4C `PrimSetNull(g612)`、0x4DA56 `PartsLoad(g612-99,false)`、0x4DA60 `GraphLoad(g612-99,false)`；0x4DA37/0x4DA3D/0x4DA43 把 g329→g342、g355→g368、g381→g394（0x4DA31 起 le/jmpcond 作槽循环）；槽 2：0x4DA83 `PrimSetNull(g614)`、0x4DA6E/0x4DA74/0x4DA7A 写 g343/g369/g395；syscall 统计 PartsLoad×36、GraphLoad×36、PrimSetNull×36、MotionAlpha×72、PartsRGB/GraphRGB×12、PartsMotion×12、MotionMoveZ×24、MotionAlphaTest×20、MotionMoveStop×16",
+   "purpose_next": "36 槽各自对应哪个角色/位置（槽→角色映射）未定：下一步按 8 个调用点的实参 + g612.. 的写入者反推",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x4E35C",

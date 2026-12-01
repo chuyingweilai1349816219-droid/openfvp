@@ -1,4 +1,4 @@
-# 项目现状与差距总表（第 157 轮收尾）
+# 项目现状与差距总表（第 158 轮收尾）
 
 > 本项目由 **6amm** 辅助 DeepSeek 完成，其中所有代码由 DeepSeek 生成。
 > 赞助：<https://afdian.com/a/6ammm>
@@ -115,6 +115,7 @@
 | 覆盖口径（第 151 轮） | **2,249 / 2,249 = 100% 有落点**（A 77 / G 2,152 / ? **20**） | `scripts/apply-script-purposes.py --check` |
 | **? 归零**（第 152 轮） | 最后 20 个 ? 全部定名：`0x69E20` 写 `g1667`（调度器「已启动」旗标的设置端）、`0x7DFB9` 章节结束/切章时序（等 250ms→清场 -2→转场→置 g1616/g2625→`0x426A7`）、OPTION 出厂默认值 5 个批量 setter（`0x6CBE6/0x6CC18/0x6CC4F/0x6CC77/0x6CC90`，与 option-screen.md 对上）、表项 setter/getter（`0x6A98C/0x6AE8C/0x6BCCD/0x6C18E/0x75702/0x75E1A`）、换算/取整（`0x72BA3/0x72BBE/0x72FA3`） | `ref/script-purposes.json`；`docs/script-map.md` §4.12 |
 | 覆盖口径（第 152 轮） | **2,249 / 2,249 = 100% 有用途 + 证据**（A 96 / G 2,153 / **? 0**），指令 100% | `scripts/apply-script-purposes.py --check` |
+| **立绘槽映射**（blit 合成最后一块） | `0x4B189` = 立绘槽批量重载器，**36 槽**：槽 n 的 prim = `global[612+2(n-1)]`（612/614/616…），每槽 `PrimSetNull` → `PartsLoad(prim-99)` → `GraphLoad(prim-99)`，并把 `g329/g355/g381` 快照到 `g[341+n]/[367+n]/[393+n]` | `0x4DA4C`/`0x4DA56`/`0x4DA60`（槽 1）、`0x4DA83`（槽 2）；syscall 计数 36/36/36 |
 | 立绘差分装载器实参 | `0x3E64F`（10 参）：prim 190/191；arg4→`PrimSetZ`、arg3→`PrimSetRS`、arg2→`global[76]`、arg5=时长(2000)、arg6=浮点值、**arg7=装载开关**、arg8=槽位(四路)、arg9=id(-1 特殊)、arg1/arg10=位置；坐标经 `0x35AB7`（×1.0/×0.375） | `out/probe-sysargs.py` 已修 `arg=255-slot`；回扫 0 处不一致 |
 | 1,374 调用路径定死 | `0x4AF9E`（thunk）→ `0x4AC89` = **表页/状态切换器**：arg2（1..13）选组 → `global[289+arg2]=3`、`global[446]=arg1`，并**翻转 `global[316]`**；g316 就是 `0x474AD`/`0x4ED5D` 选 100/101 表页的开关 | `0x4AC89` 字节码；`0x47581`/`0x4ED85`/`0x4ED99` |
 | **订正** arg10 去向 | 第 146 轮记的 `0x4ED1D` 是错的（它只是同函数内一条指令）；`0x47574 call 322909` = **`0x4ED5D`**。`0x4ED5D` = Parts 动画参数设置器，arg4=1 时把 arg3 写进 `global[433]` ⇒ **`0x474AD` 的 arg10 = 写入 g433 的 Parts 参数（0..37）**，674 条 W1 用途升级为「角色/表情/服装/Parts 参数」四元组 | `0x47565..0x47579`；`0x4EDA8 pushstack 252 / popglobal 433` |
