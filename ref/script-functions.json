@@ -42342,10 +42342,10 @@
     "x1.6"
    ],
    "sig": "(none)",
-   "purpose": "**模态框图元装载器**（1 参）：`arg1 == 1` 且 `g29 != true` 时，依次 `call 0x234E5(192,false,false)`、`(193,false,false)`、`(194,'x1.0',…)` … 装载模态框那组图元（0x234E5 = 图元装载/分组包装）。`g29` 是「已在显示中」的闩锁。",
-   "purpose_evidence": "0x36D6E `initstack[1,0]`；0x36D71 `pushstack 254`(arg1) == 1；0x36D7B `g29 != true`；0x36D85/0x36D8F/0x36D99 依次 `call 0x234E5(192|193|194, …)`，其中 194 带字符串 `'x1.0'`",
-   "purpose_next": "图元 192/193/194 之后还装哪些、`0x234E5` 的三参含义（prim/flag/flag）未定：下一步读 0x36DA0..0x36E40 与 0x234E5 的包装体",
-   "purpose_confidence": "G"
+   "purpose": "**模态框图元装载器**（1 参，两个分支）：`arg1 == 1` 且 `g29 != true` 时装 **prim 192/193**（`0x36D8A`/`0x36D94`）；另一分支装 **prim 205/206**（`0x36E6E`/`0x36E78`）；都用 `0x234E5`（图元装载/分组包装），`g29` = 「已在显示中」闩锁。⇒ 模态框有**两套图元对**，按 arg1 选择。",
+   "purpose_evidence": "0x36D6E `initstack[1,0]`；0x36D71 `arg1 == 1`；0x36D7B `g29 != true`；四处 `call 0x234E5`：0x36D8A(prim 192)、0x36D94(prim 193)、0x36E6E(prim 205)、0x36E78(prim 206)（`prev` 里的 `pushint16` 即 prim id）；另 0x36D99 的 194 之后带字符串 `'x1.0'`（走坐标换算而非装载）",
+   "purpose_next": "两个分支的选择条件（arg1 的另一个值）与 205/206 那套图元属于哪个界面的模态未定：下一步读 0x36E40..0x36EC0 的入口条件，并查 prim 192/193/205/206 在其它函数里的用法",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x36F72",
