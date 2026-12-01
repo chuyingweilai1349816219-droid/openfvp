@@ -333,6 +333,20 @@ def check_option(d, ins):
         fails.append('definition types %r, expected {2:47,10:16,12:8,5:6,3:3,4:1}' % (types,))
     if unset255 != 24:
         fails.append('255 placeholders in key column: %d, expected 24' % unset255)
+
+    # 六个设置值的第二条写路径（第 124 轮）
+    for pc, key in ((0x26478, 35), (0x26482, 36), (0x2648C, 37),
+                    (0x26496, 38), (0x264A0, 58)):
+        want(pc, 'pushint8', key, 'second write path key %d' % key)
+        want(pc + 2, 'pushglobal', None, 'second write path value %d' % key)
+        want(pc + 5, 'call', 0x709B4, 'second write path %d' % key)
+    # 快照暂存：两侧搬运
+    want(0x26A7C, 'popglobal', 1382, 'restore side')
+    want(0x26AA2, 'pushglobal', 1382, 'save side')
+    want(0x26AA5, 'popglobal', 2628, 'save side target')
+    # 表 id 复用：存档槽列表把 1353 当布尔表
+    want(0x6FC9E, 'garr_write', 1353, 'table reuse (true)')
+    want(0x6FCFF, 'garr_write', 1353, 'table reuse (false)')
     return fails
 
 
