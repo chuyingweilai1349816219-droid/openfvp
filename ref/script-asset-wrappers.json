@@ -1,0 +1,5153 @@
+{
+ "schema": "fvp-script-asset-wrappers/1",
+ "template": "0x01A1E",
+ "shape": [
+  "init",
+  "I",
+  "wg",
+  "call:0x0E4ED",
+  "S",
+  "s249",
+  "I",
+  "I",
+  "s250",
+  "s251",
+  "s252",
+  "s253",
+  "I",
+  "I",
+  "call:0x3E64F",
+  "I",
+  "I",
+  "s254",
+  "call:0x0E514",
+  "ret"
+ ],
+ "count": 732,
+ "functions": [
+  {
+   "fn": "0x01A1E",
+   "asset": "SHINKU_e01a",
+   "flag_global": 1669,
+   "instr": 20,
+   "callers": 4
+  },
+  {
+   "fn": "0x01A56",
+   "asset": "SHINKU_e01b",
+   "flag_global": 1670,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x01A8E",
+   "asset": "SHINKU_e01c",
+   "flag_global": 1671,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x01AC6",
+   "asset": "SHINKU_e02a",
+   "flag_global": 1672,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x01AFE",
+   "asset": "SHINKU_e02b",
+   "flag_global": 1673,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x01B36",
+   "asset": "SHINKU_e02c",
+   "flag_global": 1674,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x01BE0",
+   "asset": "SHINKU_e03c1",
+   "flag_global": 1677,
+   "instr": 20,
+   "callers": 5
+  },
+  {
+   "fn": "0x01C19",
+   "asset": "SHINKU_e03d1",
+   "flag_global": 1678,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x01C52",
+   "asset": "SHINKU_e03e1",
+   "flag_global": 1679,
+   "instr": 20,
+   "callers": 0
+  },
+  {
+   "fn": "0x01C8B",
+   "asset": "SHINKU_e03f1",
+   "flag_global": 1680,
+   "instr": 20,
+   "callers": 3
+  },
+  {
+   "fn": "0x01CFD",
+   "asset": "SHINKU_e03a2",
+   "flag_global": 1682,
+   "instr": 20,
+   "callers": 12
+  },
+  {
+   "fn": "0x01D36",
+   "asset": "SHINKU_e03b2",
+   "flag_global": 1683,
+   "instr": 20,
+   "callers": 3
+  },
+  {
+   "fn": "0x01D6F",
+   "asset": "SHINKU_e03c2",
+   "flag_global": 1684,
+   "instr": 20,
+   "callers": 21
+  },
+  {
+   "fn": "0x01DA8",
+   "asset": "SHINKU_e03d2",
+   "flag_global": 1685,
+   "instr": 20,
+   "callers": 15
+  },
+  {
+   "fn": "0x01DE1",
+   "asset": "SHINKU_e03e2",
+   "flag_global": 1686,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x01E1A",
+   "asset": "SHINKU_e03f2",
+   "flag_global": 1687,
+   "instr": 20,
+   "callers": 22
+  },
+  {
+   "fn": "0x01E53",
+   "asset": "SHINKU_e03g2",
+   "flag_global": 1688,
+   "instr": 20,
+   "callers": 14
+  },
+  {
+   "fn": "0x01E8C",
+   "asset": "SHINKU_e04a1",
+   "flag_global": 1689,
+   "instr": 20,
+   "callers": 14
+  },
+  {
+   "fn": "0x01EC5",
+   "asset": "SHINKU_e04b1",
+   "flag_global": 1690,
+   "instr": 20,
+   "callers": 4
+  },
+  {
+   "fn": "0x01EFE",
+   "asset": "SHINKU_e04c1",
+   "flag_global": 1691,
+   "instr": 20,
+   "callers": 12
+  },
+  {
+   "fn": "0x01F37",
+   "asset": "SHINKU_e04d1",
+   "flag_global": 1692,
+   "instr": 20,
+   "callers": 8
+  },
+  {
+   "fn": "0x01F70",
+   "asset": "SHINKU_e04e1",
+   "flag_global": 1693,
+   "instr": 20,
+   "callers": 6
+  },
+  {
+   "fn": "0x01FA9",
+   "asset": "SHINKU_e04f1",
+   "flag_global": 1694,
+   "instr": 20,
+   "callers": 4
+  },
+  {
+   "fn": "0x01FE2",
+   "asset": "SHINKU_e04a2",
+   "flag_global": 1695,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x0201B",
+   "asset": "SHINKU_e04b2",
+   "flag_global": 1696,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x02054",
+   "asset": "SHINKU_e04c2",
+   "flag_global": 1697,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0208D",
+   "asset": "SHINKU_e04d2",
+   "flag_global": 1698,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x020C6",
+   "asset": "SHINKU_e04e2",
+   "flag_global": 1699,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x02138",
+   "asset": "SHINKU_e04a3",
+   "flag_global": 1701,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x0228E",
+   "asset": "SHINKU_e04h",
+   "flag_global": 1707,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x022C6",
+   "asset": "SHINKU_e05a",
+   "flag_global": 1708,
+   "instr": 20,
+   "callers": 5
+  },
+  {
+   "fn": "0x022FE",
+   "asset": "SHINKU_e05b",
+   "flag_global": 1709,
+   "instr": 20,
+   "callers": 6
+  },
+  {
+   "fn": "0x02336",
+   "asset": "SHINKU_e05c",
+   "flag_global": 1710,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x0236E",
+   "asset": "SHINKU_e06a",
+   "flag_global": 1711,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x023A6",
+   "asset": "SHINKU_e06b",
+   "flag_global": 1712,
+   "instr": 20,
+   "callers": 4
+  },
+  {
+   "fn": "0x023DE",
+   "asset": "SHINKU_e07a",
+   "flag_global": 1713,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x02416",
+   "asset": "SHINKU_e07b",
+   "flag_global": 1714,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0244E",
+   "asset": "SHINKU_e08a",
+   "flag_global": 1715,
+   "instr": 20,
+   "callers": 3
+  },
+  {
+   "fn": "0x02486",
+   "asset": "SHINKU_e08b",
+   "flag_global": 1716,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x024BE",
+   "asset": "SHINKU_e08c",
+   "flag_global": 1717,
+   "instr": 20,
+   "callers": 3
+  },
+  {
+   "fn": "0x024F6",
+   "asset": "SHINKU_e08d",
+   "flag_global": 1718,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0252E",
+   "asset": "SHINKU_e09a1",
+   "flag_global": 1719,
+   "instr": 20,
+   "callers": 5
+  },
+  {
+   "fn": "0x02567",
+   "asset": "SHINKU_e09b1",
+   "flag_global": 1720,
+   "instr": 20,
+   "callers": 3
+  },
+  {
+   "fn": "0x025A0",
+   "asset": "SHINKU_e09c1",
+   "flag_global": 1721,
+   "instr": 20,
+   "callers": 5
+  },
+  {
+   "fn": "0x025D9",
+   "asset": "SHINKU_e09d1",
+   "flag_global": 1722,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x02612",
+   "asset": "SHINKU_e09e1",
+   "flag_global": 1723,
+   "instr": 20,
+   "callers": 4
+  },
+  {
+   "fn": "0x0264B",
+   "asset": "SHINKU_e09a2",
+   "flag_global": 1724,
+   "instr": 20,
+   "callers": 6
+  },
+  {
+   "fn": "0x02684",
+   "asset": "SHINKU_e09b2",
+   "flag_global": 1725,
+   "instr": 20,
+   "callers": 4
+  },
+  {
+   "fn": "0x026BD",
+   "asset": "SHINKU_e09c2",
+   "flag_global": 1726,
+   "instr": 20,
+   "callers": 3
+  },
+  {
+   "fn": "0x026F6",
+   "asset": "SHINKU_e09d2",
+   "flag_global": 1727,
+   "instr": 20,
+   "callers": 5
+  },
+  {
+   "fn": "0x0272F",
+   "asset": "SHINKU_e09e2",
+   "flag_global": 1728,
+   "instr": 20,
+   "callers": 3
+  },
+  {
+   "fn": "0x02768",
+   "asset": "SHINKU_e09a3",
+   "flag_global": 1729,
+   "instr": 20,
+   "callers": 11
+  },
+  {
+   "fn": "0x027A1",
+   "asset": "SHINKU_e09b3",
+   "flag_global": 1730,
+   "instr": 20,
+   "callers": 6
+  },
+  {
+   "fn": "0x027DA",
+   "asset": "SHINKU_e09c3",
+   "flag_global": 1731,
+   "instr": 20,
+   "callers": 6
+  },
+  {
+   "fn": "0x02813",
+   "asset": "SHINKU_e09d3",
+   "flag_global": 1732,
+   "instr": 20,
+   "callers": 4
+  },
+  {
+   "fn": "0x02885",
+   "asset": "SHINKU_e10a",
+   "flag_global": 1734,
+   "instr": 20,
+   "callers": 3
+  },
+  {
+   "fn": "0x028BD",
+   "asset": "SHINKU_e10b",
+   "flag_global": 1735,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0292D",
+   "asset": "SHINKU_e10d",
+   "flag_global": 1737,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x02965",
+   "asset": "SHINKU_e11a1",
+   "flag_global": 1738,
+   "instr": 20,
+   "callers": 3
+  },
+  {
+   "fn": "0x0299E",
+   "asset": "SHINKU_e11b1",
+   "flag_global": 1739,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x02A10",
+   "asset": "SHINKU_e11a2",
+   "flag_global": 1741,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x02BD8",
+   "asset": "SHINKU_e11c4",
+   "flag_global": 1749,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x02CBC",
+   "asset": "SHINKU_e11a6",
+   "flag_global": 1753,
+   "instr": 20,
+   "callers": 3
+  },
+  {
+   "fn": "0x02D67",
+   "asset": "SHINKU_e11a7",
+   "flag_global": 1756,
+   "instr": 20,
+   "callers": 5
+  },
+  {
+   "fn": "0x02DA0",
+   "asset": "SHINKU_e11b7",
+   "flag_global": 1757,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x02E12",
+   "asset": "SHINKU_e11a8",
+   "flag_global": 1759,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x02F2F",
+   "asset": "SHINKU_e11c9",
+   "flag_global": 1764,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x02F68",
+   "asset": "SHINKU_e12a",
+   "flag_global": 1765,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x02FA0",
+   "asset": "SHINKU_e12b",
+   "flag_global": 1766,
+   "instr": 20,
+   "callers": 3
+  },
+  {
+   "fn": "0x02FD8",
+   "asset": "SHINKU_e12c",
+   "flag_global": 1767,
+   "instr": 20,
+   "callers": 3
+  },
+  {
+   "fn": "0x03048",
+   "asset": "SHINKU_e14a",
+   "flag_global": 1769,
+   "instr": 20,
+   "callers": 3
+  },
+  {
+   "fn": "0x03080",
+   "asset": "SHINKU_e14b",
+   "flag_global": 1770,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x030B8",
+   "asset": "SHINKU_e14c",
+   "flag_global": 1771,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x03128",
+   "asset": "SHINKU_e14e",
+   "flag_global": 1773,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x03160",
+   "asset": "SHINKU_e14f",
+   "flag_global": 1774,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x03198",
+   "asset": "SHINKU_e14g",
+   "flag_global": 1775,
+   "instr": 20,
+   "callers": 4
+  },
+  {
+   "fn": "0x031D0",
+   "asset": "SHINKU_e14h",
+   "flag_global": 1776,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x03208",
+   "asset": "SHINKU_e15a",
+   "flag_global": 1777,
+   "instr": 20,
+   "callers": 3
+  },
+  {
+   "fn": "0x03240",
+   "asset": "SHINKU_e15b",
+   "flag_global": 1778,
+   "instr": 20,
+   "callers": 4
+  },
+  {
+   "fn": "0x03278",
+   "asset": "SHINKU_e15c",
+   "flag_global": 1779,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x032B0",
+   "asset": "SHINKU_e16a",
+   "flag_global": 1780,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x032E8",
+   "asset": "SHINKU_e16b",
+   "flag_global": 1781,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x03320",
+   "asset": "SHINKU_e16c",
+   "flag_global": 1782,
+   "instr": 20,
+   "callers": 6
+  },
+  {
+   "fn": "0x03358",
+   "asset": "SHINKU_e16d",
+   "flag_global": 1783,
+   "instr": 20,
+   "callers": 10
+  },
+  {
+   "fn": "0x03390",
+   "asset": "SHINKU_e16e",
+   "flag_global": 1784,
+   "instr": 20,
+   "callers": 3
+  },
+  {
+   "fn": "0x033C8",
+   "asset": "SHINKU_e16f",
+   "flag_global": 1785,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x03438",
+   "asset": "SHINKU_e16h",
+   "flag_global": 1787,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x034E0",
+   "asset": "SHINKU_e18a1",
+   "flag_global": 1790,
+   "instr": 20,
+   "callers": 4
+  },
+  {
+   "fn": "0x03519",
+   "asset": "SHINKU_e18b1",
+   "flag_global": 1791,
+   "instr": 20,
+   "callers": 5
+  },
+  {
+   "fn": "0x03552",
+   "asset": "SHINKU_e18c1",
+   "flag_global": 1792,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x035C4",
+   "asset": "SHINKU_e18a2",
+   "flag_global": 1794,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x035FD",
+   "asset": "SHINKU_e18b2",
+   "flag_global": 1795,
+   "instr": 20,
+   "callers": 6
+  },
+  {
+   "fn": "0x03636",
+   "asset": "SHINKU_e18c2",
+   "flag_global": 1796,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x0366F",
+   "asset": "SHINKU_e18d2",
+   "flag_global": 1797,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x036A8",
+   "asset": "SHINKU_e19a",
+   "flag_global": 1798,
+   "instr": 20,
+   "callers": 4
+  },
+  {
+   "fn": "0x036E0",
+   "asset": "SHINKU_e19b",
+   "flag_global": 1799,
+   "instr": 20,
+   "callers": 4
+  },
+  {
+   "fn": "0x03718",
+   "asset": "SHINKU_e19c",
+   "flag_global": 1800,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x03750",
+   "asset": "SHINKU_e21a",
+   "flag_global": 1801,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x03788",
+   "asset": "SHINKU_h01a",
+   "flag_global": 1802,
+   "instr": 20,
+   "callers": 7
+  },
+  {
+   "fn": "0x037C0",
+   "asset": "SHINKU_h01b",
+   "flag_global": 1803,
+   "instr": 20,
+   "callers": 5
+  },
+  {
+   "fn": "0x037F8",
+   "asset": "SHINKU_h01c",
+   "flag_global": 1804,
+   "instr": 20,
+   "callers": 5
+  },
+  {
+   "fn": "0x03868",
+   "asset": "SHINKU_h01e",
+   "flag_global": 1806,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x038A0",
+   "asset": "SHINKU_h01f",
+   "flag_global": 1807,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x038D8",
+   "asset": "SHINKU_h01g",
+   "flag_global": 1808,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x03910",
+   "asset": "SHINKU_h01h",
+   "flag_global": 1809,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x03948",
+   "asset": "SHINKU_h01i",
+   "flag_global": 1810,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x039B8",
+   "asset": "SHINKU_h01k",
+   "flag_global": 1812,
+   "instr": 20,
+   "callers": 3
+  },
+  {
+   "fn": "0x039F0",
+   "asset": "SHINKU_h01l",
+   "flag_global": 1813,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x03A28",
+   "asset": "SHINKU_h01m",
+   "flag_global": 1814,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x03A60",
+   "asset": "SHINKU_h01n",
+   "flag_global": 1815,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x03A98",
+   "asset": "SHINKU_h01o",
+   "flag_global": 1816,
+   "instr": 20,
+   "callers": 4
+  },
+  {
+   "fn": "0x03AD0",
+   "asset": "SHINKU_h01p",
+   "flag_global": 1817,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x03B08",
+   "asset": "SHINKU_h02a",
+   "flag_global": 1818,
+   "instr": 20,
+   "callers": 4
+  },
+  {
+   "fn": "0x03B40",
+   "asset": "SHINKU_h02b",
+   "flag_global": 1819,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x03B78",
+   "asset": "SHINKU_h02c",
+   "flag_global": 1820,
+   "instr": 20,
+   "callers": 4
+  },
+  {
+   "fn": "0x03BE8",
+   "asset": "SHINKU_h02e",
+   "flag_global": 1822,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x03C20",
+   "asset": "SHINKU_h02f",
+   "flag_global": 1823,
+   "instr": 20,
+   "callers": 4
+  },
+  {
+   "fn": "0x03C58",
+   "asset": "SHINKU_h02g",
+   "flag_global": 1824,
+   "instr": 20,
+   "callers": 3
+  },
+  {
+   "fn": "0x03CC8",
+   "asset": "SHINKU_h02i",
+   "flag_global": 1826,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x03D38",
+   "asset": "SHINKU_h02k",
+   "flag_global": 1828,
+   "instr": 20,
+   "callers": 3
+  },
+  {
+   "fn": "0x03D70",
+   "asset": "SHINKU_h02l",
+   "flag_global": 1829,
+   "instr": 20,
+   "callers": 3
+  },
+  {
+   "fn": "0x03DA8",
+   "asset": "SHINKU_h02m",
+   "flag_global": 1830,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x03DE0",
+   "asset": "SHINKU_h03a",
+   "flag_global": 1831,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x03E18",
+   "asset": "SHINKU_h03b",
+   "flag_global": 1832,
+   "instr": 20,
+   "callers": 7
+  },
+  {
+   "fn": "0x03E50",
+   "asset": "SHINKU_h03c",
+   "flag_global": 1833,
+   "instr": 20,
+   "callers": 10
+  },
+  {
+   "fn": "0x03E88",
+   "asset": "SHINKU_h03d",
+   "flag_global": 1834,
+   "instr": 20,
+   "callers": 7
+  },
+  {
+   "fn": "0x03EC0",
+   "asset": "SHINKU_h03e",
+   "flag_global": 1835,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x03EF8",
+   "asset": "SHINKU_h03f",
+   "flag_global": 1836,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x03F30",
+   "asset": "SHINKU_h03g",
+   "flag_global": 1837,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x03F68",
+   "asset": "SHINKU_h03h",
+   "flag_global": 1838,
+   "instr": 20,
+   "callers": 3
+  },
+  {
+   "fn": "0x03FA0",
+   "asset": "SHINKU_h03i",
+   "flag_global": 1839,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x03FD8",
+   "asset": "KANA_e01a",
+   "flag_global": 1840,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0400F",
+   "asset": "KANA_e01b",
+   "flag_global": 1841,
+   "instr": 20,
+   "callers": 3
+  },
+  {
+   "fn": "0x04046",
+   "asset": "KANA_e02a",
+   "flag_global": 1842,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0407D",
+   "asset": "KANA_e02b",
+   "flag_global": 1843,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x040B4",
+   "asset": "KANA_e02c",
+   "flag_global": 1844,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x040EB",
+   "asset": "KANA_e02d",
+   "flag_global": 1845,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x04122",
+   "asset": "KANA_e02e",
+   "flag_global": 1846,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x04159",
+   "asset": "KANA_e02f",
+   "flag_global": 1847,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x04190",
+   "asset": "KANA_e03a",
+   "flag_global": 1848,
+   "instr": 20,
+   "callers": 4
+  },
+  {
+   "fn": "0x041C7",
+   "asset": "KANA_e03b",
+   "flag_global": 1849,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x041FE",
+   "asset": "KANA_e03c",
+   "flag_global": 1850,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x04235",
+   "asset": "KANA_e03d",
+   "flag_global": 1851,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0426C",
+   "asset": "KANA_e04a",
+   "flag_global": 1852,
+   "instr": 20,
+   "callers": 3
+  },
+  {
+   "fn": "0x042A3",
+   "asset": "KANA_e04b",
+   "flag_global": 1853,
+   "instr": 20,
+   "callers": 4
+  },
+  {
+   "fn": "0x042DA",
+   "asset": "KANA_e04c",
+   "flag_global": 1854,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x04311",
+   "asset": "KANA_e04d",
+   "flag_global": 1855,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x04348",
+   "asset": "KANA_e05a",
+   "flag_global": 1856,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x0437F",
+   "asset": "KANA_e05b",
+   "flag_global": 1857,
+   "instr": 20,
+   "callers": 4
+  },
+  {
+   "fn": "0x043B6",
+   "asset": "KANA_e05c",
+   "flag_global": 1858,
+   "instr": 20,
+   "callers": 3
+  },
+  {
+   "fn": "0x043ED",
+   "asset": "KANA_e05d",
+   "flag_global": 1859,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x04424",
+   "asset": "KANA_e05e",
+   "flag_global": 1860,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0445B",
+   "asset": "KANA_e05f",
+   "flag_global": 1861,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x04492",
+   "asset": "KANA_e05g",
+   "flag_global": 1862,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x044C9",
+   "asset": "KANA_e05h",
+   "flag_global": 1863,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x04500",
+   "asset": "KANA_e05i",
+   "flag_global": 1864,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x04537",
+   "asset": "KANA_e05j",
+   "flag_global": 1865,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x0456E",
+   "asset": "KANA_e06a1",
+   "flag_global": 1866,
+   "instr": 20,
+   "callers": 5
+  },
+  {
+   "fn": "0x045A6",
+   "asset": "KANA_e06b1",
+   "flag_global": 1867,
+   "instr": 20,
+   "callers": 6
+  },
+  {
+   "fn": "0x045DE",
+   "asset": "KANA_e06c1",
+   "flag_global": 1868,
+   "instr": 20,
+   "callers": 9
+  },
+  {
+   "fn": "0x04616",
+   "asset": "KANA_e06d1",
+   "flag_global": 1869,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x0464E",
+   "asset": "KANA_e06e1",
+   "flag_global": 1870,
+   "instr": 20,
+   "callers": 7
+  },
+  {
+   "fn": "0x046BE",
+   "asset": "KANA_e06b2",
+   "flag_global": 1872,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x047D6",
+   "asset": "KANA_e06b3",
+   "flag_global": 1877,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x048B6",
+   "asset": "KANA_e07a",
+   "flag_global": 1881,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x048ED",
+   "asset": "KANA_e07b",
+   "flag_global": 1882,
+   "instr": 20,
+   "callers": 5
+  },
+  {
+   "fn": "0x04924",
+   "asset": "KANA_e07c",
+   "flag_global": 1883,
+   "instr": 20,
+   "callers": 10
+  },
+  {
+   "fn": "0x0495B",
+   "asset": "KANA_e07d",
+   "flag_global": 1884,
+   "instr": 20,
+   "callers": 6
+  },
+  {
+   "fn": "0x04992",
+   "asset": "KANA_e07e",
+   "flag_global": 1885,
+   "instr": 20,
+   "callers": 10
+  },
+  {
+   "fn": "0x049C9",
+   "asset": "KANA_e08a",
+   "flag_global": 1886,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x04A00",
+   "asset": "KANA_e08b",
+   "flag_global": 1887,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x04A37",
+   "asset": "KANA_e08c",
+   "flag_global": 1888,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x04A6E",
+   "asset": "KANA_e08d",
+   "flag_global": 1889,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x04AA5",
+   "asset": "KANA_e09a",
+   "flag_global": 1890,
+   "instr": 20,
+   "callers": 6
+  },
+  {
+   "fn": "0x04ADC",
+   "asset": "KANA_e09b",
+   "flag_global": 1891,
+   "instr": 20,
+   "callers": 4
+  },
+  {
+   "fn": "0x04B13",
+   "asset": "KANA_e09c",
+   "flag_global": 1892,
+   "instr": 20,
+   "callers": 3
+  },
+  {
+   "fn": "0x04B4A",
+   "asset": "KANA_e09d",
+   "flag_global": 1893,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x04B81",
+   "asset": "KANA_e11a",
+   "flag_global": 1894,
+   "instr": 20,
+   "callers": 6
+  },
+  {
+   "fn": "0x04BB8",
+   "asset": "KANA_e11b",
+   "flag_global": 1895,
+   "instr": 20,
+   "callers": 5
+  },
+  {
+   "fn": "0x04BEF",
+   "asset": "KANA_e11c",
+   "flag_global": 1896,
+   "instr": 20,
+   "callers": 4
+  },
+  {
+   "fn": "0x04C26",
+   "asset": "KANA_e11d",
+   "flag_global": 1897,
+   "instr": 20,
+   "callers": 16
+  },
+  {
+   "fn": "0x04C5D",
+   "asset": "KANA_e11e",
+   "flag_global": 1898,
+   "instr": 20,
+   "callers": 16
+  },
+  {
+   "fn": "0x04C94",
+   "asset": "KANA_e11f",
+   "flag_global": 1899,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x04CCB",
+   "asset": "KANA_e12a",
+   "flag_global": 1900,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x04D02",
+   "asset": "KANA_e12b",
+   "flag_global": 1901,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x04D39",
+   "asset": "KANA_e12c",
+   "flag_global": 1902,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x04D70",
+   "asset": "KANA_e13a1",
+   "flag_global": 1903,
+   "instr": 20,
+   "callers": 5
+  },
+  {
+   "fn": "0x04DA8",
+   "asset": "KANA_e13b1",
+   "flag_global": 1904,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x04DE0",
+   "asset": "KANA_e13c1",
+   "flag_global": 1905,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x04E18",
+   "asset": "KANA_e13d1",
+   "flag_global": 1906,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x04E50",
+   "asset": "KANA_e13a2",
+   "flag_global": 1907,
+   "instr": 20,
+   "callers": 4
+  },
+  {
+   "fn": "0x04EC0",
+   "asset": "KANA_e13c2",
+   "flag_global": 1909,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x04EF8",
+   "asset": "KANA_e13d2",
+   "flag_global": 1910,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x04F30",
+   "asset": "KANA_e15a",
+   "flag_global": 1911,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x04F67",
+   "asset": "KANA_e15b",
+   "flag_global": 1912,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x04F9E",
+   "asset": "KANA_e15c",
+   "flag_global": 1913,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x04FD5",
+   "asset": "KANA_e15d",
+   "flag_global": 1914,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0500C",
+   "asset": "KANA_e15e",
+   "flag_global": 1915,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0507A",
+   "asset": "KANA_e16a1",
+   "flag_global": 1917,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x050B2",
+   "asset": "KANA_e16b1",
+   "flag_global": 1918,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x0515A",
+   "asset": "KANA_e16a2",
+   "flag_global": 1921,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x05192",
+   "asset": "KANA_e16b2",
+   "flag_global": 1922,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x051CA",
+   "asset": "KANA_e16c2",
+   "flag_global": 1923,
+   "instr": 20,
+   "callers": 3
+  },
+  {
+   "fn": "0x05202",
+   "asset": "KANA_e16d2",
+   "flag_global": 1924,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x0531A",
+   "asset": "KANA_e16a4",
+   "flag_global": 1929,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x05352",
+   "asset": "KANA_e16b4",
+   "flag_global": 1930,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0538A",
+   "asset": "KANA_e16c4",
+   "flag_global": 1931,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x053C2",
+   "asset": "KANA_e16d4",
+   "flag_global": 1932,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x053FA",
+   "asset": "KANA_e17a",
+   "flag_global": 1933,
+   "instr": 20,
+   "callers": 3
+  },
+  {
+   "fn": "0x05431",
+   "asset": "KANA_e17b",
+   "flag_global": 1934,
+   "instr": 20,
+   "callers": 4
+  },
+  {
+   "fn": "0x05468",
+   "asset": "KANA_e17c",
+   "flag_global": 1935,
+   "instr": 20,
+   "callers": 4
+  },
+  {
+   "fn": "0x0549F",
+   "asset": "KANA_e17d",
+   "flag_global": 1936,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x054D6",
+   "asset": "KANA_e20a",
+   "flag_global": 1937,
+   "instr": 20,
+   "callers": 6
+  },
+  {
+   "fn": "0x0550D",
+   "asset": "KANA_e20b",
+   "flag_global": 1938,
+   "instr": 20,
+   "callers": 8
+  },
+  {
+   "fn": "0x05544",
+   "asset": "KANA_e20c",
+   "flag_global": 1939,
+   "instr": 20,
+   "callers": 8
+  },
+  {
+   "fn": "0x0557B",
+   "asset": "KANA_e20d",
+   "flag_global": 1940,
+   "instr": 20,
+   "callers": 5
+  },
+  {
+   "fn": "0x055B2",
+   "asset": "KANA_e20e",
+   "flag_global": 1941,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x055E9",
+   "asset": "KANA_e21a",
+   "flag_global": 1942,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x05620",
+   "asset": "KANA_e21b",
+   "flag_global": 1943,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x05657",
+   "asset": "KANA_e21c",
+   "flag_global": 1944,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0568E",
+   "asset": "KANA_e21d",
+   "flag_global": 1945,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x056C5",
+   "asset": "KANA_h01a",
+   "flag_global": 1946,
+   "instr": 20,
+   "callers": 3
+  },
+  {
+   "fn": "0x056FC",
+   "asset": "KANA_h01b",
+   "flag_global": 1947,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x05733",
+   "asset": "KANA_h01c",
+   "flag_global": 1948,
+   "instr": 20,
+   "callers": 3
+  },
+  {
+   "fn": "0x0576A",
+   "asset": "KANA_h01d",
+   "flag_global": 1949,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x057A1",
+   "asset": "KANA_h01e",
+   "flag_global": 1950,
+   "instr": 20,
+   "callers": 3
+  },
+  {
+   "fn": "0x057D8",
+   "asset": "KANA_h01f",
+   "flag_global": 1951,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0580F",
+   "asset": "KANA_h01g",
+   "flag_global": 1952,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x0587D",
+   "asset": "KANA_h01i",
+   "flag_global": 1954,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x058B4",
+   "asset": "KANA_h01j",
+   "flag_global": 1955,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x058EB",
+   "asset": "KANA_h01k",
+   "flag_global": 1956,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x05922",
+   "asset": "KANA_h01l",
+   "flag_global": 1957,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x05959",
+   "asset": "KANA_h02a",
+   "flag_global": 1958,
+   "instr": 20,
+   "callers": 3
+  },
+  {
+   "fn": "0x05990",
+   "asset": "KANA_h02b",
+   "flag_global": 1959,
+   "instr": 20,
+   "callers": 6
+  },
+  {
+   "fn": "0x059C7",
+   "asset": "KANA_h02c",
+   "flag_global": 1960,
+   "instr": 20,
+   "callers": 3
+  },
+  {
+   "fn": "0x059FE",
+   "asset": "KANA_h02d",
+   "flag_global": 1961,
+   "instr": 20,
+   "callers": 3
+  },
+  {
+   "fn": "0x05A35",
+   "asset": "KANA_h02e",
+   "flag_global": 1962,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x05A6C",
+   "asset": "KANA_h02f",
+   "flag_global": 1963,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x05AA3",
+   "asset": "KANA_h02g",
+   "flag_global": 1964,
+   "instr": 20,
+   "callers": 3
+  },
+  {
+   "fn": "0x05ADA",
+   "asset": "KANA_h02h",
+   "flag_global": 1965,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x05B11",
+   "asset": "KANA_h02i",
+   "flag_global": 1966,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x05B48",
+   "asset": "KANA_h02j",
+   "flag_global": 1967,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x05B7F",
+   "asset": "KANA_h02k",
+   "flag_global": 1968,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x05BB6",
+   "asset": "KANA_h02l",
+   "flag_global": 1969,
+   "instr": 20,
+   "callers": 3
+  },
+  {
+   "fn": "0x05BED",
+   "asset": "KANA_h02m",
+   "flag_global": 1970,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x05C24",
+   "asset": "KANA_h03a",
+   "flag_global": 1971,
+   "instr": 20,
+   "callers": 5
+  },
+  {
+   "fn": "0x05C5B",
+   "asset": "KANA_h03b",
+   "flag_global": 1972,
+   "instr": 20,
+   "callers": 4
+  },
+  {
+   "fn": "0x05C92",
+   "asset": "KANA_h03c",
+   "flag_global": 1973,
+   "instr": 20,
+   "callers": 4
+  },
+  {
+   "fn": "0x05CC9",
+   "asset": "KANA_h03d",
+   "flag_global": 1974,
+   "instr": 20,
+   "callers": 4
+  },
+  {
+   "fn": "0x05D00",
+   "asset": "KANA_h03e",
+   "flag_global": 1975,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x05D37",
+   "asset": "KANA_h03f",
+   "flag_global": 1976,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x05D6E",
+   "asset": "KANA_h03g",
+   "flag_global": 1977,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x05DA5",
+   "asset": "KANA_h03h",
+   "flag_global": 1978,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x05DDC",
+   "asset": "KANA_h04a",
+   "flag_global": 1979,
+   "instr": 20,
+   "callers": 4
+  },
+  {
+   "fn": "0x05E13",
+   "asset": "KANA_h04b",
+   "flag_global": 1980,
+   "instr": 20,
+   "callers": 3
+  },
+  {
+   "fn": "0x05E4A",
+   "asset": "KANA_h04c",
+   "flag_global": 1981,
+   "instr": 20,
+   "callers": 5
+  },
+  {
+   "fn": "0x05E81",
+   "asset": "KANA_h04d",
+   "flag_global": 1982,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x05EB8",
+   "asset": "KANA_h04e",
+   "flag_global": 1983,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x05EEF",
+   "asset": "KANA_h04f",
+   "flag_global": 1984,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x05F26",
+   "asset": "KANA_h04g",
+   "flag_global": 1985,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x05F5D",
+   "asset": "KANA_h04h",
+   "flag_global": 1986,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x05F94",
+   "asset": "KANA_h04i",
+   "flag_global": 1987,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x05FCB",
+   "asset": "KANA_h04j",
+   "flag_global": 1988,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x06002",
+   "asset": "KANA_h04k",
+   "flag_global": 1989,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x06039",
+   "asset": "KANA_h04l",
+   "flag_global": 1990,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x060A7",
+   "asset": "KANA_h05a",
+   "flag_global": 1992,
+   "instr": 20,
+   "callers": 3
+  },
+  {
+   "fn": "0x060DE",
+   "asset": "KANA_h05b",
+   "flag_global": 1993,
+   "instr": 20,
+   "callers": 4
+  },
+  {
+   "fn": "0x06115",
+   "asset": "KANA_h05c",
+   "flag_global": 1994,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x061BA",
+   "asset": "KANA_h05f",
+   "flag_global": 1997,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x061F1",
+   "asset": "KANA_h05g",
+   "flag_global": 1998,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x06228",
+   "asset": "KANA_h05h",
+   "flag_global": 1999,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x0625F",
+   "asset": "KANA_h05i",
+   "flag_global": 2000,
+   "instr": 20,
+   "callers": 5
+  },
+  {
+   "fn": "0x06296",
+   "asset": "KANA_h05j",
+   "flag_global": 2001,
+   "instr": 20,
+   "callers": 4
+  },
+  {
+   "fn": "0x062CD",
+   "asset": "KANA_h05k",
+   "flag_global": 2002,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x06304",
+   "asset": "KANA_h05l",
+   "flag_global": 2003,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0633B",
+   "asset": "KANA_h05m",
+   "flag_global": 2004,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x06372",
+   "asset": "KANA_h05n",
+   "flag_global": 2005,
+   "instr": 20,
+   "callers": 3
+  },
+  {
+   "fn": "0x063A9",
+   "asset": "KANA_h05o",
+   "flag_global": 2006,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x063E0",
+   "asset": "KANA_h05p",
+   "flag_global": 2007,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x06417",
+   "asset": "MIO_e01a",
+   "flag_global": 2008,
+   "instr": 20,
+   "callers": 5
+  },
+  {
+   "fn": "0x0644D",
+   "asset": "MIO_e01b",
+   "flag_global": 2009,
+   "instr": 20,
+   "callers": 13
+  },
+  {
+   "fn": "0x06483",
+   "asset": "MIO_e01c",
+   "flag_global": 2010,
+   "instr": 20,
+   "callers": 9
+  },
+  {
+   "fn": "0x064B9",
+   "asset": "MIO_e01d",
+   "flag_global": 2011,
+   "instr": 20,
+   "callers": 8
+  },
+  {
+   "fn": "0x064EF",
+   "asset": "MIO_e02a1",
+   "flag_global": 2012,
+   "instr": 20,
+   "callers": 16
+  },
+  {
+   "fn": "0x06526",
+   "asset": "MIO_e02b1",
+   "flag_global": 2013,
+   "instr": 20,
+   "callers": 3
+  },
+  {
+   "fn": "0x0655D",
+   "asset": "MIO_e02c1",
+   "flag_global": 2014,
+   "instr": 20,
+   "callers": 13
+  },
+  {
+   "fn": "0x06594",
+   "asset": "MIO_e02d1",
+   "flag_global": 2015,
+   "instr": 20,
+   "callers": 13
+  },
+  {
+   "fn": "0x065CB",
+   "asset": "MIO_e02e1",
+   "flag_global": 2016,
+   "instr": 20,
+   "callers": 4
+  },
+  {
+   "fn": "0x06602",
+   "asset": "MIO_e02a2",
+   "flag_global": 2017,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x06670",
+   "asset": "MIO_e02c2",
+   "flag_global": 2019,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x06715",
+   "asset": "MIO_e03a",
+   "flag_global": 2022,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x0674B",
+   "asset": "MIO_e03b",
+   "flag_global": 2023,
+   "instr": 20,
+   "callers": 6
+  },
+  {
+   "fn": "0x06781",
+   "asset": "MIO_e03c",
+   "flag_global": 2024,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x067B7",
+   "asset": "MIO_e03d",
+   "flag_global": 2025,
+   "instr": 20,
+   "callers": 3
+  },
+  {
+   "fn": "0x067ED",
+   "asset": "MIO_e03e",
+   "flag_global": 2026,
+   "instr": 20,
+   "callers": 5
+  },
+  {
+   "fn": "0x06823",
+   "asset": "MIO_e03f",
+   "flag_global": 2027,
+   "instr": 20,
+   "callers": 7
+  },
+  {
+   "fn": "0x06859",
+   "asset": "MIO_e03g",
+   "flag_global": 2028,
+   "instr": 20,
+   "callers": 3
+  },
+  {
+   "fn": "0x0688F",
+   "asset": "MIO_e04a",
+   "flag_global": 2029,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x068C5",
+   "asset": "MIO_e04b",
+   "flag_global": 2030,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x068FB",
+   "asset": "MIO_e04c",
+   "flag_global": 2031,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x06931",
+   "asset": "MIO_e04d",
+   "flag_global": 2032,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x06967",
+   "asset": "MIO_e04e",
+   "flag_global": 2033,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x069D3",
+   "asset": "MIO_e04g",
+   "flag_global": 2035,
+   "instr": 20,
+   "callers": 5
+  },
+  {
+   "fn": "0x06A09",
+   "asset": "MIO_e04h",
+   "flag_global": 2036,
+   "instr": 20,
+   "callers": 4
+  },
+  {
+   "fn": "0x06A3F",
+   "asset": "MIO_e04i",
+   "flag_global": 2037,
+   "instr": 20,
+   "callers": 3
+  },
+  {
+   "fn": "0x06A75",
+   "asset": "MIO_e05a",
+   "flag_global": 2038,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x06AAB",
+   "asset": "MIO_e05b",
+   "flag_global": 2039,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x06AE1",
+   "asset": "MIO_e05c",
+   "flag_global": 2040,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x06B17",
+   "asset": "MIO_e05d",
+   "flag_global": 2041,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x06B4D",
+   "asset": "MIO_e05e",
+   "flag_global": 2042,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x06B83",
+   "asset": "MIO_e07a",
+   "flag_global": 2043,
+   "instr": 20,
+   "callers": 7
+  },
+  {
+   "fn": "0x06BB9",
+   "asset": "MIO_e07b",
+   "flag_global": 2044,
+   "instr": 20,
+   "callers": 5
+  },
+  {
+   "fn": "0x06BEF",
+   "asset": "MIO_e07c",
+   "flag_global": 2045,
+   "instr": 20,
+   "callers": 6
+  },
+  {
+   "fn": "0x06C25",
+   "asset": "MIO_e07d",
+   "flag_global": 2046,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x06C5B",
+   "asset": "MIO_e07e",
+   "flag_global": 2047,
+   "instr": 20,
+   "callers": 17
+  },
+  {
+   "fn": "0x06C91",
+   "asset": "MIO_e07f",
+   "flag_global": 2048,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x06CC7",
+   "asset": "MIO_e07g",
+   "flag_global": 2049,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x06CFD",
+   "asset": "MIO_e07h",
+   "flag_global": 2050,
+   "instr": 20,
+   "callers": 3
+  },
+  {
+   "fn": "0x06D33",
+   "asset": "MIO_e07i",
+   "flag_global": 2051,
+   "instr": 20,
+   "callers": 4
+  },
+  {
+   "fn": "0x06D69",
+   "asset": "MIO_e07j",
+   "flag_global": 2052,
+   "instr": 20,
+   "callers": 8
+  },
+  {
+   "fn": "0x06D9F",
+   "asset": "MIO_e07k",
+   "flag_global": 2053,
+   "instr": 20,
+   "callers": 4
+  },
+  {
+   "fn": "0x06DD5",
+   "asset": "MIO_e07l",
+   "flag_global": 2054,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x06EE3",
+   "asset": "MIO_e07q",
+   "flag_global": 2059,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x06F4F",
+   "asset": "MIO_e08a",
+   "flag_global": 2061,
+   "instr": 20,
+   "callers": 5
+  },
+  {
+   "fn": "0x06F85",
+   "asset": "MIO_e08b",
+   "flag_global": 2062,
+   "instr": 20,
+   "callers": 4
+  },
+  {
+   "fn": "0x06FBB",
+   "asset": "MIO_e08c",
+   "flag_global": 2063,
+   "instr": 20,
+   "callers": 3
+  },
+  {
+   "fn": "0x06FF1",
+   "asset": "MIO_e08d",
+   "flag_global": 2064,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x07027",
+   "asset": "MIO_e09a",
+   "flag_global": 2065,
+   "instr": 20,
+   "callers": 3
+  },
+  {
+   "fn": "0x0705D",
+   "asset": "MIO_e09b",
+   "flag_global": 2066,
+   "instr": 20,
+   "callers": 3
+  },
+  {
+   "fn": "0x07093",
+   "asset": "MIO_e09c",
+   "flag_global": 2067,
+   "instr": 20,
+   "callers": 5
+  },
+  {
+   "fn": "0x070C9",
+   "asset": "MIO_e09d",
+   "flag_global": 2068,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x070FF",
+   "asset": "MIO_e09e",
+   "flag_global": 2069,
+   "instr": 20,
+   "callers": 5
+  },
+  {
+   "fn": "0x07135",
+   "asset": "MIO_e09f",
+   "flag_global": 2070,
+   "instr": 20,
+   "callers": 3
+  },
+  {
+   "fn": "0x0716B",
+   "asset": "MIO_e10a",
+   "flag_global": 2071,
+   "instr": 20,
+   "callers": 6
+  },
+  {
+   "fn": "0x071A1",
+   "asset": "MIO_e10b",
+   "flag_global": 2072,
+   "instr": 20,
+   "callers": 5
+  },
+  {
+   "fn": "0x071D7",
+   "asset": "MIO_e10c",
+   "flag_global": 2073,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x0720D",
+   "asset": "MIO_e10d",
+   "flag_global": 2074,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x07243",
+   "asset": "MIO_e11a",
+   "flag_global": 2075,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x07279",
+   "asset": "MIO_e11b",
+   "flag_global": 2076,
+   "instr": 20,
+   "callers": 9
+  },
+  {
+   "fn": "0x072AF",
+   "asset": "MIO_e11c",
+   "flag_global": 2077,
+   "instr": 20,
+   "callers": 8
+  },
+  {
+   "fn": "0x072E5",
+   "asset": "MIO_e11d",
+   "flag_global": 2078,
+   "instr": 20,
+   "callers": 4
+  },
+  {
+   "fn": "0x0731B",
+   "asset": "MIO_e11e",
+   "flag_global": 2079,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x07351",
+   "asset": "MIO_e12a",
+   "flag_global": 2080,
+   "instr": 20,
+   "callers": 5
+  },
+  {
+   "fn": "0x07387",
+   "asset": "MIO_e12b",
+   "flag_global": 2081,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x073BD",
+   "asset": "MIO_e12c",
+   "flag_global": 2082,
+   "instr": 20,
+   "callers": 4
+  },
+  {
+   "fn": "0x073F3",
+   "asset": "MIO_e12d",
+   "flag_global": 2083,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x07429",
+   "asset": "MIO_e13a",
+   "flag_global": 2084,
+   "instr": 20,
+   "callers": 6
+  },
+  {
+   "fn": "0x0745F",
+   "asset": "MIO_e13b",
+   "flag_global": 2085,
+   "instr": 20,
+   "callers": 3
+  },
+  {
+   "fn": "0x07495",
+   "asset": "MIO_e13c",
+   "flag_global": 2086,
+   "instr": 20,
+   "callers": 3
+  },
+  {
+   "fn": "0x074CB",
+   "asset": "MIO_e15a",
+   "flag_global": 2087,
+   "instr": 20,
+   "callers": 4
+  },
+  {
+   "fn": "0x07501",
+   "asset": "MIO_e15b",
+   "flag_global": 2088,
+   "instr": 20,
+   "callers": 3
+  },
+  {
+   "fn": "0x07537",
+   "asset": "MIO_e15c",
+   "flag_global": 2089,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0756D",
+   "asset": "MIO_e15d",
+   "flag_global": 2090,
+   "instr": 20,
+   "callers": 5
+  },
+  {
+   "fn": "0x075D9",
+   "asset": "MIO_e15f",
+   "flag_global": 2092,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0760F",
+   "asset": "MIO_e16a",
+   "flag_global": 2093,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x07645",
+   "asset": "MIO_e16b",
+   "flag_global": 2094,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x076B1",
+   "asset": "MIO_e16d",
+   "flag_global": 2096,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x076E7",
+   "asset": "MIO_e16e",
+   "flag_global": 2097,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0771D",
+   "asset": "MIO_e16f",
+   "flag_global": 2098,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x07753",
+   "asset": "MIO_h01a",
+   "flag_global": 2099,
+   "instr": 20,
+   "callers": 5
+  },
+  {
+   "fn": "0x07789",
+   "asset": "MIO_h01b",
+   "flag_global": 2100,
+   "instr": 20,
+   "callers": 5
+  },
+  {
+   "fn": "0x077BF",
+   "asset": "MIO_h01c",
+   "flag_global": 2101,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x07903",
+   "asset": "MIO_h01i",
+   "flag_global": 2107,
+   "instr": 20,
+   "callers": 3
+  },
+  {
+   "fn": "0x07939",
+   "asset": "MIO_h01j",
+   "flag_global": 2108,
+   "instr": 20,
+   "callers": 4
+  },
+  {
+   "fn": "0x0796F",
+   "asset": "MIO_h01k",
+   "flag_global": 2109,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x079A5",
+   "asset": "MIO_h01l",
+   "flag_global": 2110,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x079DB",
+   "asset": "MIO_h01m",
+   "flag_global": 2111,
+   "instr": 20,
+   "callers": 5
+  },
+  {
+   "fn": "0x07A11",
+   "asset": "MIO_h01n",
+   "flag_global": 2112,
+   "instr": 20,
+   "callers": 8
+  },
+  {
+   "fn": "0x07A47",
+   "asset": "MIO_h01o",
+   "flag_global": 2113,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x07A7D",
+   "asset": "MIO_h01p",
+   "flag_global": 2114,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x07AB3",
+   "asset": "MIO_h02a",
+   "flag_global": 2115,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x07AE9",
+   "asset": "MIO_h02b",
+   "flag_global": 2116,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x07B8B",
+   "asset": "MIO_h02e",
+   "flag_global": 2119,
+   "instr": 20,
+   "callers": 5
+  },
+  {
+   "fn": "0x07BC1",
+   "asset": "MIO_h02f",
+   "flag_global": 2120,
+   "instr": 20,
+   "callers": 5
+  },
+  {
+   "fn": "0x07BF7",
+   "asset": "MIO_h02g",
+   "flag_global": 2121,
+   "instr": 20,
+   "callers": 6
+  },
+  {
+   "fn": "0x07C2D",
+   "asset": "MIO_h02h",
+   "flag_global": 2122,
+   "instr": 20,
+   "callers": 5
+  },
+  {
+   "fn": "0x07C63",
+   "asset": "MIO_h02i",
+   "flag_global": 2123,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x07C99",
+   "asset": "MIO_h02j",
+   "flag_global": 2124,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x07D3B",
+   "asset": "MIO_h02m",
+   "flag_global": 2127,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x07D71",
+   "asset": "MIO_h02n",
+   "flag_global": 2128,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x07DA7",
+   "asset": "MIO_h02o",
+   "flag_global": 2129,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x07E13",
+   "asset": "MIO_h03a",
+   "flag_global": 2131,
+   "instr": 20,
+   "callers": 7
+  },
+  {
+   "fn": "0x07E49",
+   "asset": "MIO_h03b",
+   "flag_global": 2132,
+   "instr": 20,
+   "callers": 4
+  },
+  {
+   "fn": "0x07E7F",
+   "asset": "MIO_h03c",
+   "flag_global": 2133,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x07EEB",
+   "asset": "MIO_h03e",
+   "flag_global": 2135,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x07F21",
+   "asset": "MIO_h03f",
+   "flag_global": 2136,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x07F57",
+   "asset": "MIO_h03g",
+   "flag_global": 2137,
+   "instr": 20,
+   "callers": 3
+  },
+  {
+   "fn": "0x07F8D",
+   "asset": "MIO_h03h",
+   "flag_global": 2138,
+   "instr": 20,
+   "callers": 3
+  },
+  {
+   "fn": "0x07FC3",
+   "asset": "MIO_h03i",
+   "flag_global": 2139,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0802F",
+   "asset": "MIO_h03k",
+   "flag_global": 2141,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x08065",
+   "asset": "MIO_h03l",
+   "flag_global": 2142,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0809B",
+   "asset": "MIO_h03m",
+   "flag_global": 2143,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x080D1",
+   "asset": "MIO_h04a",
+   "flag_global": 2144,
+   "instr": 20,
+   "callers": 3
+  },
+  {
+   "fn": "0x08107",
+   "asset": "MIO_h04b",
+   "flag_global": 2145,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x0813D",
+   "asset": "MIO_h04c",
+   "flag_global": 2146,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x081A9",
+   "asset": "MIO_h04e",
+   "flag_global": 2148,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x081DF",
+   "asset": "MIO_h04f",
+   "flag_global": 2149,
+   "instr": 20,
+   "callers": 3
+  },
+  {
+   "fn": "0x08215",
+   "asset": "MIO_h04g",
+   "flag_global": 2150,
+   "instr": 20,
+   "callers": 7
+  },
+  {
+   "fn": "0x0824B",
+   "asset": "MIO_h04h",
+   "flag_global": 2151,
+   "instr": 20,
+   "callers": 5
+  },
+  {
+   "fn": "0x08281",
+   "asset": "MIO_h04i",
+   "flag_global": 2152,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x082ED",
+   "asset": "MIO_h04k",
+   "flag_global": 2154,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x08323",
+   "asset": "MIO_h04l",
+   "flag_global": 2155,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x08359",
+   "asset": "MIO_h04m",
+   "flag_global": 2156,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0838F",
+   "asset": "MIO_h05a",
+   "flag_global": 2157,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x083C5",
+   "asset": "MIO_h05b",
+   "flag_global": 2158,
+   "instr": 20,
+   "callers": 3
+  },
+  {
+   "fn": "0x083FB",
+   "asset": "MIO_h05c",
+   "flag_global": 2159,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x08431",
+   "asset": "MIO_h05d",
+   "flag_global": 2160,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x08467",
+   "asset": "MIO_h05e",
+   "flag_global": 2161,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0849D",
+   "asset": "MIO_h05f",
+   "flag_global": 2162,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x084D3",
+   "asset": "MIO_h05g",
+   "flag_global": 2163,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x08509",
+   "asset": "MIO_h05h",
+   "flag_global": 2164,
+   "instr": 20,
+   "callers": 3
+  },
+  {
+   "fn": "0x0853F",
+   "asset": "MIO_h05i",
+   "flag_global": 2165,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x08575",
+   "asset": "MIO_h05j",
+   "flag_global": 2166,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x085AB",
+   "asset": "MIO_h05k",
+   "flag_global": 2167,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x085E1",
+   "asset": "MIO_h05l",
+   "flag_global": 2168,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x08683",
+   "asset": "MIO_h06a",
+   "flag_global": 2171,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x086B9",
+   "asset": "MIO_h06b",
+   "flag_global": 2172,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x086EF",
+   "asset": "MIO_h06c",
+   "flag_global": 2173,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x08725",
+   "asset": "MIO_h06d",
+   "flag_global": 2174,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x08791",
+   "asset": "MIO_h06f",
+   "flag_global": 2176,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x087C7",
+   "asset": "MIO_h06g",
+   "flag_global": 2177,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x087FD",
+   "asset": "MIO_h06h",
+   "flag_global": 2178,
+   "instr": 20,
+   "callers": 4
+  },
+  {
+   "fn": "0x08833",
+   "asset": "MIO_h06i",
+   "flag_global": 2179,
+   "instr": 20,
+   "callers": 7
+  },
+  {
+   "fn": "0x08869",
+   "asset": "MIO_h06j",
+   "flag_global": 2180,
+   "instr": 20,
+   "callers": 3
+  },
+  {
+   "fn": "0x0889F",
+   "asset": "MIO_h06k",
+   "flag_global": 2181,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0890B",
+   "asset": "MIO_h06m",
+   "flag_global": 2183,
+   "instr": 20,
+   "callers": 4
+  },
+  {
+   "fn": "0x08941",
+   "asset": "MIO_h06n",
+   "flag_global": 2184,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x08977",
+   "asset": "MIO_h06o",
+   "flag_global": 2185,
+   "instr": 20,
+   "callers": 4
+  },
+  {
+   "fn": "0x089AD",
+   "asset": "MIO_h06p",
+   "flag_global": 2186,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x089E3",
+   "asset": "KYO_e01a",
+   "flag_global": 2187,
+   "instr": 20,
+   "callers": 6
+  },
+  {
+   "fn": "0x08A19",
+   "asset": "KYO_e01b",
+   "flag_global": 2188,
+   "instr": 20,
+   "callers": 8
+  },
+  {
+   "fn": "0x08A4F",
+   "asset": "KYO_e01c",
+   "flag_global": 2189,
+   "instr": 20,
+   "callers": 12
+  },
+  {
+   "fn": "0x08A85",
+   "asset": "KYO_e01d",
+   "flag_global": 2190,
+   "instr": 20,
+   "callers": 8
+  },
+  {
+   "fn": "0x08ABB",
+   "asset": "KYO_e01e",
+   "flag_global": 2191,
+   "instr": 20,
+   "callers": 3
+  },
+  {
+   "fn": "0x08AF1",
+   "asset": "KYO_e02a1",
+   "flag_global": 2192,
+   "instr": 20,
+   "callers": 8
+  },
+  {
+   "fn": "0x08B28",
+   "asset": "KYO_e02b1",
+   "flag_global": 2193,
+   "instr": 20,
+   "callers": 9
+  },
+  {
+   "fn": "0x08B5F",
+   "asset": "KYO_e02c1",
+   "flag_global": 2194,
+   "instr": 20,
+   "callers": 10
+  },
+  {
+   "fn": "0x08B96",
+   "asset": "KYO_e02d1",
+   "flag_global": 2195,
+   "instr": 20,
+   "callers": 7
+  },
+  {
+   "fn": "0x08BCD",
+   "asset": "KYO_e02e1",
+   "flag_global": 2196,
+   "instr": 20,
+   "callers": 4
+  },
+  {
+   "fn": "0x08C04",
+   "asset": "KYO_e02a2",
+   "flag_global": 2197,
+   "instr": 20,
+   "callers": 5
+  },
+  {
+   "fn": "0x08C3B",
+   "asset": "KYO_e02b2",
+   "flag_global": 2198,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x08C72",
+   "asset": "KYO_e02c2",
+   "flag_global": 2199,
+   "instr": 20,
+   "callers": 8
+  },
+  {
+   "fn": "0x08CA9",
+   "asset": "KYO_e02d2",
+   "flag_global": 2200,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x08CE0",
+   "asset": "KYO_e02e2",
+   "flag_global": 2201,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x08D17",
+   "asset": "KYO_e03a",
+   "flag_global": 2202,
+   "instr": 20,
+   "callers": 6
+  },
+  {
+   "fn": "0x08D4D",
+   "asset": "KYO_e03b",
+   "flag_global": 2203,
+   "instr": 20,
+   "callers": 6
+  },
+  {
+   "fn": "0x08D83",
+   "asset": "KYO_e03c",
+   "flag_global": 2204,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x08DB9",
+   "asset": "KYO_e03d",
+   "flag_global": 2205,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x08DEF",
+   "asset": "KYO_e03e",
+   "flag_global": 2206,
+   "instr": 20,
+   "callers": 3
+  },
+  {
+   "fn": "0x08E25",
+   "asset": "KYO_e04a",
+   "flag_global": 2207,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x08E5B",
+   "asset": "KYO_e04b",
+   "flag_global": 2208,
+   "instr": 20,
+   "callers": 3
+  },
+  {
+   "fn": "0x08E91",
+   "asset": "KYO_e04c",
+   "flag_global": 2209,
+   "instr": 20,
+   "callers": 3
+  },
+  {
+   "fn": "0x08EC7",
+   "asset": "KYO_e04d",
+   "flag_global": 2210,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x08EFD",
+   "asset": "KYO_e05a",
+   "flag_global": 2211,
+   "instr": 20,
+   "callers": 8
+  },
+  {
+   "fn": "0x08F33",
+   "asset": "KYO_e05b",
+   "flag_global": 2212,
+   "instr": 20,
+   "callers": 4
+  },
+  {
+   "fn": "0x08F69",
+   "asset": "KYO_e05c",
+   "flag_global": 2213,
+   "instr": 20,
+   "callers": 3
+  },
+  {
+   "fn": "0x08F9F",
+   "asset": "KYO_e05d",
+   "flag_global": 2214,
+   "instr": 20,
+   "callers": 4
+  },
+  {
+   "fn": "0x08FD5",
+   "asset": "KYO_e05e",
+   "flag_global": 2215,
+   "instr": 20,
+   "callers": 5
+  },
+  {
+   "fn": "0x0900B",
+   "asset": "KYO_e06a",
+   "flag_global": 2216,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x09041",
+   "asset": "KYO_e06b",
+   "flag_global": 2217,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x090E3",
+   "asset": "KYO_e06e",
+   "flag_global": 2220,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x09119",
+   "asset": "KYO_e06f",
+   "flag_global": 2221,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x0914F",
+   "asset": "KYO_e06g",
+   "flag_global": 2222,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x09185",
+   "asset": "KYO_e06h",
+   "flag_global": 2223,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x091BB",
+   "asset": "KYO_e10a",
+   "flag_global": 2224,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x091F1",
+   "asset": "KYO_e10b",
+   "flag_global": 2225,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x09227",
+   "asset": "KYO_e10c",
+   "flag_global": 2226,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0925D",
+   "asset": "KYO_e07a1",
+   "flag_global": 2227,
+   "instr": 20,
+   "callers": 6
+  },
+  {
+   "fn": "0x09294",
+   "asset": "KYO_e07b1",
+   "flag_global": 2228,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x092CB",
+   "asset": "KYO_e07c1",
+   "flag_global": 2229,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x09302",
+   "asset": "KYO_e07d1",
+   "flag_global": 2230,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x09339",
+   "asset": "KYO_e07e1",
+   "flag_global": 2231,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x09370",
+   "asset": "KYO_e07a2",
+   "flag_global": 2232,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x093A7",
+   "asset": "KYO_e07b2",
+   "flag_global": 2233,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x093DE",
+   "asset": "KYO_e07c2",
+   "flag_global": 2234,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x09528",
+   "asset": "KYO_e07d3",
+   "flag_global": 2240,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0955F",
+   "asset": "KYO_e07e3",
+   "flag_global": 2241,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x09596",
+   "asset": "KYO_e20a",
+   "flag_global": 2242,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x095CC",
+   "asset": "KYO_e20b",
+   "flag_global": 2243,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x09602",
+   "asset": "KYO_e20c",
+   "flag_global": 2244,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x09638",
+   "asset": "KYO_h01a",
+   "flag_global": 2245,
+   "instr": 20,
+   "callers": 6
+  },
+  {
+   "fn": "0x0966E",
+   "asset": "KYO_h01b",
+   "flag_global": 2246,
+   "instr": 20,
+   "callers": 5
+  },
+  {
+   "fn": "0x09710",
+   "asset": "KYO_h01e",
+   "flag_global": 2249,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0977C",
+   "asset": "KYO_h01g",
+   "flag_global": 2251,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x097B2",
+   "asset": "KYO_h01h",
+   "flag_global": 2252,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x097E8",
+   "asset": "KYO_h01i",
+   "flag_global": 2253,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x0981E",
+   "asset": "KYO_h01j",
+   "flag_global": 2254,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x09854",
+   "asset": "KYO_h01k",
+   "flag_global": 2255,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0988A",
+   "asset": "KYO_h01l",
+   "flag_global": 2256,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x098C0",
+   "asset": "KYO_h01m",
+   "flag_global": 2257,
+   "instr": 20,
+   "callers": 5
+  },
+  {
+   "fn": "0x098F6",
+   "asset": "KYO_h01n",
+   "flag_global": 2258,
+   "instr": 20,
+   "callers": 5
+  },
+  {
+   "fn": "0x0992C",
+   "asset": "KYO_h01o",
+   "flag_global": 2259,
+   "instr": 20,
+   "callers": 3
+  },
+  {
+   "fn": "0x09962",
+   "asset": "KYO_h01p",
+   "flag_global": 2260,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x09998",
+   "asset": "KYO_h02a",
+   "flag_global": 2261,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x099CE",
+   "asset": "KYO_h02b",
+   "flag_global": 2262,
+   "instr": 20,
+   "callers": 4
+  },
+  {
+   "fn": "0x09A04",
+   "asset": "KYO_h02c",
+   "flag_global": 2263,
+   "instr": 20,
+   "callers": 8
+  },
+  {
+   "fn": "0x09A3A",
+   "asset": "KYO_h02d",
+   "flag_global": 2264,
+   "instr": 20,
+   "callers": 5
+  },
+  {
+   "fn": "0x09A70",
+   "asset": "KYO_h02e",
+   "flag_global": 2265,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x09ADC",
+   "asset": "KYO_h02g",
+   "flag_global": 2267,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x09B12",
+   "asset": "KYO_h02h",
+   "flag_global": 2268,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x09B48",
+   "asset": "KYO_h02i",
+   "flag_global": 2269,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x09B7E",
+   "asset": "KYO_h02r",
+   "flag_global": 2270,
+   "instr": 20,
+   "callers": 4
+  },
+  {
+   "fn": "0x09BB4",
+   "asset": "KYO_h02s",
+   "flag_global": 2271,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x09BEA",
+   "asset": "KYO_h03a",
+   "flag_global": 2272,
+   "instr": 20,
+   "callers": 4
+  },
+  {
+   "fn": "0x09C20",
+   "asset": "KYO_h03b",
+   "flag_global": 2273,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x09C56",
+   "asset": "KYO_h03c",
+   "flag_global": 2274,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x09CF8",
+   "asset": "KYO_h03f",
+   "flag_global": 2277,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x09D2E",
+   "asset": "KYO_h03g",
+   "flag_global": 2278,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x09D64",
+   "asset": "KYO_h03h",
+   "flag_global": 2279,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x09D9A",
+   "asset": "KYO_h03i",
+   "flag_global": 2280,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x09DD0",
+   "asset": "KYO_h03j",
+   "flag_global": 2281,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x09E3C",
+   "asset": "KYO_h03l",
+   "flag_global": 2283,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x09E72",
+   "asset": "KYO_h04a",
+   "flag_global": 2284,
+   "instr": 20,
+   "callers": 4
+  },
+  {
+   "fn": "0x09EA8",
+   "asset": "KYO_h04b",
+   "flag_global": 2285,
+   "instr": 20,
+   "callers": 4
+  },
+  {
+   "fn": "0x09EDE",
+   "asset": "KYO_h04c",
+   "flag_global": 2286,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x09F14",
+   "asset": "KYO_h04d",
+   "flag_global": 2287,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x09F4A",
+   "asset": "KYO_h04e",
+   "flag_global": 2288,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x09F80",
+   "asset": "KYO_h04f",
+   "flag_global": 2289,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x09FB6",
+   "asset": "KYO_h04g",
+   "flag_global": 2290,
+   "instr": 20,
+   "callers": 4
+  },
+  {
+   "fn": "0x09FEC",
+   "asset": "KYO_h04h",
+   "flag_global": 2291,
+   "instr": 20,
+   "callers": 3
+  },
+  {
+   "fn": "0x0A022",
+   "asset": "KYO_h04i",
+   "flag_global": 2292,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0A166",
+   "asset": "KYO_h04o",
+   "flag_global": 2298,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x0A19C",
+   "asset": "KYO_h04p",
+   "flag_global": 2299,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x0A1D2",
+   "asset": "KYO_h04q",
+   "flag_global": 2300,
+   "instr": 20,
+   "callers": 3
+  },
+  {
+   "fn": "0x0A208",
+   "asset": "KYO_h05a",
+   "flag_global": 2301,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x0A23E",
+   "asset": "KYO_h05b",
+   "flag_global": 2302,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0A2E0",
+   "asset": "KYO_h05e",
+   "flag_global": 2305,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0A34C",
+   "asset": "KYO_h05g",
+   "flag_global": 2307,
+   "instr": 20,
+   "callers": 3
+  },
+  {
+   "fn": "0x0A382",
+   "asset": "KYO_h05h",
+   "flag_global": 2308,
+   "instr": 20,
+   "callers": 3
+  },
+  {
+   "fn": "0x0A3B8",
+   "asset": "KYO_h05i",
+   "flag_global": 2309,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0A3EE",
+   "asset": "KYO_h05j",
+   "flag_global": 2310,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0A424",
+   "asset": "KYO_h05k",
+   "flag_global": 2311,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x0A45A",
+   "asset": "KYO_h05l",
+   "flag_global": 2312,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0A4C6",
+   "asset": "KYO_h05r",
+   "flag_global": 2314,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0A4FC",
+   "asset": "KYO_h05s",
+   "flag_global": 2315,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0A59E",
+   "asset": "KYO_h05v",
+   "flag_global": 2318,
+   "instr": 20,
+   "callers": 4
+  },
+  {
+   "fn": "0x0A5D4",
+   "asset": "KYO_h05w",
+   "flag_global": 2319,
+   "instr": 20,
+   "callers": 4
+  },
+  {
+   "fn": "0x0A60A",
+   "asset": "TSUKASA_e01a",
+   "flag_global": 2320,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0A644",
+   "asset": "TSUKASA_e01b",
+   "flag_global": 2321,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0A67E",
+   "asset": "TSUKASA_e01c",
+   "flag_global": 2322,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0A6B8",
+   "asset": "TSUKASA_e01d",
+   "flag_global": 2323,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0A6F2",
+   "asset": "TSUKASA_e02a",
+   "flag_global": 2324,
+   "instr": 20,
+   "callers": 5
+  },
+  {
+   "fn": "0x0A72C",
+   "asset": "TSUKASA_e02b",
+   "flag_global": 2325,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x0A766",
+   "asset": "TSUKASA_e02c",
+   "flag_global": 2326,
+   "instr": 20,
+   "callers": 4
+  },
+  {
+   "fn": "0x0A7A0",
+   "asset": "TSUKASA_e02d",
+   "flag_global": 2327,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x0A7DA",
+   "asset": "TSUKASA_e03a",
+   "flag_global": 2328,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x0A814",
+   "asset": "TSUKASA_e03b",
+   "flag_global": 2329,
+   "instr": 20,
+   "callers": 4
+  },
+  {
+   "fn": "0x0A84E",
+   "asset": "TSUKASA_e04a",
+   "flag_global": 2330,
+   "instr": 20,
+   "callers": 6
+  },
+  {
+   "fn": "0x0A888",
+   "asset": "TSUKASA_e04b",
+   "flag_global": 2331,
+   "instr": 20,
+   "callers": 4
+  },
+  {
+   "fn": "0x0A8C2",
+   "asset": "TSUKASA_e04c",
+   "flag_global": 2332,
+   "instr": 20,
+   "callers": 3
+  },
+  {
+   "fn": "0x0A8FC",
+   "asset": "TSUKASA_e04d",
+   "flag_global": 2333,
+   "instr": 20,
+   "callers": 3
+  },
+  {
+   "fn": "0x0A936",
+   "asset": "TSUKASA_e04e",
+   "flag_global": 2334,
+   "instr": 20,
+   "callers": 4
+  },
+  {
+   "fn": "0x0A970",
+   "asset": "TSUKASA_e04f",
+   "flag_global": 2335,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0A9AA",
+   "asset": "TSUKASA_e04g",
+   "flag_global": 2336,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x0AA58",
+   "asset": "TSUKASA_e04j",
+   "flag_global": 2339,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0AA92",
+   "asset": "TSUKASA_e05a",
+   "flag_global": 2340,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x0AACC",
+   "asset": "TSUKASA_e05b",
+   "flag_global": 2341,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0AB06",
+   "asset": "TSUKASA_e05c",
+   "flag_global": 2342,
+   "instr": 20,
+   "callers": 3
+  },
+  {
+   "fn": "0x0AB40",
+   "asset": "TSUKASA_e05d",
+   "flag_global": 2343,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x0AB7A",
+   "asset": "TSUKASA_e05e",
+   "flag_global": 2344,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x0ABB4",
+   "asset": "TSUKASA_e05f",
+   "flag_global": 2345,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x0ABEE",
+   "asset": "TSUKASA_e05g",
+   "flag_global": 2346,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x0AC28",
+   "asset": "TSUKASA_e05h",
+   "flag_global": 2347,
+   "instr": 20,
+   "callers": 5
+  },
+  {
+   "fn": "0x0AC62",
+   "asset": "TSUKASA_e05i",
+   "flag_global": 2348,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x0AC9C",
+   "asset": "TSUKASA_e05j",
+   "flag_global": 2349,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x0ACD6",
+   "asset": "TSUKASA_e06a",
+   "flag_global": 2350,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0AD10",
+   "asset": "TSUKASA_e06b",
+   "flag_global": 2351,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x0AD4A",
+   "asset": "TSUKASA_e06c",
+   "flag_global": 2352,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0AD84",
+   "asset": "TSUKASA_e07a",
+   "flag_global": 2353,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0ADBE",
+   "asset": "TSUKASA_e07b",
+   "flag_global": 2354,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0ADF8",
+   "asset": "TSUKASA_e07c",
+   "flag_global": 2355,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x0AE32",
+   "asset": "TSUKASA_e07d",
+   "flag_global": 2356,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0AE6C",
+   "asset": "TSUKASA_e07e",
+   "flag_global": 2357,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0AEA6",
+   "asset": "TSUKASA_e08a",
+   "flag_global": 2358,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x0AEE0",
+   "asset": "TSUKASA_e08b",
+   "flag_global": 2359,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x0AF1A",
+   "asset": "TSUKASA_e08c",
+   "flag_global": 2360,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0AF54",
+   "asset": "TSUKASA_e08d",
+   "flag_global": 2361,
+   "instr": 20,
+   "callers": 3
+  },
+  {
+   "fn": "0x0AF8E",
+   "asset": "TSUKASA_e20a",
+   "flag_global": 2362,
+   "instr": 20,
+   "callers": 6
+  },
+  {
+   "fn": "0x0AFC8",
+   "asset": "TSUKASA_e20b",
+   "flag_global": 2363,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x0B002",
+   "asset": "TSUKASA_e20c",
+   "flag_global": 2364,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x0B03C",
+   "asset": "TSUKASA_e20d",
+   "flag_global": 2365,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x0B076",
+   "asset": "TSUKASA_h01a",
+   "flag_global": 2366,
+   "instr": 20,
+   "callers": 11
+  },
+  {
+   "fn": "0x0B0B0",
+   "asset": "TSUKASA_h01b",
+   "flag_global": 2367,
+   "instr": 20,
+   "callers": 9
+  },
+  {
+   "fn": "0x0B0EA",
+   "asset": "TSUKASA_h01c",
+   "flag_global": 2368,
+   "instr": 20,
+   "callers": 6
+  },
+  {
+   "fn": "0x0B124",
+   "asset": "TSUKASA_h01d",
+   "flag_global": 2369,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x0B15E",
+   "asset": "TSUKASA_h01e",
+   "flag_global": 2370,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x0B198",
+   "asset": "TSUKASA_h01f",
+   "flag_global": 2371,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0B1D2",
+   "asset": "TSUKASA_h01g",
+   "flag_global": 2372,
+   "instr": 20,
+   "callers": 3
+  },
+  {
+   "fn": "0x0B20C",
+   "asset": "TSUKASA_h01h",
+   "flag_global": 2373,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x0B246",
+   "asset": "TSUKASA_h01i",
+   "flag_global": 2374,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x0B280",
+   "asset": "TSUKASA_h01j",
+   "flag_global": 2375,
+   "instr": 20,
+   "callers": 4
+  },
+  {
+   "fn": "0x0B2BA",
+   "asset": "TSUKASA_h01k",
+   "flag_global": 2376,
+   "instr": 20,
+   "callers": 8
+  },
+  {
+   "fn": "0x0B2F4",
+   "asset": "TSUKASA_h01l",
+   "flag_global": 2377,
+   "instr": 20,
+   "callers": 5
+  },
+  {
+   "fn": "0x0B32E",
+   "asset": "TSUKASA_h01r",
+   "flag_global": 2378,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0B368",
+   "asset": "TSUKASA_h01s",
+   "flag_global": 2379,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0B48A",
+   "asset": "TSUKASA_h01x",
+   "flag_global": 2384,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0B4FE",
+   "asset": "TSUKASA_h02a",
+   "flag_global": 2386,
+   "instr": 20,
+   "callers": 5
+  },
+  {
+   "fn": "0x0B538",
+   "asset": "TSUKASA_h02b",
+   "flag_global": 2387,
+   "instr": 20,
+   "callers": 3
+  },
+  {
+   "fn": "0x0B572",
+   "asset": "TSUKASA_h02c",
+   "flag_global": 2388,
+   "instr": 20,
+   "callers": 4
+  },
+  {
+   "fn": "0x0B5AC",
+   "asset": "TSUKASA_h02d",
+   "flag_global": 2389,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x0B5E6",
+   "asset": "TSUKASA_h02e",
+   "flag_global": 2390,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0B620",
+   "asset": "TSUKASA_h02f",
+   "flag_global": 2391,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x0B65A",
+   "asset": "TSUKASA_h02g",
+   "flag_global": 2392,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x0B694",
+   "asset": "TSUKASA_h02h",
+   "flag_global": 2393,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0B708",
+   "asset": "TSUKASA_h03a",
+   "flag_global": 2395,
+   "instr": 20,
+   "callers": 3
+  },
+  {
+   "fn": "0x0B742",
+   "asset": "TSUKASA_h03b",
+   "flag_global": 2396,
+   "instr": 20,
+   "callers": 4
+  },
+  {
+   "fn": "0x0B77C",
+   "asset": "TSUKASA_h03c",
+   "flag_global": 2397,
+   "instr": 20,
+   "callers": 4
+  },
+  {
+   "fn": "0x0B7B6",
+   "asset": "TSUKASA_h03d",
+   "flag_global": 2398,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0B7F0",
+   "asset": "TSUKASA_h03e",
+   "flag_global": 2399,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0B82A",
+   "asset": "TSUKASA_h03f",
+   "flag_global": 2400,
+   "instr": 20,
+   "callers": 4
+  },
+  {
+   "fn": "0x0B864",
+   "asset": "TSUKASA_h03g",
+   "flag_global": 2401,
+   "instr": 20,
+   "callers": 3
+  },
+  {
+   "fn": "0x0B8D8",
+   "asset": "TSUKASA_h03i",
+   "flag_global": 2403,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0B94C",
+   "asset": "TSUKASA_h03k",
+   "flag_global": 2405,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x0B986",
+   "asset": "TSUKASA_h03l",
+   "flag_global": 2406,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0B9C0",
+   "asset": "TSUKASA_h03m",
+   "flag_global": 2407,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x0B9FA",
+   "asset": "TSUKASA_h04a",
+   "flag_global": 2408,
+   "instr": 20,
+   "callers": 4
+  },
+  {
+   "fn": "0x0BA34",
+   "asset": "TSUKASA_h04b",
+   "flag_global": 2409,
+   "instr": 20,
+   "callers": 4
+  },
+  {
+   "fn": "0x0BAE2",
+   "asset": "TSUKASA_h04e",
+   "flag_global": 2412,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0BB1C",
+   "asset": "TSUKASA_h04f",
+   "flag_global": 2413,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0BB56",
+   "asset": "TSUKASA_h04g",
+   "flag_global": 2414,
+   "instr": 20,
+   "callers": 5
+  },
+  {
+   "fn": "0x0BB90",
+   "asset": "TSUKASA_h04h",
+   "flag_global": 2415,
+   "instr": 20,
+   "callers": 5
+  },
+  {
+   "fn": "0x0BBCA",
+   "asset": "TSUKASA_h04i",
+   "flag_global": 2416,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0BC04",
+   "asset": "TSUKASA_h04j",
+   "flag_global": 2417,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0BC3E",
+   "asset": "TSUKASA_h04k",
+   "flag_global": 2418,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0BC78",
+   "asset": "TSUKASA_h04l",
+   "flag_global": 2419,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0BCB2",
+   "asset": "TSUKASA_h04m",
+   "flag_global": 2420,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0BCEC",
+   "asset": "ETC_e01a",
+   "flag_global": 2421,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x0BDC0",
+   "asset": "ETC_e01e",
+   "flag_global": 2425,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0BE2A",
+   "asset": "ETC_e01g",
+   "flag_global": 2427,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0BE5F",
+   "asset": "ETC_e01h",
+   "flag_global": 2428,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x0BE94",
+   "asset": "ETC_e01i",
+   "flag_global": 2429,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0BEC9",
+   "asset": "ETC_e01j",
+   "flag_global": 2430,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0BEFE",
+   "asset": "ETC_e01k",
+   "flag_global": 2431,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x0BF33",
+   "asset": "ETC_e01l",
+   "flag_global": 2432,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x0BF68",
+   "asset": "ETC_e01m",
+   "flag_global": 2433,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0BF9D",
+   "asset": "ETC_e01n",
+   "flag_global": 2434,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x0BFD2",
+   "asset": "ETC_e01o",
+   "flag_global": 2435,
+   "instr": 20,
+   "callers": 3
+  },
+  {
+   "fn": "0x0C007",
+   "asset": "ETC_e01p",
+   "flag_global": 2436,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0C03C",
+   "asset": "ETC_e01q",
+   "flag_global": 2437,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0C071",
+   "asset": "ETC_e02a",
+   "flag_global": 2438,
+   "instr": 20,
+   "callers": 4
+  },
+  {
+   "fn": "0x0C0A6",
+   "asset": "ETC_e02b",
+   "flag_global": 2439,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0C0DB",
+   "asset": "ETC_e03a",
+   "flag_global": 2440,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x0C17C",
+   "asset": "ETC_e04a2",
+   "flag_global": 2443,
+   "instr": 20,
+   "callers": 7
+  },
+  {
+   "fn": "0x0C1B2",
+   "asset": "ETC_e04b2",
+   "flag_global": 2444,
+   "instr": 20,
+   "callers": 7
+  },
+  {
+   "fn": "0x0C21D",
+   "asset": "ETC_e05b",
+   "flag_global": 2446,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x0C287",
+   "asset": "ETC_e10a",
+   "flag_global": 2448,
+   "instr": 20,
+   "callers": 23
+  },
+  {
+   "fn": "0x0C2BC",
+   "asset": "ETC_e10b",
+   "flag_global": 2449,
+   "instr": 20,
+   "callers": 17
+  },
+  {
+   "fn": "0x0C2F1",
+   "asset": "ETC_e10c",
+   "flag_global": 2450,
+   "instr": 20,
+   "callers": 7
+  },
+  {
+   "fn": "0x0C326",
+   "asset": "ETC_e10d",
+   "flag_global": 2451,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x0C35B",
+   "asset": "ETC_e11a",
+   "flag_global": 2452,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0C390",
+   "asset": "ETC_e11b",
+   "flag_global": 2453,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0C3C5",
+   "asset": "ETC_e11c",
+   "flag_global": 2454,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0C499",
+   "asset": "ETC_e11g",
+   "flag_global": 2458,
+   "instr": 20,
+   "callers": 23
+  },
+  {
+   "fn": "0x0C4CE",
+   "asset": "ETC_e11h",
+   "flag_global": 2459,
+   "instr": 20,
+   "callers": 13
+  },
+  {
+   "fn": "0x0C503",
+   "asset": "ETC_e11i",
+   "flag_global": 2460,
+   "instr": 20,
+   "callers": 11
+  },
+  {
+   "fn": "0x0C538",
+   "asset": "ETC_e11j",
+   "flag_global": 2461,
+   "instr": 20,
+   "callers": 18
+  },
+  {
+   "fn": "0x0C56D",
+   "asset": "ETC_e11k",
+   "flag_global": 2462,
+   "instr": 20,
+   "callers": 4
+  },
+  {
+   "fn": "0x0C7B4",
+   "asset": "ETC_e15a",
+   "flag_global": 2473,
+   "instr": 20,
+   "callers": 4
+  },
+  {
+   "fn": "0x0C7E9",
+   "asset": "ETC_e15b",
+   "flag_global": 2474,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x0C81E",
+   "asset": "ETC_e15d",
+   "flag_global": 2476,
+   "instr": 20,
+   "callers": 7
+  },
+  {
+   "fn": "0x0C853",
+   "asset": "ETC_e15e",
+   "flag_global": 2477,
+   "instr": 20,
+   "callers": 4
+  },
+  {
+   "fn": "0x0C888",
+   "asset": "ETC_e15f",
+   "flag_global": 2478,
+   "instr": 20,
+   "callers": 4
+  },
+  {
+   "fn": "0x0C8BD",
+   "asset": "ETC_e16a",
+   "flag_global": 2479,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0C8F2",
+   "asset": "ETC_e16b",
+   "flag_global": 2480,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0C927",
+   "asset": "ETC_e16c",
+   "flag_global": 2481,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x0C95C",
+   "asset": "ETC_e16d",
+   "flag_global": 2482,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0C9C6",
+   "asset": "ETC_e16f",
+   "flag_global": 2484,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0C9FB",
+   "asset": "ETC_e16g",
+   "flag_global": 2475,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0CA30",
+   "asset": "ETC_e17a",
+   "flag_global": 2485,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0CA65",
+   "asset": "ETC_e17b",
+   "flag_global": 2486,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x0CA9A",
+   "asset": "ETC_e17c",
+   "flag_global": 2487,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x0CB6E",
+   "asset": "ETC_e17g",
+   "flag_global": 2491,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0CBA3",
+   "asset": "ETC_e17h",
+   "flag_global": 2492,
+   "instr": 20,
+   "callers": 3
+  },
+  {
+   "fn": "0x0CBD8",
+   "asset": "ETC_e17i",
+   "flag_global": 2493,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x0CC0D",
+   "asset": "ETC_e17j",
+   "flag_global": 2494,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0CD4B",
+   "asset": "ETC_e17p",
+   "flag_global": 2500,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0CD80",
+   "asset": "ETC_e17q",
+   "flag_global": 2501,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0CDB5",
+   "asset": "ETC_e17r",
+   "flag_global": 2502,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0CDEA",
+   "asset": "ETC_e20a",
+   "flag_global": 2503,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x0CE1F",
+   "asset": "ETC_e20b",
+   "flag_global": 2504,
+   "instr": 20,
+   "callers": 3
+  },
+  {
+   "fn": "0x0CE54",
+   "asset": "ETC_e20c",
+   "flag_global": 2505,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x0CEBE",
+   "asset": "ETC_e20e",
+   "flag_global": 2507,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0CEF3",
+   "asset": "ETC_e20f",
+   "flag_global": 2508,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0CF28",
+   "asset": "ETC_e21a",
+   "flag_global": 2509,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0CF5D",
+   "asset": "ETC_e21b",
+   "flag_global": 2510,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0CF92",
+   "asset": "ETC_e21c",
+   "flag_global": 2511,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0CFC7",
+   "asset": "ETC_e22a",
+   "flag_global": 2512,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0CFFC",
+   "asset": "ETC_e22b",
+   "flag_global": 2513,
+   "instr": 20,
+   "callers": 8
+  },
+  {
+   "fn": "0x0D031",
+   "asset": "ETC_e22c",
+   "flag_global": 2514,
+   "instr": 20,
+   "callers": 7
+  },
+  {
+   "fn": "0x0D066",
+   "asset": "ETC_e22d",
+   "flag_global": 2515,
+   "instr": 20,
+   "callers": 8
+  },
+  {
+   "fn": "0x0D09B",
+   "asset": "ETC_e22e",
+   "flag_global": 2516,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x0D0D0",
+   "asset": "ETC_e22f",
+   "flag_global": 2517,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x0D105",
+   "asset": "ETC_e22g",
+   "flag_global": 2518,
+   "instr": 20,
+   "callers": 7
+  },
+  {
+   "fn": "0x0D13A",
+   "asset": "ETC_e22h",
+   "flag_global": 2519,
+   "instr": 20,
+   "callers": 7
+  },
+  {
+   "fn": "0x0D16F",
+   "asset": "ETC_e22i",
+   "flag_global": 2520,
+   "instr": 20,
+   "callers": 7
+  },
+  {
+   "fn": "0x0D1A4",
+   "asset": "ETC_e22j",
+   "flag_global": 2521,
+   "instr": 20,
+   "callers": 6
+  },
+  {
+   "fn": "0x0D1D9",
+   "asset": "ETC_e22k",
+   "flag_global": 2522,
+   "instr": 20,
+   "callers": 3
+  },
+  {
+   "fn": "0x0D20E",
+   "asset": "ETC_e24a",
+   "flag_global": 2523,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x0D243",
+   "asset": "ETC_e24b",
+   "flag_global": 2524,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x0D278",
+   "asset": "ETC_e30a",
+   "flag_global": 2525,
+   "instr": 20,
+   "callers": 5
+  },
+  {
+   "fn": "0x0D2E2",
+   "asset": "ETC_e30c",
+   "flag_global": 2527,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0D317",
+   "asset": "ETC_e31a",
+   "flag_global": 2528,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0D34C",
+   "asset": "ETC_e31b",
+   "flag_global": 2529,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0D381",
+   "asset": "ETC_e32a",
+   "flag_global": 2530,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0D3B6",
+   "asset": "ETC_e32b",
+   "flag_global": 2531,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0D3EB",
+   "asset": "ETC_e32c",
+   "flag_global": 2532,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0D420",
+   "asset": "ETC_e32d",
+   "flag_global": 2533,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0D455",
+   "asset": "ETC_e32e",
+   "flag_global": 2534,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0D48A",
+   "asset": "ETC_e33a",
+   "flag_global": 2535,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0D4BF",
+   "asset": "ETC_e33b",
+   "flag_global": 2536,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0D4F4",
+   "asset": "ETC_e40a",
+   "flag_global": 2537,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0D529",
+   "asset": "ETC_e50a",
+   "flag_global": 2538,
+   "instr": 20,
+   "callers": 11
+  },
+  {
+   "fn": "0x0D55E",
+   "asset": "ETC_e51a",
+   "flag_global": 2539,
+   "instr": 20,
+   "callers": 3
+  },
+  {
+   "fn": "0x0D593",
+   "asset": "ETC_e51b",
+   "flag_global": 2540,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0D5C8",
+   "asset": "ETC_e51c",
+   "flag_global": 2541,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0D5FD",
+   "asset": "ETC_e52a",
+   "flag_global": 2542,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0D632",
+   "asset": "ETC_e52b",
+   "flag_global": 2543,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0D667",
+   "asset": "ETC_e53a",
+   "flag_global": 2544,
+   "instr": 20,
+   "callers": 8
+  },
+  {
+   "fn": "0x0D69C",
+   "asset": "ETC_e53b",
+   "flag_global": 2545,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0D6D1",
+   "asset": "ETC_e53c",
+   "flag_global": 2546,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0D706",
+   "asset": "ETC_e54a",
+   "flag_global": 2547,
+   "instr": 20,
+   "callers": 4
+  },
+  {
+   "fn": "0x0D73B",
+   "asset": "ETC_e54b",
+   "flag_global": 2548,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0D770",
+   "asset": "ETC_e55a",
+   "flag_global": 2549,
+   "instr": 20,
+   "callers": 6
+  },
+  {
+   "fn": "0x0D7A5",
+   "asset": "ETC_e55b",
+   "flag_global": 2550,
+   "instr": 20,
+   "callers": 4
+  },
+  {
+   "fn": "0x0D80F",
+   "asset": "ETC_e57a",
+   "flag_global": 2552,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0D8AE",
+   "asset": "ETC_e60a",
+   "flag_global": 2555,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x0D918",
+   "asset": "ETC_e62a",
+   "flag_global": 2557,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0D982",
+   "asset": "ETC_e64a",
+   "flag_global": 2559,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0DA8B",
+   "asset": "ETC_e67a",
+   "flag_global": 2564,
+   "instr": 20,
+   "callers": 10
+  },
+  {
+   "fn": "0x0DAC0",
+   "asset": "ETC_e68a",
+   "flag_global": 2565,
+   "instr": 20,
+   "callers": 1
+  },
+  {
+   "fn": "0x0DAF5",
+   "asset": "ETC_e69a",
+   "flag_global": 2566,
+   "instr": 20,
+   "callers": 2
+  },
+  {
+   "fn": "0x0DB94",
+   "asset": "ETC_e71a",
+   "flag_global": 2569,
+   "instr": 20,
+   "callers": 6
+  }
+ ]
+}

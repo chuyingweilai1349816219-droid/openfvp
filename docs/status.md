@@ -1,4 +1,4 @@
-# 项目现状与差距总表（第 142 轮收尾）
+# 项目现状与差距总表（第 143 轮收尾）
 
 > 本项目由 **6amm** 辅助 DeepSeek 完成，其中所有代码由 DeepSeek 生成。
 > 赞助：<https://afdian.com/a/6ammm>
@@ -83,6 +83,11 @@
 | 章末选线 | 12 章后按 `global[867..870]`（加奈/澪/鏡/つかさ 路线值）**最小值**选线；真紅只由 `global[106]==101` 进入，三条指向它的 `jmp` 不可达 | 脚本 `0x7DF26..0x7DF80`；名字证据 `0x645B2`/`0x645DA`/`0x64600`/`0x64626` |
 | 脚本主入口 | `global[106]` 全脚本唯一写入函数是 **`0x22F48`**（即脚本主入口，属那 1,186 个「既不被 call 也不被压栈」） | 脚本 `0x23326` / `0x23341..0x23342` |
 | 用途结论落点 | 结论写 `ref/script-purposes.json`，用 `scripts/apply-script-purposes.py` 合并进索引；当前 **22/2,249 个函数 = 76.6% 指令** | 两文件 + `tests/verify_script_chapters.py` 门禁 |
+| 说话者名族 | 11 个名前函数各写 `global[222]=<角色 id>`（真紅1/加奈2/澪3/鏡4/つかさ5/蓮7/白8/鈴9/あゆむ10/時雨11/悠馬99）；名字变体由实参选（-1→`？？？`、1→`少女`/`不審者` 之类、其它→默认名） | `ref/script-speakers.json`；`0x00004`…`0x00D82`、`0x01374` |
+| 说话者配色 | `0x01476(char_id)` 按角色 id 逐值分支，**29 条 `TextColor`**（`syscall 112`，argc=4） | `0x01479..`；`ref/script-functions.json` 的 `0x01476` 记录 |
+| 背景装载族 | **57 个**装载器体内有地名 + `BGxxx_NNN`，全部写 `global[62]`（当前背景）且 `call 0x3AAEF`；`0x328E5` 不满足结构，单列例外 ⇒ 这张表就是场景清单 | `ref/script-scenes.json`；例 `0x0E9AA`=食堂/BG002_000、`0x13677`=空/BG062_000 |
+| 立绘差分包装族 | **732 个**函数的指令形状与模板 `0x01A1E` 逐 token 相同，体内恰一个素材名，开头各写一个自己的 flag 全局（`g1669..g2569` 全族无重复） | `ref/script-asset-wrappers.json`；前缀 MIO150/KANA148/SHINKU131/KYO108/ETC106/TSUKASA89 |
+| 覆盖口径（第 143 轮） | 用途落点 **823 / 2,249 = 36.6%**（A 人工 21 / G 机检 801 / ? 1），指令 **79.2%**；G = 「同一形状模板 + 体内字符串」机检，可回字节码核对 | `ref/script-purposes-generated.json` + `scripts/apply-script-purposes.py --check` |
 
 ### 主动降级（缺最后一环，不猜、不改坏）
 

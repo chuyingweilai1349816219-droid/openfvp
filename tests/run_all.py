@@ -633,6 +633,14 @@ def build_steps(args):
                       note='chapter bodies + dispatcher switch 1..12/100/101..105 '
                            '+ route select by min(global[867..870])'))
 
+    # 6.476 脚本运行库三族（第 143 轮：732 立绘差分包装 + 57 背景装载 + 11 说话者；
+    #       缺 HCB 时自己 SKIP，只校验冻结 JSON）
+    vsl = os.path.join(HERE, 'verify_script_library.py')
+    steps.append(Step('verify_script_library.py', [PY, '-X', 'utf8', vsl], 900,
+                      skip_reason=None,
+                      note='732 asset wrappers share one shape (own flag global), 57 '
+                           'background loaders write global[62], 11 speaker name plates'))
+
     # 6.48 标题画面场景的脚本侧事实（素材/槽位/菜单项图元号；缺 HCB 时自己 SKIP）
     vts = os.path.join(HERE, 'verify_title_scene.py')
     steps.append(Step('verify_title_scene.py', [PY, '-X', 'utf8', vts], 900,

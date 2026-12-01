@@ -24,6 +24,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 FUNCS = os.path.join(ROOT, 'ref', 'script-functions.json')
 PURP = os.path.join(ROOT, 'ref', 'script-purposes.json')
+GEN = os.path.join(ROOT, 'ref', 'script-purposes-generated.json')
 
 
 def main():
@@ -32,7 +33,14 @@ def main():
     a = ap.parse_args()
     funcs = json.load(io.open(FUNCS, encoding='utf-8'))
     purp = json.load(io.open(PURP, encoding='utf-8'))
-    table = purp['purposes']
+    table = dict(purp['purposes'])
+    # 机检生成的用途（confidence=G）作为底座，人工结论覆盖它
+    gen_n = 0
+    if os.path.isfile(GEN):
+        g = json.load(io.open(GEN, encoding='utf-8'))['purposes']
+        gen_n = len(g)
+        for k, v in g.items():
+            table.setdefault(k, v)
 
     known = {r['fn'] for r in funcs['functions']}
     unknown = sorted(set(table) - known)
@@ -59,7 +67,13 @@ def main():
 
     total = funcs['todo']
     total_instr = sum(r['instr'] for r in funcs['functions'])
-    print('functions: %d filled / %d (%.1f%%)' % (filled, total, 100.0 * filled / total))
+    gcount = sum(1 for r in funcs['functions'] if r.get('purpose_confidence') == 'G')
+    print('generated (G) entries available: %d' % gen_n)
+    print('functions: %d filled / %d (%.1f%%)  [A/hand %d, G/machine %d, ? %d]'
+          % (filled, total, 100.0 * filled / total,
+             sum(1 for r in funcs['functions'] if r.get('purpose_confidence') == 'A'),
+             gcount,
+             sum(1 for r in funcs['functions'] if r.get('purpose_confidence') == '?')))
     print('instructions: %d / %d (%.1f%%)' % (instr, total_instr, 100.0 * instr / total_instr))
     todo = [r for r in funcs['functions'] if not r['purpose']]
     todo.sort(key=lambda r: (-r['instr'], r['fn']))
