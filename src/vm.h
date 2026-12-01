@@ -824,6 +824,11 @@ float fvp_snd_gain_calc(int slot_vol, int master_vol, int type_vol,
 int fvp_snd_bridge_set_master(FvpSndBridge *b, int vol);
 /* 当前主音量（未配置时按 100 算）。 */
 int fvp_snd_bridge_master(const FvpSndBridge *b);
+/* 按混音组读写音量（type = AudioType/SoundType 的 0..9，越界夹紧 0..100）。
+ * 与脚本命令 AudioVol/SoundVol 落在同一组 type_vol[] 上，所以外壳面板与脚本
+ * 设的是同一个值。返回夹紧后的值；桥或类型越界时返回 -1。 */
+int fvp_snd_bridge_set_type_vol(FvpSndBridge *b, int type, int vol);
+int fvp_snd_bridge_type_vol(const FvpSndBridge *b, int type);
 /* BGM 交叉淡入淡出时长（ms，0 = 硬切） */
 void fvp_vm_snd_set_bgm_xfade(FvpVM *vm, int ms);
 int fvp_vm_snd_add_archive(FvpVM *vm, const char *path);

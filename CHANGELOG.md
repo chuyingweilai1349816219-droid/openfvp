@@ -4,6 +4,58 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-01（二百五十三续）：声音桥加了按混音组读写音量的接口（10 项新单测）
+
+要求 B.3 的第二步：让外壳能像脚本一样按组调音量。
+
+### 1. 关键发现：`type_vol[]` 早就存在
+
+`FvpSndBridge`（`src/vm.h:230`）里本来就有：
+
+```c
+int type_vol[FVP_SND_TYPES];        /* 0..100 per mixing group */
+int type_configured[FVP_SND_TYPES];
+```
+
+而脚本命令 `AudioVol`/`SoundVol`（`src/syscall.c:1624`）**已经在直接写**
+`b->type_vol[arg0]`。所以缺的不是数据模型，而是**外壳侧的读写接口**。
+
+### 2. 新增接口（照 `set_master` 的写法）
+
+`src/vm.h` / `src/syscall.c`：
+
+```c
+int fvp_snd_bridge_set_type_vol(FvpSndBridge *b, int type, int vol);
+int fvp_snd_bridge_type_vol(const FvpSndBridge *b, int type);
+```
+
+- `type` 取 `AudioType/SoundType` 的 0..9，越界返回 −1；
+- `vol` 夹紧到 0..100，写 `type_vol[type]` + `type_configured[type]`，再
+  `fvp_snd_refresh_gains()` 把新增益推到正在播放的通道 —— **与 `set_master` 完全同一套流程**；
+- 因为落在**同一个数组**上，外壳面板与脚本设的是同一个值（不会互相覆盖）。
+
+### 3. 单测（`tests/test_snd_gain.c`，A 类）
+
+新增 10 项断言，覆盖：默认 100、设 40 读回 40、上限 150→100、下限 −7→0、
+越界类型 10→−1、NULL 桥→−1、负数类型→−1、**改 type 0 不影响 type 1**。
+
+```
+test_snd_gain: 61 passed, 0 failed        （原 51 → 61）
+```
+
+### 4. 门禁
+
+| 项 | 结果 |
+|---|---|
+| `make check` | 全绿（`test_snd_gain` 61/0） |
+| `verify_gfx` | 289 px / PSNR 49.95 / SSIM 0.99971（未动） |
+| `check-docs` | 0 missing |
+
+### 5. 下一轮
+
+把这四个值接到 OPTION 面板的显示与 `--menu-adjust` 的逐项调整上，
+再用「改值 → 读回 → 断言」的自动门禁验收 —— 那样「设置项」这条就真正落地。
+
 ## [未发布] — 2026-12-01（二百五十二续）：主音量链路已验证完整（且已有门禁覆盖，不重复造）
 
 要求 B.3（设置项）的第一步：先确认「主音量」到底通不通。

@@ -133,6 +133,34 @@ int main(void)
                   "NULL bridge returns -1");
             CHECK(fvp_snd_bridge_master(NULL) == 100,
                   "NULL bridge reports the default");
+            /* 按混音组（AudioType/SoundType 0..9）：与脚本 AudioVol/SoundVol
+             * 落在同一个 type_vol[] 上，所以面板与脚本设的是同一个值。 */
+            CHECK(fvp_snd_bridge_type_vol(vm.snd_bridge, 0) == 100,
+                  "default type 0 volume is 100 (got %d)",
+                  fvp_snd_bridge_type_vol(vm.snd_bridge, 0));
+            CHECK(fvp_snd_bridge_set_type_vol(vm.snd_bridge, 0, 40) == 40,
+                  "set type 0 to 40");
+            CHECK(fvp_snd_bridge_type_vol(vm.snd_bridge, 0) == 40,
+                  "read back type 0 40 (got %d)",
+                  fvp_snd_bridge_type_vol(vm.snd_bridge, 0));
+            CHECK(fvp_snd_bridge_set_type_vol(vm.snd_bridge, 3, 150) == 100,
+                  "type clamp high (got %d)",
+                  fvp_snd_bridge_set_type_vol(vm.snd_bridge, 3, 150));
+            CHECK(fvp_snd_bridge_set_type_vol(vm.snd_bridge, 3, -7) == 0,
+                  "type clamp low (got %d)",
+                  fvp_snd_bridge_set_type_vol(vm.snd_bridge, 3, -7));
+            CHECK(fvp_snd_bridge_set_type_vol(vm.snd_bridge, 10, 50) == -1,
+                  "type out of range returns -1");
+            CHECK(fvp_snd_bridge_set_type_vol(NULL, 0, 50) == -1,
+                  "NULL bridge in set_type_vol returns -1");
+            CHECK(fvp_snd_bridge_type_vol(NULL, 0) == -1,
+                  "NULL bridge in type_vol returns -1");
+            CHECK(fvp_snd_bridge_type_vol(vm.snd_bridge, -1) == -1,
+                  "negative type in type_vol returns -1");
+            /* 独立：改 type 0 不影响 type 1 */
+            CHECK(fvp_snd_bridge_type_vol(vm.snd_bridge, 1) == 100,
+                  "type 1 untouched (got %d)",
+                  fvp_snd_bridge_type_vol(vm.snd_bridge, 1));
             fvp_vm_attach_snd(&vm, NULL);
             CHECK(vm.snd_bridge == NULL, "bridge detached");
             snd_destroy(snd);

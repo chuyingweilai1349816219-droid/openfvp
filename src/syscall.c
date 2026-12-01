@@ -1669,6 +1669,28 @@ int fvp_snd_bridge_master(const FvpSndBridge *b)
     return fvp_snd_master_effective(b);
 }
 
+/* 按混音组读写音量：与 AudioVol/SoundVol（case 里直接写 b->type_vol[arg0]）
+ * 落在同一个数组上，所以外壳面板与脚本设的是同一个值。 */
+int fvp_snd_bridge_set_type_vol(FvpSndBridge *b, int type, int vol)
+{
+    if (b == NULL || type < 0 || type >= FVP_SND_TYPES) {
+        return -1;
+    }
+    vol = fvp_snd_clamp(vol, 0, 100);
+    b->type_vol[type] = vol;
+    b->type_configured[type] = 1;
+    fvp_snd_refresh_gains(b);
+    return vol;
+}
+
+int fvp_snd_bridge_type_vol(const FvpSndBridge *b, int type)
+{
+    if (b == NULL || type < 0 || type >= FVP_SND_TYPES) {
+        return -1;
+    }
+    return b->type_vol[type];
+}
+
 void fvp_syscall(FvpVM *vm, FvpThread *t, uint16_t cid)
 {
     uint32_t argc = cid < FVP_CMD_COUNT ? (uint32_t)fvp_cmd_argc[cid] : 0u;
