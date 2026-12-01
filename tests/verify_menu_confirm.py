@@ -347,6 +347,32 @@ def check_option(d, ins):
     # 表 id 复用：存档槽列表把 1353 当布尔表
     want(0x6FC9E, 'garr_write', 1353, 'table reuse (true)')
     want(0x6FCFF, 'garr_write', 1353, 'table reuse (false)')
+
+    # 选项应用函数 0x25E93（第 125 轮）：key 33 -> global[1408]；1380->AudioVol；1382..1384->ColorSet
+    want(0x25E93, 'initstack', None, 'option setter entry')
+    if ins[0x25E93][2] != [2, 1]:
+        fails.append('option setter is not initstack[2,1]: %r' % (ins[0x25E93][2],))
+    want(0x26462, 'pushint8', 33, 'setter key 33')
+    want(0x2646C, 'popglobal', 1408, 'setter key 33 target')
+    want(0x26512, 'pushglobal', 1380, 'bgm volume global')
+    want(0x26516, 'syscall', 6, 'AudioVol')
+
+    def near(target, cfg, lo, hi, back=5):
+        for pc in order:
+            if not (lo <= pc < hi) or ins[pc][1] != 'syscall' or ins[pc][2][0] != target:
+                continue
+            ctx = [order[pos[pc] - k] for k in range(1, back + 1) if pos[pc] - k >= 0]
+            got = [ins[q][1:3] for q in ctx]
+            if all(c in got for c in cfg):
+                return True
+        return False
+
+    if not near(7, [('pushglobal', [1382]), ('pushglobal', [1383]), ('pushglobal', [1384])],
+                0x265C0, 0x26600):
+        fails.append('ColorSet(7) with R/G/B globals 1382/1383/1384 not found')
+    for sid in (101, 105, 106):
+        if not near(sid, [], 0x25E93, 0x26965):
+            fails.append('setter never calls syscall %d' % sid)
     return fails
 
 
