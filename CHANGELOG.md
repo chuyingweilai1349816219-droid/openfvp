@@ -4,6 +4,30 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-02（三百一十一续）：Motion 执行器族五兄弟
+
+第 168 轮。
+
+脚本把「发起一条 Motion* 并等它结束」封成 5 个执行器，骨架一致：`arg2` 三态归一 →
+门控 `g1551==0 && g245==false`（Alpha 支换成 `g91!=true`）→ 发起 Motion* → `arg2==true`
+时用对应 `*Test` 轮询、`Test 为真 && slot250 > 1` 后 `call 0x23827`（ThreadNext）。
+
+| 执行器 | 参数 | 发起 | 轮询 | 附加门 |
+|---|---|---|---|---|
+| `0x3F389` | 8 | `42 MotionAlpha`（0x3F40B） | `44 MotionAlphaTest`（0x3F419） | `g91 != true`；`arg8==36 → g1312` |
+| `0x3F436` | 10 | `call 0x35A37` = FloatToInt+`48 MotionMove`（0x3F495） | `50 MotionMoveTest`（0x3F4A5） | `arg1 != −1` |
+| `0x3F4C2` | 8 | `57 MotionMoveZ`（0x3F513） | `59 MotionMoveZTest`（0x3F521） | `arg1 != −1` |
+| `0x3F5BE` | 8 | `51 MotionMoveR`（0x3F60F） | `53 MotionMoveRTest`（0x3F61D） | `arg1 != −1` |
+| `0x3F53E` | 10 | `54 MotionMoveS2`（0x3F593） | `56 MotionMoveS2Test`（0x3F5A1） | `arg1 != −1` |
+
+- 实参对应：10 参族 `arg10`=prim、`arg9..arg6`=前 4 个动参、`arg5`=ms、`arg4`=mode、`arg3`=flag；
+  8 参族 `arg8`=prim、`arg7..arg3`=5 个动参；`arg1`=−1 特例门、`arg2`=是否轮询。
+- **syscall 的 argv[0] = 最先压的值**（0x3F583..0x3F591 压 slot245..252 → argv[0]=slot245=arg10=prim）。
+- 五个全部升级为 A 类；门禁 `tests/verify_script_sprite_anim.py` 加第 6 段。
+- 仍 ?：`0x3F389` 的 arg7/arg3/arg2、8 参族的 arg7..arg3 逐位含义；`g1312/g1551/g245/g91` 的读者语义。
+
+覆盖 2,249/2,249（A 109 / G 2,140 / ? 0）；`check-docs` PASS。
+
 ## [未发布] — 2026-12-02（三百一十续）：UI 收起链（`0x37217` → `0x23804`/`0x3F389`/`0x3F436`）与 `g28`/`g53`
 
 第 167 轮。

@@ -241,6 +241,33 @@ def verify_hcb(ins):
     check(w53 == [0x37347, 0x373FA], 'g53 只有两个写点，都在 0x37217：%r'
           % ['0x%05X' % p for p in w53])
 
+    print('== 6. Motion 执行器族五兄弟（统一骨架）')
+    FAMILY = [(0x3F389, 0x3F40B, 42, 0x3F419, 44, 'MotionAlpha'),
+              (0x3F436, 0x3F495, 0x35A37, 0x3F4A5, 50, 'MotionMove'),
+              (0x3F4C2, 0x3F513, 57, 0x3F521, 59, 'MotionMoveZ'),
+              (0x3F5BE, 0x3F60F, 51, 0x3F61D, 53, 'MotionMoveR'),
+              (0x3F53E, 0x3F593, 54, 0x3F5A1, 56, 'MotionMoveS2')]
+    for fn, launch_pc, launch, test_pc, test_id, name in FAMILY:
+        e = at(fn)
+        check(bool(e) and e[0] == 0x01, '0x%05X 以 initstack 开头' % fn)
+        if launch == 0x35A37:
+            check(at(launch_pc)[0] == 0x02 and at(launch_pc)[2][0] == launch,
+                  '0x%05X call 0x35A37（FloatToInt + MotionMove）' % launch_pc)
+        else:
+            check(at(launch_pc)[0] == 0x03 and at(launch_pc)[2][0] == launch,
+                  '0x%05X syscall %d = %s' % (launch_pc, launch, name))
+        check(at(test_pc)[0] == 0x03 and at(test_pc)[2][0] == test_id,
+              '0x%05X syscall %d = %sTest' % (test_pc, test_id, name))
+        # 门控 g1551 / g245 在同一函数体内
+        gate = [p for p in pcs if fn <= p < fn + 0x120
+                and at(p)[0] == 0x0F and at(p)[2][0] == 1551]
+        check(bool(gate), '0x%05X 门控读 g1551' % fn)
+    # ThreadNext 让出线程
+    tn = [p for p in (0x3F42A, 0x3F4B6, 0x3F532, 0x3F5B2) if at(p)[0] == 0x02
+          and at(p)[2][0] == 0x23827]
+    check(len(tn) == 4, '四个执行器用 call 0x23827（ThreadNext）让出线程（实际 %d）'
+          % len(tn))
+
 def main():
     verify_frozen()
     if os.path.isfile(HCB):
