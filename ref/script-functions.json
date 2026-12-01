@@ -46640,9 +46640,9 @@
    "immediates_n": 41,
    "strings": [],
    "sig": "GraphLoad|GraphRGB|MotionAlpha|MotionAlphaTest|MotionMoveStop|MotionMoveZ|PartsLoad|PartsMotion|PartsRGB|PrimSetNull",
-   "purpose": "**立绘槽清零/重载器**：先把 `global[611..646]`（36 槽）与 `global[784..790]` 清成 false；再按 `global[316]` 把 `global[611]/[612]` 置成 **100/101 表页号**（g316==1 → 100/101，否则 101/100）；随后对槽 id 做 `PrimSetNull` → `PartsLoad(id-99,false)` → `GraphLoad(id-99,false)`。**槽 → 角色/位置 的对应仍未定（?）**",
-   "purpose_evidence": "清零点 0x4B3A0..0x4B431：`F G784`…`F G790`、`F G611`…`F G640`…（连续 36 槽）；表页赋值 0x4B621..0x4B64D：`g316==1` → `100 G611`、`101 G612`；`g316==0` → `101 G611`、`100 G612`；重载 0x4DA4C/0x4DA56/0x4DA60：`PrimSetNull(g612)`、`PartsLoad(g612-99,false)`、`GraphLoad(g612-99,false)`；8 个调用点均为「状态变化后重载」；syscall 计数 PartsLoad/GraphLoad/PrimSetNull 各 36",
-   "purpose_next": "槽 prim 的真实取值：g613..g646 在哪被赋成非 100/101 的值？下一步读 0x4B440..0x4B630 与 0x4DA00..0x4DA50，确认「槽 n ↔ 角色/位置」的映射",
+   "purpose": "**立绘槽清零/重载器**：先把 `global[611..646]`（36 槽）与 `global[784..790]` 清成 false；再按 `global[316]` 把 `global[611]/[612]` 置成 **100/101 表页号**（g316==1 → 100/101，否则 101/100）；随后对槽 id 做 `PrimSetNull` → `PartsLoad(id-99,false)` → `GraphLoad(id-99,false)`。**槽 → 角色/位置 的对应仍未定（?）**；另外它还清 `g644..g650`、置 `g19=true`/`g796=false`/`g87=0`，并计算 **`g794`/`g795`（帮助条位置/宽度：初值 355 / 200，再按 arg3、arg4 做 sub/mul）**",
+   "purpose_evidence": "清零点 0x4B3A0..0x4B431：`F G784`…`F G790`、`F G611`…`F G640`…（连续 36 槽）；表页赋值 0x4B621..0x4B64D：`g316==1` → `100 G611`、`101 G612`；`g316==0` → `101 G611`、`100 G612`；重载 0x4DA4C/0x4DA56/0x4DA60：`PrimSetNull(g612)`、`PartsLoad(g612-99,false)`、`GraphLoad(g612-99,false)`；8 个调用点均为「状态变化后重载」；syscall 计数 PartsLoad/GraphLoad/PrimSetNull 各 36；0x4B441..0x4B459 清 g644..g650；0x4B4AA g19=true、0x4B4AE g796=false、0x4B4C8 g87=0；0x4B4E4 `g794=355`、0x4B549 `g795=200`，随后 0x4B4EE/0x4B553 用 arg2/arg1 做 sub/mul；g794 正是第 147 轮 0x56FBA 移动的帮助条 prim",
+   "purpose_next": "槽 id 的真实来源仍不在本段（本段是清槽+帮助条计算）：下一步从 0x3A0A0/0x37492 两个「状态变化」调用点向回追，看它们在调用前写了哪些 g61x",
    "purpose_confidence": "G"
   },
   {
