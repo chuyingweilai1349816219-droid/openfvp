@@ -27,23 +27,19 @@ GAME = os.path.join(r'C:\Users\Mechrevo\Downloads',
 S481 = os.path.join(GAME, 'save', 's481.bin')
 
 
-def runtime_check():
-    """跑一次菜单并确认 SAVE 真的写了文件（没有 exe/游戏就 SKIP）。"""
+def _run_head(sub, extra, seconds=9):
+    """跑一次带 --menu-at 的外壳，返回日志文本（失败返回 None）。"""
     exe = os.path.join(ROOT, 'bin', 'fvp.exe')
     if not (os.path.isfile(exe) and os.path.isfile(S481)):
         return None
-    outdir = os.path.join(ROOT, 'out', 'menu-save')
+    outdir = os.path.join(ROOT, 'out', sub)
     os.makedirs(outdir, exist_ok=True)
-    preview = os.path.join(outdir, 'preview.bin')
     log = os.path.join(outdir, 'run.log')
-    for p in (preview, log):
-        if os.path.isfile(p):
-            os.remove(p)
+    if os.path.isfile(log):
+        os.remove(log)
     cmd = [exe, '--game', GAME, '--script', 'iroseka.hcb', '--opening',
            '--title-menu', '--pick', '0', '--skip-to-story', '1',
-           '--menu-at', '6000', '--menu-pick', '0',
-           '--save-template', S481, '--save-preview', preview,
-           '--log', log, '--run-seconds', '9', '--scale', '1']
+           '--log', log, '--run-seconds', str(seconds), '--scale', '1'] + extra
     try:
         subprocess.run(cmd, stdout=subprocess.DEVNULL,
                        stderr=subprocess.DEVNULL, timeout=180)
@@ -51,14 +47,44 @@ def runtime_check():
         return None
     if not os.path.isfile(log):
         return None
-    text = io.open(log, encoding='utf-8', errors='replace').read()
+    return io.open(log, encoding='utf-8', errors='replace').read()
+
+
+def runtime_check():
+    """跑菜单的 SAVE 与 LOAD 两项，确认它们真的产生可观察结果。
+
+    没有 exe / 游戏 / 槽文件时返回 None（SKIP，不假绿）。
+    """
     fails = []
+
+    # --- SAVE：必须写出 preview 文件 ---
+    outdir = os.path.join(ROOT, 'out', 'menu-save')
+    os.makedirs(outdir, exist_ok=True)
+    preview = os.path.join(outdir, 'preview.bin')
+    if os.path.isfile(preview):
+        os.remove(preview)
+    text = _run_head('menu-save',
+                     ['--menu-at', '6000', '--menu-pick', '0',
+                      '--save-template', S481, '--save-preview', preview])
+    if text is None:
+        return None
     if "auto-pick item 0 ('SAVE')" not in text:
-        fails.append('menu did not auto-pick SAVE')
+        fails.append('SAVE: menu did not auto-pick item 0')
     if 'save-preview: wrote' not in text:
-        fails.append('SAVE did not write the preview')
+        fails.append('SAVE: no "save-preview: wrote" in the log')
     if not os.path.isfile(preview) or os.path.getsize(preview) < 600000:
-        fails.append('preview file missing or too small')
+        fails.append('SAVE: preview file missing or under 600000 bytes')
+
+    # --- LOAD：必须真的打开存档列表 ---
+    text2 = _run_head('menu-load', ['--menu-at', '6000', '--menu-pick', '1'])
+    if text2 is None:
+        return None
+    if "auto-pick item 1 ('LOAD')" not in text2:
+        fails.append('LOAD: menu did not auto-pick item 1')
+    if 'LOAD -> save list' not in text2:
+        fails.append('LOAD: save list was not opened')
+    if '6 slot(s)' not in text2:
+        fails.append('LOAD: expected 6 readable slots in the log')
     return fails
 
 # pick 序号 -> (动作说明, 必须出现的源码片段)
@@ -116,7 +142,7 @@ def main():
         print('RESULT: FAIL (%d runtime)' % len(rt))
         return 1
     else:
-        print('runtime check: menu auto-picked SAVE and wrote the preview')
+        print('runtime check: SAVE wrote the preview and LOAD opened 6 slots')
     print('RESULT: PASS')
     return 0
 

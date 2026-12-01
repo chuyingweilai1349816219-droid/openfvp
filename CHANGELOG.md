@@ -4,6 +4,37 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-01（二百三十四续）：菜单门禁把 LOAD 也纳入运行时验证
+
+### 1. LOAD 的实测（A 类：日志原文）
+
+```
+[6.257] menu: auto-opened at 6055 ms (5 item(s))
+[6.257] menu: auto-pick item 1 ('LOAD')
+[6.259] menu: LOAD -> save list (6 slot(s))
+```
+
+启动时另有 `save list: 6 slot(s) readable`（`first=No.481 / last=No.906`）。
+
+### 2. 门禁现在覆盖 SAVE + LOAD 两项真实行为
+
+`tests/verify_esc_menu_actions.py` 的运行时段改成跑**两次**外壳：
+
+| 项 | 命令要点 | 断言 |
+|---|---|---|
+| SAVE | `--menu-at 6000 --menu-pick 0 --save-template <槽> --save-preview <out>` | 日志有 `auto-pick item 0 ('SAVE')` 与 `save-preview: wrote`；preview 文件 > 600,000 B |
+| LOAD | `--menu-at 6000 --menu-pick 1` | 日志有 `auto-pick item 1 ('LOAD')`、`LOAD -> save list`、`6 slot(s)` |
+
+缺 `bin/fvp.exe` 或 `save/s481.bin` 时整段 **SKIP**（不假绿）。`run_all.py` 的 note 同步更新。
+
+### 3. 门禁
+
+| 项 | 结果 |
+|---|---|
+| `verify_esc_menu_actions.py` | **PASS**（静态 5 项 + SAVE 写盘 + LOAD 开列表） |
+| `make check` | 本轮未改 C 代码 |
+| `verify_gfx` | 289 px / PSNR 49.95 / SSIM 0.99971（未动） |
+
 ## [未发布] — 2026-12-01（二百三十三续）：ESC 菜单门禁从「静态」扩成「静态 + 运行时」
 
 ### 1. 运行时验证跑通了（A 类：日志 + 文件都在）
