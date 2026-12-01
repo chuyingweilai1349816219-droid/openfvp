@@ -2739,9 +2739,13 @@ static void dump_draw_items(Gfx *g, double now)
             int guard = 0;
             int scx = 0;
             int scy = 0;
+            int pw = 0;
+            int ph = 0;
 
             (void)gfx_get_prim(g, it->prim, GFX_F_SCALE_X, &scx);
             (void)gfx_get_prim(g, it->prim, GFX_F_SCALE_Y, &scy);
+            (void)gfx_get_prim(g, it->prim, GFX_F_W, &pw);
+            (void)gfx_get_prim(g, it->prim, GFX_F_H, &ph);
 
             (void)gfx_get_prim(g, it->prim, GFX_F_PARENT, &par);
             {
@@ -2763,10 +2767,10 @@ static void dump_draw_items(Gfx *g, double now)
             pyy = ay;
             fvp_logf("draw[%d] prim=%d graph=%d name='%s' xy=%d,%d wh=%d,%d "
                      "alpha=%d mode=%d primxy=%d,%d imgxy=%d,%d parent=%d "
-                     "abspos=%d,%d scale=%d,%d",
+                     "abspos=%d,%d scale=%d,%d primwh=%d,%d",
                      i, it->prim, gr, it->name, it->x, it->y, it->w, it->h,
                      it->alpha, it->mode, px, py, ix, iy, par, pxx, pyy, scx,
-                     scy);
+                     scy, pw, ph);
         }
     }
 }
