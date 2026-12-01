@@ -1211,6 +1211,15 @@ def build_steps(args):
                            'fc_ dispatch and the system-menu open) zero times: the shell runs a '
                            'different script path, which is why the quick bar does nothing'))
 
+    # 6.49696n ESC 菜单是外壳替代品（原版正文的脚本菜单不可达）
+    ves = os.path.join(HERE, 'verify_esc_menu_scope.py')
+    steps.append(Step('verify_esc_menu_scope.py', [PY, '-X', 'utf8', ves], 240,
+                      skip_reason=None,
+                      note='--menu-at opens the shell menu and the log marks it placeholder / '
+                           'shell-side substitute; in the same run 0x50B96 executes 0 times, '
+                           'because global[0] is only ever initialised to false so the '
+                           'story-test (and its script-side menu) is dead code'))
+
     # 6.49697 ② 的验收：FVPS v3 场景回放 == 实时帧（逐像素；缺数据时 SKIP）
     vsr = os.path.join(HERE, 'verify_scene_replay.py')
     steps.append(Step('verify_scene_replay.py', [PY, '-X', 'utf8', vsr], 900,

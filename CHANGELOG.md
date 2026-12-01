@@ -4,6 +4,42 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-01（二百零一续）：把「正文里没有原版菜单」落到用户可感知的层面
+
+### 1. 外壳 ESC 菜单：日志明确标注为替代品
+
+第 58 轮证明脚本侧菜单（`0x50B96` 链）是死代码。本轮把结论写进外壳行为：
+
+- `--menu-at` 自动打开时，日志改为
+  `menu: NOTE placeholder overlay, shell-side substitute for an original menu
+  that is unreachable in the story path (see docs/ingame-menu.md 附四)`；
+- 按 ESC 打开时，日志追加 `(shell-side substitute; the original story has no menu)`；
+- `src/platform/win32/main_win32.c` 里那段注释同步更新（原来写"原版菜单是脚本画的"，
+  现在补上"但本編テスト是死代码"）。
+
+### 2. `docs/status.md` 的诚实负面清单加一条
+
+明确写：正文里没有原版菜单/快捷条交互，`global[0]` 只被初始化成 false，
+门槛分支永不跳，所以"点不动"不是缺陷；外壳 5 项 ESC 菜单是替代品。证据与门禁
+互相引用（`docs/ingame-menu.md` 附四、两个测试）。
+
+### 3. 门禁
+
+| 门禁 | 结果 |
+|---|---|
+| `tests/verify_esc_menu_scope.py`（新增，4 项） | **PASS**（`--menu-at` 触发、日志标注、`0x50B96` 0 次） |
+| `tests/run_all.py --fast` | **PASS**：143 步，**143 passed / 0 failed / 0 skipped**（1231.9 s） |
+| `tests/compare.py --run` | <!--CMP--> |
+| `tests/verify_gfx.ps1 -SkipDump` | **PASS**（289 px / PSNR 49.95 dB / SSIM 0.99971，与冻结基线一致） |
+| `scripts/check-docs.py` | **PASS**（0 missing path，35 份文档通知齐全） |
+
+### 4. 诚实负面
+
+- 改的是日志与文档，不改功能：ESC 菜单仍然是占位（不接存档/设置的真实动作），
+  只是现在"它是替代品"这件事有日志、文档和门禁三方一致。
+- 原版正文里到底有没有别的菜单入口，仍只靠"`popglobal 0` 唯一"这条静态证据；
+  exe 侧若有写 `global[0]` 的机制，结论要重评。
+
 ## [未发布] — 2026-12-01（二百续）：本編テスト是死代码——`global[0]` 只被初始化成 false，点不动是原版设计
 
 ### 1. 门槛分支

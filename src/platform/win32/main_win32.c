@@ -4637,14 +4637,16 @@ int WINAPI WinMain(HINSTANCE inst, HINSTANCE prev, LPSTR cmdline, int show)
                 fvp_gamemenu_open(&gmenu);
                 fvp_logf("menu: auto-opened at %.0f ms (%d item(s))",
                          (now - menu_t0) * 1000.0, gmenu.count);
-                /* 诚实标注：原版没有引擎侧菜单命令（148 条里只有
-                 * MenuMessSkip(41)/TitleMenu(141)），菜单是脚本画的：
-                 * 8 项 sys_* 环形菜单 + 7 张 menu_*_mes 确认框，
-                 * 坐标在 HZC1 头里（见 ref/ingame-menu.json 与
-                 * tests/verify_ingame_menu.py）。这个 5 项文字菜单只是外壳
-                 * 占位，不参与像素基线。 */
-                fvp_logf("menu: NOTE placeholder overlay, original menu is "
-                         "script-side (see ref/ingame-menu.json)");
+                /* 诚实标注（2026-12-01 第 58 轮更新）：原版没有引擎侧菜单命令
+                 * （148 条里只有 MenuMessSkip(41)/TitleMenu(141)）。脚本侧确实有
+                 * 一套 8 项 sys_* 环形菜单（ref/ingame-menu.json），但它挂在
+                 * 0x50B96（本編テスト）那条链上，而本編テスト是**死代码**：
+                 * global[0] 全脚本只在 0x22F4C 被 pushfalse，门槛分支
+                 * 0x23316..0x2331B 永远不跳。所以原版正文里没有可用的脚本菜单，
+                 * 这个 5 项文字菜单是**外壳替代品**，不参与像素基线。 */
+                fvp_logf("menu: NOTE placeholder overlay, shell-side substitute "
+                         "for an original menu that is unreachable in the story "
+                         "path (see docs/ingame-menu.md 附四)");
             }
             if (in->nav & FVP_NAV_ESC) {
                 in->nav &= ~FVP_NAV_ESC;
@@ -4653,7 +4655,9 @@ int WINAPI WinMain(HINSTANCE inst, HINSTANCE prev, LPSTR cmdline, int show)
                     fvp_logf("menu: closed");
                 } else {
                     fvp_gamemenu_open(&gmenu);
-                    fvp_logf("menu: opened with %d item(s)", gmenu.count);
+                    fvp_logf("menu: opened with %d item(s) (shell-side "
+                             "substitute; the original story has no menu)",
+                             gmenu.count);
                 }
             }
             g_gmenu_bridge = vm.snd_bridge;

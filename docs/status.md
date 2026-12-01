@@ -226,3 +226,11 @@ python scripts/check-docs.py
   画不出来——这不是我们的 bug（`docs/c-gfx.md` 末节）。
 - **`TextFormat` 的行首缩进没动**：改了会移动冻结基线，需要明确的授权。
 - **Android 外壳**只有设计文档，不是当前主线。
+- **正文里没有原版菜单/快捷条交互（2026-12-01 第 58 轮结案）**：脚本确实有 8 项
+  `sys_*` 系统菜单（`ref/ingame-menu.json`）和 11 个 `fc_*` 快捷条图标的分发代码，
+  但它们都挂在 `0x50B96`（本編テスト）那条链上，而本編テスト是**死代码**——
+  `global[0]` 全脚本只在 `0x22F4C` 被 `pushfalse`，门槛分支 `0x23316..0x2331B`
+  永远不跳。所以正文里"点不动"不是我们的缺陷，原版也没有这些交互；外壳的 5 项
+  文字 ESC 菜单是**替代品**（日志会写 `placeholder overlay / shell-side
+  substitute`）。证据与门禁见 `docs/ingame-menu.md` 附四、
+  `tests/verify_story_entry_path.py`、`tests/verify_esc_menu_scope.py`。
