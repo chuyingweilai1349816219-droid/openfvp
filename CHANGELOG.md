@@ -4,6 +4,44 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-01（二百一十二续）：`PrimSetDraw` 写的是 prim+0x5 —— 我们默认 draw=1 是对的
+
+上一轮怀疑「立绘可能不该画」。本轮把这个前提查清，结论是**该画**，方向否掉。
+
+### 1. `PrimSetDraw(79)` handler `0x4379D0`（A 类）
+
+```
+4379D0 mov 0x4(%esp),%edx
+4379D4 cmpb $0x2,(%edx)        ; arg0（prim id）必须是 int
+4379D9 mov 0x4(%edx),%eax
+4379DC test %eax,%eax / 4379E0 cmp $0x1000   ; id 允许 0..0xfff
+4379E7 cmpb $0x2,0x8(%edx)     ; arg1 必须是 int
+4379ED mov 0xc(%edx),%edx      ; draw 值
+4379F2 jne ...                  ; 只接受 0 或 1
+4379F7 mov %dl,0x61dd69(%eax,%ecx,1)   ; ← prim+0x5 = draw
+```
+
+⇒ **可见性字段是 `prim+0x5`**，与派发入口 `0x438AB5 cmpb $0,0x5(%esi)` 完全对应。
+
+### 2. 「默认可见」也是真的
+
+- `0x439C3C movb $1,0x5(%esi)` —— prim 取对象时把 `+0x5` 置 1（新建图元默认可见）；
+- `0x43BD96 mov cl,0x8(%eax)`（PrimSetSprt 重置）写的是 **`+0x8`**，**不碰 `+0x5`**。
+
+所以 `src/gfx.c:674 p->draw = 1` 与 exe 语义一致，上一轮「我们可能多画了 105」的怀疑**不成立**。
+`+0x8` 是什么字段仍未定（不在本轮范围，已记录）。
+
+### 3. 落点问题回到原点，下一步换入口
+
+既然立绘确实要画，落点公式还得继续。下一轮改从**写这些字段的那个脚本函数**入手，
+而不是继续猜矩阵：给 `FVP_DBG_PRIM_SET` 加上「当时的 pc」，就能定位是哪一段脚本
+把 `TYPE/GRAPH/OP/X/Y/SCALE` 依次写给图元 105 的（0x3E6CF 里只有 22/80/82/91
+四条 syscall，说明这串设置来自**另一个**函数）。
+
+### 4. 门禁
+
+`make check` 全绿；`verify_gfx` 289 px / PSNR 49.95 / SSIM 0.99971（未动）。
+
 ## [未发布] — 2026-12-01（二百一十一续）：顶点是源坐标；同时发现「默认 draw」与 exe 的可见性字段可能不是同一个
 
 ### 1. 顶点 v 是**源坐标**，不是 (图头−OP)（A 类）
