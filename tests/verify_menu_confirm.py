@@ -278,6 +278,16 @@ def check_option(d, ins):
     want(0x71712, 'pushint16', 2519, 'last GraphLoad')
     want(0x7171D, 'pushint8', 32, 'se id')
     want(0x71729, 'pushglobal', 213, 'bgm id')
+
+    # 类型处理函数内部（第 121 轮）：默认值列 1352、二态开关 1/2、选项 setter 0x25E93
+    want(0x725A7, 'garr_read', 1352, 'default value column')
+    want(0x725AA, 'call', 0x709B4, 'reset writes default back')
+    want(0x72628, 'pushint8', 1, 'toggle compares against 1')
+    want(0x7262A, 'eq', None, 'toggle compare')
+    want(0x72618, 'call', 0x25E93, 'option setter')
+    want(0x728E8, 'call', 0x70749, 'type 8 sub entry')
+    want(0x73251, 'syscall', 115, 'type 5 TextFontGet')
+    want(0x725BF, 'popglobal', 1409, 'drag index')
     return fails
 
 

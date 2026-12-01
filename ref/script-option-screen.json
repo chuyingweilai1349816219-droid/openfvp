@@ -113,7 +113,36 @@
     "story_sites": {"save": "0x3D483", "load": "0x3D541"},
     "note": "正文场景也直接调 0x70875/0x70881 ⇒ 原版的快捷存读档与菜单项是同一套代码"
   },
-  "open": [
+  "type_handlers": {
+      "toggle_1_3": {
+        "entry": "0x72578",
+        "kind": "二态开关",
+        "logic": "value == 1 ? 2 : 1（0x72622 garr_read[1351] / 0x72628 pushint8[1] / 0x7262A eq / 0x72630 pushint8[2]）",
+        "value_domain": [1, 2],
+        "apply": "0x25E93(prim, value) —— 与 docs/ingame-menu.md §3.1 的选项 setter 是同一个函数",
+        "evidence": ["0x72618 call 0x25E93", "0x72675 call 0x25E93", "0x72583 call 0x724E6(点击判定)"]
+      },
+      "reset_11": {
+        "kind": "初期化/戻す",
+        "logic": "0x7259E: 0x709B4(garr[1353][idx], garr[1352][idx]) —— 把**默认值列**写回值列",
+        "evidence": ["0x725A7 garr_read[1352]", "0x725AA call 0x709B4"],
+        "implication": "表 1352 = 默认值列"
+      },
+      "type_8": {
+        "entry": "0x728CD",
+        "kind": "打开子入口",
+        "logic": "0x728E8 call 0x70749(value) 后把返回值写回值列",
+        "evidence": ["0x728E8 call 0x70749", "0x728EE call 0x709B4"]
+      },
+      "type_5": {
+        "entry": "0x73242",
+        "kind": "字体相关行",
+        "logic": "确认门同样是 InputGetDown bit1；随后两次 syscall 115（TextFontGet）并调 0x73651 / 0x7324E",
+        "evidence": ["0x73251 syscall[115]", "0x73257 call 0x73651", "0x73268 call 0x7324E"]
+      },
+      "drag": {"table": 1345, "global": 1409, "evidence": ["0x725B2 garr_read[1345]", "0x725BF popglobal[1409]"]}
+    },
+    "open": [
     "六个数值项（prim 33/35/36/37/38/58）各自代表什么设置、取值范围、默认值",
     "opt_m/v/s/o 四组分别对应哪个音量组（m=master? v=voice? s=se? o=?）",
     "global[1422] 的取值语义（1/2 两页分别是什么）与翻页输入",
