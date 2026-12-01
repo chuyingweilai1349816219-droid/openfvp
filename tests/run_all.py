@@ -625,6 +625,14 @@ def build_steps(args):
                            'sites in both works (TitleMenu = 1 bool; 3 known '
                            'expression-temp anomalies)'))
 
+    # 6.475 章节系统（第 142 轮：17 个章体 + 调度器 global[106] + 章末按路线值选线；
+    #       缺 HCB 时自己 SKIP，只校验冻结 JSON）
+    vsc = os.path.join(HERE, 'verify_script_chapters.py')
+    steps.append(Step('verify_script_chapters.py', [PY, '-X', 'utf8', vsc], 900,
+                      skip_reason=None,
+                      note='chapter bodies + dispatcher switch 1..12/100/101..105 '
+                           '+ route select by min(global[867..870])'))
+
     # 6.48 标题画面场景的脚本侧事实（素材/槽位/菜单项图元号；缺 HCB 时自己 SKIP）
     vts = os.path.join(HERE, 'verify_title_scene.py')
     steps.append(Step('verify_title_scene.py', [PY, '-X', 'utf8', vts], 900,

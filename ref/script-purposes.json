@@ -1,0 +1,138 @@
+{
+ "schema": "fvp-script-purposes/1",
+ "note": "人工逆向结论（用途一句话 + 地址证据）。由 scripts/apply-script-purposes.py 合并进 ref/script-functions.json 的 purpose/purpose_evidence/purpose_next/purpose_confidence 字段。confidence: A=地址+指令已定死；?=部分定死，next 写下一步读哪个地址。",
+ "purposes": {
+  "0x7DC5F": {
+   "purpose": "章节调度器：按 global[106] 选择要播的章节/路线，并用局部标志决定是否链式播放下一章；全链播完 12 章后按 global[867..870] 选角色路线",
+   "evidence": "switch 逐值比较 global[106]：1..12 → 0x7DE42..0x7DF13 各章体；100 → 0x7DE42 且 0x7DCA5 置 local1=false（链式继续）；101..105 → 0x7DF85/0x7DF8F/0x7DF99/0x7DFA3/0x7DFAD 五个角色线；每章体尾部 0x7DE47..0x7DE4B 判 local1，false 则跳下一章体；0x7DF26..0x7DF3C(g867<=g868&&g867<=g869&&g867<=g870)→加奈、0x7DF4C..0x7DF5A(g868 最小)→澪、0x7DF6A..0x7DF71(g869<=g870)→鏡、否则→つかさ；0x7DF47/0x7DF65/0x7DF7B 的真紅跳转是不可达死代码（前一条是无条件 jmp）",
+   "confidence": "A",
+   "next": "0x7DC87 处 global[1667]==1 时直接 return 的语义未定；下一步读谁写 global[1667]"
+  },
+  "0x7DBC3": {
+   "purpose": "章节/路线状态复位：global[865]=1，global[866..877]=0，global[883..885]=0（进入章节调度前清状态）",
+   "evidence": "0x7DBFA popglobal 865=1，随后 0x7DC17..0x7DC5A 连续 popglobal 866..877、883、884、885 全写 0；被 0x7DC5F(0x7DC69) 与 0x7E001(0x7E00A) 各调一次",
+   "confidence": "A",
+   "next": null
+  },
+  "0x7E001": {
+   "purpose": "测试用章节跳转菜单：标题『テストルートを選んでください』，逐项列出『共通ルートN章』等，选中后直接 call 对应章节体",
+   "evidence": "0x7E05A pushstring 'テストルートを選んでください'；0x7E081/0x7E099/0x7E0B1/0x7E0C9/0x7E0E1 '共通ルート１章..５章'；0x7E0F9 '次ページへ'；选中后 0x7E11D/0x7E137/0x7E151/0x7E16B/0x7E185/0x7E242/0x7E25C/0x7E276/0x7E290/0x7E2AA/0x7E359/0x7E373/0x7E38D/0x7E3A7/0x7E428/0x7E442/0x7E45C 直接 call 17 个章体；只在 global[0] != true 时由 0x7DC5F 的 0x7DC78 调用",
+   "confidence": "A",
+   "next": "0x7E6F5..0x7E745 的第二组 call 是第 2 页的同一批章体还是『重播』路径？下一步读 0x7E460..0x7E6F5 的分页/选择逻辑"
+  },
+  "0x29019": {
+   "purpose": "章节显示名 → 章序号（プロローグ=1、１章=2、…，返回 int）",
+   "evidence": "0x2901C.. 逐项 pushstack[254] + pushstring 'プロローグ'/'１章'/… + eq → ret2 返回 1/2/…；唯一调用点 0x6FDEF（在 0x6FBA3 内）把返回值 ×20 后当 UI 行距用（0x6FDE8 pushint16 570 / 0x6FDED pushstack[11]）",
+   "confidence": "A",
+   "next": "0x6FBA3 属于哪个界面（疑似回想/章节选择列表）？下一步读 0x6FB00..0x6FC00 的列表项标题"
+  },
+  "0x474AD": {
+   "purpose": "13 参的立绘(parts/CHR_*)装载与显示总入口；1,559 个调用点全部是 9 参生成包装器，统一压常量前缀 (1,1,2,N) 后转发自己的 9 个实参",
+   "evidence": "initstack[13,16]；调用点样本 0x15817/0x1583A/0x1585D 均为 initstack[9,0] + pushint8 1/1/2/N + pushstack 246..254 + call；N 按调用点 pc 顺序从 0 递增；体内 syscall PartsAssign×12、PartsSelect×12、PrimSetZ×4、PrimSetRS×4、GraphLoad/PartsLoad/PrimSetAlpha，字符串 graph_bs/CHR_真紅/CHR_加奈…；0x474B8 先调 0x756C2(arg13..arg10)，0x474BD 若 arg9==246 则调 0x756F9 后直接返回",
+   "confidence": "?",
+   "next": "13 个形参逐个定名：先读 0x474CD..0x47700 的分支（global[838]/global[355]/global[329]/global[381]/global[407] 的比对），再确认常量 N 是不是 prim id（对照 PrimSetZ 实参来源）与 arg9==246 这个哨兵的含义"
+  },
+  "0x7E77F": {
+   "purpose": "共通ルート：プロローグ＋１章 的整章剧情脚本主体",
+   "evidence": "0x7E78C pushstring 'プロローグ' → call 0x38515 标题卡；0x8B1C7（体内第 10,324 条指令）pushstring '１章' → 同一标题卡函数；被 0x7DC5F(0x7DE42=global[106]==100/1 起点) 与 0x7E001(0x7E11D/0x7E6F5) 调用",
+   "confidence": "A",
+   "next": null
+  },
+  "0x9D264": {
+   "purpose": "共通ルート：２章 剧情脚本主体",
+   "evidence": "0x9D26A pushstring '２章'；被 0x7DE55/0x7E137/0x7E6FA 调用",
+   "confidence": "A",
+   "next": null
+  },
+  "0xB5F34": {
+   "purpose": "共通ルート：３章 剧情脚本主体",
+   "evidence": "0xB5F3A pushstring '３章'；被 0x7DE68/0x7E151/0x7E6FF 调用",
+   "confidence": "A",
+   "next": null
+  },
+  "0xCBB54": {
+   "purpose": "共通ルート：４章 剧情脚本主体",
+   "evidence": "0xCBB5A pushstring '４章'；被 0x7DE7B/0x7E16B/0x7E704 调用",
+   "confidence": "A",
+   "next": null
+  },
+  "0xF38C7": {
+   "purpose": "共通ルート：５章 剧情脚本主体（首次出现路线值 +1：0xFCF68 起对 global[867] 自增）",
+   "evidence": "0xF38CD pushstring '５章'；0xFCF5E..0xFCF6E 判 stack[5]==0 后 pushglobal 867 +1 popglobal 867；被 0x7DE8E/0x7E185/0x7E709 调用",
+   "confidence": "A",
+   "next": "同章内 global[868]/global[870] 的自增点（0xFE185/0x1033D4）分别在哪个选项分支，下一步读这两个点前 20 条指令"
+  },
+  "0x110DC6": {
+   "purpose": "共通ルート：６章 剧情脚本主体",
+   "evidence": "0x110DCC pushstring '６章'；被 0x7DEA1/0x7E242/0x7E70E 调用",
+   "confidence": "A",
+   "next": null
+  },
+  "0x11F0C3": {
+   "purpose": "共通ルート：７章 剧情脚本主体",
+   "evidence": "0x11F0C9 pushstring '７章'；被 0x7DEB4/0x7E25C/0x7E713 调用",
+   "confidence": "A",
+   "next": null
+  },
+  "0x132194": {
+   "purpose": "共通ルート：８章 剧情脚本主体",
+   "evidence": "0x13219A pushstring '８章'；被 0x7DEC7/0x7E276/0x7E718 调用",
+   "confidence": "A",
+   "next": null
+  },
+  "0x14450D": {
+   "purpose": "共通ルート：９章 剧情脚本主体（global[867]/[868]/[869]/[870] 四条路线值在本章均有 +1 点）",
+   "evidence": "0x144513 pushstring '９章'；0x14BF6A/0x14C8A8/0x14DE1B/0x14F1C8 四处 pushglobal+1；被 0x7DEDA/0x7E290/0x7E71D 调用",
+   "confidence": "A",
+   "next": null
+  },
+  "0x16096E": {
+   "purpose": "共通ルート：１０章 剧情脚本主体（同章内四条路线值各有 +1 点）",
+   "evidence": "0x160974 pushstring '１０章'；0x168814/0x16B546/0x16C61B/0x16F029 四处 pushglobal+1；被 0x7DEED/0x7E2AA/0x7E722 调用",
+   "confidence": "A",
+   "next": null
+  },
+  "0x178BB2": {
+   "purpose": "共通ルート：１１章 剧情脚本主体（同章内 global[867]/[869]/[870] 有 +1 点）",
+   "evidence": "0x178BB8 pushstring '１１章'；0x17E60D/0x180675/0x181DFE 三处 pushglobal+1；被 0x7DF00/0x7E359/0x7E727 调用",
+   "confidence": "A",
+   "next": null
+  },
+  "0x193DC9": {
+   "purpose": "共通ルート：１２章 剧情脚本主体（全链播完后由此处进入路线选择）",
+   "evidence": "0x193DCF pushstring '１２章'；唯一 syscall TextClear×1；被 0x7DF13(global[106]==12)/0x7E373/0x7E72C 调用；其尾部 0x7DF18..0x7DF1C 判 local1，false 时转 0x7DF26 路线选择",
+   "confidence": "A",
+   "next": null
+  },
+  "0x1A66B4": {
+   "purpose": "真紅ルート：整条线的剧情脚本主体（只能由 global[106]==101 进入，自动选线不选它）",
+   "evidence": "0x1A66BA pushstring '真紅章'；被 0x7DF85(global[106]==101)/0x7E38D/0x7E731 调用；0x7DF47 处指向它的 jmp 不可达（前面是无条件 jmp）",
+   "confidence": "A",
+   "next": null
+  },
+  "0x2464A4": {
+   "purpose": "加奈ルート：整条线的剧情脚本主体（自动选线条件：global[867] 为四条路线值最小值）",
+   "evidence": "0x2464AA pushstring '加奈章'；被 0x7DF8F(global[106]==102)/0x7E3A7/0x7E736 调用；0x7DF26..0x7DF3D 比对 global[867]<=global[868],[869],[870] 成立则 0x7DF42 jmp 到它；体内 ThreadStart×1",
+   "confidence": "A",
+   "next": null
+  },
+  "0x2F47C5": {
+   "purpose": "澪ルート：整条线的剧情脚本主体（自动选线条件：global[868] 为剩余三者最小值）",
+   "evidence": "0x2F47CB pushstring '澪章'；被 0x7DF99(global[106]==103)/0x7E428/0x7E73B 调用；0x7DF4C..0x7DF5B 比对 global[868]<=global[869],[870] 成立则 0x7DF60 jmp 到它",
+   "confidence": "A",
+   "next": null
+  },
+  "0x36A530": {
+   "purpose": "鏡ルート：整条线的剧情脚本主体（自动选线条件：global[869]<=global[870]）",
+   "evidence": "0x36A536 pushstring '鏡章'；被 0x7DFA3(global[106]==104)/0x7E442/0x7E740 调用；0x7DF6A..0x7DF71 比对 global[869]<=global[870] 成立则 0x7DF76 jmp 到它",
+   "confidence": "A",
+   "next": null
+  },
+  "0x3A5E93": {
+   "purpose": "つかさルート：整条线的剧情脚本主体（自动选线的兜底分支）",
+   "evidence": "0x3A5E99 pushstring 'つかさ章'；被 0x7DFAD(global[106]==105)/0x7E45C/0x7E745 调用；0x7DF6A 条件不成立时 0x7DF80 jmp 到它",
+   "confidence": "A",
+   "next": null
+  }
+ }
+}

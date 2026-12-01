@@ -1,0 +1,205 @@
+{
+ "schema": "fvp-script-chapters/1",
+ "total_instr": 948219,
+ "chapter_functions": 19,
+ "chapter_instr": 701247,
+ "chapters": [
+  {
+   "fn": "0x29019",
+   "instr": 137,
+   "callers": 1,
+   "names": [
+    "プロローグ",
+    "１章",
+    "２章",
+    "３章"
+   ],
+   "first_at": 2,
+   "first_pc": "0x2901E"
+  },
+  {
+   "fn": "0x7E001",
+   "instr": 495,
+   "callers": 1,
+   "names": [
+    "共通ルート１章",
+    "共通ルート２章",
+    "共通ルート３章",
+    "共通ルート４章"
+   ],
+   "first_at": 37,
+   "first_pc": "0x7E081"
+  },
+  {
+   "fn": "0x7E77F",
+   "instr": 25989,
+   "callers": 3,
+   "names": [
+    "プロローグ",
+    "１章"
+   ],
+   "first_at": 5,
+   "first_pc": "0x7E78C"
+  },
+  {
+   "fn": "0x9D264",
+   "instr": 21325,
+   "callers": 3,
+   "names": [
+    "２章"
+   ],
+   "first_at": 3,
+   "first_pc": "0x9D26A"
+  },
+  {
+   "fn": "0xB5F34",
+   "instr": 16675,
+   "callers": 3,
+   "names": [
+    "３章"
+   ],
+   "first_at": 3,
+   "first_pc": "0xB5F3A"
+  },
+  {
+   "fn": "0xCBB54",
+   "instr": 34028,
+   "callers": 3,
+   "names": [
+    "４章"
+   ],
+   "first_at": 3,
+   "first_pc": "0xCBB5A"
+  },
+  {
+   "fn": "0xF38C7",
+   "instr": 25985,
+   "callers": 3,
+   "names": [
+    "５章"
+   ],
+   "first_at": 3,
+   "first_pc": "0xF38CD"
+  },
+  {
+   "fn": "0x110DC6",
+   "instr": 12315,
+   "callers": 3,
+   "names": [
+    "６章"
+   ],
+   "first_at": 3,
+   "first_pc": "0x110DCC"
+  },
+  {
+   "fn": "0x11F0C3",
+   "instr": 17134,
+   "callers": 3,
+   "names": [
+    "７章"
+   ],
+   "first_at": 3,
+   "first_pc": "0x11F0C9"
+  },
+  {
+   "fn": "0x132194",
+   "instr": 15380,
+   "callers": 3,
+   "names": [
+    "８章"
+   ],
+   "first_at": 3,
+   "first_pc": "0x13219A"
+  },
+  {
+   "fn": "0x14450D",
+   "instr": 25764,
+   "callers": 3,
+   "names": [
+    "９章"
+   ],
+   "first_at": 3,
+   "first_pc": "0x144513"
+  },
+  {
+   "fn": "0x16096E",
+   "instr": 23899,
+   "callers": 3,
+   "names": [
+    "１０章"
+   ],
+   "first_at": 3,
+   "first_pc": "0x160974"
+  },
+  {
+   "fn": "0x178BB2",
+   "instr": 21752,
+   "callers": 3,
+   "names": [
+    "１１章"
+   ],
+   "first_at": 3,
+   "first_pc": "0x178BB8"
+  },
+  {
+   "fn": "0x193DC9",
+   "instr": 15997,
+   "callers": 3,
+   "names": [
+    "１２章"
+   ],
+   "first_at": 3,
+   "first_pc": "0x193DCF"
+  },
+  {
+   "fn": "0x1A66B4",
+   "instr": 122089,
+   "callers": 3,
+   "names": [
+    "真紅章"
+   ],
+   "first_at": 3,
+   "first_pc": "0x1A66BA"
+  },
+  {
+   "fn": "0x2464A4",
+   "instr": 132386,
+   "callers": 3,
+   "names": [
+    "加奈章"
+   ],
+   "first_at": 3,
+   "first_pc": "0x2464AA"
+  },
+  {
+   "fn": "0x2F47C5",
+   "instr": 97898,
+   "callers": 3,
+   "names": [
+    "澪章"
+   ],
+   "first_at": 3,
+   "first_pc": "0x2F47CB"
+  },
+  {
+   "fn": "0x36A530",
+   "instr": 52807,
+   "callers": 3,
+   "names": [
+    "鏡章"
+   ],
+   "first_at": 3,
+   "first_pc": "0x36A536"
+  },
+  {
+   "fn": "0x3A5E93",
+   "instr": 39192,
+   "callers": 3,
+   "names": [
+    "つかさ章"
+   ],
+   "first_at": 3,
+   "first_pc": "0x3A5E99"
+  }
+ ]
+}

@@ -1,0 +1,78 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""apply-script-purposes.py —— 把人工逆向结论（ref/script-purposes.json）合并进
+机器索引（ref/script-functions.json），并打印覆盖率。
+
+为什么要两份文件：
+  * `ref/script-functions.json` 由 `scripts/scan-script-functions.py` **可复现重生成**，
+    重生成会清空 `purpose`；
+  * `ref/script-purposes.json` 是**人工结论文本**（用途一句话 + 地址证据 + 下一步），
+    小而可评审；本脚本负责把前者盖到后者上。
+所以：逆向结论一律写进 `ref/script-purposes.json`，再跑一次本脚本。
+
+用法：
+  python scripts/apply-script-purposes.py            # 合并并打印统计
+  python scripts/apply-script-purposes.py --check    # 只检查（不写），有未覆盖则退出码 1
+"""
+import argparse
+import io
+import json
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+FUNCS = os.path.join(ROOT, 'ref', 'script-functions.json')
+PURP = os.path.join(ROOT, 'ref', 'script-purposes.json')
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--check', action='store_true')
+    a = ap.parse_args()
+    funcs = json.load(io.open(FUNCS, encoding='utf-8'))
+    purp = json.load(io.open(PURP, encoding='utf-8'))
+    table = purp['purposes']
+
+    known = {r['fn'] for r in funcs['functions']}
+    unknown = sorted(set(table) - known)
+    if unknown:
+        print('ERROR: purposes mention functions not in the index: %s' % ', '.join(unknown))
+        return 2
+
+    filled = 0
+    instr = 0
+    for r in funcs['functions']:
+        e = table.get(r['fn'])
+        if not e:
+            r['purpose'] = None
+            r.pop('purpose_evidence', None)
+            r.pop('purpose_next', None)
+            r.pop('purpose_confidence', None)
+            continue
+        r['purpose'] = e['purpose']
+        r['purpose_evidence'] = e['evidence']
+        r['purpose_next'] = e.get('next')
+        r['purpose_confidence'] = e.get('confidence', '?')
+        filled += 1
+        instr += r['instr']
+
+    total = funcs['todo']
+    total_instr = sum(r['instr'] for r in funcs['functions'])
+    print('functions: %d filled / %d (%.1f%%)' % (filled, total, 100.0 * filled / total))
+    print('instructions: %d / %d (%.1f%%)' % (instr, total_instr, 100.0 * instr / total_instr))
+    todo = [r for r in funcs['functions'] if not r['purpose']]
+    todo.sort(key=lambda r: (-r['instr'], r['fn']))
+    print('next 10 by size:')
+    for r in todo[:10]:
+        print('  %-9s %7d instr  callers %4d  %s'
+              % (r['fn'], r['instr'], r['callers'], r['sig'][:60]))
+    if not a.check:
+        io.open(FUNCS, 'w', encoding='utf-8', newline='\n').write(
+            json.dumps(funcs, ensure_ascii=False, indent=1))
+        print('wrote', os.path.relpath(FUNCS, ROOT).replace('\\', '/'))
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
