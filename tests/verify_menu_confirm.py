@@ -490,6 +490,20 @@ def check_option(d, ins):
     counts = {col(s['args'], 1352) for s in t2}
     if not counts <= {1, 2, 3, 4, 5, 6, True, False, 's5'}:
         fails.append('type 2 col1352 has unexpected values %r' % (counts,))
+
+    # 第 131 轮：项表分组（ref/script-option-items.json）
+    items = json.load(io.open(os.path.join(ROOT, 'ref', 'script-option-items.json'),
+                              encoding='utf-8'))
+    if len(items['groups']) != 22 or items['type2_rows'] != 47:
+        fails.append('option items: %d groups / %d rows, expected 22 / 47'
+                     % (len(items['groups']), items['type2_rows']))
+    bykey = {str(g['key']): g for g in items['groups']}
+    got = [bykey[str(k)]['option_values'] for k in (200, 201, 202, 203, 204)]
+    if got != [['2'], ['3'], ['4'], ['5'], ['6']]:
+        fails.append('keys 200..204 option values %r, expected 2..6' % (got,))
+    if bykey['70']['option_values'] != ['False', 'True']:
+        fails.append('key 70 option values %r, expected False/True'
+                     % (bykey['70']['option_values'],))
     return fails
 
 

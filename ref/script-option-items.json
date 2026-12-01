@@ -1,0 +1,275 @@
+{
+ "schema": "fvp-script-option-items/1",
+ "note": "OPTION 项表第一版：只从冻结定义集按 (键, 值来源) 分组，不推断名称。option_values 是该组各行 1352 列的取值。",
+ "type2_rows": 47,
+ "groups": [
+  {
+   "key": 10,
+   "value_source": 100,
+   "option_values": [
+    "s5"
+   ],
+   "rows": [
+    "0x2AD12"
+   ],
+   "track": 275
+  },
+  {
+   "key": 10,
+   "value_source": 0,
+   "option_values": [
+    "1"
+   ],
+   "rows": [
+    "0x2BC04"
+   ],
+   "track": 60
+  },
+  {
+   "key": 100,
+   "value_source": 0,
+   "option_values": [
+    "1"
+   ],
+   "rows": [
+    "0x2B0A5",
+    "0x2B4F3",
+    "0x2B895",
+    "0x2BAB0",
+    "0x2C083"
+   ],
+   "track": 190
+  },
+  {
+   "key": 11,
+   "value_source": 0,
+   "option_values": [
+    "1"
+   ],
+   "rows": [
+    "0x2BC32"
+   ],
+   "track": 60
+  },
+  {
+   "key": 20,
+   "value_source": 0,
+   "option_values": [
+    "1"
+   ],
+   "rows": [
+    "0x2BC6D"
+   ],
+   "track": 60
+  },
+  {
+   "key": 200,
+   "value_source": "g892",
+   "option_values": [
+    "2"
+   ],
+   "rows": [
+    "0x2AFBC",
+    "0x2B40A",
+    "0x2B7AC",
+    "0x2B9C7",
+    "0x2BF9A"
+   ],
+   "track": 280
+  },
+  {
+   "key": 201,
+   "value_source": "g892",
+   "option_values": [
+    "3"
+   ],
+   "rows": [
+    "0x2AFEB",
+    "0x2B439",
+    "0x2B7DB",
+    "0x2B9F6",
+    "0x2BFC9"
+   ],
+   "track": 280
+  },
+  {
+   "key": 202,
+   "value_source": "g892",
+   "option_values": [
+    "4"
+   ],
+   "rows": [
+    "0x2B049",
+    "0x2B497",
+    "0x2B839",
+    "0x2BA54",
+    "0x2C027"
+   ],
+   "track": 280
+  },
+  {
+   "key": 203,
+   "value_source": "g892",
+   "option_values": [
+    "5"
+   ],
+   "rows": [
+    "0x2B01A",
+    "0x2B468",
+    "0x2B80A",
+    "0x2BA25",
+    "0x2BFF8"
+   ],
+   "track": 280
+  },
+  {
+   "key": 204,
+   "value_source": "g892",
+   "option_values": [
+    "6"
+   ],
+   "rows": [
+    "0x2B078",
+    "0x2B4C6",
+    "0x2B868",
+    "0x2BA83",
+    "0x2C056"
+   ],
+   "track": 280
+  },
+  {
+   "key": 21,
+   "value_source": 0,
+   "option_values": [
+    "1"
+   ],
+   "rows": [
+    "0x2BC9B"
+   ],
+   "track": 60
+  },
+  {
+   "key": 25,
+   "value_source": 0,
+   "option_values": [
+    "1"
+   ],
+   "rows": [
+    "0x2BD33"
+   ],
+   "track": 60
+  },
+  {
+   "key": 26,
+   "value_source": 0,
+   "option_values": [
+    "1"
+   ],
+   "rows": [
+    "0x2BD61"
+   ],
+   "track": 60
+  },
+  {
+   "key": 30,
+   "value_source": 0,
+   "option_values": [
+    "1"
+   ],
+   "rows": [
+    "0x2BE48"
+   ],
+   "track": 60
+  },
+  {
+   "key": 300,
+   "value_source": 0,
+   "option_values": [
+    "1"
+   ],
+   "rows": [
+    "0x2BF6C"
+   ],
+   "track": 60
+  },
+  {
+   "key": 31,
+   "value_source": 0,
+   "option_values": [
+    "1"
+   ],
+   "rows": [
+    "0x2BE76"
+   ],
+   "track": 60
+  },
+  {
+   "key": 40,
+   "value_source": 0,
+   "option_values": [
+    "1"
+   ],
+   "rows": [
+    "0x2BEB1"
+   ],
+   "track": 60
+  },
+  {
+   "key": 41,
+   "value_source": 0,
+   "option_values": [
+    "1"
+   ],
+   "rows": [
+    "0x2BEDF"
+   ],
+   "track": 60
+  },
+  {
+   "key": 5,
+   "value_source": 0,
+   "option_values": [
+    "1"
+   ],
+   "rows": [
+    "0x2BDEC"
+   ],
+   "track": 60
+  },
+  {
+   "key": 51,
+   "value_source": 0,
+   "option_values": [
+    "1"
+   ],
+   "rows": [
+    "0x2B607"
+   ],
+   "track": 60
+  },
+  {
+   "key": 6,
+   "value_source": 0,
+   "option_values": [
+    "1"
+   ],
+   "rows": [
+    "0x2BE1A"
+   ],
+   "track": 60
+  },
+  {
+   "key": 70,
+   "value_source": "g3013",
+   "option_values": [
+    "False",
+    "True"
+   ],
+   "rows": [
+    "0x2B750",
+    "0x2B77E"
+   ],
+   "track": 189
+  }
+ ]
+}
