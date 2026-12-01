@@ -1202,6 +1202,15 @@ def build_steps(args):
                            'arguments in ref/title-bg-motion.json, so the table and the script '
                            'baseline cannot drift apart'))
 
+    # 6.49696m 正文入口：脚本从未进入「本編テスト」(0x50B96)
+    vse = os.path.join(HERE, 'verify_story_entry_path.py')
+    steps.append(Step('verify_story_entry_path.py', [PY, '-X', 'utf8', vse], 240,
+                      skip_reason=None,
+                      note='a story --pctrace executes 0x22F48 once but 0x23423 (the call into '
+                           'the story-test entry) and 0x50B96 (that function, which contains the '
+                           'fc_ dispatch and the system-menu open) zero times: the shell runs a '
+                           'different script path, which is why the quick bar does nothing'))
+
     # 6.49697 ② 的验收：FVPS v3 场景回放 == 实时帧（逐像素；缺数据时 SKIP）
     vsr = os.path.join(HERE, 'verify_scene_replay.py')
     steps.append(Step('verify_scene_replay.py', [PY, '-X', 'utf8', vsr], 900,
