@@ -255,6 +255,29 @@ def check_option(d, ins):
     want(0x7146C, 'popglobal', 1429, 'option init -1')
     want(0x71477, 'pushglobal', 1422, 'page global read')
     want(0x7147A, 'pushint8', 3, 'page global compare')
+
+    # 0x709B4 是键值表写入器，不是渲染器（第 120 轮更正）
+    want(0x709BD, 'pushglobal', 1314, 'value table length')
+    want(0x709C8, 'garr_read', 1353, 'value table key column')
+    want(0x709D7, 'garr_write', 1351, 'value table value column')
+
+    # 选中项按类型表 1336 分派
+    want(0x715A0, 'garr_read', 1336, 'type table')
+    want(0x715BF, 'call', 0x72578, 'types 1/3/11')
+    want(0x715D7, 'call', 0x728CD, 'type 8')
+    want(0x715FD, 'call', 0x71985, 'types 2/4')
+    want(0x71605, 'call', 0x729C4, 'types 2/4 second')
+    want(0x7161D, 'call', 0x73242, 'type 5')
+    want(0x719B2, 'pushint16', 128, 'focus gain')
+
+    # 退出清理：20 个图形槽 + two sound ids
+    want(0x71682, 'pushint16', 2500, 'cleanup slot lo')
+    want(0x71685, 'pushint16', 3499, 'cleanup slot hi')
+    want(0x7168D, 'pushint16', 2500, 'first GraphLoad')
+    want(0x71691, 'syscall', 22, 'GraphLoad release')
+    want(0x71712, 'pushint16', 2519, 'last GraphLoad')
+    want(0x7171D, 'pushint8', 32, 'se id')
+    want(0x71729, 'pushglobal', 213, 'bgm id')
     return fails
 
 

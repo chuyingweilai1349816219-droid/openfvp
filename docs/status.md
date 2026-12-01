@@ -58,6 +58,8 @@
 | OPTION master | `0x7076A`，模式在 `global[1411]`：1→`0x71277`（设置）、2→`0x6E46B(2)`（save）、3→`0x6E46B(1)`（load）、`0xFFFF`→返回、其它→`Debmess('[OPTION_MASTER] error code.')` | 脚本 `0x7076A..0x707E2`（第 119 轮） |
 | 存/读/设置同一入口 | wrapper `0x70869/0x70875/0x70881` 各只有 3 条指令；系统菜单第 5/1/2 项与正文 `0x3D483/0x3D541` 都调它们 | `ref/script-option-screen.json` |
 | OPTION 屏骨架 | `0x71277..0x71739`：两页 `opt_sheet1/2`→图元 2500、`opt_parts`→2501、`opt_parts_w{1,2}`→2502；6 个数值项 prim 33/35/36/37/38/58 ← `global[1408/1380/1382/1383/1384/1385]`，渲染 `0x709B4(prim,value)` | 脚本 `0x71277..0x714D0` |
+| OPTION 项表 | `0x709B4` 是**键值表写入器**（键列 `garr[1353]`、值列 `garr[1351]`、表长 `global[1314]`），不是渲染器；选中项 `global[1406]` 按类型表 `garr[1336]` 分派到 `0x72578`(1/3/11)/`0x728CD`(8)/`0x71985`(2/4)/`0x73242`(5) | 脚本 `0x709B4..0x709E1`、`0x715A0..0x7161D`（第 120 轮更正） |
+| OPTION 退出清理 | `ThreadExit(15)` → `TextClear(1429)` → 图元批量 2500..3499 → **GraphLoad(2500..2519,false) ×20** → `global[1404]=false` → SE 32 / BGM `global[213]` 的 Stop+Load | 脚本 `0x71665..0x71737` |
 
 ### 主动降级（缺最后一环，不猜、不改坏）
 

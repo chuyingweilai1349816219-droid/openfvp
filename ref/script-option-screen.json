@@ -58,7 +58,43 @@
       {"prim": 38, "global": 1384, "pc": "0x714C6"},
       {"prim": 58, "global": 1385, "pc": "0x714D0"}
     ],
-    "value_render": {"entry": "0x709B4", "signature": "(prim_id, value)", "pc_examples": ["0x7149A", "0x714AD"]},
+    "value_writer": {
+      "entry": "0x709B4",
+      "signature": "(prim_id, value)",
+      "body": "for i < global[1314]: if garr[1353][i] == prim_id then garr[1351][i] = value",
+      "evidence": ["0x709BD pushglobal[1314]", "0x709C6 garr_read[1353]", "0x709D7 garr_write[1351]"],
+      "corrects": "第 119 轮把它记成「数值渲染入口」。它是**键值表写入器**，不画东西；global[1314] 是表长即项数上界"
+    },
+    "dispatch": {
+      "index_global": 1406,
+      "type_table": 1336,
+      "types_seen": [1, 2, 3, 4, 5, 8, 11],
+      "handlers": [
+        {"types": [1, 3, 11], "pc": "0x715BF", "fn": "0x72578"},
+        {"types": [8], "pc": "0x715D7", "fn": "0x728CD"},
+        {"types": [2, 4], "pc": "0x715F9", "fn": "0x71985", "extra": "随后 0x71605 call 0x729C4(index)"},
+        {"types": [5], "pc": "0x7161D", "fn": "0x73242"}
+      ],
+      "focus": {
+        "entry": "0x71985",
+        "signature": "(index, focus)",
+        "note": "按类型再分派：1/3/11->0x7268A、8->0x7291D、2->0x72C82…；focus 为真时传 128，为假时传 false(0)",
+        "evidence": ["0x719B2 pushint16[128]", "0x719C2 pushfalse"]
+      }
+    },
+    "cleanup": {
+      "pcs": ["0x71665", "0x71737"],
+      "steps": [
+        "ThreadExit(15) 0x71671",
+        "TextClear(global[1429]) 0x71679，随后 global[1429] = -1",
+        "0x71688 call 0x70A1C(2500, 3499) 图元批量操作",
+        "0x7168D..0x71716 GraphLoad(2500..2519, false) 连续 20 次 = 释放 20 个图形槽",
+        "global[1404] = false 0x71719",
+        "SoundStop(32)/SoundLoad(32) 0x7171F/0x71725，AudioStop(global[213])/AudioLoad(global[213]) 0x7172D/0x71734"
+      ],
+      "slot_range": [2500, 2519],
+      "sound_ids": {"se": 32, "bgm": 213}
+    },
     "init_state": {
       "0x71455": "global[1404] = true",
       "0x7145A": "global[1410] = false",
