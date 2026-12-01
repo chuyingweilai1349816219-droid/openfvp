@@ -820,7 +820,11 @@ Motion 执行器族的门控是 `g1551 == 0 && g245 == false`（Alpha 支另加 
 `local26 ← 0x51F4F / 0x51FC4 / 0x5202D`（最后一处紧贴调用）；**`local18`/`local19` 全函数没有任何写点**
 （`copystack 18/19` 命中 0）⇒ 实际传 false/false。
 
-**`arg1`/`arg2` 已定（第 196 轮）**：调用方用 `0x517A5 ← syscall 29 InputGetCursX`、`0x517AB ← syscall 30 InputGetCursY` 的返回值填 ⇒ 模态框跟随光标位置。
+**光标 X/Y 的位置已定（第 196 轮，附订正）**：调用方 `0x517A5 ← syscall 29 InputGetCursX`、
+`0x517AB ← syscall 30 InputGetCursY` 写的是 local16/local17，而压栈顺序是
+`local0, local1, local16, local17, local18, local19, local26, false` ⇒ **光标是 `arg3`/`arg4`**
+（不是 arg1/arg2）；`arg5`/`arg6` 恒 false、`arg7 = true`（`0x5202D`）、`arg8 = false`；
+`arg1`/`arg2` = local0/local1（写点 `0x51EE8`/`0x51EEE` 等 4 处，语义待查）。
 
 **仍 ?**：`local26`（第 7 实参）的语义（`0x51F4F/0x51FC4/0x5202D` 三处赋值）、`local27 == 1` 分支、`0x3B260..0x3B420`、`0x2361E`。
 

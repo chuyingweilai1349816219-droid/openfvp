@@ -4,6 +4,20 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-02（三百四十续）：**订正** 光标 X/Y 是 `0x3B220` 的 arg3/arg4
+
+第 196 轮末（订正前一轮）。
+
+- 上一轮把「光标 X/Y」写成 `arg1`/`arg2`；实际压栈顺序是
+  `pushstack 0, 1, 16, 17, 18, 19, 26` + `pushfalse` ⇒
+  `arg1`=local0、`arg2`=local1、**`arg3`=local16（`InputGetCursX`）**、**`arg4`=local17（`InputGetCursY`）**、
+  `arg5`=local18（零写点）、`arg6`=local19（零写点）、`arg7`=local26（`0x5202D pushtrue`）、`arg8`=false。
+- ⇒ 模态框仍在光标处弹出，但落在 arg3/arg4；`arg1`/`arg2` = local0/local1（写点 `0x51EE8`/`0x51EEE`/`0x533CB`/`0x533D4`，
+  语义待查）。
+- 仍 ?：local0/1、`arg7` 的用途、`local27 == 1` 分支、`0x3B260..0x3B420`、`0x2361E`。
+
+覆盖 2,249/2,249（A 116 / G 2,133 / ? 0）；`check-docs` PASS。
+
 ## [未发布] — 2026-12-02（三百三十九续）：`0x3B220` 的 arg1/arg2 = 鼠标光标 X/Y
 
 第 196 轮（接上一轮的实参来源，直接落地）。
