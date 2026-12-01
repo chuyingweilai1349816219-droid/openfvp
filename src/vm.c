@@ -1121,7 +1121,8 @@ static void fvp_step(FvpVM *vm, FvpThread *t)
             vm->globals[ins->w] = v;
             vm->globals_set[ins->w] = 1u;
             if (getenv("FVP_DBG_POPGLOBAL") != NULL &&
-                ins->w >= 222 && ins->w <= 236) {
+                ((ins->w >= 222 && ins->w <= 236) || ins->w == 121 ||
+                 ins->w == 848)) {
                 fprintf(stderr, "popglobal[%u] type=%u i=%lld pc=0x%x",
                         (unsigned)ins->w, (unsigned)v.type,
                         (long long)v.i,
