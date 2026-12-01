@@ -4,6 +4,56 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-01（二百一十三续）：定位到立绘的脚本显示函数 —— scale 恒 600，字段来自四个脚本 pc
+
+上一轮说「字段写入不经过 VM syscall」。加上 pc 以后否定掉：它们**都**经过脚本，
+只是走的是载入包装函数，而 `FVP_DBG_PRIM` 的 id 过滤取不到（`fvp_gfx_argc`
+重排后的参数在 `raw[]` 里）。本轮改用弱函数把 VM 的当前 pc 送进 gfx 层。
+
+### 1. 四个字段的真实来源（A 类，脚本 pc）
+
+```
+set prim=105 field=0  v=4     pc=0x35C0B   TYPE=4（PrimSetSprt 包装）
+set prim=105 field=16 v=6     pc=0x35C0B   GRAPH=6
+set prim=105 field=11 v=1500  pc=0x35B03   OP1=1500（PrimSetOP 包装）
+set prim=105 field=12 v=1662  pc=0x35B03   OP2=1662
+set prim=105 field=5  v=-468  pc=0x35D51   X=-468（PrimSetXY 包装）
+set prim=105 field=6  v=210   pc=0x35D51   Y=210
+set prim=105 field=14 v=600   pc=0x4A99B   SCALE_X=600（立绘显示函数内）
+set prim=105 field=15 v=600   pc=0x4A99B   SCALE_Y=600
+```
+
+`0x35C0B` / `0x35B03` / `0x35D51` 都落在载入包装区（`0x35A0D` 一带），参数来自
+脚本栈；只有 **`0x4A99B` 在正文函数里**。
+
+### 2. 脚本里 scale 是常量 600
+
+```
+0x4A981 pushstack [7]
+0x4A983 pushint16 [400]
+0x4A986 sub                  ; stack[7] -= 400
+0x4A989 pushstack [3]        ; prim id
+0x4A98B pushstack [7]
+0x4A98D syscall [91]         ; PrimSetZ(prim, stack[7])
+0x4A990 pushstack [3]
+0x4A992 pushstack [8]        ; angle
+0x4A994 pushint16 [1000]
+0x4A997 pushint16 [400]
+0x4A99A sub                  ; 1000 - 400
+0x4A99B syscall [82]         ; PrimSetRS(prim, angle, 600)
+```
+
+⇒ **立绘缩放是脚本写死的 `1000−400 = 600`**，与素材尺寸无关。
+这也说明「按素材尺寸自适应缩放」这条思路从根上就不对。
+
+### 3. 下一轮
+
+读这个正文函数的入口（`0x4A900` 往前，`initstack [6,0]` 的 6 个参数）和调用者，
+把 `stack[249..254]`（prim id / angle / x / y）的来源定死 —— X/Y 的 `-468, 210`
+就是这个函数的入参，拿到调用者的实参就能知道脚本想让立绘落在哪。
+
+门禁：`make check` 全绿；`verify_gfx` 289 px / PSNR 49.95 / SSIM 0.99971（未动）。
+
 ## [未发布] — 2026-12-01（二百一十二续）：`PrimSetDraw` 写的是 prim+0x5 —— 我们默认 draw=1 是对的
 
 上一轮怀疑「立绘可能不该画」。本轮把这个前提查清，结论是**该画**，方向否掉。

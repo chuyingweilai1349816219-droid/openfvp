@@ -312,6 +312,27 @@ static int fvp_sys_gfx(FvpVM *vm, FvpThread *t, const FvpValue *a,
         return 0;
     }
     id = (argc > 0) ? fvp_gfx_int(&a[0]) : 0;
+    /* 诊断 FVP_DBG_PRIM=<id>：这里才是 PrimSet* 真正被处理的地方，带上当时的 pc，
+     * 用来定位"是谁给这个图元写了 TYPE/GRAPH/OP/X/Y/SCALE"。只读。 */
+    if (getenv("FVP_DBG_PRIM") != NULL && argc > 0 &&
+        a[0].type == (uint8_t)FVP_INT &&
+        id == atoi(getenv("FVP_DBG_PRIM"))) {
+        uint32_t q;
+
+        fprintf(stderr, "[gfx prim%d] cid=%u argc=%u pc=0x%x steps=%llu",
+                id, (unsigned)cid, (unsigned)argc,
+                vm->cur != NULL ? (unsigned)vm->cur->pc : 0u,
+                (unsigned long long)vm->steps);
+        for (q = 1; q < argc && q < 6u; ++q) {
+            if (a[q].type == (uint8_t)FVP_INT) {
+                fprintf(stderr, " a%u=%lld", (unsigned)q,
+                        (long long)a[q].i);
+            } else {
+                fprintf(stderr, " a%u=<t%u>", (unsigned)q, (unsigned)a[q].type);
+            }
+        }
+        fputc('\n', stderr);
+    }
     if (getenv("FVP_DEBUG_MOTION") != NULL &&
         (cid == 42u || cid == 48u || cid == 54u)) {
         uint32_t q;

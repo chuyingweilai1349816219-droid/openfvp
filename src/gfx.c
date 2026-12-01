@@ -3510,6 +3510,16 @@ int gfx_prim_reset(Gfx *g, int id)
     return 0;
 }
 
+/* 诊断用：VM 每步调 fvp_dbg_set_pc() 把当前 pc 送进来，供 FVP_DBG_PRIM_SET
+ * 打印"是哪个 pc 改了图元字段"。vm.c 用 weak 函数引用，headless 不链接
+ * gfx.c 时符号为 NULL、调用被跳过。 */
+static unsigned g_dbg_cur_pc;
+
+void fvp_dbg_set_pc(unsigned pc)
+{
+    g_dbg_cur_pc = pc;
+}
+
 int gfx_set_prim(Gfx *g, int id, int field, int v)
 {
     GfxPrim *p = prim_at(g, id);
@@ -3525,7 +3535,8 @@ int gfx_set_prim(Gfx *g, int id, int field, int v)
          field == GFX_F_SCALE_X || field == GFX_F_SCALE_Y ||
          field == GFX_F_PARENT || field == GFX_F_TYPE ||
          field == GFX_F_DRAW || field == GFX_F_OP1 || field == GFX_F_OP2)) {
-        fprintf(stderr, "set prim=%d field=%d v=%d\n", id, field, v);
+        fprintf(stderr, "set prim=%d field=%d v=%d pc=0x%x\n", id, field, v,
+                g_dbg_cur_pc);
     }
     switch (field) {
     case GFX_F_TYPE:
