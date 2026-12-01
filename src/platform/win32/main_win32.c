@@ -2691,15 +2691,58 @@ static void dump_draw_items(Gfx *g, double now)
     for (i = 0; i < n; i++) {
         const GfxDrawItem *it = gfx_draw_item(g, i);
         int gr = -1;
+        int px = 0;
+        int py = 0;
+        int ix = 0;
+        int iy = 0;
 
         if (it == NULL) {
             continue;
         }
         (void)gfx_get_prim(g, it->prim, GFX_F_GRAPH, &gr);
-        fvp_logf("draw[%d] prim=%d graph=%d name='%s' xy=%d,%d wh=%d,%d "
-                 "alpha=%d mode=%d",
-                 i, it->prim, gr, it->name, it->x, it->y, it->w, it->h,
-                 it->alpha, it->mode);
+        (void)gfx_get_prim(g, it->prim, GFX_F_X, &px);
+        (void)gfx_get_prim(g, it->prim, GFX_F_Y, &py);
+        if (gr >= 0) {
+            (void)gfx_image_offset(g, gr, &ix, &iy);
+        }
+        {
+            int par = -1;
+            int pxx = 0;
+            int pyy = 0;
+            int ax = px;
+            int ay = py;
+            int guard = 0;
+            int scx = 0;
+            int scy = 0;
+
+            (void)gfx_get_prim(g, it->prim, GFX_F_SCALE_X, &scx);
+            (void)gfx_get_prim(g, it->prim, GFX_F_SCALE_Y, &scy);
+
+            (void)gfx_get_prim(g, it->prim, GFX_F_PARENT, &par);
+            {
+                int q = par;
+                while (q > 0 && guard++ < 32) {
+                    int qx = 0;
+                    int qy = 0;
+                    int qp = -1;
+
+                    (void)gfx_get_prim(g, q, GFX_F_X, &qx);
+                    (void)gfx_get_prim(g, q, GFX_F_Y, &qy);
+                    (void)gfx_get_prim(g, q, GFX_F_PARENT, &qp);
+                    ax += qx;
+                    ay += qy;
+                    q = qp;
+                }
+            }
+            pxx = ax;
+            pyy = ay;
+            fvp_logf("draw[%d] prim=%d graph=%d name='%s' xy=%d,%d wh=%d,%d "
+                     "alpha=%d mode=%d primxy=%d,%d imgxy=%d,%d parent=%d "
+                     "abspos=%d,%d scale=%d,%d",
+                     i, it->prim, gr, it->name, it->x, it->y, it->w, it->h,
+                     it->alpha, it->mode, px, py, ix, iy, par, pxx, pyy, scx,
+                     scy);
+        }
     }
 }
 
