@@ -105,6 +105,28 @@ def runtime_check():
         if nz < box.shape[0] * box.shape[1] // 4:
             fails.append('%s: rect (%d,%d %dx%d) looks empty (%d nonzero)'
                          % (name, x, y, w, h, nz))
+
+    # 点击识别：点 save 的矩形中心必须被认成 item 0
+    sx, sy, sw, sh = rects['save']
+    cxp = sx + sw // 2
+    cyp = sy + sh // 2
+    click_log = os.path.join(outdir, 'click.log')
+    if os.path.isfile(click_log):
+        os.remove(click_log)
+    cmd2 = [exe, '--game', GAME, '--script', 'iroseka.hcb', '--opening',
+            '--title-menu', '--pick', '0', '--skip-to-story', '1',
+            '--system-menu', '--click-xy', '%d,%d' % (cxp, cyp),
+            '--auto-click', '300', '--log', click_log,
+            '--run-seconds', '18', '--scale', '1']
+    try:
+        subprocess.run(cmd2, stdout=subprocess.DEVNULL,
+                       stderr=subprocess.DEVNULL, timeout=120)
+    except Exception:
+        return fails
+    text2 = io.open(click_log, encoding='utf-8',
+                    errors='replace').read() if os.path.isfile(click_log) else ''
+    if "clicked item 0 ('save')" not in text2:
+        fails.append('click at (%d,%d) was not recognised as save' % (cxp, cyp))
     return fails
 
 

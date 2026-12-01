@@ -1738,10 +1738,41 @@ static unsigned char *shell_read_file(const wchar_t *path, size_t *len_out)
  *
  * 资产加载到槽 0x0F00+i（外字用 0x0F80 起、标题用 4000+ 图元，都不冲突），
  * 图元用 5000+i，默认 draw=0，由 --system-menu 打开。 */
+static int system_menu_visible = 0;
+
 static const char *const SYSTEM_MENU_ASSETS[8] = {
     "sys_save_1", "sys_load_1", "sys_hidewin_1", "sys_undo_1",
     "sys_config_1", "sys_title_1", "sys_exit_1", "sys_return_1"
 };
+
+static const char *const SYSTEM_MENU_ACTIONS[8] = {
+    "save", "load", "hidewin", "undo", "config", "title", "exit", "return"
+};
+
+/* 8 项的 rect（与 ref/ingame-menu.json 的 system.items[].rect 相同，
+ * 也就是 graph.bin 里 sys_*_1 的 HZC1 头）。 */
+static const int SYSTEM_MENU_RECT[8][4] = {
+    {1596, 229, 163, 60}, {1371, 294, 173, 61},
+    {1218, 395, 165, 59}, {1079, 513, 190, 61},
+    {953, 634, 240, 61},  {964, 755, 184, 59},
+    {966, 875, 152, 59},  {860, 995, 258, 60}
+};
+
+/* 画布坐标命中哪一项：返回 0..7，未命中 -1。矩形左闭右开（与 PrimHit 同约定）。 */
+static int system_menu_hit(int cx, int cy)
+{
+    int i;
+
+    for (i = 0; i < 8; ++i) {
+        const int *r = SYSTEM_MENU_RECT[i];
+
+        if (cx >= r[0] && cx < r[0] + r[2] &&
+            cy >= r[1] && cy < r[1] + r[3]) {
+            return i;
+        }
+    }
+    return -1;
+}
 
 static int system_menu_load(Gfx *gfx)
 {
@@ -1772,6 +1803,7 @@ static void system_menu_set_visible(Gfx *gfx, int on)
 {
     int i;
 
+    system_menu_visible = on ? 1 : 0;
     for (i = 0; i < 8; ++i) {
         (void)gfx_set_prim(gfx, 5000 + i, GFX_F_DRAW, on ? 1 : 0);
     }
@@ -4974,6 +5006,15 @@ int WINAPI WinMain(HINSTANCE inst, HINSTANCE prev, LPSTR cmdline, int show)
                             }
                         }
                     }
+                }
+            }
+            if (system_menu_visible && click_edges > 0) {
+                int hit = system_menu_hit(vm.cx, vm.cy);
+
+                if (hit >= 0) {
+                    fvp_logf("system-menu: clicked item %d ('%s') at (%d,%d)",
+                             hit, SYSTEM_MENU_ACTIONS[hit], vm.cx, vm.cy);
+                    click_edges = 0;
                 }
             }
             if (gmenu.active) {

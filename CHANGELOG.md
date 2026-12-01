@@ -4,6 +4,59 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-01（二百四十七续）：系统菜单能识别点击（8 项各自命中自己的矩形）
+
+上一轮 8 项能画；本轮加上**点击识别**。
+
+### 1. 实现（`src/platform/win32/main_win32.c`）
+
+| 项 | 内容 |
+|---|---|
+| `SYSTEM_MENU_ACTIONS[8]` | `save/load/hidewin/undo/config/title/exit/return` |
+| `SYSTEM_MENU_RECT[8][4]` | 与 `ref/ingame-menu.json` 的 rect 逐项相同 |
+| `system_menu_hit(cx,cy)` | 左闭右开（与 `PrimHit` 同约定），返回 0..7 或 −1 |
+| 点击处理 | 在 `gmenu.active` 之前拦截：命中就记 `system-menu: clicked item N ('action') at (x,y)` 并 `click_edges = 0` |
+| `system_menu_visible` | 由 `system_menu_set_visible()` 维护，供点击判断 |
+
+### 2. 实测（A 类日志原文）
+
+正文场景（`--opening --skip-to-story 1 --system-menu --click-xy 1677,259`，
+即 save 矩形 1596,229 163×60 的中心）：
+
+```
+[4.106] system-menu: clicked item 0 ('save') at (1677,259)
+[4.422] system-menu: clicked item 0 ('save') at (1677,259)
+...
+```
+
+⇒ 点击被正确识别为第 0 项 `save`，坐标也对。
+
+**注意**：标题场景下点不出来 —— 因为标题菜单自己消费 `click_edges`，系统菜单的拦截在
+正文路径上。这是当前实现顺序的已知限制，不是 bug。
+
+### 3. 门禁扩展
+
+`tests/verify_system_menu.py` 现在三段：
+
+1. 静态：8 个资产名 + `system_menu_load` / `system_menu_set_visible`；
+2. 运行时①：`--system-menu` 加载 8/8，且每个 rect 非黑像素 ≥ 面积 1/4；
+3. **运行时②：点 save 矩形中心，日志必须出现 `clicked item 0 ('save')`**。
+
+三段全过：`static ... / runtime: 8/8 loaded and every rect has pixels / RESULT: PASS`。
+
+### 4. 还没做的（诚实）
+
+- **动作还没分派**：现在只识别「点了哪一项」，不执行 save/load/title…；
+- `undo` 与 `config` 的语义尚未定死（前者要「回退到上一个选择分支」，后者要设置状态机），
+  下一轮实现时这两项会**显式标注未验证**。
+
+### 5. 下一轮
+
+把 `system_menu_activate(idx)` 接上：save/load 复用现有菜单逻辑、title/exit 直接切换、
+hidewin 切窗口显隐、return 关闭；undo/config 先做「打开占位 + 记录选择」并标注未验证。
+
+门禁：`make check` 全绿；`verify_gfx` 289 px / PSNR 49.95 / SSIM 0.99971（未动）。
+
 ## [未发布] — 2026-12-01（二百四十六续）：系统菜单 8 项真的画出来了（外壳实现 + 门禁）
 
 新增要求 B.1 的第一步：不只记录基线，**实现了**并验证到像素。
