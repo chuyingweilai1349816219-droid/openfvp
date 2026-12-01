@@ -255,10 +255,10 @@
    "next": "0x24001 的语义未定，下一步读 0x24001"
   },
   "0x2354B": {
-   "purpose": "文本/位置工具（4 参）：arg2 必须落在 0..32 才生效；先调 0x234E3、0x23545，再调 0x2361B",
-   "evidence": "0x2354E pushstack 251/252/254 → call 0x234E3；0x23559 pushstack 251 + 两个 false → call 0x23545；0x23562 检查 arg2 不在 (-∞,0] 且 [32,+∞) 之外才继续；0x2357B call 0x2361B；648 个调用点",
+   "purpose": "纯脚本辅助（**语义未定 ?**）：调 0x234A3,0x234E5,0x2361E；读写全局 （无）",
+   "evidence": "0x2354B..0x23581 共 26 条指令；648 个调用点；callees=0x234A3,0x234E5,0x2361E；globals=无",
    "confidence": "?",
-   "next": "0x234E3 / 0x23545 / 0x2361B 各自职责未定，下一步读这三个（均在 0x23000..0x23750）"
+   "next": "逐条读 0x2354B..0x23581（26 条指令）"
   },
   "0x3AB0D": {
    "purpose": "**主输入轮询/等待循环**（20 个局部变量）：把一遍输入、计时器、光标、滚轮、脉冲、音频状态、prim 命中全部读一遍，决定是否继续等待；被 0x3B216（51,079 个调用点）调用",
@@ -549,10 +549,10 @@
    "next": "g154 的读者与语义未定，下一步 find pushglobal 154"
   },
   "0x234E5": {
-   "purpose": "文本/图元工具（0x2354B 链的一环，47 条指令）",
-   "evidence": "0x234E5 47 条指令；0x2354B 在 0x23554 调用它；49 调用点",
-   "confidence": "?",
-   "next": "0x2354B 的 4 个实参语义与 0x234E5/0x23545/0x2361B 的分工未定，下一步读 0x234E5..0x2354B"
+   "purpose": "按 arg3 ∈ {-1,-2} 选分支后调 0x35BCC；并对 arg2 做 0..32 范围检查后调 0x2361E（PrimGroupIn）",
+   "evidence": "0x234E5 47 条：`s254 1 neg eq` / `s254 2 neg eq` 两分支 → c0x35BCC；`s253 0 le` + `s253 32 ge` 范围检查 → c0x2361E",
+   "confidence": "G",
+   "next": "arg3 的 -1/-2 语义与 0x35BCC 的职责未定，下一步读 0x35BCC"
   },
   "0x42AC6": {
    "purpose": "转场等待包装：`DissolveWait` 后维护 `global[23]`（12 条指令）",
@@ -633,10 +633,10 @@
    "next": "换算系数未定"
   },
   "0x6BCCD": {
-   "purpose": "名前/文本链的公共子函数（被全部 19 个名前函数调用，451 条指令）",
-   "evidence": "0x6BCCD 451 条指令；0x00004/0x00117/…/0x01374 都以它为 callee；25 个调用点",
+   "purpose": "纯脚本辅助（**语义未定 ?**）：调 （无）；读写全局 g2631,g2637,g2643,g2649,g2655",
+   "evidence": "0x6BCCD..0x6C18D 共 451 条指令；25 个调用点；callees=无；globals=g2631,g2637,g2643,g2649,g2655,g2661",
    "confidence": "?",
-   "next": "它在名前链里的职责（文字缓冲？打字机效果？）未定，下一步读 0x6BCCD..0x6BCD0 入口与 0x74C04 的关系"
+   "next": "逐条读 0x6BCCD..0x6C18D（451 条指令）"
   },
   "0x537A6": {
    "purpose": "光标控制（216 条指令）：多次 `CursorMove` 维护光标位置/可见性",
@@ -795,16 +795,16 @@
    "next": "同 0x3746B"
   },
   "0x361FA": {
-   "purpose": "文本/图元工具（109 条指令，17 调用点）",
-   "evidence": "0x361FA 109 条指令、无 syscall；17 调用点",
-   "confidence": "?",
-   "next": "下一步读 0x361FA..0x36280 与它的调用者"
+   "purpose": "尺寸表 B 查询：id 1..10 → 返回 {600,768,960,1200,480,576,640,720,800,810}",
+   "evidence": "0x361FA 109 条：`14 N eq` 链逐值 ret2",
+   "confidence": "A",
+   "next": null
   },
   "0x360D5": {
-   "purpose": "文本/图元工具（109 条指令，14 调用点）",
-   "evidence": "0x360D5 109 条指令、无 syscall；14 调用点",
-   "confidence": "?",
-   "next": "下一步读 0x360D5..0x36150"
+   "purpose": "尺寸表 A 查询：id 1..10 → 返回 {800,1024,1280,1600,640,1024,1024,1280,1280,1440}",
+   "evidence": "0x360D5 109 条：`14 N eq` 链逐值 ret2（表值见字节码）",
+   "confidence": "A",
+   "next": null
   },
   "0x2A061": {
    "purpose": "调试输出：`[CG/REP_CharOpen] Num Error`（CG/回想角色展开编号越界）",
@@ -945,10 +945,10 @@
    "next": null
   },
   "0x5C94F": {
-   "purpose": "界面/列表处理（402 条指令，13 调用点）",
-   "evidence": "0x5C94F 402 条指令、无 syscall；13 调用点",
+   "purpose": "纯脚本辅助（**语义未定 ?**）：调 0x5CD9E,0x5F59B,0x5CEAB；读写全局 g829,g829,g829,g829,g829",
+   "evidence": "0x5C94F..0x5CD9D 共 402 条指令；13 个调用点；callees=0x5CD9E,0x5CEAB,0x5D041,0x5D156；globals=g829,g829,g829,g829,g829,g829",
    "confidence": "?",
-   "next": "下一步读 0x5C94F..0x5C9A0 与调用者"
+   "next": "逐条读 0x5C94F..0x5CD9D（402 条指令）"
   },
   "0x50B96": {
    "purpose": "主菜单输入循环（3,780 条指令）：`InputGetCursX/Y` 等轮询，写 `global[24]/[30]/[33]/[36]`",
@@ -1245,22 +1245,22 @@
    "next": null
   },
   "0x3C277": {
-   "purpose": "界面工具（37 条指令，9 调用点）",
-   "evidence": "0x3C277 37 条指令；9 调用点",
-   "confidence": "?",
-   "next": "下一步读 0x3C277..0x3C2C0"
+   "purpose": "图元批量隐藏：prim 54/57/60/63/66/69/72/75/78/84/81 全部 `PrimSetDraw(0)`",
+   "evidence": "0x3C277 37 条：`54 0 c0x23804`、`57 0 c0x23804` …（11 组）",
+   "confidence": "A",
+   "next": null
   },
   "0x41972": {
-   "purpose": "音频工具（33 条指令，9 调用点，位于 se_env 播放器 0x419B9 之前）",
-   "evidence": "0x41972 33 条指令；9 调用点；紧邻 0x419B9（se_env）",
+   "purpose": "纯脚本辅助（**语义未定 ?**）：调 0x4166E,0x4166E,0x4166E；读写全局 （无）",
+   "evidence": "0x41972..0x419B8 共 33 条指令；9 个调用点；callees=0x4166E；globals=无",
    "confidence": "?",
-   "next": "下一步读 0x41972..0x419B9"
+   "next": "逐条读 0x41972..0x419B8（33 条指令）"
   },
   "0x36331": {
-   "purpose": "FloatToInt 相关 thunk（9 条指令）",
-   "evidence": "0x36331 9 条指令；9 调用点",
-   "confidence": "?",
-   "next": "下一步读 0x36331..0x3639B"
+   "purpose": "按尺寸表 B 换算：`640 × arg / 0x361FA(?)`",
+   "evidence": "0x36331 9 条：`640 s254 mul c0x361FA pushtemp div ret2`",
+   "confidence": "A",
+   "next": null
   },
   "0x2A0E6": {
    "purpose": "CG/回想表操作（`garr[1368]/[1370]`，68 条指令）",
@@ -1275,16 +1275,16 @@
    "next": null
   },
   "0x3FA4B": {
-   "purpose": "界面工具（103 条指令，7 调用点）",
-   "evidence": "0x3FA4B 103 条指令；7 调用点",
+   "purpose": "纯脚本辅助（**语义未定 ?**）：调 （无）；读写全局 g1552,g161,g161,g161,g1552",
+   "evidence": "0x3FA4B..0x3FB5C 共 103 条指令；7 个调用点；callees=无；globals=g1552,g161,g161,g161,g1552,g161",
    "confidence": "?",
-   "next": "下一步读 0x3FA4B..0x3FAC0"
+   "next": "逐条读 0x3FA4B..0x3FB5C（103 条指令）"
   },
   "0x5A303": {
-   "purpose": "界面工具（234 条指令，6 调用点）",
-   "evidence": "0x5A303 234 条指令；6 调用点",
+   "purpose": "纯脚本辅助（**语义未定 ?**）：调 0x415AE,0x5A862,0x3F436；读写全局 g3,g3",
+   "evidence": "0x5A303..0x5A50C 共 234 条指令；6 个调用点；callees=0x3F436,0x415AE,0x5A862,0x5A8E4；globals=g3,g3",
    "confidence": "?",
-   "next": "下一步读 0x5A303..0x5A360"
+   "next": "逐条读 0x5A303..0x5A50C（234 条指令）"
   },
   "0x756AF": {
    "purpose": "`In` 方向 alpha 动画：`MotionAlpha` + 字符串 `In`（22 条指令）",
@@ -3423,28 +3423,28 @@
    "next": "具体作用的图元/界面未定：下一步读调用者 0x234E5, 0x2354B 与函数体"
   },
   "0x004CE": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 0x00318",
-   "evidence": "0x004CE..0x004DD 共 7 条指令；1 个调用点；globals_written=无；callees=0x00318",
-   "confidence": "?",
-   "next": "逐条读 0x004CE..0x004DD（7 条指令）确定它算的是什么"
+   "purpose": "转发包装：3 个实参 → `0x00318`（说话者「澪」名前面板（global[222]=3…）",
+   "evidence": "0x004CE..0x004DD：initstack + 3 个压栈 + call 0x00318 + ret",
+   "confidence": "G",
+   "next": null
   },
   "0x0E79F": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 g862；调 0x150CD,0x157A1,0x23827",
-   "evidence": "0x0E79F..0x0E7E2 共 28 条指令；4 个调用点；globals_written=g862；callees=0x150CD,0x157A1,0x23827,0x3793D",
-   "confidence": "?",
-   "next": "逐条读 0x0E79F..0x0E7E2（28 条指令）确定它算的是什么"
+   "purpose": "场景清场重绘（变体 -3，0 参）：与 0x0E717 同构，末尾把 -3 交给 0x3E0E5",
+   "evidence": "0x0E79F..0x0E7BA 与 0x0E717..0x0E754 逐条同构，唯一差异 0x0E7B6 pushint8 3/neg",
+   "confidence": "A",
+   "next": null
   },
   "0x0E7E3": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 g862；调 0x150CD,0x157A1,0x23827",
-   "evidence": "0x0E7E3..0x0E826 共 28 条指令；1 个调用点；globals_written=g862；callees=0x150CD,0x157A1,0x23827,0x3793D",
-   "confidence": "?",
-   "next": "逐条读 0x0E7E3..0x0E826（28 条指令）确定它算的是什么"
+   "purpose": "场景清场重绘（变体 -4，0 参）：同构，末尾 -4 交给 0x3E0E5",
+   "evidence": "同 0x0E79F，差异 0x0E7FA pushint8 4/neg",
+   "confidence": "A",
+   "next": null
   },
   "0x23376": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 0x7DC5F",
-   "evidence": "0x23376..0x2337F 共 4 条指令；1 个调用点；globals_written=无；callees=0x7DC5F",
-   "confidence": "?",
-   "next": "逐条读 0x23376..0x2337F（4 条指令）确定它算的是什么"
+   "purpose": "转发包装：0 个实参 → `0x7DC5F`（章节调度器：按 global[106] 选择要播…）",
+   "evidence": "0x23376..0x2337F：initstack + 0 个压栈 + call 0x7DC5F + ret",
+   "confidence": "G",
+   "next": null
   },
   "0x242D7": {
    "purpose": "场景内联片段：含台词『』（1992 条指令）",
@@ -3465,22 +3465,22 @@
    "next": "所属章节/子场景未定：下一步沿调用者往上找（本章体或子场景体）"
   },
   "0x26965": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 g3012；调 0x709B4,0x71821",
-   "evidence": "0x26965..0x269E2 共 47 条指令；4 个调用点；globals_written=g3012；callees=0x709B4,0x71821",
-   "confidence": "?",
-   "next": "逐条读 0x26965..0x269E2（47 条指令）确定它算的是什么"
+   "purpose": "OPTION 表初始化：g1587/g1588/g1589/g1574 与 g3012 比较，然后 `0x709B4`+`0x71821` 写行（键 200）",
+   "evidence": "0x26965 47 条：连续 `g1589/g1587/g1588/g1574 neq g3012` → T；再 `200 g3012` → c0x709B4、c0x71821",
+   "confidence": "G",
+   "next": "g1587..1589 与 g3012 的语义（页/项？）未定"
   },
   "0x269E3": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 0x73060",
-   "evidence": "0x269E3..0x269EE 共 5 条指令；1 个调用点；globals_written=无；callees=0x73060",
-   "confidence": "?",
-   "next": "逐条读 0x269E3..0x269EE（5 条指令）确定它算的是什么"
+   "purpose": "转发包装：1 个实参 → `0x73060`（图元 sprite 配置 + 图元加入父组（Pr…）",
+   "evidence": "0x269E3..0x269EE：initstack + 1 个压栈 + call 0x73060 + ret",
+   "confidence": "G",
+   "next": null
   },
   "0x28312": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 g1437；调 0x2822D,0x6D830",
-   "evidence": "0x28312..0x29018 共 1549 条指令；2 个调用点；globals_written=g1437；callees=0x2822D,0x6D830",
+   "purpose": "纯脚本辅助（**语义未定 ?**）：调 0x6D830,0x2822D,0x2822D；读写全局 g1437,g3018,g1399,g3018,g3018",
+   "evidence": "0x28312..0x29018 共 1549 条指令；2 个调用点；callees=0x2822D,0x6D830；globals=g1437,g3018,g1399,g3018,g3018,g3018",
    "confidence": "?",
-   "next": "逐条读 0x28312..0x29018（1549 条指令）确定它算的是什么"
+   "next": "逐条读 0x28312..0x29018（1549 条指令）"
   },
   "0x2977D": {
    "purpose": "场景内联片段：含台词『　？真紅　　』（266 条指令）",
@@ -3489,112 +3489,112 @@
    "next": "所属章节/子场景未定：下一步沿调用者往上找（本章体或子场景体）"
   },
   "0x29C1F": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 （无）",
-   "evidence": "0x29C1F..0x29C65 共 36 条指令；2 个调用点；globals_written=无；callees=无",
-   "confidence": "?",
-   "next": "逐条读 0x29C1F..0x29C65（36 条指令）确定它算的是什么"
+   "purpose": "区间判定：返回 1 当且仅当 `arg3 <= arg1 <= arg2`（三参比较），否则 0",
+   "evidence": "0x29C1F 36 条：`s252 s253 le` + `s252 s254 ge` + logand → 1 ret2 / 0 ret2",
+   "confidence": "A",
+   "next": null
   },
   "0x29C66": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 g1436；调 0x24124,0x6D830",
-   "evidence": "0x29C66..0x29FD4 共 446 条指令；1 个调用点；globals_written=g1436；callees=0x24124,0x6D830",
+   "purpose": "纯脚本辅助（**语义未定 ?**）：调 0x6D830,0x24124,0x24124；读写全局 g1436",
+   "evidence": "0x29C66..0x29FD4 共 446 条指令；1 个调用点；callees=0x24124,0x6D830；globals=g1436",
    "confidence": "?",
-   "next": "逐条读 0x29C66..0x29FD4（446 条指令）确定它算的是什么"
+   "next": "逐条读 0x29C66..0x29FD4（446 条指令）"
   },
   "0x29FD5": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 g1410,g1411；调 （无）",
-   "evidence": "0x29FD5..0x29FE2 共 7 条指令；1 个调用点；globals_written=g1410,g1411；callees=无",
-   "confidence": "?",
-   "next": "逐条读 0x29FD5..0x29FE2（7 条指令）确定它算的是什么"
+   "purpose": "状态设置：`global[1410]=true`、`global[1411]=arg1`",
+   "evidence": "0x29FD5 7 条：T G1410 s253 G1411 ret",
+   "confidence": "A",
+   "next": null
   },
   "0x2A010": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 （无）",
-   "evidence": "0x2A010..0x2A030 共 17 条指令；3 个调用点；globals_written=无；callees=无",
-   "confidence": "?",
-   "next": "逐条读 0x2A010..0x2A030（17 条指令）确定它算的是什么"
+   "purpose": "三态判定：arg==false → true；arg==true → false；否则 -1",
+   "evidence": "0x2A010 17 条：`s254 F eq`→T ret2；`s254 T eq`→F ret2；否则 1 neg ret2",
+   "confidence": "A",
+   "next": null
   },
   "0x2A031": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 （无）",
-   "evidence": "0x2A031..0x2A060 共 23 条指令；3 个调用点；globals_written=无；callees=无",
-   "confidence": "?",
-   "next": "逐条读 0x2A031..0x2A060（23 条指令）确定它算的是什么"
+   "purpose": "garr 表操作：读 garr[1370]",
+   "evidence": "0x2A031..0x2A060：garr_read=[1370]，garr_write=[]，call=[]",
+   "confidence": "G",
+   "next": "这几列属于哪张表（OPTION 1336..1357 / CG 1368..1374 / 其它）未逐列定，下一步按列号对照"
   },
   "0x2A4A9": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 g899,g900,g902；调 0x2A61F,0x2A787,0x2B4FA",
-   "evidence": "0x2A4A9..0x2A5ED 共 113 条指令；1 个调用点；globals_written=g899,g900,g902；callees=0x2A61F,0x2A787,0x2B4FA,0x2C08A",
-   "confidence": "?",
-   "next": "逐条读 0x2A4A9..0x2A5ED（113 条指令）确定它算的是什么"
+   "purpose": "garr 表打包转发：读 garr[1369,1370,1372] → 0x322B3",
+   "evidence": "0x2A4A9..0x2A5ED：garr_read=[1369, 1370, 1372]，garr_write=[]，call=['0x322B3', '0x2A61F', '0x41C24']",
+   "confidence": "G",
+   "next": "这几列属于哪张表（OPTION 1336..1357 / CG 1368..1374 / 其它）未逐列定，下一步按列号对照"
   },
   "0x2A5EE": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 g903,g904；调 （无）",
-   "evidence": "0x2A5EE..0x2A61E 共 22 条指令；2 个调用点；globals_written=g903,g904；callees=无",
-   "confidence": "?",
-   "next": "逐条读 0x2A5EE..0x2A61E（22 条指令）确定它算的是什么"
+   "purpose": "garr 表操作：读 garr[—]，写 garr[905]",
+   "evidence": "0x2A5EE..0x2A61E：garr_read=[]，garr_write=[905]，call=[]",
+   "confidence": "G",
+   "next": "这几列属于哪张表（OPTION 1336..1357 / CG 1368..1374 / 其它）未逐列定，下一步按列号对照"
   },
   "0x2A712": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 g904；调 （无）",
-   "evidence": "0x2A712..0x2A738 共 16 条指令；1 个调用点；globals_written=g904；callees=无",
-   "confidence": "?",
-   "next": "逐条读 0x2A712..0x2A738（16 条指令）确定它算的是什么"
+   "purpose": "garr 表操作：读 garr[—]，写 garr[905]",
+   "evidence": "0x2A712..0x2A738：garr_read=[]，garr_write=[905]，call=[]",
+   "confidence": "G",
+   "next": "这几列属于哪张表（OPTION 1336..1357 / CG 1368..1374 / 其它）未逐列定，下一步按列号对照"
   },
   "0x2A739": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 g902；调 （无）",
-   "evidence": "0x2A739..0x2A786 共 36 条指令；1 个调用点；globals_written=g902；callees=无",
-   "confidence": "?",
-   "next": "逐条读 0x2A739..0x2A786（36 条指令）确定它算的是什么"
+   "purpose": "garr 表操作：读 garr[1370]",
+   "evidence": "0x2A739..0x2A786：garr_read=[1370]，garr_write=[]，call=[]",
+   "confidence": "G",
+   "next": "这几列属于哪张表（OPTION 1336..1357 / CG 1368..1374 / 其它）未逐列定，下一步按列号对照"
   },
   "0x2A7B5": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 （无）",
-   "evidence": "0x2A7B5..0x2A7EC 共 26 条指令；1 个调用点；globals_written=无；callees=无",
-   "confidence": "?",
-   "next": "逐条读 0x2A7B5..0x2A7EC（26 条指令）确定它算的是什么"
+   "purpose": "garr 表操作：读 garr[1372]",
+   "evidence": "0x2A7B5..0x2A7EC：garr_read=[1372]，garr_write=[]，call=[]",
+   "confidence": "G",
+   "next": "这几列属于哪张表（OPTION 1336..1357 / CG 1368..1374 / 其它）未逐列定，下一步按列号对照"
   },
   "0x2A7ED": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 （无）",
-   "evidence": "0x2A7ED..0x2A83A 共 34 条指令；1 个调用点；globals_written=无；callees=无",
-   "confidence": "?",
-   "next": "逐条读 0x2A7ED..0x2A83A（34 条指令）确定它算的是什么"
+   "purpose": "garr 表操作：读 garr[1369,1372]",
+   "evidence": "0x2A7ED..0x2A83A：garr_read=[1369, 1372]，garr_write=[]，call=[]",
+   "confidence": "G",
+   "next": "这几列属于哪张表（OPTION 1336..1357 / CG 1368..1374 / 其它）未逐列定，下一步按列号对照"
   },
   "0x2A83B": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 （无）",
-   "evidence": "0x2A83B..0x2A88C 共 37 条指令；1 个调用点；globals_written=无；callees=无",
-   "confidence": "?",
-   "next": "逐条读 0x2A83B..0x2A88C（37 条指令）确定它算的是什么"
+   "purpose": "garr 表操作：读 garr[1371]",
+   "evidence": "0x2A83B..0x2A88C：garr_read=[1371]，garr_write=[]，call=[]",
+   "confidence": "G",
+   "next": "这几列属于哪张表（OPTION 1336..1357 / CG 1368..1374 / 其它）未逐列定，下一步按列号对照"
   },
   "0x2A88D": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 （无）",
-   "evidence": "0x2A88D..0x2A8C3 共 26 条指令；1 个调用点；globals_written=无；callees=无",
-   "confidence": "?",
-   "next": "逐条读 0x2A88D..0x2A8C3（26 条指令）确定它算的是什么"
+   "purpose": "章节完成判定：按 g1662..g1666 五个标志组合返回 true/false",
+   "evidence": "0x2A88D 26 条：连续 `g1662..g1666 == 1` 的 logand 链 → T ret2 / F ret2",
+   "confidence": "G",
+   "next": "g1662..1666 与章节的对应未定，下一步找它们的写入者"
   },
   "0x2A8C4": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 0x6D830,0x6DCD9,0x70A1C",
-   "evidence": "0x2A8C4..0x2AA0E 共 146 条指令；1 个调用点；globals_written=无；callees=0x6D830,0x6DCD9,0x70A1C",
-   "confidence": "?",
-   "next": "逐条读 0x2A8C4..0x2AA0E（146 条指令）确定它算的是什么"
+   "purpose": "界面构建：清表（`0x6D830`）→ 释放图元（`0x70A1C`）→ 逐项 `0x6DCD9` 追加（prim 2600.. / 2601..）",
+   "evidence": "0x2A8C4 146 条：F c0x6D830；`2600 3499` c0x70A1C；随后多组 `2600/2601/… 2500 … c0x6DCD9`",
+   "confidence": "G",
+   "next": "这是哪个界面（OPTION？回想？）未定，下一步读调用者"
   },
   "0x2AA0F": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 0x2A061,0x2A0E6,0x6D830",
-   "evidence": "0x2AA0F..0x2B0AB 共 816 条指令；2 个调用点；globals_written=无；callees=0x2A061,0x2A0E6,0x6D830,0x6DCD9",
-   "confidence": "?",
-   "next": "逐条读 0x2AA0F..0x2B0AB（816 条指令）确定它算的是什么"
+   "purpose": "garr 表打包转发：读 garr[1368,1370,1371,1372,1373]，写 garr[1370] → 0x70A1C",
+   "evidence": "0x2AA0F..0x2B0AB：garr_read=[1368, 1370, 1371, 1372, 1373]，garr_write=[1370]，call=['0x70A1C', '0x6D830', '0x2A061']",
+   "confidence": "G",
+   "next": "这几列属于哪张表（OPTION 1336..1357 / CG 1368..1374 / 其它）未逐列定，下一步按列号对照"
   },
   "0x2B0AC": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 0x2A061,0x6D830,0x6DCD9",
-   "evidence": "0x2B0AC..0x2B4F9 共 529 条指令；1 个调用点；globals_written=无；callees=0x2A061,0x6D830,0x6DCD9,0x70A1C",
-   "confidence": "?",
-   "next": "逐条读 0x2B0AC..0x2B4F9（529 条指令）确定它算的是什么"
+   "purpose": "garr 表打包转发：读 garr[1368,1370]，写 garr[1370] → 0x70A1C",
+   "evidence": "0x2B0AC..0x2B4F9：garr_read=[1368, 1370]，garr_write=[1370]，call=['0x70A1C', '0x6D830', '0x2A061']",
+   "confidence": "G",
+   "next": "这几列属于哪张表（OPTION 1336..1357 / CG 1368..1374 / 其它）未逐列定，下一步按列号对照"
   },
   "0x2B89C": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 0x6D830,0x6DCD9,0x70A1C",
-   "evidence": "0x2B89C..0x2BAB6 共 267 条指令；1 个调用点；globals_written=无；callees=0x6D830,0x6DCD9,0x70A1C",
-   "confidence": "?",
-   "next": "逐条读 0x2B89C..0x2BAB6（267 条指令）确定它算的是什么"
+   "purpose": "界面构建（带 g2625 分支）：清表/释放图元后逐项 `0x6DCD9`（prim 2600/2601/2602…）",
+   "evidence": "0x2B89C 267 条：ret 后 `2600 3499 c0x70A1C`、`c0x6D830`、`g2625 T eq` 分支、多组 `c0x6DCD9`",
+   "confidence": "G",
+   "next": "g2625 语义与界面归属未定"
   },
   "0x2BAB7": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 0x2A7B5,0x2A7ED,0x2A83B",
-   "evidence": "0x2BAB7..0x2C089 共 747 条指令；1 个调用点；globals_written=无；callees=0x2A7B5,0x2A7ED,0x2A83B,0x6D830",
-   "confidence": "?",
-   "next": "逐条读 0x2BAB7..0x2C089（747 条指令）确定它算的是什么"
+   "purpose": "garr 表打包转发：读 garr[1372] → 0x70A1C",
+   "evidence": "0x2BAB7..0x2C089：garr_read=[1372]，garr_write=[]，call=['0x70A1C', '0x6D830', '0x6DCD9']",
+   "confidence": "G",
+   "next": "这几列属于哪张表（OPTION 1336..1357 / CG 1368..1374 / 其它）未逐列定，下一步按列号对照"
   },
   "0x2C08A": {
    "purpose": "场景内联片段：含台词『SHINKU_e01a』（8508 条指令）",
@@ -3603,10 +3603,10 @@
    "next": "所属章节/子场景未定：下一步沿调用者往上找（本章体或子场景体）"
   },
   "0x321EA": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 0x6DF99,0x6E1BA",
-   "evidence": "0x321EA..0x322B2 共 115 条指令；4 个调用点；globals_written=无；callees=0x6DF99,0x6E1BA",
-   "confidence": "?",
-   "next": "逐条读 0x321EA..0x322B2（115 条指令）确定它算的是什么"
+   "purpose": "OPTION/表批量追加：`0x6DF99` 置参数后连续 `0x6E1BA` 追加多行（g2615..g2623 作行号）",
+   "evidence": "0x321EA 115 条：`c0x6DF99`；随后 `1 F g2615 … c0x6E1BA`、`2 F g2616 …` 等成组调用",
+   "confidence": "G",
+   "next": "g2615..g2623 是行号还是键未定"
   },
   "0x328E5": {
    "purpose": "场景内联片段：含台词『BG050_000』（1893 条指令）",
@@ -3615,34 +3615,34 @@
    "next": "所属章节/子场景未定：下一步沿调用者往上找（本章体或子场景体）"
   },
   "0x33B33": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 g891,g892；调 0x34356",
-   "evidence": "0x33B33..0x33BBF 共 52 条指令；1 个调用点；globals_written=g891,g892；callees=0x34356",
-   "confidence": "?",
-   "next": "逐条读 0x33B33..0x33BBF（52 条指令）确定它算的是什么"
+   "purpose": "分类器：按 arg2 ∈ {0,1,2,3,4,100} 返回/设置 g891/g892（代码区间分类）",
+   "evidence": "0x33B33 52 条：`s253 0..4/100 eq` 分支 → 2/3/4/1/5/6 G892、T G891；命中 3 时调 0x34356",
+   "confidence": "G",
+   "next": "g891/g892 的读者与分类含义未定"
   },
   "0x34721": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 g892,g906,g907,g908；调 0x34356,0x3DB1F,0x42E9C",
-   "evidence": "0x34721..0x34FB4 共 841 条指令；1 个调用点；globals_written=g892,g906,g907,g908,g909,g914；callees=0x34356,0x3DB1F,0x42E9C,0x474AD",
-   "confidence": "?",
-   "next": "逐条读 0x34721..0x34FB4（841 条指令）确定它算的是什么"
+   "purpose": "garr 表打包转发：读 garr[1368,1369,1370,1371,1372,1373] → 0x474AD",
+   "evidence": "0x34721..0x34FB4：garr_read=[1368, 1369, 1370, 1371, 1372, 1373]，garr_write=[]，call=['0x474AD', '0x4AFAC', '0x4F082']",
+   "confidence": "G",
+   "next": "这几列属于哪张表（OPTION 1336..1357 / CG 1368..1374 / 其它）未逐列定，下一步按列号对照"
   },
   "0x3631F": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 0x360D5",
-   "evidence": "0x3631F..0x36330 共 9 条指令；5 个调用点；globals_written=无；callees=0x360D5",
-   "confidence": "?",
-   "next": "逐条读 0x3631F..0x36330（9 条指令）确定它算的是什么"
+   "purpose": "按尺寸表 A 换算：`1024 × arg / 0x360D5(?)`（返回换算后的比例值）",
+   "evidence": "0x3631F 9 条：`1024 s254 mul c0x360D5 pushtemp div ret2`",
+   "confidence": "A",
+   "next": null
   },
   "0x3635D": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 （无）",
-   "evidence": "0x3635D..0x36363 共 4 条指令；3 个调用点；globals_written=无；callees=无",
-   "confidence": "?",
-   "next": "逐条读 0x3635D..0x36363（4 条指令）确定它算的是什么"
+   "purpose": "恒等函数：原样返回唯一实参",
+   "evidence": "0x3635D 4 条：`s254 ret2`",
+   "confidence": "A",
+   "next": null
   },
   "0x3645D": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 0x414BF,0x4236E",
-   "evidence": "0x3645D..0x3646C 共 6 条指令；1 个调用点；globals_written=无；callees=0x414BF,0x4236E",
-   "confidence": "?",
-   "next": "逐条读 0x3645D..0x3646C（6 条指令）确定它算的是什么"
+   "purpose": "组合调用：先 `0x414BF` 再 `0x4236E`（无实参）",
+   "evidence": "0x3645D 6 条：c0x414BF；F；c0x4236E；ret",
+   "confidence": "G",
+   "next": null
   },
   "0x3695E": {
    "purpose": "场景内联片段：含台词『prompt1』（126 条指令）",
@@ -3663,100 +3663,100 @@
    "next": "所属章节/子场景未定：下一步沿调用者往上找（本章体或子场景体）"
   },
   "0x37CF3": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 g65,g120,g151；调 0x23804,0x24072,0x37217",
-   "evidence": "0x37CF3..0x37F8A 共 281 条指令；2 个调用点；globals_written=g65,g120,g151；callees=0x23804,0x24072,0x37217,0x37F8B",
+   "purpose": "纯脚本辅助（**语义未定 ?**）：调 0x24072,0x23804,0x3F389；读写全局 g151,g65,g120,g65,g120",
+   "evidence": "0x37CF3..0x37F8A 共 281 条指令；2 个调用点；callees=0x23804,0x24072,0x37217,0x37F8B；globals=g151,g65,g120,g65,g120,g151",
    "confidence": "?",
-   "next": "逐条读 0x37CF3..0x37F8A（281 条指令）确定它算的是什么"
+   "next": "逐条读 0x37CF3..0x37F8A（281 条指令）"
   },
   "0x384DE": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 g859；调 （无）",
-   "evidence": "0x384DE..0x38504 共 20 条指令；2 个调用点；globals_written=g859；callees=无",
-   "confidence": "?",
-   "next": "逐条读 0x384DE..0x38504（20 条指令）确定它算的是什么"
+   "purpose": "模式设置：arg 落在 [-1, 3] 才写 `global[859]=arg`（否则不写）",
+   "evidence": "0x384DE 20 条：`s254 1 neg ge` + `s254 3 le` logor 校验 → `s254 G859`",
+   "confidence": "A",
+   "next": null
   },
   "0x3A900": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 0x35FA0",
-   "evidence": "0x3A900..0x3AA01 共 108 条指令；3 个调用点；globals_written=无；callees=0x35FA0",
-   "confidence": "?",
-   "next": "逐条读 0x3A900..0x3AA01（108 条指令）确定它算的是什么"
+   "purpose": "按模式（arg1 ∈ {1,2,3,-3,-2,-1,…}）设文本字号：先算 `s0×5/3`、`s0×3/2` 等系数，再 `TextSize`",
+   "evidence": "0x3A900 108 条：`s254 2 eq`→`s0 5 mul 3 div`；`s254 1 eq`→`s0 3 mul 2 div`；`s254 3 neg eq`→`s0 1 sub`… 均随后 c0x35FA0（TextSize 包装）",
+   "confidence": "G",
+   "next": "模式编号与界面未定，下一步读调用者"
   },
   "0x3AA6E": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 g232；调 （无）",
-   "evidence": "0x3AA6E..0x3AA77 共 5 条指令；3 个调用点；globals_written=g232；callees=无",
-   "confidence": "?",
-   "next": "逐条读 0x3AA6E..0x3AA77（5 条指令）确定它算的是什么"
+   "purpose": "状态设置：`global[232] = arg1`",
+   "evidence": "0x3AA6E 5 条：s254 G232 ret",
+   "confidence": "A",
+   "next": null
   },
   "0x3CB65": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 0x23804,0x23890,0x35D14",
-   "evidence": "0x3CB65..0x3CBD4 共 40 条指令；1 个调用点；globals_written=无；callees=0x23804,0x23890,0x35D14,0x3D788",
+   "purpose": "纯脚本辅助（**语义未定 ?**）：调 0x23804,0x23804,0x35D14；读写全局 g120,g120",
+   "evidence": "0x3CB65..0x3CBD4 共 40 条指令；1 个调用点；callees=0x23804,0x23890,0x35D14,0x3D788；globals=g120,g120",
    "confidence": "?",
-   "next": "逐条读 0x3CB65..0x3CBD4（40 条指令）确定它算的是什么"
+   "next": "逐条读 0x3CB65..0x3CBD4（40 条指令）"
   },
   "0x3CC87": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 g188,g199；调 0x23804,0x23890,0x23FD1",
-   "evidence": "0x3CC87..0x3CD25 共 59 条指令；2 个调用点；globals_written=g188,g199；callees=0x23804,0x23890,0x23FD1,0x35D14",
+   "purpose": "纯脚本辅助（**语义未定 ?**）：调 0x415AE,0x23804,0x23804；读写全局 g188,g199,g833,g248,g158",
+   "evidence": "0x3CC87..0x3CD25 共 59 条指令；2 个调用点；callees=0x23804,0x23890,0x23FD1,0x35D14；globals=g188,g199,g833,g248,g158",
    "confidence": "?",
-   "next": "逐条读 0x3CC87..0x3CD25（59 条指令）确定它算的是什么"
+   "next": "逐条读 0x3CC87..0x3CD25（59 条指令）"
   },
   "0x3CD26": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 0x23804,0x23827,0x23890",
-   "evidence": "0x3CD26..0x3CD9B 共 41 条指令；1 个调用点；globals_written=无；callees=0x23804,0x23827,0x23890,0x35D14",
+   "purpose": "纯脚本辅助（**语义未定 ?**）：调 0x23804,0x23804,0x35D14；读写全局 g158",
+   "evidence": "0x3CD26..0x3CD9B 共 41 条指令；1 个调用点；callees=0x23804,0x23827,0x23890,0x35D14；globals=g158",
    "confidence": "?",
-   "next": "逐条读 0x3CD26..0x3CD9B（41 条指令）确定它算的是什么"
+   "next": "逐条读 0x3CD26..0x3CD9B（41 条指令）"
   },
   "0x3CE35": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 g203；调 0x23804,0x23827,0x23890",
-   "evidence": "0x3CE35..0x3CFDF 共 149 条指令；2 个调用点；globals_written=g203；callees=0x23804,0x23827,0x23890,0x35D14",
+   "purpose": "纯脚本辅助（**语义未定 ?**）：调 0x415AE,0x23804,0x23804；读写全局 g203,g203,g248,g200,g200",
+   "evidence": "0x3CE35..0x3CFDF 共 149 条指令；2 个调用点；callees=0x23804,0x23827,0x23890,0x35D14；globals=g203,g203,g248,g200,g200,g200",
    "confidence": "?",
-   "next": "逐条读 0x3CE35..0x3CFDF（149 条指令）确定它算的是什么"
+   "next": "逐条读 0x3CE35..0x3CFDF（149 条指令）"
   },
   "0x3CFE0": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 g202；调 0x23804,0x23827,0x23890",
-   "evidence": "0x3CFE0..0x3D0FB 共 99 条指令；3 个调用点；globals_written=g202；callees=0x23804,0x23827,0x23890,0x35D14",
+   "purpose": "纯脚本辅助（**语义未定 ?**）：调 0x23804,0x23804,0x23804；读写全局 g202,g202,g248,g1566,g1566",
+   "evidence": "0x3CFE0..0x3D0FB 共 99 条指令；3 个调用点；callees=0x23804,0x23827,0x23890,0x35D14；globals=g202,g202,g248,g1566,g1566,g1566",
    "confidence": "?",
-   "next": "逐条读 0x3CFE0..0x3D0FB（99 条指令）确定它算的是什么"
+   "next": "逐条读 0x3CFE0..0x3D0FB（99 条指令）"
   },
   "0x3D0FC": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 0x23804,0x23827,0x23890",
-   "evidence": "0x3D0FC..0x3D17C 共 45 条指令；1 个调用点；globals_written=无；callees=0x23804,0x23827,0x23890,0x35D14",
+   "purpose": "纯脚本辅助（**语义未定 ?**）：调 0x23804,0x23804,0x35D14；读写全局 g248,g158",
+   "evidence": "0x3D0FC..0x3D17C 共 45 条指令；1 个调用点；callees=0x23804,0x23827,0x23890,0x35D14；globals=g248,g158",
    "confidence": "?",
-   "next": "逐条读 0x3D0FC..0x3D17C（45 条指令）确定它算的是什么"
+   "next": "逐条读 0x3D0FC..0x3D17C（45 条指令）"
   },
   "0x3D253": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 g1600；调 0x23804,0x23827,0x23890",
-   "evidence": "0x3D253..0x3D381 共 107 条指令；1 个调用点；globals_written=g1600；callees=0x23804,0x23827,0x23890,0x35D14",
+   "purpose": "纯脚本辅助（**语义未定 ?**）：调 0x415AE,0x23804,0x23804；读写全局 g1600,g1600,g248,g1600,g1600",
+   "evidence": "0x3D253..0x3D381 共 107 条指令；1 个调用点；callees=0x23804,0x23827,0x23890,0x35D14；globals=g1600,g1600,g248,g1600,g1600,g1600",
    "confidence": "?",
-   "next": "逐条读 0x3D253..0x3D381（107 条指令）确定它算的是什么"
+   "next": "逐条读 0x3D253..0x3D381（107 条指令）"
   },
   "0x3D4A4": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 g34,g152,g158；调 0x23804,0x23827,0x23890",
-   "evidence": "0x3D4A4..0x3D55B 共 66 条指令；1 个调用点；globals_written=g34,g152,g158；callees=0x23804,0x23827,0x23890,0x24093",
+   "purpose": "纯脚本辅助（**语义未定 ?**）：调 0x3C415,0x23804,0x23804；读写全局 g152,g158,g34,g34,g158",
+   "evidence": "0x3D4A4..0x3D55B 共 66 条指令；1 个调用点；callees=0x23804,0x23827,0x23890,0x24093；globals=g152,g158,g34,g34,g158,g152",
    "confidence": "?",
-   "next": "逐条读 0x3D4A4..0x3D55B（66 条指令）确定它算的是什么"
+   "next": "逐条读 0x3D4A4..0x3D55B（66 条指令）"
   },
   "0x3D55C": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 g134,g135,g136,g137；调 0x23804",
-   "evidence": "0x3D55C..0x3D787 共 200 条指令；2 个调用点；globals_written=g134,g135,g136,g137,g138,g139；callees=0x23804",
+   "purpose": "纯脚本辅助（**语义未定 ?**）：调 0x23804,0x23804,0x23804；读写全局 g134,g135,g136,g137,g138",
+   "evidence": "0x3D55C..0x3D787 共 200 条指令；2 个调用点；callees=0x23804；globals=g134,g135,g136,g137,g138,g139",
    "confidence": "?",
-   "next": "逐条读 0x3D55C..0x3D787（200 条指令）确定它算的是什么"
+   "next": "逐条读 0x3D55C..0x3D787（200 条指令）"
   },
   "0x3D989": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 g147；调 （无）",
-   "evidence": "0x3D989..0x3D99D 共 10 条指令；1 个调用点；globals_written=g147；callees=无",
-   "confidence": "?",
-   "next": "逐条读 0x3D989..0x3D99D（10 条指令）确定它算的是什么"
+   "purpose": "条件置位：仅当 `global[833]==1` 时 `global[147]=true`",
+   "evidence": "0x3D989 10 条：`g833 1 eq` 不成立则 ret；成立则 `T G147`",
+   "confidence": "A",
+   "next": null
   },
   "0x3D99E": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 g136,g187,g199；调 0x23804,0x23827,0x3D989",
-   "evidence": "0x3D99E..0x3D9EA 共 29 条指令；1 个调用点；globals_written=g136,g187,g199；callees=0x23804,0x23827,0x3D989",
+   "purpose": "纯脚本辅助（**语义未定 ?**）：调 0x23804,0x23804,0x23804；读写全局 g136,g199,g187,g833,g199",
+   "evidence": "0x3D99E..0x3D9EA 共 29 条指令；1 个调用点；callees=0x23804,0x23827,0x3D989；globals=g136,g199,g187,g833,g199",
    "confidence": "?",
-   "next": "逐条读 0x3D99E..0x3D9EA（29 条指令）确定它算的是什么"
+   "next": "逐条读 0x3D99E..0x3D9EA（29 条指令）"
   },
   "0x3DA80": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 0x23FDB,0x415AE",
-   "evidence": "0x3DA80..0x3DAB3 共 20 条指令；3 个调用点；globals_written=无；callees=0x23FDB,0x415AE",
-   "confidence": "?",
-   "next": "逐条读 0x3DA80..0x3DAB3（20 条指令）确定它算的是什么"
+   "purpose": "跳过/自动模式设置：按 arg1 是 true/false 调 `0x23FDB(1)` 或 `0x23FDB(0)`（带 g132 前置判断）",
+   "evidence": "0x3DA80 20 条：`g132 T neq` → F F c0x415AE；`s254 T eq` → `1 c0x23FDB` / `0 c0x23FDB`",
+   "confidence": "A",
+   "next": null
   },
   "0x3E22D": {
    "purpose": "场景内联片段：含台词『graph/』（56 条指令）",
@@ -3765,76 +3765,76 @@
    "next": "所属章节/子场景未定：下一步沿调用者往上找（本章体或子场景体）"
   },
   "0x3E429": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 0x2361E,0x47385",
-   "evidence": "0x3E429..0x3E4B0 共 50 条指令；1 个调用点；globals_written=无；callees=0x2361E,0x47385",
-   "confidence": "?",
-   "next": "逐条读 0x3E429..0x3E4B0（50 条指令）确定它算的是什么"
+   "purpose": "选项切分：按 arg1 ∈ {false,1,2} 选组（prim 186/187，8 或 12 项）后 `PrimGroupIn`；并处理 arg1==-1 时的线程退出 `0x47385`",
+   "evidence": "0x3E429 50 条：`s254 F eq`/`s254 1 eq` 分支 → `186 8 c0x2361E` / `186 12 c0x2361E`；`187 8` / `187 12`；`1 neg c0x47385`",
+   "confidence": "G",
+   "next": "8 与 12 的含义（选项数？）未定"
   },
   "0x3EB50": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 0x234A3,0x234E5",
-   "evidence": "0x3EB50..0x3EBB7 共 41 条指令；1 个调用点；globals_written=无；callees=0x234A3,0x234E5",
+   "purpose": "纯脚本辅助（**语义未定 ?**）：调 0x234A3,0x234E5,0x234A3；读写全局 （无）",
+   "evidence": "0x3EB50..0x3EBB7 共 41 条指令；1 个调用点；callees=0x234A3,0x234E5；globals=无",
    "confidence": "?",
-   "next": "逐条读 0x3EB50..0x3EBB7（41 条指令）确定它算的是什么"
+   "next": "逐条读 0x3EB50..0x3EBB7（41 条指令）"
   },
   "0x3EBB8": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 0x2361E,0x47385",
-   "evidence": "0x3EBB8..0x3EC3F 共 50 条指令；1 个调用点；globals_written=无；callees=0x2361E,0x47385",
+   "purpose": "纯脚本辅助（**语义未定 ?**）：调 0x2361E,0x2361E,0x2361E；读写全局 g239,g239",
+   "evidence": "0x3EBB8..0x3EC3F 共 50 条指令；1 个调用点；callees=0x2361E,0x47385；globals=g239,g239",
    "confidence": "?",
-   "next": "逐条读 0x3EBB8..0x3EC3F（50 条指令）确定它算的是什么"
+   "next": "逐条读 0x3EBB8..0x3EC3F（50 条指令）"
   },
   "0x3F33C": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 0x3F25A",
-   "evidence": "0x3F33C..0x3F345 共 4 条指令；5 个调用点；globals_written=无；callees=0x3F25A",
-   "confidence": "?",
-   "next": "逐条读 0x3F33C..0x3F345（4 条指令）确定它算的是什么"
+   "purpose": "转发包装：0 个实参 → `0x3F25A`（位移测试（等待） + 位移 Z 测试（等待）（M…）",
+   "evidence": "0x3F33C..0x3F345：initstack + 0 个压栈 + call 0x3F25A + ret",
+   "confidence": "G",
+   "next": null
   },
   "0x3FB5D": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 g22；调 （无）",
-   "evidence": "0x3FB5D..0x3FB7A 共 12 条指令；1 个调用点；globals_written=g22；callees=无",
+   "purpose": "纯脚本辅助（**语义未定 ?**）：调 （无）；读写全局 g22,g22",
+   "evidence": "0x3FB5D..0x3FB7A 共 12 条指令；1 个调用点；callees=无；globals=g22,g22",
    "confidence": "?",
-   "next": "逐条读 0x3FB5D..0x3FB7A（12 条指令）确定它算的是什么"
+   "next": "逐条读 0x3FB5D..0x3FB7A（12 条指令）"
   },
   "0x41493": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 g21；调 0x23827",
-   "evidence": "0x41493..0x414BE 共 15 条指令；3 个调用点；globals_written=g21；callees=0x23827",
+   "purpose": "纯脚本辅助（**语义未定 ?**）：调 0x23827；读写全局 g21,g20",
+   "evidence": "0x41493..0x414BE 共 15 条指令；3 个调用点；callees=0x23827；globals=g21,g20",
    "confidence": "?",
-   "next": "逐条读 0x41493..0x414BE（15 条指令）确定它算的是什么"
+   "next": "逐条读 0x41493..0x414BE（15 条指令）"
   },
   "0x4228F": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 0x42255",
-   "evidence": "0x4228F..0x4229A 共 5 条指令；1 个调用点；globals_written=无；callees=0x42255",
-   "confidence": "?",
-   "next": "逐条读 0x4228F..0x4229A（5 条指令）确定它算的是什么"
+   "purpose": "转发包装：1 个实参 → `0x42255`（音乐淡出停止：两个通道 global[207]/…）",
+   "evidence": "0x4228F..0x4229A：initstack + 1 个压栈 + call 0x42255 + ret",
+   "confidence": "G",
+   "next": null
   },
   "0x4F3AE": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 g12；调 （无）",
-   "evidence": "0x4F3AE..0x4F3B7 共 5 条指令；3 个调用点；globals_written=g12；callees=无",
+   "purpose": "纯脚本辅助（**语义未定 ?**）：调 （无）；读写全局 g12",
+   "evidence": "0x4F3AE..0x4F3B7 共 5 条指令；3 个调用点；callees=无；globals=g12",
    "confidence": "?",
-   "next": "逐条读 0x4F3AE..0x4F3B7（5 条指令）确定它算的是什么"
+   "next": "逐条读 0x4F3AE..0x4F3B7（5 条指令）"
   },
   "0x4F87F": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 g838；调 （无）",
-   "evidence": "0x4F87F..0x4F8B0 共 19 条指令；1 个调用点；globals_written=g838；callees=无",
+   "purpose": "纯脚本辅助（**语义未定 ?**）：调 （无）；读写全局 g838,g838,g838",
+   "evidence": "0x4F87F..0x4F8B0 共 19 条指令；1 个调用点；callees=无；globals=g838,g838,g838",
    "confidence": "?",
-   "next": "逐条读 0x4F87F..0x4F8B0（19 条指令）确定它算的是什么"
+   "next": "逐条读 0x4F87F..0x4F8B0（19 条指令）"
   },
   "0x4F8BB": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 g115；调 （无）",
-   "evidence": "0x4F8BB..0x4F8C4 共 5 条指令；2 个调用点；globals_written=g115；callees=无",
+   "purpose": "纯脚本辅助（**语义未定 ?**）：调 （无）；读写全局 g115",
+   "evidence": "0x4F8BB..0x4F8C4 共 5 条指令；2 个调用点；callees=无；globals=g115",
    "confidence": "?",
-   "next": "逐条读 0x4F8BB..0x4F8C4（5 条指令）确定它算的是什么"
+   "next": "逐条读 0x4F8BB..0x4F8C4（5 条指令）"
   },
   "0x569FF": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 0x3F389",
-   "evidence": "0x569FF..0x56C20 共 284 条指令；1 个调用点；globals_written=无；callees=0x3F389",
+   "purpose": "纯脚本辅助（**语义未定 ?**）：调 0x3F389,0x3F389,0x3F389；读写全局 g1589,g1589",
+   "evidence": "0x569FF..0x56C20 共 284 条指令；1 个调用点；callees=0x3F389；globals=g1589,g1589",
    "confidence": "?",
-   "next": "逐条读 0x569FF..0x56C20（284 条指令）确定它算的是什么"
+   "next": "逐条读 0x569FF..0x56C20（284 条指令）"
   },
   "0x56FBA": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 0x23804,0x35D14",
-   "evidence": "0x56FBA..0x57139 共 139 条指令；2 个调用点；globals_written=无；callees=0x23804,0x35D14",
+   "purpose": "纯脚本辅助（**语义未定 ?**）：调 0x23804,0x35D14,0x23804；读写全局 （无）",
+   "evidence": "0x56FBA..0x57139 共 139 条指令；2 个调用点；callees=0x23804,0x35D14；globals=无",
    "confidence": "?",
-   "next": "逐条读 0x56FBA..0x57139（139 条指令）确定它算的是什么"
+   "next": "逐条读 0x56FBA..0x57139（139 条指令）"
   },
   "0x5A722": {
    "purpose": "场景内联片段：含台词『taiken_start』（32 条指令）",
@@ -3843,22 +3843,22 @@
    "next": "所属章节/子场景未定：下一步沿调用者往上找（本章体或子场景体）"
   },
   "0x66823": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 0x67542",
-   "evidence": "0x66823..0x6682C 共 4 条指令；1 个调用点；globals_written=无；callees=0x67542",
-   "confidence": "?",
-   "next": "逐条读 0x66823..0x6682C（4 条指令）确定它算的是什么"
+   "purpose": "转发包装：0 个实参 → `0x67542`（图形装载 + 图元加入父组（GraphLoad×…）",
+   "evidence": "0x66823..0x6682C：initstack + 0 个压栈 + call 0x67542 + ret",
+   "confidence": "G",
+   "next": null
   },
   "0x66838": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 g894,g895,g896,g898；调 0x2A5EE,0x66958",
-   "evidence": "0x66838..0x6686F 共 22 条指令；1 个调用点；globals_written=g894,g895,g896,g898,g899,g900；callees=0x2A5EE,0x66958",
+   "purpose": "纯脚本辅助（**语义未定 ?**）：调 0x2A5EE,0x66958；读写全局 g894,g895,g896,g898,g899",
+   "evidence": "0x66838..0x6686F 共 22 条指令；1 个调用点；callees=0x2A5EE,0x66958；globals=g894,g895,g896,g898,g899,g900",
    "confidence": "?",
-   "next": "逐条读 0x66838..0x6686F（22 条指令）确定它算的是什么"
+   "next": "逐条读 0x66838..0x6686F（22 条指令）"
   },
   "0x66958": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 0x322B3,0x6DF99",
-   "evidence": "0x66958..0x669A3 共 30 条指令；2 个调用点；globals_written=无；callees=0x322B3,0x6DF99",
-   "confidence": "?",
-   "next": "逐条读 0x66958..0x669A3（30 条指令）确定它算的是什么"
+   "purpose": "garr 表打包转发：读 garr[1369] → 0x6DF99",
+   "evidence": "0x66958..0x669A3：garr_read=[1369]，garr_write=[]，call=['0x6DF99', '0x322B3', '0x6DF99']",
+   "confidence": "G",
+   "next": "这几列属于哪张表（OPTION 1336..1357 / CG 1368..1374 / 其它）未逐列定，下一步按列号对照"
   },
   "0x66A34": {
    "purpose": "场景内联片段：含台词『a_cg_cp1』（149 条指令）",
@@ -3873,160 +3873,160 @@
    "next": "所属章节/子场景未定：下一步沿调用者往上找（本章体或子场景体）"
   },
   "0x67313": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 0x68073,0x70707",
-   "evidence": "0x67313..0x6734F 共 24 条指令；4 个调用点；globals_written=无；callees=0x68073,0x70707",
-   "confidence": "?",
-   "next": "逐条读 0x67313..0x6734F（24 条指令）确定它算的是什么"
+   "purpose": "garr 表打包转发：读 garr[1337,1338,1339,1340,1341,1342,1343,1344] → 0x70707",
+   "evidence": "0x67313..0x6734F：garr_read=[1337, 1338, 1339, 1340, 1341, 1342, 1343, 1344]，garr_write=[]，call=['0x70707', '0x68073']",
+   "confidence": "G",
+   "next": "这几列属于哪张表（OPTION 1336..1357 / CG 1368..1374 / 其它）未逐列定，下一步按列号对照"
   },
   "0x6741E": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 0x70707",
-   "evidence": "0x6741E..0x67452 共 21 条指令；1 个调用点；globals_written=无；callees=0x70707",
-   "confidence": "?",
-   "next": "逐条读 0x6741E..0x67452（21 条指令）确定它算的是什么"
+   "purpose": "转发包装：9 个实参 → `0x70707`（图元初始化：`PrimSetSprt`/`Pri…）",
+   "evidence": "0x6741E..0x67452：initstack + 9 个压栈 + call 0x70707 + ret",
+   "confidence": "G",
+   "next": null
   },
   "0x67453": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 0x70707",
-   "evidence": "0x67453..0x67487 共 21 条指令；1 个调用点；globals_written=无；callees=0x70707",
-   "confidence": "?",
-   "next": "逐条读 0x67453..0x67487（21 条指令）确定它算的是什么"
+   "purpose": "转发包装：9 个实参 → `0x70707`（图元初始化：`PrimSetSprt`/`Pri…）",
+   "evidence": "0x67453..0x67487：initstack + 9 个压栈 + call 0x70707 + ret",
+   "confidence": "G",
+   "next": null
   },
   "0x67488": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 0x2A0E6,0x68471,0x70707",
-   "evidence": "0x67488..0x67541 共 74 条指令；1 个调用点；globals_written=无；callees=0x2A0E6,0x68471,0x70707",
-   "confidence": "?",
-   "next": "逐条读 0x67488..0x67541（74 条指令）确定它算的是什么"
+   "purpose": "garr 表打包转发：读 garr[1337,1338,1339,1340,1341,1342,1343,1344] → 0x70707",
+   "evidence": "0x67488..0x67541：garr_read=[1337, 1338, 1339, 1340, 1341, 1342, 1343, 1344]，garr_write=[]，call=['0x70707', '0x70707', '0x70707']",
+   "confidence": "G",
+   "next": "这几列属于哪张表（OPTION 1336..1357 / CG 1368..1374 / 其它）未逐列定，下一步按列号对照"
   },
   "0x67DB0": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 （无）",
-   "evidence": "0x67DB0..0x67E14 共 44 条指令；1 个调用点；globals_written=无；callees=无",
-   "confidence": "?",
-   "next": "逐条读 0x67DB0..0x67E14（44 条指令）确定它算的是什么"
+   "purpose": "garr 表操作：读 garr[1336,1350,1351,1352]",
+   "evidence": "0x67DB0..0x67E14：garr_read=[1336, 1350, 1351, 1352]，garr_write=[]，call=[]",
+   "confidence": "G",
+   "next": "这几列属于哪张表（OPTION 1336..1357 / CG 1368..1374 / 其它）未逐列定，下一步按列号对照"
   },
   "0x67FEA": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 0x68073",
-   "evidence": "0x67FEA..0x6801A 共 20 条指令；4 个调用点；globals_written=无；callees=0x68073",
+   "purpose": "纯脚本辅助（**语义未定 ?**）：调 0x68073,0x68073；读写全局 （无）",
+   "evidence": "0x67FEA..0x6801A 共 20 条指令；4 个调用点；callees=0x68073；globals=无",
    "confidence": "?",
-   "next": "逐条读 0x67FEA..0x6801A（20 条指令）确定它算的是什么"
+   "next": "逐条读 0x67FEA..0x6801A（20 条指令）"
   },
   "0x685E4": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 （无）",
-   "evidence": "0x685E4..0x686BF 共 99 条指令；2 个调用点；globals_written=无；callees=无",
-   "confidence": "?",
-   "next": "逐条读 0x685E4..0x686BF（99 条指令）确定它算的是什么"
+   "purpose": "garr 表操作：读 garr[—]，写 garr[924,925,926,927,928,929]",
+   "evidence": "0x685E4..0x686BF：garr_read=[]，garr_write=[924, 925, 926, 927, 928, 929]，call=[]",
+   "confidence": "G",
+   "next": "这几列属于哪张表（OPTION 1336..1357 / CG 1368..1374 / 其它）未逐列定，下一步按列号对照"
   },
   "0x69A70": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 （无）",
-   "evidence": "0x69A70..0x69AE7 共 44 条指令；2 个调用点；globals_written=无；callees=无",
+   "purpose": "纯脚本辅助（**语义未定 ?**）：调 （无）；读写全局 g936,g937,g938,g939,g940",
+   "evidence": "0x69A70..0x69AE7 共 44 条指令；2 个调用点；callees=无；globals=g936,g937,g938,g939,g940,g941",
    "confidence": "?",
-   "next": "逐条读 0x69A70..0x69AE7（44 条指令）确定它算的是什么"
+   "next": "逐条读 0x69A70..0x69AE7（44 条指令）"
   },
   "0x69AE8": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 g936,g937,g938,g939；调 （无）",
-   "evidence": "0x69AE8..0x69B65 共 44 条指令；2 个调用点；globals_written=g936,g937,g938,g939,g940,g941；callees=无",
+   "purpose": "纯脚本辅助（**语义未定 ?**）：调 （无）；读写全局 g936,g937,g938,g939,g940",
+   "evidence": "0x69AE8..0x69B65 共 44 条指令；2 个调用点；callees=无；globals=g936,g937,g938,g939,g940,g941",
    "confidence": "?",
-   "next": "逐条读 0x69AE8..0x69B65（44 条指令）确定它算的是什么"
+   "next": "逐条读 0x69AE8..0x69B65（44 条指令）"
   },
   "0x69E20": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 g1667；调 （无）",
-   "evidence": "0x69E20..0x69E2A 共 6 条指令；1 个调用点；globals_written=g1667；callees=无",
+   "purpose": "纯脚本辅助（**语义未定 ?**）：调 （无）；读写全局 g1667",
+   "evidence": "0x69E20..0x69E2A 共 6 条指令；1 个调用点；callees=无；globals=g1667",
    "confidence": "?",
-   "next": "逐条读 0x69E20..0x69E2A（6 条指令）确定它算的是什么"
+   "next": "逐条读 0x69E20..0x69E2A（6 条指令）"
   },
   "0x6A98C": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 g2632,g2638,g2644,g2650；调 （无）",
-   "evidence": "0x6A98C..0x6AE8B 共 450 条指令；2 个调用点；globals_written=g2632,g2638,g2644,g2650,g2656,g2662；callees=无",
+   "purpose": "纯脚本辅助（**语义未定 ?**）：调 （无）；读写全局 g2632,g2638,g2644,g2650,g2656",
+   "evidence": "0x6A98C..0x6AE8B 共 450 条指令；2 个调用点；callees=无；globals=g2632,g2638,g2644,g2650,g2656,g2662",
    "confidence": "?",
-   "next": "逐条读 0x6A98C..0x6AE8B（450 条指令）确定它算的是什么"
+   "next": "逐条读 0x6A98C..0x6AE8B（450 条指令）"
   },
   "0x6AE8C": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 g988,g993,g998,g1003；调 （无）",
-   "evidence": "0x6AE8C..0x6B4CB 共 578 条指令；2 个调用点；globals_written=g988,g993,g998,g1003,g1008,g1013；callees=无",
+   "purpose": "纯脚本辅助（**语义未定 ?**）：调 （无）；读写全局 g2631,g988,g2637,g993,g2643",
+   "evidence": "0x6AE8C..0x6B4CB 共 578 条指令；2 个调用点；callees=无；globals=g2631,g988,g2637,g993,g2643,g998",
    "confidence": "?",
-   "next": "逐条读 0x6AE8C..0x6B4CB（578 条指令）确定它算的是什么"
+   "next": "逐条读 0x6AE8C..0x6B4CB（578 条指令）"
   },
   "0x6C18E": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 （无）",
-   "evidence": "0x6C18E..0x6C6A5 共 463 条指令；3 个调用点；globals_written=无；callees=无",
+   "purpose": "纯脚本辅助（**语义未定 ?**）：调 （无）；读写全局 g2633,g2639,g2645,g2651,g2657",
+   "evidence": "0x6C18E..0x6C6A5 共 463 条指令；3 个调用点；callees=无；globals=g2633,g2639,g2645,g2651,g2657,g2663",
    "confidence": "?",
-   "next": "逐条读 0x6C18E..0x6C6A5（463 条指令）确定它算的是什么"
+   "next": "逐条读 0x6C18E..0x6C6A5（463 条指令）"
   },
   "0x6CBE6": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 g943,g944,g950,g951；调 （无）",
-   "evidence": "0x6CBE6..0x6CC17 共 21 条指令；1 个调用点；globals_written=g943,g944,g950,g951,g954,g955；callees=无",
+   "purpose": "纯脚本辅助（**语义未定 ?**）：调 （无）；读写全局 g950,g951,g943,g944,g954",
+   "evidence": "0x6CBE6..0x6CC17 共 21 条指令；1 个调用点；callees=无；globals=g950,g951,g943,g944,g954,g955",
    "confidence": "?",
-   "next": "逐条读 0x6CBE6..0x6CC17（21 条指令）确定它算的是什么"
+   "next": "逐条读 0x6CBE6..0x6CC17（21 条指令）"
   },
   "0x6CC18": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 g959,g960,g961,g962；调 （无）",
-   "evidence": "0x6CC18..0x6CC4E 共 23 条指令；1 个调用点；globals_written=g959,g960,g961,g962,g963,g964；callees=无",
+   "purpose": "纯脚本辅助（**语义未定 ?**）：调 （无）；读写全局 g959,g960,g961,g962,g963",
+   "evidence": "0x6CC18..0x6CC4E 共 23 条指令；1 个调用点；callees=无；globals=g959,g960,g961,g962,g963,g964",
    "confidence": "?",
-   "next": "逐条读 0x6CC18..0x6CC4E（23 条指令）确定它算的是什么"
+   "next": "逐条读 0x6CC18..0x6CC4E（23 条指令）"
   },
   "0x6CC4F": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 g946,g947,g948,g952；调 （无）",
-   "evidence": "0x6CC4F..0x6CC76 共 17 条指令；1 个调用点；globals_written=g946,g947,g948,g952,g953,g969；callees=无",
+   "purpose": "纯脚本辅助（**语义未定 ?**）：调 （无）；读写全局 g948,g953,g946,g947,g952",
+   "evidence": "0x6CC4F..0x6CC76 共 17 条指令；1 个调用点；callees=无；globals=g948,g953,g946,g947,g952,g969",
    "confidence": "?",
-   "next": "逐条读 0x6CC4F..0x6CC76（17 条指令）确定它算的是什么"
+   "next": "逐条读 0x6CC4F..0x6CC76（17 条指令）"
   },
   "0x6CC77": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 g1306,g1307,g1308,g1309；调 （无）",
-   "evidence": "0x6CC77..0x6CC8F 共 11 条指令；1 个调用点；globals_written=g1306,g1307,g1308,g1309；callees=无",
+   "purpose": "纯脚本辅助（**语义未定 ?**）：调 （无）；读写全局 g1306,g1307,g1308,g1309",
+   "evidence": "0x6CC77..0x6CC8F 共 11 条指令；1 个调用点；callees=无；globals=g1306,g1307,g1308,g1309",
    "confidence": "?",
-   "next": "逐条读 0x6CC77..0x6CC8F（11 条指令）确定它算的是什么"
+   "next": "逐条读 0x6CC77..0x6CC8F（11 条指令）"
   },
   "0x6CC90": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 g945,g971,g972,g973；调 （无）",
-   "evidence": "0x6CC90..0x6CCDF 共 33 条指令；1 个调用点；globals_written=g945,g971,g972,g973,g974,g975；callees=无",
+   "purpose": "纯脚本辅助（**语义未定 ?**）：调 （无）；读写全局 g971,g972,g973,g945,g974",
+   "evidence": "0x6CC90..0x6CCDF 共 33 条指令；1 个调用点；callees=无；globals=g971,g972,g973,g945,g974,g975",
    "confidence": "?",
-   "next": "逐条读 0x6CC90..0x6CCDF（33 条指令）确定它算的是什么"
+   "next": "逐条读 0x6CC90..0x6CCDF（33 条指令）"
   },
   "0x6D7B7": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 g1314,g1315,g1316,g1317；调 0x6D830",
-   "evidence": "0x6D7B7..0x6D82F 共 49 条指令；1 个调用点；globals_written=g1314,g1315,g1316,g1317,g1318,g1319；callees=0x6D830",
-   "confidence": "?",
-   "next": "逐条读 0x6D7B7..0x6D82F（49 条指令）确定它算的是什么"
+   "purpose": "转发包装：23 个实参 → `0x6D830`（OPTION 定义表清空/初始化：写 `glob…）",
+   "evidence": "0x6D7B7..0x6D82F：initstack + 23 个压栈 + call 0x6D830 + ret",
+   "confidence": "G",
+   "next": null
   },
   "0x6DF5C": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 g1358,g1359,g1360,g1361；调 0x6DF99",
-   "evidence": "0x6DF5C..0x6DF98 共 25 条指令；1 个调用点；globals_written=g1358,g1359,g1360,g1361,g1362,g1363；callees=0x6DF99",
-   "confidence": "?",
-   "next": "逐条读 0x6DF5C..0x6DF98（25 条指令）确定它算的是什么"
+   "purpose": "转发包装：11 个实参 → `0x6DF99`（OPTION 定义表「当前行参数」设置：把实参写…）",
+   "evidence": "0x6DF5C..0x6DF98：initstack + 11 个压栈 + call 0x6DF99 + ret",
+   "confidence": "G",
+   "next": null
   },
   "0x6E3E7": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 0x70707",
-   "evidence": "0x6E3E7..0x6E41B 共 21 条指令；1 个调用点；globals_written=无；callees=0x70707",
-   "confidence": "?",
-   "next": "逐条读 0x6E3E7..0x6E41B（21 条指令）确定它算的是什么"
+   "purpose": "转发包装：9 个实参 → `0x70707`（图元初始化：`PrimSetSprt`/`Pri…）",
+   "evidence": "0x6E3E7..0x6E41B：initstack + 9 个压栈 + call 0x70707 + ret",
+   "confidence": "G",
+   "next": null
   },
   "0x6E41C": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 0x6F220,0x70707",
-   "evidence": "0x6E41C..0x6E458 共 24 条指令；3 个调用点；globals_written=无；callees=0x6F220,0x70707",
-   "confidence": "?",
-   "next": "逐条读 0x6E41C..0x6E458（24 条指令）确定它算的是什么"
+   "purpose": "garr 表打包转发：读 garr[1337,1338,1339,1340,1341,1342,1343,1344] → 0x70707",
+   "evidence": "0x6E41C..0x6E458：garr_read=[1337, 1338, 1339, 1340, 1341, 1342, 1343, 1344]，garr_write=[]，call=['0x70707', '0x6F220']",
+   "confidence": "G",
+   "next": "这几列属于哪张表（OPTION 1336..1357 / CG 1368..1374 / 其它）未逐列定，下一步按列号对照"
   },
   "0x6E459": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 0x6FBA3",
-   "evidence": "0x6E459..0x6E464 共 5 条指令；2 个调用点；globals_written=无；callees=0x6FBA3",
-   "confidence": "?",
-   "next": "逐条读 0x6E459..0x6E464（5 条指令）确定它算的是什么"
+   "purpose": "转发包装：1 个实参 → `0x6FBA3`（图元加入父组 + 图元坐标设置（PrimGrou…）",
+   "evidence": "0x6E459..0x6E464：initstack + 1 个压栈 + call 0x6FBA3 + ret",
+   "confidence": "G",
+   "next": null
   },
   "0x6F14D": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 0x6E3E7,0x6E41C,0x6E459",
-   "evidence": "0x6F14D..0x6F21F 共 74 条指令；2 个调用点；globals_written=无；callees=0x6E3E7,0x6E41C,0x6E459,0x6E465",
-   "confidence": "?",
-   "next": "逐条读 0x6F14D..0x6F21F（74 条指令）确定它算的是什么"
+   "purpose": "garr 表打包转发：读 garr[1336,1350] → 0x6E41C",
+   "evidence": "0x6F14D..0x6F21F：garr_read=[1336, 1350]，garr_write=[]，call=['0x6E41C', '0x6E41C', '0x6E41C']",
+   "confidence": "G",
+   "next": "这几列属于哪张表（OPTION 1336..1357 / CG 1368..1374 / 其它）未逐列定，下一步按列号对照"
   },
   "0x6F461": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 0x6E459",
-   "evidence": "0x6F461..0x6F4A6 共 27 条指令；2 个调用点；globals_written=无；callees=0x6E459",
-   "confidence": "?",
-   "next": "逐条读 0x6F461..0x6F4A6（27 条指令）确定它算的是什么"
+   "purpose": "garr 表打包转发：读 garr[1336,1349] → 0x6E459",
+   "evidence": "0x6F461..0x6F4A6：garr_read=[1336, 1349]，garr_write=[]，call=['0x6E459']",
+   "confidence": "G",
+   "next": "这几列属于哪张表（OPTION 1336..1357 / CG 1368..1374 / 其它）未逐列定，下一步按列号对照"
   },
   "0x6F581": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 g1410,g1411,g1438,g1441；调 0x28312,0x415AE,0x6F14D",
-   "evidence": "0x6F581..0x6F7C2 共 199 条指令；1 个调用点；globals_written=g1410,g1411,g1438,g1441,g3018；callees=0x28312,0x415AE,0x6F14D,0x6F220",
-   "confidence": "?",
-   "next": "逐条读 0x6F581..0x6F7C2（199 条指令）确定它算的是什么"
+   "purpose": "garr 表打包转发：读 garr[1336,1349,1350]，写 garr[1351] → 0x415AE",
+   "evidence": "0x6F581..0x6F7C2：garr_read=[1336, 1349, 1350]，garr_write=[1351]，call=['0x415AE', '0x28312', '0x6F14D']",
+   "confidence": "G",
+   "next": "这几列属于哪张表（OPTION 1336..1357 / CG 1368..1374 / 其它）未逐列定，下一步按列号对照"
   },
   "0x70749": {
    "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 （无）",
@@ -4035,88 +4035,88 @@
    "next": "逐条读 0x70749..0x70769（17 条指令）确定它算的是什么"
   },
   "0x70834": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 g1398；调 （无）",
-   "evidence": "0x70834..0x70868 共 22 条指令；1 个调用点；globals_written=g1398；callees=无",
+   "purpose": "纯脚本辅助（**语义未定 ?**）：调 （无）；读写全局 g1398,g1398,g1398,g1575,g1575",
+   "evidence": "0x70834..0x70868 共 22 条指令；1 个调用点；callees=无；globals=g1398,g1398,g1398,g1575,g1575",
    "confidence": "?",
-   "next": "逐条读 0x70834..0x70868（22 条指令）确定它算的是什么"
+   "next": "逐条读 0x70834..0x70868（22 条指令）"
   },
   "0x70869": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 0x7076A",
-   "evidence": "0x70869..0x70874 共 5 条指令；3 个调用点；globals_written=无；callees=0x7076A",
-   "confidence": "?",
-   "next": "逐条读 0x70869..0x70874（5 条指令）确定它算的是什么"
+   "purpose": "转发包装：1 个实参 → `0x7076A`（调试输出 + 图元 alpha/淡入淡出设置（D…）",
+   "evidence": "0x70869..0x70874：initstack + 1 个压栈 + call 0x7076A + ret",
+   "confidence": "G",
+   "next": null
   },
   "0x70875": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 0x7076A",
-   "evidence": "0x70875..0x70880 共 5 条指令；3 个调用点；globals_written=无；callees=0x7076A",
-   "confidence": "?",
-   "next": "逐条读 0x70875..0x70880（5 条指令）确定它算的是什么"
+   "purpose": "转发包装：1 个实参 → `0x7076A`（调试输出 + 图元 alpha/淡入淡出设置（D…）",
+   "evidence": "0x70875..0x70880：initstack + 1 个压栈 + call 0x7076A + ret",
+   "confidence": "G",
+   "next": null
   },
   "0x70881": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 0x7076A",
-   "evidence": "0x70881..0x7088C 共 5 条指令；4 个调用点；globals_written=无；callees=0x7076A",
-   "confidence": "?",
-   "next": "逐条读 0x70881..0x7088C（5 条指令）确定它算的是什么"
+   "purpose": "转发包装：1 个实参 → `0x7076A`（调试输出 + 图元 alpha/淡入淡出设置（D…）",
+   "evidence": "0x70881..0x7088C：initstack + 1 个压栈 + call 0x7076A + ret",
+   "confidence": "G",
+   "next": null
   },
   "0x709E8": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 （无）",
-   "evidence": "0x709E8..0x70A1B 共 22 条指令；4 个调用点；globals_written=无；callees=无",
-   "confidence": "?",
-   "next": "逐条读 0x709E8..0x70A1B（22 条指令）确定它算的是什么"
+   "purpose": "garr 表操作：读 garr[1353]，写 garr[1336]",
+   "evidence": "0x709E8..0x70A1B：garr_read=[1353]，garr_write=[1336]，call=[]",
+   "confidence": "G",
+   "next": "这几列属于哪张表（OPTION 1336..1357 / CG 1368..1374 / 其它）未逐列定，下一步按列号对照"
   },
   "0x70A66": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 0x70707",
-   "evidence": "0x70A66..0x70A9A 共 21 条指令；1 个调用点；globals_written=无；callees=0x70707",
-   "confidence": "?",
-   "next": "逐条读 0x70A66..0x70A9A（21 条指令）确定它算的是什么"
+   "purpose": "转发包装：9 个实参 → `0x70707`（图元初始化：`PrimSetSprt`/`Pri…）",
+   "evidence": "0x70A66..0x70A9A：initstack + 9 个压栈 + call 0x70707 + ret",
+   "confidence": "G",
+   "next": null
   },
   "0x70B27": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 0x70707,0x7291D",
-   "evidence": "0x70B27..0x70B9F 共 49 条指令；1 个调用点；globals_written=无；callees=0x70707,0x7291D",
-   "confidence": "?",
-   "next": "逐条读 0x70B27..0x70B9F（49 条指令）确定它算的是什么"
+   "purpose": "garr 表打包转发：读 garr[1337,1338,1339,1340,1341,1342,1343,1344] → 0x70707",
+   "evidence": "0x70B27..0x70B9F：garr_read=[1337, 1338, 1339, 1340, 1341, 1342, 1343, 1344]，garr_write=[]，call=['0x70707', '0x70707', '0x7291D']",
+   "confidence": "G",
+   "next": "这几列属于哪张表（OPTION 1336..1357 / CG 1368..1374 / 其它）未逐列定，下一步按列号对照"
   },
   "0x71141": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 g1408；调 （无）",
-   "evidence": "0x71141..0x7118F 共 33 条指令；1 个调用点；globals_written=g1408；callees=无",
-   "confidence": "?",
-   "next": "逐条读 0x71141..0x7118F（33 条指令）确定它算的是什么"
+   "purpose": "garr 表操作：读 garr[1350,1352,1353]",
+   "evidence": "0x71141..0x7118F：garr_read=[1350, 1352, 1353]，garr_write=[]，call=[]",
+   "confidence": "G",
+   "next": "这几列属于哪张表（OPTION 1336..1357 / CG 1368..1374 / 其它）未逐列定，下一步按列号对照"
   },
   "0x71749": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 g1409；调 0x709B4,0x71985",
-   "evidence": "0x71749..0x7179B 共 33 条指令；1 个调用点；globals_written=g1409；callees=0x709B4,0x71985",
-   "confidence": "?",
-   "next": "逐条读 0x71749..0x7179B（33 条指令）确定它算的是什么"
+   "purpose": "garr 表打包转发：读 garr[1353] → 0x709B4",
+   "evidence": "0x71749..0x7179B：garr_read=[1353]，garr_write=[]，call=['0x709B4', '0x71985']",
+   "confidence": "G",
+   "next": "这几列属于哪张表（OPTION 1336..1357 / CG 1368..1374 / 其它）未逐列定，下一步按列号对照"
   },
   "0x7179C": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 0x709B4,0x71985",
-   "evidence": "0x7179C..0x71820 共 50 条指令；1 个调用点；globals_written=无；callees=0x709B4,0x71985",
-   "confidence": "?",
-   "next": "逐条读 0x7179C..0x71820（50 条指令）确定它算的是什么"
+   "purpose": "garr 表打包转发：读 garr[1351,1353] → 0x709B4",
+   "evidence": "0x7179C..0x71820：garr_read=[1351, 1353]，garr_write=[]，call=['0x709B4', '0x71985', '0x709B4']",
+   "confidence": "G",
+   "next": "这几列属于哪张表（OPTION 1336..1357 / CG 1368..1374 / 其它）未逐列定，下一步按列号对照"
   },
   "0x72334": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 g1406；调 （无）",
-   "evidence": "0x72334..0x724E5 共 166 条指令；1 个调用点；globals_written=g1406；callees=无",
-   "confidence": "?",
-   "next": "逐条读 0x72334..0x724E5（166 条指令）确定它算的是什么"
+   "purpose": "garr 表操作：读 garr[1346,1347,1350,1351,1352]",
+   "evidence": "0x72334..0x724E5：garr_read=[1346, 1347, 1350, 1351, 1352]，garr_write=[]，call=[]",
+   "confidence": "G",
+   "next": "这几列属于哪张表（OPTION 1336..1357 / CG 1368..1374 / 其它）未逐列定，下一步按列号对照"
   },
   "0x724E6": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 （无）",
-   "evidence": "0x724E6..0x72577 共 66 条指令；1 个调用点；globals_written=无；callees=无",
-   "confidence": "?",
-   "next": "逐条读 0x724E6..0x72577（66 条指令）确定它算的是什么"
+   "purpose": "garr 表操作：读 garr[1336,1350,1351,1352,1353]",
+   "evidence": "0x724E6..0x72577：garr_read=[1336, 1350, 1351, 1352, 1353]，garr_write=[]，call=[]",
+   "confidence": "G",
+   "next": "这几列属于哪张表（OPTION 1336..1357 / CG 1368..1374 / 其它）未逐列定，下一步按列号对照"
   },
   "0x72ADB": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 0x25E93,0x709B4,0x72BFE",
-   "evidence": "0x72ADB..0x72BA2 共 78 条指令；1 个调用点；globals_written=无；callees=0x25E93,0x709B4,0x72BFE,0x72E04",
-   "confidence": "?",
-   "next": "逐条读 0x72ADB..0x72BA2（78 条指令）确定它算的是什么"
+   "purpose": "garr 表打包转发：读 garr[1337,1351,1352,1353] → 0x709B4",
+   "evidence": "0x72ADB..0x72BA2：garr_read=[1337, 1351, 1352, 1353]，garr_write=[]，call=['0x709B4', '0x72BFE', '0x72E04']",
+   "confidence": "G",
+   "next": "这几列属于哪张表（OPTION 1336..1357 / CG 1368..1374 / 其它）未逐列定，下一步按列号对照"
   },
   "0x72BA3": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 0x72FA3",
-   "evidence": "0x72BA3..0x72BBD 共 15 条指令；1 个调用点；globals_written=无；callees=0x72FA3",
+   "purpose": "纯脚本辅助（**语义未定 ?**）：调 0x72FA3；读写全局 （无）",
+   "evidence": "0x72BA3..0x72BBD 共 15 条指令；1 个调用点；callees=0x72FA3；globals=无",
    "confidence": "?",
-   "next": "逐条读 0x72BA3..0x72BBD（15 条指令）确定它算的是什么"
+   "next": "逐条读 0x72BA3..0x72BBD（15 条指令）"
   },
   "0x72BBE": {
    "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 （无）",
@@ -4125,10 +4125,10 @@
    "next": "逐条读 0x72BBE..0x72BCB（9 条指令）确定它算的是什么"
   },
   "0x72BCC": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 0x72EF3",
-   "evidence": "0x72BCC..0x72BFD 共 24 条指令；1 个调用点；globals_written=无；callees=0x72EF3",
-   "confidence": "?",
-   "next": "逐条读 0x72BCC..0x72BFD（24 条指令）确定它算的是什么"
+   "purpose": "garr 表打包转发：读 garr[1340,1344,1345] → 0x72EF3",
+   "evidence": "0x72BCC..0x72BFD：garr_read=[1340, 1344, 1345]，garr_write=[]，call=['0x72EF3']",
+   "confidence": "G",
+   "next": "这几列属于哪张表（OPTION 1336..1357 / CG 1368..1374 / 其它）未逐列定，下一步按列号对照"
   },
   "0x72FA3": {
    "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 （无）",
@@ -4137,58 +4137,58 @@
    "next": "逐条读 0x72FA3..0x72FD6（26 条指令）确定它算的是什么"
   },
   "0x7318C": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 0x5C001",
-   "evidence": "0x7318C..0x73195 共 4 条指令；4 个调用点；globals_written=无；callees=0x5C001",
-   "confidence": "?",
-   "next": "逐条读 0x7318C..0x73195（4 条指令）确定它算的是什么"
+   "purpose": "转发包装：0 个实参 → `0x5C001`（计时器读取 + 光标 X 读取（CursorSh…）",
+   "evidence": "0x7318C..0x73195：initstack + 0 个压栈 + call 0x5C001 + ret",
+   "confidence": "G",
+   "next": null
   },
   "0x733A6": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 （无）",
-   "evidence": "0x733A6..0x73458 共 81 条指令；1 个调用点；globals_written=无；callees=无",
-   "confidence": "?",
-   "next": "逐条读 0x733A6..0x73458（81 条指令）确定它算的是什么"
+   "purpose": "garr 表操作：读 garr[—]，写 garr[1393,1394,1395,1396,1397]",
+   "evidence": "0x733A6..0x73458：garr_read=[]，garr_write=[1393, 1394, 1395, 1396, 1397]，call=[]",
+   "confidence": "G",
+   "next": "这几列属于哪张表（OPTION 1336..1357 / CG 1368..1374 / 其它）未逐列定，下一步按列号对照"
   },
   "0x74185": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 g1411；调 0x7421D",
-   "evidence": "0x74185..0x74195 共 7 条指令；1 个调用点；globals_written=g1411；callees=0x7421D",
-   "confidence": "?",
-   "next": "逐条读 0x74185..0x74195（7 条指令）确定它算的是什么"
+   "purpose": "转发包装：2 个实参 → `0x7421D`（图形装载 + 图元加入父组（GraphLoad×…）",
+   "evidence": "0x74185..0x74195：initstack + 2 个压栈 + call 0x7421D + ret",
+   "confidence": "G",
+   "next": null
   },
   "0x741E0": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 0x70707,0x7480A",
-   "evidence": "0x741E0..0x7421C 共 24 条指令；1 个调用点；globals_written=无；callees=0x70707,0x7480A",
-   "confidence": "?",
-   "next": "逐条读 0x741E0..0x7421C（24 条指令）确定它算的是什么"
+   "purpose": "garr 表打包转发：读 garr[1337,1338,1339,1340,1341,1342,1343,1344] → 0x70707",
+   "evidence": "0x741E0..0x7421C：garr_read=[1337, 1338, 1339, 1340, 1341, 1342, 1343, 1344]，garr_write=[]，call=['0x70707', '0x7480A']",
+   "confidence": "G",
+   "next": "这几列属于哪张表（OPTION 1336..1357 / CG 1368..1374 / 其它）未逐列定，下一步按列号对照"
   },
   "0x743FF": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 g1409；调 0x709B4,0x74501",
-   "evidence": "0x743FF..0x74451 共 33 条指令；1 个调用点；globals_written=g1409；callees=0x709B4,0x74501",
-   "confidence": "?",
-   "next": "逐条读 0x743FF..0x74451（33 条指令）确定它算的是什么"
+   "purpose": "garr 表打包转发：读 garr[1353] → 0x709B4",
+   "evidence": "0x743FF..0x74451：garr_read=[1353]，garr_write=[]，call=['0x709B4', '0x74501']",
+   "confidence": "G",
+   "next": "这几列属于哪张表（OPTION 1336..1357 / CG 1368..1374 / 其它）未逐列定，下一步按列号对照"
   },
   "0x74452": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 0x741E0",
-   "evidence": "0x74452..0x74497 共 31 条指令；1 个调用点；globals_written=无；callees=0x741E0",
-   "confidence": "?",
-   "next": "逐条读 0x74452..0x74497（31 条指令）确定它算的是什么"
+   "purpose": "garr 表打包转发：读 garr[1336] → 0x741E0",
+   "evidence": "0x74452..0x74497：garr_read=[1336]，garr_write=[]，call=['0x741E0']",
+   "confidence": "G",
+   "next": "这几列属于哪张表（OPTION 1336..1357 / CG 1368..1374 / 其它）未逐列定，下一步按列号对照"
   },
   "0x74501": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 0x7480A",
-   "evidence": "0x74501..0x74544 共 29 条指令；4 个调用点；globals_written=无；callees=0x7480A",
-   "confidence": "?",
-   "next": "逐条读 0x74501..0x74544（29 条指令）确定它算的是什么"
+   "purpose": "garr 表打包转发：读 garr[1336] → 0x7480A",
+   "evidence": "0x74501..0x74544：garr_read=[1336]，garr_write=[]，call=['0x7480A', '0x7480A']",
+   "confidence": "G",
+   "next": "这几列属于哪张表（OPTION 1336..1357 / CG 1368..1374 / 其它）未逐列定，下一步按列号对照"
   },
   "0x7473E": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 g1406；调 （无）",
-   "evidence": "0x7473E..0x7475A 共 15 条指令；1 个调用点；globals_written=g1406；callees=无",
-   "confidence": "?",
-   "next": "逐条读 0x7473E..0x7475A（15 条指令）确定它算的是什么"
+   "purpose": "garr 表操作：读 garr[1350]",
+   "evidence": "0x7473E..0x7475A：garr_read=[1350]，garr_write=[]，call=[]",
+   "confidence": "G",
+   "next": "这几列属于哪张表（OPTION 1336..1357 / CG 1368..1374 / 其它）未逐列定，下一步按列号对照"
   },
   "0x74B23": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 （无）",
-   "evidence": "0x74B23..0x74B3F 共 12 条指令；1 个调用点；globals_written=无；callees=无",
+   "purpose": "纯脚本辅助（**语义未定 ?**）：调 （无）；读写全局 g1406,g1407,g1406",
+   "evidence": "0x74B23..0x74B3F 共 12 条指令；1 个调用点；callees=无；globals=g1406,g1407,g1406",
    "confidence": "?",
-   "next": "逐条读 0x74B23..0x74B3F（12 条指令）确定它算的是什么"
+   "next": "逐条读 0x74B23..0x74B3F（12 条指令）"
   },
   "0x74E07": {
    "purpose": "场景内联片段：含台词『Hide』（33 条指令）",
@@ -4209,10 +4209,10 @@
    "next": "所属章节/子场景未定：下一步沿调用者往上找（本章体或子场景体）"
   },
   "0x75702": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 g1459,g1460,g1461,g1462；调 （无）",
-   "evidence": "0x75702..0x75A95 共 341 条指令；1 个调用点；globals_written=g1459,g1460,g1461,g1462,g1463,g1464；callees=无",
+   "purpose": "纯脚本辅助（**语义未定 ?**）：调 （无）；读写全局 g1461,g1460,g1459,g1464,g1463",
+   "evidence": "0x75702..0x75A95 共 341 条指令；1 个调用点；callees=无；globals=g1461,g1460,g1459,g1464,g1463,g1462",
    "confidence": "?",
-   "next": "逐条读 0x75702..0x75A95（341 条指令）确定它算的是什么"
+   "next": "逐条读 0x75702..0x75A95（341 条指令）"
   },
   "0x75A96": {
    "purpose": "场景内联片段：含台词『None』（459 条指令）",
@@ -4221,16 +4221,16 @@
    "next": "所属章节/子场景未定：下一步沿调用者往上找（本章体或子场景体）"
   },
   "0x75E1A": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 g1456,g1457,g1458；调 （无）",
-   "evidence": "0x75E1A..0x7618C 共 325 条指令；1 个调用点；globals_written=g1456,g1457,g1458；callees=无",
+   "purpose": "纯脚本辅助（**语义未定 ?**）：调 （无）；读写全局 g1458,g1456,g1457,g1458,g1456",
+   "evidence": "0x75E1A..0x7618C 共 325 条指令；1 个调用点；callees=无；globals=g1458,g1456,g1457,g1458,g1456,g1457",
    "confidence": "?",
-   "next": "逐条读 0x75E1A..0x7618C（325 条指令）确定它算的是什么"
+   "next": "逐条读 0x75E1A..0x7618C（325 条指令）"
   },
   "0x7DFB9": {
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 g1616,g2625；调 0x0E75B,0x2383C,0x426A7",
-   "evidence": "0x7DFB9..0x7E000 共 33 条指令；1 个调用点；globals_written=g1616,g2625；callees=0x0E75B,0x2383C,0x426A7,0x42B98",
+   "purpose": "纯脚本辅助（**语义未定 ?**）：调 0x2383C,0x0E75B,0x42B98；读写全局 g1616,g2625",
+   "evidence": "0x7DFB9..0x7E000 共 33 条指令；1 个调用点；callees=0x0E75B,0x2383C,0x426A7,0x42B98；globals=g1616,g2625",
    "confidence": "?",
-   "next": "逐条读 0x7DFB9..0x7E000（33 条指令）确定它算的是什么"
+   "next": "逐条读 0x7DFB9..0x7E000（33 条指令）"
   }
  }
 }
