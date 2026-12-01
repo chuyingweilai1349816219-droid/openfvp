@@ -4,6 +4,37 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-01（二百二十二续）：表情部件合成已实现且按位图头坐标（TODO ② 收口）
+
+### 1. 实现位置（A 类，读源码即可复现）
+
+| 层 | 位置 | 内容 |
+|---|---|---|
+| gfx API | `src/gfx.c:1078-1194` | `gfx_parts_load/assign/select/release` |
+| 合成 | `src/gfx.c:1102 parts_apply()` | `o->x = p->tex->img.x; o->y = p->tex->img.y;` |
+| 刷新 | 同上 | `slot_drop_compo(s); s->compo_version++;` |
+| VM 入口 | `src/syscall.c:568/575/586` | case 64 `PartsAssign`、65 `PartsLoad`、71 `PartsSelect` |
+
+⇒ 表情帧是**按 parts 位图头的 x/y 贴进目标 graph 纹理**（作为 overlay 参与
+`slot_compose`），不是独立图元 —— 与 `docs/render-model.md §1.4` 的语义一致。
+
+### 2. 结构自洽检查
+
+真紅实例（docs 记录）：body 1366×1905 头 (884,709)；表情 227×181 头 (508,161)。
+`508 < 1366`、`161 < 1905` ⇒ 表情头坐标落在 body 图内，贴上去就在脸上。
+
+### 3. 新增门禁 `tests/verify_parts_compose.py`（PASS）
+
+静态检查：`parts_apply()` 存在、overlay x/y 取自 `p->tex->img.x/.y`、合成缓存被丢弃且
+版本号自增、四个入口函数都在。已注册进 `run_all.py`。
+
+### 4. 诚实负面
+
+**没有做逐像素验证**：「表情是否精确落在脸上」需要原版同场景帧对照，手上没有。
+本轮只钉住「语义正确 + 坐标来源正确」这一层；逐像素留给以后有原版帧时补。
+
+门禁：`make check` 全绿；`verify_gfx` 289 px / PSNR 49.95 / SSIM 0.99971（未动）。
+
 ## [未发布] — 2026-12-01（二百二十一续）：跨作品对账 —— `graph_vis` 的 2× 判据两作同构
 
 TODO ③。直接读两作的 `.bin` 归档头（只读 44 字节，不解包像素）。

@@ -1173,6 +1173,14 @@ def build_steps(args):
                            'LOAD->save_list_active, OPTION->panel, TITLE->title_active, '
                            'QUIT->win.quit) and the log still marks the menu as a substitute'))
 
+    # 表情部件按位图头坐标合成（docs/render-model.md §1.4）
+    vpc = os.path.join(HERE, 'verify_parts_compose.py')
+    steps.append(Step('verify_parts_compose.py', [PY, '-X', 'utf8', vpc], 120,
+                      skip_reason=None,
+                      note='parts_apply() must take the overlay x/y from the parts '
+                           'bitmap header (img.x/img.y) and drop the composite cache, '
+                           'so PartsSelect lands the face part on the body image'))
+
     # 6.49696i 标题背景四层缩放是静态非等比，titlebg.c 的 from→to 是误读
     vms = os.path.join(HERE, 'verify_title_bg_motion_static.py')
     steps.append(Step('verify_title_bg_motion_static.py', [PY, '-X', 'utf8', vms], 120,
