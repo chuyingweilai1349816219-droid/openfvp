@@ -214,6 +214,33 @@ def verify_hcb(ins):
           at(0x4DCC1)[2][0] == 563,
           '0x4DCC1 pushfalse → popglobal 563（重载段清 false）')
 
+    print('== 5. UI 收起链：0x23804 / 0x3F389 / 0x3F436 / g28 / g53')
+    check(at(0x23822)[0] == 0x03 and at(0x23822)[2][0] == 79,
+          '0x23822 syscall 79 = PrimSetDraw(prim, draw)')
+    check(at(0x2381E)[0] == 0x10 and at(0x2381E)[2][0] == 253 and
+          at(0x23820)[0] == 0x10 and at(0x23820)[2][0] == 254,
+          '0x2381E/0x23820：先压 prim(arg2) 再压 draw(arg1)')
+    check(at(0x3F40B)[0] == 0x03 and at(0x3F40B)[2][0] == 42,
+          '0x3F40B syscall 42 = MotionAlpha（0x3F389 的淡入淡出内核）')
+    check(at(0x3F419)[0] == 0x03 and at(0x3F419)[2][0] == 44,
+          '0x3F419 syscall 44 = MotionAlphaTest（轮询）')
+    check(at(0x3F3E9)[0] == 0x09 and at(0x3F3EA)[0] == 0x15 and
+          at(0x3F3EA)[2][0] == 1312,
+          '0x3F3E9 g1312 = true（播放标志）')
+    check(at(0x3F495)[0] == 0x02 and at(0x3F495)[2][0] == 0x35A37,
+          '0x3F495 call 0x35A37（FloatToInt + MotionMove 8 参包装）')
+    check(at(0x3F46B)[0] == 0x10 and at(0x3F46B)[2][0] == 254,
+          '0x3F46B arg1(slot254) 与 −1 比较（位移动画的特殊值）')
+    # g28：22 个说话者函数各写 1；g53：只有 0x37217 两个写点
+    w28 = [p for p in pcs if at(p)[0] == 0x15 and at(p)[2][0] == 28]
+    r28 = [p for p in pcs if at(p)[0] == 0x0F and at(p)[2][0] == 28]
+    check(len(w28) == 22, 'g28 有 22 个写点（说话者名前面板）实际 %d' % len(w28))
+    check(r28 == [0x37293], 'g28 唯一读者 = 0x37293（0x37217 内）实际 %r'
+          % ['0x%05X' % p for p in r28[:3]])
+    w53 = sorted(p for p in pcs if at(p)[0] == 0x15 and at(p)[2][0] == 53)
+    check(w53 == [0x37347, 0x373FA], 'g53 只有两个写点，都在 0x37217：%r'
+          % ['0x%05X' % p for p in w53])
+
 def main():
     verify_frozen()
     if os.path.isfile(HCB):

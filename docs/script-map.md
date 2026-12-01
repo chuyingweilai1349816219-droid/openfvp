@@ -580,6 +580,51 @@ arg1 在第 166 轮已定死为**资源包选择码**（`graph_vis1/` / `graph_v
 1. `0x23804`（显隐）与 `0x3F389`/`0x3F53E`（8 参滑动）的实参语义：读它们的体内 syscall。
 2. `g53`/`g28` 的读者语义：g28 也出现在说话者函数里。
 
+### 4.24 第 167 轮：UI 收起链（`0x37217` → `0x23804` / `0x3F389` / `0x3F436`）与 `g28`/`g53`
+
+**一、`0x23804` = PrimSetDraw 包装（A）**
+
+`initstack[2,0]`：`arg2`（先压 = prim）为 false 直接返回；`arg1`（后压 = 画/不画）false 时缺省成 1；
+尾部 `0x2381E pushstack 253`（argv[0]=prim）→ `0x23820 pushstack 254`（argv[1]=draw）→
+`0x23822 syscall 79 PrimSetDraw`。**注意 syscall 的 argv[0] = 最先压的那个值**（与 `call` 的
+「arg1 = 最后压」相反），这是 `0x23804(790,1)` 里 790 落到 prim 位的原因。
+
+**二、`0x3F389` = alpha 淡入/淡出执行器（8 参，A）**
+
+- 门控：`g1551==0 && g245==false && g91!=true`（`0x3F3B2..0x3F3C8`）；不满足就直接返回（动画被跳过）。
+- 内核：`0x3F3FF..0x3F409` 依次压 slot247(arg8)/248/249/250/252/253 →
+  `0x3F40B syscall 42 MotionAlpha(prim=arg8, from=prim+0x07, to=arg6, ms=arg5, flag=false, bool=false)`。
+- 轮询：`0x3F419 syscall 44 MotionAlphaTest`；`g1312` 作播放标志（`0x3F3E9` 置 true / `0x3F3FB` 置 false）；
+  完成走 `call 0x23827`（ThreadNext）。
+
+**三、`0x3F436` = 位移动画执行器（10 参，A）**
+
+- slot **245..252**（arg10..arg3）八个值原样交给 `call 0x35A37`（FloatToInt + MotionMove 8 参包装）
+  ⇒ `MotionMove(prim=arg10, x1=arg9, y1=arg8, x2=arg7, y2=arg6, ms=arg5, mode=arg4, flag=arg3)`。
+- `arg1`（slot254）与 **−1** 比较（`0x3F46B`）、`arg2`（slot253）三态归一（`0x3F439`）后参与门控；
+  门控 `g1551==0 && g245==false`，然后 `MotionMoveTest` 判结束。
+
+**四、`0x37217` = UI 收起/展开（升级为 A）**
+
+| 步骤 | 指令 | 作用 |
+|---|---|---|
+| 时长 | `0x37230 arg1=120`；`0x3723B..0x37252` g1589==1 减半；`0x37270..0x37281` g1589==0 钳 1 | 缺省 120ms |
+| 显隐 | `0x3729E/0x372B3/0x372C6 call 0x23804(790/513/36/514, 1)`；`0x372D5..` 同四条传 0 | PrimSetDraw |
+| 淡入淡出 | `0x372F2..0x37341 call 0x3F389`（prim 514/37/552，to=255 或 0）与 `call 0x3F53E`（37，1000） | MotionAlpha / MotionMoveS2 |
+| 状态 | `0x37346 g53=true`＋`g28=0`（收起）；`0x373FA g53=false`＋`g28=0`（展开） | 见下 |
+
+**五、`g28` / `g53` 的语义（A）**
+
+- **`g28` = 「说话者名前面板正在显示」标志**：22 个说话者函数各写一次 `pushint8 1 → popglobal 28`
+  （例 `0x000FB`）；唯一读者就是 `0x37293`（`0x37217` 的「名前面板是否开着」判断）。
+- **`g53` = 「UI 已收起」标志**：全脚本只有两个写点，都在 `0x37217`（`0x37347` true / `0x373FA` false）；
+  读点 `0x36694`、`0x37288`、`0x37359`、`0x3765E`、`0x37AB1`，都是「==true 就跳过绘制/等待」的判据。
+
+**仍 ?**
+
+1. `0x3F53E`（10 参 MotionMoveS2 执行器）的实参语义：读 `0x3F53E..0x3F5A0`。
+2. `0x3F389` 的 arg7 与 arg1..arg3、`0x3F436` 的 arg1(−1 特例)/arg2 三态的分支后果：读 `0x3F3D1..0x3F3FF`、`0x3F49A..0x3F53E`。
+
 ## 5. 生成包装器四族（第 144 轮，735 个）
 
 FVP 的脚本编译器给每个「立绘/音乐/置位」语句生成一个薄包装函数，所以这四族的字节码形状是
