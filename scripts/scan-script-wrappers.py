@@ -115,7 +115,7 @@ def main():
     #   const[0] = arg13 = 角色 id（switch 0x474E1/0x47810/…/0x49754 逐值 1,2,3,4,5,7,8,9,10,11,12,0）
     #   const[1] = arg12 = 表情 id（0x475B4 起 1→_基 2→_喜 3→_悲 …）
     #   const[2] = arg11 = 服装 id（0x4764B 起 2→_白衣制服 …；arg13==1 且 g838∈{1,2} 时 +10/+20）
-    #   const[3] = arg10 = 未定（0..37；非 false 时收尾 call 0x4ED1D(1, arg10, false, false)）
+    #   const[3] = arg10 = Parts 参数（非 false 时 0x474AD 收尾 call 0x4ED5D(false,false,arg10,1) ⇒ 写入 global[433]，0..37）
     CHAR = {1: '真紅', 2: '加奈', 3: '澪', 4: '鏡', 5: 'つかさ', 7: '蓮', 8: '白',
             9: '鈴', 10: 'あゆむ', 11: '時雨', 12: 'とおる', 0: '未指定(0)'}
     for r in w1:
@@ -123,13 +123,14 @@ def main():
         b = body(f)
         c0, c1, c2, c3 = r['consts']
         gen[r['fn']] = {
-            'purpose': '立绘显示语句包装：角色「%s」表情 %d、服装 %d、第 4 常量 %d → 0x%05X（立绘总入口）'
+            'purpose': '立绘显示语句包装：角色「%s」表情 %d、服装 %d、Parts 参数 %d（→global[433]） → 0x%05X（立绘总入口）'
                        % (CHAR.get(c0, '?'), c1, c2, c3, DISPATCH),
             'evidence': '0x%05X..0x%05X：initstack[9,0] + pushint8 %d/%d/%d/%d + pushstack 246..254 + call 0x%05X；'
-                        '形参映射见 0x474AD（arg13=角色 switch、arg12=表情 0x475B4、arg11=服装 0x4764B）'
+                        '形参映射见 0x474AD（arg13=角色 switch、arg12=表情 0x475B4、arg11=服装 0x4764B、'
+                        'arg10→0x4ED5D 0x4EDA8 写入 global[433]）'
                         % (f, b[-1], c0, c1, c2, c3, DISPATCH),
             'confidence': 'G',
-            'next': '第 4 常量（arg10，0..37）语义未定：下一步读 0x47565 与 0x4ED1D',
+            'next': None,
         }
     for r in w2:
         f = int(r['fn'], 16)
