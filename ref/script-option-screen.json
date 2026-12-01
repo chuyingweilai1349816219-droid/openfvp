@@ -142,6 +142,35 @@
       },
       "drag": {"table": 1345, "global": 1409, "evidence": ["0x725B2 garr_read[1345]", "0x725BF popglobal[1409]"]}
     },
+    "definitions": {
+      "append_fn": "0x6DCD9",
+      "args": 22,
+      "column_rule": "列 c <- 第 (c-1335) 个参数（参数升序存栈；用 0x71985 的 pushstack[253]=arg1 反推验证）",
+      "call_sites": 105,
+      "breakdown": {"literal": 81, "expression_args": 22, "forwarding_wrapper": 2},
+      "types_used": {"2": 47, "10": 16, "12": 8, "5": 6, "3": 3, "4": 1},
+      "key_column": {
+        "column": 1353,
+        "observed_values": [0, 1, 2, 3, 4, 5, 6, 10, 11, 20, 21, 25, 26, 30, 31, 40, 41, 51, 60, 70, 100, 200, 201, 202, 203, 204, 300],
+        "unset_placeholder": 255,
+        "unset_count": 24,
+        "corrects": "第 121/122 轮把 1353 记成「prim id 列 / 值表键（prim）」。它是**键/ID 列**，值域是上面这串枚举，255=未设置；prim 不在这一列"
+      },
+      "prim_column": {
+        "column": 1346,
+        "observed": [2601, 2621, 2641, 2661, 2681, 2701],
+        "note": "仅在 type==5 的 6 行里出现，步长 20，落在 OPTION 的 2500..3499 图元区内 ⇒ 1346 至少对 type5 是 prim id"
+      },
+      "label_rows": {
+        "note": "type==2 的若干行把 global 字符串 id 放在 1350/1351（g886..g890、g892）⇒ 这两列是显示用文字",
+        "evidence": ["0x2AFBC", "0x2AFEB", "0x2B01A", "0x2B049", "0x2B078"]
+      },
+      "open": [
+        "类型 10（16 条）与 12（8 条，全部 255 占位）的处理函数尚未找到",
+        "OPTION 屏初值写的 6 个键 33/35/36/37/38/58 在 1353 列里**不存在**，说明键表还可能被配置文件追加/覆盖，来源待查",
+        "22 处实参含表达式的定义点未机械展开"
+      ]
+    },
     "open": [
     "六个数值项（prim 33/35/36/37/38/58）各自代表什么设置、取值范围、默认值",
     "opt_m/v/s/o 四组分别对应哪个音量组（m=master? v=voice? s=se? o=?）",

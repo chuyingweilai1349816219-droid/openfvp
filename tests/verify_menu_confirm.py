@@ -296,6 +296,43 @@ def check_option(d, ins):
     want(0x6DCE1, 'garr_write', 1336, 'column 1336')
     want(0x6DE91, 'garr_write', 1357, 'column 1357')
     want(0x6DE9A, 'popglobal', 1314, 'item count')
+
+    # 105 个定义点：81 条字面量、2 条转发 wrapper、22 条含表达式
+    PUSH = ('pushint8', 'pushint16', 'pushint32', 'pushtrue', 'pushfalse',
+            'pushglobal', 'pushstring', 'pushstack', 'pushfloat')
+    order = sorted(ins)
+    pos = {pc: i for i, pc in enumerate(order)}
+    calls = [pc for pc in order if ins[pc][1] == 'call' and ins[pc][2][0] == 0x6DCD9]
+    if len(calls) != 105:
+        fails.append('append call sites: %d, expected 105' % len(calls))
+    lit = wrapper = expr = 0
+    unset255 = 0
+    types = {}
+    for c in calls:
+        got = []
+        j = pos[c] - 1
+        while len(got) < 22 and j >= 0 and ins[order[j]][1] in PUSH:
+            got.append(ins[order[j]])
+            j -= 1
+        if len(got) != 22:
+            expr += 1
+            continue
+        a = list(reversed(got))
+        if a[0][1] == 'pushstack':
+            wrapper += 1
+            continue
+        lit += 1
+        if a[0][1] in ('pushint8', 'pushint16', 'pushint32'):
+            t = a[0][2][0]
+            types[t] = types.get(t, 0) + 1
+        if a[17][1] in ('pushint8', 'pushint16') and a[17][2][0] == 255:
+            unset255 += 1
+    if (lit, wrapper, expr) != (81, 2, 22):
+        fails.append('definition breakdown %r, expected (81,2,22)' % ((lit, wrapper, expr),))
+    if types != {2: 47, 10: 16, 12: 8, 5: 6, 3: 3, 4: 1}:
+        fails.append('definition types %r, expected {2:47,10:16,12:8,5:6,3:3,4:1}' % (types,))
+    if unset255 != 24:
+        fails.append('255 placeholders in key column: %d, expected 24' % unset255)
     return fails
 
 
