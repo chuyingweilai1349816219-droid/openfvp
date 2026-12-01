@@ -547,6 +547,8 @@ static const wchar_t *usage_text(void)
            L"  --skip-to-story MS  前 MS 毫秒照常播；之后若还没有正文就注入点击加速脚本开场（默认 9000，仅调试用）\n"
            L"  --dump-text-prims   每 500 ms 把文本图元 id/层号/位置/父链绝对位置写进日志\n"
            L"  --load-restart      Load(slot) 时读槽文件 + 复位场景 + 重启脚本（保留 globals/flags）\n"
+           L"  --debug-load-request N  启动后向 VM 注入一次 Load(N) 请求（读档路径的门禁/诊断入口；\n"
+           L"                     配 --load-restart 才真正读槽，否则只打印 -1 之外的请求日志）\n"
            L"  --scene FILE       显示一帧已导出的渲染状态（work/scene_to_bin.py 产物；人眼验收）\n"
            L"  --dump-scene FILE  把窗口此刻这一帧导出成 FVPS（--scene 的输入；配 --dump-scene-at）\n"
            L"  --dump-scene-at MS 在运行到 MS 毫秒那一帧导出场景（默认退出时）\n"
