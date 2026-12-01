@@ -1191,6 +1191,15 @@ def build_steps(args):
                            'runtime: --system-menu loads 8/8 and every rect from '
                            'ref/ingame-menu.json has pixels (SKIP without fvp.exe or game)'))
 
+    # 正文右下角 11 个 fc_* 按钮：能画、能被点中
+    vqb = os.path.join(HERE, 'verify_quick_bar.py')
+    steps.append(Step('verify_quick_bar.py', [PY, '-X', 'utf8', vqb], 300,
+                      skip_reason=None,
+                      note='static: FC_BUTTON_ASSETS has the 11 fc_*_1 assets plus the '
+                           'loader/visible/hit helpers; runtime: --quick-bar loads 11/11, '
+                           'all 40x40 rects have pixels and a click on the save button is '
+                           'recognised (SKIP without fvp.exe or game)'))
+
     # 6.49696i 标题背景四层缩放是静态非等比，titlebg.c 的 from→to 是误读
     vms = os.path.join(HERE, 'verify_title_bg_motion_static.py')
     steps.append(Step('verify_title_bg_motion_static.py', [PY, '-X', 'utf8', vms], 120,

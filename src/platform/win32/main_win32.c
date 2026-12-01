@@ -134,6 +134,7 @@ typedef struct Options {
     int menu_pick; /* --menu-pick N：菜单打开后自动激活第 N 项（截图/门禁用） */
     int menu_at; /* --menu-at N：第 N 毫秒自动打开游戏内菜单（截图/门禁用） */
     int system_menu; /* --system-menu：启动就显示系统菜单 8 项（截图/门禁用） */
+    int quick_bar; /* --quick-bar：启动就显示右下角 11 个 fc_* 按钮（截图/门禁用） */
     int load_slot; /* --load-slot N：启动就进"部分恢复"视图（截图/门禁用） */
     int preview_slot; /* --preview-slot N：存档列表里预选第 N 号槽并显示预览 */
     int opening;    /* --opening：启动先跑开场序列（logo 淡入→白场→标题） */
@@ -978,6 +979,8 @@ static int parse_args(int argc, wchar_t **argv, Options *o)
             wcsncpy(o->title_font, argv[++i], PATH_CAP - 1);
         } else if (wcscmp(a, L"--menu-adjust") == 0 && i + 1 < argc) {
             o->menu_adjust = _wtoi(argv[++i]);
+        } else if (wcscmp(a, L"--quick-bar") == 0) {
+            o->quick_bar = 1;
         } else if (wcscmp(a, L"--system-menu") == 0) {
             o->system_menu = 1;
         } else if (wcscmp(a, L"--menu-pick") == 0 && i + 1 < argc) {
@@ -1765,6 +1768,81 @@ static int system_menu_hit(int cx, int cy)
 
     for (i = 0; i < 8; ++i) {
         const int *r = SYSTEM_MENU_RECT[i];
+
+        if (cx >= r[0] && cx < r[0] + r[2] &&
+            cy >= r[1] && cy < r[1] + r[3]) {
+            return i;
+        }
+    }
+    return -1;
+}
+
+/* 正文右下角快捷条（fc_*，共 11 个按钮）。
+ *
+ * 资产与几何来自 graph.bin 的 HZC1 头（2026-12-01 扫出，A 类）：
+ *   qsave 1560,1035 / qload 1585,1010 / play 1610,1035 / skip 1635,1010 /
+ *   back 1660,1035 / voice 1685,1010 / wincls 1710,1035 / save 1735,1010 /
+ *   load 1760,1035 / system 1785,1010 / lock 1810,1035   全部 40x40。
+ * 与系统菜单同一条规则：prim=(0,0)+scale=1000 时图自动落在 head 位置。 */
+static const char *const FC_BUTTON_ASSETS[11] = {
+    "fc_qsave_1", "fc_qload_1", "fc_play_1", "fc_skip_1", "fc_back_1",
+    "fc_voice_1", "fc_wincls_1", "fc_save_1", "fc_load_1", "fc_system_1",
+    "fc_lock_1"
+};
+static const char *const FC_BUTTON_ACTIONS[11] = {
+    "qsave", "qload", "play", "skip", "back", "voice", "wincls",
+    "save", "load", "system", "lock"
+};
+static const int FC_BUTTON_RECT[11][4] = {
+    {1560, 1035, 40, 40}, {1585, 1010, 40, 40}, {1610, 1035, 40, 40},
+    {1635, 1010, 40, 40}, {1660, 1035, 40, 40}, {1685, 1010, 40, 40},
+    {1710, 1035, 40, 40}, {1735, 1010, 40, 40}, {1760, 1035, 40, 40},
+    {1785, 1010, 40, 40}, {1810, 1035, 40, 40}
+};
+static int quick_bar_visible = 0;
+
+static int quick_bar_load(Gfx *gfx)
+{
+    int i;
+    int ok = 0;
+
+    for (i = 0; i < 11; ++i) {
+        int slot = 0x0F10 + i;
+        int id = 5100 + i;
+
+        if (gfx_graph_load(gfx, slot, FC_BUTTON_ASSETS[i]) != 0) {
+            fvp_logf("quick-bar: load %s -> slot 0x%04X FAILED",
+                     FC_BUTTON_ASSETS[i], slot);
+            continue;
+        }
+        (void)gfx_set_prim(gfx, id, GFX_F_TYPE, 4);
+        (void)gfx_set_prim(gfx, id, GFX_F_GRAPH, slot);
+        (void)gfx_set_prim(gfx, id, GFX_F_SCALE_X, 1000);
+        (void)gfx_set_prim(gfx, id, GFX_F_SCALE_Y, 1000);
+        (void)gfx_set_prim(gfx, id, GFX_F_Z, 9100);
+        (void)gfx_set_prim(gfx, id, GFX_F_DRAW, 0);
+        ok += 1;
+    }
+    return ok;
+}
+
+static void quick_bar_set_visible(Gfx *gfx, int on)
+{
+    int i;
+
+    quick_bar_visible = on ? 1 : 0;
+    for (i = 0; i < 11; ++i) {
+        (void)gfx_set_prim(gfx, 5100 + i, GFX_F_DRAW, on ? 1 : 0);
+    }
+}
+
+/* 命中哪个按钮：0..10，未命中 -1（左闭右开）。 */
+static int quick_bar_hit(int cx, int cy)
+{
+    int i;
+
+    for (i = 0; i < 11; ++i) {
+        const int *r = FC_BUTTON_RECT[i];
 
         if (cx >= r[0] && cx < r[0] + r[2] &&
             cy >= r[1] && cy < r[1] + r[3]) {
@@ -4279,6 +4357,15 @@ int WINAPI WinMain(HINSTANCE inst, HINSTANCE prev, LPSTR cmdline, int show)
             system_menu_set_visible(gfx, 1);
             fvp_logf("system-menu: visible (--system-menu)");
         }
+        {
+            int qn = quick_bar_load(gfx);
+
+            fvp_logf("quick-bar: %d/11 assets loaded (prim 5100..5110)", qn);
+            if (opts.quick_bar) {
+                quick_bar_set_visible(gfx, 1);
+                fvp_logf("quick-bar: visible (--quick-bar)");
+            }
+        }
     }
     fvp_logf("gfx: text %s", opts.text_fixed_layout
                  ? "fixed layout (legacy)" : "prim-driven (original)");
@@ -5073,6 +5160,15 @@ int WINAPI WinMain(HINSTANCE inst, HINSTANCE prev, LPSTR cmdline, int show)
                         fvp_logf("system-menu: RETURN -> menu closed");
                         break;
                     }
+                    click_edges = 0;
+                }
+            }
+            if (quick_bar_visible && click_edges > 0) {
+                int qhit = quick_bar_hit(vm.cx, vm.cy);
+
+                if (qhit >= 0) {
+                    fvp_logf("quick-bar: clicked %d ('%s') at (%d,%d)",
+                             qhit, FC_BUTTON_ACTIONS[qhit], vm.cx, vm.cy);
                     click_edges = 0;
                 }
             }

@@ -4,6 +4,69 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-01（二百五十续）：正文右下角 11 个 fc_* 按钮画出来了（11/11 可见、点击可识别）
+
+要求 A 的第一段落地。
+
+### 1. 实现（`src/platform/win32/main_win32.c`）
+
+| 项 | 内容 |
+|---|---|
+| `FC_BUTTON_ASSETS[11]` | `fc_{qsave,qload,play,skip,back,voice,wincls,save,load,system,lock}_1` |
+| `FC_BUTTON_ACTIONS[11]` | 同名动作串（日志用） |
+| `FC_BUTTON_RECT[11][4]` | x 1560..1810 步长 25、y 1010/1035、40×40（HZC1 头） |
+| `quick_bar_load()` | 加载到槽 `0x0F10+i`、注册图元 `5100+i`（z 9100、draw 0） |
+| `quick_bar_set_visible()` / `quick_bar_hit()` | 显隐 / 左闭右开命中 |
+| 开关 | `--quick-bar`（启动即显示） |
+
+### 2. 实测（A 类）
+
+加载与点击：
+
+```
+[0.098] quick-bar: 11/11 assets loaded (prim 5100..5110)
+[0.098] quick-bar: visible (--quick-bar)
+[4.377] quick-bar: clicked 7 ('save') at (1735,1030)
+```
+
+像素（截图 1920×1080，逐按钮统计 40×40 区域非黑像素）：
+
+| 按钮 | 位置 | 非黑 |
+|---|---|---|
+| qsave | 1560,1035 | 1600 |
+| qload | 1585,1010 | 1600 |
+| play | 1610,1035 | 1600 |
+| skip | 1635,1010 | 1600 |
+| back | 1660,1035 | 1600 |
+| voice | 1685,1010 | 1600 |
+| wincls | 1710,1035 | 1600 |
+| save | 1735,1010 | 1600 |
+| load | 1760,1035 | 1600 |
+| system | 1785,1010 | 1600 |
+| lock | 1810,1035 | 1600 |
+
+⇒ **11/11 全部满格**（40×40=1600 全非黑），位置与 HZC1 头完全一致。
+
+### 3. 新增门禁 `tests/verify_quick_bar.py`（PASS，套件 146 → 147）
+
+- 静态：11 个资产名 + `quick_bar_load/set_visible/hit` 三个函数；
+- 运行时：`--quick-bar` 加载 11/11、每个 40×40 矩形非黑 ≥ 400、点击 save 按钮被识别为
+  `clicked 7 ('save')`。缺 exe/游戏时 SKIP。
+
+### 4. 还没做的（诚实）
+
+- **动作未接**：现在只识别「点了哪个按钮」，不执行 qsave/play/skip…
+- `back` 与 `lock` 的语义仍未定死（回退到上一分支 / 4 态锁定分别是什么），
+  下一轮实现时这两项会**显式标注未验证**。
+
+### 5. 下一轮
+
+接 11 个动作：qsave/qload（复用存档路径）、save/load（同系统菜单）、system（开系统菜单）、
+wincls（隐藏文本框）、voice（语音开关）、play/skip（自动/跳过状态机）；
+back/lock 先记日志标未验证。
+
+门禁：`make check` 全绿；`verify_gfx` 289 px / PSNR 49.95 / SSIM 0.99971（未动）。
+
 ## [未发布] — 2026-12-01（二百四十九续）：`fc_*` 快捷条是 **11 个**按钮（更正之前写的 12 个）
 
 新增要求 A 的第一轮：把快捷条的资产与几何从 `graph.bin` 里直接扫出来。
