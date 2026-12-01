@@ -824,7 +824,8 @@ Motion 执行器族的门控是 `g1551 == 0 && g245 == false`（Alpha 支另加 
 `0x517AB ← syscall 30 InputGetCursY` 写的是 local16/local17，而压栈顺序是
 `local0, local1, local16, local17, local18, local19, local26, false` ⇒ **光标是 `arg3`/`arg4`**
 （不是 arg1/arg2）；`arg5`/`arg6` 恒 false、`arg7 = true`（`0x5202D`）、`arg8 = false`；
-`arg1`/`arg2` = local0/local1（写点 `0x51EE8`/`0x51EEE` 等 4 处，语义待查）。
+**`arg1` = `InputGetDown`(31) 的返回值、`arg2` = `InputGetState`(34) 的返回值**
+（`0x51EE8`/`0x51EEE`，第 197 轮）⇒ 即「本帧按下的键」+「输入状态」。
 
 **仍 ?**：`local26`（第 7 实参）的语义（`0x51F4F/0x51FC4/0x5202D` 三处赋值）、`local27 == 1` 分支、`0x3B260..0x3B420`、`0x2361E`。
 

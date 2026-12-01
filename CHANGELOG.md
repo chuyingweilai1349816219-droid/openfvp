@@ -4,6 +4,18 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-02（三百四十一续）：`0x3B220` 的 arg1/arg2 = InputGetDown / InputGetState
+
+第 197 轮（补推上一轮 `2f2d76a` 成功后的小增量）。
+
+- 调用方 `0x50B96`：`0x51EE4 syscall 31 InputGetDown` → `0x51EE8 copystack 0`（arg1）；
+  `0x51EEA syscall 34 InputGetState` → `0x51EEE copystack 1`（arg2）。
+- ⇒ 倍率模态的 8 个实参全部定名：arg1=本帧按下的键、arg2=输入状态、arg3/arg4=光标 X/Y、
+  arg5/arg6=恒 false、arg7=在显示支为 true、arg8=false。
+- 仍 ?：`arg7` 的用途、`local27 == 1` 分支、`0x3B260..0x3B420`、`0x2361E`。
+
+覆盖 2,249/2,249（A 116 / G 2,133 / ? 0）；`check-docs` PASS；远端 `main` 已确认 = `2f2d76a`。
+
 ## [未发布] — 2026-12-02（三百四十续）：**订正** 光标 X/Y 是 `0x3B220` 的 arg3/arg4
 
 第 196 轮末（订正前一轮）。
