@@ -373,6 +373,35 @@ def check_option(d, ins):
     for sid in (101, 105, 106):
         if not near(sid, [], 0x25E93, 0x26965):
             fails.append('setter never calls syscall %d' % sid)
+
+    # 滑条拖动（type 2/4）与「范围不在应用函数里」（第 126 轮）
+    want(0x729C4, 'initstack', None, 'slider entry')
+    slider_calls = {ins[pc][2][0] for pc in order
+                    if 0x729C4 <= pc < 0x72ADB and ins[pc][1] == 'call'}
+    for t in (0x25E93, 0x709B4):
+        if t not in slider_calls:
+            fails.append('slider handler never calls 0x%05X' % t)
+    slider_sys = {ins[pc][2][0] for pc in order
+                  if 0x729C4 <= pc < 0x72ADB and ins[pc][1] == 'syscall'}
+    for sid in (29, 31, 35):
+        if sid not in slider_sys:
+            fails.append('slider handler never calls syscall %d' % sid)
+
+    # 应用函数里没有任何比较/钳制指令：范围不在这一层
+    cmps = [pc for pc in order
+            if 0x25E93 <= pc < 0x26965 and ins[pc][1] in ('gt', 'lt', 'ge', 'le')]
+    if cmps:
+        fails.append('setter has %d comparison ops (expected 0): %r'
+                     % (len(cmps), ['0x%05X' % c for c in cmps[:4]]))
+
+    # 步长/上界证据：0x72BA3 有 10（div/mul），0x72E04 有 10 与 100（含 mod）
+    def consts(lo, hi):
+        return {ins[pc][2][0] for pc in order
+                if lo <= pc < hi and ins[pc][1] in ('pushint8', 'pushint16', 'pushint32')}
+    if 10 not in consts(0x72BA3, 0x72BBE):
+        fails.append('0x72BA3 has no step constant 10')
+    if not {10, 100} <= consts(0x72E04, 0x72EF3):
+        fails.append('0x72E04 lacks the 10/100 quantization constants')
     return fails
 
 
