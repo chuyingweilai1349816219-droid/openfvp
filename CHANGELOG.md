@@ -4,7 +4,37 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
-## [未发布] — 2026-12-01（二百零六续）：一致性审计 —— HZC1 头字段全表 + 背景「居中」规则被 exe 证伪
+## [未发布] — 2026-12-01（二百零七续）：更正二百零六续 —— 背景「居中」只存在于 legacy 路径
+
+**二百零六续说「我们的背景按居中画成 (-240,-219)、与原版差 240/135 px」是错的。**
+复核 `src/gfx.c` 的 bg 分支：
+
+```c
+if (g->exe_leaf) {
+    x = (int)floor(gax);
+    y = (int)floor(gay);
+} else {
+    x = py_floordiv(g->w - cw, 2) + (int)floor(gax);   /* --legacy-frames */
+    y = py_floordiv(g->h - ch, 2) + (int)floor(gay);
+}
+```
+
+默认路径 `exe_leaf=1` 本来就是 1:1 + prim 偏移，与 exe 的 tile 绘制一致：
+
+- type-2（tile）派发：`0x438AB0` 跳转表 `0x438C9C` 第 2 项 → `0x438BE1`；
+- `0x438C4A call 0x4253F0(renderer, x, y, prim, color)`，x/y = 父链累加后的 prim 坐标；
+- `0x4253FE movswl 0x14(%edi),%eax` + `0x425402 add 0x60(%esp),%eax`（x = prim.x + 参数），
+  `0x425406/42540A` 同理（y = prim.y + 参数）—— **函数体里没有任何 `(W−w)/2`**。
+
+所以「背景居中」这条规则**只影响 `--legacy-frames`**，默认路径没有偏差，冻结基线
+不需要重冻。上一轮的结论作废。
+
+**真正的偏离**在立绘：上一轮为了让真红那张对上，在 `graph_bs/CHR_` 分支里用了
+「底边中点锚 + scale」（`x = gax − rw/2, y = gay − rh`）——这是**拟合**，与 exe 的
+OP 分支（`0x42B41F` 起：`T1 = prim + OP + 累加`，再与缩放矩阵相乘）不一致。
+下一轮按 OP 分支的矩阵顺序重做立绘落点。
+
+## [未发布] — 2026-12-01（二百零六续）：一致性审计 —— HZC1 头字段全表（本条结论已在二百零七续更正：背景默认路径并未居中）
 
 用户要求「检查项目，没有靠解包验证过的部分优先验证」。本轮从 60 个 ref 基线里挑出
 文档自己标注为「出图试出来 / 待证伪」的规则，逐条回到 exe。
