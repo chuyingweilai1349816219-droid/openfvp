@@ -4,6 +4,48 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-01（二百三十一续）：行号不在全局变量；存档 31 段里有 3 个候选段
+
+### 1. 全局变量区的差分结论（A 类，读法已在二百三十续修正）
+
+477 条跨槽不同，其中 **226 条是 type=0 且值在 0..200000**。逐条看，没有一条像行号：
+
+```
+[134..144]  53 56 59 62 68 74 80 83 85 86 88    ← 递增但只到 88，像音量/设置数组
+[252..257]  988 × 6                              ← 六条连续同值，像某个表
+[  9]  252（s901 为 0）  [ 23] 552/2910/1960  [106] 144165
+```
+
+⇒ **行号不在全局变量区**。
+
+### 2. 存档的 31 段（`ref/exe-save-serialize.json` 的 `segments`）
+
+| order | stage | label | 关键信息 |
+|---|---|---|---|
+| 1 | preamble | timestamp | 7 字节（年/月/日/周/时/分，**无秒**） |
+| 2-4 | preamble | string[0..2] | u16 长度 + 字节 |
+| 5 | preamble | thumbnail | `w*h*4`，实测 200×113×4 = 90400 |
+| 6 | tail | per-slot globals | 1549 × 8 B Variant |
+| 7 | tail | coroutine snapshots | 32 × 0xB1D |
+| **8** | tail | **current thread index** | **u32** |
+| 10 | tail | dynamic string table | |
+| 19 | tail | palette | 1024 |
+| **28** | tail | **window +0x2d4** | **变长（1 字节标志 + 可选字符串）** |
+| **29** | tail | **script engine walk (9 objects)** | `calls 0x441320`，9 个对象 |
+| 24 | tail | prim array | 212992 |
+
+⇒ 行号的候选集中在 **order 8（current thread index）**、**order 28（window +0x2d4）**、
+**order 29（script engine walk，9 个对象）** 这三段 —— 尤其 29，它是「脚本引擎状态」
+的走查，最可能带场景/行。
+
+### 3. 下一轮
+
+读 order 29 的完整定义（`calls 0x441320` 走查哪 9 个对象、每个对象有哪些字段），
+以及 order 28 的「1 字节标志 + 可选字符串」结构 —— 这两段加起来很可能就是
+「场景 id + 行号」。定死后才能实现 `Load(40)` 的快进重放。
+
+门禁：`make check` 全绿；`verify_gfx` 289 px / PSNR 49.95 / SSIM 0.99971（未动）。
+
 ## [未发布] — 2026-12-01（二百三十续）：找到存档的正确切法 —— 全局变量区不在文件头
 
 上一轮从**文件头**读 1549 条全局变量，得到的类型字节是 231/91/255（不在 0..6 里），
