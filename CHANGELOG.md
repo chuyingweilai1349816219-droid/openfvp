@@ -4,6 +4,27 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-02（三百三十九续）：`0x3B220` 的 arg1/arg2 = 鼠标光标 X/Y
+
+第 196 轮（接上一轮的实参来源，直接落地）。
+
+- 调用方 `0x50B96` 里：`0x517A1 syscall 29 InputGetCursX` → `0x517A5 copystack 16`（= arg1）、
+  `0x517A7 syscall 30 InputGetCursY` → `0x517AB copystack 17`（= arg2）。
+- ⇒ **倍率选择模态在鼠标光标位置弹出**；`arg4`/`arg5` 恒 false（第 195 轮已证零写点）。
+- 仍 ?：`local26`（第 7 实参）语义、`local27 == 1` 分支、`0x3B260..0x3B420`、`0x2361E`。
+
+覆盖 2,249/2,249（A 116 / G 2,133 / ? 0）；`check-docs` PASS。
+
+## [未发布] — 2026-12-02（三百三十八续）：`0x3B220` 的实参来源
+
+第 195 轮。
+
+- 在 `0x50B96` 内：`local16 ← 0x517A5`、`local17 ← 0x517AB`、`local26 ← 0x51F4F/0x51FC4/0x5202D`；
+  **`local18`/`local19` 全函数零写点** ⇒ 实际传 false/false（`0x3B220` 的第 4/5 实参恒假）。
+- 仍 ?：`local16/17` 的来源（`0x517A5..0x517B0`）、`0x5202D`、`local27 == 1` 分支、`0x2361E`。
+
+覆盖 2,249/2,249（A 116 / G 2,133 / ? 0）；`check-docs` PASS。
+
 ## [未发布] — 2026-12-02（三百三十七续）：`0x3B220` 的调用签名
 
 第 194 轮。

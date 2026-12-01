@@ -2229,10 +2229,10 @@
    "next": "具体作用的图元/界面未定：下一步读调用者 0x36D10, 0x39F27 与函数体"
   },
   "0x3B220": {
-   "purpose": "**模态等待/确认循环**（8 参、21 局部）：入口 `call 0x36D6E(1)`，门控 `g74 == 1` 与 `g75 == true`；随后用 `test` 掩码在输入位上等确认（bit 0 / 13 / 5 / 4 逐个 OR），`g160 == 1` 也并入条件。系统菜单里「弹出一个模态、等玩家确认后继续」的循环。",
-   "evidence": "0x3B220 `initstack[8,21]`；0x3B223 local19 = false；0x3B228 `call 0x36D6E(1)`；0x3B22D `g74 == 1`、0x3B238 `g75 == true` 两道门；0x3B242..0x3B258 对 `slot 247`(arg9) 依次 `test` 掩码 0/13/5/4 并 OR；0x3B259 `g160 == 1` 并入；`0x3B228 call 0x36D6E(1)` 的用途第 188 轮已定 = **模态框图元装载器**（`g29 != true` 时装 prim 192/193/194…，见 §4.31）；**三个调用点（第 193 轮）**：0x3AF2C（在 `0x3AB0D` 主输入轮询/等待循环）、0x5204D（在 `0x50B96` 主菜单输入循环）、0x560BC（在 `0x54C68` alpha 动画 + PrimHit）；**调用签名（第 194 轮，0x5204D）**：`0x3B220(local0, local1, local16, local17, local18, local19, local26, false)`，返回值经 `pushtemp → copystack 27` 存进 local27，随后 `local27 == 1` 分支",
+   "purpose": "**倍率选择模态的等待循环**（8 参、21 局部）：`arg1`/`arg2` = **鼠标光标 X/Y**（调用方 `0x50B96` 用 `InputGetCursX`(29)/`InputGetCursY`(30) 的返回值填，见 `0x517A4..0x517AB`）⇒ **模态框在光标位置弹出**；`arg4`/`arg5` 恒 false；进入时 `call 0x36D6E(1)` 装载倍率档位条（prim 192/193 框 + 194..204 的 x1.0..x2.8 与 x禁止 + 205/206），随后按 `test` 掩码 0/13/5/4 等确认、`g160 == 1` 并入条件；返回值 1 表示已确认。",
+   "evidence": "0x3B220 `initstack[8,21]`；0x3B223 local19 = false；0x3B228 `call 0x36D6E(1)`；0x3B22D `g74 == 1`、0x3B238 `g75 == true` 两道门；0x3B242..0x3B258 对 `slot 247`(arg9) 依次 `test` 掩码 0/13/5/4 并 OR；0x3B259 `g160 == 1` 并入；`0x3B228 call 0x36D6E(1)` 的用途第 188 轮已定 = **模态框图元装载器**（`g29 != true` 时装 prim 192/193/194…，见 §4.31）；**三个调用点（第 193 轮）**：0x3AF2C（在 `0x3AB0D` 主输入轮询/等待循环）、0x5204D（在 `0x50B96` 主菜单输入循环）、0x560BC（在 `0x54C68` alpha 动画 + PrimHit）；**调用签名（第 194 轮，0x5204D）**：`0x3B220(local0, local1, local16, local17, local18, local19, local26, false)`，返回值经 `pushtemp → copystack 27` 存进 local27，随后 `local27 == 1` 分支；**实参来源（第 195 轮，在 0x50B96 内）**：local16 ← 0x517A5、local17 ← 0x517AB、local26 ← 0x51F4F/0x51FC4/0x5202D（3 处，最后一处紧贴调用）；**local18/local19 全函数没有任何写点**（`copystack 18/19` 命中 0）⇒ 实际传的是 false/false；**arg1/arg2 = InputGetCursX/Y**：0x517A1 `syscall 29` → `pushtemp` → 0x517A5 `copystack 16`；0x517A7 `syscall 30` → `pushtemp` → 0x517AB `copystack 17`（均在 0x50B96 内）",
    "confidence": "G",
-   "next": "调用签名已抄（8 实参 = local0/1 + local16..19 + local26 + false；返回值 == 1 才继续）：下一步在 `0x50B96` 里向回追 local16..19、local26 的来源（即「选了哪个倍率」怎么传进去），并读 0x5205C 之后「返回值 == 1」分支做什么"
+   "next": "`local26`（第 7 实参）的语义与 `local27 == 1` 分支未定：下一步读 0x51F4F/0x51FC4/0x5202D 三处 local26 赋值、以及 0x5205C 之后的分支"
   },
   "0x3B9DC": {
    "purpose": "帧动画停止（MotionAnimStop×2；180 条指令）",

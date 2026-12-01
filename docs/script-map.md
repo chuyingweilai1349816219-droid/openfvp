@@ -794,7 +794,7 @@ Motion 执行器族的门控是 `g1551 == 0 && g245 == false`（Alpha 支另加 
 
 ### 4.31 第 187 轮：`0x3B220` 是模态等待循环（清单第 2 项的一小步）
 
-`0x3B220`（`initstack[8,21]`，8 参）：
+`0x3B220`（`initstack[8,21]`，8 参；**`arg1`/`arg2` = 鼠标光标 X/Y**，模态框在光标处弹出）：
 
 1. `0x3B223 local19 = false`；`0x3B228 call 0x36D6E(1)` = **模态框图元装载器**
    （`0x36D6E`：`arg1 == 1` 且 `g29 != true` 时顺序执行 —— `0x234E5`×2 装框 prim **192/193**；
@@ -816,7 +816,13 @@ Motion 执行器族的门控是 `g1551 == 0 && g245 == false`（Alpha 支另加 
 **调用签名（第 194 轮）**：`0x3B220(local0, local1, local16, local17, local18, local19, local26, false)`；
 返回值 `pushtemp → copystack 27`（local27），随后只有 `local27 == 1` 才继续。
 
-**仍 ?**：`local16..19`、`local26` 的来源（`0x50B96` 内，决定「选了哪个倍率」怎么传进来）、`local27 == 1` 分支做什么；`0x3B260..0x3B420`；`0x2361E` 的用途。
+**实参来源（第 195 轮，均在 `0x50B96` 内）**：`local16 ← 0x517A5`、`local17 ← 0x517AB`、
+`local26 ← 0x51F4F / 0x51FC4 / 0x5202D`（最后一处紧贴调用）；**`local18`/`local19` 全函数没有任何写点**
+（`copystack 18/19` 命中 0）⇒ 实际传 false/false。
+
+**`arg1`/`arg2` 已定（第 196 轮）**：调用方用 `0x517A5 ← syscall 29 InputGetCursX`、`0x517AB ← syscall 30 InputGetCursY` 的返回值填 ⇒ 模态框跟随光标位置。
+
+**仍 ?**：`local26`（第 7 实参）的语义（`0x51F4F/0x51FC4/0x5202D` 三处赋值）、`local27 == 1` 分支、`0x3B260..0x3B420`、`0x2361E`。
 
 ## 5. 生成包装器四族（第 144 轮，735 个）
 
