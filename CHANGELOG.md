@@ -4,6 +4,17 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-02（三百三十七续）：`0x3B220` 的调用签名
+
+第 194 轮。
+
+- `0x5204D` 的调用形态：`0x3B220(local0, local1, local16, local17, local18, local19, local26, false)`（8 实参）；
+  返回值 `pushtemp → copystack 27` → `local27 == 1` 才继续。
+- 仍 ?：`local16..19` / `local26` 的来源（在 `0x50B96` 内，即「选了哪个倍率」如何传入）、
+  `local27 == 1` 分支、`0x3B260..0x3B420`、`0x2361E`。
+
+覆盖 2,249/2,249（A 116 / G 2,133 / ? 0）；`check-docs` PASS。
+
 ## [未发布] — 2026-12-02（三百三十六续）：`0x3B220` 的三个调用点
 
 第 193 轮。
