@@ -4,6 +4,37 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-01（二百二十三续）：标题残差 6.84 不是锚点问题 —— 四层不走 RS 分支
+
+### 1. 否定了一条候选解释（A 类）
+
+一度怀疑 `path B`（C/D/B 三层）的锚点用错了：我们的 `title_draw_bg` 给它们设的是
+`anchor = OP − bg_src`（`src/platform/win32/main_win32.c:2941`），而
+`ref/exe-rs-transform.json` 的 RS 公式里 `T2 = 画面中心`（`0x42B343-0x42B380`：
+读 `engine+0x60/0x64` 再 `sar 1`）。
+
+但交叉核对发现：**RS 分支的入口是 `testb $0x4,0x6(%edi)`（bit2）**（`0x42B21E`），
+而 `PrimSetRS` 只置 bit6（`0x43BB30 orb $0x40`），**不置 bit2**；标题四层只调了
+`PrimSetRS`，没有 `PrimSetOP`（`0x43BA90` 才是置 bit1 的那条）。
+
+⇒ 标题四层**不进 RS 分支**，`T2` 那套公式不适用；我们用的 `OP − bg_src` 与
+`docs/title-menu.md` 里「静态路径退化一致」的自检相符。**残差不是锚点问题**。
+
+### 2. 下一个候选：纹理过滤
+
+`ref/exe-d3d-states.json` 里的 `render_states` 全是 `SetRenderState`（状态号 15/20/22/25/26/27/137/141/145），
+**没有 `TEXTUREFILTER`** —— D3D9 的过滤是 `SetSamplerState`（vtable 里的另一组方法），
+不在这份基线里。我们的 `gfx_draw_affine_layers` 用**双线性**采样；如果原版用
+`POINT`（最近邻）或 `LINEAR` 带 mip，边缘像素差就能解释那 6.84 里的大部分。
+
+### 3. 下一轮
+
+在 exe 里找 `SetSamplerState` 的调用点（vtable 偏移 + 状态号 5 `D3DSAMP_MAGFILTER`
+/ 6 `MINFILTER` / 7 `MIPFILTER`），定死过滤方式；再用 `FVP_TITLE_BG_SKIP` 逐层关掉
+验证哪一层贡献最大。在定死之前不改采样代码。
+
+门禁：`make check` 全绿；`verify_gfx` 289 px / PSNR 49.95 / SSIM 0.99971（未动）。
+
 ## [未发布] — 2026-12-01（二百二十二续）：表情部件合成已实现且按位图头坐标（TODO ② 收口）
 
 ### 1. 实现位置（A 类，读源码即可复现）
