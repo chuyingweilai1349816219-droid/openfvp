@@ -50,10 +50,10 @@ OPDEF = {
     0x21: ('logor', ''),
     0x22: ('eq', ''),
     0x23: ('neq', ''),
-    0x24: ('gt', ''),
-    0x25: ('le', ''),
-    0x26: ('lt', ''),
-    0x27: ('ge', ''),
+    0x24: ('gt', ''),   # exe 0x445060: 表 0x481450 (cmp/setg = a>b) + setne
+    0x25: ('ge', ''),   # exe 0x445180: 表 0x481388 (cmp/setl = a<b) + sete => !(a<b) = a>=b
+    0x26: ('lt', ''),   # exe 0x4451c0: 表 0x481388 (cmp/setl = a<b) + setne
+    0x27: ('le', ''),   # exe 0x4452e0: 表 0x481450 (cmp/setg = a>b) + sete => !(a>b) = a<=b
 }
 
 
@@ -340,11 +340,11 @@ class VM(object):
             elif op == 0x24:
                 r = 1 if a > b else 0
             elif op == 0x25:
-                r = 1 if a <= b else 0
+                r = 1 if a >= b else 0
             elif op == 0x26:
                 r = 1 if a < b else 0
             else:
-                r = 1 if a >= b else 0
+                r = 1 if a <= b else 0
         except TypeError:
             r = 0
         self.push(t, r)

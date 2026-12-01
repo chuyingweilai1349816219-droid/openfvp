@@ -12,8 +12,10 @@
   * 函数内部把坐标交给 helper `0x35C10/(89)/(90)/94/(110)`，helper 再乘
     **x×1.875 = 1920/1024**、**y×1.6875 = 1080/640**（`pushfloat 0x3FF00000 / 0x3FD80000`）；
   * TextBuff 包装 `0x35D76` 在换算之后对两个分量各做一次**上限 1024 的钳位**：
-    `pushstack 0; pushint16 1024; le; jmpcond 0x35DA5; pushint16 1024; copystack 0`
-    （h 同构，在 `0x35DA5..0x35DB3`）。`le` 在这里的成立条件是"1024 <= 换算值"
+    `pushstack 0; pushint16 1024; ge; jmpcond 0x35DA5; pushint16 1024; copystack 0`
+    （h 同构，在 `0x35DA5..0x35DB3`）。**第 162 轮订正**：这个 op 是 0x25，
+    exe 里的语义是 `!(a<b)` = `a>=b`（旧名 `le` 是错的，见 `ref/exe-vm-ops.json` 的
+    `cmp_polarity`），所以成立条件是"换算值 >= 1024"
     （栈上先压换算值、再压 1024），`jmpcond` 只在条件**不成立**时跳；所以
     换算值 >= 1024 时落到"写 1024"那一支 —— **生效面板 = min(换算值, 1024)**。
     运行期实测印证（`FVP_DEBUG_TEXT=1` 的 `TextBuff layer=…`）：缺省几何
@@ -59,14 +61,14 @@ SCALE_Y_AT = 0x35C3B
 CANVAS_W, CANVAS_H = 1920, 1080
 DESIGN_W, DESIGN_H = 1024, 640
 # TextBuff(110) 的钳位（在脚本包装 0x35D76 里做，不是 exe 的 >0x400 抛异常那条）：
-#   pushstack 0; pushint16 1024; le; jmpcond 0x35DA5 → 条件(1024 <= 换算值)不成立
+#   pushstack 0; pushint16 1024; ge; jmpcond 0x35DA5 → 条件(换算值 >= 1024)不成立
 #   才跳过 0x35DA0 的"写 1024"。所以生效面板每个分量 = min(换算值, 1024)。
 # 运行期实测：缺省 (1380,202.5) → (1024,202)；显式 (1500,540) → (1024,540)。
 TEXTBUFF_MAX = 1024
-CLAMP_W = {'pushstack0': 0x35D95, 'limit': 0x35D97, 'le': 0x35D9A,
+CLAMP_W = {'pushstack0': 0x35D95, 'limit': 0x35D97, 'ge': 0x35D9A,
            'jmpcond': 0x35D9B, 'jmp_target': 0x35DA5, 'store': 0x35DA0,
            'copystack': 0x35DA3}
-CLAMP_H = {'pushstack1': 0x35DA5, 'limit': 0x35DA7, 'le': 0x35DAA,
+CLAMP_H = {'pushstack1': 0x35DA5, 'limit': 0x35DA7, 'ge': 0x35DAA,
            'jmpcond': 0x35DAB, 'jmp_target': 0x35DB5, 'store': 0x35DB0,
            'copystack': 0x35DB3}
 TEXTBUFF_WRAPPER = 0x35D76
@@ -154,7 +156,7 @@ def extract_clamp(code):
     facts = []
     for axis, blk in (('w', CLAMP_W), ('h', CLAMP_H)):
         seq = []
-        for key in ('limit', 'le', 'jmpcond', 'store', 'copystack'):
+        for key in ('limit', 'ge', 'jmpcond', 'store', 'copystack'):
             pc = blk[key]
             i = code.instr.get(pc)
             if i is None:
@@ -163,7 +165,7 @@ def extract_clamp(code):
                         [int(k) for k in i[2] if isinstance(k, int)]])
         want = [
             ['0x%06x' % blk['limit'], 'pushint16', [TEXTBUFF_MAX]],
-            ['0x%06x' % blk['le'], 'le', []],
+            ['0x%06x' % blk['ge'], 'ge', []],
             ['0x%06x' % blk['jmpcond'], 'jmpcond', [blk['jmp_target']]],
             ['0x%06x' % blk['store'], 'pushint16', [TEXTBUFF_MAX]],
             ['0x%06x' % blk['copystack'], 'copystack',

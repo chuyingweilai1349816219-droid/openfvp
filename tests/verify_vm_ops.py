@@ -88,9 +88,11 @@ def main():
 
     print('== 比较矩阵')
     mats = {m['name']: m for m in ref.get('matrices', [])}
-    check(set(mats) == {'le', 'gt', 'eq/neq'},
+    # 2026-12-02 第 162 轮：0x481388 的 int 切片是 0x445200（cmp + setl = a<b），
+    # 所以这张表叫 lt；旧名字 le 是猜的（op 0x25 查完这张表还要 sete，见下一节）。
+    check(set(mats) == {'lt', 'gt', 'eq/neq'},
           '三张矩阵（实际 %s）' % ','.join(sorted(mats)))
-    for name in ('le', 'gt', 'eq/neq'):
+    for name in ('lt', 'gt', 'eq/neq'):
         m = mats.get(name, {})
         check('7*type' in m.get('index_rule', ''), '%s 索引规则 7*typeA+typeB' % name)
         check(m.get('default') == '0x444f50', '%s 默认恒返回 0' % name)
@@ -111,6 +113,35 @@ def main():
           '与 true 比较的 10 个组合全部恒真（原版行为）')
     check((1, 5) not in ov, 'eq(true, 动态字符串) 不在覆盖里 → 假（不对称，原版如此）')
 
+    print('== 比较 opcode 的极性（0x24/0x25/0x26/0x27）')
+    # 四个 handler 形状一样：pop 两个槽（left 先压、right 后压）→
+    # `mov 0xT(,%edi,4),%eax`（T 是 7×7 表）→ call *%eax → sete/setne 写回 left。
+    # 表本身的 int 切片：0x481450 = 0x4450A0（cmp R,L; setg = a>b）、
+    #                   0x481388 = 0x445200（cmp R,L; setl = a<b）。
+    pol = {p['op']: p for p in ref.get('cmp_polarity', [])}
+    check(set(pol) == {0x24, 0x25, 0x26, 0x27},
+          'cmp_polarity 覆盖 4 条比较指令（实际 %s）'
+          % ','.join('0x%02x' % k for k in sorted(pol)))
+    want = {
+        0x24: ('0x445060', '0x481450', 'setne', 'a > b'),
+        0x25: ('0x445180', '0x481388', 'sete', '!(a < b) = a >= b'),
+        0x26: ('0x4451c0', '0x481388', 'setne', 'a < b'),
+        0x27: ('0x4452e0', '0x481450', 'sete', '!(a > b) = a <= b'),
+    }
+    for op, (h, t, fold, means) in want.items():
+        p = pol.get(op, {})
+        check((p.get('handler'), p.get('table'), p.get('fold'), p.get('means'))
+              == (h, t, fold, means),
+              'op 0x%02X: %s 查 %s + %s ⇒ %s' % (op, h, t, fold, means))
+    by_h = {o['op']: o['handler'] for o in ops}
+    check(all(by_h.get(op) == want[op][0] for op in want),
+          '指令表里的 handler 与 cmp_polarity 一致')
+    for name, pair in (('lt', (2, 2)), ('gt', (2, 2))):
+        m = mats.get(name, {})
+        ov = {tuple(o['pair']): o['fn'] for o in m.get('overrides', [])}
+        check(ov.get(pair) == ('0x445200' if name == 'lt' else '0x4450a0'),
+              '%s 的 (int,int) 切片 = %s' % (name, ov.get(pair)))
+
     print('== 语义说明不撒谎')
     sem = ref.get('semantics', {})
     check('int 0' in sem.get('truthiness', ''), 'truthiness 指出 int 0 也被判真')
@@ -125,6 +156,17 @@ def main():
     opdef = getattr(fm, 'OPDEF', {})
     check(opdef.get(0x08, ('',))[0] == 'pushfalse', 'ref/fvm_ref.py: 0x08 = pushfalse')
     check(opdef.get(0x09, ('',))[0] == 'pushtrue', 'ref/fvm_ref.py: 0x09 = pushtrue')
+    # 第 162 轮：Python 侧的名字与求和语义一起改正（exe: 0x25 = !(a<b)、0x27 = !(a>b)）
+    check(opdef.get(0x24, ('',))[0] == 'gt', 'ref/fvm_ref.py: 0x24 = gt')
+    check(opdef.get(0x25, ('',))[0] == 'ge', 'ref/fvm_ref.py: 0x25 = ge（不是 le）')
+    check(opdef.get(0x26, ('',))[0] == 'lt', 'ref/fvm_ref.py: 0x26 = lt')
+    check(opdef.get(0x27, ('',))[0] == 'le', 'ref/fvm_ref.py: 0x27 = le（不是 ge）')
+    _bin_src = open(os.path.join(FVP, 'ref', 'fvm_ref.py'),
+                    encoding='utf-8').read()
+    _i25 = _bin_src.find('elif op == 0x25:')
+    _i26 = _bin_src.find('elif op == 0x26:', _i25 + 1)
+    check(_i25 > 0 and 'a >= b' in _bin_src[_i25:_i26],
+          'ref/fvm_ref.py: binop(0x25) 算的是 a >= b')
     vm_c = os.path.join(FVP, 'src', 'vm.c')
     if os.path.isfile(vm_c):
         txt = open(vm_c, encoding='utf-8', errors='replace').read()
@@ -266,6 +308,8 @@ def main():
         got = mod.build()
         check(got['opcodes'] == ops, '指令表逐字段相等')
         check(got['matrices'] == ref.get('matrices'), '矩阵逐字段相等')
+        check(got['cmp_polarity'] == ref.get('cmp_polarity'),
+              '比较极性逐字段相等')
         check(got['handler_heads'] == ref.get('handler_heads'), 'handler 指纹相等')
         check(got['helpers'] == ref.get('helpers'), 'helper 指纹相等')
         check(got['dispatch'] == d, '派发点相等')

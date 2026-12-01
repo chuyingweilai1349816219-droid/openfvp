@@ -112,9 +112,10 @@ def main():
     check(len(ops) == 2, 'w/h 两个轴各一组钳位指令')
     for ax in ops:
         seq = ax.get('ops') or []
-        want_names = ['pushint16', 'le', 'jmpcond', 'pushint16', 'copystack']
+        # 第 162 轮订正：0x25 = a>=b（旧名 le 错），见 ref/exe-vm-ops.json 的 cmp_polarity
+        want_names = ['pushint16', 'ge', 'jmpcond', 'pushint16', 'copystack']
         check([o[1] for o in seq] == want_names,
-              '%s 轴序列 = pushint16/le/jmpcond/pushint16/copystack' % ax['axis'])
+              '%s 轴序列 = pushint16/ge/jmpcond/pushint16/copystack' % ax['axis'])
         if len(seq) == 5:
             check(seq[0][2] == [1024] and seq[3][2] == [1024],
                   '%s 轴两次压的都是 1024' % ax['axis'])

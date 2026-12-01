@@ -649,6 +649,16 @@ def build_steps(args):
                       note='674 display-statement wrappers call 0x474AD with 4 constants + '
                            '9 forwarded args; 42 BGM wrappers call 0x41C24'))
 
+    # 6.478 立绘槽表（第 162 轮：角色 id → 槽 → 一整组全局；缺 HCB 时只校验冻结 JSON）
+    vss = os.path.join(HERE, 'verify_script_sprite_slots.py')
+    steps.append(Step('verify_script_sprite_slots.py', [PY, '-X', 'utf8', vss], 900,
+                      skip_reason=None,
+                      note='12 sprite slots: role id -> slot k -> g[290+k] state / '
+                           'g[316+k] page / g[329+k] coord / g[446+k] param / '
+                           'g[651+7k..657+7k] geometry / prim 100+2k,101+2k / '
+                           'g[433+k] parts / g[511+k] motion group; role 6 and '
+                           'slot 5 are empty, slots 13..19 are spare'))
+
     # 6.48 标题画面场景的脚本侧事实（素材/槽位/菜单项图元号；缺 HCB 时自己 SKIP）
     vts = os.path.join(HERE, 'verify_title_scene.py')
     steps.append(Step('verify_title_scene.py', [PY, '-X', 'utf8', vts], 900,

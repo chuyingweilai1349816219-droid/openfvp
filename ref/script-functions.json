@@ -46491,9 +46491,9 @@
     "_悲"
    ],
    "sig": "GraphLoad|PartsAssign|PartsLoad|PartsSelect|PrimSetAlpha|PrimSetRS|PrimSetZ",
-   "purpose": "**立绘（角色 parts）显示/切换总函数**：arg13=角色 id 选 12 张角色表、arg12=表情 id、arg11=服装 id 拼出 `graph_bs/CHR_<角色><表情><服装>` 并 PartsAssign/PartsSelect/GraphLoad 到 prim；arg10 非 false 时收尾 `0x4ED5D(false,false,arg10,1)` ⇒ **arg10 写入 `global[433]`（Parts 动画参数）**；arg 为 false 时用 global[355]/[329]/[381]/[407] 记住的当前状态",
-   "purpose_evidence": "initstack[13,16]；0x474E1/0x47810/0x47CFF/0x48064/0x48405/0x48752/0x489B7/0x48C76/0x48FB7/0x492E0/0x49519/0x49754 对 arg13 逐值比较 1,2,3,4,5,7,8,9,10,11,12,0；12 张表 0x4759E…0x49811；0x475B4 起 arg12→_基/_喜/_悲；0x4764B 起 arg11→服装；0x47514..0x4753E 缺省化；**0x47565..0x47579：arg10 != false 时 `1,arg10,false,false` → call 0x4ED5D，0x4ED5D 的 arg4=1 分支把 arg3(=arg10) 写进 global[433]**（0x4ED5D 0x4EDA8 `pushstack 252 / popglobal 433`）",
-   "purpose_next": null,
+   "purpose": "**立绘（角色 parts）显示/切换总函数**：arg13=角色 id 选 12 个角色块，arg12=表情 id、arg11=服装 id 拼出 `graph_bs/CHR_<角色><表情><服装>` 并 PartsAssign/PartsSelect/GraphLoad 到 prim；arg10 写进该角色的 **Parts 参数槽**；arg 为 false 时用 g[329+k]/g[355+k]/g[381+k]/g[407+…] 记的当前状态。**角色 id → 立绘槽 k 的映射在这里定死**：真紅0 / 加奈1 / 澪2 / 鏡3 / つかさ4 / 蓮6 / 白7 / 鈴8 / あゆむ9 / 時雨10 / 悠馬11 / とおる12（角色 6 不存在，槽 5 空缺）。每个角色块尾部 `call 0x4ED5D(false,false,arg10,<角色id>)`；0x49A47 起的分派按角色 id 读该槽状态 g[290+k]，0x49EFE 写 Parts 参数槽 g[433+k]，0x49E13 写动作组槽 g[511+k]。",
+   "purpose_evidence": "initstack[13,16]，arg13 = 栈槽 242；0x474E1/0x47810/0x47CFF/0x48064/0x48405/0x48752/0x489B7/0x48C76/0x48FB7/0x492E0/0x49519/0x49754 十二个 `pushstack242;pushint8 R;eq;jmpcond` 块，块内各一条 `graph_bs/CHR_` 串（0x4759E 真紅、0x478CD 加奈、0x47DBC 澪、0x48121 鏡、0x484C2 つかさ、0x4880F 蓮、0x48A74 白、0x48D33 鈴、0x49074 あゆむ、0x4939D 時雨、0x495D6 とおる、0x49811 悠馬）；0x49A47.. 与 0x49EFE.. 的角色→全局分派；12 个 `call 0x4ED5D` 点（0x47574/0x478A3/…/0x497E7）实参为 (false,false,arg10,角色id)；g316/g317 只在这里和 0x4B189/0x4AC89 出现。",
+   "purpose_next": "剩下没定死的是「同一个角色同时在场的两个槽」（0x4AC89 的 1..13 状态与 g447/g446 的 9 号特例），下一步读 0x4AC89 全文 299 条指令",
    "purpose_confidence": "A"
   },
   {
@@ -46640,10 +46640,10 @@
    "immediates_n": 41,
    "strings": [],
    "sig": "GraphLoad|GraphRGB|MotionAlpha|MotionAlphaTest|MotionMoveStop|MotionMoveZ|PartsLoad|PartsMotion|PartsRGB|PrimSetNull",
-   "purpose": "**立绘槽清零/重载器**：先把 `global[611..646]`（36 槽）与 `global[784..790]` 清成 false；再按 `global[316]` 把 `global[611]/[612]` 置成 **100/101 表页号**（g316==1 → 100/101，否则 101/100）；随后对槽 id 做 `PrimSetNull` → `PartsLoad(id-99,false)` → `GraphLoad(id-99,false)`。**槽 → 角色/位置 的对应仍未定（?）**；另外它还清 `g644..g650`、置 `g19=true`/`g796=false`/`g87=0`，并计算 **`g794`/`g795`（帮助条位置/宽度：初值 355 / 200，再按 arg3、arg4 做 sub/mul）**",
-   "purpose_evidence": "清零点 0x4B3A0..0x4B431：`F G784`…`F G790`、`F G611`…`F G640`…（连续 36 槽）；表页赋值 0x4B621..0x4B64D：`g316==1` → `100 G611`、`101 G612`；`g316==0` → `101 G611`、`100 G612`；重载 0x4DA4C/0x4DA56/0x4DA60：`PrimSetNull(g612)`、`PartsLoad(g612-99,false)`、`GraphLoad(g612-99,false)`；8 个调用点均为「状态变化后重载」；syscall 计数 PartsLoad/GraphLoad/PrimSetNull 各 36；0x4B441..0x4B459 清 g644..g650；0x4B4AA g19=true、0x4B4AE g796=false、0x4B4C8 g87=0；0x4B4E4 `g794=355`、0x4B549 `g795=200`，随后 0x4B4EE/0x4B553 用 arg2/arg1 做 sub/mul；g794 正是第 147 轮 0x56FBA 移动的帮助条 prim",
-   "purpose_next": "槽 id 的真实来源仍不在本段（本段是清槽+帮助条计算）：下一步从 0x3A0A0/0x37492 两个「状态变化」调用点向回追，看它们在调用前写了哪些 g61x",
-   "purpose_confidence": "G"
+   "purpose": "**立绘槽重载/几何计算器**：按槽状态 g[290+k] 分 12 个块（k = 0,1,2,3,4,6,7,8,9,10,11,12）：① 清 g611..g650（20 组 prim 全局）与 g651..g790（20 组几何全局）；② 每槽按 g[316+k] 把两个 prim id 写成 `100+2k, 101+2k`（否则对调）；③ 用 g[329+k]/g[355+k]/g[381+k]/g[446+k] 与 g791..793 算出 7 个几何/时间全局 `g[651+7k..657+7k]` = (x1,y1,x2,y2,time,z1,z2)；④ 对 g[446+k]≠9 的槽做 PrimSetNull → PartsLoad(prim-99) → GraphLoad(prim-99) （12 槽 × 3 = 36 条 syscall）。**12 个活槽，不是 36 槽**（36 是 syscall 条数）。",
+   "purpose_evidence": "清零点 0x4B18D..0x4B459（g651..g790 与 g611..g650 连续 pushfalse/popglobal）；槽状态门 0x4B5EB(g290)/0x4B725(g291)/0x4B85F(g292)/0x4B999(g293)/0x4BAD3(g294)/0x4BC0D(g296)/0x4BD47(g297)/0x4BE81(g298)/0x4BFBB(g299)/0x4C0F5(g300)/0x4C22F(g301)/0x4C369(g302)；prim 赋值 0x4B62E(100/101)、0x4B768(102/103)、0x4B8A2(104/105)、0x4B9DC(106/107)、0x4BB16(108/109)、0x4BC50(112/113)、0x4BD8A(114/115)、0x4BEC4(116/117)、0x4BFFE(118/119)、0x4C138(120/121)、0x4C272(122/123)、0x4C3AC(124/125)；几何读出 0x4C543..0x4C54C（四坐标进 0x35A37=FloatToInt+MotionMove 包装）、0x4C51D/0x4C532 MotionAlpha、0x4C569 MotionMoveZ(g656,g657)、0x4C555 call 0x35A37；重载 0x4DA4C/0x4DA56/0x4DA60 = PrimSetNull/PartsLoad/GraphLoad；槽 13..19 的 g637..g650、g742..g790 只有清零那一条写（备用组）",
+   "purpose_next": "几何七元组的时间元素（+4，来自 global[794]=355）与 MotionAlpha 的 arg4 到底是时长还是透明度仍未定：下一步读 exe 的 MotionAlpha handler 与 0x4C4E3..0x4C570 全文",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x4E35C",
@@ -46663,10 +46663,10 @@
    "immediates_n": 18,
    "strings": [],
    "sig": "(none)",
-   "purpose": "写 `global[791..793]` 的状态设置（201 条指令）",
-   "purpose_evidence": "globals_written g791/g792/g793；12 调用点",
-   "purpose_next": "语义未定，下一步 find pushglobal 791",
-   "purpose_confidence": "G"
+   "purpose": "**每槽 x/y/z 偏移计算器**：12 个调用点 = 12 个立绘槽（0x4B6A0 槽0、0x4B7DA 槽1、…、0x4C41E 槽12），写 g791/g792/g793，由 0x4B189 加到该槽几何元素上（0x4B6B3 g651+=g791、0x4B6BD g652+=g792、0x4B6D2 g656+=g793）。",
+   "purpose_evidence": "globals_written g791/g792/g793；12 个调用点全在 0x4B189 的槽块里，实参是 (g446, 该槽 arg)；读点 0x4B6B3/0x4B6BD/0x4B6D2/0x4B6EE…",
+   "purpose_next": "g791..793 的具体算法（是否就是「角色站位相对偏移」）未逐条读，下一步读 0x4E35C 全 201 条指令",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x4E555",
@@ -46773,9 +46773,9 @@
    "immediates_n": 38,
    "strings": [],
    "sig": "PartsMotion|PartsMotionTest",
-   "purpose": "Parts 动画参数设置器（4 参）：arg4 选组（1→`global[433]=arg3`，2→g…），arg2 缺省 150、arg1 缺省 0；组内再按 `global[316]/[317]` 选 100/101 的表页",
-   "purpose_evidence": "0x4ED60 arg2==false→150；0x4ED6E arg1==false→0；0x4ED7B arg4==1 → `g316==1`?100:101（0x4ED85/0x4ED99）→ 0x4EDA8 `pushstack 252 / popglobal 433`；0x4EDB2 arg4==2 → 读 g317；syscall PartsMotion/PartsMotionTest；写 g433..g437；12 个调用点",
-   "purpose_next": "arg4=3..N 的组与 g434..437 的对应未逐个确认，下一步读完 0x4EDB2..0x4EE60",
+   "purpose": "Parts 参数设置器（4 参）：**arg4=角色 id**（栈槽 251，12 个调用点各传角色 id），arg3=Parts 参数值（0x474AD 传 arg10），写 **g[433+该角色的槽号]**（433..445，槽 5 的 g438 空缺）；arg2 缺省 150、arg1 缺省 0；组内再按 g[316+k] 选 100/101 表页。",
+   "purpose_evidence": "0x4ED60 arg2==false→150；0x4ED6E arg1==false→0；arg4 分支写 g433/g434/…/g445（缺口 g438 对应角色 6）；调用点实参 0x4756E pushint8 1 + 0x47570 pushstack245(arg10) → 0x47574 call；12 个调用点 0x47574/0x478A3/0x47D92/0x480F7/0x48498/0x487E5/0x48A4A/0x48D09/0x4904A/0x49373/0x495AC/0x497E7",
+   "purpose_next": "arg4 分支里 433..445 的「哪个角色 id 对哪个全局」是本次按槽号推的，下一步逐个读 0x4ED7B..0x4EE60 的分支确认",
    "purpose_confidence": "A"
   },
   {

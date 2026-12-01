@@ -4,6 +4,46 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-02（三百零六续）：立绘槽映射定死（12 个活槽）+ 比较 opcode 极性改正
+
+第 162 轮。
+
+**一、立绘槽表定死（`ref/script-sprite-slots.json` + `tests/verify_script_sprite_slots.py`）**
+
+- `0x474AD` 的 arg13（栈槽 242）就是**角色 id**：函数体 12 个
+  `pushstack 242; pushint8 R; eq; jmpcond` 块，每块恰好一条
+  `pushstring 'graph_bs/CHR_<名>'`（0x4759E 真紅 … 0x49811 悠馬）。
+- 同函数三条角色分派：0x49A47 → 各角色槽状态 `g[290+k]`；0x49EFE（实参 arg10）→
+  Parts 参数槽 `g[433+k]`；0x49E13（实参 arg2）→ 动作组槽 `g[511+k]`。
+- `0x4B189` 的 12 个槽块（`g[290+k] >= 1` 门）：按 `g[316+k]` 把
+  `g[611+2k], g[612+2k]` 写成 prim `100+2k / 101+2k`；算几何七元组
+  `g[651+7k..657+7k]` = (x1,y1,x2,y2,time,z1,z2)。
+- 表：真紅0 加奈1 澪2 鏡3 つかさ4 蓮6 白7 鈴8 あゆむ9 時雨10 悠馬11 とおる12；
+  **角色 6 不存在**（槽 5 的 `g295/g321/g334/g451` 全脚本零写入），
+  **槽 13..19 备用**（prim g637..g650、几何 g742..g790 只有清零那一条写）。
+- **订正**：第 158/160/161 轮的「36 槽」→ **12 个活槽**（36 是重载 syscall 条数 12×3）；
+  第 161 轮「`g794` = `0x56FBA` 的帮助条 prim」→ `0x56FBA` 用的是**立即数 prim 794**
+  （该函数 `globals_read_n = 0`），`g794 = 355` 是几何 `+4` 的时间/数值初值；
+  第 153 轮「arg10 → `global[433]`」→ `g[433+槽号]`。
+- `0x4E35C` 的 12 个调用点 = 12 个槽：写 x/y/z 偏移 `g791/g792/g793`，由
+  `0x4B189` 加进该槽几何（`0x4B6B3`/`0x4B6BD`/`0x4B6D2`）。
+
+**二、比较 opcode 极性改正（Python 参考实现 + 基线 JSON + 门禁）**
+
+- 四个 handler 都是「pop 两个槽 → 查 7×7 表 → `setne`/`sete`」：
+  `0x445060`(0x24) 表 0x481450 + setne = a>b；`0x445180`(0x25) 表 0x481388 + sete =
+  !(a<b) = **a>=b**；`0x4451c0`(0x26) 表 0x481388 + setne = a<b；
+  `0x4452e0`(0x27) 表 0x481450 + sete = !(a>b) = **a<=b**。
+- 两张表的 int 切片：`0x4450A0` = `cmp/setg`（a>b）、`0x445200` = `cmp/setl`（a<b）。
+- `ref/fvm_ref.py`：OPDEF 0x25 由 `le` 改 `ge`、0x27 由 `ge` 改 `le`，binop 语义同步；
+  `scripts/extract-exe-vm-ops.py` 的矩阵名 `le` → `lt`，新增 `cmp_polarity` 段并校验
+  查表/折返字节；`ref/exe-vm-ops.json` 重生成；`tests/verify_vm_ops.py` 增加 6 条断言。
+  `src/vm.c` 在 2026-11-27 已按 exe 改对（注释里写明「不是 le/ge」），本轮只是把
+  Python 侧与基线对齐。
+
+覆盖 2,249/2,249（A 101 / G 2,148 / ? 0）；`check-docs` PASS；
+`tests/verify_vm_ops.py`、`tests/verify_script_sprite_slots.py` PASS。
+
 ## [未发布] — 2026-12-02（三百零五续）：`0x4B189` 还计算帮助条位置/宽度（g794 / g795）
 
 第 161 轮。

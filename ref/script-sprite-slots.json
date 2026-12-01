@@ -1,0 +1,587 @@
+{
+ "schema": "fvp-script-sprite-slots/1",
+ "source": {
+  "hcb": "iroseka.hcb",
+  "hcb_size": 4275282,
+  "method": "脚本字节：0x474AD 角色分派 + 状态全局分派；0x4B189 槽块；0x4ED5D 的 Parts 参数槽",
+  "generated_by": "scripts/extract-script-sprite-slots.py"
+ },
+ "master_fn": {
+  "fn": "0x474ad",
+  "instr": 5317,
+  "initstack": [
+   13,
+   16
+  ],
+  "role_arg": "arg13（栈槽 242）",
+  "role_ids": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   0
+  ],
+  "note": "角色 id 6 不存在（没有 CHR_ 块、槽 5 的 4 个全局零写入）"
+ },
+ "slot_fn": {
+  "fn": "0x4b189",
+  "instr": 5289,
+  "slot_count_live": 12,
+  "gate": "g[290+k] >= 1（12 个块），g[316+k]==1 决定两个 prim 谁在前"
+ },
+ "parts_fn": {
+  "fn": "0x4ed5d",
+  "instr": 308,
+  "callers": 12,
+  "args": "arg4（栈槽 251）= 角色 id，arg3 = Parts 参数值",
+  "writes": "g[432+角色id]（433..445，缺 g438）"
+ },
+ "geometry_elements": [
+  {
+   "idx": 0,
+   "name": "x1",
+   "what": "位移动画起点 X",
+   "evidence": "0x4C543 读 g651 → 0x4C555 call 0x35A37（FloatToInt 后 MotionMove）"
+  },
+  {
+   "idx": 1,
+   "name": "y1",
+   "what": "位移动画起点 Y",
+   "evidence": "0x4C546 读 g652 → 0x4C555 call 0x35A37"
+  },
+  {
+   "idx": 2,
+   "name": "x2",
+   "what": "位移动画终点 X",
+   "evidence": "0x4C549 读 g653 → 0x4C555 call 0x35A37"
+  },
+  {
+   "idx": 3,
+   "name": "y2",
+   "what": "位移动画终点 Y",
+   "evidence": "0x4C54C 读 g654 → 0x4C555 call 0x35A37"
+  },
+  {
+   "idx": 4,
+   "name": "time",
+   "what": "时间/数值实参（初值 global[794]）",
+   "evidence": "0x4C51D MotionAlpha、0x4C532 MotionAlpha、0x4C555 call 0x35A37、0x4C569 MotionMoveZ 四处都把它当第 4/6 实参"
+  },
+  {
+   "idx": 5,
+   "name": "z1",
+   "what": "MotionMoveZ 起点",
+   "evidence": "0x4C55D 读 g656 → 0x4C569 MotionMoveZ"
+  },
+  {
+   "idx": 6,
+   "name": "z2",
+   "what": "MotionMoveZ 终点",
+   "evidence": "0x4C560 读 g657 → 0x4C569 MotionMoveZ"
+  }
+ ],
+ "slots": [
+  {
+   "role_id": 1,
+   "chr_name": "真紅",
+   "chr_graph": "graph_bs/CHR_真紅",
+   "chr_string_pc": "0x4759e",
+   "role_block": "0x474eb",
+   "slot_index": 0,
+   "state_global": 290,
+   "state_dispatch_pc": "0x49a47",
+   "page_global": 316,
+   "coord_globals": [
+    329,
+    355,
+    381
+   ],
+   "param_global": 446,
+   "geometry_base": 651,
+   "geometry_globals": [
+    651,
+    652,
+    653,
+    654,
+    655,
+    656,
+    657
+   ],
+   "prim_pair": [
+    100,
+    101
+   ],
+   "prim_globals": [
+    611,
+    612
+   ],
+   "parts_param_global": 433,
+   "parts_param_pc": "0x49efe",
+   "motion_group_global": 511,
+   "motion_group_pc": "0x49e13"
+  },
+  {
+   "role_id": 2,
+   "chr_name": "加奈",
+   "chr_graph": "graph_bs/CHR_加奈",
+   "chr_string_pc": "0x478cd",
+   "role_block": "0x4781a",
+   "slot_index": 1,
+   "state_global": 291,
+   "state_dispatch_pc": "0x49a6b",
+   "page_global": 317,
+   "coord_globals": [
+    330,
+    356,
+    382
+   ],
+   "param_global": 447,
+   "geometry_base": 658,
+   "geometry_globals": [
+    658,
+    659,
+    660,
+    661,
+    662,
+    663,
+    664
+   ],
+   "prim_pair": [
+    102,
+    103
+   ],
+   "prim_globals": [
+    613,
+    614
+   ],
+   "parts_param_global": 434,
+   "parts_param_pc": "0x49f3d",
+   "motion_group_global": 512,
+   "motion_group_pc": "0x49e27"
+  },
+  {
+   "role_id": 3,
+   "chr_name": "澪",
+   "chr_graph": "graph_bs/CHR_澪",
+   "chr_string_pc": "0x47dbc",
+   "role_block": "0x47d09",
+   "slot_index": 2,
+   "state_global": 292,
+   "state_dispatch_pc": "0x49a8f",
+   "page_global": 318,
+   "coord_globals": [
+    331,
+    357,
+    383
+   ],
+   "param_global": 448,
+   "geometry_base": 665,
+   "geometry_globals": [
+    665,
+    666,
+    667,
+    668,
+    669,
+    670,
+    671
+   ],
+   "prim_pair": [
+    104,
+    105
+   ],
+   "prim_globals": [
+    615,
+    616
+   ],
+   "parts_param_global": 435,
+   "parts_param_pc": "0x49f7c",
+   "motion_group_global": 513,
+   "motion_group_pc": "0x49e3b"
+  },
+  {
+   "role_id": 4,
+   "chr_name": "鏡",
+   "chr_graph": "graph_bs/CHR_鏡",
+   "chr_string_pc": "0x48121",
+   "role_block": "0x4806e",
+   "slot_index": 3,
+   "state_global": 293,
+   "state_dispatch_pc": "0x49ab3",
+   "page_global": 319,
+   "coord_globals": [
+    332,
+    358,
+    384
+   ],
+   "param_global": 449,
+   "geometry_base": 672,
+   "geometry_globals": [
+    672,
+    673,
+    674,
+    675,
+    676,
+    677,
+    678
+   ],
+   "prim_pair": [
+    106,
+    107
+   ],
+   "prim_globals": [
+    617,
+    618
+   ],
+   "parts_param_global": 436,
+   "parts_param_pc": "0x49fbb",
+   "motion_group_global": 514,
+   "motion_group_pc": "0x49e4f"
+  },
+  {
+   "role_id": 5,
+   "chr_name": "つかさ",
+   "chr_graph": "graph_bs/CHR_つかさ",
+   "chr_string_pc": "0x484c2",
+   "role_block": "0x4840f",
+   "slot_index": 4,
+   "state_global": 294,
+   "state_dispatch_pc": "0x49ad7",
+   "page_global": 320,
+   "coord_globals": [
+    333,
+    359,
+    385
+   ],
+   "param_global": 450,
+   "geometry_base": 679,
+   "geometry_globals": [
+    679,
+    680,
+    681,
+    682,
+    683,
+    684,
+    685
+   ],
+   "prim_pair": [
+    108,
+    109
+   ],
+   "prim_globals": [
+    619,
+    620
+   ],
+   "parts_param_global": 437,
+   "parts_param_pc": "0x49ffa",
+   "motion_group_global": 515,
+   "motion_group_pc": "0x49e63"
+  },
+  {
+   "role_id": 7,
+   "chr_name": "蓮",
+   "chr_graph": "graph_bs/CHR_蓮",
+   "chr_string_pc": "0x4880f",
+   "role_block": "0x4875c",
+   "slot_index": 6,
+   "state_global": 296,
+   "state_dispatch_pc": "0x49afb",
+   "page_global": 322,
+   "coord_globals": [
+    335,
+    361,
+    387
+   ],
+   "param_global": 452,
+   "geometry_base": 693,
+   "geometry_globals": [
+    693,
+    694,
+    695,
+    696,
+    697,
+    698,
+    699
+   ],
+   "prim_pair": [
+    112,
+    113
+   ],
+   "prim_globals": [
+    623,
+    624
+   ],
+   "parts_param_global": 439,
+   "parts_param_pc": "0x4a039",
+   "motion_group_global": 517,
+   "motion_group_pc": "0x49e77"
+  },
+  {
+   "role_id": 8,
+   "chr_name": "白",
+   "chr_graph": "graph_bs/CHR_白",
+   "chr_string_pc": "0x48a74",
+   "role_block": "0x489c1",
+   "slot_index": 7,
+   "state_global": 297,
+   "state_dispatch_pc": "0x49b1f",
+   "page_global": 323,
+   "coord_globals": [
+    336,
+    362,
+    388
+   ],
+   "param_global": 453,
+   "geometry_base": 700,
+   "geometry_globals": [
+    700,
+    701,
+    702,
+    703,
+    704,
+    705,
+    706
+   ],
+   "prim_pair": [
+    114,
+    115
+   ],
+   "prim_globals": [
+    625,
+    626
+   ],
+   "parts_param_global": 440,
+   "parts_param_pc": "0x4a078",
+   "motion_group_global": 518,
+   "motion_group_pc": "0x49e8b"
+  },
+  {
+   "role_id": 9,
+   "chr_name": "鈴",
+   "chr_graph": "graph_bs/CHR_鈴",
+   "chr_string_pc": "0x48d33",
+   "role_block": "0x48c80",
+   "slot_index": 8,
+   "state_global": 298,
+   "state_dispatch_pc": "0x49b43",
+   "page_global": 324,
+   "coord_globals": [
+    337,
+    363,
+    389
+   ],
+   "param_global": 454,
+   "geometry_base": 707,
+   "geometry_globals": [
+    707,
+    708,
+    709,
+    710,
+    711,
+    712,
+    713
+   ],
+   "prim_pair": [
+    116,
+    117
+   ],
+   "prim_globals": [
+    627,
+    628
+   ],
+   "parts_param_global": 441,
+   "parts_param_pc": "0x4a0b7",
+   "motion_group_global": 519,
+   "motion_group_pc": "0x49e9f"
+  },
+  {
+   "role_id": 10,
+   "chr_name": "あゆむ",
+   "chr_graph": "graph_bs/CHR_あゆむ",
+   "chr_string_pc": "0x49074",
+   "role_block": "0x48fc1",
+   "slot_index": 9,
+   "state_global": 299,
+   "state_dispatch_pc": "0x49b67",
+   "page_global": 325,
+   "coord_globals": [
+    338,
+    364,
+    390
+   ],
+   "param_global": 455,
+   "geometry_base": 714,
+   "geometry_globals": [
+    714,
+    715,
+    716,
+    717,
+    718,
+    719,
+    720
+   ],
+   "prim_pair": [
+    118,
+    119
+   ],
+   "prim_globals": [
+    629,
+    630
+   ],
+   "parts_param_global": 442,
+   "parts_param_pc": "0x4a0f6",
+   "motion_group_global": 520,
+   "motion_group_pc": "0x49eb3"
+  },
+  {
+   "role_id": 11,
+   "chr_name": "時雨",
+   "chr_graph": "graph_bs/CHR_時雨",
+   "chr_string_pc": "0x4939d",
+   "role_block": "0x492ea",
+   "slot_index": 10,
+   "state_global": 300,
+   "state_dispatch_pc": "0x49b8b",
+   "page_global": 326,
+   "coord_globals": [
+    339,
+    365,
+    391
+   ],
+   "param_global": 456,
+   "geometry_base": 721,
+   "geometry_globals": [
+    721,
+    722,
+    723,
+    724,
+    725,
+    726,
+    727
+   ],
+   "prim_pair": [
+    120,
+    121
+   ],
+   "prim_globals": [
+    631,
+    632
+   ],
+   "parts_param_global": 443,
+   "parts_param_pc": "0x4a135",
+   "motion_group_global": 521,
+   "motion_group_pc": "0x49ec7"
+  },
+  {
+   "role_id": 0,
+   "chr_name": "悠馬",
+   "chr_graph": "graph_bs/CHR_悠馬",
+   "chr_string_pc": "0x49811",
+   "role_block": "0x4975e",
+   "slot_index": 11,
+   "state_global": 301,
+   "state_dispatch_pc": "0x49baf",
+   "page_global": 327,
+   "coord_globals": [
+    340,
+    366,
+    392
+   ],
+   "param_global": 457,
+   "geometry_base": 728,
+   "geometry_globals": [
+    728,
+    729,
+    730,
+    731,
+    732,
+    733,
+    734
+   ],
+   "prim_pair": [
+    122,
+    123
+   ],
+   "prim_globals": [
+    633,
+    634
+   ],
+   "parts_param_global": 444,
+   "parts_param_pc": "0x4a174",
+   "motion_group_global": 522,
+   "motion_group_pc": "0x49edb"
+  },
+  {
+   "role_id": 12,
+   "chr_name": "とおる",
+   "chr_graph": "graph_bs/CHR_とおる",
+   "chr_string_pc": "0x495d6",
+   "role_block": "0x49523",
+   "slot_index": 12,
+   "state_global": 302,
+   "state_dispatch_pc": "0x49bd3",
+   "page_global": 328,
+   "coord_globals": [
+    341,
+    367,
+    393
+   ],
+   "param_global": 458,
+   "geometry_base": 735,
+   "geometry_globals": [
+    735,
+    736,
+    737,
+    738,
+    739,
+    740,
+    741
+   ],
+   "prim_pair": [
+    124,
+    125
+   ],
+   "prim_globals": [
+    635,
+    636
+   ],
+   "parts_param_global": 445,
+   "parts_param_pc": "0x4a1b3",
+   "motion_group_global": 523,
+   "motion_group_pc": "0x49eef"
+  }
+ ],
+ "unused": {
+  "role_id": 6,
+  "slot_index": 5,
+  "globals": {
+   "state": 295,
+   "page": 321,
+   "coord": 334,
+   "param": 451
+  },
+  "prim_pair": [
+   110,
+   111
+  ],
+  "evidence": "这四个全局全脚本零写入；0x474AD 没有 pushint8 6 的角色块"
+ },
+ "spare_groups": {
+  "slot_index": "13..19",
+  "prim_globals": [
+   637,
+   650
+  ],
+  "geometry_globals": [
+   742,
+   790
+  ],
+  "evidence": "每个全局只有 0x4B189 清零段那一条写，之后无人赋值；只有 g630/g632/../g650 被 0x4D8E4..0x4D951 的 MotionAlphaTest 合取读一次"
+ }
+}

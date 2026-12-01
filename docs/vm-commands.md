@@ -99,7 +99,7 @@ VM 主循环 **0x4454b0**：
 445a63: push %edx; call 0x444600     ;   否 → 释放值后继续
 ```
 
-也就是说这个 VM 用**值的 type 字段**表达真假：比较类 opcode（`eq`/`neq`/`gt`/`le`/`lt`/`ge`）
+也就是说这个 VM 用**值的 type 字段**表达真假：比较类 opcode（`eq`/`neq`/`gt`/**0x25 = ge**/`lt`/**0x27 = le**；**第 162 轮订正**：0x25 = `!(a<b)` = `a>=b`、0x27 = `!(a>b)` = `a<=b`，旧笔记把这两个名字写反过，见 `ref/exe-vm-ops.json` 的 `cmp_polarity`）
 把结果 `0/1` 写进**类型字节**（`sete %cl; mov %cl,(%esi)`），`jmpcond` 只在 type==0 时跳。
 
 ⚠️ 两种表示**并不等价**：对"比较结果"而言（假 = type 0 / 数值 0）行为一致，但对

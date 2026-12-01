@@ -165,8 +165,11 @@ def check_hcb():
             fails.append('chain slot %d should fall to ret 0x7DFB7' % i)
 
     # 4. 路线选择
+    #    第 162 轮订正：op 0x25 = !(a<b) = a>=b（旧的 "le" 名字是错的，见
+    #    ref/exe-vm-ops.json 的 cmp_polarity）。0x7DF26/0x7DF29 先后压 867、868，
+    #    再 op 0x25 ⇒ 判据是 global[867] >= global[868]（即 867 是最小值就走加奈线）。
     want = [(0x7DF26, 'pushglobal', 867), (0x7DF29, 'pushglobal', 868),
-            (0x7DF2C, 'le', None), (0x7DF42, 'jmp', 0x7DF8F),
+            (0x7DF2C, 'ge', None), (0x7DF42, 'jmp', 0x7DF8F),
             (0x7DF4C, 'pushglobal', 868), (0x7DF60, 'jmp', 0x7DF99),
             (0x7DF6A, 'pushglobal', 869), (0x7DF76, 'jmp', 0x7DFA3),
             (0x7DF80, 'jmp', 0x7DFAD)]

@@ -49,7 +49,10 @@ INIT_END = 0x446800
 
 # 三张比较矩阵：49 项 × 4 字节 = 0xC4，正好一个 `add $0x1c` / `cmp $0xc4` 的循环节
 MATRICES = [
-    {'base': 0x481388, 'ops': [0x25], 'name': 'le'},
+    # 0x481388 的 int 切片是 0x445200（cmp 载荷 + setl）= **a < b**，所以这张表叫 lt。
+    # 注意 op 0x25 用这张表后还做 sete（见 CMP_POLARITY），所以 0x25 = !(a<b) = a>=b。
+    {'base': 0x481388, 'ops': [0x25], 'name': 'lt'},
+    # 0x481450 的 int 切片是 0x4450A0（cmp 载荷 + setg）= **a > b**；op 0x24 直接 setne。
     {'base': 0x481450, 'ops': [0x24], 'name': 'gt'},
     {'base': 0x481518, 'ops': [0x22, 0x23], 'name': 'eq/neq'},
 ]
@@ -79,6 +82,37 @@ HELPERS = [
     {'va': 0x444FC0, 'what': 'float 相等：flds/fucompp + test $0x44,%ah', 'bytes': '8b442404d94004'},
     {'va': 0x444FF0, 'what': '字符串相等：call *0x45D088', 'bytes': '8b41048b4c2408'},
     {'va': 0x4450A0, 'what': 'int 大于：cmp 载荷 + setg', 'bytes': '8b4424048b4804'},
+    {'va': 0x445200, 'what': 'int 小于：cmp 载荷 + setl', 'bytes': '8b4424048b4804'},
+]
+
+# 比较 opcode 的极性（2026-12-02 第 162 轮定死）：
+# 四个 handler 都是「取最上面两个栈槽（left=先压、right=后压）→ 查 7×7 表 →
+#   call *handler → 用 setne / sete 把返回值折成 0/1 写回 left 槽」。
+# 表基址在 handler 里是 `mov 0xT(,%edi,4),%eax`（8b 04 bd + 4 字节基址），
+# 折返字节是 `0f 95 c1`（setne）或 `0f 94 c1`（sete）。两条都钉死：
+#   0x445060 op 0x24：表 0x481450 + setne → a > b
+#   0x445180 op 0x25：表 0x481388 + sete  → !(a < b) = a >= b
+#   0x4451C0 op 0x26：表 0x481388 + setne → a < b
+#   0x4452E0 op 0x27：表 0x481450 + sete  → !(a > b) = a <= b
+# 旧笔记/旧 fvm_ref 把 0x25 叫 le、0x27 叫 ge，两万条以上脚本分支都按错名读；
+# src/vm.c 在 2026-11-27 已改对，这次把 Python 侧与基线 JSON 一起改对。
+CMP_POLARITY = [
+    {'op': 0x24, 'handler': 0x445060, 'table': 0x481450, 'fold': 'setne',
+     'means': 'a > b',
+     'table_va': 0x445087, 'table_bytes': '8b04bd50144800', 'fold_bytes': '0f95c1',
+     'fold_va': 0x445093},
+    {'op': 0x25, 'handler': 0x445180, 'table': 0x481388, 'fold': 'sete',
+     'means': '!(a < b) = a >= b',
+     'table_va': 0x4451a7, 'table_bytes': '8b04bd88134800', 'fold_bytes': '0f94c1',
+     'fold_va': 0x4451b3},
+    {'op': 0x26, 'handler': 0x4451C0, 'table': 0x481388, 'fold': 'setne',
+     'means': 'a < b',
+     'table_va': 0x4451e7, 'table_bytes': '8b04bd88134800', 'fold_bytes': '0f95c1',
+     'fold_va': 0x4451f3},
+    {'op': 0x27, 'handler': 0x4452E0, 'table': 0x481450, 'fold': 'sete',
+     'means': '!(a > b) = a <= b',
+     'table_va': 0x445307, 'table_bytes': '8b04bd50144800', 'fold_bytes': '0f94c1',
+     'fold_va': 0x445313},
 ]
 
 TYPE_NAMES = {
@@ -308,6 +342,28 @@ def build():
     eq_const_one = [o['pair'] for o in eq['overrides'] if o['fn'] == '0x%06x' % CONST_ONE]
     eq_payload = [o['pair'] for o in eq['overrides'] if o['fn'] != '0x%06x' % CONST_ONE]
 
+    polarity = []
+    for spec in CMP_POLARITY:
+        tb = pe.hexs(spec['table_va'], len(spec['table_bytes']) // 2)
+        if tb != spec['table_bytes']:
+            raise ValueError('op 0x%02X 的表基址字节不符 @0x%X: %s != %s'
+                             % (spec['op'], spec['table_va'], tb,
+                                spec['table_bytes']))
+        fb = pe.hexs(spec['fold_va'], len(spec['fold_bytes']) // 2)
+        if fb != spec['fold_bytes']:
+            raise ValueError('op 0x%02X 的折返字节不符 @0x%X: %s != %s'
+                             % (spec['op'], spec['fold_va'], fb,
+                                spec['fold_bytes']))
+        polarity.append({
+            'op': spec['op'],
+            'handler': '0x%06x' % spec['handler'],
+            'table': '0x%06x' % spec['table'],
+            'fold': spec['fold'],
+            'means': spec['means'],
+            'evidence': '0x%06x `%s`（查表）+ 0x%06x `%s`（折返）'
+                        % (spec['table_va'], tb, spec['fold_va'], fb),
+        })
+
     return {
         'schema': 'fvp-exe-vm-ops/1',
         'source': {
@@ -333,6 +389,7 @@ def build():
                      'means': 'true', 'name': 'pushtrue'},
         },
         'handler_heads': heads,
+        'cmp_polarity': polarity,
         'matrices': mats,
         'text_template': text_template([m for m in mats if m['name'] == 'eq/neq'][0]),
         'text_builder': {

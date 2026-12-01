@@ -237,9 +237,43 @@
    "what": "test：两个操作数都是 type 2 才做位测"
   }
  ],
+ "cmp_polarity": [
+  {
+   "op": 36,
+   "handler": "0x445060",
+   "table": "0x481450",
+   "fold": "setne",
+   "means": "a > b",
+   "evidence": "0x445087 `8b04bd50144800`（查表）+ 0x445093 `0f95c1`（折返）"
+  },
+  {
+   "op": 37,
+   "handler": "0x445180",
+   "table": "0x481388",
+   "fold": "sete",
+   "means": "!(a < b) = a >= b",
+   "evidence": "0x4451a7 `8b04bd88134800`（查表）+ 0x4451b3 `0f94c1`（折返）"
+  },
+  {
+   "op": 38,
+   "handler": "0x4451c0",
+   "table": "0x481388",
+   "fold": "setne",
+   "means": "a < b",
+   "evidence": "0x4451e7 `8b04bd88134800`（查表）+ 0x4451f3 `0f95c1`（折返）"
+  },
+  {
+   "op": 39,
+   "handler": "0x4452e0",
+   "table": "0x481450",
+   "fold": "sete",
+   "means": "!(a > b) = a <= b",
+   "evidence": "0x445307 `8b04bd50144800`（查表）+ 0x445313 `0f94c1`（折返）"
+  }
+ ],
  "matrices": [
   {
-   "name": "le",
+   "name": "lt",
    "base": "0x481388",
    "ops": [
     "0x25"
@@ -806,6 +840,11 @@
   {
    "va": "0x4450a0",
    "what": "int 大于：cmp 载荷 + setg",
+   "bytes": "8b4424048b4804"
+  },
+  {
+   "va": "0x445200",
+   "what": "int 小于：cmp 载荷 + setl",
    "bytes": "8b4424048b4804"
   }
  ],
