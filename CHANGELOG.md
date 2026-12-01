@@ -4,6 +4,63 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-01（二百四十六续）：系统菜单 8 项真的画出来了（外壳实现 + 门禁）
+
+新增要求 B.1 的第一步：不只记录基线，**实现了**并验证到像素。
+
+### 1. 关键简化（A 类，省掉一整层计算）
+
+`graph.bin` 里 27 个 `sys_*` 资产的 **HZC1 头与 `ref/ingame-menu.json` 的 `rect`
+逐项完全相同**（`sys_save_1` head (1596,229) = rect (1596,229)，`sys_config_1`
+head (953,634) = rect (953,634)…）。
+
+而 blit 的顶点是「图头 + 源坐标」、`dest = 顶点×scale + prim`（二百四十一续）——
+所以 **`prim=(0,0)` + `scale=1000` 时图会自动落在 head 位置**，根本不需要再算或设 xy。
+
+### 2. 实现（`src/platform/win32/main_win32.c`）
+
+| 项 | 内容 |
+|---|---|
+| `SYSTEM_MENU_ASSETS[8]` | `sys_{save,load,hidewin,undo,config,title,exit,return}_1` |
+| `system_menu_load()` | 逐个 `gfx_graph_load` 到槽 `0x0F00+i`，注册图元 `5000+i`（type4 / scale 1000 / z 9000 / draw 0） |
+| `system_menu_set_visible()` | 8 个图元的 draw 一起开关 |
+| 开关 | `--system-menu`（启动即显示，截图/门禁用），已进 `--help` |
+| 日志 | `system-menu: 8/8 assets loaded (prim 5000..5007)` / `visible (--system-menu)` |
+
+槽位选择：外字从 `0x0F80` 起、标题图元从 `4000` 起，`0x0F00` 段与 `5000` 段都不冲突。
+
+### 3. 像素验证（A 类实测）
+
+`--title-menu --system-menu` 截图 1920×1080，按 `ref/ingame-menu.json` 的 rect 逐项统计：
+
+| 项 | rect | 非黑像素 |
+|---|---|---|
+| save | 1596,229 163×60 | 9,780 |
+| load | 1371,294 173×61 | 10,553 |
+| hidewin | 1218,395 165×59 | 9,735 |
+| undo | 1079,513 190×61 | 11,590 |
+| config | 953,634 240×61 | 14,640 |
+| title | 964,755 184×59 | 10,856 |
+| exit | 966,875 152×59 | 8,968 |
+| return | 860,995 258×60 | 15,480 |
+
+⇒ **8 项全部落在基线矩形内**，没有一项偏移。
+
+### 4. 新增门禁 `tests/verify_system_menu.py`（PASS，套件 145 → 146）
+
+与既有的 `verify_ingame_menu.py` **分工不同**：那个验 `ref/ingame-menu.json` 的
+内部一致性（不跑游戏），这个验**外壳实现**（静态查 8 个资产名 + 两个函数；
+运行时跑 `--system-menu`，要求 `8/8 assets loaded` 且每个 rect 的非黑像素
+≥ 面积 1/4）。缺 exe/游戏时 SKIP。
+
+### 5. 下一步
+
+现在 8 项能画但**还不能点**。下一轮做点击分派：
+`PrimHit(5000..5007)` → `save/load/hidewin/undo/config/title/exit/return`，
+其中 save/load/title/exit/hidewin/return 接已有能力，**undo/config 先标注未验证**。
+
+门禁：`make check` 全绿；`verify_gfx` 289 px / PSNR 49.95 / SSIM 0.99971（未动）。
+
 ## [未发布] — 2026-12-01（二百四十五续）：系统菜单 8 项的几何/资产/动作全部在 `ref/ingame-menu.json` 里
 
 新增要求 B.1（系统菜单）的第一轮：先确认基线齐不齐，结论是**齐的**。

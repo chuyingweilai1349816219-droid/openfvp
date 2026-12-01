@@ -133,6 +133,7 @@ typedef struct Options {
     int menu_adjust; /* --menu-adjust N：OPTION 面板里连调 N 步音量（±10，门禁用） */
     int menu_pick; /* --menu-pick N：菜单打开后自动激活第 N 项（截图/门禁用） */
     int menu_at; /* --menu-at N：第 N 毫秒自动打开游戏内菜单（截图/门禁用） */
+    int system_menu; /* --system-menu：启动就显示系统菜单 8 项（截图/门禁用） */
     int load_slot; /* --load-slot N：启动就进"部分恢复"视图（截图/门禁用） */
     int preview_slot; /* --preview-slot N：存档列表里预选第 N 号槽并显示预览 */
     int opening;    /* --opening：启动先跑开场序列（logo 淡入→白场→标题） */
@@ -547,6 +548,7 @@ static const wchar_t *usage_text(void)
            L"  --skip-to-story MS  前 MS 毫秒照常播；之后若还没有正文就注入点击加速脚本开场（默认 9000，仅调试用）\n"
            L"  --dump-text-prims   每 500 ms 把文本图元 id/层号/位置/父链绝对位置写进日志\n"
            L"  --load-restart      Load(slot) 时读槽文件 + 复位场景 + 重启脚本（保留 globals/flags）\n"
+           L"  --system-menu       启动就显示系统菜单 8 项（几何取自 ref/ingame-menu.json；截图/门禁用）\n"
            L"  --debug-load-request N  启动后向 VM 注入一次 Load(N) 请求（读档路径的门禁/诊断入口；\n"
            L"                     配 --load-restart 才真正读槽，否则只打印 -1 之外的请求日志）\n"
            L"  --scene FILE       显示一帧已导出的渲染状态（work/scene_to_bin.py 产物；人眼验收）\n"
@@ -976,6 +978,8 @@ static int parse_args(int argc, wchar_t **argv, Options *o)
             wcsncpy(o->title_font, argv[++i], PATH_CAP - 1);
         } else if (wcscmp(a, L"--menu-adjust") == 0 && i + 1 < argc) {
             o->menu_adjust = _wtoi(argv[++i]);
+        } else if (wcscmp(a, L"--system-menu") == 0) {
+            o->system_menu = 1;
         } else if (wcscmp(a, L"--menu-pick") == 0 && i + 1 < argc) {
             o->menu_pick = _wtoi(argv[++i]);
         } else if (wcscmp(a, L"--menu-at") == 0 && i + 1 < argc) {
@@ -1725,6 +1729,54 @@ static unsigned char *shell_read_file(const wchar_t *path, size_t *len_out)
  *   - 第 20 段 **台词历史环**（格式与读档路径 0x43F25A 已冻结，
  *     见 ref/exe-history.json / src/savehist.c）。
  * 其余段的字段语义还没逆清，仍不应用。 */
+/* 系统菜单（ref/ingame-menu.json 的 system.items，8 项）。
+ *
+ * 几何依据：那 8 项的 rect 与 graph.bin 里 sys_*_1 的 HZC1 头逐项相同
+ * （sys_save_1 head (1596,229) = rect (1596,229) 等，已实测）。而 blit 的顶点
+ * 是「图头 + 源坐标」、dest = 顶点×scale + prim（二百四十一续），所以
+ * prim=(0,0) + scale=1000 时图会自动落在 head 位置 —— 不需要再设 xy。
+ *
+ * 资产加载到槽 0x0F00+i（外字用 0x0F80 起、标题用 4000+ 图元，都不冲突），
+ * 图元用 5000+i，默认 draw=0，由 --system-menu 打开。 */
+static const char *const SYSTEM_MENU_ASSETS[8] = {
+    "sys_save_1", "sys_load_1", "sys_hidewin_1", "sys_undo_1",
+    "sys_config_1", "sys_title_1", "sys_exit_1", "sys_return_1"
+};
+
+static int system_menu_load(Gfx *gfx)
+{
+    int i;
+    int ok = 0;
+
+    for (i = 0; i < 8; ++i) {
+        int slot = 0x0F00 + i;
+        int id = 5000 + i;
+
+        if (gfx_graph_load(gfx, slot, SYSTEM_MENU_ASSETS[i]) != 0) {
+            fvp_logf("system-menu: load %s -> slot 0x%04X FAILED",
+                     SYSTEM_MENU_ASSETS[i], slot);
+            continue;
+        }
+        (void)gfx_set_prim(gfx, id, GFX_F_TYPE, 4);
+        (void)gfx_set_prim(gfx, id, GFX_F_GRAPH, slot);
+        (void)gfx_set_prim(gfx, id, GFX_F_SCALE_X, 1000);
+        (void)gfx_set_prim(gfx, id, GFX_F_SCALE_Y, 1000);
+        (void)gfx_set_prim(gfx, id, GFX_F_Z, 9000);
+        (void)gfx_set_prim(gfx, id, GFX_F_DRAW, 0);
+        ok += 1;
+    }
+    return ok;
+}
+
+static void system_menu_set_visible(Gfx *gfx, int on)
+{
+    int i;
+
+    for (i = 0; i < 8; ++i) {
+        (void)gfx_set_prim(gfx, 5000 + i, GFX_F_DRAW, on ? 1 : 0);
+    }
+}
+
 static int shell_load_restart(FvpVM *vm, FvpHcb *hcb, Gfx *gfx, Snd *snd,
                               const Options *opts, int slot,
                               FvpEncoding save_enc)
@@ -4187,6 +4239,15 @@ int WINAPI WinMain(HINSTANCE inst, HINSTANCE prev, LPSTR cmdline, int show)
     }
     text_prim_dump_on = opts.dump_text_prims;
     text_prim_dump_t0 = 0.0;
+    {
+        int sn = system_menu_load(gfx);
+
+        fvp_logf("system-menu: %d/8 assets loaded (prim 5000..5007)", sn);
+        if (opts.system_menu) {
+            system_menu_set_visible(gfx, 1);
+            fvp_logf("system-menu: visible (--system-menu)");
+        }
+    }
     fvp_logf("gfx: text %s", opts.text_fixed_layout
                  ? "fixed layout (legacy)" : "prim-driven (original)");
         fvp_logf("gfx: typewriter %s", opts.typewriter ? "on" : "off");

@@ -1182,6 +1182,15 @@ def build_steps(args):
                            'bitmap header (img.x/img.y) and drop the composite cache, '
                            'so PartsSelect lands the face part on the body image'))
 
+    # 系统菜单 8 项：源码表 + 运行时像素（与 verify_ingame_menu.py 分工不同）
+    vsm = os.path.join(HERE, 'verify_system_menu.py')
+    steps.append(Step('verify_system_menu.py', [PY, '-X', 'utf8', vsm], 240,
+                      skip_reason=None,
+                      note='static: SYSTEM_MENU_ASSETS has sys_{save,load,hidewin,undo,'
+                           'config,title,exit,return}_1 and the loader/visibility helpers; '
+                           'runtime: --system-menu loads 8/8 and every rect from '
+                           'ref/ingame-menu.json has pixels (SKIP without fvp.exe or game)'))
+
     # 6.49696i 标题背景四层缩放是静态非等比，titlebg.c 的 from→to 是误读
     vms = os.path.join(HERE, 'verify_title_bg_motion_static.py')
     steps.append(Step('verify_title_bg_motion_static.py', [PY, '-X', 'utf8', vms], 120,
