@@ -1047,10 +1047,10 @@
    "next": null
   },
   "0x25E93": {
-   "purpose": "**OPTION 选项应用函数** `0x25E93(键, 值)`：按 62 个键分支把值落到全局/引擎（键 33→g1408 等）。**前 12 个键的分派表本轮抄出**：键 2→**g1551**（动画/等待跳过）、键 3→g1552、键 4→g1574、键 5→g1581、键 6→g1575、键 7→g1577、键 8→g1564、键 9→g1567；键 1/10/11/12 与 100/101 走多分支、键 102→g1422。",
-   "evidence": "`pushstack 253` 逐值 eq：0x25F1D 键2 → 0x25F29 `popglobal 1551`；0x25F31 键3 → 0x25F3D g1552；0x25F45 键4 → g1574；0x25F5E 键5 → g1581；0x25F72 键6 → g1575；0x25F86 键7 → g1577；0x25F9A 键8 → g1564；0x25FAE 键9 → g1567；0x25EA5 键102 → g1422",
+   "purpose": "**OPTION 选项应用函数** `0x25E93(键, 值)`：按 62 个键分支把值落到全局/引擎（键 33→g1408 等）。**前 12 键的分派表已全部抄出**：1→g3014(+`syscall 147` 两次)、**2→g1551**（动画/等待跳过）、3→g1552、4→g1574(+`call 0x26965`)、5→g1581、6→g1575、7→g1577、8→g1564、9→g1567、10→g1549(+`call 0x415AE`)、11→g1550/g1585(+`call 0x415AE`)、12→g1586(+`call 0x415AE`)、102→g1422。",
+   "evidence": "`pushstack 253` 逐值 eq：0x25EC3 键1→`popglobal 3014` + syscall 147×2；0x25F29 键2→g1551；0x25F3D 键3→g1552；0x25F45 键4→g1574 + `call 0x26965`；0x25F5E 键5→g1581；0x25F72 键6→g1575；0x25F86 键7→g1577；0x25F9A 键8→g1564；0x25FAE 键9→g1567；0x25FC2 键10→`call 0x415AE` + g1549；0x25FF8 键11→g1550/g1585；0x26034 键12→g1586；0x25EA5 键102→g1422",
    "confidence": "A",
-   "next": "键 1/10/11/12 与 100/101 的多分支落点未逐个抄：下一步读 0x25FB8..0x26060"
+   "next": "键 100/101 的落点未逐个抄（0x25EA5 之后的多分支）：下一步读 0x25EA8..0x25EC3"
   },
   "0x26A63": {
    "purpose": "音量设置：`AudioVol` + 写 `global[1380..1383]`（OPTION 音量项的执行体）",
@@ -2988,7 +2988,7 @@
    "purpose": "**选项默认值回填器**（1 参）：`arg1 == true || g1422 == 1` 时把默认值表落进全局：`g943→g1551`、`g944→g1552`、`g945→g1574`、`g946→g1575`、`g947→g1576` …；同时组合引擎命令（SoundTypeVol×5、CursorChange、TextFontSet、SoundMasterVol）。**g1551 就是「动画/等待跳过」的开关值**（见 §4.26）。",
    "evidence": "0x6CE74 `pushstack 254` == true 或 0x6CE78 `g1422 == 1` → 继续；0x6CE84 `pushglobal 943 → popglobal 1551`、0x6CE8A g944→g1552、0x6CE90 g945→g1574、0x6CE96 g946→g1575、0x6CE9C g947→g1576；syscall SoundTypeVol×5/CursorChange/TextFontSet/SoundMasterVol；4 个调用点",
    "confidence": "A",
-   "next": "g943..g947 这张默认值表本身由谁写：下一步查 g943 的写点"
+   "next": "g943..g947 的写点已定位：0x6CBF5/0x6CBFA（`0x6CBE6` 默认值 setter #1）、0x6CC5E/0x6CC63（`0x6CC4F` setter #3）、0x6CCA4（`0x6CC90` setter #5）；下一步读这三个 setter 的形参顺序"
   },
   "0x6D75B": {
    "purpose": "引擎命令组合（TextFontCount×2、TextFontName×1；36 条指令）",
