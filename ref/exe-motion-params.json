@@ -2,6 +2,56 @@
  "commands": {
   "42": {
    "abs_field_writes": [],
+   "arg_layout": [
+    {
+     "arg": 1,
+     "range": [
+      1,
+      4095
+     ],
+     "role": "prim"
+    },
+    {
+     "arg": 2,
+     "default": "当前 prim+0x07（0x61DD6B，movzbl）",
+     "range": [
+      0,
+      255
+     ],
+     "role": "from_alpha"
+    },
+    {
+     "arg": 3,
+     "default": "当前 prim+0x07",
+     "range": [
+      0,
+      255
+     ],
+     "role": "to_alpha"
+    },
+    {
+     "arg": 4,
+     "range": [
+      1,
+      300000
+     ],
+     "role": "ms"
+    },
+    {
+     "arg": 5,
+     "optional": true,
+     "range": [
+      0,
+      1
+     ],
+     "role": "flag"
+    },
+    {
+     "arg": 6,
+     "role": "bool",
+     "type": "type != 0 -> 1"
+    }
+   ],
    "arg_ranges": [
     {
      "arg": 0,
@@ -265,6 +315,86 @@
    "id": 55,
    "name": "MotionMoveS2Stop",
    "reg_index": 54,
+   "split_constants": [],
+   "struct_field_writes": [],
+   "type_gates": []
+  },
+  "57": {
+   "abs_field_writes": [],
+   "arg_layout": [
+    {
+     "arg": 1,
+     "range": [
+      1,
+      4095
+     ],
+     "role": "prim"
+    },
+    {
+     "arg": 2,
+     "default": "当前 prim+0x12（0x61DD76，movswl）",
+     "role": "z1"
+    },
+    {
+     "arg": 3,
+     "default": "当前 prim+0x12",
+     "role": "z2"
+    },
+    {
+     "arg": 4,
+     "range": [
+      1,
+      300000
+     ],
+     "role": "ms"
+    },
+    {
+     "arg": 5,
+     "range": [
+      1,
+      5
+     ],
+     "role": "mode"
+    },
+    {
+     "arg": 6,
+     "role": "bool",
+     "type": "type != 0 -> 1"
+    }
+   ],
+   "arg_ranges": [
+    {
+     "arg": null,
+     "max": 4095,
+     "min": 1
+    },
+    {
+     "arg": null,
+     "max": 300000,
+     "min": 1
+    },
+    {
+     "arg": null,
+     "max": 5,
+     "min": 1
+    }
+   ],
+   "arg_types": [
+    {
+     "arg": 5,
+     "type": 0
+    }
+   ],
+   "argc": 6,
+   "calls_or_jumps": [
+    "call 0x0042d5f0"
+   ],
+   "conditional_field_writes": [],
+   "dirty_flag_bits": [],
+   "handler": "0x0043ad30",
+   "id": 57,
+   "name": "MotionMoveZ",
+   "reg_index": 58,
    "split_constants": [],
    "struct_field_writes": [],
    "type_gates": []

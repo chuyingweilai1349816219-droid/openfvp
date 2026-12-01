@@ -107,6 +107,42 @@ def main():
           'arg1/arg2 两个 alpha 值都钳到 0..255（实际 %s）' % sorted(rs))
     check((3, 1, 300000) in rs, 'arg3 时长 1..300000 ms（实际 %s）' % sorted(rs))
     check((4, 0, 1) in rs, 'arg4 是 0..1 的标志（实际 %s）' % sorted(rs))
+    # 第 163 轮：handler 0x43A8B0 的字段偏移直接给出 6 个实参的角色
+    lay = {x['arg']: x for x in (c.get('arg_layout') or [])}
+    check((lay.get(1) or {}).get('role') == 'prim', 'MotionAlpha arg1 = prim')
+    check((lay.get(2) or {}).get('role') == 'from_alpha' and
+          'prim+0x07' in (lay.get(2) or {}).get('default', ''),
+          'MotionAlpha arg2 = from_alpha，缺省读 prim+0x07')
+    check((lay.get(3) or {}).get('role') == 'to_alpha' and
+          'prim+0x07' in (lay.get(3) or {}).get('default', ''),
+          'MotionAlpha arg3 = to_alpha，缺省读 prim+0x07')
+    check((lay.get(4) or {}).get('role') == 'ms', 'MotionAlpha arg4 = 时长(ms)')
+    check((lay.get(5) or {}).get('role') == 'flag' and
+          (lay.get(5) or {}).get('optional') is True,
+          'MotionAlpha arg5 = 可选 0..1 标志')
+    check((lay.get(6) or {}).get('role') == 'bool', 'MotionAlpha arg6 = 布尔')
+    check('call 0x0042d460' in (c.get('calls_or_jumps') or []),
+          'MotionAlpha 最终调用 0x0042D460（补间注册）')
+
+    print('== 4b. MotionMoveZ(57)：z1/z2 + 时长 + mode（第 163 轮） ==')
+    c = cmds.get('57') or {}
+    check(c.get('argc') == 6, 'MotionMoveZ argc == 6（实际 %r）' % c.get('argc'))
+    lay = {x['arg']: x for x in (c.get('arg_layout') or [])}
+    check((lay.get(1) or {}).get('role') == 'prim' and
+          (lay.get(1) or {}).get('range') == [1, 4095], 'arg1 = prim 1..4095')
+    check((lay.get(2) or {}).get('role') == 'z1' and
+          'prim+0x12' in (lay.get(2) or {}).get('default', ''),
+          'arg2 = z1，缺省读 prim+0x12')
+    check((lay.get(3) or {}).get('role') == 'z2' and
+          'prim+0x12' in (lay.get(3) or {}).get('default', ''),
+          'arg3 = z2，缺省读 prim+0x12')
+    check((lay.get(4) or {}).get('role') == 'ms' and
+          (lay.get(4) or {}).get('range') == [1, 300000], 'arg4 = 时长 1..300000 ms')
+    check((lay.get(5) or {}).get('role') == 'mode' and
+          (lay.get(5) or {}).get('range') == [1, 5], 'arg5 = mode 1..5')
+    check((lay.get(6) or {}).get('role') == 'bool', 'arg6 = 布尔')
+    check('call 0x0042d5f0' in (c.get('calls_or_jumps') or []),
+          'MotionMoveZ 最终调用 0x0042D5F0')
 
     print('== 5. PrimSetRS(82) / PrimSetZ(91)：字段偏移与单位 ==')
     c = cmds.get('82') or {}

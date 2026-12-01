@@ -44,10 +44,31 @@ ARG_LAYOUT = {
         {'arg': 6, 'role': 'mode', 'range': [1, 5]},
         {'arg': 7, 'role': 'flag', 'type': '任意，type != 0 -> 1'},
     ],
+    # 第 163 轮补：0x43A8B0（argc 6），尾部 call 0x42D460
+    42: [
+        {'arg': 1, 'role': 'prim', 'range': [1, 4095]},
+        {'arg': 2, 'role': 'from_alpha', 'range': [0, 255],
+         'default': '当前 prim+0x07（0x61DD6B，movzbl）'},
+        {'arg': 3, 'role': 'to_alpha', 'range': [0, 255],
+         'default': '当前 prim+0x07'},
+        {'arg': 4, 'role': 'ms', 'range': [1, 300000]},
+        {'arg': 5, 'role': 'flag', 'range': [0, 1], 'optional': True},
+        {'arg': 6, 'role': 'bool', 'type': 'type != 0 -> 1'},
+    ],
+    # 第 163 轮补：0x43AD30（argc 6），尾部 call 0x42D5F0
+    57: [
+        {'arg': 1, 'role': 'prim', 'range': [1, 4095]},
+        {'arg': 2, 'role': 'z1', 'default': '当前 prim+0x12（0x61DD76，movswl）'},
+        {'arg': 3, 'role': 'z2', 'default': '当前 prim+0x12'},
+        {'arg': 4, 'role': 'ms', 'range': [1, 300000]},
+        {'arg': 5, 'role': 'mode', 'range': [1, 5]},
+        {'arg': 6, 'role': 'bool', 'type': 'type != 0 -> 1'},
+    ],
 }
 
 TARGETS = {
     42: 'MotionAlpha',
+    57: 'MotionMoveZ',
     48: 'MotionMove',
     54: 'MotionMoveS2',
     55: 'MotionMoveS2Stop',

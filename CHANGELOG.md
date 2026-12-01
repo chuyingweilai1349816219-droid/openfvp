@@ -4,6 +4,40 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-02（三百零七续）：Motion\* 实参结构 + 方向码表 + 背景特效线程
+
+第 163 轮。
+
+**一、Motion\* 的实参角色（exe handler 反汇编，A 类）**
+
+- `MotionMove`(48) `0x43ABD0` = `(prim, x1, y1, x2, y2, ms, mode, flag)`：`+0x28` 钳 1..300000、
+  `+0x30` 钳 1..5，x/y 缺省读 prim+0x14/+0x16。
+- `MotionMoveZ`(57) `0x43AD30` = `(prim, z1, z2, ms, mode, flag)`：`+0x18` 钳 1..300000、
+  `+0x20` 钳 1..5，z 缺省读 **prim+0x12**（`movswl 0x61DD76`）。
+- `MotionAlpha`(42) `0x43A8B0` = `(prim, from_alpha, to_alpha, ms, flag, bool)`：
+  `+0x18` 钳 1..300000，alpha 钳 0..255、缺省读 **prim+0x07**（`movzbl 0x61DD6B`）。
+- 两条新布局写进 `scripts/extract-exe-motion-params.py` 的 `ARG_LAYOUT`（42/57）并重生成
+  `ref/exe-motion-params.json`；`tests/verify_exe_motion_params.py` 增加 15 条断言。
+- ⇒ 立绘几何七元组 = **(x1,y1,x2,y2,ms,z1,z2)**；第 162 轮「+4 是时长还是透明度 ?」结案。
+
+**二、`0x4E35C` = 方向码 → (dx,dy,dz) 表（A 类，`?` 结案）**
+
+- arg2 = 方向码：0..8 = 平面八向（含 0 码 = 不动），10..17 = 四个方向 × z=±300；
+  **9 没有分支**（三个偏移保持上次值）。arg1 = 幅度 V，写 `g791/g792/g793`。
+- 12 个调用点 = 12 个立绘槽，实参 `(g446, arg1)`；V 缺省 125（`0x4B58C pushint8 125`）。
+
+**三、背景特效线程 `0x43EDE` 与每角色基向量**
+
+- `g[459+4k..462+4k]` = 每角色 4 分量基向量，`0x4B189` 与线程 `0x43EDE` 共用。
+- `0x43EDE`（`initstack 0|14`，callers=0）按 `g839` 选角色，读基向量 + `g[381+k]`/`g[355+k]`/
+  `g[511+k]`；公共尾每帧 `local6 -= 1` 并映射成帧号，驱动 `bu_effect1_*` 的 37 组
+  PrimSetZ/PrimSetRS/PrimSetAlpha。⇒ `g[511+k]` 是**相位计数**（第 162 轮「动作组」是临时叫法）。
+
+仍 ?：帧号映射表（`0x4422D..0x44360`）、基向量四分量定名。
+
+覆盖 2,249/2,249（A 101 / G 2,148 / ? 0）；`check-docs` PASS；
+`tests/verify_exe_motion_params.py`、`tests/verify_vm_ops.py` PASS。
+
 ## [未发布] — 2026-12-02（三百零六续）：立绘槽映射定死（12 个活槽）+ 比较 opcode 极性改正
 
 第 162 轮。

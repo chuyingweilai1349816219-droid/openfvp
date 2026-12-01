@@ -46342,9 +46342,9 @@
     "bu_effect2_F_1"
    ],
    "sig": "PrimSetAlpha|PrimSetRS|PrimSetZ",
-   "purpose": "线程入口：背景特效线程（`bu_effect1_F_1`/`bu_effect1_N_1`）：PrimSetZ/PrimSetRS/PrimSetAlpha 组",
-   "purpose_evidence": "被 `0x43E73` 在 0x43EC2 作为线程入口压栈（initstack 入口，无任何 call 指向）；4821 条指令",
-   "purpose_next": null,
+   "purpose": "**背景特效线程入口**（callers=0，地址被压栈；`initstack 0|14`）：按 g839（1,2,3,…,12 = 角色）选分支，把该角色的基向量 g[459+4k..462+4k] 抄进 local0..3、g[381+k]→local4、g[355+k]→local5、**g[511+k]→local6**；随后公共尾把 local6 每帧 −1、钳到 ≥0，再按 local4（相位组）与 local6（计数）映射成帧号 local7（6..10 / 23.. 等），驱动 `bu_effect1_F_1`/`bu_effect1_N_1`/`bu_effect1_L_1`/`bu_effect2_F_1` 的 PrimSetZ / PrimSetRS / PrimSetAlpha 共 37 组。",
+   "purpose_evidence": "0x43EE1 `pushglobal 841` → local13；0x43EF1 local0 = −35（默认分支）；0x43F04/0x43F3E/0x44022/0x4405C … 逐 g839 值 eq，每支 `pushglobal 459/460/461/462`→ local0..3、`pushglobal 511`→local6、`pushglobal 381`→local4、`pushglobal 355`→local5；0x4418F local1−=40、0x44196 local6−=1、0x441A2 `local6 <= −1` 时置 0、0x441B1 `local6 == −1` 置 7；0x44232 起按 local4 分组映射帧号；syscalls PrimSetZ/PrimSetRS/PrimSetAlpha 各 37；strings bu_effect1_F_1 等",
+   "purpose_next": "local7（帧号）到具体素材帧的映射表还没逐条读完：下一步读 0x4422D..0x44360 的全部 eq 链与它后面 GraphLoad/PartsAssign 调用",
    "purpose_confidence": "G"
   },
   {
@@ -46640,9 +46640,9 @@
    "immediates_n": 41,
    "strings": [],
    "sig": "GraphLoad|GraphRGB|MotionAlpha|MotionAlphaTest|MotionMoveStop|MotionMoveZ|PartsLoad|PartsMotion|PartsRGB|PrimSetNull",
-   "purpose": "**立绘槽重载/几何计算器**：按槽状态 g[290+k] 分 12 个块（k = 0,1,2,3,4,6,7,8,9,10,11,12）：① 清 g611..g650（20 组 prim 全局）与 g651..g790（20 组几何全局）；② 每槽按 g[316+k] 把两个 prim id 写成 `100+2k, 101+2k`（否则对调）；③ 用 g[329+k]/g[355+k]/g[381+k]/g[446+k] 与 g791..793 算出 7 个几何/时间全局 `g[651+7k..657+7k]` = (x1,y1,x2,y2,time,z1,z2)；④ 对 g[446+k]≠9 的槽做 PrimSetNull → PartsLoad(prim-99) → GraphLoad(prim-99) （12 槽 × 3 = 36 条 syscall）。**12 个活槽，不是 36 槽**（36 是 syscall 条数）。",
-   "purpose_evidence": "清零点 0x4B18D..0x4B459（g651..g790 与 g611..g650 连续 pushfalse/popglobal）；槽状态门 0x4B5EB(g290)/0x4B725(g291)/0x4B85F(g292)/0x4B999(g293)/0x4BAD3(g294)/0x4BC0D(g296)/0x4BD47(g297)/0x4BE81(g298)/0x4BFBB(g299)/0x4C0F5(g300)/0x4C22F(g301)/0x4C369(g302)；prim 赋值 0x4B62E(100/101)、0x4B768(102/103)、0x4B8A2(104/105)、0x4B9DC(106/107)、0x4BB16(108/109)、0x4BC50(112/113)、0x4BD8A(114/115)、0x4BEC4(116/117)、0x4BFFE(118/119)、0x4C138(120/121)、0x4C272(122/123)、0x4C3AC(124/125)；几何读出 0x4C543..0x4C54C（四坐标进 0x35A37=FloatToInt+MotionMove 包装）、0x4C51D/0x4C532 MotionAlpha、0x4C569 MotionMoveZ(g656,g657)、0x4C555 call 0x35A37；重载 0x4DA4C/0x4DA56/0x4DA60 = PrimSetNull/PartsLoad/GraphLoad；槽 13..19 的 g637..g650、g742..g790 只有清零那一条写（备用组）",
-   "purpose_next": "几何七元组的时间元素（+4，来自 global[794]=355）与 MotionAlpha 的 arg4 到底是时长还是透明度仍未定：下一步读 exe 的 MotionAlpha handler 与 0x4C4E3..0x4C570 全文",
+   "purpose": "**立绘槽重载/几何计算器**：按槽状态 g[290+k] 分 12 个块（k=0,1,2,3,4,6,7,8,9,10,11,12）：① 清 g611..g650（20 组 prim 全局）与 g651..g790（20 组几何全局）；② 每槽按 g[316+k] 把两个 prim id 写成 100+2k / 101+2k（否则对调）；③ 用每角色基向量 g[459+4k..462+4k]、锚点 g[329+k]/g[355+k]/g[381+k]、方向偏移 g791/g792/g793（由 0x4E35C 按 g446+k 方向码给出）算出 7 个几何全局 g[651+7k..657+7k] = **(x1,y1,x2,y2,ms,z1,z2)**；④ 对 g[446+k]≠9 的槽做 PrimSetNull → PartsLoad(prim-99) → GraphLoad(prim-99) （12 槽 × 3 = 36 条 syscall）。**12 个活槽，不是 36 槽**。",
+   "purpose_evidence": "清零点 0x4B18D..0x4B459；槽状态门 0x4B5EB/0x4B725/0x4B85F/0x4B999/0x4BAD3/0x4BC0D/0x4BD47/0x4BE81/0x4BFBB/0x4C0F5/0x4C22F/0x4C369；prim 赋值 0x4B62E/0x4B768/0x4B8A2/0x4B9DC/0x4BB16/0x4BC50/0x4BD8A/0x4BEC4/0x4BFFE/0x4C138/0x4C272/0x4C3AC；七元组读者：0x4C543..0x4C555 依次压 g651/g652/g653/g654 再 `call 0x35A37`（= FloatToInt + MotionMove），0x4C54F 压 g655 作第 6 实参 = **ms**、0x4C55D/0x4C560 压 g656/g657 作 MotionMoveZ 的 z1/z2（0x4C569）、0x4C51D/0x4C532 用 g655 作 MotionAlpha 的 ms（arg4）；MotionMove 实参布局见 ref/exe-motion-params.json（arg2..arg5 = x1,y1,x2,y2；arg6 = ms 1..300000）；重载 0x4DA4C/0x4DA56/0x4DA60",
+   "purpose_next": "每角色基向量 g[459+4k..462+4k] 四个分量的各自含义（x/y/z/w）未逐个定名：下一步读 0x474AD 里 g459..g462 的用法与 0x43EDE 的 local0..3",
    "purpose_confidence": "A"
   },
   {
@@ -46663,9 +46663,9 @@
    "immediates_n": 18,
    "strings": [],
    "sig": "(none)",
-   "purpose": "**每槽 x/y/z 偏移计算器**：12 个调用点 = 12 个立绘槽（0x4B6A0 槽0、0x4B7DA 槽1、…、0x4C41E 槽12），写 g791/g792/g793，由 0x4B189 加到该槽几何元素上（0x4B6B3 g651+=g791、0x4B6BD g652+=g792、0x4B6D2 g656+=g793）。",
-   "purpose_evidence": "globals_written g791/g792/g793；12 个调用点全在 0x4B189 的槽块里，实参是 (g446, 该槽 arg)；读点 0x4B6B3/0x4B6BD/0x4B6D2/0x4B6EE…",
-   "purpose_next": "g791..793 的具体算法（是否就是「角色站位相对偏移」）未逐条读，下一步读 0x4E35C 全 201 条指令",
+   "purpose": "**方向码 → (dx,dy,dz) 偏移表**：arg2（栈槽 253）= 方向码 0..8 / 10..17，arg1（栈槽 254）= 幅度 V；写 g791/g792/g793：0→(0,0,0)、1→(V,0,0)、2→(−V,0,0)、3→(0,V,0)、4→(0,−V,0)、5→(V,V,0)、6→(−V,V,0)、7→(V,−V,0)、8→(−V,−V,0)、10→(0,0,300)、11→(0,0,−300)、12→(0,V,300)、13→(0,V,−300)、14→(V,0,300)、15→(V,0,−300)、16→(−V,0,300)、17→(−V,0,−300)。**方向码 9 没有分支**（跳过 → g791..793 保持上一次的值）。12 个调用点 = 12 个立绘槽，V = 0x4B189 的 arg1（缺省 125），方向码 = g446（0x4B189 的 arg2 写进 g446）。",
+   "purpose_evidence": "0x4E35F 起对 `pushstack 253` 逐值 eq（0,1,2,3,4,5,6,7,8,10,11,12,13,14,15,16,17）；每支都是 `pushstack 254`（或 `neg` 后）popglobal 791/792，dz 支用 `pushint16 300`；0x4E553 ret；12 个调用点 0x4B6A0/0x4B7DA/0x4B914/0x4BA4E/0x4BB88/0x4BCC2/0x4BDFC/0x4BF36/0x4C070/0x4C1AA/0x4C2E4/0x4C41E，实参 (g446, arg1)；0x4B189 里 `g446 >= 10` 才给 z 加 g793（0x4B6C4/0x4B6FF 等）与「10..17 带 dz」一致",
+   "purpose_next": null,
    "purpose_confidence": "A"
   },
   {

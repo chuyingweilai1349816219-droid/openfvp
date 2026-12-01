@@ -141,6 +141,22 @@
   `0x56FBA` 用的是**立即数 prim 794**，`g794` 是几何七元组的**时间/数值初值**；
   ③「arg10 → g433」→ `g[433+槽号]`。
 
+### 第 163 轮小结（Motion\* 实参结构 + 方向码表 + 背景特效线程）
+
+- **三条 Motion 命令的实参角色从 exe handler 定死**：`MotionMove(48)` 0x43ABD0 =
+  `(prim,x1,y1,x2,y2,ms,mode,flag)`、`MotionMoveZ(57)` 0x43AD30 = `(prim,z1,z2,ms,mode,flag)`、
+  `MotionAlpha(42)` 0x43A8B0 = `(prim,from_alpha,to_alpha,ms,flag,bool)`；缺省值分别读
+  prim+0x14/+0x16、prim+0x12、prim+0x07。两条新布局已进 `ref/exe-motion-params.json`，
+  门禁 `tests/verify_exe_motion_params.py` 加断言。
+- ⇒ **立绘几何七元组 = (x1,y1,x2,y2,ms,z1,z2)**，第 162 轮留的「+4 是时长还是透明度 ?」**结案：时长(ms)**。
+- **`0x4E35C` = 方向码 0..8 / 10..17 → (dx,dy,dz) 表**（9 无分支；dz 只出现在 10..17，±300），
+  写 `g791/g792/g793`，幅度 = `0x4B189` 的 arg1（缺省 125），方向码 = `g446`。
+- **背景特效线程 `0x43EDE`**（`initstack 0|14`，callers=0）按 `g839`（角色 id）读
+  `g[459+4k..462+4k]` 基向量、`g[381+k]`/`g[355+k]` 锚点、`g[511+k]` 相位计数；
+  公共尾每帧把计数 −1 并映射成帧号驱动 `bu_effect1_*` 的 37 组 PrimSetZ/RS/Alpha。
+  ⇒ 第 162 轮把 `g[511+k]` 叫「动作组」是临时叫法，正确定位是**逐帧递减的相位计数**。
+- 仍 ?：帧号映射表（`0x4422D..0x44360`）、基向量四分量定名。
+
 ### 主动降级（缺最后一环，不猜、不改坏）
 
 | 项 | 缺口 | 现状 |
