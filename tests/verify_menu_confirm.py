@@ -530,6 +530,28 @@ def check_option(d, ins):
     w1351 = sum(1 for pc in order if ins[pc][1] == 'garr_write' and ins[pc][2][0] == 1351)
     if (r1351, w1351) != (70, 10):
         fails.append('table 1351 access pattern %r, expected (70,10)' % ((r1351, w1351),))
+
+    # 第 134 轮：应用函数的键空间 = 1..59 连续 + 100/101/102，共 62 个
+    akeys = set()
+    for pc in order:
+        if not (0x25E93 <= pc < 0x26965):
+            continue
+        e = ins[pc]
+        if e[1] == 'pushstack' and e[2][0] == 253:
+            n = ins.get(pc + 2)
+            after = ins.get(pc + 4)
+            if n and n[1] == 'pushint8' and after and after[1] == 'eq':
+                akeys.add(n[2][0])
+    if len(akeys) != 62:
+        fails.append('apply key branches: %d, expected 62' % len(akeys))
+    if not set(range(1, 60)) <= akeys:
+        fails.append('apply key branches miss part of 1..59')
+    if not {100, 101, 102} <= akeys:
+        fails.append('apply key branches miss 100/101/102')
+    dkeys = {col(s['args'], 1353) for s in defs['sites'] if s['kind'] == 'literal'}
+    if dkeys - akeys != {0, 60, 70, 200, 201, 202, 203, 204, 255, 300}:
+        fails.append('definition-only keys %r, expected display-only set'
+                     % (sorted(dkeys - akeys, key=str),))
     return fails
 
 
