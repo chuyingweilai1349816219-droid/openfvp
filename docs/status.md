@@ -1,4 +1,4 @@
-# 项目现状与差距总表（第 144 轮收尾）
+# 项目现状与差距总表（第 145 轮收尾）
 
 > 本项目由 **6amm** 辅助 DeepSeek 完成，其中所有代码由 DeepSeek 生成。
 > 赞助：<https://afdian.com/a/6ammm>
@@ -92,6 +92,10 @@
 | 热点 thunk | `0x3A2EE` = 台词行 thunk（**51,093 调用点，全脚本最多**）→ `0x3A11F`；`0x3B216` = 等待输入 thunk（51,079）→ `0x3AB0D`（InputGetState 轮询）；`0x23827` = ThreadNext 让出 | `0x3A2EE`/`0x3B216`/`0x23827` 字节码 |
 | 音乐/转场/动画 | `0x42255` = 音乐淡出停止（两通道 `AudioStop`，时长 0→4500 否则 +2000）；`0x42E14`/`0x42E9C` = 转场（`graph/diss00..` + `DissolveWait`）；`0x3F389`/`0x3F436` = alpha/位移执行器 | 各函数体内 syscall 与全局 |
 | 覆盖口径（第 144 轮） | 用途落点 **1,579 / 2,249 = 70.2%**（A 26 / G 1,551 / ? 2），指令 **80.7%**；剩余 670 个：21+ 72 / 6-20 114 / 2-5 223 / 1 次 241 | `scripts/apply-script-purposes.py --check`；`docs/script-map.md` §2/§7 |
+| 说话者族（自动识别） | **19 个**名前函数：入口 `pushint8 <id>`/`popglobal 222`/`pushglobal 222`/`call 0x01476` 即识别；id 1..12,31,32,33,38,39,40,49,99（真紅/加奈/澪/鏡/つかさ/蓮/白/鈴/あゆむ/時雨/とおる/担任教師/女１/祖母/お母さん/藍/かみさま/蓮也/悠馬） | `ref/script-speakers.json`；门禁 `tests/verify_script_library.py` |
+| 主输入轮询循环 | `0x3AB0D`（`initstack[0,20]`）把 InputGetState/Down/Up/Wheel/Curs、TimerSet×13、AudioState、ControlPulse、PrimHit 读一遍，`global[1566]` 决定提前返回；被 `0x3B216`（51,079 调用点）调 | 字节码 + syscall 统计 |
+| 立绘合成主函数 | `0x4B189`（5,289 指令）：PartsLoad/GraphLoad/PrimSetNull 各 36 组、MotionAlpha 72、MotionMoveZ 24、PartsMotion 12；8 个调用点 | syscall 统计；`0x4AFAC`=758 thunk 指向它 |
+| 覆盖口径（第 145 轮） | 用途落点 **1,617 / 2,249 = 71.9%**（A 31 / G 1,584 / ? 2），指令 **81.6%**；剩余 632 个：21+ 仅 38 / 6-20 112 / 2-5 223 / 1 次 239 | `scripts/apply-script-purposes.py --check`；`docs/script-map.md` §2/§7 |
 
 ### 主动降级（缺最后一环，不猜、不改坏）
 

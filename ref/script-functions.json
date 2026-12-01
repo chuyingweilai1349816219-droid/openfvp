@@ -1359,7 +1359,10 @@
     "　担任教師　"
    ],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "说话者「担任教師」名前面板（global[222]=31）：按名字变体选串，默认「　担任教師　」",
+   "purpose_evidence": "0x00ED3 '　担任教師　'；0x00EF2 起 pushstack 逐值 eq 选变体；随后 call 0x01476（TextColor 配色）与 0x3A0A0（名前打印）",
+   "purpose_next": null,
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x00F09",
@@ -1390,7 +1393,10 @@
     "　 女の子 　"
    ],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "说话者「女１」名前面板（global[222]=32）：按名字变体选串，默认「　　 女１ 　」",
+   "purpose_evidence": "0x00F24 '　 ？？？ 　'、0x00F33 '　　 女１ 　'、0x00F4C '　 女の子 　'；0x00F19 起 pushstack 逐值 eq 选变体；随后 call 0x01476（TextColor 配色）与 0x3A0A0（名前打印）",
+   "purpose_next": null,
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x00F82",
@@ -1421,7 +1427,10 @@
     "　　祖母　　"
    ],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "说话者「祖母」名前面板（global[222]=33）：按名字变体选串，默认「　　祖母　　」",
+   "purpose_evidence": "0x00F9D '　 ？？？ 　'、0x00FAC '　　祖母　　'、0x00FC5 '　　祖母　　'；0x00F92 起 pushstack 逐值 eq 选变体；随后 call 0x01476（TextColor 配色）与 0x3A0A0（名前打印）",
+   "purpose_next": null,
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x00FFB",
@@ -1454,7 +1463,10 @@
     " とおる幼少 "
    ],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "说话者「とおる」名前面板（global[222]=12）：按名字变体选串，默认「　？とおる　」",
+   "purpose_evidence": "0x0103F '　 ？？？ 　'、0x0104E '　？とおる　'、0x0107A '　 ？？？ 　'；0x01034 起 pushstack 逐值 eq 选变体；随后 call 0x01476（TextColor 配色）与 0x3A0A0（名前打印）",
+   "purpose_next": null,
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x01149",
@@ -1485,7 +1497,10 @@
     "　お母さん　"
    ],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "说话者「お母さん」名前面板（global[222]=38）：按名字变体选串，默认「　お母さん　」",
+   "purpose_evidence": "0x01164 '　 ？？？ 　'、0x01173 '　お母さん　'、0x0118C '　お母さん　'；0x01159 起 pushstack 逐值 eq 选变体；随后 call 0x01476（TextColor 配色）与 0x3A0A0（名前打印）",
+   "purpose_next": null,
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x011C2",
@@ -1516,7 +1531,10 @@
     "　　 藍 　　"
    ],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "说话者「藍」名前面板（global[222]=39）：按名字变体选串，默认「　　？藍　　」",
+   "purpose_evidence": "0x011DD '　 ？？？ 　'、0x011EC '　　？藍　　'、0x01205 '　　 藍 　　'；0x011D2 起 pushstack 逐值 eq 选变体；随后 call 0x01476（TextColor 配色）与 0x3A0A0（名前打印）",
+   "purpose_next": null,
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x0123B",
@@ -1551,7 +1569,10 @@
     "　　祟り　　"
    ],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "说话者「かみさま」名前面板（global[222]=40）：按名字变体选串，默认「 ？かみさま 」",
+   "purpose_evidence": "0x01279 '　 ？？？ 　'、0x01288 ' ？かみさま '、0x012AB '　かみさま　'；0x0126E 起 pushstack 逐值 eq 选变体；随后 call 0x01476（TextColor 配色）与 0x3A0A0（名前打印）",
+   "purpose_next": null,
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x012FB",
@@ -1582,7 +1603,10 @@
     "　　蓮也　　"
    ],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "说话者「蓮也」名前面板（global[222]=49）：按名字变体选串，默认「　 ？蓮也 　」",
+   "purpose_evidence": "0x01316 '　 ？？？ 　'、0x01325 '　 ？蓮也 　'、0x0133E '　　蓮也　　'；0x0130B 起 pushstack 逐值 eq 选变体；随后 call 0x01476（TextColor 配色）与 0x3A0A0（名前打印）",
+   "purpose_next": null,
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x01374",
@@ -23624,7 +23648,10 @@
    "immediates_n": 20,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "背景/场景装载核心：57 个背景装载器都调它；写 global[860]/[861]",
+   "purpose_evidence": "0x15486 315 条指令；被全部 57 个 BG 装载器（如 0x0E9AA）调用；写 global[860]/[861]；70 个调用点",
+   "purpose_next": "g860/g861（当前背景/上一背景？）与内部 GraphLoad 序列未定，下一步读 0x15486..0x157A1",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x157A1",
@@ -38880,7 +38907,10 @@
     "graph/"
    ],
    "sig": "GraphLoad|PrimSetNull",
-   "purpose": null
+   "purpose": "图形装载包装：`GraphLoad` + `PrimSetNull`，资源前缀 `graph/`",
+   "purpose_evidence": "0x234A3 28 条指令；syscall GraphLoad、PrimSetNull；字符串 graph/；89 个调用点",
+   "purpose_next": null,
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x234E5",
@@ -38944,7 +38974,10 @@
    "immediates_n": 0,
    "strings": [],
    "sig": "GraphLoad|PrimGroupOut|PrimSetNull",
-   "purpose": null
+   "purpose": "图元释放三连：`GraphLoad(prim, false)` → `PrimGroupOut(prim)` → `PrimSetNull(prim)`",
+   "purpose_evidence": "0x235CC pushstack 254 + pushfalse → 0x235CF syscall 22（GraphLoad）；0x235D2 syscall 75（PrimGroupOut）；0x235D7 syscall 80（PrimSetNull）；291 个调用点",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x235E8",
@@ -38966,7 +38999,10 @@
    "immediates_n": 2,
    "strings": [],
    "sig": "PrimGroupIn",
-   "purpose": null
+   "purpose": "图元组加入包装（3 实参版）：`PrimGroupIn(父, 子, ?)`",
+   "purpose_evidence": "0x235E8 21 条指令；syscall PrimGroupIn；76 个调用点",
+   "purpose_next": "第 3 个实参语义未定",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x2361E",
@@ -38988,7 +39024,10 @@
    "immediates_n": 0,
    "strings": [],
    "sig": "PrimGroupIn",
-   "purpose": null
+   "purpose": "图元组加入包装：`PrimGroupIn`",
+   "purpose_evidence": "0x2361E 7 条指令；syscall PrimGroupIn；142 个调用点",
+   "purpose_next": null,
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x2363E",
@@ -39123,7 +39162,10 @@
    "immediates_n": 6,
    "strings": [],
    "sig": "InputGetState|TimerGet|TimerSet",
-   "purpose": null
+   "purpose": "计时器/输入工具：`TimerSet`/`TimerGet`/`InputGetState` 组合的计时轮询",
+   "purpose_evidence": "0x23890 80 条指令；syscall InputGetState、TimerGet、TimerSet；75 个调用点",
+   "purpose_next": "计时粒度与用途（跳过/自动播放？）未定",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x2396C",
@@ -39667,7 +39709,10 @@
     "[ Prim Count ] Over"
    ],
    "sig": "Debmess",
-   "purpose": null
+   "purpose": "prim 数量超限的调试输出：`[ Prim Count ] Over` + 计数 global[1436]",
+   "purpose_evidence": "0x24124 138 条指令；syscall Debmess；字符串 '[ Prim Count ] Over'；写 global[1436]；141 个调用点",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x2426A",
@@ -41165,7 +41210,10 @@
    "immediates_n": 0,
    "strings": [],
    "sig": "FloatToInt|MotionMove",
-   "purpose": null
+   "purpose": "位移动画包装：`FloatToInt` 换算后调 `MotionMove`",
+   "purpose_evidence": "0x35A37 60 条指令；syscall FloatToInt、MotionMove；162 个调用点",
+   "purpose_next": "实参换算（浮点→整数）的公式未定",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x35AB7",
@@ -41209,7 +41257,10 @@
    "immediates_n": 0,
    "strings": [],
    "sig": "FloatToInt|PrimSetSnow",
-   "purpose": null
+   "purpose": "雪/粒子图元包装：`FloatToInt` + `PrimSetSnow`",
+   "purpose_evidence": "0x35B08 32 条指令；syscall FloatToInt、PrimSetSnow；74 个调用点",
+   "purpose_next": null,
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x35B4C",
@@ -41228,7 +41279,10 @@
    "immediates_n": 0,
    "strings": [],
    "sig": "FloatToInt|Snow",
-   "purpose": null
+   "purpose": "雪/粒子系统调用包装：`FloatToInt` + `Snow`",
+   "purpose_evidence": "0x35B4C 62 条指令；syscall FloatToInt、Snow；74 个调用点",
+   "purpose_next": "Snow 的参数（范围/强度）未定",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x35BCC",
@@ -41333,7 +41387,10 @@
    "immediates_n": 0,
    "strings": [],
    "sig": "FloatToInt|PrimSetXY",
-   "purpose": null
+   "purpose": "坐标设置包装：`FloatToInt` 换算后调 `PrimSetXY`",
+   "purpose_evidence": "0x35D14 31 条指令；syscall FloatToInt、PrimSetXY；150 个调用点",
+   "purpose_next": "实参顺序（prim/x/y）未定",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x35D76",
@@ -41750,7 +41807,10 @@
    "immediates_n": 32,
    "strings": [],
    "sig": "MotionMoveTest",
-   "purpose": null
+   "purpose": "MotionMoveTest 大函数：推动一组位移并判结束（g66/g114/g126/g127）",
+   "purpose_evidence": "0x365AC 395 条指令；syscall MotionMoveTest×2；写 global[66]/[114]/[126]/[127]；69 个调用点",
+   "purpose_next": "该组 g114/g126 的语义未定，下一步读 0x365AC..0x36680",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x36959",
@@ -42148,7 +42208,10 @@
    "immediates_n": 1,
    "strings": [],
    "sig": "InputGetState",
-   "purpose": null
+   "purpose": "输入 + motion 推进包装：先调 0x3F53E（MotionMoveS2 执行器），再 `InputGetState` 并合并 global[1566]",
+   "purpose_evidence": "0x37916 pushstack 251..254 → 0x3791E call 0x3F53E；0x37923 syscall 34（InputGetState）；0x3792A 读 global[1566]==1 时提前返回；180 个调用点",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x3793D",
@@ -42390,7 +42453,10 @@
     "eyecatch_BG_02"
    ],
    "sig": "ControlPulse|InputGetState|MotionAlpha|MotionAlphaTest|MotionMoveS2|MotionMoveS2Test",
-   "purpose": null
+   "purpose": "章节过场（アイキャッチ）演出：`eyecatch_*` 系列素材 + 输入/脉冲控制",
+   "purpose_evidence": "0x38B22 504 条指令；字符串 eyecatch_BG、eyecatch_title；syscall ControlPulse、InputGetState、Motion*；写 global[91]/[92]；167 个调用点",
+   "purpose_next": "过场分镜与时长未定，下一步读 0x38B22..0x38D00",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x39254",
@@ -42613,7 +42679,10 @@
     ""
    ],
    "sig": "DissolveWait",
-   "purpose": null
+   "purpose": "台词行处理器：4 个实参进入，内部走文本窗口更新链并调 `DissolveWait`（被 0x3A2EE 转发）",
+   "purpose_evidence": "0x3A11F initstack[4,0]；0x3A122 起把 arg1 缺省化；0x3A13E 读 global[242]；0x3A148 call 0x3F33C、0x3A150 call 0x4B189、0x3A155 call 0x41493；syscall DissolveWait 1 次；字符串 '　'、'~　'",
+   "purpose_next": "4 个实参（台词/说话者/窗口/效果？）逐个定名，下一步读 0x3A15A..0x3A2EE",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x3A2EE",
@@ -42882,7 +42951,10 @@
    "immediates_n": 17,
    "strings": [],
    "sig": "AudioState|ControlPulse|InputGetCursX|InputGetCursY|InputGetDown|InputGetState|InputGetUp|InputGetWheel|PrimHit|ThreadNext|TimerGet|TimerSet",
-   "purpose": null
+   "purpose": "**主输入轮询/等待循环**（20 个局部变量）：把一遍输入、计时器、光标、滚轮、脉冲、音频状态、prim 命中全部读一遍，决定是否继续等待；被 0x3B216（51,079 个调用点）调用",
+   "purpose_evidence": "0x3AB0D initstack[0,20]；syscall 统计：InputGetState×3、InputGetDown×2、InputGetUp、InputGetWheel×3、InputGetCursX/Y、TimerSet×13、TimerGet×3、AudioState×3、ControlPulse、PrimHit×2、ThreadNext；0x3AB1F 起读 global[1566] 作提前返回条件",
+   "purpose_next": "global[1566] 的语义与各分支的先后（哪一段是「点击推进」）未定，下一步读 0x3AB2B..0x3AD80",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x3B180",
@@ -43724,7 +43796,10 @@
    "immediates_n": 13,
    "strings": [],
    "sig": "GraphRGB|MotionAlphaStop|MotionMoveStop|MotionMoveZStop|PrimSetAlpha|PrimSetRS|PrimSetZ",
-   "purpose": null
+   "purpose": "显示层复位：`GraphRGB` + `MotionAlphaStop`/`MotionMove*` 停掉图元动画并复位状态（g70/g116/g161）",
+   "purpose_evidence": "0x3DB1F 126 条指令；syscall GraphRGB、MotionAlphaStop、MotionMove*；写 global[70]/[116]/[161]；76 个调用点（含立绘三件套 0x0E4ED/0x0E717）",
+   "purpose_next": "g161 的含义（层号？）未定",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x3DC4A",
@@ -44247,7 +44322,10 @@
    "immediates_n": 2,
    "strings": [],
    "sig": "MotionMoveS2|MotionMoveS2Test",
-   "purpose": null
+   "purpose": "MotionMoveS2 动画执行器：推进 `MotionMoveS2` 并用 `MotionMoveS2Test` 判结束",
+   "purpose_evidence": "0x3F53E 59 条指令；syscall MotionMoveS2、MotionMoveS2Test；被 0x37913 等多处调用；95 个调用点",
+   "purpose_next": "输入实参（目标 x/y/z/时间）语义未定，下一步读 0x3F53E..0x3F5A0",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x3F5BE",
@@ -44399,7 +44477,10 @@
    "immediates_n": 4,
    "strings": [],
    "sig": "V3DMotionTest",
-   "purpose": null
+   "purpose": "3D 位移动画执行器：`V3DMotionTest` 判结束（g88）",
+   "purpose_evidence": "0x3F94E 76 条指令；syscall V3DMotionTest×4；写 global[88]；77 个调用点",
+   "purpose_next": "g88 语义未定",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x3FA19",
@@ -44746,7 +44827,10 @@
    "immediates_n": 5,
    "strings": [],
    "sig": "SoundPlay|SoundStop|SoundType|SoundVol",
-   "purpose": null
+   "purpose": "音频控制包装：`SoundPlay` / `SoundStop` / `SoundType` / `SoundTypeVol`",
+   "purpose_evidence": "0x415AE 37 条指令；syscall SoundPlay、SoundStop、SoundType、SoundTypeVol；119 个调用点",
+   "purpose_next": "通道与音量实参未定",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x415FF",
@@ -45303,7 +45387,10 @@
    "immediates_n": 10,
    "strings": [],
    "sig": "PrimSetAlpha",
-   "purpose": null
+   "purpose": "alpha 动画包装：调 `PrimSetAlpha` 并写 global[116]（立绘可见性状态）",
+   "purpose_evidence": "0x42AE0 81 条指令；syscall PrimSetAlpha；写 global[116]；148 个调用点",
+   "purpose_next": "实参（prim/alpha/时间）顺序未定",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x42B98",
@@ -45537,7 +45624,10 @@
    "immediates_n": 0,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "线程启动 thunk：4 实参 → 0x43E73（ThreadStart/ThreadExit）",
+   "purpose_evidence": "0x43ECF pushstack 251..254 → 0x43ED7 call 0x43E73 → ret；0x43E73 = 30 条指令、ThreadStart/ThreadExit 各 1；131 个调用点",
+   "purpose_next": null,
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x43EDE",
@@ -45615,7 +45705,10 @@
    "immediates_n": 0,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "线程退出/启动 thunk：1 实参 → 0x47385（ThreadExit）",
+   "purpose_evidence": "0x47434 pushstack 254 → 0x47436 call 0x47385 → ret；0x47385 = 71 条指令、ThreadExit 1 次；127 个调用点",
+   "purpose_next": null,
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x4743D",
@@ -45760,7 +45853,10 @@
    "immediates_n": 0,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "薄 thunk：2 个实参原样转发给 0x4AC89（0x4AC89 = 299 条指令，未定）",
+   "purpose_evidence": "0x4AFA1 pushstack 253/254 → 0x4AFA5 call 0x4AC89 → ret；1,374 个调用点",
+   "purpose_next": "0x4AC89 的职责未定，下一步读 0x4AC89..0x4AF9E",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x4AFAC",
@@ -45778,7 +45874,10 @@
    "immediates_n": 0,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "薄 thunk：3 个实参原样转发给 0x4B189（立绘 parts 合成主函数）",
+   "purpose_evidence": "0x4AFAF pushstack 252/253/254 → 0x4AFB5 call 0x4B189 → ret；758 个调用点",
+   "purpose_next": null,
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x4AFC8",
@@ -45845,7 +45944,10 @@
    "immediates_n": 41,
    "strings": [],
    "sig": "GraphLoad|GraphRGB|MotionAlpha|MotionAlphaTest|MotionMoveStop|MotionMoveZ|PartsLoad|PartsMotion|PartsRGB|PrimSetNull",
-   "purpose": null
+   "purpose": "**立绘 parts 合成主函数**：36 组 PartsLoad/GraphLoad/PrimSetNull + 12 组 RGB + 72 条 alpha 动画 + PartsMotion/MotionMoveZ/MotionAlphaTest",
+   "purpose_evidence": "0x4B189 5,289 条指令；syscall 统计 PartsLoad×36、GraphLoad×36、PrimSetNull×36、PartsRGB×12、GraphRGB×12、MotionAlpha×72、MotionMoveZ×24、PartsMotion×12、MotionAlphaTest×20、MotionMoveStop×16、ThreadStart；8 个调用点（含 0x3A11F、0x4AFAC）",
+   "purpose_next": "36 组装载的「槽位/角色」分配未定，下一步读函数头 0x4B189..0x4B400 的循环与 8 个调用点的实参",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x4E35C",
@@ -46136,7 +46238,10 @@
    "immediates_n": 0,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "存档创建入口 thunk：0 参 → 0x70698（内含 `SaveCreate`）",
+   "purpose_evidence": "0x4F8B4 call 0x70698 → ret；0x70698 = 22 条指令、syscall SaveCreate 1 次；210 个调用点",
+   "purpose_next": null,
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x4F8BB",
@@ -48404,7 +48509,10 @@
    "immediates_n": 0,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "Staff Roll 启动 thunk：4 实参 → 0x5F2E7（11 条 ThreadStart，属 0x5F5A0 staff_bg* 组）",
+   "purpose_evidence": "0x5F58C pushstack 251..254 → 0x5F594 call 0x5F2E7 → ret；0x5F2E7 = 237 条指令、ThreadStart×11；389 个调用点",
+   "purpose_next": null,
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x5F59B",
@@ -50877,7 +50985,10 @@
    "immediates_n": 2,
    "strings": [],
    "sig": "(none)",
-   "purpose": null
+   "purpose": "OPTION 选项定义表追加：`initstack[22,0]` 的 22 个实参写进 22 列 `garr[1336..1357]`（每列独立游标）",
+   "purpose_evidence": "与 `docs/option-screen.md` 的既有结论一致；本函数 267 条指令、写 global[1314]/[1315]/[1316]；105 个调用点 = 105 条定义点（`ref/script-option-defs.json`）",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x6DF5C",
@@ -51769,7 +51880,10 @@
     "graph/"
    ],
    "sig": "GraphLoad",
-   "purpose": null
+   "purpose": "图形装载包装：`GraphLoad`，资源前缀 `etc/`、`graph/`",
+   "purpose_evidence": "0x706CB 22 条指令；syscall GraphLoad；字符串 etc/、graph/；78 个调用点",
+   "purpose_next": null,
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x70707",

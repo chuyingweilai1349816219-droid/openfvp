@@ -40,25 +40,25 @@ HCB = os.path.join(GAME, 'iroseka.hcb')
 BG_RE = re.compile(r'^BG\d{3}_\d{3}$')
 ASSET_RE = re.compile(r'^[A-Za-z][A-Za-z0-9_]{2,}$')
 
-# 说话者名族：入口 → (角色 id, JSON 里记录到的名字串)
-SPEAKERS = {
-    0x00004: (1, '真紅'),
-    0x00117: (2, '加奈'),
-    0x00318: (3, '澪'),
-    0x004DE: (4, '鏡'),
-    0x0061E: (5, 'つかさ'),
-    0x007A7: (7, '蓮'),
-    0x008BA: (8, '白'),
-    0x009CD: (9, '鈴'),
-    0x00BCC: (10, 'あゆむ'),
-    0x00D82: (11, '時雨'),
-    0x01374: (99, '悠馬'),
-}
+# 说话者名族：不硬编码，按入口形状自动识别
+#   入口 4 条指令 = pushint8 <id> / popglobal 222 / pushglobal 222 / call 0x01476
+SPEAKER_PREFIX = ('pushint8', 'popglobal', 'pushglobal', 'call')
 COLOR_FN = 0x01476
 CLEAR_FN = 0x0E4ED
 LOAD_FN = 0x3E64F
 SHOW_FN = 0x0E514
 TEMPLATE = 0x01A1E
+
+
+def speaker_name(strings):
+    """从体内字符串里取名：跳过「　 ？？？ 　」，去掉全角空格与问号。"""
+    for s in strings:
+        if '？？？' in s:
+            continue
+        t = s.replace('\u3000', '').replace('？', '').strip()
+        if t:
+            return t
+    return ''
 
 
 def body_shape(ins, pcs, lo, hi):
@@ -170,24 +170,25 @@ def main():
                       'callers': index['0x%05X' % f]['callers']})
     print('background-scene family: %d fn (+%d exception)' % (len(srows), len(sexc)))
 
-    # ---- 3. 说话者名族：global[222] = 常量 + 默认名字串
+    # ---- 3. 说话者名族：入口形状 pushint8 <id> / popglobal 222 / pushglobal 222 / call 0x01476
     krows = []
-    for f, (cid, name) in sorted(SPEAKERS.items()):
-        body = fn_body(f)
-        got = None
-        for i, p in enumerate(body):
-            if ins[p][1] == 'pushint8' and i + 1 < len(body) \
-                    and ins[body[i + 1]][1] == 'popglobal' \
-                    and ins[body[i + 1]][2][0] == 222:
-                got = ins[p][2][0]
-        strs = strings_of(f)
-        if got != cid:
-            print('  note: 0x%05X writes global[222]=%r, expected %d' % (f, got, cid))
-        krows.append({'fn': '0x%05X' % f, 'id': cid, 'name': name,
-                      'strings': strs,
-                      'instr': index['0x%05X' % f]['instr'],
-                      'callers': index['0x%05X' % f]['callers']})
-    print('speaker family: %d fn + colour fn 0x%05X' % (len(krows), COLOR_FN))
+    for f, _ in todo:
+        b = fn_body(f)
+        if len(b) < 6:
+            continue
+        ops = [ins[p][1] for p in b[1:5]]
+        if (ops[0] == 'pushint8' and ops[1] == 'popglobal' and ins[b[2]][2][0] == 222
+                and ops[2] == 'pushglobal' and ins[b[3]][2][0] == 222
+                and ops[3] == 'call' and ins[b[4]][2][0] == COLOR_FN):
+            cid = ins[b[1]][2][0]
+            strs = strings_of(f)
+            krows.append({'fn': '0x%05X' % f, 'id': cid, 'name': speaker_name(strs),
+                          'strings': strs,
+                          'instr': index['0x%05X' % f]['instr'],
+                          'callers': index['0x%05X' % f]['callers']})
+    krows.sort(key=lambda r: r['id'])
+    print('speaker family: %d fn (ids %s) + colour fn 0x%05X'
+          % (len(krows), [r['id'] for r in krows], COLOR_FN))
 
     # ---- 4. 生成用途（confidence=G：形状 + 字符串机检，不猜语义外的内容）
     gen = {}

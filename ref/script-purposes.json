@@ -259,6 +259,186 @@
    "evidence": "0x2354E pushstack 251/252/254 → call 0x234E3；0x23559 pushstack 251 + 两个 false → call 0x23545；0x23562 检查 arg2 不在 (-∞,0] 且 [32,+∞) 之外才继续；0x2357B call 0x2361B；648 个调用点",
    "confidence": "?",
    "next": "0x234E3 / 0x23545 / 0x2361B 各自职责未定，下一步读这三个（均在 0x23000..0x23750）"
+  },
+  "0x3AB0D": {
+   "purpose": "**主输入轮询/等待循环**（20 个局部变量）：把一遍输入、计时器、光标、滚轮、脉冲、音频状态、prim 命中全部读一遍，决定是否继续等待；被 0x3B216（51,079 个调用点）调用",
+   "evidence": "0x3AB0D initstack[0,20]；syscall 统计：InputGetState×3、InputGetDown×2、InputGetUp、InputGetWheel×3、InputGetCursX/Y、TimerSet×13、TimerGet×3、AudioState×3、ControlPulse、PrimHit×2、ThreadNext；0x3AB1F 起读 global[1566] 作提前返回条件",
+   "confidence": "A",
+   "next": "global[1566] 的语义与各分支的先后（哪一段是「点击推进」）未定，下一步读 0x3AB2B..0x3AD80"
+  },
+  "0x3A11F": {
+   "purpose": "台词行处理器：4 个实参进入，内部走文本窗口更新链并调 `DissolveWait`（被 0x3A2EE 转发）",
+   "evidence": "0x3A11F initstack[4,0]；0x3A122 起把 arg1 缺省化；0x3A13E 读 global[242]；0x3A148 call 0x3F33C、0x3A150 call 0x4B189、0x3A155 call 0x41493；syscall DissolveWait 1 次；字符串 '　'、'~　'",
+   "confidence": "G",
+   "next": "4 个实参（台词/说话者/窗口/效果？）逐个定名，下一步读 0x3A15A..0x3A2EE"
+  },
+  "0x4B189": {
+   "purpose": "**立绘 parts 合成主函数**：36 组 PartsLoad/GraphLoad/PrimSetNull + 12 组 RGB + 72 条 alpha 动画 + PartsMotion/MotionMoveZ/MotionAlphaTest",
+   "evidence": "0x4B189 5,289 条指令；syscall 统计 PartsLoad×36、GraphLoad×36、PrimSetNull×36、PartsRGB×12、GraphRGB×12、MotionAlpha×72、MotionMoveZ×24、PartsMotion×12、MotionAlphaTest×20、MotionMoveStop×16、ThreadStart；8 个调用点（含 0x3A11F、0x4AFAC）",
+   "confidence": "G",
+   "next": "36 组装载的「槽位/角色」分配未定，下一步读函数头 0x4B189..0x4B400 的循环与 8 个调用点的实参"
+  },
+  "0x4AF9E": {
+   "purpose": "薄 thunk：2 个实参原样转发给 0x4AC89（0x4AC89 = 299 条指令，未定）",
+   "evidence": "0x4AFA1 pushstack 253/254 → 0x4AFA5 call 0x4AC89 → ret；1,374 个调用点",
+   "confidence": "G",
+   "next": "0x4AC89 的职责未定，下一步读 0x4AC89..0x4AF9E"
+  },
+  "0x4AFAC": {
+   "purpose": "薄 thunk：3 个实参原样转发给 0x4B189（立绘 parts 合成主函数）",
+   "evidence": "0x4AFAF pushstack 252/253/254 → 0x4AFB5 call 0x4B189 → ret；758 个调用点",
+   "confidence": "G",
+   "next": null
+  },
+  "0x4F8B1": {
+   "purpose": "存档创建入口 thunk：0 参 → 0x70698（内含 `SaveCreate`）",
+   "evidence": "0x4F8B4 call 0x70698 → ret；0x70698 = 22 条指令、syscall SaveCreate 1 次；210 个调用点",
+   "confidence": "G",
+   "next": null
+  },
+  "0x5F589": {
+   "purpose": "Staff Roll 启动 thunk：4 实参 → 0x5F2E7（11 条 ThreadStart，属 0x5F5A0 staff_bg* 组）",
+   "evidence": "0x5F58C pushstack 251..254 → 0x5F594 call 0x5F2E7 → ret；0x5F2E7 = 237 条指令、ThreadStart×11；389 个调用点",
+   "confidence": "G",
+   "next": null
+  },
+  "0x43ECC": {
+   "purpose": "线程启动 thunk：4 实参 → 0x43E73（ThreadStart/ThreadExit）",
+   "evidence": "0x43ECF pushstack 251..254 → 0x43ED7 call 0x43E73 → ret；0x43E73 = 30 条指令、ThreadStart/ThreadExit 各 1；131 个调用点",
+   "confidence": "G",
+   "next": null
+  },
+  "0x47431": {
+   "purpose": "线程退出/启动 thunk：1 实参 → 0x47385（ThreadExit）",
+   "evidence": "0x47434 pushstack 254 → 0x47436 call 0x47385 → ret；0x47385 = 71 条指令、ThreadExit 1 次；127 个调用点",
+   "confidence": "G",
+   "next": null
+  },
+  "0x37913": {
+   "purpose": "输入 + motion 推进包装：先调 0x3F53E（MotionMoveS2 执行器），再 `InputGetState` 并合并 global[1566]",
+   "evidence": "0x37916 pushstack 251..254 → 0x3791E call 0x3F53E；0x37923 syscall 34（InputGetState）；0x3792A 读 global[1566]==1 时提前返回；180 个调用点",
+   "confidence": "A",
+   "next": null
+  },
+  "0x235C9": {
+   "purpose": "图元释放三连：`GraphLoad(prim, false)` → `PrimGroupOut(prim)` → `PrimSetNull(prim)`",
+   "evidence": "0x235CC pushstack 254 + pushfalse → 0x235CF syscall 22（GraphLoad）；0x235D2 syscall 75（PrimGroupOut）；0x235D7 syscall 80（PrimSetNull）；291 个调用点",
+   "confidence": "A",
+   "next": null
+  },
+  "0x6DCD9": {
+   "purpose": "OPTION 选项定义表追加：`initstack[22,0]` 的 22 个实参写进 22 列 `garr[1336..1357]`（每列独立游标）",
+   "evidence": "与 `docs/option-screen.md` 的既有结论一致；本函数 267 条指令、写 global[1314]/[1315]/[1316]；105 个调用点 = 105 条定义点（`ref/script-option-defs.json`）",
+   "confidence": "A",
+   "next": null
+  },
+  "0x24124": {
+   "purpose": "prim 数量超限的调试输出：`[ Prim Count ] Over` + 计数 global[1436]",
+   "evidence": "0x24124 138 条指令；syscall Debmess；字符串 '[ Prim Count ] Over'；写 global[1436]；141 个调用点",
+   "confidence": "A",
+   "next": null
+  },
+  "0x3F53E": {
+   "purpose": "MotionMoveS2 动画执行器：推进 `MotionMoveS2` 并用 `MotionMoveS2Test` 判结束",
+   "evidence": "0x3F53E 59 条指令；syscall MotionMoveS2、MotionMoveS2Test；被 0x37913 等多处调用；95 个调用点",
+   "confidence": "G",
+   "next": "输入实参（目标 x/y/z/时间）语义未定，下一步读 0x3F53E..0x3F5A0"
+  },
+  "0x35A37": {
+   "purpose": "位移动画包装：`FloatToInt` 换算后调 `MotionMove`",
+   "evidence": "0x35A37 60 条指令；syscall FloatToInt、MotionMove；162 个调用点",
+   "confidence": "G",
+   "next": "实参换算（浮点→整数）的公式未定"
+  },
+  "0x35D14": {
+   "purpose": "坐标设置包装：`FloatToInt` 换算后调 `PrimSetXY`",
+   "evidence": "0x35D14 31 条指令；syscall FloatToInt、PrimSetXY；150 个调用点",
+   "confidence": "G",
+   "next": "实参顺序（prim/x/y）未定"
+  },
+  "0x35B4C": {
+   "purpose": "雪/粒子系统调用包装：`FloatToInt` + `Snow`",
+   "evidence": "0x35B4C 62 条指令；syscall FloatToInt、Snow；74 个调用点",
+   "confidence": "G",
+   "next": "Snow 的参数（范围/强度）未定"
+  },
+  "0x35B08": {
+   "purpose": "雪/粒子图元包装：`FloatToInt` + `PrimSetSnow`",
+   "evidence": "0x35B08 32 条指令；syscall FloatToInt、PrimSetSnow；74 个调用点",
+   "confidence": "G",
+   "next": null
+  },
+  "0x415AE": {
+   "purpose": "音频控制包装：`SoundPlay` / `SoundStop` / `SoundType` / `SoundTypeVol`",
+   "evidence": "0x415AE 37 条指令；syscall SoundPlay、SoundStop、SoundType、SoundTypeVol；119 个调用点",
+   "confidence": "G",
+   "next": "通道与音量实参未定"
+  },
+  "0x23890": {
+   "purpose": "计时器/输入工具：`TimerSet`/`TimerGet`/`InputGetState` 组合的计时轮询",
+   "evidence": "0x23890 80 条指令；syscall InputGetState、TimerGet、TimerSet；75 个调用点",
+   "confidence": "G",
+   "next": "计时粒度与用途（跳过/自动播放？）未定"
+  },
+  "0x3DB1F": {
+   "purpose": "显示层复位：`GraphRGB` + `MotionAlphaStop`/`MotionMove*` 停掉图元动画并复位状态（g70/g116/g161）",
+   "evidence": "0x3DB1F 126 条指令；syscall GraphRGB、MotionAlphaStop、MotionMove*；写 global[70]/[116]/[161]；76 个调用点（含立绘三件套 0x0E4ED/0x0E717）",
+   "confidence": "G",
+   "next": "g161 的含义（层号？）未定"
+  },
+  "0x42AE0": {
+   "purpose": "alpha 动画包装：调 `PrimSetAlpha` 并写 global[116]（立绘可见性状态）",
+   "evidence": "0x42AE0 81 条指令；syscall PrimSetAlpha；写 global[116]；148 个调用点",
+   "confidence": "G",
+   "next": "实参（prim/alpha/时间）顺序未定"
+  },
+  "0x234A3": {
+   "purpose": "图形装载包装：`GraphLoad` + `PrimSetNull`，资源前缀 `graph/`",
+   "evidence": "0x234A3 28 条指令；syscall GraphLoad、PrimSetNull；字符串 graph/；89 个调用点",
+   "confidence": "G",
+   "next": null
+  },
+  "0x706CB": {
+   "purpose": "图形装载包装：`GraphLoad`，资源前缀 `etc/`、`graph/`",
+   "evidence": "0x706CB 22 条指令；syscall GraphLoad；字符串 etc/、graph/；78 个调用点",
+   "confidence": "G",
+   "next": null
+  },
+  "0x2361E": {
+   "purpose": "图元组加入包装：`PrimGroupIn`",
+   "evidence": "0x2361E 7 条指令；syscall PrimGroupIn；142 个调用点",
+   "confidence": "G",
+   "next": null
+  },
+  "0x235E8": {
+   "purpose": "图元组加入包装（3 实参版）：`PrimGroupIn(父, 子, ?)`",
+   "evidence": "0x235E8 21 条指令；syscall PrimGroupIn；76 个调用点",
+   "confidence": "G",
+   "next": "第 3 个实参语义未定"
+  },
+  "0x15486": {
+   "purpose": "背景/场景装载核心：57 个背景装载器都调它；写 global[860]/[861]",
+   "evidence": "0x15486 315 条指令；被全部 57 个 BG 装载器（如 0x0E9AA）调用；写 global[860]/[861]；70 个调用点",
+   "confidence": "G",
+   "next": "g860/g861（当前背景/上一背景？）与内部 GraphLoad 序列未定，下一步读 0x15486..0x157A1"
+  },
+  "0x38B22": {
+   "purpose": "章节过场（アイキャッチ）演出：`eyecatch_*` 系列素材 + 输入/脉冲控制",
+   "evidence": "0x38B22 504 条指令；字符串 eyecatch_BG、eyecatch_title；syscall ControlPulse、InputGetState、Motion*；写 global[91]/[92]；167 个调用点",
+   "confidence": "G",
+   "next": "过场分镜与时长未定，下一步读 0x38B22..0x38D00"
+  },
+  "0x365AC": {
+   "purpose": "MotionMoveTest 大函数：推动一组位移并判结束（g66/g114/g126/g127）",
+   "evidence": "0x365AC 395 条指令；syscall MotionMoveTest×2；写 global[66]/[114]/[126]/[127]；69 个调用点",
+   "confidence": "G",
+   "next": "该组 g114/g126 的语义未定，下一步读 0x365AC..0x36680"
+  },
+  "0x3F94E": {
+   "purpose": "3D 位移动画执行器：`V3DMotionTest` 判结束（g88）",
+   "evidence": "0x3F94E 76 条指令；syscall V3DMotionTest×4；写 global[88]；77 个调用点",
+   "confidence": "G",
+   "next": "g88 语义未定"
   }
  }
 }

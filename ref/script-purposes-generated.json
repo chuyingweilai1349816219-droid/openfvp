@@ -4796,6 +4796,54 @@
    "confidence": "G",
    "next": null
   },
+  "0x00FFB": {
+   "purpose": "说话者「とおる」名前面板（global[222]=12）：按名字变体选串，默认「　？とおる　」",
+   "evidence": "0x0103F '　 ？？？ 　'、0x0104E '　？とおる　'、0x0107A '　 ？？？ 　'；0x01034 起 pushstack 逐值 eq 选变体；随后 call 0x01476（TextColor 配色）与 0x3A0A0（名前打印）",
+   "confidence": "G",
+   "next": null
+  },
+  "0x00EA0": {
+   "purpose": "说话者「担任教師」名前面板（global[222]=31）：按名字变体选串，默认「　担任教師　」",
+   "evidence": "0x00ED3 '　担任教師　'；0x00EF2 起 pushstack 逐值 eq 选变体；随后 call 0x01476（TextColor 配色）与 0x3A0A0（名前打印）",
+   "confidence": "G",
+   "next": null
+  },
+  "0x00F09": {
+   "purpose": "说话者「女１」名前面板（global[222]=32）：按名字变体选串，默认「　　 女１ 　」",
+   "evidence": "0x00F24 '　 ？？？ 　'、0x00F33 '　　 女１ 　'、0x00F4C '　 女の子 　'；0x00F19 起 pushstack 逐值 eq 选变体；随后 call 0x01476（TextColor 配色）与 0x3A0A0（名前打印）",
+   "confidence": "G",
+   "next": null
+  },
+  "0x00F82": {
+   "purpose": "说话者「祖母」名前面板（global[222]=33）：按名字变体选串，默认「　　祖母　　」",
+   "evidence": "0x00F9D '　 ？？？ 　'、0x00FAC '　　祖母　　'、0x00FC5 '　　祖母　　'；0x00F92 起 pushstack 逐值 eq 选变体；随后 call 0x01476（TextColor 配色）与 0x3A0A0（名前打印）",
+   "confidence": "G",
+   "next": null
+  },
+  "0x01149": {
+   "purpose": "说话者「お母さん」名前面板（global[222]=38）：按名字变体选串，默认「　お母さん　」",
+   "evidence": "0x01164 '　 ？？？ 　'、0x01173 '　お母さん　'、0x0118C '　お母さん　'；0x01159 起 pushstack 逐值 eq 选变体；随后 call 0x01476（TextColor 配色）与 0x3A0A0（名前打印）",
+   "confidence": "G",
+   "next": null
+  },
+  "0x011C2": {
+   "purpose": "说话者「藍」名前面板（global[222]=39）：按名字变体选串，默认「　　？藍　　」",
+   "evidence": "0x011DD '　 ？？？ 　'、0x011EC '　　？藍　　'、0x01205 '　　 藍 　　'；0x011D2 起 pushstack 逐值 eq 选变体；随后 call 0x01476（TextColor 配色）与 0x3A0A0（名前打印）",
+   "confidence": "G",
+   "next": null
+  },
+  "0x0123B": {
+   "purpose": "说话者「かみさま」名前面板（global[222]=40）：按名字变体选串，默认「 ？かみさま 」",
+   "evidence": "0x01279 '　 ？？？ 　'、0x01288 ' ？かみさま '、0x012AB '　かみさま　'；0x0126E 起 pushstack 逐值 eq 选变体；随后 call 0x01476（TextColor 配色）与 0x3A0A0（名前打印）",
+   "confidence": "G",
+   "next": null
+  },
+  "0x012FB": {
+   "purpose": "说话者「蓮也」名前面板（global[222]=49）：按名字变体选串，默认「　 ？蓮也 　」",
+   "evidence": "0x01316 '　 ？？？ 　'、0x01325 '　 ？蓮也 　'、0x0133E '　　蓮也　　'；0x0130B 起 pushstack 逐值 eq 选变体；随后 call 0x01476（TextColor 配色）与 0x3A0A0（名前打印）",
+   "confidence": "G",
+   "next": null
+  },
   "0x01374": {
    "purpose": "说话者「悠馬」名前面板（global[222]=99）：按名字变体选串，默认「　 ？悠馬 　」",
    "evidence": "0x01394 '　 ？？？ 　'、0x013A3 '　 ？悠馬 　'、0x013CE '　　悠馬　　'；0x01389 起 pushstack 逐值 eq 选变体；随后 call 0x01476（TextColor 配色）与 0x3A0A0（名前打印）",

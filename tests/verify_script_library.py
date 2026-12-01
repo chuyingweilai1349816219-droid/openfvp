@@ -33,7 +33,10 @@ COLOUR_FN = 0x01476
 SPEAKERS = {0x00004: (1, '真紅'), 0x00117: (2, '加奈'), 0x00318: (3, '澪'),
             0x004DE: (4, '鏡'), 0x0061E: (5, 'つかさ'), 0x007A7: (7, '蓮'),
             0x008BA: (8, '白'), 0x009CD: (9, '鈴'), 0x00BCC: (10, 'あゆむ'),
-            0x00D82: (11, '時雨'), 0x01374: (99, '悠馬')}
+            0x00D82: (11, '時雨'), 0x00FFB: (12, 'とおる'), 0x00EA0: (31, '担任教師'),
+            0x00F09: (32, '女１'), 0x00F82: (33, '祖母'), 0x01149: (38, 'お母さん'),
+            0x011C2: (39, '藍'), 0x0123B: (40, 'かみさま'), 0x012FB: (49, '蓮也'),
+            0x01374: (99, '悠馬')}
 
 _INS = None
 
@@ -85,10 +88,10 @@ def check_frozen():
         fails.append('wrappers: expected 732, got %s' % w['count'])
     if s['count'] != 57 or len(s['functions']) != 57:
         fails.append('scenes: expected 57 (+1 exception), got %s' % s['count'])
-    if k['count'] != 11 or len(k['functions']) != 11:
-        fails.append('speakers: expected 11, got %s' % k['count'])
-    if len(g['purposes']) != 801:
-        fails.append('generated purposes: expected 801, got %d' % len(g['purposes']))
+    if k['count'] != 19 or len(k['functions']) != 19:
+        fails.append('speakers: expected 19, got %s' % k['count'])
+    if len(g['purposes']) != 809:
+        fails.append('generated purposes: expected 809, got %d' % len(g['purposes']))
     ids = sorted(r['id'] for r in k['functions'])
     if ids != sorted(v[0] for v in SPEAKERS.values()):
         fails.append('speaker ids %r != %r' % (ids, sorted(v[0] for v in SPEAKERS.values())))
@@ -192,7 +195,7 @@ def main():
             print('  -', f)
         return 1
     print('OK: 732 asset wrappers (one shape, own flag global) + 57 background scenes '
-          '(all write global[62], 1 documented exception) + 11 speakers + '
+          '(all write global[62], 1 documented exception) + 19 speakers + '
           'colour fn with 29 TextColor branches')
     return 0
 
