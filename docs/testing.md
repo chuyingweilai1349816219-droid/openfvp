@@ -524,3 +524,18 @@ headless 之所以 900k 步 0 行文本，是 `0x5834A` 的 `MotionAlphaTest(44)
 > 日志与 `fvm --savebin` 同格式）。实测 iroseka：`save.bin: 1471 records,
 > 145 int applied, 846 unknown(type1), 480 unset, 0 flags bit(s) set`。
 > 用途：验证"原版首次启动会读存档"这类环境差异。
+
+---
+
+## 11. 静态门禁（2026-12-01 新增）
+
+> 以下内容由 DeepSeek 生成,不一定代表作者个人意愿
+
+这两道**只读源码**（不跑游戏、不动像素），因此放进 --fast，各 120 s 上限。
+
+| 门禁 | 检查什么 | 为什么要它 |
+|---|---|---|
+| `verify_esc_menu_actions.py` | 5 个 `pick == N` 分支都在；每个分支附近有真实动作（SAVE→`write_save_preview`、LOAD→`save_list_active`、OPTION→`menu_option_panel`、TITLE→`title_active`、QUIT→`win.quit`）；5 个标签没改；日志仍标 `shell-side substitute` | 2026-12-01 实测「原版正文点 `fc_system` 打不开菜单」（`0x3BBC2` 不可达、`global[121]` 永不写 8，见 [ingame-menu.md](ingame-menu.md) 附五），外壳 ESC 菜单是正文里唯一可行入口；退化成纯日志就等于没有交互 |
+| `verify_parts_compose.py` | `parts_apply()` 存在；overlay 的 x/y 取自 `p->tex->img.x/.y`（位图头）；`slot_drop_compo` + `compo_version++`；`gfx_parts_load/assign/select/release` 四个入口都在 | 表情部件必须按位图头坐标贴进 body 纹理（[render-model.md](render-model.md) §1.4），否则表情不贴脸 |
+
+套件步数因此从 **143 → 145**；`tests/run_all.py --list` 里可以直接看到两条 `ready`。
