@@ -4,6 +4,64 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-01（二百三十五续）：`--load-restart` 目前是死开关 —— 没有触发路径
+
+本想给 `--load-restart` 写运行时门禁，结果先发现它**根本不会被执行**。
+
+### 1. 实测（A 类：日志原文）
+
+```
+[0.027] save: ...\save\save.bin -> 145/1471 globals applied
+        (145 int, 846 unknown type1, 480 unset), 0 flags bit(s) set, thumb 200x113
+[0.099] opening: 6/6 layers loaded
+save/load      request slot=-1 (load 0 call(s), save 0 call(s)); shell did 0 write(s), refused 0 load(s)
+```
+
+命令：`bin\fvp.exe --game <dir> --script iroseka.hcb --load-slot 481 --load-restart --opening --run-seconds 8 --scale 1`
+
+⇒ `load 0 call(s)`：**脚本一次都没发 `Load(40)` 请求**。
+
+### 2. 为什么
+
+触发点只有一处（`src/platform/win32/main_win32.c:5398-5411`）：
+
+```c
+int lreq = fvp_vm_take_load_request(&vm);
+if (lreq >= 0) {
+    if (opts.load_restart) shell_load_restart(...);
+    else fvp_logf("load: slot %d requested; snapshot restore is not implemented yet ...");
+}
+```
+
+即 `--load-restart` 只有在**脚本调 `Load(40)`** 时才生效。而我们的菜单 LOAD 走的是
+`save_list_active`（外壳自己的存档列表），**不会让脚本发 Load 请求**；`--load-slot`
+只是预置槽号，不触发请求。
+
+⇒ 这个开关目前**没有任何命令行/交互路径能让它执行**，`load: globals applied` 那条
+日志也从未出现过。
+
+### 3. 顺带记录：type 1 未映射
+
+启动时读 `save.bin` 的统计是 `145/1471 globals applied (145 int, 846 unknown type1,
+480 unset)` —— **type 1 有 846 条没被恢复**。这是已知缺口（`docs/save-snapshot.md`
+里有记录），但以前没有在门禁里显式化，容易误以为「读档已支持」。
+
+### 4. 下一轮
+
+两个方向，选一个：
+
+1. **接线**：让菜单 LOAD 选中某个槽后真的向 VM 注入一个 Load 请求（把 `save_list_active`
+   的选择结果转成 `fvp_vm_request_load(vm, slot)`），这样 `--load-restart` 才有执行路径，
+   也才谈得上「读档续玩」；
+2. **显式化缺口**：把「`--load-restart` 无触发路径」「type 1 未映射」写进 `docs/status.md`
+   §1.5 的降级清单，避免文档给人「已支持」的错觉。
+
+我倾向 1（它是让 `--load-restart` 从死代码变成可验证行为的唯一办法），但需要先确认
+`fvp_vm_request_load` 是否存在、以及注入点应该在菜单选择之后还是之前。下一轮先做这个
+只读确认。
+
+门禁：`make check` 全绿；`verify_gfx` 289 px / PSNR 49.95 / SSIM 0.99971（未动）。
+
 ## [未发布] — 2026-12-01（二百三十四续）：菜单门禁把 LOAD 也纳入运行时验证
 
 ### 1. LOAD 的实测（A 类：日志原文）
