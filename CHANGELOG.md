@@ -4,6 +4,52 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-01（二百五十二续）：主音量链路已验证完整（且已有门禁覆盖，不重复造）
+
+要求 B.3（设置项）的第一步：先确认「主音量」到底通不通。
+
+### 1. A 类实测：`--menu-adjust` 真的改值
+
+```
+[6.156] menu: master volume -> 90% (was 100%, bridge=live)
+[6.156] menu: master volume -> 80% (was 90%, bridge=live)
+[6.156] menu: master volume -> 70% (was 80%, bridge=live)
+```
+
+命令：`--menu-at 6000 --menu-pick 2 --menu-adjust -3`（OPTION 面板里连调 3 步 ×−10）。
+
+⇒ 链路 **`--menu-adjust` → `fvp_snd_bridge_set_master` → 值真变** 完整可验证。
+（正数 +10 那次测出来是 `100% -> 100%`，因为 `--no-audio` 起始就是满值，不是 bug。）
+
+### 2. 已有门禁覆盖，本轮不新增
+
+grep 发现 `tests/verify_menu_actions.py:130` **已经在用** `--menu-adjust` 验 OPTION 段。
+按本轮目标里「新增前先查、避免重复」的约定，**没有新造门禁** —— 这条已经被覆盖。
+
+### 3. 接口现状（决定了下一步能做什么）
+
+`src/vm.h:824-826` 只暴露两个函数：
+
+```c
+int fvp_snd_bridge_set_master(FvpSndBridge *b, int vol);
+int fvp_snd_bridge_master(const FvpSndBridge *b);
+```
+
+⇒ **BGM / SE / VOICE 没有独立接口**，所以「分别调三个音量」不是接一下就行，
+需要先在 `src/snd.c` 里把三个通道的增益暴露出来（骨架已有：BGM/BGM_ALT/VOICE/SE
+四声道模型），再谈界面。
+
+### 4. 下一轮
+
+1. 给 `FvpSndBridge` 加 `bgm/se/voice` 三个 setter/getter（照 master 的写法，落在已有的
+   通道增益上）；
+2. 让 OPTION 面板显示这四项，并支持 `--menu-adjust` 逐项调整；
+3. 门禁：改值 → 读回 → 断言（自动，不需要用户手测）。
+
+这一步做完，「设置项」这条就算真正落地，而不是只有主音量。
+
+门禁：`make check` 全绿；`verify_gfx` 289 px / PSNR 49.95 / SSIM 0.99971（未动）。
+
 ## [未发布] — 2026-12-01（二百五十一续）：11 个 fc_* 按钮接上动作 —— 4 项真动作、7 项标未验证
 
 ### 1. 行为表
