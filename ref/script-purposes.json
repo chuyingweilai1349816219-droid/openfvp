@@ -1521,10 +1521,10 @@
    "next": "线程体内部逻辑未逐条读"
   },
   "0x00308": {
-   "purpose": "线程入口：最小线程（7 条指令）——**含 8 处全局访问**（不是空线程），本轮仍未定位它的启动点",
-   "evidence": "被 `0x2363E` 在 0x23679 作为线程入口压栈（initstack 入口，无任何 call 指向）；7 条指令；第 182 轮扫描 0x00308..0x00350：pushglobal/popglobal 命中 8 次、syscall 0 次；启动点未找到（`pushint16 776` 是数值巧合）",
-   "confidence": "G",
-   "next": "启动点未定位：换查法——(a) 搜 `syscall 136 ThreadStart` 的第 2 实参是否来自全局（而非字面量），(b) 查 exe 侧是否把 0x00308 当回调地址。下一步读 0x00308..0x00350 全文"
+   "purpose": "**3 参普通函数**（`initstack[3,0]`，第 183 轮订正：**不是线程入口**）——7 条指令里 8 处全局访问、0 个 syscall；全脚本 39 个 `ThreadStart` 站的地址实参**全是字面量**，没有一个指向 `0x00308`。它之所以被登记成 thread，是因为 `0x23679` 的 `pushint16 776` 被当成「压入地址 0x00308」（776 = 0x308 数值巧合）。",
+   "evidence": "`0x00308: initstack[3,0]`（真入口，3 参）；窗口 `0x00308..0x00350` 内 pushglobal/popglobal 8 次、syscall 0 次；全脚本 `syscall 136 ThreadStart` 共 39 处，**地址实参 39/39 都是字面量**，无一处 = 0x00308；`0x23679 pushint16 776` 只是数值",
+   "confidence": "A",
+   "next": "需要重冻结 `ref/script-callgraph.json`：`never_but_pushed` 应为 **21**、`never_only` 应为 **1,187**（0x00308 从 thread 移入零调用集）；**冻结基线改动需用户授权**，本行只记录证据，未改 JSON"
   },
   "0x1504B": {
    "purpose": "素材包装（素材包装）：`BGS001`（27 条指令）",
