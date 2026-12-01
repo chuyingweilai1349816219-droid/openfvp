@@ -4,6 +4,31 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-02（三百续）：订正实参编号（差一）+ 补全 `0x3E64F` 映射 + 立绘链收束
+
+第 156 轮。
+
+### 1. 订正（重要）
+
+`out/probe-sysargs.py` 一直用 `arg = 256 - slot` 推形参号，**正确是 `arg = 255 - slot`**（10 参时 arg1 = 254）。
+因此第 155 轮把 `0x3E64F` 的 `PrimSetZ` 实参写成 arg5、`PrimSetRS` 写成 arg4，**均差一**。已修工具、订正 purpose/docs。
+
+### 2. `0x3E64F` 正确映射（10 参）
+
+| 形参 | 用途 | 证据 |
+|---|---|---|
+| arg4 | `PrimSetZ(191, arg4)` | `0x3E9DF slot 251` → `0x3E9E1` |
+| arg3 | `PrimSetRS(191, arg3, 1000)` | `0x3E9E7 slot 252` + 1000 → `0x3E9EC` |
+| arg2 | `global[76] = arg2` | `0x3E6EA slot 253` → `popglobal 76` |
+| arg5 | 时长（与 2000 比较） | `0x3E829` |
+| arg6 | 浮点值（经 `0x3639B` FloatToInt） | `0x3E7D7` |
+| arg8 | 槽位：false / 0 / 1 / 2 四路 | `0x3E665` switch |
+| arg9 | id（-1 特殊） | `0x3E6B9`/`0x3E6EF` |
+| arg1 / arg10 | 参与位置相加 | `0x3E8B4`/`0x3E8D6` |
+
+坐标链仍经 `0x35AB7`（x×1.0、y×0.375）。剩 arg7 未定（`next`：`0x3E680..0x3E6D0`、`0x3E8A0..0x3E900`）。
+覆盖 2,249/2,249（A 100 / G 2,149 / ? 0）；`check-docs` PASS。
+
 ## [未发布] — 2026-12-02（二百九十九续）：`0x3E64F` 的实参部分定名——prim 190/191、arg5→Z、arg4→RS
 
 第 155 轮（深度缺口第三刀）。

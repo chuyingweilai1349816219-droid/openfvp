@@ -323,13 +323,14 @@ ret
 | 项 | 结论 | 证据 |
 |---|---|---|
 | 目标图元 | **prim 190 / 191** | `0x3E886`/`0x3E893` 的 `GraphLoad`+`PrimSetNull` |
-| arg5 | → `PrimSetZ(191, arg5)` | `0x3E9DF pushstack 251 = arg5` → `0x3E9E1 syscall PrimSetZ` |
-| arg4 | → `PrimSetRS(191, arg4, 1000)` | `0x3E9E7 pushstack 252 = arg4` + 1000 → `0x3E9EC PrimSetRS` |
+| **arg4** | → `PrimSetZ(191, arg4)` | `0x3E9DF slot 251 = arg4` → `0x3E9E1 syscall PrimSetZ` |
+| **arg3** | → `PrimSetRS(191, arg3, 1000)` | `0x3E9E7 slot 252 = arg3` + 1000 → `0x3E9EC PrimSetRS` |
 | 坐标 | 经 `0x35AB7`（x×1.0 / y×0.375） | `0x3E9D7 call 0x35AB7` |
-| arg3 | 选表页（`global[161]=2`） | `0x3E66E` |
+| arg2 | → `global[76]` | `0x3E6EA slot 253 = arg2` → `popglobal 76` |
+| arg5 / arg6 / arg8 / arg9 | 时长（与 2000 比较）/ 浮点值（`0x3639B` FloatToInt）/ 槽位（四路 switch）/ id（-1 特殊） | `0x3E829`/`0x3E7D7`/`0x3E665`/`0x3E6B9` |
 
 ⇒ `0x3E64F` = **立绘差分装载器**（732 个差分包装器与 674 条立绘语句共用）。
-arg1/arg2/arg6..arg10 仍未定，`next` 指向 `0x3E670..0x3E880` 与 `0x3E9F0..0x3EA96`。
+arg7 与 arg1 的确切角色仍未定，`next` 指向 `0x3E680..0x3E6D0` 与 `0x3E8A0..0x3E900`。另：本轮**订正**了实参编号——此前用 `256-slot` 算 argN，正确是 `255-slot`（10 参时 arg1=254）。
 
 ## 5. 生成包装器四族（第 144 轮，735 个）
 
