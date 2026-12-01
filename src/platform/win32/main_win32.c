@@ -2671,6 +2671,31 @@ static void dump_text_prims(Gfx *g, double now)
     }
 }
 
+/* 画布是否"几乎全黑"（64 点采样）。--skip-to-story 用来判断"正文到底上屏了没有"：
+ * 脚本开场是黑底 logo 动画，ntext 计数会先涨（第 8/9 层也计行数），所以只看
+ * ntext 会提前撤白场、露出黑屏。 */
+static int canvas_is_dark(const uint32_t *c, int w, int h)
+{
+    int i;
+
+    if (c == NULL || w <= 0 || h <= 0) {
+        return 0;
+    }
+    for (i = 0; i < 64; ++i) {
+        int x = (w / 8) * (i % 8) + w / 16;
+        int y = (h / 8) * (i / 8) + h / 16;
+        uint32_t p = c[y * w + x];
+        int r = (int)(p & 0xFFu);
+        int g = (int)((p >> 8) & 0xFFu);
+        int b = (int)((p >> 16) & 0xFFu);
+
+        if (r + g + b > 48) {
+            return 0;
+        }
+    }
+    return 1;
+}
+
 /* FVP_DEBUG_DRAW=1：每 500 ms 把这一帧的绘制列表（图元号/素材名/目标矩形/
  * alpha）写进日志。用于定位"某张素材画到了不该出现的位置"这类问题 ——
  * 直接看是哪个 slot 落在 (0,0) 或哪个矩形尺寸不对，不用猜。 */
@@ -5486,12 +5511,14 @@ int WINAPI WinMain(HINSTANCE inst, HINSTANCE prev, LPSTR cmdline, int show)
          * —— 厂商 logo（logo_favo/logo_favo_view）+ 标题背景（title_bg1_A/B/C/D）。
          * 外壳的 --opening 已经播过一遍，玩家看到的就是"点 New Game 后又冒出
          * 一样的 logo 和标题菜单"。这段时间用白场盖住；原版这里放的是 OP 电影，
-         * 本引擎没有 WMV 解码，白场是诚实的替代。判定用 vm.ntext < 2：脚本开场
-         * 会先给第 9 层（章节标题，已不绘制）一行，正文是第 0 层，所以 ntext
-         * 到 2 才算正文真的上屏。窗口 4 s 是保险丝，防止脚本卡住一直白屏。 */
+         * 本引擎没有 WMV 解码，白场是诚实的替代。判定：`vm.ntext < 2`（正文是第 0 层，
+ * 脚本开场先给第 8/9 层写行，ntext 会先涨）**或画面仍然几乎全黑** ——
+ * 后者用来盖住开场的黑底段（实测 5~6 s 会露出 2 秒黑屏）。窗口 6 s 是保险丝，
+ * 防止脚本卡住一直白屏。 */
         if (opts.skip_to_story > 0 && vm.steps > 0 && !title_active &&
-            !opening_active && canvas != NULL && vm.ntext < 2 &&
-            (now - skip_to_story_t0) * 1000.0 < 4000.0) {
+            !opening_active && canvas != NULL &&
+            (now - skip_to_story_t0) * 1000.0 < 6000.0 &&
+            (vm.ntext < 2 || canvas_is_dark(canvas, cw, ch))) {
             gfx_fill_canvas(gfx, 255, 255, 255, 255);
         }
         /* --shot-every：按固定间隔抓一串（demo/GIF 用） */
