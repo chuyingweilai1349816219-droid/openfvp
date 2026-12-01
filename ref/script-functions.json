@@ -40014,9 +40014,9 @@
     "voice/"
    ],
    "sig": "AudioLoad|AudioPlay|AudioStop|AudioType|AudioVol|ColorSet|CursorChange|GraphRGB|IntToText|PrimSetAlpha|PrimSetDraw|SoundLoad|SoundMasterVol|SoundPlay|SoundStop|SoundType|SoundTypeVol|TextColor|WindowMode",
-   "purpose": "**OPTION 选项应用函数** `0x25E93(键, 值)`：按 62 个键分支把值落到全局/引擎（键 33→g1408 等）。**前 12 键的分派表已全部抄出**：1→g3014(+`syscall 147` 两次)、**2→g1551**（动画/等待跳过）、3→g1552、4→g1574(+`call 0x26965`)、5→g1581、6→g1575、7→g1577、8→g1564、9→g1567、10→g1549(+`call 0x415AE`)、11→g1550/g1585(+`call 0x415AE`)、12→g1586(+`call 0x415AE`)、102→g1422。",
-   "purpose_evidence": "`pushstack 253` 逐值 eq：0x25EC3 键1→`popglobal 3014` + syscall 147×2；0x25F29 键2→g1551；0x25F3D 键3→g1552；0x25F45 键4→g1574 + `call 0x26965`；0x25F5E 键5→g1581；0x25F72 键6→g1575；0x25F86 键7→g1577；0x25F9A 键8→g1564；0x25FAE 键9→g1567；0x25FC2 键10→`call 0x415AE` + g1549；0x25FF8 键11→g1550/g1585；0x26034 键12→g1586；0x25EA5 键102→g1422",
-   "purpose_next": "键 100/101 的落点未逐个抄（0x25EA5 之后的多分支）：下一步读 0x25EA8..0x25EC3",
+   "purpose": "**OPTION 选项应用函数** `0x25E93(键, 值)`：按 62 个键分支把值落到全局/引擎（键 33→g1408 等）。**前 12 键的分派表已全部抄出**：1→g3014(+`syscall 147` 两次)、**2→g1551**（动画/等待跳过）、3→g1552、4→g1574(+`call 0x26965`)、5→g1581、6→g1575、7→g1577、8→g1564、9→g1567、10→g1549(+`call 0x415AE`)、11→g1550/g1585(+`call 0x415AE`)、12→g1586(+`call 0x415AE`)、**100/101/102 三键同支**：`g1422 = 值`、`g1410 = true`、`g1411 = 1`（`0x25EB0/0x25EB5/0x25EB9`）。",
+   "purpose_evidence": "`pushstack 253` 逐值 eq：0x25EC3 键1→`popglobal 3014` + syscall 147×2；0x25F29 键2→g1551；0x25F3D 键3→g1552；0x25F45 键4→g1574 + `call 0x26965`；0x25F5E 键5→g1581；0x25F72 键6→g1575；0x25F86 键7→g1577；0x25F9A 键8→g1564；0x25FAE 键9→g1567；0x25FC2 键10→`call 0x415AE` + g1549；0x25FF8 键11→g1550/g1585；0x26034 键12→g1586；0x25EA5 键102→g1422；0x25EA5..0x25EB9：`arg2 == 102` 与前两个比较 logor 后同支 → `popglobal 1422`、`pushtrue → popglobal 1410`、`pushint8 1 → popglobal 1411`",
+   "purpose_next": null,
    "purpose_confidence": "A"
   },
   {
@@ -42862,7 +42862,7 @@
    ],
    "sig": "ControlPulse|InputGetState|MotionAlpha|MotionAlphaTest|MotionMoveS2|MotionMoveS2Test",
    "purpose": "章节过场（アイキャッチ）演出：`eyecatch_*` 系列素材 + 输入/脉冲控制；另置 **`g91 = true`、`g92 = true`**（两次写点 0x38B66/0x38B67、0x3923D/0x3923E）＝「章节过场（アイキャッチ）已开始」闩锁",
-   "purpose_evidence": "0x38B22 504 条指令；字符串 eyecatch_BG、eyecatch_title；syscall ControlPulse、InputGetState、Motion*；写 global[91]/[92]；167 个调用点；g91 写点 0x38B67/0x3923E（本函数）与 0x392A6/0x39D1C（0x39254）",
+   "purpose_evidence": "0x38B22 504 条指令；字符串 eyecatch_BG、eyecatch_title；syscall ControlPulse、InputGetState、Motion*；写 global[91]/[92]；167 个调用点；g91 写点 0x38B67/0x3923E（本函数）与 0x392A6/0x39D1C（0x39254）；`g92 = true` 与 `g91` 同时置：`g92` 的唯一读者 0x5B1B2 用它抑制输入处理（`0x5B1AD (local0 & 11) != 0 && g92 != true` 才执行 g158/syscall 27/call 0x3CE35）",
    "purpose_next": "过场分镜与时长未定，下一步读 0x38B22..0x38D00",
    "purpose_confidence": "G"
   },
@@ -42914,7 +42914,7 @@
    ],
    "sig": "ControlPulse|InputGetState|MotionAlpha|MotionAlphaTest|MotionMoveS2|MotionMoveS2Test|PrimSetAlpha",
    "purpose": "章节过场标题变体（eyecatch_title）：`eyecatch_title_BG_01`/`eyecatch_title_01` 等素材 + 输入/脉冲控制；另置 **`g91 = true`、`g92 = true`**（写点 0x392A5/0x392A6、0x39D1B/0x39D1C）＝同一「章节过场」闩锁的另一半",
-   "purpose_evidence": "0x39254 585 条指令；字符串 eyecatch_title_BG_01、eyecatch_title_01…；syscall ControlPulse、InputGetState、Motion*；写 g91/g92；33 调用点；g91 写点 0x38B67/0x3923E（本函数）与 0x392A6/0x39D1C（0x39254）",
+   "purpose_evidence": "0x39254 585 条指令；字符串 eyecatch_title_BG_01、eyecatch_title_01…；syscall ControlPulse、InputGetState、Motion*；写 g91/g92；33 调用点；g91 写点 0x38B67/0x3923E（本函数）与 0x392A6/0x39D1C（0x39254）；`g92 = true` 与 `g91` 同时置：`g92` 的唯一读者 0x5B1B2 用它抑制输入处理（`0x5B1AD (local0 & 11) != 0 && g92 != true` 才执行 g158/syscall 27/call 0x3CE35）",
    "purpose_next": "与 0x38B22（另一过场）的分工未定，下一步读 0x39254..0x39300",
    "purpose_confidence": "G"
   },
