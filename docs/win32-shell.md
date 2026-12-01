@@ -278,6 +278,18 @@ defaults)`，不阻塞启动；文件损坏时打 `save: ... is not a valid save
    "图头偏移 + prim.x/y + 父链累加"算出来的。`tests/verify_quick_menu_hit.py`
    用它钉住右下角 `fc_*` 快捷命令条的命中链路（11 个 40×40 按钮，上排 y=1010、
    下排 y=1035，x 1560..1810，图头坐标见 `docs/render-model.md` §8 的更正）。
+
+   **图元字段/坐标类诊断（2026-12-01 新增，四个开关，默认都不设 → 行为不变）**：
+
+   | 环境变量 | 打印什么 | 用来回答 |
+   |---|---|---|
+   | `FVP_DEBUG_DRAW=1` | 每 500 ms 一份绘制列表：`draw[i] prim=… graph=… name='…' xy=… wh=… alpha=… mode=… primxy=… imgxy=… parent=… abspos=… scale=… primwh=… flags=0x… op=… draw=…` | 「某张素材被画到了错误的位置/尺寸」——直接看 prim 号、graph 槽、目标矩形与图元字段，不用猜 |
+   | `FVP_DBG_XY=1` | 每条坐标/变换类命令（cid 85/90/81/82/48/54）的 `id / pc / 参数 / frames`（VM 调用链） | 「这个图元的坐标是谁写的、从哪一层调用来的」——2026-12-01 就是靠它把立绘的设置链追到第四层 |
+   | `FVP_DBG_PRIM_SET=<id>` | 该图元每次 `gfx_set_prim` 的 `field / v / pc` | 「这一帧是脚本的哪个 pc 改了 x/y/scale/OP」——比 `FVP_DBG_XY` 更靠近渲染层 |
+   | `FVP_NEAREST=1` | 标题背景仿射层改用**最近邻**采样（默认双线性） | 诊断纹理过滤影响：实测标题 6.84 → 6.89（最近邻更差），所以默认仍双线性 |
+
+   前两个配合使用最有效：`FVP_DEBUG_DRAW` 看到异常矩形，`FVP_DBG_XY` 追到设置它的脚本 pc。
+
    排查**点击之后脚本走到哪**时用 `--pctrace FILE`（每条执行过的字节码 pc 一行），
    再用 `scripts/pctrace-report.py` 按 4 KB 页聚合、按调用次数列出函数入口：
 
