@@ -44567,9 +44567,9 @@
     "graph_vis/"
    ],
    "sig": "GraphLoad|PrimSetNull|PrimSetRS|PrimSetZ",
-   "purpose": "**立绘差分装载器**（10 参）：对 prim **190 / 191** 做 `GraphLoad`/`PrimSetNull`；**arg4 → `PrimSetZ(191,arg4)`**、**arg3 → `PrimSetRS(191,arg3,1000)`**；**arg2 → `global[76]`**；**arg5** 与 2000 比较（时长）、**arg6** 是浮点值（经 `0x3639B` FloatToInt）、**arg8** 是槽位（false/0/1/2 四路 switch）、**arg9** 是 id（-1 特殊）、**arg1/arg10** 参与位置相加；坐标经 `0x35AB7`（x×1.0 / y×0.375）",
-   "purpose_evidence": "initstack[10,0]；0x3E886/0x3E893 GraphLoad+PrimSetNull prim 190/191；0x3E9DF slot251=arg4 → 0x3E9E1 PrimSetZ；0x3E9E7 slot252=arg3 + 1000 → 0x3E9EC PrimSetRS；0x3E6EA（slot253=arg2）→ popglobal 76；0x3E665（slot247=arg8）四路 switch；0x3E6B9（slot246=arg9）与 -1 比较；0x3E829（slot251? 实为 arg5）与 2000 比较；0x3E7D7（slot249=arg6）→ call 0x3639B；0x3E8B4/0x3E8D6（slot245=arg10）与本地相加 → 位置",
-   "purpose_next": "arg7（slot248）与 arg1 的确切角色未定，下一步读 0x3E680..0x3E6D0 与 0x3E8A0..0x3E900",
+   "purpose": "**立绘差分装载器**（10 参）：对 prim **190 / 191** 做 `GraphLoad`/`PrimSetNull`；**arg4 → `PrimSetZ(191,arg4)`**、**arg3 → `PrimSetRS(191,arg3,1000)`**；**arg2 → `global[76]`**；**arg5** 与 2000 比较（时长）、**arg6** 是浮点值（经 `0x3639B` FloatToInt）、**arg7** 是装载开关（false/0 时不装载）、**arg8** 是槽位（false/0/1/2 四路 switch）、**arg9** 是 id（-1 特殊）、**arg1/arg10** 参与位置相加；坐标经 `0x35AB7`（x×1.0 / y×0.375）",
+   "purpose_evidence": "initstack[10,0]；0x3E886/0x3E893 GraphLoad+PrimSetNull prim 190/191；0x3E9DF slot251=arg4 → 0x3E9E1 PrimSetZ；0x3E9E7 slot252=arg3 + 1000 → 0x3E9EC PrimSetRS；0x3E6EA（slot253=arg2）→ popglobal 76；0x3E665（slot247=arg8）四路 switch；0x3E6B9（slot246=arg9）与 -1 比较；0x3E829（slot251? 实为 arg5）与 2000 比较；0x3E7D7（slot249=arg6）→ call 0x3639B；0x3E8B4/0x3E8D6（slot245=arg10）与本地相加 → 位置；arg7（slot 248）：0x3E6D0 与 false 比较、0x3E869 与 0 比较后决定是否走装载分支",
+   "purpose_next": "arg1 的确切角色未定，下一步读 0x3E680..0x3E6D0 与 0x3E8A0..0x3E900",
    "purpose_confidence": "G"
   },
   {
