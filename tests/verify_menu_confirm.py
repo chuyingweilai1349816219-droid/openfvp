@@ -471,6 +471,25 @@ def check_option(d, ins):
                 break
         else:
             fails.append('defs length mismatch %d vs %d' % (len(live), len(defs['sites'])))
+
+    # 第 130 轮：离线统计——255 占位 = type 10 + type 12，共 24 条
+    def col(a, c):
+        return a[c - 1336]
+    unset = [s for s in defs['sites'] if s['kind'] == 'literal'
+             and col(s['args'], 1353) == 255]
+    unset_types = sorted({col(s['args'], 1336) for s in unset})
+    if len(unset) != 24:
+        fails.append('255-key rows: %d, expected 24' % len(unset))
+    if unset_types != [10, 12]:
+        fails.append('255-key rows have types %r, expected [10, 12]' % unset_types)
+    # type 2 是唯一带键族的一类，且 1352 落 1..6
+    t2 = [s for s in defs['sites'] if s['kind'] == 'literal'
+          and col(s['args'], 1336) == 2]
+    if len(t2) != 47:
+        fails.append('type 2 rows: %d, expected 47' % len(t2))
+    counts = {col(s['args'], 1352) for s in t2}
+    if not counts <= {1, 2, 3, 4, 5, 6, True, False, 's5'}:
+        fails.append('type 2 col1352 has unexpected values %r' % (counts,))
     return fails
 
 
