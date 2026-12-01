@@ -555,3 +555,23 @@ global 快照。**正文对话循环（`0x366xx..0x39xxx`）里没有回到主�
 原版正文**本来就用不到它们**。第 42–57 轮"点不动"的最终解释是：**那些按钮在原版
 正文里就没有分发**。门禁 `tests/verify_story_entry_path.py`（9 项）钉住
 `global[0]` 的唯一写入点、门槛分支与 trace 事实。
+## 附五：实测 —— 点击 fc_system 命中，但菜单链仍然不通（2026-12-01）
+
+> 以下内容由 DeepSeek 生成,不一定代表作者个人意愿
+
+用 --click-xy 1785,1010 --auto-click 200 把光标固定在 c_system 图标（图元 73）上跑 75 s：
+
+`
+[primhit] id=73 hit=1 cursor=(1785,1010) acc=(0,0) prim_xy=(0,0)
+          wh_set=0 wh=0,0 img=(1785,1010,40,40) type=4 draw=1
+`
+
+**命中判定是好的**。但同一轮里 FVP_DBG_POPGLOBAL 显示 global[121] 的**全部**写入都是
+popglobal[121] type=0 i=0 pc=0x3B1AB（ x3B180 写 0）；而把它写成 **8** 的  x3C052
+**一次都没执行**。
+
+⇒ 分派函数  x3BBC2 在正文里不可达， x3C2E0（global[121]==8 →  x3D17D）的入口
+条件永不成立。**原版正文点这些图标同样打不开系统菜单**，这不是我们的实现缺陷。
+
+外壳的 5 项 ESC 菜单是正文里唯一可行的交互入口，其 5 个动作由
+	ests/verify_esc_menu_actions.py 钉住（防退化成纯日志）。

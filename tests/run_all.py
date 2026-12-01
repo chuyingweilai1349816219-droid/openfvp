@@ -1165,6 +1165,14 @@ def build_steps(args):
                            'portraits 1:1 at (x,y); the gate compares a default frame with a '
                            '--legacy-frames one and requires a difference on the right side'))
 
+    # ESC 菜单 5 项的真实动作（静态检查源码，防退化成纯日志）
+    vea = os.path.join(HERE, 'verify_esc_menu_actions.py')
+    steps.append(Step('verify_esc_menu_actions.py', [PY, '-X', 'utf8', vea], 120,
+                      skip_reason=None,
+                      note='5 pick branches still call real actions (SAVE->write_save_preview, '
+                           'LOAD->save_list_active, OPTION->panel, TITLE->title_active, '
+                           'QUIT->win.quit) and the log still marks the menu as a substitute'))
+
     # 6.49696i 标题背景四层缩放是静态非等比，titlebg.c 的 from→to 是误读
     vms = os.path.join(HERE, 'verify_title_bg_motion_static.py')
     steps.append(Step('verify_title_bg_motion_static.py', [PY, '-X', 'utf8', vms], 120,
