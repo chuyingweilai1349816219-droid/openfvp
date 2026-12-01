@@ -2004,7 +2004,23 @@ static void render_sprite(Gfx *g, GfxPrim *p, const GfxXf *xf)
     }
     angle_eff = (int)(p->angle + xf->angle * 10.0);
 
-    if (ch > cw) {
+    if (s->name != NULL && strncmp(s->name, "graph_bs/CHR_", 13) == 0) {
+        /* `graph_bs/CHR_*` 是立绘（站立人物）部件族：头坐标是默认落点、
+         * prim.x/y 是脚本给的偏移、`PrimSetRS` 的 scale 是输出比例。
+         * 落点按底边中点锚：`(图头x + prim.x - w*scale/2, 图头y + prim.y - h*scale)`，
+         * 与 docs/render-model.md §2.2 的立绘公式一致。
+         * 判据必须是**家族名**而不是 h>w：真紅的白衣制服立绘是 1897×1718
+         * （宽图），旧判据会把它当 scenery 按 1:1 裁掉，只露出头顶 ——
+         * 用户报的"立绘跑到右下角、只露头顶"就是这条。 */
+        double gx = xf->tx + (double)s->tex->img.x + (double)p->x;
+        double gy = xf->ty + (double)s->tex->img.y + (double)p->y;
+
+        rw = py_round((double)cw * scx);
+        rh = py_round((double)ch * scy);
+        x = (int)floor(gx) - py_floordiv(rw, 2);
+        y = (int)floor(gy) - rh;
+        mode = GFX_MODE_CHAR;
+    } else if (ch > cw) {
         /* standing portrait: bottom-centre anchor (render-model.md 2.2) */
         int rw2 = py_round((double)cw * scx);
         rh = py_round((double)ch * scx);
