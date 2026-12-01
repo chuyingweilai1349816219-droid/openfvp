@@ -4,6 +4,46 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-01（二百三十三续）：ESC 菜单门禁从「静态」扩成「静态 + 运行时」
+
+### 1. 运行时验证跑通了（A 类：日志 + 文件都在）
+
+```
+[6.239] menu: auto-opened at 6043 ms (5 item(s))
+[6.239] menu: auto-pick item 0 ('SAVE')
+[6.241] save-preview: wrote ...\out\menu-save\preview.bin
+        (616572 bytes, timestamp 2026-12-01 17:56, 2 string(s) from the script,
+         thumbnail from the live canvas)
+```
+
+命令（模板用游戏自带的 `save/s481.bin`，**只读**；产物写 `out/`，不碰游戏存档）：
+
+```
+bin\fvp.exe --game <dir> --script iroseka.hcb --opening --title-menu \
+  --pick 0 --skip-to-story 1 --menu-at 6000 --menu-pick 0 \
+  --save-template <dir>\save\s481.bin --save-preview out\menu-save\preview.bin \
+  --log out\menu-save\run.log --run-seconds 9 --scale 1
+```
+
+### 2. 门禁升级
+
+`tests/verify_esc_menu_actions.py` 现在两段：
+
+| 段 | 内容 | 缺料时 |
+|---|---|---|
+| 静态 | 5 个 `pick == N` 分支 + 真实动作 + 标签 + substitute 标注 | 必定执行 |
+| **运行时** | 跑一次 `--menu-at/--menu-pick`，要求日志出现 `auto-pick item 0 ('SAVE')` 与 `save-preview: wrote`，且 preview 文件 > 600,000 字节 | 没有 `bin/fvp.exe` 或 `save/s481.bin` 时 **SKIP**（不假绿） |
+
+`run_all.py` 的 note 同步说明「有运行时部分、缺料 SKIP」。
+
+### 3. 门禁
+
+| 项 | 结果 |
+|---|---|
+| `verify_esc_menu_actions.py` | **PASS**（静态 5 项 + 运行时 SAVE 写盘） |
+| `make check` | 本轮未改 C 代码，维持全绿 |
+| `verify_gfx` | 289 px / PSNR 49.95 / SSIM 0.99971（未动） |
+
 ## [未发布] — 2026-12-01（二百三十二续）：order 29 是「256 个对象各序列化一次」—— Load 行号定位降级
 
 ### 1. 两个候选段的结构（A 类）

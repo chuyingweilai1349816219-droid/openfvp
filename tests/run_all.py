@@ -1171,7 +1171,9 @@ def build_steps(args):
                       skip_reason=None,
                       note='5 pick branches still call real actions (SAVE->write_save_preview, '
                            'LOAD->save_list_active, OPTION->panel, TITLE->title_active, '
-                           'QUIT->win.quit) and the log still marks the menu as a substitute'))
+                           'QUIT->win.quit) and the log still marks the menu as a substitute; '
+                           'then runs the shell with --menu-at/--menu-pick and requires the '
+                           'SAVE preview file to be written (SKIP when fvp.exe or the slot is absent)'))
 
     # 表情部件按位图头坐标合成（docs/render-model.md §1.4）
     vpc = os.path.join(HERE, 'verify_parts_compose.py')

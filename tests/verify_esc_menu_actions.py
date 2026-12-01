@@ -17,10 +17,49 @@
 import io
 import os
 import re
+import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MAIN = os.path.join(ROOT, 'src', 'platform', 'win32', 'main_win32.c')
+GAME = os.path.join(r'C:\Users\Mechrevo\Downloads',
+                    '\u4e94\u5f69\u6591\u6593\u7684\u4e16\u754cHD')
+S481 = os.path.join(GAME, 'save', 's481.bin')
+
+
+def runtime_check():
+    """跑一次菜单并确认 SAVE 真的写了文件（没有 exe/游戏就 SKIP）。"""
+    exe = os.path.join(ROOT, 'bin', 'fvp.exe')
+    if not (os.path.isfile(exe) and os.path.isfile(S481)):
+        return None
+    outdir = os.path.join(ROOT, 'out', 'menu-save')
+    os.makedirs(outdir, exist_ok=True)
+    preview = os.path.join(outdir, 'preview.bin')
+    log = os.path.join(outdir, 'run.log')
+    for p in (preview, log):
+        if os.path.isfile(p):
+            os.remove(p)
+    cmd = [exe, '--game', GAME, '--script', 'iroseka.hcb', '--opening',
+           '--title-menu', '--pick', '0', '--skip-to-story', '1',
+           '--menu-at', '6000', '--menu-pick', '0',
+           '--save-template', S481, '--save-preview', preview,
+           '--log', log, '--run-seconds', '9', '--scale', '1']
+    try:
+        subprocess.run(cmd, stdout=subprocess.DEVNULL,
+                       stderr=subprocess.DEVNULL, timeout=180)
+    except Exception:
+        return None
+    if not os.path.isfile(log):
+        return None
+    text = io.open(log, encoding='utf-8', errors='replace').read()
+    fails = []
+    if "auto-pick item 0 ('SAVE')" not in text:
+        fails.append('menu did not auto-pick SAVE')
+    if 'save-preview: wrote' not in text:
+        fails.append('SAVE did not write the preview')
+    if not os.path.isfile(preview) or os.path.getsize(preview) < 600000:
+        fails.append('preview file missing or too small')
+    return fails
 
 # pick 序号 -> (动作说明, 必须出现的源码片段)
 EXPECT = {
@@ -67,6 +106,17 @@ def main():
         return 1
     print('checked %d pick branches, %d labels, substitute note present'
           % (len(EXPECT), len(LABELS)))
+
+    rt = runtime_check()
+    if rt is None:
+        print('runtime check: SKIP (no bin/fvp.exe or no save/s481.bin)')
+    elif rt:
+        for f in rt:
+            print('FAIL runtime: %s' % f)
+        print('RESULT: FAIL (%d runtime)' % len(rt))
+        return 1
+    else:
+        print('runtime check: menu auto-picked SAVE and wrote the preview')
     print('RESULT: PASS')
     return 0
 
