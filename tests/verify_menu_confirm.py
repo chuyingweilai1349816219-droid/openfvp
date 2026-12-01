@@ -520,6 +520,16 @@ def check_option(d, ins):
         fails.append('0x715BF is not the call to 0x72578')
     if ins[0x715BA][1] != 'jmpcond':
         fails.append('0x715BA is not the jmpcond right before the handler call')
+
+    # 第 133 轮：1351 二义性解除——表存显示值，应用函数按键路由
+    if ins[0x709BD][2][0] != 1314 or ins[0x709F1][2][0] != 1314:
+        fails.append('0x709B4 index bound is not global[1314] in both loops')
+    want(0x268EB, 'pushint8', 59, 'apply key 59')
+    want(0x268F5, 'popglobal', 3013, 'apply key 59 -> global[3013]')
+    r1351 = sum(1 for pc in order if ins[pc][1] == 'garr_read' and ins[pc][2][0] == 1351)
+    w1351 = sum(1 for pc in order if ins[pc][1] == 'garr_write' and ins[pc][2][0] == 1351)
+    if (r1351, w1351) != (70, 10):
+        fails.append('table 1351 access pattern %r, expected (70,10)' % ((r1351, w1351),))
     return fails
 
 
