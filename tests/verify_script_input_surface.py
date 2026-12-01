@@ -82,6 +82,29 @@ def main():
     check(not (loop_ids & set(range(141, 165))),
           '对话循环里没有任何 141..164 的命中检查')
 
+    # ---- fc_* 的 11 个图标在全脚本被检查 91 次，分成 7 个区段（第 56 轮）----
+    fc_all = sorted([r for r in game['primhit'] if r['id'] in FC_IDS],
+                    key=lambda r: r['pc'])
+    check(len(fc_all) == 91, 'fc_ 图标全脚本 PrimHit 91 处（实际 %d）'
+          % len(fc_all))
+    groups = []
+    if fc_all:
+        cur = [fc_all[0]]
+        for r in fc_all[1:]:
+            if r['pc'] - cur[-1]['pc'] > 0x400:
+                groups.append(cur)
+                cur = [r]
+            else:
+                cur.append(r)
+        groups.append(cur)
+    check(len(groups) == 7, 'fc_ 的检查分成 7 个区段（实际 %d）' % len(groups))
+    spans = ['0x%06x..0x%06x' % (g[0]['pc'], g[-1]['pc']) for g in groups]
+    print('     ' + ' | '.join(spans))
+    check(any(0x520AB <= g[0]['pc'] <= 0x52484 for g in groups),
+          '存在 0x520AB..0x52484 的"等待输入"区段（fc_ 点击分发候选）')
+    check(any(0x5BF32 <= g[0]['pc'] <= 0x5BF95 for g in groups),
+          '存在 0x5BF32..0x5BF95 的主循环区段')
+
     if fails:
         print('\nFAIL: %d 项不满足' % len(fails))
         return 1
