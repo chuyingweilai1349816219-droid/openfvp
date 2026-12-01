@@ -402,6 +402,16 @@ def check_option(d, ins):
         fails.append('0x72BA3 has no step constant 10')
     if not {10, 100} <= consts(0x72E04, 0x72EF3):
         fails.append('0x72E04 lacks the 10/100 quantization constants')
+
+    # 第 127 轮更正：0x72E04 是数字显示（百/十/个位），100 是十位进制不是上界
+    want(0x72E10, 'pushstring', '[NUMBER_SET Error] Prim not found', 'number set error string')
+    want(0x72E3F, 'pushint8', 100, 'hundreds divisor')
+    want(0x72E41, 'div', None, 'hundreds divisor op')
+    want(0x72E57, 'pushint8', 10, 'tens divisor')
+    want(0x72E59, 'mod', None, 'ones remainder op')
+    # 0x72BFE：步长列 1345 与 10 比较（不是布尔）
+    want(0x72C03, 'garr_read', 1345, 'step column')
+    want(0x72C08, 'lt', None, 'step < 10 branch')
     return fails
 
 

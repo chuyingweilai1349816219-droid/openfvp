@@ -140,7 +140,7 @@
         "logic": "确认门同样是 InputGetDown bit1；随后两次 syscall 115（TextFontGet）并调 0x73651 / 0x7324E",
         "evidence": ["0x73251 syscall[115]", "0x73257 call 0x73651", "0x73268 call 0x7324E"]
       },
-      "drag": {"table": 1345, "global": 1409, "evidence": ["0x725B2 garr_read[1345]", "0x725BF popglobal[1409]"]}
+      "drag": {"table": 1345, "global": 1409, "corrects": "1345 是**步长列**（0x72BFE 把它与 10 比较后用 lt 分两支），不是布尔；0x725B2 的 ==true 只表示步长=1 那一类走拖动分支", "evidence": ["0x72C03 garr_read[1345]", "0x72C08 lt", "0x725B2 garr_read[1345]", "0x725BF popglobal[1409]"]}
     },
     "definitions": {
       "append_fn": "0x6DCD9",
