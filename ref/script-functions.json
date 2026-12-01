@@ -46342,10 +46342,10 @@
     "bu_effect2_F_1"
    ],
    "sig": "PrimSetAlpha|PrimSetRS|PrimSetZ",
-   "purpose": "**背景特效线程入口**（callers=0，地址被压栈；`initstack 0|14`）：按 g839（1,2,3,…,12 = 角色）选分支，把该角色的基向量 g[459+4k..462+4k] 抄进 local0..3、g[381+k]→local4、g[355+k]→local5、**g[511+k]→local6**；随后公共尾把 local6 每帧 −1、钳到 ≥0，再按 local4（相位组）与 local6（计数）映射成帧号 local7（6..10 / 23.. 等），驱动 `bu_effect1_F_1`/`bu_effect1_N_1`/`bu_effect1_L_1`/`bu_effect2_F_1` 的 PrimSetZ / PrimSetRS / PrimSetAlpha 共 37 组。",
-   "purpose_evidence": "0x43EE1 `pushglobal 841` → local13；0x43EF1 local0 = −35（默认分支）；0x43F04/0x43F3E/0x44022/0x4405C … 逐 g839 值 eq，每支 `pushglobal 459/460/461/462`→ local0..3、`pushglobal 511`→local6、`pushglobal 381`→local4、`pushglobal 355`→local5；0x4418F local1−=40、0x44196 local6−=1、0x441A2 `local6 <= −1` 时置 0、0x441B1 `local6 == −1` 置 7；0x44232 起按 local4 分组映射帧号；syscalls PrimSetZ/PrimSetRS/PrimSetAlpha 各 37；strings bu_effect1_F_1 等",
-   "purpose_next": "local7（帧号）到具体素材帧的映射表还没逐条读完：下一步读 0x4422D..0x44360 的全部 eq 链与它后面 GraphLoad/PartsAssign 调用",
-   "purpose_confidence": "G"
+   "purpose": "**背景特效线程入口**（`bu_effect*`，callers=0、地址被压栈；`initstack 0|14`）：按 g839（= 角色 id）选分支，**只有 10 支**（角色 10 あゆむ / 11 時雨 没有特效分支，落到缺省 local0 = −35），取该角色的基向量、相位组与计数，每帧把计数 −1、映射成帧号，再给 prim **505** 换帧并设坐标/Z/RS/alpha。**基向量四分量定名**：g[459+4k]=x、g[460+4k]=y、g[461+4k]=z、g[462+4k]=**角度**；g[381+k]=相位组（0/1/2）、g[355+k]=? 锚点、g[511+k]=帧计数。帧号映射：相位组 0 → 6..10（计数 0..4，其它 → 8）、组 1 → 23..27（其它 → 25）、组 2 → 28..32（其它 → 30）；素材变体由 g843 与相位组选 `bu_effect1_F_1` / `bu_effect1_N_1` / `bu_effect1_L_1`（另一支 `bu_effect2_F_1`）。",
+   "purpose_evidence": "0x43EE1 `pushglobal 841` → local13；0x43EF1 local0 = −35（缺省分支）；0x43F04/0x43F3E/0x44022/0x4405C/0x4408F … 逐 g839 值 eq，每支 `pushglobal 459/460/461/462`→local0..3、`pushglobal 511`→local6、`pushglobal 381`→local4、`pushglobal 355`→local5；0x4418F local1−=40；0x44196 local6−=1；0x441A2 `local6 <= −1` → 0；0x441B1 `local6 == −1` → local7=7；0x441CA..0x4422B 组 0 映射 6,7,8,9,10（else 8）；0x44232..0x4429F 组 1 映射 23..27（else 25）；0x442A4..0x4430F 组 2 映射 28..32（else 30）；0x44311 `g840==1` 才走特效支；0x4431C `g843==1` → `0x4432A pushstring bu_effect1_F_1` + local7 → `0x4433E call 0x2354B(505, 串, 帧, false)`；0x44359 local4==1 → `bu_effect1_N_1`（0x44366）；否则 `bu_effect1_L_1`（0x4439A）；坐标 `0x443E2 call 0x35D14(505, local0, local1)`（PrimSetXY 包装）、`0x443EC syscall 91 PrimSetZ(505, local10)`、`0x443F6 syscall 82 PrimSetRS(505, local3, local11)`、`0x443FE syscall 77 PrimSetAlpha(505, 0)`；syscalls PrimSetZ/PrimSetRS/PrimSetAlpha 各 37",
+   "purpose_next": "各变体的 local8/9/10/11 常量表与 bu_effect2_* 分支未逐条抄完：下一步读 0x443F9..0x44520",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x47385",
@@ -46525,9 +46525,9 @@
    "immediates_n": 12,
    "strings": [],
    "sig": "(none)",
-   "purpose": "**表页/状态切换器**（2 参）：arg2（1..13）选组 → `global[289+arg2] = 3`、清 `global[563+…]`、`global[446] = arg1`，并**翻转 `global[316]`（0/1）**——这个旗标正是 `0x474AD`/`0x4ED5D` 选 100/101 表页的开关",
-   "purpose_evidence": "0x4AC89 initstack[2,0]：arg1 缺省 0（0x4AC95）；0x4AC9B call 0x37217(0,false)；arg2==1 → 0x4ACAB `3 G290`、`F G563`、`s254 G446`、`g316==1`?`0 G316`:`1 G316`；arg2==2 → 0x4ACEB `3 G291`、`F G564`…；写 g290..302、g446、g316；15 个调用点",
-   "purpose_next": "g446/g563.. 的读者是否就是「标题画面选项」未定，下一步读 g446 的读者",
+   "purpose": "**立绘退场切换器**（2 参）：arg2 = **角色 id**（与 0x474AD 的 arg13 同一编码 1,2,3,4,5,7,8,9,10,11,0,12），对该角色的槽 k 做四件事：① `g[290+k] = 3`（槽状态 = 退场中）；② `g[563+k] = false`（显示标志清掉）；③ arg1 非 false 时 `g[446+k] = arg1`（**方向码**，交给 0x4E35C 算退场位移）；④ **翻转 `g[316+k]`**（0/1 表页开关，决定 100/101 谁在前）。进入时统一 `call 0x37217(0,false)`（写 g28/g53）。",
+   "purpose_evidence": "0x4AC8C..0x4AC97：arg1 == false → arg1 = 0；0x4AC99/0x4AC9C `call 0x37217(0,false)`；12 个分支（arg2 值与块首）：1@0x4ACAB、2@0x4ACEB、3@0x4AD2B、4@0x4AD6B、5@0x4ADAB、7@0x4ADEB、8@0x4AE2B、9@0x4AE6B、10@0x4AEAB、11@0x4AEEB、0@0x4AF2B、12@0x4AF6B；每块写点顺序固定：`pushint8 3 → popglobal 290+k`、`pushfalse → popglobal 563+k`、`pushstack 254 → popglobal 446+k`（arg1 != false 时）、`g[316+k]==1 ? 0 : 1 → popglobal 316+k`；末尾 0x4AF9C ret；15 个调用点（0x4AF9E thunk 转发 1,374 处）",
+   "purpose_next": "前置 `0x37217(0,false)` 的语义（写 g28/g53）与 `g[563+k]` 的读者未定：下一步读 0x37217..0x37250 与 g563 的 reader",
    "purpose_confidence": "A"
   },
   {

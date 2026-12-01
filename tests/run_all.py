@@ -659,6 +659,15 @@ def build_steps(args):
                            'g[433+k] parts / g[511+k] motion group; role 6 and '
                            'slot 5 are empty, slots 13..19 are spare'))
 
+    # 6.479 立绘退场切换器 + 背景特效线程（第 164-165 轮；缺 HCB 时只校验冻结 JSON）
+    vsa = os.path.join(HERE, 'verify_script_sprite_anim.py')
+    steps.append(Step('verify_script_sprite_anim.py', [PY, '-X', 'utf8', vsa], 900,
+                      skip_reason=None,
+                      note='0x4AC89 exit switcher: per role g[290+k]=3, g[563+k]=false, '
+                           'g[446+k]=arg1, toggle g[316+k]; 0x43EDE effect thread: base '
+                           'vector g[459+4k..462+4k] = x/y/z/angle, frame map 6..10 / '
+                           '23..27 / 28..32, only 10 roles have a branch'))
+
     # 6.48 标题画面场景的脚本侧事实（素材/槽位/菜单项图元号；缺 HCB 时自己 SKIP）
     vts = os.path.join(HERE, 'verify_title_scene.py')
     steps.append(Step('verify_title_scene.py', [PY, '-X', 'utf8', vts], 900,

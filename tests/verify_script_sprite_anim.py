@@ -1,0 +1,196 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""verify_script_sprite_anim.py -- 第 164–165 轮的结论门禁（背景特效线程 / 退场切换器）。
+
+全部断言来自 iroseka.hcb 字节码：
+
+  1. `0x4AC89`（退场切换器）：`initstack 2|0`；12 个 `pushstack 253; pushint8 V; eq; jmpcond`
+     分支（V = 角色 id 1,2,3,4,5,7,8,9,10,11,0,12），每支固定四步：
+     `pushint8 3 → popglobal 290+k`、`pushfalse → popglobal 563+k`、
+     `pushstack 254 → popglobal 446+k`、`g[316+k]==1 ? 0 : 1 → popglobal 316+k`。
+  2. `0x43EDE`（背景特效线程）：`initstack 0|14`；每角色分支把
+     `g[459+4k]/g[460+4k]/g[461+4k]/g[462+4k]` 抄进 local0..3、`g[381+k]`→local4、
+     `g[355+k]`→local5、`g[511+k]`→local6；帧号映射三组（6..10 / 23..27 / 28..32，else 8/25/30）；
+     换帧 `call 0x2354B(505, bu_effect1_*, 帧, false)`；坐标/属性
+     `call 0x35D14(505,local0,local1)`、`PrimSetZ(505,local10)`、
+     `PrimSetRS(505,local3,local11)`、`PrimSetAlpha(505,0)`。
+
+缺 HCB 时只校验冻结 JSON 里的用途文本，打印 SKIP。
+"""
+import io
+import json
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+REF = os.path.join(ROOT, 'ref', 'script-functions.json')
+HCB = os.path.join(r'C:\Users\Mechrevo\Downloads', '五彩斑斓的世界HD',
+                   'iroseka.hcb')
+
+EXIT_FN = 0x4AC89
+EFFECT_FN = 0x43EDE
+# (角色 id, 槽号 k)：角色 6 不存在，所以 7 号角色从槽 6 开始；角色 0 → 槽 11、12 → 槽 12
+ROLE_SLOTS = [(1, 0), (2, 1), (3, 2), (4, 3), (5, 4), (7, 6),
+              (8, 7), (9, 8), (10, 9), (11, 10), (0, 11), (12, 12)]
+# 背景特效线程只有 10 个 g839 分支：角色 10（あゆむ）与 11（時雨）没有
+EFFECT_ROLES = [(1, 0), (2, 1), (3, 2), (4, 3), (5, 4), (7, 6),
+                (8, 7), (0, 11), (9, 8), (12, 12)]
+EFFECT_MISSING = [10, 11]
+BLOCKS = {1: 0x4ACAB, 2: 0x4ACEB, 3: 0x4AD2B, 4: 0x4AD6B, 5: 0x4ADAB,
+          7: 0x4ADEB, 8: 0x4AE2B, 9: 0x4AE6B, 10: 0x4AEAB, 11: 0x4AEEB,
+          0: 0x4AF2B, 12: 0x4AF6B}
+FRAMES = [(0, [6, 7, 8, 9, 10], 8), (1, [23, 24, 25, 26, 27], 25),
+          (2, [28, 29, 30, 31, 32], 30)]
+
+fails = []
+
+
+def check(cond, msg):
+    print(('  ok    ' if cond else '  FAIL  ') + msg)
+    if not cond:
+        fails.append(msg)
+    return cond
+
+
+def load():
+    sys.path.insert(0, os.path.join(ROOT, 'ref'))
+    import fvm_ref
+    return fvm_ref.Code(io.open(HCB, 'rb').read(), 'cp932').instr
+
+
+def verify_frozen():
+    d = json.load(io.open(REF, encoding='utf-8'))
+    by = {x['fn'].lower(): x for x in d['functions']}
+    for fn, want in (('0x4ac89', ('立绘退场切换器', 'A')),
+                     ('0x43ede', ('背景特效线程', 'A'))):
+        r = by.get(fn) or {}
+        p = r.get('purpose') or ''
+        check(want[0] in p, '%s 用途含「%s」' % (fn, want[0]))
+        check(r.get('purpose_confidence') == want[1],
+              '%s 置信度 = %s（实际 %r）' % (fn, want[1], r.get('purpose_confidence')))
+        check(bool(r.get('purpose_evidence')), '%s 有证据串' % fn)
+    return by
+
+
+def verify_hcb(ins):
+    pcs = sorted(ins)
+
+    def at(pc):
+        return ins.get(pc)
+
+    print('== 1. 0x4AC89 退场切换器')
+    e = at(EXIT_FN)
+    check(e and e[0] == 0x01 and e[2] == [2, 0],
+          '0x4AC89: initstack[2,0]（实际 %r）' % (e,))
+    check(at(0x4AC95)[0] == 0x0C and at(0x4AC95)[2][0] == 0,
+          'arg1 == false → 0（0x4AC95 pushint8 0）')
+    check(at(0x4AC99)[0] == 0x0C and at(0x4AC9C)[0] == 0x02 and
+          at(0x4AC9C)[2][0] == 0x37217,
+          '进入时 call 0x37217(0,false)（0x4AC9C）')
+    for role, k in ROLE_SLOTS:
+        start = BLOCKS[role]
+        # 块内偏移（字节）：+0 pushint8 3、+2 popglobal 290+k、+5 pushfalse、
+        # +6 popglobal 563+k、+9 pushstack 254、+11 pushfalse、+12 neq、
+        # +13 jmpcond、+18 pushstack 254、+20 popglobal 446+k、+23 pushglobal 316+k
+        check(at(start)[0] == 0x0C and at(start)[2][0] == 3 and
+              at(start + 2)[0] == 0x15 and at(start + 2)[2][0] == 290 + k,
+              '角色 %-2d（槽 %d）：0x%05X pushint8 3 → popglobal %d'
+              % (role, k, start, 290 + k))
+        check(at(start + 5)[0] == 0x08 and at(start + 6)[0] == 0x15 and
+              at(start + 6)[2][0] == 563 + k,
+              '角色 %-2d：pushfalse → popglobal %d（显示标志清掉）' % (role, 563 + k))
+        check(at(start + 9)[0] == 0x10 and at(start + 9)[2][0] == 254 and
+              at(start + 12)[0] == 0x23 and
+              at(start + 18)[0] == 0x10 and at(start + 18)[2][0] == 254 and
+              at(start + 20)[0] == 0x15 and at(start + 20)[2][0] == 446 + k,
+              '角色 %-2d：arg1 != false → popglobal %d（方向码）' % (role, 446 + k))
+        check(at(start + 23)[0] == 0x0F and at(start + 23)[2][0] == 316 + k,
+              '角色 %-2d：接着读 g%d 决定表页翻转' % (role, 316 + k))
+        # 翻转：g==1 ? 0 : 1 → popglobal 316+k
+        flip = [p for p in pcs if start < p < start + 60 and at(p)[0] == 0x15
+                and at(p)[2][0] == 316 + k]
+        check(len(flip) == 2, '角色 %-2d：两条写 g%d 的路径（翻转的两支）'
+              % (role, 316 + k))
+    check(at(0x4AF9C)[0] == 0x04, '0x4AF9C ret')
+
+    print('== 2. 0x43EDE 背景特效线程')
+    e = at(EFFECT_FN)
+    check(e and e[0] == 0x01 and e[2] == [0, 14],
+          '0x43EDE: initstack[0,14]（实际 %r）' % (e,))
+    # 分派：`pushglobal 839; pushint8 <角色 id>`，共 10 支
+    sites = {}
+    for i, p in enumerate(pcs):
+        if not (EFFECT_FN <= p < 0x45400) or i < 1:
+            continue
+        if at(p)[0] == 0x0C:
+            prev = pcs[i - 1]
+            if at(prev)[0] == 0x0F and at(prev)[2][0] == 839:
+                sites[at(p)[2][0]] = p
+    check(sorted(sites) == sorted(x for x, _ in EFFECT_ROLES),
+          'g839 分派值 = 10 个角色 id（实际 %s）' % sorted(sites))
+    for role in EFFECT_MISSING:
+        check(role not in sites,
+              '角色 %d 没有特效分支（落到缺省值 local0=%d）' % (role, -35))
+    for role, k in EFFECT_ROLES:
+        base = 459 + 4 * k
+        reads = {at(p)[2][0] for p in pcs
+                 if EFFECT_FN <= p < 0x45400 and at(p)[0] == 0x0F
+                 and base <= at(p)[2][0] <= base + 3}
+        check(len(reads) >= 3,
+              '角色 %-2d：基向量 g%d..g%d 至少三个分量被读（实际 %s）'
+              % (role, base, base + 3, sorted(reads)))
+    angle = [p for p in pcs if EFFECT_FN <= p < 0x45400 and at(p)[0] == 0x0F
+             and at(p)[2][0] == 462]
+    check(bool(angle), '0x43EDE 里读到 g462（角色 1 分支 = 角度分量）')
+
+    # 帧号映射三组：计数 0..4 → 帧号，else → 默认帧号
+    for group, frames, dflt in FRAMES:
+        for i, fr in enumerate(frames):
+            hit = [p for p in pcs if 0x441C0 <= p < 0x44320
+                   and at(p)[0] == 0x0C and at(p)[2][0] == fr
+                   and at(p + 2)[0] == 0x16 and at(p + 2)[2][0] == 7]
+            check(bool(hit), '组 %d 计数 %d：pushint8 %d → copystack 7（帧号）'
+                  % (group, i, fr))
+        hit = [p for p in pcs if 0x441C0 <= p < 0x44320
+               and at(p)[0] == 0x0C and at(p)[2][0] == dflt
+               and at(p + 2)[0] == 0x16 and at(p + 2)[2][0] == 7]
+        check(bool(hit), '组 %d 的缺省帧号 %d' % (group, dflt))
+
+    # 换帧 / 坐标 / 属性
+    call = [p for p in pcs if 0x44300 <= p < 0x44450 and at(p)[0] == 0x02
+            and at(p)[2][0] == 0x2354B]
+    check(len(call) >= 3, '至少 3 处 call 0x2354B(505, bu_effect*, 帧, false)'
+          '（实际 %d）' % len(call))
+    strs = {at(p)[2][0] for p in pcs
+            if 0x44300 <= p < 0x44450 and at(p)[0] == 0x0E}
+    for s in ('bu_effect1_F_1', 'bu_effect1_N_1', 'bu_effect1_L_1'):
+        check(s in strs, '素材串 %s 出现在换帧支里' % s)
+    check(at(0x443E2)[0] == 0x02 and at(0x443E2)[2][0] == 0x35D14,
+          '0x443E2 call 0x35D14(505, local0, local1) = PrimSetXY 包装')
+    check(at(0x443D6)[0] == 0x02 and at(0x443D6)[2][0] == 0x35AB7,
+          '0x443D6 call 0x35AB7(505, local8, local9, false) = PrimSetOP + 坐标换算')
+    for pc, sid, name in ((0x443EC, 91, 'PrimSetZ(505, local10)'),
+                          (0x443F6, 82, 'PrimSetRS(505, local3, local11)'),
+                          (0x443FE, 77, 'PrimSetAlpha(505, 0)')):
+        check(at(pc)[0] == 0x03 and at(pc)[2][0] == sid,
+              '0x%05X syscall %d = %s' % (pc, sid, name))
+
+
+def main():
+    verify_frozen()
+    if os.path.isfile(HCB):
+        verify_hcb(load())
+    else:
+        print('SKIP: iroseka.hcb not found -> frozen JSON consistency only')
+    if fails:
+        print('FAIL (%d)' % len(fails))
+        for f in fails:
+            print('  -', f)
+        return 1
+    print('OK: 0x4AC89 退场四步（状态/标志/方向码/表页翻转）+ 0x43EDE 基向量与帧映射')
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
