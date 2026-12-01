@@ -4,6 +4,66 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-01（二百零五续）：立绘落点的静态分析 —— 读到六个 handler，发现 flags 位没实现
+
+用户要求「不靠猜、必须靠静态分析定做法」。本轮把立绘落点这条链的 exe 汇编逐段读出来，
+并修掉一个由此暴露的实现缺陷；**渲染落点仍未改**（公式还没定死到能自洽解释两张数据）。
+
+### 1. 六段 A 类事实（VA 都是以 0x400000 为基址的影子地址）
+
+| 函数 | 地址 | 关键指令 | 结论 |
+|---|---|---|---|
+| `PrimSetSprt` | `0x43BD00` | `0x43BD49 mov cl,0x6(%eax)`；`0x43BD56/5A` 清 `+0x14/+0x16`；`0x43BD71/75` 清 `+0x18/+0x1a`；`0x43BD8A/8E` 写 `0x3e8` 到 `+0x26/+0x28` | 重置 prim 全部几何字段，**不写图头** |
+| prim 取对象 | `0x439BF0` | `0x439C5E orb $0x40,0x6(%esi)` | 只置 flags bit6 |
+| 图元派发 | `0x438AB0` | `0x438ADB mov cx,0x14(%eax)`（父.x←子.x）；`0x438B38 add %ebp,%edx` | 父链累加**只加 prim**，不含图头 |
+| `PrimSetOP` | `0x43BA90` | 写 `+0x20/+0x22`，`flags |= 0x02`，末尾 `|= 0x40` | bit1 = 「OP 写过」 |
+| `PrimSetRS` | `0x43BAF0` | 写 `+0x24/+0x26/+0x28`，`orb $0x40,0x6` | 只置 bit6，**不置 bit1/bit2** |
+| blit 普通分支 | `0x42B484` | `0x42B492 movswl 0x518(%ebx),%eax` + `0x42B499 add 0x8(%ebp),%eax` | dest = 图头 + prim + 父链 |
+| blit OP 分支 | `0x42B41F` | `testb $0x2,0x6(%edi)`；`0x42B429` 读 `+0x22`、`0x42B434` 读 `+0x20` | 有 OP 时 T1 = prim + OP + 累加 |
+| blit RS 分支 | `0x42B21E` | `testb $0x4,0x6(%edi)` | bit2 才走「矩阵 + 画面中心 T2」 |
+| blit 缩放 | `0x42B3A3` | `cmp $0x3e8` → `0x42B3FA call 0x446744`（D3DXMatrixScaling） | 普通/OP 分支**也会**应用 scale（顶点缩放） |
+
+### 2. 暴露的缺陷：`PrimSetOP` / `PrimSetRS` 没有置 flags 位
+
+`case 81` 的注释本来就写着「原版 0x43BA90：op1/op2 各写 u16 且 flags |= 0x02」，
+`case 82` 也写着「每个写进去的分量都 flags |= 0x40」，但代码**只写了值、没置位**。
+实测 `FVP_DEBUG_DRAW` 打出来所有图元 `flags=0x0`，即 exe 里会走 OP 分支的图元我们
+永远当普通分支处理。
+
+已修（`src/syscall.c`）：`case 81` 写值后 `flags |= 0x42`，`case 82` 写值后
+`flags |= 0x40`。**这条不改变任何像素**：我们的渲染侧目前还没读这两位——
+`verify_gfx` 仍是 289 px / PSNR 49.95 / SSIM 0.99971，`make check` 全绿。
+
+### 3. 立绘实际收到的命令序列（VM 层诊断，A 类）
+
+新增 `FVP_DBG_PRIM=<id>`（VM 命令级，放在 gfx 转发之前，否则 PrimSet* 会被吃掉）与
+`FVP_DBG_PRIM_SET=<id>`（gfx 字段级）。图元 105（`graph_bs/CHR_澪_基_夏制服L`）收到：
+
+```
+set prim=105 field=0  v=4       TYPE    = 4 (sprite)
+set prim=105 field=16 v=6       GRAPH   = 6
+set prim=105 field=11 v=1500    OP1     = 1500
+set prim=105 field=12 v=1662    OP2     = 1662
+set prim=105 field=5  v=-468    X       = -468
+set prim=105 field=6  v=210     Y       = 210
+set prim=105 field=14 v=600     SCALE_X = 600
+set prim=105 field=15 v=600     SCALE_Y = 600
+```
+
+也就是说立绘**带 OP**（1500,1662），按 §1 的判据应走 **OP 分支**，不是普通分支。
+
+### 4. 尚未定死的一步（诚实负面）
+
+按 §1 的 OP 分支公式手算，两种矩阵顺序给出：
+
+- `M = S·T1`：落点 = (图头−OP)×scale + (prim+OP) = (604, 1312) → 只露顶部；
+- `M = T1·S`：落点 = ((图头−OP) + (prim+OP))×scale = (191, 563) → 露出上半身。
+
+两种都与用户截图（人物头顶出画、脚可见、占满高度）对不上，也与真红那张对不上。
+**所以矩阵右乘顺序 / 四边形局部坐标的定义这两件事必须再从 `0x42B2xx..0x42B34x`
+逐条读出来**（`ref/exe-rs-transform.json` 已经给出 RS 分支的完整推导，
+但那是 bit2 路径；bit1 的 OP 路径还没同样精度的推导）。在推导完成前不改渲染代码。
+
 ## [未发布] — 2026-12-01（二百零四续）：站立立绘的判据用错了 —— `h>w` 只对一部分立绘成立
 
 CG 修好后用户复测：**CG 对了，站立立绘仍然错**（人物只露头顶、贴在右下角）。

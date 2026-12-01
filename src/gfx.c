@@ -3517,6 +3517,16 @@ int gfx_set_prim(Gfx *g, int id, int field, int v)
     if (p == NULL || field < 0 || field >= GFX_F_COUNT) {
         return -1;
     }
+    /* 诊断 FVP_DBG_PRIM_SET=<id>：打印该图元的关键字段写点（谁改的 x/y/
+     * graph/scale/parent）。只读，不改语义；用于回答"prim 坐标是谁写的"。 */
+    if (getenv("FVP_DBG_PRIM_SET") != NULL &&
+        id == atoi(getenv("FVP_DBG_PRIM_SET")) &&
+        (field == GFX_F_X || field == GFX_F_Y || field == GFX_F_GRAPH ||
+         field == GFX_F_SCALE_X || field == GFX_F_SCALE_Y ||
+         field == GFX_F_PARENT || field == GFX_F_TYPE ||
+         field == GFX_F_DRAW || field == GFX_F_OP1 || field == GFX_F_OP2)) {
+        fprintf(stderr, "set prim=%d field=%d v=%d\n", id, field, v);
+    }
     switch (field) {
     case GFX_F_TYPE:
         p->type = (unsigned char)(v & 0xFF);

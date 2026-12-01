@@ -604,12 +604,28 @@ static int fvp_sys_gfx(FvpVM *vm, FvpThread *t, const FvpValue *a,
         fvp_gfx_prim_reset_shadow(b, id);
         break;
     case 81: /* PrimSetOP(id, op1, op2)
-              * 原版 0x43BA90：op1/op2 各写 u16 且 flags |= 0x02，末尾 flags |= 0x40。 */
-        if (argc > 1 && fvp_gfx_is_int(&a[1])) {
-            (void)gfx_set_prim(g, id, GFX_F_OP1, FVP_S16(fvp_gfx_int(&a[1])));
-        }
-        if (argc > 2 && fvp_gfx_is_int(&a[2])) {
-            (void)gfx_set_prim(g, id, GFX_F_OP2, FVP_S16(fvp_gfx_int(&a[2])));
+              * 原版 0x43BA90：op1/op2 各写 u16 且 flags |= 0x02，末尾 flags |= 0x40。
+              * flags 的 bit1（0x02）是渲染侧 0x42B41F `testb $0x2,0x6(%edi)` 的
+              * 判据 —— 只有写过 OP 的图元才走「OP 分支」（T1 = prim + OP + 累加）。
+              * 以前这里只写值不置位，于是 `flags` 恒 0、OP 分支永远不触发。 */
+        {
+            int fl = 0;
+            int wrote = 0;
+
+            if (argc > 1 && fvp_gfx_is_int(&a[1])) {
+                (void)gfx_set_prim(g, id, GFX_F_OP1,
+                                   FVP_S16(fvp_gfx_int(&a[1])));
+                wrote = 1;
+            }
+            if (argc > 2 && fvp_gfx_is_int(&a[2])) {
+                (void)gfx_set_prim(g, id, GFX_F_OP2,
+                                   FVP_S16(fvp_gfx_int(&a[2])));
+                wrote = 1;
+            }
+            if (wrote && gfx_get_prim(g, id, GFX_F_FLAGS, &fl) == 0) {
+                (void)gfx_set_prim(g, id, GFX_F_FLAGS,
+                                   (fl | 0x42) & 0xFFFF);
+            }
         }
         break;
     case 82: /* PrimSetRS(id, angle, scale)
@@ -635,6 +651,15 @@ static int fvp_sys_gfx(FvpVM *vm, FvpThread *t, const FvpValue *a,
             }
             (void)gfx_set_prim(g, id, GFX_F_SCALE_X, sc);
             (void)gfx_set_prim(g, id, GFX_F_SCALE_Y, sc);
+        }
+        {
+            /* 原版每个写进去的分量都 `orb $0x40,0x6`（"已改过"标志）。
+             * 我们的渲染侧还没用这个位，但状态必须与 exe 一致。 */
+            int fl = 0;
+
+            if (gfx_get_prim(g, id, GFX_F_FLAGS, &fl) == 0) {
+                (void)gfx_set_prim(g, id, GFX_F_FLAGS, (fl | 0x40) & 0xFFFF);
+            }
         }
         break;
     case 83: /* PrimSetRS2(id, angle, sx, sy) */
@@ -1650,6 +1675,35 @@ void fvp_syscall(FvpVM *vm, FvpThread *t, uint16_t cid)
         fputc('\n', stderr);
     }
 
+    /* 诊断 FVP_DBG_PRIM=<id>：把这个图元收到的每条命令连同实参写进 stderr，
+     * 用来回答"prim.x/y/scale 到底是谁写的"。必须放在 gfx 转发之前 ——
+     * PrimSet* 会在下面被 fvp_sys_gfx 吃掉并 return。只读，不改语义。 */
+    if (getenv("FVP_DBG_PRIM") != NULL && argc > 0 &&
+        args[0].type == (uint8_t)FVP_INT &&
+        (int)args[0].i == atoi(getenv("FVP_DBG_PRIM"))) {
+        uint32_t j;
+
+        fprintf(stderr, "[prim%ld] cid=%u argc=%u pc=0x%x steps=%llu",
+                (long)args[0].i, (unsigned)cid, (unsigned)argc,
+                vm->cur != NULL ? (unsigned)vm->cur->pc : 0u,
+                (unsigned long long)vm->steps);
+        for (j = 1; j < argc && j < 5u; ++j) {
+            if (args[j].type == (uint8_t)FVP_INT) {
+                fprintf(stderr, " a%u=%lld", (unsigned)j,
+                        (long long)args[j].i);
+            } else if (args[j].type == (uint8_t)FVP_FLOAT) {
+                fprintf(stderr, " a%u=%.3f", (unsigned)j, args[j].f);
+            } else if (args[j].type == (uint8_t)FVP_STR) {
+                fprintf(stderr, " a%u='%s'", (unsigned)j,
+                        args[j].str != NULL ? args[j].str->data : "");
+            } else {
+                fprintf(stderr, " a%u=<type%d>", (unsigned)j,
+                        (int)args[j].type);
+            }
+        }
+        fputc('\n', stderr);
+    }
+
     /* Rendering commands: forward to the attached gfx context, if any.
      * gfx_set_prim is the weak-symbol probe (all renderer symbols are weak,
      * and no context exists in binaries that do not link src/gfx.c). */
@@ -1695,6 +1749,7 @@ void fvp_syscall(FvpVM *vm, FvpThread *t, uint16_t cid)
     }
 
     switch (cid) {
+
     /* 诊断开关 FVP_TEST_ALWAYS_DONE=1：把所有 *Test 的返回值强行当成 1（"已结束"，
      * 与 ref/fvm_ref.py 的近似一致），用来判断"真实容器查询"是不是脚本走向不同的
      * 原因（CHANGELOG 六十九续）。 */
