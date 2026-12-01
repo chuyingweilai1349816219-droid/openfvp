@@ -4,6 +4,67 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-01（二百三十九续）：goal 窗口收尾（62–100 轮，42 个 commit）
+
+### 1. 这一段做了什么
+
+用户 2026-12-01 定下「零猜测铁律」后，工作方式从「先改再看像素」彻底改成
+「先静态分析定死语义，再动手」。42 个 commit 里，**只有 4 个改了渲染/VM 代码**
+（`dfbfe14` 补 flags 位、`730c905` 加 `FVP_NEAREST` 开关、`ca9d38e`/`430c07a`/
+`91dfffd` 加诊断、`29a4a33` 补帮助文本），**其余全是分析记录、门禁与文档**。
+这是有意的：证据不足时宁可不动代码。
+
+### 2. 定死的事实（16 条，逐条带地址）
+
+见 [docs/status.md](docs/status.md) §1.5 的「定死的 A 类事实」表，含图元重置、派发、
+tile 1:1、blit 三分支、顶点=源坐标、右乘矩阵、角点 +0.5、OP/RS 位的真实含义、
+`PrimSetDraw` 写 `+0x5`、`graph_vis` 2× 画布、立绘 scale 常量 600、y×0.375 换算、
+标题 OP=(0,0)、存档切法、全局 Variant 编码。
+
+### 3. 三次自我更正（都在 CHANGELOG 里留了原文）
+
+| 轮次 | 我说过 | 实际 |
+|---|---|---|
+| 二百零七续 | 背景居中规则被 exe 证伪、基线差 240/135 px | 默认路径本来 1:1，只有 `--legacy-frames` 居中；**基线不需要重冻** |
+| 二百一十二续 | 立绘可能不该画（`draw` 字段错） | `PrimSetDraw` 写 `+0x5`、新图元默认可见，我们的 `draw=1` 正确 |
+| 二百三十六续 | `--load-restart` 是死开关 | `--debug-load-request N` 能触发；只是帮助里没写 |
+
+### 4. 两次自己造成的破坏（都已修）
+
+| 轮次 | 破坏 | 修复 |
+|---|---|---|
+| 二百三十七续 | `write` 覆盖了已存在的 `tests/verify_load_restart.py`（250 行 A/B/C 门禁），丢 247 行；`run_all` 重复注册 | `git checkout` 恢复原文件 + 删重复注册 |
+| 二百三十八续 | 往 `verify_esc_menu_actions.py` 加的运行时检查与既有 `verify_menu_actions.py` 重复 | 删掉重复段，只保留静态检查 |
+
+教训已写进 CHANGELOG：**新增测试/脚本前先 `glob` + `grep run_all.py`**。
+
+### 5. 降级清单（缺口明确、代码不动）
+
+| 项 | 缺的那一环 | 现状 |
+|---|---|---|
+| 立绘落点 | blit 顶点/锚点的最后一层换算（OP 分支顶点定义与原版构图矛盾） | 保留已知不完美的底边锚 |
+| 标题锚点 | 与立绘同源 | 保留 6.84 残差 |
+| `Load(40)` 行号 | 行号在 256 个对象的某字段里，需按类型逐个解析 | 读档能恢复 1484 cells + 复位 + 重启，**不能按行续玩** |
+
+### 6. 可复跑命令（全部已验证）
+
+```powershell
+mingw32-make -f Makefile check                  # 34 个测试二进制 0 failed
+powershell -File tests\verify_gfx.ps1 -SkipDump  # 289 px / PSNR 49.95 / SSIM 0.99971
+python tests\run_all.py --list                  # 145 步
+python scripts\check-docs.py                    # 0 missing
+python scripts\analyze-title-diff.py --phase 14200   # 标题 6.8379
+python tests\verify_load_restart.py             # 读档 A/B/C
+python tests\verify_menu_actions.py             # SAVE/LOAD/OPTION 运行时
+```
+
+### 7. 下一步（不在本窗口内）
+
+1. 立绘/标题的共同缺口：把 `0x42B12C` **之前**那几行顶点初始化读出来（现在只读到
+   源矩形四角，`dest = 源坐标×S` 与原版满屏构图矛盾）；
+2. `Load(40)` 行号：按对象类型解析 `0x441130`，再看 `window +0x2d4`；
+3. `graph_bs` 表情的逐像素验证（需要原版同场景帧）。
+
 ## [未发布] — 2026-12-01（二百三十八续）：去重 —— 我加的菜单运行时段与既有 `verify_menu_actions.py` 重复
 
 ### 1. 发现
