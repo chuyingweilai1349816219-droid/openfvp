@@ -814,7 +814,7 @@ Motion 执行器族的门控是 `g1551 == 0 && g245 == false`（Alpha 支另加 
 （倍率档位条见上：x1.0..x2.8 步长 0.2 + `x禁止`）。
 
 **调用签名（第 194 轮）**：`0x3B220(local0, local1, local16, local17, local18, local19, local26, false)`；
-返回值 `pushtemp → copystack 27`（local27），随后只有 `local27 == 1` 才继续。
+返回值 `pushtemp → copystack 27`（local27）；**返回码是多值**：`0x52055 local27 == 1`、`0x52069 local27 == 2` 两处分派（⇒ 确认 / 另一结果两态）。
 
 **实参来源（第 195 轮，均在 `0x50B96` 内）**：`local16 ← 0x517A5`、`local17 ← 0x517AB`、
 `local26 ← 0x51F4F / 0x51FC4 / 0x5202D`（最后一处紧贴调用）；**`local18`/`local19` 全函数没有任何写点**
