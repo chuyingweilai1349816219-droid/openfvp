@@ -4,6 +4,50 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-01（二百一十续）：两处 MatrixMultiply 都是右乘 —— M = S·T1（顶点坐标系仍未定）
+
+### 1. 实参映射（A 类）
+
+OP 分支尾部 `0x42B467-0x42B477`：
+
+```
+42B467 lea 0x128(%esp),%ecx   ; ecx = esp0+0x128
+42B46E push %ecx              ; esp = esp0-4
+42B46F lea 0x54(%esp),%edx    ; edx = (esp0-4)+0x54 = esp0+0x50
+42B473 push %edx              ; esp = esp0-8
+42B474 mov %edx,%eax
+42B476 push %eax              ; esp = esp0-12
+42B477 call 0x446732          ; D3DXMatrixMultiply（__stdcall，3 参数）
+```
+
+⇒ 实参：`arg1(out) = esp0+0x50`、`arg2(M1) = esp0+0x50`、`arg3(M2) = esp0+0x128`。
+
+**out 与 M1 是同一个地址** —— 即 `M_acc = M_acc × M_new`（右乘累积）。
+
+第一次 `0x42B38D-0x42B396` 是同一模式（`lea 0x54` / `push` / `push` 同址）。
+
+### 2. 由此得到的 OP 分支矩阵
+
+| 步骤 | 地址 | 操作 |
+|---|---|---|
+| 初值 | `0x42B170-0x42B1C0` | 单位矩阵铺栈 |
+| 1 | `0x42B3FA call 0x446744` | `M_acc = M_acc × Scaling(scale_x/1000, scale_y/1000, 1)` |
+| 2 | `0x42B462 call 0x44674A` | `T1 = Translation(prim.x+OP.x+arg.x, prim.y+OP.y+arg.y, 0)` |
+| 3 | `0x42B477 call 0x446732` | `M_acc = M_acc × T1` |
+
+⇒ **M = S·T1**（行向量约定）⇒ 顶点变换 `v·M = (v·S) + T1`。
+
+### 3. 仍然不符（诚实负面）
+
+按 `v = (图头 − OP)`（`ref/exe-rs-transform.json` 对 RS 分支给出的顶点定义）代入澪：
+`v·S + T1 = (-714,-934)·0.6 + (1032,1872) = (604, 1312)` —— 仍然只露顶部。
+
+所以**最后一个未知量是顶点 v 的内容**。`0x42B4DD` 的输入向量在 `esp+0x9c`，
+它由 `0x42B12C-0x42B133`（`fildl 0x18(%esp)` → `fstps 0x9c(%esp)`）写入，
+而 `0x18(%esp)` 的源头还没追到。下一轮从 `0x42B0C0` 往前读，把 v 的三个分量定死。
+
+门禁：`make check` 全绿；`verify_gfx` 289 px / PSNR 49.95 / SSIM 0.99971（未动）。
+
 ## [未发布] — 2026-12-01（二百零九续）：`PrimSetOP` handler 全读 —— 只对 sprite 生效，置 bit1
 
 ### 1. `0x43BA90` 逐指令（A 类）
