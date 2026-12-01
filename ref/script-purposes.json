@@ -202,13 +202,13 @@
   },
   "0x3F389": {
    "purpose": "**MotionAlpha 执行器**（8 参）：**Motion 执行器族**统一骨架：① `arg2`（槽 253）三态归一（false→false / 1→true / 其它 false）；② 门控 `g1551 == 0 && g245 == false`（+ 本族附加门，见下）；③ 发起 Motion*（syscall 的 argv[0] = **最先压**的那个值）；④ `arg2 == true` 时用对应 *Test 轮询，`Test 为真 && slot250 > 1` 后 `call 0x23827`（ThreadNext）。 实参：`arg8`=prim、`arg6`=目标 alpha、`arg5`=ms、`arg3`=?、`arg2`=是否轮询；附加门是 `g91 != true`；`arg8 == 36` 时把 `arg1==true` 写进 `g1312`。syscall `42 MotionAlpha` + `44 MotionAlphaTest`。",
-   "evidence": "initstack[8,0]；0x3F38C..0x3F3B0 arg4 三态；0x3F3B2 门控 g1551/g245，0x3F3C3 `g91 != true`；0x3F3D1 `arg8 == 36` → 0x3F3E9 g1312=true / 0x3F3FB g1312=false；0x3F405..0x3F409 压 slot250/252/253 → 0x3F40B `syscall 42`；0x3F419 `syscall 44`；0x3F42A `call 0x23827`",
+   "evidence": "initstack[8,0]；0x3F38C..0x3F3B0 arg4 三态；0x3F3B2 门控 g1551/g245，0x3F3C3 `g91 != true`；0x3F3D1 `arg8 == 36` → 0x3F3E9 g1312=true / 0x3F3FB g1312=false；0x3F405..0x3F409 压 slot250/252/253 → 0x3F40B `syscall 42`；0x3F419 `syscall 44`；0x3F42A `call 0x23827`；门控 `g1551` 的语义见 §4.26（= OPTION 键 2 的「动画/等待跳过」值，非 0 时本执行器直接 ret）",
    "confidence": "A",
    "next": null
   },
   "0x3F436": {
    "purpose": "**MotionMove 执行器**（10 参）：**Motion 执行器族**统一骨架：① `arg2`（槽 253）三态归一（false→false / 1→true / 其它 false）；② 门控 `g1551 == 0 && g245 == false`（+ 本族附加门，见下）；③ 发起 Motion*（syscall 的 argv[0] = **最先压**的那个值）；④ `arg2 == true` 时用对应 *Test 轮询，`Test 为真 && slot250 > 1` 后 `call 0x23827`（ThreadNext）。 实参：`arg10`=prim、`arg9..arg6`=(x1,y1,x2,y2)、`arg5`=ms、`arg4`=mode、`arg3`=flag（经 `call 0x35A37` = FloatToInt + MotionMove）、`arg1`=−1 特例门、`arg2`=是否轮询。syscall `50 MotionMoveTest`。",
-   "evidence": "initstack[10,0]；0x3F439 arg2 三态；0x3F45F 门控 + 0x3F46B arg1 与 −1 比较；0x3F485..0x3F493 压 slot245..252 → 0x3F495 `call 0x35A37`；0x3F4A5 `syscall 50`；0x3F4B6 `call 0x23827`",
+   "evidence": "initstack[10,0]；0x3F439 arg2 三态；0x3F45F 门控 + 0x3F46B arg1 与 −1 比较；0x3F485..0x3F493 压 slot245..252 → 0x3F495 `call 0x35A37`；0x3F4A5 `syscall 50`；0x3F4B6 `call 0x23827`；门控 `g1551` 的语义见 §4.26（= OPTION 键 2 的「动画/等待跳过」值，非 0 时本执行器直接 ret）",
    "confidence": "A",
    "next": null
   },
@@ -340,7 +340,7 @@
   },
   "0x3F53E": {
    "purpose": "**MotionMoveS2 执行器**（10 参）：**Motion 执行器族**统一骨架：① `arg2`（槽 253）三态归一（false→false / 1→true / 其它 false）；② 门控 `g1551 == 0 && g245 == false`（+ 本族附加门，见下）；③ 发起 Motion*（syscall 的 argv[0] = **最先压**的那个值）；④ `arg2 == true` 时用对应 *Test 轮询，`Test 为真 && slot250 > 1` 后 `call 0x23827`（ThreadNext）。 实参：`arg10`=prim、`arg9..arg4` = MotionMoveS2 的 5 个参数（缩放×4 + ms，见 ref/exe-motion-params.json 的 54 号约束）、`arg3`=flag、`arg1`=−1 特例门、`arg2`=是否轮询。syscall `54 MotionMoveS2` + `56 MotionMoveS2Test`。",
-   "evidence": "initstack[10,0]；0x3F541..0x3F565 arg2 三态；0x3F567 门控 + 0x3F573 arg1 与 −1；0x3F583..0x3F591 压 slot245..252 → 0x3F593 `syscall 54`；0x3F5A1 `syscall 56`；0x3F5B2 `call 0x23827`",
+   "evidence": "initstack[10,0]；0x3F541..0x3F565 arg2 三态；0x3F567 门控 + 0x3F573 arg1 与 −1；0x3F583..0x3F591 压 slot245..252 → 0x3F593 `syscall 54`；0x3F5A1 `syscall 56`；0x3F5B2 `call 0x23827`；门控 `g1551` 的语义见 §4.26（= OPTION 键 2 的「动画/等待跳过」值，非 0 时本执行器直接 ret）",
    "confidence": "A",
    "next": null
   },
@@ -610,7 +610,7 @@
   },
   "0x3F5BE": {
    "purpose": "**MotionMoveR 执行器**（8 参）：**Motion 执行器族**统一骨架：① `arg2`（槽 253）三态归一（false→false / 1→true / 其它 false）；② 门控 `g1551 == 0 && g245 == false`（+ 本族附加门，见下）；③ 发起 Motion*（syscall 的 argv[0] = **最先压**的那个值）；④ `arg2 == true` 时用对应 *Test 轮询，`Test 为真 && slot250 > 1` 后 `call 0x23827`（ThreadNext）。 实参：`arg8`=prim、`arg7..arg3` = MotionMoveR 的 5 个参数、`arg1`=−1 特例门、`arg2`=是否轮询。syscall `51 MotionMoveR` + `53 MotionMoveRTest`。",
-   "evidence": "initstack[8,0]；0x3F5C1..0x3F5E5 arg2 三态；0x3F5E7 门控 + 0x3F5F3 arg1 与 −1；0x3F603..0x3F60D 压 slot247..252 → 0x3F60F `syscall 51`；0x3F61D `syscall 53`；0x3F5B2 `call 0x23827`",
+   "evidence": "initstack[8,0]；0x3F5C1..0x3F5E5 arg2 三态；0x3F5E7 门控 + 0x3F5F3 arg1 与 −1；0x3F603..0x3F60D 压 slot247..252 → 0x3F60F `syscall 51`；0x3F61D `syscall 53`；0x3F5B2 `call 0x23827`；门控 `g1551` 的语义见 §4.26（= OPTION 键 2 的「动画/等待跳过」值，非 0 时本执行器直接 ret）",
    "confidence": "A",
    "next": null
   },
@@ -1047,10 +1047,10 @@
    "next": null
   },
   "0x25E93": {
-   "purpose": "**OPTION 选项应用函数** `0x25E93(键, 值)`：按 62 个键分支把值落到全局/引擎（键 33→g1408 等）",
-   "evidence": "与 `docs/option-screen.md` 既有结论一致（62 个键分支 = 1..59 + 100/101/102）；本函数 1,017 条指令、syscall AudioLoad/AudioPlay/AudioVol、字符串 voice/、写 g1305/g1380/g1382/g1383；9 调用点",
+   "purpose": "**OPTION 选项应用函数** `0x25E93(键, 值)`：按 62 个键分支把值落到全局/引擎（键 33→g1408 等）。**前 12 个键的分派表本轮抄出**：键 2→**g1551**（动画/等待跳过）、键 3→g1552、键 4→g1574、键 5→g1581、键 6→g1575、键 7→g1577、键 8→g1564、键 9→g1567；键 1/10/11/12 与 100/101 走多分支、键 102→g1422。",
+   "evidence": "`pushstack 253` 逐值 eq：0x25F1D 键2 → 0x25F29 `popglobal 1551`；0x25F31 键3 → 0x25F3D g1552；0x25F45 键4 → g1574；0x25F5E 键5 → g1581；0x25F72 键6 → g1575；0x25F86 键7 → g1577；0x25F9A 键8 → g1564；0x25FAE 键9 → g1567；0x25EA5 键102 → g1422",
    "confidence": "A",
-   "next": null
+   "next": "键 1/10/11/12 与 100/101 的多分支落点未逐个抄：下一步读 0x25FB8..0x26060"
   },
   "0x26A63": {
    "purpose": "音量设置：`AudioVol` + 写 `global[1380..1383]`（OPTION 音量项的执行体）",
@@ -1180,7 +1180,7 @@
   },
   "0x3F4C2": {
    "purpose": "**MotionMoveZ 执行器**（8 参）：**Motion 执行器族**统一骨架：① `arg2`（槽 253）三态归一（false→false / 1→true / 其它 false）；② 门控 `g1551 == 0 && g245 == false`（+ 本族附加门，见下）；③ 发起 Motion*（syscall 的 argv[0] = **最先压**的那个值）；④ `arg2 == true` 时用对应 *Test 轮询，`Test 为真 && slot250 > 1` 后 `call 0x23827`（ThreadNext）。 实参：`arg8`=prim、`arg7`=z1、`arg6`=z2、`arg5`=ms、`arg4`=mode、`arg3`=flag、`arg1`=−1 特例门、`arg2`=是否轮询。syscall `57 MotionMoveZ` + `59 MotionMoveZTest`。",
-   "evidence": "initstack[8,0]；0x3F4C5..0x3F4E9 arg2 三态；0x3F4EB 门控 + 0x3F4F7 arg1 与 −1；0x3F507..0x3F511 压 slot247..252 → 0x3F513 `syscall 57`；0x3F521 `syscall 59`；0x3F532 `call 0x23827`",
+   "evidence": "initstack[8,0]；0x3F4C5..0x3F4E9 arg2 三态；0x3F4EB 门控 + 0x3F4F7 arg1 与 −1；0x3F507..0x3F511 压 slot247..252 → 0x3F513 `syscall 57`；0x3F521 `syscall 59`；0x3F532 `call 0x23827`；门控 `g1551` 的语义见 §4.26（= OPTION 键 2 的「动画/等待跳过」值，非 0 时本执行器直接 ret）",
    "confidence": "A",
    "next": null
   },
@@ -2985,10 +2985,10 @@
    "next": "具体作用的图元/界面未定：下一步读调用者 0x69E20, 0x6CC90 与函数体"
   },
   "0x6CE71": {
-   "purpose": "引擎命令组合（SoundTypeVol×5、CursorChange×1、TextFontSet×1、SoundMasterVol×1；769 条指令）",
-   "evidence": "syscall 统计：SoundTypeVol×5、CursorChange×1、TextFontSet×1、SoundMasterVol×1；4 个调用点；写全局 g1549,g1550,g1551,g1552",
-   "confidence": "G",
-   "next": "具体作用的图元/界面未定：下一步读调用者 0x6D75B 与函数体"
+   "purpose": "**选项默认值回填器**（1 参）：`arg1 == true || g1422 == 1` 时把默认值表落进全局：`g943→g1551`、`g944→g1552`、`g945→g1574`、`g946→g1575`、`g947→g1576` …；同时组合引擎命令（SoundTypeVol×5、CursorChange、TextFontSet、SoundMasterVol）。**g1551 就是「动画/等待跳过」的开关值**（见 §4.26）。",
+   "evidence": "0x6CE74 `pushstack 254` == true 或 0x6CE78 `g1422 == 1` → 继续；0x6CE84 `pushglobal 943 → popglobal 1551`、0x6CE8A g944→g1552、0x6CE90 g945→g1574、0x6CE96 g946→g1575、0x6CE9C g947→g1576；syscall SoundTypeVol×5/CursorChange/TextFontSet/SoundMasterVol；4 个调用点",
+   "confidence": "A",
+   "next": "g943..g947 这张默认值表本身由谁写：下一步查 g943 的写点"
   },
   "0x6D75B": {
    "purpose": "引擎命令组合（TextFontCount×2、TextFontName×1；36 条指令）",

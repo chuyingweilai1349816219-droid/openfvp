@@ -268,6 +268,29 @@ def verify_hcb(ins):
     check(len(tn) == 4, '四个执行器用 call 0x23827（ThreadNext）让出线程（实际 %d）'
           % len(tn))
 
+    print('== 7. 动画跳过门控：g1551 / g245 / g91')
+    w1551 = sorted(p for p in pcs if at(p)[0] == 0x15 and at(p)[2][0] == 1551)
+    check(w1551 == [0x25F29, 0x6CE87],
+          'g1551 两个写点 = 选项 setter(0x25F29) + 默认回填(0x6CE87)：%r'
+          % ['0x%05X' % p for p in w1551])
+    check(at(0x6CE84)[0] == 0x0F and at(0x6CE84)[2][0] == 943 and
+          at(0x6CE87)[0] == 0x15 and at(0x6CE87)[2][0] == 1551,
+          '0x6CE84/0x6CE87：g943 → g1551（默认值回填）')
+    w245 = sorted(p for p in pcs if at(p)[0] == 0x15 and at(p)[2][0] == 245)
+    check(w245 == [0x2395E, 0x23967],
+          'g245 只有两个写点（0x2395E true / 0x23967 false）实际 %r'
+          % ['0x%05X' % p for p in w245])
+    # 这两个写者所在的小函数零引用
+    for fn, tgt in ((0x2395A, 0x2395E), (0x23963, 0x23967)):
+        refs = [p for p in pcs
+                if (at(p)[0] == 0x02 and at(p)[2][0] == fn) or
+                   (at(p)[0] in (0x0A, 0x0B, 0x0C) and at(p)[2][0] == fn)]
+        check(not refs, '0x%05X（写 g245 的小函数）零引用（实际 %d 处）'
+              % (fn, len(refs)))
+    w91 = sorted(p for p in pcs if at(p)[0] == 0x15 and at(p)[2][0] == 91)
+    check(w91 == [0x38B67, 0x3923E, 0x392A6, 0x39D1C],
+          'g91 四个写点：%r' % ['0x%05X' % p for p in w91])
+
 def main():
     verify_frozen()
     if os.path.isfile(HCB):
