@@ -504,6 +504,22 @@ def check_option(d, ins):
     if bykey['70']['option_values'] != ['False', 'True']:
         fails.append('key 70 option values %r, expected False/True'
                      % (bykey['70']['option_values'],))
+
+    # 第 132 轮：200 的 5 行几何完全相同（= 5 个界面各注册一份，不是 5 个位置）
+    k200 = bykey['200']['rows']
+    if len(k200) != 5:
+        fails.append('key 200 has %d rows, expected 5' % len(k200))
+    geo = set()
+    for s in defs['sites']:
+        if s['kind'] == 'literal' and col(s['args'], 1336) == 2 and col(s['args'], 1353) == 200:
+            geo.add((col(s['args'], 1337), col(s['args'], 1339), col(s['args'], 1343)))
+    if len(geo) != 1:
+        fails.append('key 200 rows have %d distinct geometries, expected 1' % len(geo))
+    # 0x72578 的调用点前不压参数（它直接读 global[1406]）
+    if ins[0x715BF][2][0] != 0x72578:
+        fails.append('0x715BF is not the call to 0x72578')
+    if ins[0x715BA][1] != 'jmpcond':
+        fails.append('0x715BA is not the jmpcond right before the handler call')
     return fails
 
 
