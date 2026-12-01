@@ -1169,12 +1169,10 @@ def build_steps(args):
     vea = os.path.join(HERE, 'verify_esc_menu_actions.py')
     steps.append(Step('verify_esc_menu_actions.py', [PY, '-X', 'utf8', vea], 120,
                       skip_reason=None,
-                      note='5 pick branches still call real actions (SAVE->write_save_preview, '
+                      note='static only: the 5 pick branches still call real actions (SAVE->write_save_preview, '
                            'LOAD->save_list_active, OPTION->panel, TITLE->title_active, '
-                           'QUIT->win.quit) and the log still marks the menu as a substitute; '
-                           'then runs the shell twice with --menu-at/--menu-pick: SAVE must '
-                           'write the preview file and LOAD must open the 6-slot save list '
-                           '(SKIP when fvp.exe or the slot is absent)'))
+                           'QUIT->win.quit) and the log still marks the menu as a substitute. '
+                           'SAVE/LOAD runtime behaviour lives in verify_menu_actions.py'))
 
     # 表情部件按位图头坐标合成（docs/render-model.md §1.4）
     vpc = os.path.join(HERE, 'verify_parts_compose.py')

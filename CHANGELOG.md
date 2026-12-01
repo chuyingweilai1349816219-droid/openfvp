@@ -4,6 +4,52 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-01（二百三十八续）：去重 —— 我加的菜单运行时段与既有 `verify_menu_actions.py` 重复
+
+### 1. 发现
+
+`tests/` 下已经有 **105 个** `verify_*.py`，其中 `verify_menu_actions.py`（`run_all.py`
+第 1388 行注册，900 s 上限）**早就在做** SAVE/LOAD/OPTION 的运行时验证：
+
+```
+SAVE   -> 用 --save-template + --save-preview 写一份真实模板存档到 out/，
+          断言文件存在、大小 > 500 KB、时间戳是今年
+LOAD   -> 打开存档列表，断言日志报出的可读槽数与磁盘上的 sNNN.bin 数一致
+OPTION -> 打开只读设置面板，断言日志 + 截图下半部分有面板文字墨迹
+```
+
+而我第 92/93 轮往 `verify_esc_menu_actions.py` 里加的「跑两次外壳、断言 SAVE 写文件 +
+LOAD 开 6 槽」**正是它的子集**。同一行为被两道门禁各跑一遍，白白多花约 20 s。
+
+### 2. 处理
+
+| 文件 | 变化 |
+|---|---|
+| `tests/verify_esc_menu_actions.py` | 删掉 `_run_head()` / `runtime_check()` / `subprocess` 依赖，**只保留它独有的静态检查**（5 个 `pick` 分支 + 动作 + 标签 + substitute 标注），输出里注明「运行时行为见 `verify_menu_actions.py`」 |
+| `tests/run_all.py` | note 改成 `static only: ...`，并指明运行时段在另一个文件 |
+
+简化后仍 PASS：
+
+```
+checked 5 pick branches, 5 labels, substitute note present
+NOTE: SAVE/LOAD runtime behaviour is covered by tests/verify_menu_actions.py
+RESULT: PASS
+```
+
+### 3. 教训（与上一轮同一类）
+
+上一轮是「没查就覆盖文件」，这一轮是「没查就重复造门禁」。两次都是**动手前没摸清
+现有资产**。以后新增任何测试/脚本前，先 `glob tests/verify_*.py` + `grep run_all.py`
+确认它是否已经存在或已被覆盖。
+
+### 4. 净结果
+
+| 项 | 状态 |
+|---|---|
+| 套件步数 | **145**（不变；`verify_esc_menu_actions.py` 仍在，只是变轻） |
+| 覆盖 | 不减少（运行时行为由 `verify_menu_actions.py` 覆盖，静态检查由本文件覆盖） |
+| 冗余 | 去掉一处重复执行 |
+
 ## [未发布] — 2026-12-01（二百三十七续）：我覆盖了一个已存在的门禁文件 —— 已恢复，记录教训
 
 ### 1. 犯了什么错
