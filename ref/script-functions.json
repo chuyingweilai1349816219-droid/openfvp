@@ -43865,9 +43865,9 @@
    "immediates_n": 8,
    "strings": [],
    "sig": "(none)",
-   "purpose": "按钮状态切到 prim 64/65/85（按 g200 两态；调 0x3DA2E）",
-   "purpose_evidence": "`g248 0 eq`、`T G203`；`64 0/65 1/85 0 c0x23804`、`65 2 2 c0x35D14`；`g200 F eq` 分支 → c0x3DA2E",
-   "purpose_next": "g200 语义未定",
+   "purpose": "**UI 收起/切换尾巴**（无参）：若 `g248 == 0` 先 `call 0x415AE(4,false,false)`（与 OPTION 键 10/11/12 同一引擎命令）并置 `g203 = true`；随后按 `g200` 决定prim 64/65/85… 的显隐（PrimSetDraw）。章节过场输入分支（`0x5B1C4`）调它收起界面。",
+   "purpose_evidence": "initstack[0,0]；0x3CE38 `g248 == 0` → 0x3CE47 `call 0x415AE(4,false,false)` + 0x3CE4D `g203 = true`；0x3CE50 `g200 == false` → 0x3CE5A `call 0x23804(64,0)`、0x3CE63 `(65,1)`、0x3CE6C `(85,0)` …；调用点 0x5B1C4（g92 过场输入分支内）",
+   "purpose_next": "prim 64/65/85 之后还有哪些图元与 `g248`/`g200` 的语义：下一步读 0x3CE6C..0x3CF40",
    "purpose_confidence": "G"
   },
   {
