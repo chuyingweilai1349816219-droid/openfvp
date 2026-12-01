@@ -133,6 +133,132 @@
    "evidence": "0x3A5E99 pushstring 'つかさ章'；被 0x7DFAD(global[106]==105)/0x7E45C/0x7E745 调用；0x7DF6A 条件不成立时 0x7DF80 jmp 到它",
    "confidence": "A",
    "next": null
+  },
+  "0x3A2EE": {
+   "purpose": "台词行入口 thunk（**51,093 个调用点，全脚本最多**）：把 4 个实参原样转发给 0x3A11F",
+   "evidence": "0x3A2EE initstack[4,0] → 0x3A2F1..0x3A2F7 pushstack 251/252/253/254 → 0x3A2F9 call 0x3A11F；0x3A11F 是 initstack[4,0]（文本窗口更新链，内部再调 0x4B189/0x41493）",
+   "confidence": "A",
+   "next": "0x3A11F 的内部语义（文本窗口更新/演出）未逐个定名，下一步读 0x3A11F..0x3A2EE"
+  },
+  "0x3B216": {
+   "purpose": "等待玩家输入 thunk（**51,079 个调用点**）：0 参转发到 0x3AB0D",
+   "evidence": "0x3B216 initstack[0,0] → 0x3B219 call 0x3AB0D；0x3AB0D = initstack[0,20]，0x3AB18 syscall 34（InputGetState）轮询，并读 global[1566] 决定是否提前返回",
+   "confidence": "A",
+   "next": null
+  },
+  "0x23827": {
+   "purpose": "线程让出 thunk：直接 `ThreadNext`（0 参）",
+   "evidence": "0x23827 initstack[0,0] → 0x2382A syscall 133（ThreadNext）→ ret；308 个调用点",
+   "confidence": "A",
+   "next": null
+  },
+  "0x23804": {
+   "purpose": "PrimSetDraw 包装：arg2（prim id）为 false 时直接返回，arg1 缺省为 true",
+   "evidence": "0x23807 pushstack[253]/pushfalse/eq → 0x23810 ret；0x23811 若 arg1==false 则 arg1=1；0x2381E pushstack 253/254 → 0x23822 syscall 85 之前的 PrimSetDraw（argc=2）",
+   "confidence": "A",
+   "next": null
+  },
+  "0x0E4ED": {
+   "purpose": "立绘差分包装族第一步「清场」：依次复位 motion/prims/text，最后 global[79]=0",
+   "evidence": "0x0E4F0 call 0x3DB12 → 0x0E4F5..0x0E4F9 四个 false + call 0x3F53E → 0x0E4FE call 0x2374C → 0x0E503 call 0x157A1 → 0x0E508 call 0x150CD → 0x0E50D global[79]=0；被 946 处调用",
+   "confidence": "G",
+   "next": "被调的 0x3DB12/0x3F53E/0x2374C/0x157A1/0x150CD 各自职责未定"
+  },
+  "0x3E64F": {
+   "purpose": "立绘差分包装族第二步「装载素材 + 建 prim」：10 个实参；被 732 个包装器与 948 处调用",
+   "evidence": "0x3E64F initstack[10,0]；syscall GraphLoad（字符串 graph_vis1/、graph_vis2/）、PrimSetNull、PrimSetZ、PrimSetRS；0x3E657 global[116]=true、0x3E65B global[16]=1、0x3E660 global[8]=0、0x3E66E global[161]=2、0x3EA91 global[242]=true",
+   "confidence": "G",
+   "next": "10 个实参逐个定名，下一步读 0x3E678..0x3E9A0 的分支与 GraphLoad/PrimSetZ 的实参来源"
+  },
+  "0x0E514": {
+   "purpose": "立绘差分包装族第三步「显示 / 等待」：缺省化 arg2/arg3 后显示，结束时 global[15]=false",
+   "evidence": "0x0E517 call 0x756F0；0x0E51C 读 global[15]；0x0E526/0x0E533 对 arg3/arg2 做 false→1 缺省化；0x0E70C call 0x3DB12、0x0E712 global[15]=false；被 946 处调用",
+   "confidence": "G",
+   "next": "中间的显示/等待分支（0x0E540..0x0E700）未逐条定名"
+  },
+  "0x0E717": {
+   "purpose": "场景清场重绘（变体 A，0 参）：global[862]=1 后复位 motion/prims/text，末尾按 -1 重设文本",
+   "evidence": "0x0E71A global[862]=1 → 0x0E71F call 0x3DB12 → 0x0E728 call 0x3F53E → 0x0E72D call 0x2374C → 0x0E732 call 0x3EC40 → 0x0E738 call 0x157A1 → 0x0E73D call 0x4AFB8 → 0x0E744 call 0x150CD → 0x0E74A arg=-1 调 0x3E0E5；627 个调用点",
+   "confidence": "G",
+   "next": "-1 与 0x0E75B 的 -2 分别代表什么（文本通道？）下一步读 0x3E0E5"
+  },
+  "0x0E75B": {
+   "purpose": "场景清场重绘（变体 B，0 参）：与 0x0E717 同体，仅末尾传 -2 给 0x3E0E5",
+   "evidence": "0x0E75B..0x0E798 与 0x0E717..0x0E754 逐条同构，唯一差异在 0x0E790 pushint8 2 / neg（-2）；482 个调用点",
+   "confidence": "G",
+   "next": "同 0x0E717"
+  },
+  "0x42255": {
+   "purpose": "音乐淡出停止：两个通道 global[207]/global[208] 各 `AudioStop(通道, 时长)`，并清 global[209]/[211]",
+   "evidence": "0x42258 若 arg1==false → 时长=4500，否则 时长=arg1+2000（0x42261/0x4226B）；0x42273 g209=0、0x42278 g211=0；0x4227D AudioStop(g208, 时长)、0x42285 AudioStop(g207, 时长)",
+   "confidence": "A",
+   "next": null
+  },
+  "0x42E14": {
+   "purpose": "转场（dissolve）执行一步：arg1==1 时先读输入，置 global[23]=true，再 7 实参 + (-1) 调 0x42D32 并 `DissolveWait`",
+   "evidence": "0x42E17 arg1==1 → 0x42E25 call 0x37913（InputGetState 包装）；0x42E2B global[23]=true；0x42E2E..0x42E3A push 248..254 七个实参 + 0x42E3C (-1) → call 0x42D32；0x42E45 syscall 15（DissolveWait）",
+   "confidence": "G",
+   "next": "0x42D32 与 7 个实参的语义未定，下一步读 0x42D32"
+  },
+  "0x3F389": {
+   "purpose": "alpha 动画执行器：`MotionAlpha` + `MotionAlphaTest`，受 global[1551]/[245]/[91] 状态门控",
+   "evidence": "0x3F389 initstack[8,0]；0x3F38C 起对 arg5 做 false/true→false 归一；0x3F3B2 读 global[1551]==0 且 global[245]==false 且 global[91]!=true 才继续；syscall MotionAlpha/MotionAlphaTest；787 个调用点",
+   "confidence": "G",
+   "next": "8 个实参逐个定名，下一步读 0x3F3CD..0x3F436"
+  },
+  "0x3F436": {
+   "purpose": "位移动画执行器：`MotionMoveTest`，arg2 != -1 且状态门控通过时推进",
+   "evidence": "0x3F436 initstack[10,0]；0x3F439 对 arg2 做 false/true 归一；0x3F45F 读 global[1551]/[245] 且 arg1 != -1；syscall MotionMoveTest；254 个调用点",
+   "confidence": "G",
+   "next": "10 个实参逐个定名，下一步读 0x3F472..0x3F53E"
+  },
+  "0x42E9C": {
+   "purpose": "转场（dissolve）主函数：按 graph/diss00..dissNN 序列演出 + `DissolveWait`，置 global[116]/[23]=true",
+   "evidence": "0x42E9C initstack[9,3]；0x42E9F global[116]=true、0x42EA3 global[23]=true；0x42EB1 call 0x3DB12；字符串 graph/diss00、graph/diss01…；syscall DissolveWait、MotionAlphaTest、PrimSet*；3,221 个调用点",
+   "confidence": "G",
+   "next": "9 个实参（dissolve 类型/时长/方向？）逐个定名，下一步读 0x42EC1..0x43700 的分支"
+  },
+  "0x3F720": {
+   "purpose": "控制脉冲 / 3D 演出：`ControlPulse` + `V3DMotionTest`，置 global[17]/[18] 门控状态",
+   "evidence": "0x3F723 global[17]=true、0x3F727 global[18]=true；0x3F72B.. 对 arg6/arg5 做 false→0/1 缺省化；syscall ControlPulse、V3DMotionTest；2,887 个调用点",
+   "confidence": "G",
+   "next": "11 个实参逐个定名，下一步读 0x3F7F4..0x3F8C4"
+  },
+  "0x4166E": {
+   "purpose": "SE（音效）播放：`se/` + IntToText 拼编号 → SoundLoad/SoundPlay/SoundStop",
+   "evidence": "0x41675 pushstring \"se/\"；0x4167F pushint8 3 + syscall 24（IntToText）把 arg4 转文本拼成资源名；syscall SoundLoad/SoundPlay/SoundStop；写 global[270]/[271]/[272]；1,491 个调用点",
+   "confidence": "G",
+   "next": "4 个实参与 3 个全局（通道/音量/句柄）的对应，下一步读 0x41690..0x41960"
+  },
+  "0x419B9": {
+   "purpose": "环境音 SE 播放：`se_env/` + IntToText 拼编号 → SoundLoad/SoundPlay（通道 g264/g265/g266）",
+   "evidence": "0x419B9 initstack[4,4]；字符串 se_env/；syscall IntToText/SoundLoad/SoundPlay/SoundStop/SoundTypeVol；写 global[264]/[265]/[266]；227 个调用点",
+   "confidence": "G",
+   "next": "与 0x4166E 的差异（通道/音量分组）下一步读 0x41BC7..0x41E00"
+  },
+  "0x6E1BA": {
+   "purpose": "表行追加：把 global[1358..1362] 的 5 个值 + 10 个实参写入 garr[1368..1372]，并递增 global[1366]/[1367]",
+   "evidence": "0x6E1BD .. 0x6E1E2 依次 garr_write 1368/1369/1370/1371/1372（值来自 global[1358..1362]）；0x6E2D3 global[1366]+=、0x6E2DC global[1367]+=；initstack[10,0]；990 个调用点",
+   "confidence": "G",
+   "next": "这 5 列属于哪张表/哪个界面（与 OPTION 的 garr[1336..1357] 是不同区段），下一步找 g1366 的读者"
+  },
+  "0x3F6A0": {
+   "purpose": "演出参数设置：置 global[17]=true 作门控，缺省化 arg1/arg3 后写 global[798]/[799]，结束清 global[17]",
+   "evidence": "0x3F6A3 global[17]=true；0x3F6B0 arg1 缺省 1；0x3F6BD global[797] 作 arg3 缺省；0x3F712 global[798]=arg2、0x3F717 global[799]=arg3；0x3F71A global[17]=false；56 条指令、1,035 调用点",
+   "confidence": "G",
+   "next": "global[797]/[798]/[799] 的读者未定，下一步找 pushglobal 797/798/799"
+  },
+  "0x24072": {
+   "purpose": "输入状态刷新 + 后续处理：arg2==1 时先调 0x37913（InputGetState 包装），再调 0x24001(arg2, arg1)",
+   "evidence": "0x24075 arg2==1 → 0x2407F 四个 false + call 0x37913；随后 0x24088 pushstack 253/254 + call 0x24001；2,536 个调用点",
+   "confidence": "G",
+   "next": "0x24001 的语义未定，下一步读 0x24001"
+  },
+  "0x2354B": {
+   "purpose": "文本/位置工具（4 参）：arg2 必须落在 0..32 才生效；先调 0x234E3、0x23545，再调 0x2361B",
+   "evidence": "0x2354E pushstack 251/252/254 → call 0x234E3；0x23559 pushstack 251 + 两个 false → call 0x23545；0x23562 检查 arg2 不在 (-∞,0] 且 [32,+∞) 之外才继续；0x2357B call 0x2361B；648 个调用点",
+   "confidence": "?",
+   "next": "0x234E3 / 0x23545 / 0x2361B 各自职责未定，下一步读这三个（均在 0x23000..0x23750）"
   }
  }
 }

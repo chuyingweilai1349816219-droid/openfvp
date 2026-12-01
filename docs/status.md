@@ -1,4 +1,4 @@
-# 项目现状与差距总表（第 143 轮收尾）
+# 项目现状与差距总表（第 144 轮收尾）
 
 > 本项目由 **6amm** 辅助 DeepSeek 完成，其中所有代码由 DeepSeek 生成。
 > 赞助：<https://afdian.com/a/6ammm>
@@ -88,6 +88,10 @@
 | 背景装载族 | **57 个**装载器体内有地名 + `BGxxx_NNN`，全部写 `global[62]`（当前背景）且 `call 0x3AAEF`；`0x328E5` 不满足结构，单列例外 ⇒ 这张表就是场景清单 | `ref/script-scenes.json`；例 `0x0E9AA`=食堂/BG002_000、`0x13677`=空/BG062_000 |
 | 立绘差分包装族 | **732 个**函数的指令形状与模板 `0x01A1E` 逐 token 相同，体内恰一个素材名，开头各写一个自己的 flag 全局（`g1669..g2569` 全族无重复） | `ref/script-asset-wrappers.json`；前缀 MIO150/KANA148/SHINKU131/KYO108/ETC106/TSUKASA89 |
 | 覆盖口径（第 143 轮） | 用途落点 **823 / 2,249 = 36.6%**（A 人工 21 / G 机检 801 / ? 1），指令 **79.2%**；G = 「同一形状模板 + 体内字符串」机检，可回字节码核对 | `ref/script-purposes-generated.json` + `scripts/apply-script-purposes.py --check` |
+| 生成包装器四族 | **735 个**函数按精确指令形状定名：W1 立绘语句 **674**（16 条指令模板 → `call 0x474AD`）、W2 BGM **42**（`global[1617+i]=true` → `call 0x41C24`）、W3 全局 setter **9**、W4 空函数 **10** | `ref/script-wrappers.json`；门禁 `tests/verify_script_wrappers.py` |
+| 热点 thunk | `0x3A2EE` = 台词行 thunk（**51,093 调用点，全脚本最多**）→ `0x3A11F`；`0x3B216` = 等待输入 thunk（51,079）→ `0x3AB0D`（InputGetState 轮询）；`0x23827` = ThreadNext 让出 | `0x3A2EE`/`0x3B216`/`0x23827` 字节码 |
+| 音乐/转场/动画 | `0x42255` = 音乐淡出停止（两通道 `AudioStop`，时长 0→4500 否则 +2000）；`0x42E14`/`0x42E9C` = 转场（`graph/diss00..` + `DissolveWait`）；`0x3F389`/`0x3F436` = alpha/位移执行器 | 各函数体内 syscall 与全局 |
+| 覆盖口径（第 144 轮） | 用途落点 **1,579 / 2,249 = 70.2%**（A 26 / G 1,551 / ? 2），指令 **80.7%**；剩余 670 个：21+ 72 / 6-20 114 / 2-5 223 / 1 次 241 | `scripts/apply-script-purposes.py --check`；`docs/script-map.md` §2/§7 |
 
 ### 主动降级（缺最后一环，不猜、不改坏）
 

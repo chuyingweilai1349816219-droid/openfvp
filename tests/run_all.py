@@ -641,6 +641,14 @@ def build_steps(args):
                       note='732 asset wrappers share one shape (own flag global), 57 '
                            'background loaders write global[62], 11 speaker name plates'))
 
+    # 6.477 生成包装器四族（第 144 轮：674 立绘语句 + 42 BGM + 9 setter + 10 空函数；
+    #       缺 HCB 时自己 SKIP，只校验冻结 JSON）
+    vsw = os.path.join(HERE, 'verify_script_wrappers.py')
+    steps.append(Step('verify_script_wrappers.py', [PY, '-X', 'utf8', vsw], 900,
+                      skip_reason=None,
+                      note='674 display-statement wrappers call 0x474AD with 4 constants + '
+                           '9 forwarded args; 42 BGM wrappers call 0x41C24'))
+
     # 6.48 标题画面场景的脚本侧事实（素材/槽位/菜单项图元号；缺 HCB 时自己 SKIP）
     vts = os.path.join(HERE, 'verify_title_scene.py')
     steps.append(Step('verify_title_scene.py', [PY, '-X', 'utf8', vts], 900,

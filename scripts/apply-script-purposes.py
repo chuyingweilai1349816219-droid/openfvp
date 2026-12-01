@@ -25,6 +25,7 @@ ROOT = os.path.dirname(HERE)
 FUNCS = os.path.join(ROOT, 'ref', 'script-functions.json')
 PURP = os.path.join(ROOT, 'ref', 'script-purposes.json')
 GEN = os.path.join(ROOT, 'ref', 'script-purposes-generated.json')
+GEN2 = os.path.join(ROOT, 'ref', 'script-purposes-wrappers.json')
 
 
 def main():
@@ -36,11 +37,12 @@ def main():
     table = dict(purp['purposes'])
     # 机检生成的用途（confidence=G）作为底座，人工结论覆盖它
     gen_n = 0
-    if os.path.isfile(GEN):
-        g = json.load(io.open(GEN, encoding='utf-8'))['purposes']
-        gen_n = len(g)
-        for k, v in g.items():
-            table.setdefault(k, v)
+    for path in (GEN, GEN2):
+        if os.path.isfile(path):
+            g = json.load(io.open(path, encoding='utf-8'))['purposes']
+            gen_n += len(g)
+            for k, v in g.items():
+                table.setdefault(k, v)
 
     known = {r['fn'] for r in funcs['functions']}
     unknown = sorted(set(table) - known)
