@@ -43866,8 +43866,8 @@
    "strings": [],
    "sig": "(none)",
    "purpose": "**UI 收起/切换尾巴**（无参）：`g248 == 0` 时 `call 0x415AE(4,false,false)`（与 OPTION 键 10/11/12 同一引擎命令）并置 `g203 = true`；随后按 `g248`/`g200` 的四种组合，用 `0x23804`(PrimSetDraw) 切换 **prim 64 / 65 / 85** 三个图元的显隐：`(64,0)(65,1)(85,0)`、`(64,0)(65,0)(85,1)`、`(64,1)(65,0)(85,0)` 等。章节过场的输入分支（`0x5B1C4`）调它收起界面。",
-   "purpose_evidence": "initstack[0,0]；0x3CE38 `g248 == 0` → 0x3CE47 `call 0x415AE(4,false,false)` + 0x3CE4D `g203 = true`；四个分支的 PrimSetDraw 组合：0x3CE5E/0x3CE67/0x3CE70 = (64,0)(65,1)(85,0)；0x3CE89/0x3CE92/0x3CE9B = (64,0)(65,0)(85,1)；0x3CF01/0x3CF0A/0x3CF13 = (64,1)(65,0)(85,0)；0x3CF37/0x3CF40/0x3CF49 = (64,0)(65,1)(85,0)；调用点 0x5B1C4（g92 过场输入分支内）",
-   "purpose_next": "`g248`/`g200` 与三个分支条件的对应关系（哪组在什么状态下用）未逐条读：下一步读 0x3CE35..0x3CF80 的条件块",
+   "purpose_evidence": "initstack[0,0]；**条件结构**：0x3CE38 `g248 == 0` → 0x3CE47 `call 0x415AE(4,false,false)` + `g203 = true`；0x3CE50 `g200 == false` → 分支 `(64,0)(65,1)(85,0)`（0x3CE5E/0x3CE67/0x3CE70）、否则 0x3CE89 分支 `(64,0)(65,0)(85,1)`（0x3CE89/0x3CE92/0x3CE9B）；中段两处 `call 0x23827`（ThreadNext，0x3CEC4/0x3CEDE）让出线程；0x3CEE9 `g200 == false` → 0x3CEF3 `g158 == true` → 0x3CEFD 分支 `(64,1)(65,0)(85,0)`（0x3CF01/0x3CF0A/0x3CF13）；0x3CF69 `g158 == true` → 0x3CF73 `(64,0)(65,1)(85,0)`（0x3CF37/0x3CF40/0x3CF49）；调用点 0x5B1C4",
+   "purpose_next": "prim 64/65/85 各自是什么 UI 元素（三态 g200 与 g158 哪组对应哪个界面状态）未定：下一步查 prim 64/65/85 在其它函数里的用法（例如 0x56FBA 帮助条、0x3B2xx 系统菜单）",
    "purpose_confidence": "A"
   },
   {
