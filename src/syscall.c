@@ -326,6 +326,14 @@ static int fvp_sys_gfx(FvpVM *vm, FvpThread *t, const FvpValue *a,
         for (q = 1; q < argc && q < 6u; ++q) {
             fprintf(stderr, " a%u=%lld", (unsigned)q, (long long)a[q].i);
         }
+        {
+            int fi;
+
+            fprintf(stderr, " frames:");
+            for (fi = t->nframes - 1; fi >= 0 && fi >= t->nframes - 5; --fi) {
+                fprintf(stderr, " 0x%x", t->frames[fi].ret);
+            }
+        }
         fputc('\n', stderr);
     }
     /* 诊断 FVP_DBG_PRIM=<id>：这里才是 PrimSet* 真正被处理的地方，带上当时的 pc，
