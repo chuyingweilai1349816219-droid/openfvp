@@ -4,6 +4,63 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-01（二百五十九续）：系统菜单的绘制/点击在脚本 `0x54520`，与基线逐项一致
+
+按新方向（先逆向、后开发）开始逐项定死语义。第一项从「系统菜单」入手，本轮确认了
+它的绘制/点击入口。
+
+### 1. A 类：`0x54520` 就是系统菜单的构造
+
+```
+54520 initstack [0, 2]
+54523 pushint16 [141] / pushstring ['sys_save_1'] / call [144715]   ← GraphLoad(141, sys_save_1)
+5453A pushint16 [141] / pushint8 [1]  / call [145412]               ← PrimSetDraw(141, 1)
+54544 pushint16 [142] / pushstring ['sys_save_2'] / call [144715]
+5455B pushint16 [142] / pushint8 [0]  / call [145412]
+54565 pushint16 [143] / pushstring ['sys_save_M'] / call [144715]
+...
+```
+
+⇒ 它按 `ref/ingame-menu.json` 的 `system.items` 逐项：normal 图 → prim 141、hover 图 →
+prim 142、mask 图 → prim 143，然后同 144..164。
+
+这与我们冻结的基线**逐项对上**（8 项 × 3 态 = prim 141..164），也解释了我们外壳版为什么
+按 rect 摆位就能对 —— rect 就是这些资产的 HZC1 头。
+
+### 2. 系统菜单入口的主循环（`0x54C91` 起）
+
+```
+54C91 pushint8 [35] / syscall [50] / pushtrue / eq    ← InputGetDown(35)
+54C99 pushint8 [37] / syscall [50] / pushtrue / eq
+54CA1 logor / jmpcond                                  ← 任一位按下才继续
+54CA8 pushtrue / popglobal [152]                       ← global[152] = true（菜单打开标志）
+54CAC pushint8 [1] / pushfalse / call [147603]
+54CB4 call [236942]
+54CBB..54CC9  PrimSetDraw 之类（246、75）
+54CCE call [246805] / syscall [27]                     ← 某个引擎调用
+54CD3 pushtrue / call [147409]
+54CDC call [145447]
+54CE1 pushglobal [83] / pushint8 [1] / eq / jmpcond   ← global[83] == 1 ?
+54CEC syscall [9]                                       ← 分支
+54CF4 call [345376]                                     ← = 0x54520（画 8 项）
+54CF9 pushfalse x2 / call [223577]
+54D00 pushint8 [18] / pushint8 [1] / call [145412]
+```
+
+⇒ `global[152]` 是「系统菜单已打开」的标志；`global[83] == 1` 决定走哪个绘制分支。
+
+### 3. 还没找到的（诚实）
+
+`sys_config`（prim 153）**点下去之后**的分支还没读到 —— 需要顺着 `0x54C91` 往后
+（`0x54D00` 之后）继续读，或者找 `global[864]`（章节）之外的**配置索引全局量**。
+
+### 4. 下一轮
+
+继续读 `0x54D00-0x55000` 区段，找 `PrimHit(153)` / `PrimHit(163)` 之类的点击命中判断，
+以及配置项内容的来源（很可能不是 `sys_cap_*`，而是另一组资产或脚本拼的图元）。
+
+门禁：`make check` 全绿；`verify_gfx` 289 px / PSNR 49.95 / SSIM 0.99971（未动）。
+
 ## [未发布] — 2026-12-01（二百五十八续）：`FVPLoaderGui.exe` / `FVPKernel.dll` 是**汉化补丁**，不属于原版引擎
 
 用户提示「`FVPLoaderGui.exe` 大概是汉化版的启动器」。查证后确认：**两个文件都是汉化补丁**，
