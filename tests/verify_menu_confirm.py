@@ -288,6 +288,14 @@ def check_option(d, ins):
     want(0x728E8, 'call', 0x70749, 'type 8 sub entry')
     want(0x73251, 'syscall', 115, 'type 5 TextFontGet')
     want(0x725BF, 'popglobal', 1409, 'drag index')
+
+    # 选项定义表：22 参数 -> 22 列，项数 global[1314]
+    want(0x6DCD9, 'initstack', None, 'append entry')
+    if ins[0x6DCD9][2] != [22, 0]:
+        fails.append('append entry is not initstack[22,0]: %r' % (ins[0x6DCD9][2],))
+    want(0x6DCE1, 'garr_write', 1336, 'column 1336')
+    want(0x6DE91, 'garr_write', 1357, 'column 1357')
+    want(0x6DE9A, 'popglobal', 1314, 'item count')
     return fails
 
 
