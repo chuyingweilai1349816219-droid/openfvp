@@ -620,6 +620,22 @@ def check_option(d, ins):
     want(0x72A87, 'copystack', 2, 'clamp assign')
     want(0x72A90, 'call', 0x709B4, 'slider writes value')
     want(0x72ACC, 'call', 0x25E93, 'slider applies value')
+
+    # 第 139 轮：200..204 是 5 个并排按钮（prim/x/标签/取值各不相同）
+    grp = [s for s in defs['sites']
+           if s['kind'] == 'literal' and col(s['args'], 1353) in (200, 201, 202, 203, 204)
+           and col(s['args'], 1337) in (2750, 2751, 2752, 2753, 2754)]
+    if len(grp) != 5 * 5:
+        fails.append('200..204 button rows: %d, expected 25 (5 screens x 5 buttons)' % len(grp))
+    one = [s for s in grp if col(s['args'], 1337) in (2750, 2751, 2752, 2753, 2754)
+           and col(s['args'], 1339) in (110, 400, 690, 980, 1270)][:5]
+    expect = {2750: (110, 2), 2751: (400, 3), 2752: (690, 5), 2753: (980, 4), 2754: (1270, 6)}
+    for s in one:
+        prim = col(s['args'], 1337)
+        x, ov = expect[prim]
+        if col(s['args'], 1339) != x or col(s['args'], 1352) != ov:
+            fails.append('button prim %d has x=%r value=%r, expected %d/%d'
+                         % (prim, col(s['args'], 1339), col(s['args'], 1352), x, ov))
     return fails
 
 
