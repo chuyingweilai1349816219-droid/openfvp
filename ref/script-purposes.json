@@ -439,6 +439,234 @@
    "evidence": "0x3F94E 76 条指令；syscall V3DMotionTest×4；写 global[88]；77 个调用点",
    "confidence": "G",
    "next": "g88 语义未定"
+  },
+  "0x3AAEF": {
+   "purpose": "章节/地点标题显示：`TextClear(9)` + `TextPrint(9, 名字)`（窗口 9 = 标题窗）",
+   "evidence": "0x3AAF2 pushint8 9 → 0x3AAF4 syscall 111（TextClear）；0x3AAF7 pushint8 9 + pushstack 254 → 0x3AAFB syscall 123（TextPrint）；被 57 个背景装载器（0x0E9AA 等）调用，实参是地名串",
+   "confidence": "A",
+   "next": null
+  },
+  "0x3A0A0": {
+   "purpose": "名前/台词窗口的文本设置：`global[228]=arg2`、`global[229]=arg1`（arg1 为 false 时沿用 g228），随后刷新窗口",
+   "evidence": "0x3A0B2 pushstack 253 → popglobal 228；0x3A0B7 若 arg1==false 则 g229=g228，否则 0x3A0CB g229=arg1；0x3A0AD call 0x3F33C；0x3A0D3 起 call 0x4B189/0x41493；被全部 19 个名前函数调用",
+   "confidence": "G",
+   "next": "g228/g229 哪一个是「显示名」哪一个是「待换名」未定，下一步读 0x3A0D0..0x3A180"
+  },
+  "0x3F2FE": {
+   "purpose": "12 参调用包装：arg12 先经 0x3639B（FloatToInt）换算，再连同 arg11..arg1 调 0x3EC6C，结果写 global[166]",
+   "evidence": "0x3F301 pushstack 243 → call 0x3639B；0x3F309..0x3F31D pushstack 244..254（11 个）+ 前一个结果 → 0x3F31F call 0x3EC6C；0x3F32C popglobal 166；447 个调用点",
+   "confidence": "G",
+   "next": "0x3EC6C 不在 2,249 索引内（只被此处调用），下一步读 0x3EC6C"
+  },
+  "0x7BC0B": {
+   "purpose": "立绘特效 EF_e08：按 arg1 ∈ {1,2,…} 选素材 `EF_e08_B`/`EF_e08_C`，调 0x37D2B(prim 493, 素材, false, false)",
+   "evidence": "0x7BC0E/0x7BC18 两级 arg 判定；0x7BC22 pushint16 493 + pushstring 'EF_e08_B' + 2×false → 0x7BC32 call 0x2354B 系列外层的 0x2354B? 实为 0x2354B 同区 0x2354B…；字符串 EF_e08_B/EF_e08_C；365 调用点",
+   "confidence": "G",
+   "next": "被调函数（0x2354B 区）与 EF 粒子参数未定，下一步读 0x37D2B/0x2354B"
+  },
+  "0x7C04A": {
+   "purpose": "立绘特效 EF_e17：arg2==1 且 arg1 != -1 时调 0x37D2B(prim 495, `EF_e17_1`) 并 `PrimGroupIn(495, 15)`",
+   "evidence": "0x7C04D/0x7C057 两级判定；0x7C062 pushint16 495 + pushstring 'EF_e17_1' → call；0x7C077 pushint16 495 + pushint8 15 → 0x7C07C call 0x2361E（PrimGroupIn）；345 调用点",
+   "confidence": "G",
+   "next": null
+  },
+  "0x38441": {
+   "purpose": "5 参状态 setter：arg3 先做 0..13 范围校验，再写 `global[854]`（值不合法时置 0）",
+   "evidence": "0x38444 arg3>=0、0x3844B arg3<=13 取 logor；不满足 → 0x38454 arg3=0；0x38460 popglobal 854；随后再按 arg2/arg1 写 g31/g32（0x38465 起）；302 调用点",
+   "confidence": "G",
+   "next": "g31/g32/g855 的语义与 0..13 的含义（章？场景？）未定，下一步读 0x38468..0x38500"
+  },
+  "0x35AB7": {
+   "purpose": "立绘坐标调试输出 + 换算：`Debmess('o', FloatToInt(arg3×1.0))`、`Debmess('p', FloatToInt(arg2×0.375))`，并按 arg1 调 `PrimSetOP`",
+   "evidence": "0x35AC3 pushstring 'o' + arg3×1072693248(1.0f) → syscall 20（FloatToInt）→ syscall 13（Debmess）；0x35AD6 pushstring 'p' + arg2×1071120384(0.375f) → 同上；sig 含 PrimSetOP；271 调用点",
+   "confidence": "A",
+   "next": null
+  },
+  "0x3FB7B": {
+   "purpose": "7 参参数包：实参依次写入 `global[800..806]`，随后在 `global[22]==1` 时启动线程",
+   "evidence": "0x3FB7E..0x3FB9E 连续 popglobal 800..806（值来自 arg7..arg1）；0x3FBA1 读 global[22]；sig 含 ThreadStart；144 调用点",
+   "confidence": "G",
+   "next": "g800..806 与 g22 的语义未定，下一步找它们的读者（ThreadStart 的目标函数）"
+  },
+  "0x41BC7": {
+   "purpose": "环境音（se_env）淡出/停止包装：时长缺省 2000 ms，转调 0x419B9",
+   "evidence": "0x41BCA 若 arg1==false → 0x41BD3 时长=2000；随后两次 `call 0x419B9`（se_env 播放器）；143 调用点",
+   "confidence": "G",
+   "next": null
+  },
+  "0x4F0B9": {
+   "purpose": "写 `global[524..527]` 的状态设置函数（302 条指令，92 个调用点）",
+   "evidence": "globals_written = g524/g525/g526/g527；0x4F0B9 302 条指令；92 个调用点",
+   "confidence": "G",
+   "next": "g524..527 的名字与四个实参的对应未定，下一步读 0x4F0B9..0x4F0E0 与读者"
+  },
+  "0x3DC4A": {
+   "purpose": "显示层复位：`GraphRGB` + `MotionMoveStop` 等停掉图元动画并复位 `global[161]`",
+   "evidence": "0x3DC4A 118 条指令；syscall GraphRGB、MotionMoveStop、MotionMove*；写 global[161]；68 调用点",
+   "confidence": "G",
+   "next": "g161 的语义（层号？）未定"
+  },
+  "0x42B98": {
+   "purpose": "转场（dissolve）装载一步：`GraphLoad`/`PrimSetNull` 后等 `DissolveWait`，维护 `global[23]`",
+   "evidence": "0x42B98 93 条指令；syscall DissolveWait、GraphLoad、PrimSetNull；写 global[23]；66 调用点",
+   "confidence": "G",
+   "next": null
+  },
+  "0x2822D": {
+   "purpose": "「SL prim 数量超限」调试输出：`[ SL Prim Count ] Over` + 计数 `global[1437]`",
+   "evidence": "0x2822D 94 条指令；syscall Debmess；字符串 '[ SL Prim Count ] Over'；写 global[1437]；65 调用点",
+   "confidence": "A",
+   "next": null
+  },
+  "0x4E555": {
+   "purpose": "motion 组执行器：推动 `MotionMoveTest`/`MotionMoveRTest` 等一组位移动画并写 `global[459..461]`",
+   "evidence": "0x4E555 689 条指令；syscall MotionMoveRTest/MotionMoveTest/MotionMoveS2Test/MotionAlphaTest 等；写 g459/g460/g461；59 调用点",
+   "confidence": "G",
+   "next": "g459..461 的语义与组内顺序未定，下一步读 0x4E555..0x4E600"
+  },
+  "0x41C24": {
+   "purpose": "**BGM 装载/播放**：按曲目号拼 `BGM/`、`BGM2/` 资源并 AudioLoad/AudioPlay，通道状态 g207/g208/g209",
+   "evidence": "0x41C24 555 条指令；syscall AudioLoad/AudioPlay/AudioStop/AudioState/AudioVol；字符串 BGM/、BGM2/、001；写 g207/g208/g209；56 个调用点（42 个 W2 包装器都指向它）",
+   "confidence": "G",
+   "next": "曲目号→资源名的拼接规则与通道选择未逐条读，下一步读 0x41C24..0x41C60"
+  },
+  "0x7618D": {
+   "purpose": "名前输入窗口（WndCh_NameEntry）的 Hide/状态检查 thunk → 0x74C04",
+   "evidence": "0x76190 pushstack 253/254 → 0x76194 call 0x74C04 → ret；0x74C04 含 Debmess '[WndCh_NameEntry Error] Status Not Registration.' 与 'Hide'；被 19 个名前函数与 0x00004 调用",
+   "confidence": "A",
+   "next": null
+  },
+  "0x59F13": {
+   "purpose": "点击命中判定：用 `PrimHit` 检测指针落在哪个图元上，结果写 `global[101]/[102]`",
+   "evidence": "0x59F13 366 条指令；syscall PrimHit；写 g101/g102；53 调用点",
+   "confidence": "G",
+   "next": "g101/g102 的语义（命中 prim/是否命中）未定，下一步读 0x59F13..0x59F80"
+  },
+  "0x5713A": {
+   "purpose": "写 `global[154]` 的状态设置函数（157 条指令，50 个调用点）",
+   "evidence": "globals_written = g154；0x5713A 157 条指令；50 调用点",
+   "confidence": "G",
+   "next": "g154 的读者与语义未定，下一步 find pushglobal 154"
+  },
+  "0x234E5": {
+   "purpose": "文本/图元工具（0x2354B 链的一环，47 条指令）",
+   "evidence": "0x234E5 47 条指令；0x2354B 在 0x23554 调用它；49 调用点",
+   "confidence": "?",
+   "next": "0x2354B 的 4 个实参语义与 0x234E5/0x23545/0x2361B 的分工未定，下一步读 0x234E5..0x2354B"
+  },
+  "0x42AC6": {
+   "purpose": "转场等待包装：`DissolveWait` 后维护 `global[23]`（12 条指令）",
+   "evidence": "0x42AC6 12 条指令；syscall DissolveWait；写 global[23]；49 调用点",
+   "confidence": "G",
+   "next": null
+  },
+  "0x56C21": {
+   "purpose": "批量图元可见性开关：对 prim 141..N 逐个调 `0x23804`（PrimSetDraw 包装），按内置表决定 0/1",
+   "evidence": "0x56C24 起 `pushint16 141/142/143/…` + `pushint8 0/1` + call 0x23804；48 调用点",
+   "confidence": "G",
+   "next": "内置 0/1 表对应的界面状态未定，下一步读完 0x56C21 全部调用对"
+  },
+  "0x35933": {
+   "purpose": "光标移动：把 x×1.0、y×0.375 再 `FloatToInt` 后调 `CursorMove(?, x, y)`",
+   "evidence": "0x35936 arg2×1072693248(1.0f) → syscall 20（FloatToInt）；0x35942 arg1×1071120384(0.375f) → 同上；0x3594E pushstack 254（第三个实参）→ 0x35950 syscall 11（CursorMove）；48 调用点",
+   "confidence": "A",
+   "next": null
+  },
+  "0x5004D": {
+   "purpose": "角色选择画面：`sel_chr1_a`/`sel_chr1_b` 素材 + `PrimSetOP`/`TextPrint`，状态写 `global[94..96]`",
+   "evidence": "0x5004D 753 条指令；syscall PrimSetOP、TextPrint；字符串 sel_chr1_a/sel_chr1_b；写 g94/g95/g96；46 调用点",
+   "confidence": "G",
+   "next": "选择项与 g94..96 的对应未定，下一步读 0x5004D..0x50100"
+  },
+  "0x4EC2C": {
+   "purpose": "motion 测试组（120 条指令）：`MotionMoveRTest`/`MotionMoveS2Test`/`MotionAlphaTest` 组合判定",
+   "evidence": "0x4EC2C 120 条指令；syscall MotionMoveRTest/MotionMoveS2Test/Motion*Test；46 调用点",
+   "confidence": "G",
+   "next": null
+  },
+  "0x2383C": {
+   "purpose": "输入等待包装：缺省化实参后用 `InputGetState` + `ThreadWait` 轮询（36 条指令）",
+   "evidence": "0x2383F..0x23858 对 arg1 归一（false→0，-1/0 特殊处理）；sig 含 InputGetState、ThreadWait；44 调用点",
+   "confidence": "G",
+   "next": "两个实参的语义未定，下一步读完 0x2385D..0x23890"
+  },
+  "0x4F710": {
+   "purpose": "动画停止组：`MotionMoveRStop`/`MotionMoveS2Stop`/`Motion*Stop` 一组停止（144 条指令）",
+   "evidence": "0x4F710 144 条指令；syscall MotionMoveRStop/MotionMoveS2Stop/MotionMoveStop/MotionAlphaStop；42 调用点",
+   "confidence": "G",
+   "next": null
+  },
+  "0x709B4": {
+   "purpose": "OPTION 键值表写入器：键列 `garr[1353]`、值列 `garr[1351]`，两个循环上界 `global[1314]`",
+   "evidence": "与 `docs/option-screen.md` 既有结论一致；本函数 22 条指令、37 调用点",
+   "confidence": "A",
+   "next": null
+  },
+  "0x39254": {
+   "purpose": "章节过场标题变体（eyecatch_title）：`eyecatch_title_BG_01`/`eyecatch_title_01` 等素材 + 输入/脉冲控制",
+   "evidence": "0x39254 585 条指令；字符串 eyecatch_title_BG_01、eyecatch_title_01…；syscall ControlPulse、InputGetState、Motion*；写 g91/g92；33 调用点",
+   "confidence": "G",
+   "next": "与 0x38B22（另一过场）的分工未定，下一步读 0x39254..0x39300"
+  },
+  "0x3F5BE": {
+   "purpose": "R 位移动画执行器：`MotionMoveR` + `MotionMoveRTest`（57 条指令）",
+   "evidence": "0x3F5BE 57 条指令；syscall MotionMoveR、MotionMoveRTest；33 调用点",
+   "confidence": "G",
+   "next": "实参（目标 R/时间）未定"
+  },
+  "0x70707": {
+   "purpose": "图元初始化：`PrimSetSprt`/`PrimSetUV`/`PrimGroupIn` 等把图元配成 sprite（31 条指令）",
+   "evidence": "0x70707 31 条指令；syscall PrimGroupIn、PrimSetSprt、PrimSetUV、PrimSet*；32 调用点",
+   "confidence": "G",
+   "next": "实参顺序未定，下一步读 0x70707..0x70740"
+  },
+  "0x23FD1": {
+   "purpose": "ControlMask 包装：`ControlMask(arg)`（5 条指令）",
+   "evidence": "0x23FD4 pushstack 254 → 0x23FD6 syscall 8（ControlMask）→ ret；27 调用点",
+   "confidence": "A",
+   "next": null
+  },
+  "0x35F1A": {
+   "purpose": "文本输出尺寸换算：`FloatToInt` 后调 `TextOutSize`（43 条指令）",
+   "evidence": "0x35F1A 43 条指令；syscall FloatToInt、TextOutSize；26 调用点",
+   "confidence": "G",
+   "next": "换算系数未定"
+  },
+  "0x6BCCD": {
+   "purpose": "名前/文本链的公共子函数（被全部 19 个名前函数调用，451 条指令）",
+   "evidence": "0x6BCCD 451 条指令；0x00004/0x00117/…/0x01374 都以它为 callee；25 个调用点",
+   "confidence": "?",
+   "next": "它在名前链里的职责（文字缓冲？打字机效果？）未定，下一步读 0x6BCCD..0x6BCD0 入口与 0x74C04 的关系"
+  },
+  "0x537A6": {
+   "purpose": "光标控制（216 条指令）：多次 `CursorMove` 维护光标位置/可见性",
+   "evidence": "0x537A6 216 条指令；syscall CursorMove；24 调用点",
+   "confidence": "G",
+   "next": "与 0x35933 的分工未定，下一步读 0x537A6..0x537F0"
+  },
+  "0x24093": {
+   "purpose": "动画暂停包装：`MotionPause` + `V3DMotionPause`（58 条指令）",
+   "evidence": "0x24093 58 条指令；syscall MotionPause、V3DMotionPause；24 调用点",
+   "confidence": "A",
+   "next": null
+  },
+  "0x38505": {
+   "purpose": "章节/场景状态双写：arg1→`global[864]`、arg2→`global[863]`（某实参为 false 时不写）",
+   "evidence": "0x38508 若 arg2 != false → 0x38513 popglobal 864；0x38516 若 arg1 != false → 0x38521 popglobal 863；g864 的读者集中在 0x54520（菜单），g863 的读者是 0x23AAF/0x23BEA；23 调用点",
+   "confidence": "A",
+   "next": "g863/g864 的语义（章号？场景号？）未定：下一步读 0x54520（g864 读者）与 0x23AAF"
+  },
+  "0x415FF": {
+   "purpose": "SE 播放变体：`se/` + `IntToText` 拼编号 → `SoundLoad`/`SoundPlay`（51 条指令）",
+   "evidence": "0x415FF 51 条指令；syscall IntToText、SoundLoad、SoundPlay、Sound*；字符串 se/；21 调用点",
+   "confidence": "G",
+   "next": "与 0x4166E（1,491 调用）的差异未定"
+  },
+  "0x35FA0": {
+   "purpose": "文本字号设置包装：`FloatToInt` 后调 `TextSize`（43 条指令）",
+   "evidence": "0x35FA0 43 条指令；syscall FloatToInt、TextSize；21 调用点",
+   "confidence": "G",
+   "next": null
   }
  }
 }
