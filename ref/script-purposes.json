@@ -279,10 +279,10 @@
    "next": "36 组装载的「槽位/角色」分配未定，下一步读函数头 0x4B189..0x4B400 的循环与 8 个调用点的实参"
   },
   "0x4AF9E": {
-   "purpose": "薄 thunk：2 个实参原样转发给 0x4AC89（0x4AC89 = 299 条指令，未定）",
-   "evidence": "0x4AFA1 pushstack 253/254 → 0x4AFA5 call 0x4AC89 → ret；1,374 个调用点",
-   "confidence": "G",
-   "next": "0x4AC89 的职责未定，下一步读 0x4AC89..0x4AF9E"
+   "purpose": "薄 thunk：2 个实参原样转发给 `0x4AC89`（表页/状态切换器），**1,374 个调用点**",
+   "evidence": "0x4AFA1 pushstack 253/254 → 0x4AFA5 call 0x4AC89 → ret；1,374 个调用点（全脚本第 6 高）",
+   "confidence": "A",
+   "next": null
   },
   "0x4AFAC": {
    "purpose": "薄 thunk：3 个实参原样转发给 0x4B189（立绘 parts 合成主函数）",
@@ -723,10 +723,10 @@
    "next": null
   },
   "0x4AC89": {
-   "purpose": "立绘/场景状态块操作（写 `global[290..293]`，299 条指令）：被 `0x4AF9E`（1,374 调用点）转发",
-   "evidence": "0x4AC89 299 条指令；写 g290/g291/g292/g293；0x4AF9E = 2 参 thunk → 本函数；g316 也在此被写",
-   "confidence": "G",
-   "next": "g290..293 与 g316 的语义未定，下一步读 0x4AC89..0x4AD20"
+   "purpose": "**表页/状态切换器**（2 参）：arg2（1..13）选组 → `global[289+arg2] = 3`、清 `global[563+…]`、`global[446] = arg1`，并**翻转 `global[316]`（0/1）**——这个旗标正是 `0x474AD`/`0x4ED5D` 选 100/101 表页的开关",
+   "evidence": "0x4AC89 initstack[2,0]：arg1 缺省 0（0x4AC95）；0x4AC9B call 0x37217(0,false)；arg2==1 → 0x4ACAB `3 G290`、`F G563`、`s254 G446`、`g316==1`?`0 G316`:`1 G316`；arg2==2 → 0x4ACEB `3 G291`、`F G564`…；写 g290..302、g446、g316；15 个调用点",
+   "confidence": "A",
+   "next": "g446/g563.. 的读者是否就是「标题画面选项」未定，下一步读 g446 的读者"
   },
   "0x6B4CC": {
    "purpose": "调色板/颜色设置：`ColorSet`（707 条指令，14 调用点）",
