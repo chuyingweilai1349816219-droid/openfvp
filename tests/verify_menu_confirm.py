@@ -412,6 +412,21 @@ def check_option(d, ins):
     # 0x72BFE：步长列 1345 与 10 比较（不是布尔）
     want(0x72C03, 'garr_read', 1345, 'step column')
     want(0x72C08, 'lt', None, 'step < 10 branch')
+
+    # 第 128 轮：滑条几何参数表 0x72EF3 + 线性换算 0x72BA3
+    want(0x72EF3, 'initstack', None, 'slider thumb entry')
+    if ins[0x72EF3][2] != [1, 0]:
+        fails.append('slider thumb entry is not initstack[1,0]')
+    for pc, val in ((0x72EF6, 545), (0x72EFC, 768), (0x72F02, 15), (0x72F07, 19)):
+        want(pc, 'pushint' + ('16' if val > 255 else '8'), val, 'slider geom %d' % val)
+    for pc, val in ((0x72F16, 374), (0x72F1C, 493), (0x72F22, 12), (0x72F27, 28)):
+        want(pc, 'pushint' + ('16' if val > 255 else '8'), val, 'slider track %d' % val)
+    want(0x72F77, 'pushstring', '[SLIDER_THUMN_SET] ThumNumber Error', 'slider error string')
+    # 0x72BA3 = (a * 10 * b) / c
+    want(0x72BA6, 'pushstack', 252, 'math a')
+    want(0x72BA8, 'pushint8', 10, 'math step factor')
+    want(0x72BAA, 'mul', None, 'math mul')
+    want(0x72BB0, 'div', None, 'math div')
     return fails
 
 
