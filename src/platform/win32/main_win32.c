@@ -131,6 +131,7 @@ typedef struct Options {
     int pick_seed;  /* --pick N：启动就把第 N 项当作已选中（门禁/截图用） */
     int title_fade_ms; /* 点 New Game 后的白场过渡时长（0 = 直接进，默认 800） */
     int menu_adjust; /* --menu-adjust N：OPTION 面板里连调 N 步音量（±10，门禁用） */
+    int menu_adjust_type; /* --menu-adjust-type N：调混音组 N（默认 -1 = 主音量） */
     int menu_pick; /* --menu-pick N：菜单打开后自动激活第 N 项（截图/门禁用） */
     int menu_at; /* --menu-at N：第 N 毫秒自动打开游戏内菜单（截图/门禁用） */
     int system_menu; /* --system-menu：启动就显示系统菜单 8 项（截图/门禁用） */
@@ -548,6 +549,7 @@ static const wchar_t *usage_text(void)
            L"  --key-mask N        把 InputGetState(34) 的键位掩码固定成 N（诊断；0 = 不按键）\n"
            L"  --skip-to-story MS  前 MS 毫秒照常播；之后若还没有正文就注入点击加速脚本开场（默认 9000，仅调试用）\n"
            L"  --dump-text-prims   每 500 ms 把文本图元 id/层号/位置/父链绝对位置写进日志\n"
+           L"  --menu-adjust-type N  配合 --menu-adjust\uff1a\u8c03\u6df7\u97f3\u7ec4 N\uff080..9\uff09\u800c\u4e0d\u662f\u4e3b\u97f3\u91cf\n"
            L"  --load-restart      Load(slot) 时读槽文件 + 复位场景 + 重启脚本（保留 globals/flags）\n"
            L"  --system-menu       启动就显示系统菜单 8 项（几何取自 ref/ingame-menu.json；截图/门禁用）\n"
            L"  --debug-load-request N  启动后向 VM 注入一次 Load(N) 请求（读档路径的门禁/诊断入口；\n"
@@ -765,6 +767,7 @@ static void defaults(Options *o)
     o->menu_at = -1;
     o->menu_pick = -1;
     o->menu_adjust = 0;
+    o->menu_adjust_type = -1;
     o->pick_seed = -1;
     o->title_fade_ms = 800;
     o->title_font[0] = L'\0';
@@ -979,6 +982,8 @@ static int parse_args(int argc, wchar_t **argv, Options *o)
             wcsncpy(o->title_font, argv[++i], PATH_CAP - 1);
         } else if (wcscmp(a, L"--menu-adjust") == 0 && i + 1 < argc) {
             o->menu_adjust = _wtoi(argv[++i]);
+        } else if (wcscmp(a, L"--menu-adjust-type") == 0 && i + 1 < argc) {
+            o->menu_adjust_type = _wtoi(argv[++i]);
         } else if (wcscmp(a, L"--quick-bar") == 0) {
             o->quick_bar = 1;
         } else if (wcscmp(a, L"--system-menu") == 0) {
@@ -2776,8 +2781,26 @@ static void draw_game_menu(Gfx *gfx, const FvpGameMenu *m)
         }
         (void)gfx_draw_text_line(gfx, "text speed    : script-controlled",
                                  120, y + 96, px, 220, 220, 230, 255);
+        /* 按混音组（脚本 AudioType/SoundType 0..9）的真实值。索引语义尚未定死，
+         * 所以只显示「组 N」而不是猜成 BGM/SE/VOICE —— 与 fvp_snd_bridge_type_vol
+         * 同一数据源（脚本 AudioVol 写的就是这个数组）。 */
+        {
+            int i;
+
+            for (i = 0; i < 4; ++i) {
+                char grp_line[64];
+                int gv = (g_gmenu_bridge != NULL)
+                             ? fvp_snd_bridge_type_vol(g_gmenu_bridge, i)
+                             : 100;
+
+                _snprintf(grp_line, sizeof(grp_line) - 1,
+                          "group %d volume: %d%%", i, gv);
+                (void)gfx_draw_text_line(gfx, grp_line, 120, y + 144 + i * 40,
+                                         px, 220, 220, 230, 255);
+            }
+        }
         (void)gfx_draw_text_line(gfx, "skip / auto   : not implemented",
-                                 120, y + 144, px, 200, 200, 210, 255);
+                                 120, y + 304, px, 200, 200, 210, 255);
     }
 }
 
@@ -5069,23 +5092,45 @@ int WINAPI WinMain(HINSTANCE inst, HINSTANCE prev, LPSTR cmdline, int show)
                                 fvp_logf("menu: OPTION panel %s", 
                                          menu_option_panel ? "opened"
                                                            : "closed");
-                                /* --menu-adjust N：连调 N 步主音量（门禁/截图用） */
+                                /* --menu-adjust N: \u8fde\u8c03 N \u6b65\u97f3\u91cf\uff08\u95e8\u7981/\u622a\u56fe\u7528\uff09\u3002
+                                 * --menu-adjust-type T \u6307\u5b9a\u6df7\u97f3\u7ec4\uff0c\u7f3a\u7701\u8c03\u4e3b\u97f3\u91cf\u3002 */
                                 for (step = 0; step < abs(opts.menu_adjust);
                                      ++step) {
-                                    int before = vm.snd_bridge != NULL
+                                    int before;
+                                    int want;
+                                    int after;
+                                    int is_type = opts.menu_adjust_type;
+
+                                    if (is_type >= 0) {
+                                        before = vm.snd_bridge != NULL
+                                                     ? fvp_snd_bridge_type_vol(
+                                                           vm.snd_bridge,
+                                                           is_type)
+                                                     : 100;
+                                        want = before +
+                                               (opts.menu_adjust > 0 ? 10 : -10);
+                                        after = fvp_snd_bridge_set_type_vol(
+                                            vm.snd_bridge, is_type, want);
+                                        fvp_logf("menu: group %d volume -> "
+                                                 "%d%% (was %d%%, bridge=%s)",
+                                                 is_type, after, before,
+                                                 vm.snd_bridge != NULL
+                                                     ? "live" : "none");
+                                    } else {
+                                        before = vm.snd_bridge != NULL
                                                      ? fvp_snd_bridge_master(
                                                            vm.snd_bridge)
                                                      : 100;
-                                    int want = before +
+                                        want = before +
                                                (opts.menu_adjust > 0 ? 10 : -10);
-                                    int after = fvp_snd_bridge_set_master(
-                                        vm.snd_bridge, want);
-
-                                    fvp_logf("menu: master volume -> %d%% "
-                                             "(was %d%%, bridge=%s)",
-                                             after, before,
-                                             vm.snd_bridge != NULL ? "live"
-                                                                   : "none");
+                                        after = fvp_snd_bridge_set_master(
+                                            vm.snd_bridge, want);
+                                        fvp_logf("menu: master volume -> %d%% "
+                                                 "(was %d%%, bridge=%s)",
+                                                 after, before,
+                                                 vm.snd_bridge != NULL
+                                                     ? "live" : "none");
+                                    }
                                     if (after < 0) {
                                         break;
                                     }

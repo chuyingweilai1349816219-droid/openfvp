@@ -4,6 +4,58 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-01（二百五十四续）：OPTION 面板显示 4 个混音组真实值；`--menu-adjust-type` 可按组调
+
+### 1. 用户追加要求（已写进目标 revision 37）
+
+「ESC 菜单内**每个按键都有自己的子界面**，这方面也一定要实现」——目标里已明确：
+
+- SAVE 子界面：槽位列表（缩略图/时间戳/空槽）+ 选中 → 写盘 + 覆盖确认；
+- LOAD 子界面：同样的列表 + 选中 → 读取；
+- OPTION 子界面：主音量 / 混音组 0..3 / 文字速度 / 显示模式 / 跳过已读，每项可调；
+- TITLE / QUIT 子界面：确认框（`menu_title_mes` / `menu_exit_mes` + yes/no + `enable_global`
+  1593..1595，几何已冻结在 `ref/ingame-menu.json` 的 `dialog` 段）。
+
+每个子界面都要有「打开 → 非空 → 选择 → 可观察结果」的自动门禁。
+
+### 2. 本轮落地的部分（子界面里的第一块）
+
+**OPTION 面板显示真实值**（`src/platform/win32/main_win32.c`）：
+
+```
+OPTION (read-only)
+master volume : 70%  (Up/Down adjusts)
+text speed    : script-controlled
+group 0 volume: 100%
+group 1 volume: 90%
+group 2 volume: 100%
+group 3 volume: 100%
+skip / auto   : not implemented
+```
+
+这 4 行读的是 `fvp_snd_bridge_type_vol(bridge, 0..3)`，与脚本 `AudioVol` 同一数组。
+**注意**：索引语义（哪个组是 BGM/SE/VOICE）**没有定死**，所以只显示「组 N」而不猜名。
+
+**`--menu-adjust-type N`**（新开关，`-1` = 主音量）：
+
+```
+[6.216] menu: group 1 volume -> 80% (was 90%, bridge=live)
+[6.216] menu: group 1 volume -> 70% (was 80%, bridge=live)
+```
+
+命令：`--menu-pick 2 --menu-adjust -2 --menu-adjust-type 1`。⇒ 按组调整真的生效。
+
+### 3. 门禁
+
+`make check` 全绿（`test_snd_gain` 61/0）；`verify_gfx` 289 px / PSNR 49.95 /
+SSIM 0.99971 未动；`check-docs` 0 missing。
+`verify_menu_actions.py` 目前只测主音量（`--menu-adjust`），**按组的断言下一轮补**。
+
+### 4. 下一轮
+
+按目标优先级做 **OPTION 子界面**的完整形态：把上面 7 行做成可上下选择 + 可调的列表
+（`Up/Down` 选项、`Left/Right` 调值），并补「改组值 → 读回 → 断言」的门禁。
+
 ## [未发布] — 2026-12-01（二百五十三续）：声音桥加了按混音组读写音量的接口（10 项新单测）
 
 要求 B.3 的第二步：让外壳能像脚本一样按组调音量。
