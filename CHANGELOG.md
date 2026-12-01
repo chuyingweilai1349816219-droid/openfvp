@@ -4,6 +4,15 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-02（三百二十九续）：HEAD 门禁全绿验证戳
+
+第 186 轮（验证轮）。在 `4131450` 上重跑并全部 PASS：
+`verify_script_sprite_anim` / `verify_script_sprite_slots` / `verify_vm_ops` /
+`verify_exe_motion_params` / `verify_script_window_calls` / `check-docs`，
+`apply-script-purposes --check` = 2,249/2,249（A 115 / G 2,134 / ? 0）。
+结果已写进 `docs/status.md` 的「第 186 轮验证戳」；同时列出唯一待用户决策项
+（`ref/script-callgraph.json` 重冻结：22→21、1,186→1,187）。
+
 ## [未发布] — 2026-12-02（三百二十八续）：`0x117` = 说话者 id 2 的名前面板函数
 
 第 185 轮。

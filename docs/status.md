@@ -180,6 +180,22 @@
 
 > **第 183 轮订正（待授权）**：线程入口实为 **21** 个（`0x00308` 是 `pushint16 776` 的数值巧合被误判，它是 `initstack[3,0]` 的 3 参零调用函数）⇒ `ref/script-callgraph.json` 的 `never_but_pushed` 21 / `never_only` 1,187；冻结基线需授权后才改。
 
+### 第 186 轮验证戳：HEAD 门禁全绿
+
+在提交 `4131450`（第 185 轮）上重跑，全部 PASS：
+
+| 门禁 | 结果 |
+|---|---|
+| `tests/verify_script_sprite_anim.py` | PASS（0x4AC89/0x43EDE/0x3E64F/g563/g28/g53/Motion 执行器族） |
+| `tests/verify_script_sprite_slots.py` | PASS（12 立绘槽表） |
+| `tests/verify_vm_ops.py` | PASS（40 opcode + 3 矩阵 + `cmp_polarity`） |
+| `tests/verify_exe_motion_params.py` | PASS（42/57 布局 + 其它 Motion*/PrimSet*） |
+| `tests/verify_script_window_calls.py` | PASS（窗口调用 + 1024 钳位） |
+| `scripts/apply-script-purposes.py --check` | 2,249/2,249（A 115 / G 2,134 / ? 0） |
+| `scripts/check-docs.py` | PASS（0 缺失路径，38 篇声明齐全） |
+
+**待办（需用户决策）**：`ref/script-callgraph.json` 重冻结（线程入口 22→**21**、`never_only` 1,186→**1,187**，证据见 §4.30 与 `0x00308` 条目）。
+
 ### 逆向收尾阶段（用户 2026-12-02 指令）
 
 **1,186 个既不被 call 也不被压栈的函数作为逆向任务的「收尾」阶段来做**，不再"到时候再决定"：
