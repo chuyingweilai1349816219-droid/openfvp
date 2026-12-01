@@ -19,7 +19,8 @@
 > 存档文件层 / 协程槽 / 定时器 / 逐字显示都已落地，测试与文档齐备。
 > 脚本虚拟机（VM）与冻结的 Python 基准逐字节对齐；
 > 资源层（BIN / inflate / HZC1）、渲染层（gfx）都有全量验收数字；
-> 测试套件 **143 步全绿**（`tests/run_all.py --fast`，1,231.9 s，0 skipped）。
+> 测试套件 **145 步全绿**（`tests/run_all.py --fast`，0 skipped；新增
+> `verify_esc_menu_actions.py` 与 `verify_parts_compose.py` 两道静态门禁）。
 > **已知限制（1.0.0 明确不做，不是"以后再说"的漂亮话）：** 游戏内存/读档（槽尾 500–597 KB
 > 的引擎状态快照未解）、动画缓动曲线（`mode 1..5`）、WMV 视频、语音播放、Android 后端。
 > 逐条见下面的「能做什么 / 不能做什么」。
