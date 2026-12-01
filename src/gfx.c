@@ -4550,6 +4550,7 @@ int gfx_draw_affine_layers(Gfx *g, const GfxAffineLayer *layers, int n,
     uint8_t *comp;
     int i;
     int ok = 0;
+    int nearest = (getenv("FVP_NEAREST") != NULL);
 
     if (g == NULL || layers == NULL || n <= 0) {
         return 0;
@@ -4664,6 +4665,14 @@ int gfx_draw_affine_layers(Gfx *g, const GfxAffineLayer *layers, int n,
                 if (mask != NULL && mask[(size_t)(iy >> 3) * (size_t)mw +
                                         (size_t)(ix >> 3)] == 0u) {
                     continue;
+                }
+                /* FVP_NEAREST=1：双线性退化为最近邻（wx=wy=0 → 只取 p00）。
+                 * 依据：原版 exe 从不调用 SetSamplerState（vtable 0xEC，全 asm
+                 * 零命中），D3D9 的默认过滤是 D3DTEXF_POINT，所以原版标题背景
+                 * 的缩放/旋转是**点采样**，不是双线性。 */
+                if (nearest) {
+                    wx = 0;
+                    wy = 0;
                 }
                 iwx = 256 - wx;
                 iwy = 256 - wy;
