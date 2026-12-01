@@ -51,6 +51,10 @@
 | 标题 OP | 四层都设 `PrimSetOP(id, 0, 0)` | 脚本 `0x58614/0x58639/0x5865e/0x58683` |
 | 存档切法 | 文件 = 7 B 时间戳 + 3 段长度前缀 + 90400 B 缩略图 + tail | `scripts/save-tail-map.py` |
 | 存档全局 | 8 字节 Variant：byte0 类型 0..6、i32 载荷在 +4 | `ref/exe-save-serialize.json` |
+| 菜单高亮索引 | `global[153]` = **1..8**（0 = 无高亮）；不是「0..7」 | 脚本 `0x551AB..0x5534E` 写 1..8、`0x55136` 写 0（第 118 轮更正） |
+| 菜单确认门 | `(InputGetDown & (bit1\|bit3)) && global[153]==k && global[155]!=true`，8 个门 | 脚本 `0x55E69/0x55F30/0x55FFA/0x5612D/0x56214/0x562DE/0x563C5/0x564A9` |
+| 菜单三个动作 | undo → `Load(903)`（重放快照，`global[1580]` 一次即清）、title → `Load(901)`、exit → 3000 ms 淡出 + `menu_byebye` | 脚本 `0x23BAE` / `0x239BC` / `0x23D43` |
+| 菜单体不读写存档 | `0x54C68..0x56800` 内 `Load(40)`/`SaveWrite(96)` **各 0 处**；save/load/config/return 的动作不在菜单函数里 | 字节码扫描 + `ref/script-menu-confirm.json` |
 
 ### 主动降级（缺最后一环，不猜、不改坏）
 

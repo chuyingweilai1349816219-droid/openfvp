@@ -537,5 +537,6 @@ headless 之所以 900k 步 0 行文本，是 `0x5834A` 的 `MotionAlphaTest(44)
 |---|---|---|
 | `verify_esc_menu_actions.py` | 5 个 `pick == N` 分支都在；每个分支附近有真实动作（SAVE→`write_save_preview`、LOAD→`save_list_active`、OPTION→`menu_option_panel`、TITLE→`title_active`、QUIT→`win.quit`）；5 个标签没改；日志仍标 `shell-side substitute` | 2026-12-01 实测「原版正文点 `fc_system` 打不开菜单」（`0x3BBC2` 不可达、`global[121]` 永不写 8，见 [ingame-menu.md](ingame-menu.md) 附五），外壳 ESC 菜单是正文里唯一可行入口；退化成纯日志就等于没有交互 |
 | `verify_parts_compose.py` | `parts_apply()` 存在；overlay 的 x/y 取自 `p->tex->img.x/.y`（位图头）；`slot_drop_compo` + `compo_version++`；`gfx_parts_load/assign/select/release` 四个入口都在 | 表情部件必须按位图头坐标贴进 body 纹理（[render-model.md](render-model.md) §1.4），否则表情不贴脸 |
+| `verify_menu_confirm.py` | 回字节码核对：`global[153]` 的 8 处写入值是 **1..8**（不是 0..7）；8 个确认门都在 `InputGetDown` 的 bit1\|bit3 上；只有 undo/title/exit 走确认框 `0x577C8`，其动作分别是 `Load(903)` / `Load(901)` / `menu_byebye`；菜单函数体内 **0 处** `Load(40)`/`SaveWrite(96)` | 系统菜单是「按下 → per-item 门 → 三个确认框动作」的状态机（[ingame-menu.md](ingame-menu.md) 附六）。上一轮把 `global[153]` 记成 0..7 的悬停索引，这一版用字节码把它钉成 1..8 |
 
-套件步数因此从 **143 → 145**；`tests/run_all.py --list` 里可以直接看到两条 `ready`。
+套件步数因此从 **145 → 147 → 148**；`tests/run_all.py --list` 里可以直接看到这些条 `ready`。

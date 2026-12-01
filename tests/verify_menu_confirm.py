@@ -1,0 +1,211 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""verify_menu_confirm.py -- 钉住系统菜单的**确认机制**（ref/script-menu-confirm.json）。
+
+第 118 轮静态分析结论（全部来自 iroseka.hcb 字节码，不跑游戏、不抓帧）：
+
+  1. `global[153]` 是**高亮项编号 1..8**（0 = 无）。第 117 轮记成「悬停索引 0..7」是错的。
+  2. 确认门 = `(InputGetDown & (bit1|bit3)) && global[153]==k && global[155]!=true`，
+     每项一个门（0x55E69 / 0x55F30 / 0x55FFA / 0x5612D / 0x56214 / 0x562DE /
+     0x563C5 / 0x564A9）。第 3 项另并入 `(bit0 && global[155]==false)`。
+  3. 按下后有按下动画 `0x56D16`（8 路）与帮助条定位 `0x56FBA`（prim 794，8 路）。
+  4. 只有 3 项走确认框 `0x577C8`：undo(arg 1) / title(arg 2) / exit(arg 3)；
+     返回 1 才执行 `0x23BAE` / `0x239BC` / `0x23D43`。
+  5. undo = `Load(903)`（選択肢直前の重放快照，`global[1580]` 是「已读入」标记，
+     `0x23BCE` 用完即 `SaveData(2, 903, false)` 清掉）；title = `Load(901)`；
+     exit = 3000 ms 淡出 + `GraphLoad(99, 'menu_byebye')`。
+  6. 菜单函数 `0x54C68..0x56800` 里**没有** `Load(40)` 也没有 `SaveWrite(96)`：
+     save/load/config/return 四项的动作不在这里（列入下一轮）。
+
+有游戏数据时逐条回到字节码核对；没有时只校验冻结 JSON 的内部一致性
+（并打印 SKIP，不伪造通过）。
+"""
+import io
+import json
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+REF = os.path.join(ROOT, 'ref', 'script-menu-confirm.json')
+FVM_REF = os.path.join(ROOT, 'ref', 'fvm_ref.py')
+GAME = os.path.join(r'C:\Users\Mechrevo\Downloads', '\u4e94\u5f69\u6591\u6593\u7684\u4e16\u754cHD')
+HCB = os.path.join(GAME, 'iroseka.hcb')
+
+MENU_LO = 0x54C68
+MENU_HI = 0x56800
+
+
+def check_frozen(d):
+    """冻结 JSON 的内部一致性（与游戏数据无关）。"""
+    fails = []
+    acts = d.get('actions', {})
+    items = [1, 2, 3, 4, 5, 6, 7, 8]
+    writes = d['hover']['writes']
+    if [w['item'] for w in writes] != items:
+        fails.append('hover.writes item order is not 1..8')
+    for i, w in enumerate(writes, 1):
+        base = 138 + 3 * i
+        if (w['prim_normal'], w['prim_hover'], w['prim_mask']) != (base, base + 1, base + 2):
+            fails.append('item %d prim triple is not %d/%d/%d' % (i, base, base + 1, base + 2))
+    if [g['item'] for g in d['confirm']['gates']] != items:
+        fails.append('confirm.gates item order is not 1..8')
+    for name, arg in (('undo', 1), ('title', 2), ('exit', 3)):
+        a = acts[name]
+        if a['confirm_arg'] != arg:
+            fails.append('%s confirm_arg != %d' % (name, arg))
+        if a['confirm_target'] != '0x577C8':
+            fails.append('%s confirm_target != 0x577C8' % name)
+    if acts['undo']['slot'] != 903 or acts['title']['slot'] != 901:
+        fails.append('undo/title slots are not 903/901')
+    for name in ('save', 'load', 'config', 'return'):
+        if acts[name].get('status') != 'unresolved':
+            fails.append('%s must stay marked unresolved until its action is pinned' % name)
+    if d['absent_in_menu']['Load'].find('0') < 0:
+        fails.append('absent_in_menu.Load lost its count')
+    return fails
+
+
+def check_bytecode(d):
+    """回到 iroseka.hcb 核对每条地址。"""
+    sys.path.insert(0, os.path.join(ROOT, 'ref'))
+    import fvm_ref
+    code = fvm_ref.Code(io.open(HCB, 'rb').read(), 'cp932')
+    ins = code.instr
+    fails = []
+
+    def at(pc):
+        return ins.get(pc)
+
+    def want(pc, name, arg=None, label=''):
+        e = at(pc)
+        if e is None:
+            fails.append('%s: no instruction at 0x%05X' % (label, pc))
+            return
+        if e[1] != name:
+            fails.append('%s: 0x%05X is %s, expected %s' % (label, pc, e[1], name))
+            return
+        if arg is not None and (not e[2] or e[2][0] != arg):
+            fails.append('%s: 0x%05X arg %r, expected %r' % (label, pc, e[2], arg))
+
+    # 1) 高亮索引 0 = 无，1..8 = 各项
+    want(0x55134, 'pushint8', 0, 'hover reset value')
+    want(0x55136, 'popglobal', 153, 'hover reset')
+    for w in d['hover']['writes']:
+        want(int(w['pc'], 16), 'popglobal', 153, 'hover item %d' % w['item'])
+        if at(int(w['pc'], 16) - 2) is None or at(int(w['pc'], 16) - 2)[2][0] != w['item']:
+            fails.append('hover item %d: no pushint8 %d just before 0x%05X'
+                         % (w['item'], w['item'], int(w['pc'], 16)))
+
+    # 2) 确认门：pushglobal[153] / pushint8[k] / eq，且用 InputGetDown 的 bit1|bit3
+    for g in d['confirm']['gates']:
+        pc = int(g['pc'], 16)
+        want(pc, 'pushglobal', 153, 'gate item %d' % g['item'])
+        want(pc + 3, 'pushint8', g['item'], 'gate item %d' % g['item'])
+        want(pc + 5, 'eq', None, 'gate item %d' % g['item'])
+    for pc in (0x55E60, 0x55E65):   # bit1 / bit3 of InputGetDown
+        e = at(pc)
+        if e is None or e[1] != 'pushint8' or e[2][0] not in (2, 8):
+            fails.append('confirm bits: 0x%05X is not the bit1/bit3 test' % pc)
+    want(0x55E70, 'pushglobal', 155, 'confirm guard global')
+
+    # 3) 三个确认框调用 + 三个动作函数
+    for name, call_pc, arg, fn_pc, fn in (
+            ('undo', 0x5615B, 1, 0x56169, 0x23BAE),
+            ('title', 0x5630C, 2, 0x5631A, 0x239BC),
+            ('exit', 0x563F3, 3, 0x56401, 0x23D43)):
+        want(call_pc - 2, 'pushint8', arg, '%s confirm arg' % name)
+        want(call_pc, 'call', 0x577C8, '%s confirm call' % name)
+        want(fn_pc, 'call', fn, '%s action call' % name)
+
+    # 4) undo = Load(903)，用 global[1580] 做「已读入」标记，0x23BCE 用完即清
+    want(0x23BAE, 'initstack', None, 'undo fn')
+    want(0x23BB3, 'pushint16', 903, 'undo slot')
+    want(0x23BB7, 'syscall', 95, 'undo SaveData')
+    want(0x23BC3, 'popglobal', 1580, 'undo mark read')
+    want(0x23BC6, 'pushint16', 903, 'undo slot (load)')
+    want(0x23BC9, 'syscall', 40, 'undo Load')
+    want(0x23BD1, 'pushglobal', 1580, 'undo consumer')
+    want(0x23BDD, 'pushint16', 903, 'undo consumer slot')
+    want(0x23BE1, 'syscall', 95, 'undo consumer SaveData')
+    want(0x23BE5, 'popglobal', 1580, 'undo consumer reset')
+
+    # 5) title = Load(901)
+    want(0x239C1, 'pushint16', 901, 'title slot')
+    want(0x239C5, 'syscall', 95, 'title SaveData')
+    want(0x239E5, 'pushint16', 901, 'title slot (load)')
+    want(0x239E8, 'syscall', 40, 'title Load')
+
+    # 6) exit = global[284] + 3000 ms 淡出 + menu_byebye
+    want(0x23D47, 'popglobal', 284, 'exit flag')
+    for pc in (0x23D7F, 0x23D87, 0x23D8F):
+        want(pc, 'pushint16', 3000, 'exit fade ms')
+    want(0x23DBD, 'pushstring', 'menu_byebye', 'exit asset')
+
+    # 7) hidewin：global[155] 置 true + TimerSet(4,2000) + 模态 0x3B220
+    want(0x56070, 'pushtrue', None, 'hidewin press')
+    want(0x56071, 'popglobal', 155, 'hidewin press')
+    want(0x5608E, 'pushint16', 2000, 'hidewin timer')
+    want(0x56091, 'syscall', 139, 'hidewin TimerSet')
+    want(0x560BC, 'call', 0x3B220, 'hidewin modal')
+
+    # 8) 按下动画 / 帮助条：各 8 路
+    for entry, lo, hi, label in ((0x56D16, 0x56D16, 0x56FBA, 'press anim'),
+                                 (0x56FBA, 0x56FBA, 0x5713A, 'help strip')):
+        seen = set()
+        for pc in sorted(ins):
+            if not (lo <= pc < hi):
+                continue
+            e = ins[pc]
+            if e[1] == 'pushstack' and e[2][0] == 254:
+                nxt = ins.get(pc + 2)
+                if nxt and nxt[1] == 'pushint8' and 1 <= nxt[2][0] <= 8:
+                    seen.add(nxt[2][0])
+        if seen != set(range(1, 9)):
+            fails.append('%s: item branches %r, expected 1..8' % (label, sorted(seen)))
+
+    # 9) 菜单函数内没有 Load / SaveWrite
+    for pc in sorted(ins):
+        if not (MENU_LO <= pc < MENU_HI):
+            continue
+        e = ins[pc]
+        if e[1] == 'syscall' and e[2][0] in (40, 96):
+            fails.append('menu body has syscall %d at 0x%05X (must be 0)'
+                         % (e[2][0], pc))
+
+    # 10) 打开/关闭各写一次 global[152]
+    want(0x54CA8, 'pushtrue', None, 'menu open')
+    want(0x54CA9, 'popglobal', 152, 'menu open')
+    want(0x56798, 'pushfalse', None, 'menu close')
+    want(0x56799, 'popglobal', 152, 'menu close')
+    return fails
+
+
+def main():
+    d = json.load(io.open(REF, encoding='utf-8'))
+    if d.get('schema') != 'fvp-script-menu-confirm/1':
+        print('FAIL unexpected schema %r' % d.get('schema'))
+        return 1
+
+    fails = check_frozen(d)
+    have_game = os.path.isfile(HCB) and os.path.isfile(FVM_REF)
+    if have_game:
+        fails += check_bytecode(d)
+        mode = 'bytecode'
+    else:
+        mode = 'frozen-json-only (SKIP bytecode re-check: no iroseka.hcb)'
+
+    if fails:
+        for f in fails:
+            print('FAIL %s' % f)
+        print('RESULT: FAIL (%d)' % len(fails))
+        return 1
+    print('menu confirm: 8 hover writes are 1..8, 8 gates, 3 confirm dialogs '
+          '(undo=903 / title=901 / exit=menu_byebye), no Load/SaveWrite in body')
+    print('mode: %s' % mode)
+    print('RESULT: PASS')
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

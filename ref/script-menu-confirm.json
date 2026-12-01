@@ -1,0 +1,124 @@
+{
+  "schema": "fvp-script-menu-confirm/1",
+  "note": "系统菜单（脚本 0x54C68）的确认机制：高亮索引、按下门、按下动画、提示条、三个确认框动作、配置模态。全部由 iroseka.hcb 字节码静态读出（pc 为脚本偏移），不跑游戏、不抓帧。",
+  "game": "iroseka.hcb",
+  "function": {
+    "entry": "0x54C68",
+    "locals": 21,
+    "args": 0,
+    "open_flag_global": 152,
+    "open_set_pc": "0x54CA9",
+    "close_set_pc": "0x56799"
+  },
+  "hover": {
+    "index_global": 153,
+    "none": 0,
+    "items": [1, 2, 3, 4, 5, 6, 7, 8],
+    "reset_pc": "0x55136",
+    "reset_note": "光标坐标变化时（0x55123 判 InputGetCursX/Y 与上一帧不同）把 global[153] 置 0",
+    "writes": [
+      {"item": 1, "prim_normal": 141, "prim_hover": 142, "prim_mask": 143, "pc": "0x551AB"},
+      {"item": 2, "prim_normal": 144, "prim_hover": 145, "prim_mask": 146, "pc": "0x551EA"},
+      {"item": 3, "prim_normal": 147, "prim_hover": 148, "prim_mask": 149, "pc": "0x55222"},
+      {"item": 4, "prim_normal": 150, "prim_hover": 151, "prim_mask": 152, "pc": "0x5526E"},
+      {"item": 5, "prim_normal": 153, "prim_hover": 154, "prim_mask": 155, "pc": "0x552A6"},
+      {"item": 6, "prim_normal": 156, "prim_hover": 157, "prim_mask": 158, "pc": "0x552DE"},
+      {"item": 7, "prim_normal": 159, "prim_hover": 160, "prim_mask": 161, "pc": "0x55316"},
+      {"item": 8, "prim_normal": 162, "prim_hover": 163, "prim_mask": 164, "pc": "0x5534E"}
+    ],
+    "write_guard": "PrimHit(141+3(k-1), false) == true && global[833] != 1，命中才把 normal 隐藏、hover+mask 显示，并写 global[153] = k",
+    "corrects": "第 117 轮把 global[153] 记成「悬停索引 0..7」并把这 8 段当成悬停刷新；实际写入值是 1..8（0 留给「无」），且这段是按下后的重绘/收尾，不是悬停本身"
+  },
+  "navigation": {
+    "prev": {"first_test_pc": "0x55367", "down_bits": [9, 12], "map": "153 == k 时高亮第 k-1 项（k>=2），k==1 则高亮第 8 项（回绕），k==0 高亮第 1 项"},
+    "next": {"first_test_pc": "0x5570B", "down_bits": [10, 11], "map": "同构的另一条链"},
+    "second_gate_pc": "0x55A9F",
+    "second_gate_bit": 1,
+    "note": "三条链都只改 prim 的 draw 与 global[153]，并把局部 stack[14] 置 true 以阻止同帧悬停覆盖"
+  },
+  "confirm": {
+    "down_bits": [1, 3],
+    "guard_global": 155,
+    "guard_meaning": "global[155] != true 才允许触发（155 由第 3 项 hidewin 的按下分支置 true，见 config_modal）",
+    "gates": [
+      {"item": 1, "pc": "0x55E69", "extra": null},
+      {"item": 2, "pc": "0x55F30", "extra": null},
+      {"item": 3, "pc": "0x55FFA", "extra": "(InputGetDown & bit0) && global[155] == false 也并入本门（0x56001..0x5600C）"},
+      {"item": 4, "pc": "0x5612D", "extra": null},
+      {"item": 5, "pc": "0x56214", "extra": null},
+      {"item": 6, "pc": "0x562DE", "extra": null},
+      {"item": 7, "pc": "0x563C5", "extra": null},
+      {"item": 8, "pc": "0x564A9", "extra": null}
+    ],
+    "press_anim": {
+      "entry": "0x56D16",
+      "branches": 8,
+      "per_item": "PrimSetDraw(143+3(k-1), 0) 隐藏 mask，再 call 0x3F436（9 参数）播放其余三态的动画"
+    },
+    "help_strip": {
+      "entry": "0x56FBA",
+      "prim": 794,
+      "branches": 8,
+      "note": "每项把 prim 794（帮助条）移到该项的跟随位置，位移量 760/778/766/732/… 逐项递增"
+    }
+  },
+  "actions": {
+    "undo": {
+      "item": 4, "prim_normal": 150, "asset": "sys_undo_1/2/M",
+      "confirm_call_pc": "0x5615B", "confirm_arg": 1, "confirm_target": "0x577C8",
+      "on_yes_pc": "0x56169", "fn": "0x23BAE",
+      "fn_summary": "SaveData(1, 903, false) 为真 -> global[1580] = true -> Load(903)",
+      "slot": 903,
+      "evidence": ["0x23BB7 SaveData", "0x23BC3 popglobal[1580]", "0x23BC9 Load(40)"],
+      "after_motion": "MotionMoveS2(664, 278, false) @0x56178",
+      "consumer": {"pc": "0x23BCE", "summary": "global[1580] == true -> SaveData(2, 903, false) 并把 global[1580] 复位（用完即清的重放快照）"}
+    },
+    "title": {
+      "item": 6, "prim_normal": 156, "asset": "sys_title_1/2/M",
+      "confirm_call_pc": "0x5630C", "confirm_arg": 2, "confirm_target": "0x577C8",
+      "on_yes_pc": "0x5631A", "fn": "0x239BC",
+      "fn_summary": "SaveData(1, 901, false) 为真且 global[833] != 1 -> 清理调用 -> Load(901)",
+      "slot": 901,
+      "evidence": ["0x239C5 SaveData", "0x239D0 pushglobal[833]", "0x239E8 Load(40)"],
+      "after_motion": "MotionMoveS2(544, 443, false) @0x56329"
+    },
+    "exit": {
+      "item": 7, "prim_normal": 159, "asset": "sys_exit_1/2/M",
+      "confirm_call_pc": "0x563F3", "confirm_arg": 3, "confirm_target": "0x577C8",
+      "on_yes_pc": "0x56401", "fn": "0x23D43",
+      "fn_summary": "global[284] = true -> 四段 3000 ms 淡出 -> GraphLoad(99, 'menu_byebye')",
+      "slot": null,
+      "evidence": ["0x23D46 popglobal[284]", "0x23D7F/0x23D87/0x23D8F 3000", "0x23DBD pushstring 'menu_byebye'"],
+      "after_motion": "MotionMoveS2(528, 528, false) @0x5640D"
+    },
+    "hidewin": {
+      "item": 3, "prim_normal": 147, "asset": "sys_hidewin_1/2/M",
+      "confirm_dialog": false,
+      "on_press_pc": "0x5606D",
+      "summary": "InputFlash(27) -> global[155] = true -> call 0x57325(1) -> call 0x569FF(false) -> 若 global[74] != 1 则 TimerSet(4, 2000) 且 global[185] = false；之后每帧 call 0x3B220(8 参数)，返回 1 才退出模态",
+      "evidence": ["0x56070 popglobal[155]", "0x56074/0x5607B call", "0x5608C TimerSet(139)", "0x560BC call 0x3B220"]
+    },
+    "config": {"item": 5, "prim_normal": 153, "asset": "sys_config_1/2/M", "status": "unresolved"},
+    "save": {"item": 1, "prim_normal": 141, "asset": "sys_save_1/2/M", "status": "unresolved"},
+    "load": {"item": 2, "prim_normal": 144, "asset": "sys_load_1/2/M", "status": "unresolved"},
+    "return": {"item": 8, "prim_normal": 162, "asset": "sys_return_1/2/M", "status": "unresolved"}
+  },
+  "modal_0x3B220": {
+    "entry": "0x3B220",
+    "args": 8,
+    "locals": 21,
+    "returns": [1, 2],
+    "callers": ["0x3AF2C", "0x5204D", "0x560BC"],
+    "note": "三处调用者都传同一形状（6 个输入掩码 + 1 个局部 + 状态）。第 3 项 hidewin 用它做模态循环；正文场景也调它。用途未定，列为 ? 项"
+  },
+  "absent_in_menu": {
+    "Load": "0x54C68..0x56800 内 0 处 syscall 40",
+    "SaveWrite": "0x54C68..0x56800 内 0 处 syscall 96",
+    "note": "8 项按下都不直接读写存档；save/load/config/return 四项的动作不在本函数里，列入下一轮"
+  },
+  "open_path": {
+    "callers": ["0x3D21B", "0x5B596", "0x5B629", "0x5B6C6", "0x5B74C"],
+    "gate_pc": "0x5B57D",
+    "gate_summary": "InputGetState(34) bit0 || InputGetDown(31) bit0 为真才 call 0x54C68，随后 InputFlash(27)；所有调用者都丢弃返回值"
+  }
+}

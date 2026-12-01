@@ -1200,6 +1200,15 @@ def build_steps(args):
                            'all 40x40 rects have pixels and a click on the save button is '
                            'recognised (SKIP without fvp.exe or game)'))
 
+    # 系统菜单的确认机制（第 118 轮）：高亮索引 1..8、8 个确认门、3 个确认框动作
+    vmc = os.path.join(HERE, 'verify_menu_confirm.py')
+    steps.append(Step('verify_menu_confirm.py', [PY, '-X', 'utf8', vmc], 180,
+                      skip_reason=None,
+                      note='static, bytecode-level: global[153] hover writes are 1..8 (not 0..7), '
+                           'the 8 confirm gates test InputGetDown bit1|bit3, only undo/title/exit '
+                           'call the dialog 0x577C8 and their actions are Load(903) / Load(901) / '
+                           'menu_byebye, and the menu body contains no Load or SaveWrite'))
+
     # 6.49696i 标题背景四层缩放是静态非等比，titlebg.c 的 from→to 是误读
     vms = os.path.join(HERE, 'verify_title_bg_motion_static.py')
     steps.append(Step('verify_title_bg_motion_static.py', [PY, '-X', 'utf8', vms], 120,
