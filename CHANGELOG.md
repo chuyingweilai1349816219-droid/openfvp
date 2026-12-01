@@ -4,6 +4,42 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-01（二百一十一续）：顶点是源坐标；同时发现「默认 draw」与 exe 的可见性字段可能不是同一个
+
+### 1. 顶点 v 是**源坐标**，不是 (图头−OP)（A 类）
+
+`0x18(%esp)` 在整个 blit 里**只有一个写点**：
+
+```
+42AF39 movswl 0x51a(%ebx),%edx   ; surface 源偏移 y（= HZC1 +0x1e，本作 0）
+42AF40 mov %edx,0x18(%esp)       ; ← 唯一写入
+```
+
+而 `0x42B4DD` 的四个角点就是从这块内存取的（`0x42B12C fildl 0x18(%esp) → fstps 0x9c(%esp)`
+是 y 分量）。所以顶点 v = **源矩形坐标**（0..w / 0..h 一带），不是 `ref/exe-rs-transform.json`
+里 RS 分支推导的 `(图头−OP)`。
+
+这条**解决了「为什么两种乘序都算不对」**：顶点根本不是我以为的那个量。
+
+### 2. 默认 draw：我们和 exe 的字段可能不是同一个
+
+| 证据 | 内容 |
+|---|---|
+| `src/gfx.c:674` | `p->draw = 1;` —— 我们的 prim 初始就是「画」 |
+| `0x43BD96` | `mov cl,0x8(%eax)`，cl=0 —— PrimSetSprt 重置时把 **prim+0x8** 清 0 |
+| `0x438AB5` | `cmpb $0x0,0x5(%esi)`；`je 0x438c94` —— 派发时看的是 **prim+0x5**，为 0 直接返回 |
+
+三个字段（我们的 `draw` / exe 的 `+0x8` / exe 的 `+0x5`）到底怎么对应，目前**没有核对**。
+实测立绘图元 105：`draw=1, flags=0x42, draw 位从未被 PrimSetDraw 设过` ——
+如果我们的 `draw` 对应 exe 的 `+0x5`，那 exe 也会画；如果对应 `+0x8`，那就是我们多画了。
+
+**下一个要读的**：`PrimSetDraw(79)` 的 handler（写哪个偏移）与 `0x43BD96` 的 `+0x8`
+在派发里被谁读。这决定「立绘该不该画」这个前提，比落点更前置。
+
+### 3. 门禁
+
+`make check` 全绿；`verify_gfx` 289 px / PSNR 49.95 / SSIM 0.99971（未动）。
+
 ## [未发布] — 2026-12-01（二百一十续）：两处 MatrixMultiply 都是右乘 —— M = S·T1（顶点坐标系仍未定）
 
 ### 1. 实参映射（A 类）
