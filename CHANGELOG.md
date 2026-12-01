@@ -4,6 +4,54 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-01（二百四十五续）：系统菜单 8 项的几何/资产/动作全部在 `ref/ingame-menu.json` 里
+
+新增要求 B.1（系统菜单）的第一轮：先确认基线齐不齐，结论是**齐的**。
+
+### 1. 8 项完整清单（A 类，`ref/ingame-menu.json` 的 `system.items`）
+
+| # | action | prims（normal/hover/mask） | rect（x,y,w,h） | 资产 |
+|---|---|---|---|---|
+| 1 | **save** | 141 / 142 / 143 | 1596, 229, 163, 60 | `sys_save_1` |
+| 2 | **load** | 144 / 145 / 146 | 1371, 294, 173, 61 | `sys_load_1` |
+| 3 | **hidewin** | 147 / 148 / 149 | 1218, 395, 165, 59 | `sys_hidewin_1` |
+| 4 | **undo** | 150 / 151 / 152 | 1079, 513, 190, 61 | `sys_undo_1` |
+| 5 | **config** | 153 / 154 / 155 | 953, 634, 240, 61 | `sys_config_1` |
+| 6 | **title** | 156 / 157 / 158 | 964, 755, 184, 59 | `sys_title_1` |
+| 7 | **exit** | 159 / 160 / 161 | 966, 875, 152, 59 | `sys_exit_1` |
+| 8 | **return** | 162 / 163 / 164 | 860, 995, 258, 60 | `sys_return_1` |
+
+每项还有 `hover_rect` 与 `mask_rect`（悬停高亮与遮罩），也都来自 HZC1 头的屏幕坐标字段。
+
+### 2. 确认框基线也在（`dialog`）
+
+```
+prim 94, image menu_undo_mes  rect 702,459 518x48  action undo   enable_global 1593
+prim 94, image menu_title_mes rect 745,459 435x48  action title  enable_global 1594
+prim 94, image menu_exit_mes  rect 743,458 437x49  action exit   enable_global 1595
+```
+
+`enable_global` 是「该项是否可点」的全局量，`call_sites` 指向脚本里构造确认框的位置。
+
+### 3. 实现方案（下一轮开始写代码）
+
+1. 启动时把 8 个 `sys_*_1/2/M` 资产 `gfx_graph_load` 到保留槽（避开 4000+ 标题槽与
+   现有图元区间）；
+2. 新增 `system_menu_active` 状态与 `draw_system_menu()`：按上表 `rect` blit
+   normal 图、按 `hover_rect` 换 hover 图、按 `mask_rect` 叠遮罩；
+3. 点击命中 → 分派到**已有能力**：save/load（现有菜单逻辑）、title（回标题）、
+   exit（退出）、hidewin（隐藏窗口）、config（选项面板）、undo（回退到上一选项）、
+   return（关闭）；
+4. `undo` 与 `config` 是新增能力：前者需要脚本侧「回退到上一个选择分支」的语义
+   （尚未定死），后者需要设置项状态机 —— 这两个先做「打开面板 + 记录选择」，行为
+   标注为**未验证**，不当完成；
+5. 门禁：`verify_system_menu.py` —— 静态查 8 项 rect/资产都在、运行时查 `--system-menu`
+   能打开且 8 项都画（日志逐项打印）。
+
+### 4. 门禁
+
+`make check` 全绿；`verify_gfx` 289 px / PSNR 49.95 / SSIM 0.99971（未动）。
+
 ## [未发布] — 2026-12-01（二百四十四续）：目标扩展（交互补全 + 无法人工测试功能的逆向复写）
 
 ### 1. 用户新增要求已写入目标（revision 35）
