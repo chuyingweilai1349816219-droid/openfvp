@@ -1022,9 +1022,9 @@
    "immediates_n": 0,
    "strings": [],
    "sig": "(none)",
-   "purpose": "线程入口：最小线程（7 条指令，无 syscall）",
-   "purpose_evidence": "被 `0x2363E` 在 0x23679 作为线程入口压栈（initstack 入口，无任何 call 指向）；7 条指令",
-   "purpose_next": "线程体内部逻辑未逐条读",
+   "purpose": "线程入口：最小线程（7 条指令）——**含 8 处全局访问**（不是空线程），本轮仍未定位它的启动点",
+   "purpose_evidence": "被 `0x2363E` 在 0x23679 作为线程入口压栈（initstack 入口，无任何 call 指向）；7 条指令；第 182 轮扫描 0x00308..0x00350：pushglobal/popglobal 命中 8 次、syscall 0 次；启动点未找到（`pushint16 776` 是数值巧合）",
+   "purpose_next": "启动点未定位：换查法——(a) 搜 `syscall 136 ThreadStart` 的第 2 实参是否来自全局（而非字面量），(b) 查 exe 侧是否把 0x00308 当回调地址。下一步读 0x00308..0x00350 全文",
    "purpose_confidence": "G"
   },
   {
@@ -23601,10 +23601,10 @@
    "immediates_n": 7,
    "strings": [],
    "sig": "(none)",
-   "purpose": "线程入口：无 syscall 的小线程（43 条指令）",
-   "purpose_evidence": "被 `0x150EF` 在 0x151A5 作为线程入口压栈（initstack 入口，无任何 call 指向）；43 条指令；0x151A3/0x151A5：`pushint8 10` + `pushint32 86842` → `syscall 136 ThreadStart`，紧接在 `PrimSetZ(…,600)`（0x151A0 syscall 91）之后",
-   "purpose_next": "体内只做纯计算/popglobal；等的条件未定：下一步逐条读该线程体 （0x1533A..0x1533A+~60 字节）",
-   "purpose_confidence": "G"
+   "purpose": "线程入口：**纯计算空线程**（43 条指令，体内**零全局访问、零 syscall**，只有算术与一个 ret）——由 `ThreadStart(10, 入口)` 在 `PrimSetZ`/`PrimSetRS` 之后启动，跑完即退出，对游戏状态无影响（占位/死线程）",
+   "purpose_evidence": "被 `0x150EF` 在 0x151A5 作为线程入口压栈（initstack 入口，无任何 call 指向）；43 条指令；0x151A3/0x151A5：`pushint8 10` + `pushint32 86842` → `syscall 136 ThreadStart`，紧接在 `PrimSetZ(…,600)`（0x151A0 syscall 91）之后；第 182 轮逐条扫描 0x1533A..0x1539B：`pushglobal`/`popglobal`/`syscall` 命中数为 **0/0/0**，末尾只有 `ret`",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x1539B",
@@ -23623,10 +23623,10 @@
    "immediates_n": 6,
    "strings": [],
    "sig": "(none)",
-   "purpose": "线程入口：无 syscall 的小线程（43 条指令）",
-   "purpose_evidence": "被 `0x150EF` 在 0x15267 作为线程入口压栈（initstack 入口，无任何 call 指向）；43 条指令；0x15265/0x15267：`pushint8 10` + `pushint32 86939` → `syscall 136 ThreadStart`，紧接在 `PrimSetRS(…,2000)`（0x15262 syscall 82）之后",
-   "purpose_next": "体内只做纯计算/popglobal；等的条件未定：下一步逐条读该线程体 （0x1539B..0x1539B+~60 字节）",
-   "purpose_confidence": "G"
+   "purpose": "线程入口：**纯计算空线程**（43 条指令，体内**零全局访问、零 syscall**，只有算术与一个 ret）——由 `ThreadStart(10, 入口)` 在 `PrimSetZ`/`PrimSetRS` 之后启动，跑完即退出，对游戏状态无影响（占位/死线程）",
+   "purpose_evidence": "被 `0x150EF` 在 0x15267 作为线程入口压栈（initstack 入口，无任何 call 指向）；43 条指令；0x15265/0x15267：`pushint8 10` + `pushint32 86939` → `syscall 136 ThreadStart`，紧接在 `PrimSetRS(…,2000)`（0x15262 syscall 82）之后；第 182 轮逐条扫描 0x1539B..0x153FD：`pushglobal`/`popglobal`/`syscall` 命中数为 **0/0/0**，末尾只有 `ret`",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x153FD",
@@ -23645,10 +23645,10 @@
    "immediates_n": 9,
    "strings": [],
    "sig": "(none)",
-   "purpose": "线程入口：无 syscall 的小线程（61 条指令）",
-   "purpose_evidence": "被 `0x150EF` 在 0x15330 作为线程入口压栈（initstack 入口，无任何 call 指向）；61 条指令；0x1532E/0x15330：`pushint8 10` + `pushint32 87037` → `syscall 136 ThreadStart(10, 0x153FD)`，紧接在 `PrimSetRS(…,2000)`（0x1532B syscall 82）之后",
-   "purpose_next": "体内只做纯计算/popglobal；等的条件未定：下一步逐条读该线程体 （0x153FD..0x153FD+~60 字节）",
-   "purpose_confidence": "G"
+   "purpose": "线程入口：**纯计算空线程**（61 条指令，体内**零全局访问、零 syscall**，只有算术与一个 ret）——由 `ThreadStart(10, 入口)` 在 `PrimSetZ`/`PrimSetRS` 之后启动，跑完即退出，对游戏状态无影响（占位/死线程）",
+   "purpose_evidence": "被 `0x150EF` 在 0x15330 作为线程入口压栈（initstack 入口，无任何 call 指向）；61 条指令；0x1532E/0x15330：`pushint8 10` + `pushint32 87037` → `syscall 136 ThreadStart(10, 0x153FD)`，紧接在 `PrimSetRS(…,2000)`（0x1532B syscall 82）之后；第 182 轮逐条扫描 0x153FD..0x15485：`pushglobal`/`popglobal`/`syscall` 命中数为 **0/0/0**，末尾只有 `ret`",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x15486",
