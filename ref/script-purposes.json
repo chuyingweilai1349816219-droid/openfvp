@@ -3708,7 +3708,7 @@
    "purpose": "**UI 收起/切换尾巴**（无参）：`g248 == 0` 时 `call 0x415AE(4,false,false)`（与 OPTION 键 10/11/12 同一引擎命令）并置 `g203 = true`；随后按 `g248`/`g200` 的四种组合，用 `0x23804`(PrimSetDraw) 切换 **prim 64 / 65 / 85** 三个图元的显隐：`(64,0)(65,1)(85,0)`、`(64,0)(65,0)(85,1)`、`(64,1)(65,0)(85,0)` 等。章节过场的输入分支（`0x5B1C4`）调它收起界面。",
    "evidence": "initstack[0,0]；**条件结构**：0x3CE38 `g248 == 0` → 0x3CE47 `call 0x415AE(4,false,false)` + `g203 = true`；0x3CE50 `g200 == false` → 分支 `(64,0)(65,1)(85,0)`（0x3CE5E/0x3CE67/0x3CE70）、否则 0x3CE89 分支 `(64,0)(65,0)(85,1)`（0x3CE89/0x3CE92/0x3CE9B）；中段两处 `call 0x23827`（ThreadNext，0x3CEC4/0x3CEDE）让出线程；0x3CEE9 `g200 == false` → 0x3CEF3 `g158 == true` → 0x3CEFD 分支 `(64,1)(65,0)(85,0)`（0x3CF01/0x3CF0A/0x3CF13）；0x3CF69 `g158 == true` → 0x3CF73 `(64,0)(65,1)(85,0)`（0x3CF37/0x3CF40/0x3CF49）；调用点 0x5B1C4",
    "confidence": "A",
-   "next": "prim 64/65/85 = **成组的三块 UI 面板**：`0x3C63A..0x3C6A3` 是它们的成组切换块——分支 A 仅把 prim 85 定位（`0x3C643 call 0x35AB7(85,388,586,false)`）后三块 alpha 全设 255（`0x3C64D/0x3C655/0x3C65D syscall 77`）；分支 B 先用 `0x23804` 切显隐 `(64,0)(65,0)(85,1)`（`0x3C669/0x3C672/0x3C67B`）再同样 alpha=255，收尾 `g138=false`、`g123=false`、`syscall 76(64,true)`（`0x3C698..0x3C6A3`）。三者各自对应哪个界面仍 ?：下一步读 `0x3C6A5` 之后对这三块面板的其它设置（例如 GraphLoad 的素材名）"
+   "next": "三块面板（64/65/85）的素材名**不在** `0x3C6A0..0x3C7C0` 窗口内（该区间零 `pushstring`，第 178 轮实测）⇒ 下一步按 **argv[0] = 64/65/85** 检索全脚本的 `GraphLoad`(22)/`PartsLoad`(65) 调用点（syscall 参数里 prim 是最先压的那个），再回读那些位置的素材串；另外 `0x3C6A3 syscall 76(64,true)` 的 76 号命令（PrimSetOP）也要一并确认"
   },
   "0x3CFE0": {
    "purpose": "按钮状态切到 prim 70/71/86（按 g1566 两态 = 跳过模式）",
