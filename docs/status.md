@@ -1,4 +1,4 @@
-# 项目现状与差距总表（第 151 轮收尾）
+# 项目现状与差距总表（第 152 轮收尾）
 
 > 本项目由 **6amm** 辅助 DeepSeek 完成，其中所有代码由 DeepSeek 生成。
 > 赞助：<https://afdian.com/a/6ammm>
@@ -113,6 +113,8 @@
 | 覆盖口径（第 150 轮） | **2,249 / 2,249 = 100% 有落点**（A 68 / G 2,131 / ? 50），指令 100% | `scripts/apply-script-purposes.py --check` |
 | ? 再收（第 151 轮） | ? 50 → **20**：按钮状态机族 10 个（prim 52/53、58..62、64/65+85、67/68、70/71+86、76/77+87/88、79/80，`0x3D55C` 为 g134..g139 六路总表）、`0x4F87F` 写 `g838`（立绘吹出模式）、`0x56FBA` 帮助条 prim 794、`0x66838` 子场景复位（g896）、`0x69A70`/`0x69AE8` 表 getter/setter | `ref/script-purposes.json`；`docs/script-map.md` §4.11 |
 | 覆盖口径（第 151 轮） | **2,249 / 2,249 = 100% 有落点**（A 77 / G 2,152 / ? **20**） | `scripts/apply-script-purposes.py --check` |
+| **? 归零**（第 152 轮） | 最后 20 个 ? 全部定名：`0x69E20` 写 `g1667`（调度器「已启动」旗标的设置端）、`0x7DFB9` 章节结束/切章时序（等 250ms→清场 -2→转场→置 g1616/g2625→`0x426A7`）、OPTION 出厂默认值 5 个批量 setter（`0x6CBE6/0x6CC18/0x6CC4F/0x6CC77/0x6CC90`，与 option-screen.md 对上）、表项 setter/getter（`0x6A98C/0x6AE8C/0x6BCCD/0x6C18E/0x75702/0x75E1A`）、换算/取整（`0x72BA3/0x72BBE/0x72FA3`） | `ref/script-purposes.json`；`docs/script-map.md` §4.12 |
+| 覆盖口径（第 152 轮） | **2,249 / 2,249 = 100% 有用途 + 证据**（A 96 / G 2,153 / **? 0**），指令 100% | `scripts/apply-script-purposes.py --check` |
 | `0x474AD` 形参（立绘总入口） | arg13=**角色 id**（1 真紅/2 加奈/3 澪/4 鏡/5 つかさ/7 蓮/8 白/9 鈴/10 あゆむ/11 時雨/12 とおる/0 未指定）、arg12=**表情 id**（1`_基`/2`_喜`/3`_悲`…）、arg11=**服装 id**（1..6，2`_白衣制服`…；g838=1/2 时 +10/+20 = 吹出 L/R）、arg10=**(?) 0..37** 交给 `0x4ED1D` | `0x474E1`…`0x49754` 逐值 switch；12 张 `graph_bs/CHR_*` 表 `0x4759E`…`0x49811`；`0x475B4`/`0x4764B` 串链 |
 | 立绘状态全局 | `global[355]/[329]/[381]/[407]` = 立绘系统私有「当前表情/服装/…」，实参传 false 时沿用 | 只出现在 `0x474AD`、`0x4B189`、`0x43EDE`；`0x47514`..`0x4753E` 缺省化 |
 | W1 包装器语义升级 | 674 条 W1 从「立绘显示语句」升级为「**角色 X 表情 Y 服装 Z** → 0x474AD」；第 4 常量 ? 指向 `0x4ED1D` | `ref/script-purposes-wrappers.json`（重新生成）；门禁 `tests/verify_script_wrappers.py` |

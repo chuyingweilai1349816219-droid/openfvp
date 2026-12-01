@@ -38991,10 +38991,10 @@
    "immediates_n": 2,
    "strings": [],
    "sig": "(none)",
-   "purpose": "纯脚本辅助（**语义未定 ?**）：调 0x234A3,0x234E5,0x2361E；读写全局 （无）",
-   "purpose_evidence": "0x2354B..0x23581 共 26 条指令；648 个调用点；callees=0x234A3,0x234E5,0x2361E；globals=无",
-   "purpose_next": "逐条读 0x2354B..0x23581（26 条指令）",
-   "purpose_confidence": "?"
+   "purpose": "图元装载+分组：`0x234A3(arg1,arg2,arg4)` → `0x234E5(arg1,0,0)` → 校验 arg2 ∈ [0,32] → `PrimGroupIn(arg1,arg2)`",
+   "purpose_evidence": "0x2354B 26 条：`s251 s252 s254 c0x234A3`；`s251 F F c0x234E5`；`s253 F neq`、`s253 0 le`、`s253 32 ge` 校验 → `s251 s253 c0x2361E`",
+   "purpose_next": "arg2 的 0..32 是组号还是槽位未定",
+   "purpose_confidence": "G"
   },
   {
    "fn": "0x235C9",
@@ -51635,10 +51635,10 @@
    "immediates_n": 1,
    "strings": [],
    "sig": "(none)",
-   "purpose": "纯脚本辅助（**语义未定 ?**）：调 （无）；读写全局 g1667",
-   "purpose_evidence": "0x69E20..0x69E2A 共 6 条指令；1 个调用点；callees=无；globals=g1667",
-   "purpose_next": "逐条读 0x69E20..0x69E2A（6 条指令）",
-   "purpose_confidence": "?"
+   "purpose": "**置 `global[1667]=1`**：`0x7DC5F`（章节调度器）里「`g1667==1` 就直接 return」的那个旗标",
+   "purpose_evidence": "0x69E20 6 条：`ret` + `1 G1667` + ret；0x7DC87 读 global[1667]",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x69E2B",
@@ -51699,10 +51699,10 @@
    "immediates_n": 64,
    "strings": [],
    "sig": "(none)",
-   "purpose": "纯脚本辅助（**语义未定 ?**）：调 （无）；读写全局 g2632,g2638,g2644,g2650,g2656",
-   "purpose_evidence": "0x6A98C..0x6AE8B 共 450 条指令；2 个调用点；callees=无；globals=g2632,g2638,g2644,g2650,g2656,g2662",
-   "purpose_next": "逐条读 0x6A98C..0x6AE8B（450 条指令）",
-   "purpose_confidence": "?"
+   "purpose": "表项 setter：arg1（0..7+）→ `global[2632 + 6×n] = arg2`",
+   "purpose_evidence": "0x6A98C 450 条：`s253 0 eq`→`s254 G2632`；`1 eq`→`G2638`；`2 eq`→`G2644`… 步长 6",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x6AE8C",
@@ -51731,10 +51731,10 @@
    "immediates_n": 64,
    "strings": [],
    "sig": "(none)",
-   "purpose": "纯脚本辅助（**语义未定 ?**）：调 （无）；读写全局 g2631,g988,g2637,g993,g2643",
-   "purpose_evidence": "0x6AE8C..0x6B4CB 共 578 条指令；2 个调用点；callees=无；globals=g2631,g988,g2637,g993,g2643,g998",
-   "purpose_next": "逐条读 0x6AE8C..0x6B4CB（578 条指令）",
-   "purpose_confidence": "?"
+   "purpose": "表项 setter（双表）：arg1 → `global[2631+6n] = arg2` 且 `global[988+5n] = arg2`",
+   "purpose_evidence": "0x6AE8C 578 条：`0 eq`→`s254 G2631 s254 G988`；`1 eq`→`G2637 G993`；步长 6/5",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x6B4CC",
@@ -51771,10 +51771,10 @@
    "immediates_n": 64,
    "strings": [],
    "sig": "(none)",
-   "purpose": "纯脚本辅助（**语义未定 ?**）：调 （无）；读写全局 g2631,g2637,g2643,g2649,g2655",
-   "purpose_evidence": "0x6BCCD..0x6C18D 共 451 条指令；25 个调用点；callees=无；globals=g2631,g2637,g2643,g2649,g2655,g2661",
-   "purpose_next": "逐条读 0x6BCCD..0x6C18D（451 条指令）",
-   "purpose_confidence": "?"
+   "purpose": "表项 getter（名前函数共用）：arg → `global[2631+6n]`（2631/2637/2643/2649/2655/2661/2667/2673/2679…）",
+   "purpose_evidence": "0x6BCCD 451 条：`s254 0 eq`→`g2631 ret2`；`1 eq`→`g2637 ret2`… 步长 6；被全部 19 个名前函数调用",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x6C18E",
@@ -51790,10 +51790,10 @@
    "immediates_n": 64,
    "strings": [],
    "sig": "(none)",
-   "purpose": "纯脚本辅助（**语义未定 ?**）：调 （无）；读写全局 g2633,g2639,g2645,g2651,g2657",
-   "purpose_evidence": "0x6C18E..0x6C6A5 共 463 条指令；3 个调用点；callees=无；globals=g2633,g2639,g2645,g2651,g2657,g2663",
-   "purpose_next": "逐条读 0x6C18E..0x6C6A5（463 条指令）",
-   "purpose_confidence": "?"
+   "purpose": "表项 getter（带默认值 0）：arg → `global[2633+6n]`，越界返回 0",
+   "purpose_evidence": "0x6C18E 463 条：`0 copystack` 作默认；`s254 N eq`→`g2633/2639/2645… copystack`",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x6CBE6",
@@ -51819,10 +51819,10 @@
    "immediates_n": 0,
    "strings": [],
    "sig": "(none)",
-   "purpose": "纯脚本辅助（**语义未定 ?**）：调 （无）；读写全局 g950,g951,g943,g944,g954",
-   "purpose_evidence": "0x6CBE6..0x6CC17 共 21 条指令；1 个调用点；callees=无；globals=g950,g951,g943,g944,g954,g955",
-   "purpose_next": "逐条读 0x6CBE6..0x6CC17（21 条指令）",
-   "purpose_confidence": "?"
+   "purpose": "**OPTION 出厂默认值 setter #1**：9 个实参 → `global[950,951,943,944,954,955,956,957,958]`",
+   "purpose_evidence": "0x6CBE6 21 条：`s246 G950 s247 G951 s248 G943 s249 G944 s250 G954 s251 G955 s253 G956 s252 G957 s254 G958`；与 `docs/option-screen.md`「出厂默认值 = 5 个批量 setter」一致",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x6CC18",
@@ -51849,10 +51849,10 @@
    "immediates_n": 0,
    "strings": [],
    "sig": "(none)",
-   "purpose": "纯脚本辅助（**语义未定 ?**）：调 （无）；读写全局 g959,g960,g961,g962,g963",
-   "purpose_evidence": "0x6CC18..0x6CC4E 共 23 条指令；1 个调用点；callees=无；globals=g959,g960,g961,g962,g963,g964",
-   "purpose_next": "逐条读 0x6CC18..0x6CC4E（23 条指令）",
-   "purpose_confidence": "?"
+   "purpose": "**OPTION 出厂默认值 setter #2**：10 个实参 → `global[959,960,961,962,963,964,965,966,967,968]`",
+   "purpose_evidence": "0x6CC18 23 条：`s245 G959 s247 G960 s251 G961 … s249 G968`；同 docs 结论",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x6CC4F",
@@ -51876,10 +51876,10 @@
    "immediates_n": 0,
    "strings": [],
    "sig": "(none)",
-   "purpose": "纯脚本辅助（**语义未定 ?**）：调 （无）；读写全局 g948,g953,g946,g947,g952",
-   "purpose_evidence": "0x6CC4F..0x6CC76 共 17 条指令；1 个调用点；callees=无；globals=g948,g953,g946,g947,g952,g969",
-   "purpose_next": "逐条读 0x6CC4F..0x6CC76（17 条指令）",
-   "purpose_confidence": "?"
+   "purpose": "**OPTION 出厂默认值 setter #3**：9 个实参 → `global[948,953,946,947,952,969,970]`",
+   "purpose_evidence": "0x6CC4F 17 条：`s246 G948 s247 G953 s250 G946 s251 G947 s252 G952 s253 G969 s254 G970`",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x6CC77",
@@ -51900,10 +51900,10 @@
    "immediates_n": 0,
    "strings": [],
    "sig": "(none)",
-   "purpose": "纯脚本辅助（**语义未定 ?**）：调 （无）；读写全局 g1306,g1307,g1308,g1309",
-   "purpose_evidence": "0x6CC77..0x6CC8F 共 11 条指令；1 个调用点；callees=无；globals=g1306,g1307,g1308,g1309",
-   "purpose_next": "逐条读 0x6CC77..0x6CC8F（11 条指令）",
-   "purpose_confidence": "?"
+   "purpose": "OPTION 出厂默认值 setter #4（5 个）：→ `global[1306..1309]`",
+   "purpose_evidence": "0x6CC77 11 条：`s250 G1306 s251 G1307 s253 G1308 s254 G1309`",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x6CC90",
@@ -51932,10 +51932,10 @@
    "immediates_n": 0,
    "strings": [],
    "sig": "(none)",
-   "purpose": "纯脚本辅助（**语义未定 ?**）：调 （无）；读写全局 g971,g972,g973,g945,g974",
-   "purpose_evidence": "0x6CC90..0x6CCDF 共 33 条指令；1 个调用点；callees=无；globals=g971,g972,g973,g945,g974,g975",
-   "purpose_next": "逐条读 0x6CC90..0x6CCDF（33 条指令）",
-   "purpose_confidence": "?"
+   "purpose": "**OPTION 出厂默认值 setter #5**（15 个实参）：→ `global[971..984]`（含 945）",
+   "purpose_evidence": "0x6CC90 33 条：`s240 G971 … s243 G945 … s254 G984`；同 docs 结论",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x6CCE0",
@@ -53213,10 +53213,10 @@
    "immediates_n": 0,
    "strings": [],
    "sig": "(none)",
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 （无）",
-   "purpose_evidence": "0x70749..0x70769 共 17 条指令；1 个调用点；globals_written=无；callees=无",
-   "purpose_next": "逐条读 0x70749..0x70769（17 条指令）确定它算的是什么",
-   "purpose_confidence": "?"
+   "purpose": "布尔取反判定：arg==false→true；arg==true 或其它→false（三态里的二态版）",
+   "purpose_evidence": "0x70749 17 条：`s254 F eq`→T ret2；`s254 T eq`→F ret2；否则 F ret2",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x7076A",
@@ -53268,10 +53268,10 @@
    "immediates_n": 2,
    "strings": [],
    "sig": "(none)",
-   "purpose": "纯脚本辅助（**语义未定 ?**）：调 （无）；读写全局 g1398,g1398,g1398,g1575,g1575",
-   "purpose_evidence": "0x70834..0x70868 共 22 条指令；1 个调用点；callees=无；globals=g1398,g1398,g1398,g1575,g1575",
-   "purpose_next": "逐条读 0x70834..0x70868（22 条指令）",
-   "purpose_confidence": "?"
+   "purpose": "模式设置：`global[1398]` = 0/1/2（按 arg 是 false / g1575 为 false / g1575 为 true）",
+   "purpose_evidence": "0x70834 22 条：`F G1398`；`s254 T eq` 且 `g1575 F eq`→`1 G1398`；`g1575 T eq`→`2 G1398`",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x70869",
@@ -54513,10 +54513,10 @@
    "immediates_n": 1,
    "strings": [],
    "sig": "(none)",
-   "purpose": "纯脚本辅助（**语义未定 ?**）：调 0x72FA3；读写全局 （无）",
-   "purpose_evidence": "0x72BA3..0x72BBD 共 15 条指令；1 个调用点；callees=0x72FA3；globals=无",
-   "purpose_next": "逐条读 0x72BA3..0x72BBD（15 条指令）",
-   "purpose_confidence": "?"
+   "purpose": "百分比换算：`arg2 × 10 × arg3 / arg1`，再经 `0x72FA3` 取整",
+   "purpose_evidence": "0x72BA3 15 条：`s252 10 mul s253 mul s254 div copystack s0 c0x72FA3 pushtemp ret2`",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x72BBE",
@@ -54532,10 +54532,10 @@
    "immediates_n": 0,
    "strings": [],
    "sig": "(none)",
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 （无）",
-   "purpose_evidence": "0x72BBE..0x72BCB 共 9 条指令；2 个调用点；globals_written=无；callees=无",
-   "purpose_next": "逐条读 0x72BBE..0x72BCB（9 条指令）确定它算的是什么",
-   "purpose_confidence": "?"
+   "purpose": "比例换算：`arg1 × arg2 / arg3`",
+   "purpose_evidence": "0x72BBE 9 条：`s252 s253 mul s254 div ret2`",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x72BCC",
@@ -54704,10 +54704,10 @@
    "immediates_n": 4,
    "strings": [],
    "sig": "(none)",
-   "purpose": "纯脚本辅助（**语义未定 ?**）：无 syscall、无字符串；写全局 （无）；调 （无）",
-   "purpose_evidence": "0x72FA3..0x72FD6 共 26 条指令；2 个调用点；globals_written=无；callees=无",
-   "purpose_next": "逐条读 0x72FA3..0x72FD6（26 条指令）确定它算的是什么",
-   "purpose_confidence": "?"
+   "purpose": "除法取整（四舍五入到整数）：`n/10`，余数 ≥4 进位、≤5 直接截断",
+   "purpose_evidence": "0x72FA3 26 条：`s254 10 mod`、`s0 4 ge`、`s0 5 le` 分支后 `10 div`（±1）",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x72FD7",
@@ -55802,10 +55802,10 @@
    "immediates_n": 1,
    "strings": [],
    "sig": "(none)",
-   "purpose": "纯脚本辅助（**语义未定 ?**）：调 （无）；读写全局 g1406,g1407,g1406",
-   "purpose_evidence": "0x74B23..0x74B3F 共 12 条指令；1 个调用点；callees=无；globals=g1406,g1407,g1406",
-   "purpose_next": "逐条读 0x74B23..0x74B3F（12 条指令）",
-   "purpose_confidence": "?"
+   "purpose": "状态变化判定：`global[1406]` 与 `global[1407]` 不同则返回/继续",
+   "purpose_evidence": "0x74B23 12 条：`g1406 1 neg neq`、`g1407 g1406 neq`",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x74B40",
@@ -56196,10 +56196,10 @@
    "immediates_n": 31,
    "strings": [],
    "sig": "(none)",
-   "purpose": "纯脚本辅助（**语义未定 ?**）：调 （无）；读写全局 g1461,g1460,g1459,g1464,g1463",
-   "purpose_evidence": "0x75702..0x75A95 共 341 条指令；1 个调用点；callees=无；globals=g1461,g1460,g1459,g1464,g1463,g1462",
-   "purpose_next": "逐条读 0x75702..0x75A95（341 条指令）",
-   "purpose_confidence": "?"
+   "purpose": "表项 setter（3 列 × N 组）：arg1 ∈ 1..5+ → `global[1461/1460/1459 + 3n]`（三列一起写）",
+   "purpose_evidence": "0x75702 341 条：`s251 1 eq`→`s252 G1461 s253 G1460 s254 G1459`；`2 eq`→G1464/1463/1462…",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x75A96",
@@ -56254,10 +56254,10 @@
    "immediates_n": 30,
    "strings": [],
    "sig": "(none)",
-   "purpose": "纯脚本辅助（**语义未定 ?**）：调 （无）；读写全局 g1458,g1456,g1457,g1458,g1456",
-   "purpose_evidence": "0x75E1A..0x7618C 共 325 条指令；1 个调用点；callees=无；globals=g1458,g1456,g1457,g1458,g1456,g1457",
-   "purpose_next": "逐条读 0x75E1A..0x7618C（325 条指令）",
-   "purpose_confidence": "?"
+   "purpose": "表项 getter（3 列）：arg → 把 `global[1459+3n]/[1460+3n]/[1461+3n]` 三列拷到 g1458/g1456/g1457",
+   "purpose_evidence": "0x75E1A 325 条：`F G1458 F G1456 F G1457` 初始化；`s254 1 eq`→`g1459 G1458 g1460 G1456 g1461 G1457`",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x7618D",
@@ -59373,10 +59373,10 @@
    "immediates_n": 3,
    "strings": [],
    "sig": "(none)",
-   "purpose": "纯脚本辅助（**语义未定 ?**）：调 0x2383C,0x0E75B,0x42B98；读写全局 g1616,g2625",
-   "purpose_evidence": "0x7DFB9..0x7E000 共 33 条指令；1 个调用点；callees=0x0E75B,0x2383C,0x426A7,0x42B98；globals=g1616,g2625",
-   "purpose_next": "逐条读 0x7DFB9..0x7E000（33 条指令）",
-   "purpose_confidence": "?"
+   "purpose": "**章节结束/切章时序**：等待 250ms（`0x2383C`）→ `0x0E75B` 清场 -2 → `0x42B98` 转场 → 置 `global[1616]=1`、`global[2625]=1` → `0x426A7` → 再 `0x42B98` + `0x0E75B`",
+   "purpose_evidence": "0x7DFB9 33 条：`250 F c0x2383C`；c0x0E75B；`1 2 neg F F F F F c0x42B98`；`T G1616`、`1 G2625`；`1 1 c0x426A7`；再 `1 2 neg … c0x42B98`、c0x0E75B；被第 1 章体 0x8B1B1 调用",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x7E001",
