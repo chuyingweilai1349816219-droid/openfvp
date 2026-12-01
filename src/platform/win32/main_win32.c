@@ -2512,6 +2512,10 @@ static int title_bg_disabled;
 
 /* 贴图占用的图形槽（脚本还没开始跑，用 0xF00 之后的高位，避免和脚本槽冲突） */
 #define TITLE_SLOT_BASE 0x0F00
+/* 标题菜单**不能**借用图元 1..5：脚本自己会用低号图元（本作会打开图元 2 的
+ * draw 但不重设它的 graph），标题一旦绑过 graph，脚本打开 draw 时就把标题
+ * 贴图画进正文（用户报的"左上角水滴/标题残影"）。挪到高号图元，脚本碰不到。 */
+#define TITLE_PRIM_BASE 4000
 /* hover/选中态贴图（五彩斑斓的 title_<item>1）装进 0xF10+i：2026-11-25 由静态
  * 像素比对定出映射（ref/title-variants.json + docs/title-menu.md §12）。 */
 #define TITLE_HOVER_SLOT_BASE (TITLE_SLOT_BASE + 16)
@@ -2664,6 +2668,38 @@ static void dump_text_prims(Gfx *g, double now)
         }
         fvp_logf("textprim id=%d tw=%d xy=%d,%d abs=%d,%d parent=%d alpha=%d",
                  id, tw, x, y, ax, ay, parent, alpha);
+    }
+}
+
+/* FVP_DEBUG_DRAW=1：每 500 ms 把这一帧的绘制列表（图元号/素材名/目标矩形/
+ * alpha）写进日志。用于定位"某张素材画到了不该出现的位置"这类问题 ——
+ * 直接看是哪个 slot 落在 (0,0) 或哪个矩形尺寸不对，不用猜。 */
+static void dump_draw_items(Gfx *g, double now)
+{
+    static double next_at;
+    int i;
+    int n;
+
+    if (g == NULL || getenv("FVP_DEBUG_DRAW") == NULL) {
+        return;
+    }
+    if (now < next_at) {
+        return;
+    }
+    next_at = now + 0.5;
+    n = gfx_draw_count(g);
+    for (i = 0; i < n; i++) {
+        const GfxDrawItem *it = gfx_draw_item(g, i);
+        int gr = -1;
+
+        if (it == NULL) {
+            continue;
+        }
+        (void)gfx_get_prim(g, it->prim, GFX_F_GRAPH, &gr);
+        fvp_logf("draw[%d] prim=%d graph=%d name='%s' xy=%d,%d wh=%d,%d "
+                 "alpha=%d mode=%d",
+                 i, it->prim, gr, it->name, it->x, it->y, it->w, it->h,
+                 it->alpha, it->mode);
     }
 }
 
@@ -3370,6 +3406,21 @@ static int title_count_save_slots(const wchar_t *game_dir)
 /* ------------------------------------------------------------------ */
 
 
+/* 标题菜单把 5 张贴图绑在 TITLE_PRIM_BASE+0..FVP_TITLE_ITEMS-1 上（见
+ * title_load_textures）。脚本一旦启动，这些图元就该清零 —— 否则标题贴图会
+ * 跟着高号图元残留在正文里。 */
+static void title_release_prims(Gfx *gfx)
+{
+    int i;
+
+    if (gfx == NULL) {
+        return;
+    }
+    for (i = 0; i < FVP_TITLE_ITEMS; ++i) {
+        (void)gfx_set_prim(gfx, TITLE_PRIM_BASE + i, GFX_F_DRAW, 0);
+    }
+}
+
 /* 返回成功装上的贴图数量。每装上一张就把图元 i+1 绑成 type 4 sprite：
  * graph = 槽、x/y = profile 给的贴图位置、draw = 1。 */
 static int title_load_textures(Gfx *gfx, const FvpTitleProfile *prof)
@@ -3405,7 +3456,7 @@ static int title_load_textures(Gfx *gfx, const FvpTitleProfile *prof)
         int slot = TITLE_SLOT_BASE + i;
         int x = 0;
         int y = 0;
-        int prim = i + 1;
+        int prim = TITLE_PRIM_BASE + i;
 
         if (d->asset[0] == '\0') {
             continue;
@@ -4001,6 +4052,7 @@ int WINAPI WinMain(HINSTANCE inst, HINSTANCE prev, LPSTR cmdline, int show)
         fvp_logf("title: engine-side menu enabled (script starts on New Game)");
     } else {
         fvp_vm_start(&vm);
+        title_release_prims(gfx);
         fvp_logf("vm: started at pc=0x%x (quiet text capture)",
                  hcb.main_start);
     }
@@ -4044,6 +4096,12 @@ int WINAPI WinMain(HINSTANCE inst, HINSTANCE prev, LPSTR cmdline, int show)
                  opts.tex_cache_mb == 0 ? " (unlimited)" : "");
         gfx_typewriter_set_enabled(gfx, opts.typewriter);
     gfx_set_text_fixed_layout(gfx, opts.text_fixed_layout);
+    /* 第 9 层是「章节标题」（gfx.h 的层语义）。原版正文里它不是对话框文字，
+     * 图元驱动路径会把它当普通文本画出来（表现为正文里多一行半透明小字）。
+     * 只在实时路径隐藏；`--text-fixed-layout` 的冻结像素基线保持原样。 */
+    if (!opts.text_fixed_layout) {
+        gfx_text_set_hidden(gfx, 9, 1);
+    }
     text_prim_dump_on = opts.dump_text_prims;
     text_prim_dump_t0 = 0.0;
     fvp_logf("gfx: text %s", opts.text_fixed_layout
@@ -4623,6 +4681,7 @@ int WINAPI WinMain(HINSTANCE inst, HINSTANCE prev, LPSTR cmdline, int show)
                              opts.title_fade_ms);
                 } else {
                     fvp_vm_start(&vm);
+                    title_release_prims(gfx);
                     fvp_logf("vm: started at pc=0x%x (from title menu)",
                              hcb.main_start);
                 }
@@ -4989,6 +5048,7 @@ int WINAPI WinMain(HINSTANCE inst, HINSTANCE prev, LPSTR cmdline, int show)
             gfx_render(gfx);
             /* --dump-text-prims：把文本图元的位置写进日志（诊断正文位置用）。 */
             dump_text_prims(gfx, now);
+            dump_draw_items(gfx, now);
             /* 标题菜单是引擎侧 UI 覆盖层，必须在 render 之后画。
              * 开场序列期间不画标题（脚本是等开场函数返回后才排标题的逐元素进场，
              * 见 src/titleenter.h，所以 title_anim 也不能在开场期间启动）。 */
@@ -5160,6 +5220,7 @@ int WINAPI WinMain(HINSTANCE inst, HINSTANCE prev, LPSTR cmdline, int show)
             if (!title_fade_started_vm && title_fade_elapsed >= half) {
                 title_fade_started_vm = 1;
                 fvp_vm_start(&vm);
+                title_release_prims(gfx);
                 fvp_logf("vm: started at pc=0x%x (white transition peak)",
                          hcb.main_start);
                 skip_to_story_t0 = now;
@@ -5378,6 +5439,18 @@ int WINAPI WinMain(HINSTANCE inst, HINSTANCE prev, LPSTR cmdline, int show)
                 }
             }
         }
+        /* --skip-to-story：脚本已启动但还没出正文时，画面是脚本从入口重播的开场
+         * —— 厂商 logo（logo_favo/logo_favo_view）+ 标题背景（title_bg1_A/B/C/D）。
+         * 外壳的 --opening 已经播过一遍，玩家看到的就是"点 New Game 后又冒出
+         * 一样的 logo 和标题菜单"。这段时间用白场盖住；原版这里放的是 OP 电影，
+         * 本引擎没有 WMV 解码，白场是诚实的替代。判定用 vm.ntext < 2：脚本开场
+         * 会先给第 9 层（章节标题，已不绘制）一行，正文是第 0 层，所以 ntext
+         * 到 2 才算正文真的上屏。窗口 4 s 是保险丝，防止脚本卡住一直白屏。 */
+        if (opts.skip_to_story > 0 && vm.steps > 0 && !title_active &&
+            !opening_active && canvas != NULL && vm.ntext < 2 &&
+            (now - skip_to_story_t0) * 1000.0 < 4000.0) {
+            gfx_fill_canvas(gfx, 255, 255, 255, 255);
+        }
         /* --shot-every：按固定间隔抓一串（demo/GIF 用） */
         if (opts.shot_every_ms > 0.0 && opts.shot_prefix[0] != L'\0' &&
             canvas != NULL && (now - t_start) * 1000.0 >= shot_next_ms) {
@@ -5397,17 +5470,25 @@ int WINAPI WinMain(HINSTANCE inst, HINSTANCE prev, LPSTR cmdline, int show)
                 shot_next_ms = (now - t_start) * 1000.0 + opts.shot_every_ms;
             }
         }
-            /* 画面始终上屏。`--skip-to-story` 曾经在这里把"VM 已启动但
-             * 还没有正文"的整段藏起来（当时的诊断是"脚本自己会再画一屏
-             * 文字标题菜单"）——但那个诊断是错的：那一屏是**外壳**的标题，
-             * 脚本从 pc=0x22f48 起直接进开场动画。藏起来只会让玩家看到几秒
-             * 静止画面，所以这里不再抑制上屏，skip 只保留"注入点击加速开场"。
-             */
+            /* 画面始终上屏。 */
             fvp_win32_present(&win, canvas, cw, ch);
             present_ms = (now_sec() - p0) * 1000.0;
         }
         /* 动画补间：默认关闭时只走时间轴，不改图元字段。 */
-        gfx_motion_advance(gfx, (int)(frame_dt * 1000.0));
+        {
+            int mdt = (int)(frame_dt * 1000.0);
+
+            /* --skip-to-story：脚本已启动但还没出正文时，把补间时钟快进。
+             * 点 New Game 后脚本会从 pc=0x22f48 重播一遍开场（厂商 logo 淡入
+             * 1200/1400 ms、背景淡出 3500 ms、标题进场），可外壳自己已经播过
+             * 一次 `--opening` —— 于是玩家要再看 5 秒重复的 logo/标题。
+             * 快进补间让这些等待环（`while (Motion*Test) yield`）立刻结束，
+             * 正文直接上屏。只在本开关打开时生效，不影响像素基线。 */
+            if (opts.skip_to_story > 0 && vm.steps > 0 && vm.ntext == 0) {
+                mdt = 2000;
+            }
+            gfx_motion_advance(gfx, mdt);
+        }
         /* 逐字显示：用同一帧 dt 推进；关闭时 gfx_text_advance() 直接返回。 */
         gfx_text_advance(gfx, (int)(frame_dt * 1000.0));
         perf_add(&perf, present_ms, frame_dt * 1000.0);

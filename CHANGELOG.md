@@ -4,6 +4,77 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-01（二百零二续）：标题菜单占低号图元 / 外字槽撞车引起的三处画面错误
+
+用户报了三类现象：正文左上角出现不明白色水滴、点 New Game 后又冒出厂商 logo 和
+标题背景、正文里多一行「章节标题」。三处都能在绘制列表里定位到具体图元。
+
+### 1. 左上角水滴：`title_load_textures` 与 `GaijiLoad` 撞了图元和槽
+
+`FVP_DEBUG_DRAW=1` 抓到的绘制列表（`out/bugs3/run.log`）：
+
+```
+draw[2] prim=2 graph=3841 name='graph/gaiji_ase' xy=0,0 wh=156,156 alpha=255
+```
+
+链条：
+
+1. `title_load_textures()` 把 5 张标题贴图装进槽 `0xF00..0xF04`，并绑到**图元 1..5**；
+2. `GaijiLoad(21)` 把外字图装进 `0x0F00+n`，第 2 个动作正好是 `0x0F01` = 3841；
+3. 脚本启动后会打开**图元 2** 的 draw（但不重设 graph），图元 2 保留了标题的槽
+   3841 —— 此时该槽已被 `graph/gaiji_ase` 覆盖，于是水滴以 156×156 画在 (0,0)。
+
+修法三件：
+
+| 改动 | 位置 |
+|---|---|
+| 标题菜单改用高号图元 `TITLE_PRIM_BASE(4000)+i`，脚本碰不到 | `src/platform/win32/main_win32.c` |
+| 外字槽挪到 `0x0F80..0x0FBF`（不撞 0xF00.. / hover 0xF10.. / bg·logo 0xFF0..） | `src/syscall.c` |
+| 启动脚本时 `title_release_prims()` 把标题图元统一 `draw=0` | `src/platform/win32/main_win32.c` |
+
+### 2. 点 New Game 后重播厂商 logo + 标题背景
+
+脚本从入口 `0x22F48` 跑，必然再播一遍开场（`logo_bg`、`logo_favo`、
+`logo_favo_view`、`title_bg1_A/B/C/D`），而外壳的 `--opening` 已经播过一遍。
+实测 4.1 s 点 New Game → 4.5 s 启动 VM → 5.3 s 还在画 `logo_favo`，正文到 9.9 s 才出。
+
+两条修法（都只在 `--skip-to-story > 0` 时生效）：
+
+- 补间时钟快进：脚本开场的 `while (Motion*Test) yield` 等待环立刻结束；
+- 白场盖住开场画面，直到第 0 层正文上屏（`vm.ntext >= 2`）或 4 s 保险丝到点。
+
+实测正文出现时间 **9.9 s → 5.6 s**（`--skip-to-story 1`）／7.4 s（默认 9000）。
+
+### 3. 第 9 层「章节标题」不再进正文
+
+实时路径创建 gfx 后调用 `gfx_text_set_hidden(gfx, 9, 1)`；`--text-fixed-layout`
+的冻结基线路径不受影响（`verify_gfx` 的 289 px 不变）。这一条对应 2026-11-26
+提的「layer 9 章节标题不得绘制」。
+
+### 4. 新诊断开关
+
+| 开关 | 作用 |
+|---|---|
+| `FVP_DEBUG_DRAW=1` | 每 500 ms 把绘制列表（图元号 / graph 槽 / 素材名 / 目标矩形 / alpha）写进日志 |
+| `FVP_DBG_SPRT=1` | `PrimSetSprt(85)` 里对图元 0..8 打印 id/slot/argc/steps |
+
+### 5. 门禁
+
+| 门禁 | 结果 |
+|---|---|
+| `make check` | **PASS**（全部单测 0 failed，含 `test_textprims` / `test_gfx`） |
+| `tests/verify_gfx.ps1 -SkipDump` | **PASS**（289 px / PSNR 49.95 dB / SSIM 0.99971，与冻结基线一致） |
+
+### 6. 诚实负面
+
+- **CG 缩放与立绘位置两项本轮没有进展**：要拿到可信证据必须跑到对应场景
+  （屋顶 CG / 真红立绘），本轮 100 s 自动推进仍停在开场段（`eyecatch_*`、
+  `title_*`），没抓到立绘帧，所以不给结论、也不改代码。
+- 白场/黑场是 **OP 电影缺失**的替代（本引擎没有 WMV 解码），不是原版画面；
+  原版点 New Game 后放的是 OP，我们只能跳过。
+- 图元 2 被脚本「打开 draw 但不重设 graph」这一点是静态观察，脚本为什么这么用
+  还没追到（不影响本次修法：标题不再占低号图元后该路径自然为空）。
+
 ## [未发布] — 2026-12-01（二百零一续）：把「正文里没有原版菜单」落到用户可感知的层面
 
 ### 1. 外壳 ESC 菜单：日志明确标注为替代品

@@ -657,6 +657,11 @@ static int fvp_sys_gfx(FvpVM *vm, FvpThread *t, const FvpValue *a,
         if (argc > 1 && fvp_gfx_is_int(&a[1])) {
             int slot = fvp_gfx_int(&a[1]);
 
+            if (getenv("FVP_DBG_SPRT") != NULL && id >= 0 && id <= 8) {
+                fprintf(stderr,
+                        "PrimSetSprt id=%d slot=%d argc=%d steps=%llu\n",
+                        id, slot, argc, (unsigned long long)vm->steps);
+            }
             if (slot >= -2 && slot <= 0xFFF) {
                 (void)gfx_set_prim(g, id, GFX_F_GRAPH, slot);
                 if (id >= 0 && id < FVP_GFX_PRIM_MAX) {
@@ -2506,10 +2511,12 @@ void fvp_syscall(FvpVM *vm, FvpThread *t, uint16_t cid)
             if (fvp_vm_gaiji_load(vm, &args[0], &args[1], &args[2]) &&
                 vm->gfx_bridge != NULL && gfx_graph_load != NULL &&
                 gfx_gaiji_add != NULL && vm->gaiji_name2 != NULL) {
-                /* 外字图装进一个高号图形槽（0x0F00 起，最多 GFX_MAX_GAIJI 个；
-                 * 这个区间不会与脚本自己的图元/图形槽冲突），然后登记
-                 * 「码点 → 槽」；绘制时由 gfx.c 的 draw_text_run 接管。 */
-                int slot = 0x0F00 + (int)((vm->gaiji_calls - 1u) % 64u);
+                /* 外字图装进一个高号图形槽（0x0F80 起，最多 GFX_MAX_GAIJI 个）。
+                 * 注意**不能**用 0x0F00 起：外壳的标题菜单把 5 张菜单贴图装进
+                 * 0xF00..0xF04（并绑在图元 1..5 上），外字从 0xF00 起会覆盖它们 ——
+                 * 第 2 个外字正好吃掉 0xF01，于是残留的标题图元 2 在正文里把
+                 * `graph/gaiji_ase` 画到 (0,0)，就是用户报的"左上角水滴"。 */
+                int slot = 0x0F80 + (int)((vm->gaiji_calls - 1u) % 64u);
                 uint32_t cp = fvp_utf8_first(vm->gaiji_name1);
 
                 if (cp != 0u &&
