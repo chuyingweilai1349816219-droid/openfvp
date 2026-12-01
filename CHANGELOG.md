@@ -4,6 +4,59 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-01（二百四十八续）：系统菜单 8 项接上动作 —— save 真写文件、6 项有行为、2 项标未验证
+
+上一轮只识别点击，本轮把 `switch` 接上。
+
+### 1. 每项的行为
+
+| # | action | 行为 | 状态 |
+|---|---|---|---|
+| 0 | save | 复用 ESC 菜单同一条路径（模板槽 + `--save-preview` 写真实文件） | ✅ 实测写盘 |
+| 1 | load | 关菜单 + 打开存档列表（`save_list_active`） | ✅ 有日志 |
+| 2 | **hidewin** | 只记日志 | ⚠️ **未验证**（原版是「隐藏文本框」，语义未定死） |
+| 3 | **undo** | 只记日志 | ⚠️ **未验证**（需要「回退到上一个选择分支」的脚本语义） |
+| 4 | config | 开关选项面板（与 ESC 菜单一致，只读） | ✅ 有日志 |
+| 5 | title | 关菜单 + 回标题画面 | ✅ 有日志 |
+| 6 | exit | `win.quit = 1` | ✅ 有日志 |
+| 7 | return | 关菜单 | ✅ 有日志 |
+
+### 2. 实测（A 类日志原文）
+
+```
+[4.082] system-menu: clicked item 0 ('save') at (1677,259)
+[4.084] system-menu: SAVE -> ...\out\sysmenu3\preview.bin
+[4.604] system-menu: clicked item 0 ('save') at (1677,259)
+[4.607] system-menu: SAVE -> ...\out\sysmenu3\preview.bin
+```
+
+`preview.bin` 确实存在。⇒ **点击 → 动作 → 产物**这条链在 save 上闭环。
+
+### 3. 门禁扩展（第三段加强）
+
+`tests/verify_system_menu.py` 的运行时②现在要求：点击 save 矩形中心后
+
+1. 日志出现 `clicked item 0 ('save')`；
+2. 日志出现 `system-menu: SAVE ->`；
+3. `--save-preview` 指向的文件存在且 > 500 KB。
+
+三条全过：`RESULT: PASS`。
+
+### 4. 直接写在门禁与文档里的边界
+
+- `hidewin` / `undo` 的日志明确写着 `semantics unverified` —— 它们**算未完成**，
+  不会因为「点了有日志」就被当成做完；
+- `config` 目前仍是**只读面板**（与 ESC 菜单同一实现），要接真实设置项属于要求 B.3，
+  下一批再做。
+
+### 5. 下一轮
+
+按用户要求 A 转向 **`fc_*` 快捷条 12 个按钮**：先静态确认每个图元的语义
+（`fc_wincls_1/2`、`fc_auto`、`fc_skip`、`fc_hist`、`fc_save`、`fc_load`、
+`fc_config`、`fc_system_1/2` 等），再在外壳侧实现点击行为 + 门禁。
+
+门禁：`make check` 全绿；`verify_gfx` 289 px / PSNR 49.95 / SSIM 0.99971（未动）。
+
 ## [未发布] — 2026-12-01（二百四十七续）：系统菜单能识别点击（8 项各自命中自己的矩形）
 
 上一轮 8 项能画；本轮加上**点击识别**。

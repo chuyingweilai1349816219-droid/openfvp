@@ -5014,6 +5014,65 @@ int WINAPI WinMain(HINSTANCE inst, HINSTANCE prev, LPSTR cmdline, int show)
                 if (hit >= 0) {
                     fvp_logf("system-menu: clicked item %d ('%s') at (%d,%d)",
                              hit, SYSTEM_MENU_ACTIONS[hit], vm.cx, vm.cy);
+                    switch (hit) {
+                    case 0: /* save：与 ESC 菜单同一路径（模板槽 + 预览文件） */
+                        if (opts.save_template[0] != L'\0' &&
+                            opts.save_preview[0] != L'\0' && gfx != NULL) {
+                            int cw3 = 0, ch3 = 0;
+                            const uint32_t *cv3 = gfx_canvas(gfx, &cw3, &ch3);
+                            char u8c[PATH_CAP * 3];
+
+                            if (cv3 != NULL &&
+                                write_save_preview(
+                                    opts.save_template, opts.save_preview,
+                                    (const unsigned char *)cv3, cw3, ch3,
+                                    &vm, opts.enc_mode)) {
+                                fvp_logf("system-menu: SAVE -> %s",
+                                         w2u(opts.save_preview, u8c,
+                                             sizeof(u8c)));
+                            } else {
+                                fvp_logf("system-menu: SAVE failed");
+                            }
+                        } else {
+                            fvp_logf("system-menu: SAVE needs --save-template "
+                                     "and --save-preview");
+                        }
+                        break;
+                    case 1: /* load：打开存档列表 */
+                        system_menu_set_visible(gfx, 0);
+                        save_list_active = 1;
+                        title_active = 1;
+                        fvp_logf("system-menu: LOAD -> save list (%d slot(s))",
+                                 save_list.count);
+                        break;
+                    case 2: /* hidewin：原版是「隐藏文本框」，语义未定死 */
+                        fvp_logf("system-menu: hidewin is not implemented yet "
+                                 "(semantics unverified)");
+                        break;
+                    case 3: /* undo：需要「回退到上一个选择分支」的脚本语义 */
+                        fvp_logf("system-menu: undo is not implemented yet "
+                                 "(semantics unverified)");
+                        break;
+                    case 4: /* config：选项面板（只读，同 ESC 菜单） */
+                        menu_option_panel = !menu_option_panel;
+                        g_menu_option_panel = menu_option_panel;
+                        fvp_logf("system-menu: config panel %s",
+                                 menu_option_panel ? "opened" : "closed");
+                        break;
+                    case 5: /* title：回标题 */
+                        system_menu_set_visible(gfx, 0);
+                        title_active = 1;
+                        fvp_logf("system-menu: TITLE -> title screen");
+                        break;
+                    case 6: /* exit：退出 */
+                        win.quit = 1;
+                        fvp_logf("system-menu: EXIT");
+                        break;
+                    default: /* 7 return：关闭菜单 */
+                        system_menu_set_visible(gfx, 0);
+                        fvp_logf("system-menu: RETURN -> menu closed");
+                        break;
+                    }
                     click_edges = 0;
                 }
             }

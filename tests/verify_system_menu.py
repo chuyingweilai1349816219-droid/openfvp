@@ -111,13 +111,17 @@ def runtime_check():
     cxp = sx + sw // 2
     cyp = sy + sh // 2
     click_log = os.path.join(outdir, 'click.log')
-    if os.path.isfile(click_log):
-        os.remove(click_log)
+    click_preview = os.path.join(outdir, 'click-preview.bin')
+    for p in (click_log, click_preview):
+        if os.path.isfile(p):
+            os.remove(p)
     cmd2 = [exe, '--game', GAME, '--script', 'iroseka.hcb', '--opening',
             '--title-menu', '--pick', '0', '--skip-to-story', '1',
             '--system-menu', '--click-xy', '%d,%d' % (cxp, cyp),
-            '--auto-click', '300', '--log', click_log,
-            '--run-seconds', '18', '--scale', '1']
+            '--auto-click', '400', '--log', click_log,
+            '--save-template', os.path.join(GAME, 'save', 's481.bin'),
+            '--save-preview', click_preview,
+            '--run-seconds', '20', '--scale', '1']
     try:
         subprocess.run(cmd2, stdout=subprocess.DEVNULL,
                        stderr=subprocess.DEVNULL, timeout=120)
@@ -127,6 +131,10 @@ def runtime_check():
                     errors='replace').read() if os.path.isfile(click_log) else ''
     if "clicked item 0 ('save')" not in text2:
         fails.append('click at (%d,%d) was not recognised as save' % (cxp, cyp))
+    if 'system-menu: SAVE ->' not in text2:
+        fails.append('save action did not run after the click')
+    if not os.path.isfile(click_preview) or os.path.getsize(click_preview) < 500000:
+        fails.append('save action did not produce a >500KB preview file')
     return fails
 
 
