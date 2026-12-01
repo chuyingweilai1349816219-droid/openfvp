@@ -609,6 +609,17 @@ def check_option(d, ins):
     d23016 = [s for s in dv['sites'] if s['caller'] == '0x23016'][0]['args']
     if d23016[:6] != [100, 100, 90, 70, 65, 70]:
         fails.append('volume defaults changed: %r' % (d23016[:6],))
+
+    # 第 137 轮：滑条值 = 局部X × 10 × garr[1352] ÷ (garr[1343] − 12)，随后钳到 1352
+    want(0x72A61, 'garr_read', 1352, 'slider scale column')
+    want(0x72A66, 'garr_read', 1343, 'slider track column')
+    want(0x72A69, 'pushglobal', 1416, 'slider track inset')
+    want(0x72A6D, 'call', 0x72BA3, 'slider math call')
+    want(0x72A75, 'pushstack', 254, 'clamp row index')
+    want(0x72A7C, 'lt', None, 'clamp compare')
+    want(0x72A87, 'copystack', 2, 'clamp assign')
+    want(0x72A90, 'call', 0x709B4, 'slider writes value')
+    want(0x72ACC, 'call', 0x25E93, 'slider applies value')
     return fails
 
 
