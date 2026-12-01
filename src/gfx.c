@@ -2022,6 +2022,20 @@ static void render_sprite(Gfx *g, GfxPrim *p, const GfxXf *xf)
             y = (int)floor(gay) - rh;
         }
         mode = GFX_MODE_CHAR;
+    } else if (s->name != NULL && strncmp(s->name, "graph_vis", 9) == 0 &&
+               cw == g->w * 2 && ch == g->h * 2) {
+        /* `graph_vis` / `graph_vis1` / `graph_vis2` 三个包共 781 张立绘素材，
+         * 尺寸**全部**是 3840×2160、HZC1 头 x/y 全部是 0（结构统计：
+         * 286+256+239，无一例外）。画布是 1920×1080，所以这一族是"2×
+         * 画布上的立绘"：原版按 0.5 缩放铺满画布，脚本给的
+         * `PrimSetRS scale=1000` 是"素材原始比例"而不是输出尺寸。
+         * 按 1:1 画会只露出素材左上 1/4，就是用户报的"立绘跑到右下角、
+         * 只露头顶"。见 CHANGELOG 二百零三续。 */
+        rw = cw / 2;
+        rh = ch / 2;
+        x = (int)floor(gax);
+        y = (int)floor(gay);
+        mode = GFX_MODE_BG;
     } else if (cw > (int)((double)g->w * 1.15) ||
                ch > (int)((double)g->h * 1.15)) {
         /* oversized scenery: centred, 1:1（旧的拟合版式）。
