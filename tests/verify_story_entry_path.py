@@ -53,9 +53,32 @@ def main():
     if not os.path.isfile(SHELL):
         print('SKIP: 缺 bin/fvp.exe（先 make win32）')
         return 0
-    if not os.path.isfile(os.path.join(GAME, 'iroseka.hcb')):
+    script = os.path.join(GAME, 'iroseka.hcb')
+    if not os.path.isfile(script):
         print('SKIP: 缺游戏数据')
         return 0
+    sys.path.insert(0, os.path.join(FVP, 'ref'))
+    import fvm_ref
+
+    # ---- 静态：global[0] 的唯一写入点是主入口开头的 pushfalse ----
+    code = fvm_ref.Code(open(script, 'rb').read(), 'cp932')
+    pcs = sorted(code.instr)
+    writes = [pc for pc in pcs
+              if code.instr[pc][1] == 'popglobal' and code.instr[pc][2][0] == 0]
+    check(writes == [0x22F4C],
+          'global[0] 只在 0x22F4C 被写（实际 %s）' % [hex(w) for w in writes])
+    if writes:
+        prev = [k for k in pcs if k < writes[0]][-1]
+        check(code.instr[prev][1] == 'pushfalse',
+              '0x22F4C 写的是 false（前一条 %s）' % code.instr[prev][1])
+    # 分支 0x23316..0x2331B：global[0] != true 时不跳，走标题流程
+    ins = code.instr.get(0x23316)
+    check(ins is not None and ins[1] == 'pushglobal' and ins[2][0] == 0,
+          '0x23316 读 global[0]（本編テスト的门槛）')
+    jmp = code.instr.get(0x2331B)
+    check(jmp is not None and jmp[1] == 'jmpcond' and jmp[2][0] == 0x2336A,
+          '0x2331B 的 jmpcond 目标 0x2336A 就是 call 0x23380（本編テスト）')
+
     os.makedirs(OUT, exist_ok=True)
     trace = os.path.join(OUT, 'story-entry.pctrace')
     log = os.path.join(OUT, 'story-entry.log')
