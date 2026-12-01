@@ -4,6 +4,56 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-01（二百五十六续）：配置项是 **17 项**（`global[864]` 索引 `sys_cap_000..016`），但资产不在任何包里
+
+继续挖用户指正的那件事（「option 子界面内容很多」）。本轮找到了**项数**，但资产仍缺。
+
+### 1. A 类：`global[864]` 是配置项索引
+
+脚本 `0x549A5-0x54C25` 是一串等值比较 + 载入：
+
+```
+0x549A5 pushglobal [864] / 0x549A8 pushint8 [0]  → sys_cap_000
+0x549CD pushglobal [864] / 0x549D0 pushint8 [1]  → sys_cap_001
+...
+0x54AE5 pushglobal [864] / 0x54AE8 pushint8 [8]  → sys_cap_008
+0x54B0D pushglobal [864] / 0x54B10 pushint8 [10] → sys_cap_010     ← 跳过 9
+0x54B35 ... [11] → sys_cap_011
+0x54B5D ... [12] → sys_cap_012
+0x54B85 ... [13] → sys_cap_013
+0x54BAD ... [14] → sys_cap_014
+0x54BD5 ... [15] → sys_cap_015
+0x54BFD ... [16] → sys_cap_016
+```
+
+每次载入都是 `GraphLoad(prim 171, "sys_cap_NNN", ...)`。
+
+⇒ **配置项共 17 项**（0..8、10..16；`009` 被跳过），索引存在 `global[864]`。
+这印证了用户的指正：**不是我上一轮写的 3 项**。
+
+### 2. 但 `sys_cap_*` 资产在任何资源包里都不存在
+
+穷举扫描游戏目录下所有归档（合计 **21,725 条**索引项，含 graph/graph_bs/graph_bg/
+graph_vis/bgm/se 等），名字里含 `cap` 的条目：**0 条**。
+
+运行时（`--menu-pick 2` 打开 OPTION 之后跑 30 s）也没有任何 `graph_load ... sys_cap` 或
+`MISSING` 日志 —— 说明那段 switch 当前**没有被执行到**（`global[864]` 还没被设到 0..16）。
+
+### 3. 两种可能（都未验证）
+
+1. `sys_cap_*` 是脚本的**别名**，`GraphLoad` 内部会把它映射到别的资产名（需要读
+   `0x43A340` 的查表逻辑）；
+2. 这些图是**运行时生成**的（比如用 `TextBuff`/图元拼出来的说明条），`sys_cap_NNN`
+   是给别的加载器用的名字。
+
+### 4. 下一轮
+
+1. 读 `0x43A340`（GraphLoad）里「名字 → 归档条目」的解析，确认是否支持别名/前缀映射；
+2. 同时查 `global[864]` 在什么时候被设（grep 脚本里的 `popglobal 864`），
+   找到「打开 OPTION 子界面」的入口函数 —— 那里面应该还有配置项的**值范围/默认值**。
+
+门禁：`make check` 全绿；`verify_gfx` 289 px / PSNR 49.95 / SSIM 0.99971（未动）。
+
 ## [未发布] — 2026-12-01（二百五十五续）：OPTION 子界面的内容还没找到 —— 记录三次失败搜索
 
 用户指出：**「option 的子界面内容很多，并不是你那三个那么简单」**。这条纠正成立：
