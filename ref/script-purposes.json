@@ -1432,9 +1432,9 @@
   },
   "0x153FD": {
    "purpose": "线程入口：无 syscall 的小线程（61 条指令）",
-   "evidence": "被 `0x150EF` 在 0x15330 作为线程入口压栈（initstack 入口，无任何 call 指向）；61 条指令",
+   "evidence": "被 `0x150EF` 在 0x15330 作为线程入口压栈（initstack 入口，无任何 call 指向）；61 条指令；0x1532E/0x15330：`pushint8 10` + `pushint32 87037` → `syscall 136 ThreadStart(10, 0x153FD)`，紧接在 `PrimSetRS(…,2000)`（0x1532B syscall 82）之后",
    "confidence": "G",
-   "next": null
+   "next": "体内只做纯计算/popglobal；等的条件未定：下一步逐条读该线程体 （0x153FD..0x153FD+~60 字节）"
   },
   "0x78064": {
    "purpose": "线程入口：立绘差分附带的动画线程（49 条指令，无 syscall）",
@@ -1444,15 +1444,15 @@
   },
   "0x1533A": {
    "purpose": "线程入口：无 syscall 的小线程（43 条指令）",
-   "evidence": "被 `0x150EF` 在 0x151A5 作为线程入口压栈（initstack 入口，无任何 call 指向）；43 条指令",
+   "evidence": "被 `0x150EF` 在 0x151A5 作为线程入口压栈（initstack 入口，无任何 call 指向）；43 条指令；0x151A3/0x151A5：`pushint8 10` + `pushint32 86842` → `syscall 136 ThreadStart`，紧接在 `PrimSetZ(…,600)`（0x151A0 syscall 91）之后",
    "confidence": "G",
-   "next": "线程体内部逻辑未逐条读"
+   "next": "体内只做纯计算/popglobal；等的条件未定：下一步逐条读该线程体 （0x1533A..0x1533A+~60 字节）"
   },
   "0x1539B": {
    "purpose": "线程入口：无 syscall 的小线程（43 条指令）",
-   "evidence": "被 `0x150EF` 在 0x15267 作为线程入口压栈（initstack 入口，无任何 call 指向）；43 条指令",
+   "evidence": "被 `0x150EF` 在 0x15267 作为线程入口压栈（initstack 入口，无任何 call 指向）；43 条指令；0x15265/0x15267：`pushint8 10` + `pushint32 86939` → `syscall 136 ThreadStart`，紧接在 `PrimSetRS(…,2000)`（0x15262 syscall 82）之后",
    "confidence": "G",
-   "next": "线程体内部逻辑未逐条读"
+   "next": "体内只做纯计算/popglobal；等的条件未定：下一步逐条读该线程体 （0x1539B..0x1539B+~60 字节）"
   },
   "0x76DE1": {
    "purpose": "线程入口：立绘差分附带的动画线程（42 条指令）",
