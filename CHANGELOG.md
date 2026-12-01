@@ -4,6 +4,51 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-01（二百零九续）：`PrimSetOP` handler 全读 —— 只对 sprite 生效，置 bit1
+
+### 1. `0x43BA90` 逐指令（A 类）
+
+```
+43BA90 mov 0x4(%esp),%edx          ; args
+43BA95 mov $0x2,%bl                ; Variant type 2 = int
+43BA97 cmp %bl,(%edx)              ; arg0（prim id）必须是 int
+43BA9B mov 0x4(%edx),%eax          ; id
+43BA9E cmp $1,%eax / 43BAA3 cmp $0xfff   ; id 必须 1..0xfff
+43BAAD cmpb $0x4,0x61dd68(%eax,%ecx,1)   ; **prim.type 必须 == 4（sprite）**
+43BAC7 or %bl,0x6(%eax)            ; flags |= 0x02（bit1）
+43BACA mov %cx,0x20(%eax)          ; prim+0x20 = OP.x
+43BAD7 or %bl,0x6(%eax)            ; flags |= 0x02
+43BADA mov %dx,0x22(%eax)          ; prim+0x22 = OP.y
+43BADE orb $0x40,0x6(%eax)         ; flags |= 0x40
+```
+
+三条结论：
+
+1. **bit1（0x02）由 PrimSetOP 设置** —— 上一轮按注释补的实现是对的；
+2. **只对 `type == 4` 生效**：tile（type2）/组（type1）调 PrimSetOP 会被整条忽略；
+3. 写的是 `+0x20/+0x22`，正是 blit 里 `0x42B429 movswl 0x22(%edi)` / `0x42B434 movswl 0x20(%edi)` 读的两个字段。
+
+⇒ 立绘（`type=4` + `PrimSetOP(1500,1662)`）**确定走 OP 分支**（`0x42B41F testb $0x2`）。
+
+### 2. 顶点尾巴（补充二百零八续）
+
+`0x42B170-0x42B1C0` 把单位矩阵铺到栈上（`fsts 0x50..0x8c(%esp)`，14 个 float），
+`0x42B193 movzwl 0x24(%edi),%eax` 取 `prim.angle`，为 0 时跳过 `0x42B1FA D3DXMatrixRotationZ`。
+OP 分支进 `0x42B4DD` 前**没有** T2 平移，也**没有** `engine+0x6a6a50/6a6a4c` 的视口修正
+（那两处只在 RS 分支 `0x42B249-0x42B2A5` 出现）。
+
+### 3. 仍未定死（诚实负面）
+
+OP 分支里有两处 `D3DXMatrixMultiply`（`0x42B396` 与 `0x42B477`），
+`0x446732` 是 IAT 跳转（`jmp *0x45d310`），**参数实参指向哪两个矩阵还没对上**
+（`0x42B38D/0x42B46E` 的 `lea 0x128/0x54(%esp)` 需要与矩阵地址逐一映射）。
+
+由于乘序未定，`S·T1` 与 `T1·S` 两种候选算出的澪落点 (604,1312) / (191,563)
+都仍与原版构图不符 —— **本轮不改立绘代码**。下一轮把这两处 Multiply 的
+实参映射读完，若还是不自洽，就查 `arg`（父链累加）是否真的为 0。
+
+门禁：`make check` 全绿；`verify_gfx` 289 px / PSNR 49.95 / SSIM 0.99971（未动）。
+
 ## [未发布] — 2026-12-01（二百零八续）：blit 的顶点路径 —— OP 分支没有画面中心，四个角点各 +0.5
 
 继续读 `0x42AE40` 的尾部，把「矩阵乘完以后怎么变成矩形」这段补上。
