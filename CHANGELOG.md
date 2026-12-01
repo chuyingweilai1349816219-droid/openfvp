@@ -4,6 +4,61 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-01（二百三十六续）：更正上一轮 —— `--load-restart` 不是死开关；`chapter/line` 也不是行号
+
+上一轮的结论有**两处错误**，本轮用两组实测把它们都改掉。
+
+### 1. 更正一：`--load-restart` 能触发
+
+`--debug-load-request N` **早就存在**（`main_win32.c:1117` 解析、`5346-5352`
+`fvp_vm_request_load(&vm, &dv)`），它就是「模拟脚本发 `Load(40)`」的入口。
+加上它以后 `shell_load_restart` 正常执行：
+
+```
+[0.300] load: slot 481 file ...\save\s481.bin (616572 bytes) -> parsed, ...
+[0.301] load: history ring scan -> found (tail=513.8 KB)
+[0.301] load: slot globals -> 1549 cells (types 0:1226 1:28 2:247 3:0 4:10 5:1 6:37)
+[0.301] load: dynamic strings -> parsed, 1 slot(s)
+[0.303] load: globals applied 1484 cell(s) (null 1226 + int 247 + table str 1 + file str 10), kept 65
+[0.303] load: scene reset (prims/motion/text) + script engine restarted at entry pc=0x22f48
+```
+
+⇒ 读档**能**恢复 1484 个 global 单元（比 `save.bin` 那条 `145/1471` 多得多，
+因为槽文件的 1549 条全部参与），然后复位场景、从入口重启脚本。上一轮说它「没有触发
+路径」是错的 —— 只是**命令行帮助里没提 `--debug-load-request`**。
+
+### 2. 更正二：`chapter=10 B, line=8 B` 不是章节/行号
+
+那个日志来自 `main_win32.c:1756-1761`：
+
+```c
+fvp_logf("load: slot %d file %s (%lu bytes) -> %s, chapter=%u B, "
+         "line=%u B, thumb=%dx%d, tail=%.1f KB",
+         slot, ..., sd.len[0], sd.len[2], sd.thumb_w, sd.thumb_h, ...);
+```
+
+`sd.len[0]` / `sd.len[2]` 是**第 1 与第 3 个长度前缀字符串的字节数**
+（`string[0]` 与 `string[2]`，见 `ref/exe-save-serialize.json` 的 order 2/4），
+**与剧情进度无关**。「chapter/line」只是这个日志字段的历史命名。
+
+⇒ 存档里仍然**没有找到行号**（与二百三十二续的降级结论一致）。
+
+### 3. 净结论
+
+| 项 | 状态 |
+|---|---|
+| 能否读档并恢复 globals | ✅ 能（`--debug-load-request N` + `--load-restart`，实测 1484 cells） |
+| 能否从存档位置续玩 | ❌ 不能（无行号，只能从 `pc=0x22f48` 入口重放） |
+| 行号在哪 | 仍未定论（不在 globals、不在那 7 个 ctx 字段；候选只剩 order 28/29 的对象数组） |
+
+### 4. 下一轮
+
+把 `--debug-load-request` 补进 `--help` 与 `docs/win32-shell.md`（它现在是**唯一**
+能让读档路径跑起来的开关，却在帮助里隐身）；同时给「读档 → 1484 cells + 场景复位」
+写一道运行时门禁。不再声称「行号已找到」。
+
+门禁：`make check` 全绿；`verify_gfx` 289 px / PSNR 49.95 / SSIM 0.99971（未动）。
+
 ## [未发布] — 2026-12-01（二百三十五续）：`--load-restart` 目前是死开关 —— 没有触发路径
 
 本想给 `--load-restart` 写运行时门禁，结果先发现它**根本不会被执行**。
