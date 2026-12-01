@@ -92,19 +92,22 @@ def diff_stats(a, b, step=2):
     }
 
 
-def run_shell(game_dir, shot, log, extra=()):
+def run_shell(game_dir, shot, log, extra=(), env_extra=None):
     shell = os.path.join(ROOT, 'bin', 'fvp.exe')
     if not os.path.isfile(shell):
         return False
     for p in (shot, log):
         if os.path.isfile(p):
             os.remove(p)
+    env = dict(os.environ)
+    if env_extra:
+        env.update(env_extra)
     subprocess.run([shell, '--no-input', '--game', game_dir, '--script',
                     'iroseka.hcb', '--run-seconds', '3', '--no-audio',
                     '--scale', '1', '--screenshot', shot,
                     '--log', log] + list(extra),
                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-                   timeout=120)
+                   env=env, timeout=120)
     return os.path.isfile(shot)
 
 
@@ -112,6 +115,9 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument('--game', default='iroseka', choices=sorted(GAMES))
     ap.add_argument('--check', action='store_true')
+    ap.add_argument('--phase', type=int, default=0,
+                    help='用 FVP_TITLE_BG_PHASE=PHASE 渲染后再分区（诊断用；'
+                         '此时不写 ref/title-diff-regions.json）')
     opt = ap.parse_args(argv)
 
     game_dir = GAMES[opt.game]
@@ -129,7 +135,13 @@ def main(argv=None):
     os.makedirs(OUT_DIR, exist_ok=True)
     shot = os.path.join(OUT_DIR, '%s-title.bmp' % opt.game)
     log = os.path.join(OUT_DIR, '%s-title.log' % opt.game)
-    if not run_shell(game_dir, shot, log, case.get('args') or ()):
+    extra_args = list(case.get('args') or ())
+    env_extra = None
+    if opt.phase > 0:
+        extra_args = [a for a in extra_args if a != '--title-bg-anim']
+        extra_args += ['--title-bg-anim', '--title-no-hover']
+        env_extra = {'FVP_TITLE_BG_PHASE': str(opt.phase)}
+    if not run_shell(game_dir, shot, log, extra_args, env_extra):
         print('SKIP: 外壳没产出截图')
         return 0
 
@@ -170,6 +182,10 @@ def main(argv=None):
               % (name, st['mean_abs'], st['diff_px'], st['px']))
 
     text = json.dumps(result, ensure_ascii=False, indent=1, sort_keys=True) + '\n'
+    if opt.phase > 0:
+        print('（--phase %d 为诊断模式，不写 ref/title-diff-regions.json）'
+              % opt.phase)
+        return 0
     if opt.check:
         if not os.path.isfile(OUT_JSON):
             print('FAIL: %s 不存在' % OUT_JSON)
