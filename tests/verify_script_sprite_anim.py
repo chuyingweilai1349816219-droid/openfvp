@@ -291,6 +291,23 @@ def verify_hcb(ins):
     check(w91 == [0x38B67, 0x3923E, 0x392A6, 0x39D1C],
           'g91 四个写点：%r' % ['0x%05X' % p for p in w91])
 
+    print('== 8. g91 = 章节过场（eyecatch）闩锁')
+    w91 = sorted(p for p in pcs if at(p)[0] == 0x15 and at(p)[2][0] == 91)
+    check(w91 == [0x38B67, 0x3923E, 0x392A6, 0x39D1C],
+          'g91 四个写点：%r' % ['0x%05X' % p for p in w91])
+    for pc in w91:
+        prev = [p for p in pcs if p < pc][-1]
+        check(at(prev)[0] == 0x09, '0x%05X 前置是 pushtrue（只置 true，无清点）' % pc)
+    # 写点归属：0x38B67/0x3923E 在 0x38B22；0x392A6/0x39D1C 在 0x39254
+    import json as _json
+    fj = _json.load(io.open(os.path.join(ROOT, 'ref', 'script-functions.json'),
+                            encoding='utf-8'))
+    ent = sorted(int(x['fn'], 16) for x in fj['functions'])
+    owners = [max(e for e in ent if e <= pc) for pc in w91]
+    check(owners == [0x38B22, 0x38B22, 0x39254, 0x39254],
+          'g91 写点归属 = [0x38B22, 0x38B22, 0x39254, 0x39254]（实际 %r）'
+          % ['0x%05X' % o for o in owners])
+
 def main():
     verify_frozen()
     if os.path.isfile(HCB):

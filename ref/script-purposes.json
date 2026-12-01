@@ -202,7 +202,7 @@
   },
   "0x3F389": {
    "purpose": "**MotionAlpha 执行器**（8 参）：**Motion 执行器族**统一骨架：① `arg2`（槽 253）三态归一（false→false / 1→true / 其它 false）；② 门控 `g1551 == 0 && g245 == false`（+ 本族附加门，见下）；③ 发起 Motion*（syscall 的 argv[0] = **最先压**的那个值）；④ `arg2 == true` 时用对应 *Test 轮询，`Test 为真 && slot250 > 1` 后 `call 0x23827`（ThreadNext）。 实参：`arg8`=prim、`arg6`=目标 alpha、`arg5`=ms、`arg3`=?、`arg2`=是否轮询；附加门是 `g91 != true`；`arg8 == 36` 时把 `arg1==true` 写进 `g1312`。syscall `42 MotionAlpha` + `44 MotionAlphaTest`。",
-   "evidence": "initstack[8,0]；0x3F38C..0x3F3B0 arg4 三态；0x3F3B2 门控 g1551/g245，0x3F3C3 `g91 != true`；0x3F3D1 `arg8 == 36` → 0x3F3E9 g1312=true / 0x3F3FB g1312=false；0x3F405..0x3F409 压 slot250/252/253 → 0x3F40B `syscall 42`；0x3F419 `syscall 44`；0x3F42A `call 0x23827`；门控 `g1551` 的语义见 §4.26（= OPTION 键 2 的「动画/等待跳过」值，非 0 时本执行器直接 ret）",
+   "evidence": "initstack[8,0]；0x3F38C..0x3F3B0 arg4 三态；0x3F3B2 门控 g1551/g245，0x3F3C3 `g91 != true`；0x3F3D1 `arg8 == 36` → 0x3F3E9 g1312=true / 0x3F3FB g1312=false；0x3F405..0x3F409 压 slot250/252/253 → 0x3F40B `syscall 42`；0x3F419 `syscall 44`；0x3F42A `call 0x23827`；门控 `g1551` 的语义见 §4.26（= OPTION 键 2 的「动画/等待跳过」值，非 0 时本执行器直接 ret）；附加门 `g91 != true` 的 `g91` = 章节过场闩锁（写点只在 0x38B22/0x39254，见 §4.27）",
    "confidence": "A",
    "next": null
   },
@@ -423,8 +423,8 @@
    "next": "g860/g861（当前背景/上一背景？）与内部 GraphLoad 序列未定，下一步读 0x15486..0x157A1"
   },
   "0x38B22": {
-   "purpose": "章节过场（アイキャッチ）演出：`eyecatch_*` 系列素材 + 输入/脉冲控制",
-   "evidence": "0x38B22 504 条指令；字符串 eyecatch_BG、eyecatch_title；syscall ControlPulse、InputGetState、Motion*；写 global[91]/[92]；167 个调用点",
+   "purpose": "章节过场（アイキャッチ）演出：`eyecatch_*` 系列素材 + 输入/脉冲控制；另置 **`g91 = true`、`g92 = true`**（两次写点 0x38B66/0x38B67、0x3923D/0x3923E）＝「章节过场（アイキャッチ）已开始」闩锁",
+   "evidence": "0x38B22 504 条指令；字符串 eyecatch_BG、eyecatch_title；syscall ControlPulse、InputGetState、Motion*；写 global[91]/[92]；167 个调用点；g91 写点 0x38B67/0x3923E（本函数）与 0x392A6/0x39D1C（0x39254）",
    "confidence": "G",
    "next": "过场分镜与时长未定，下一步读 0x38B22..0x38D00"
   },
@@ -603,8 +603,8 @@
    "next": null
   },
   "0x39254": {
-   "purpose": "章节过场标题变体（eyecatch_title）：`eyecatch_title_BG_01`/`eyecatch_title_01` 等素材 + 输入/脉冲控制",
-   "evidence": "0x39254 585 条指令；字符串 eyecatch_title_BG_01、eyecatch_title_01…；syscall ControlPulse、InputGetState、Motion*；写 g91/g92；33 调用点",
+   "purpose": "章节过场标题变体（eyecatch_title）：`eyecatch_title_BG_01`/`eyecatch_title_01` 等素材 + 输入/脉冲控制；另置 **`g91 = true`、`g92 = true`**（写点 0x392A5/0x392A6、0x39D1B/0x39D1C）＝同一「章节过场」闩锁的另一半",
+   "evidence": "0x39254 585 条指令；字符串 eyecatch_title_BG_01、eyecatch_title_01…；syscall ControlPulse、InputGetState、Motion*；写 g91/g92；33 调用点；g91 写点 0x38B67/0x3923E（本函数）与 0x392A6/0x39D1C（0x39254）",
    "confidence": "G",
    "next": "与 0x38B22（另一过场）的分工未定，下一步读 0x39254..0x39300"
   },
@@ -1408,7 +1408,7 @@
   },
   "0x43EDE": {
    "purpose": "**背景特效线程入口**（`bu_effect*`，callers=0、地址被压栈；`initstack 0|14`）：按 g839（= 角色 id）选分支，**只有 10 支**（角色 10 あゆむ / 11 時雨 没有特效分支，落到缺省 local0 = −35），取该角色的基向量、相位组与计数，每帧把计数 −1、映射成帧号，再给 prim **505** 换帧并设坐标/Z/RS/alpha。**基向量四分量定名**：g[459+4k]=x、g[460+4k]=y、g[461+4k]=z、g[462+4k]=**角度**；g[381+k]=相位组（0/1/2）、g[355+k]=? 锚点、g[511+k]=帧计数。帧号映射：相位组 0 → 6..10（计数 0..4，其它 → 8）、组 1 → 23..27（其它 → 25）、组 2 → 28..32（其它 → 30）；素材变体由 g843 与相位组选 `bu_effect1_F_1` / `bu_effect1_N_1` / `bu_effect1_L_1`（另一支 `bu_effect2_F_1`）。",
-   "evidence": "0x43EE1 `pushglobal 841` → local13；0x43EF1 local0 = −35（缺省分支）；0x43F04/0x43F3E/0x44022/0x4405C/0x4408F … 逐 g839 值 eq，每支 `pushglobal 459/460/461/462`→local0..3、`pushglobal 511`→local6、`pushglobal 381`→local4、`pushglobal 355`→local5；0x4418F local1−=40；0x44196 local6−=1；0x441A2 `local6 <= −1` → 0；0x441B1 `local6 == −1` → local7=7；0x441CA..0x4422B 组 0 映射 6,7,8,9,10（else 8）；0x44232..0x4429F 组 1 映射 23..27（else 25）；0x442A4..0x4430F 组 2 映射 28..32（else 30）；0x44311 `g840==1` 才走特效支；0x4431C `g843==1` → `0x4432A pushstring bu_effect1_F_1` + local7 → `0x4433E call 0x2354B(505, 串, 帧, false)`；0x44359 local4==1 → `bu_effect1_N_1`（0x44366）；否则 `bu_effect1_L_1`（0x4439A）；坐标 `0x443E2 call 0x35D14(505, local0, local1)`（PrimSetXY 包装）、`0x443EC syscall 91 PrimSetZ(505, local10)`、`0x443F6 syscall 82 PrimSetRS(505, local3, local11)`、`0x443FE syscall 77 PrimSetAlpha(505, 0)`；syscalls PrimSetZ/PrimSetRS/PrimSetAlpha 各 37",
+   "evidence": "0x43EE1 `pushglobal 841` → local13；0x43EF1 local0 = −35（缺省分支）；0x43F04/0x43F3E/0x44022/0x4405C/0x4408F … 逐 g839 值 eq，每支 `pushglobal 459/460/461/462`→local0..3、`pushglobal 511`→local6、`pushglobal 381`→local4、`pushglobal 355`→local5；0x4418F local1−=40；0x44196 local6−=1；0x441A2 `local6 <= −1` → 0；0x441B1 `local6 == −1` → local7=7；0x441CA..0x4422B 组 0 映射 6,7,8,9,10（else 8）；0x44232..0x4429F 组 1 映射 23..27（else 25）；0x442A4..0x4430F 组 2 映射 28..32（else 30）；0x44311 `g840==1` 才走特效支；0x4431C `g843==1` → `0x4432A pushstring bu_effect1_F_1` + local7 → `0x4433E call 0x2354B(505, 串, 帧, false)`；0x44359 local4==1 → `bu_effect1_N_1`（0x44366）；否则 `bu_effect1_L_1`（0x4439A）；坐标 `0x443E2 call 0x35D14(505, local0, local1)`（PrimSetXY 包装）、`0x443EC syscall 91 PrimSetZ(505, local10)`、`0x443F6 syscall 82 PrimSetRS(505, local3, local11)`、`0x443FE syscall 77 PrimSetAlpha(505, 0)`；syscalls PrimSetZ/PrimSetRS/PrimSetAlpha 各 37；0x3ED3D/0x3ED70 的 `g91 != true` 门 = 过场期间本线程不推进（§4.27）",
    "confidence": "A",
    "next": "各变体的 local8/9/10/11 常量表与 bu_effect2_* 分支未逐条抄完：下一步读 0x443F9..0x44520"
   },
