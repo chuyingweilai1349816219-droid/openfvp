@@ -4,6 +4,31 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-02（三百零九续）：`0x3E64F` 的 arg1 结案、`g[563+k]` 语义、`0x37217`
+
+第 166 轮。
+
+**一、`0x3E64F` 的第 10 个形参 arg1 = 资源包选择码（A 类，形参全部结案）**
+
+- `arg1 == 1` → 前缀 `graph_vis1/`（`0x3E89C/0x3E8A6`）；`== 2` → `graph_vis2/`（`0x3E8BE/0x3E8C8`）；
+  其它 → `graph_vis/`（`0x3E8E0`）。三支都 `pushstack 245`(arg10) `add` → `copystack 245`，
+  再交 GraphLoad 包装 `0x3EA99`，随后 `PrimSetNull(190/191)`。
+
+**二、`g[563+k]` = 「该槽本帧已刷新/已着色」标志（A 类）**
+
+- `0x4757A pushtrue → g563`（显示后置 true）；`0x4C4A9` 读 `g563 == false` 时才补着色：
+  `0x4C4BB..0x4C4DC` 用 `g524/g525/g526` 调 `GraphRGB`(23) 与 `PartsRGB`(70)；
+  `0x4B61D pushtrue`；重载 `0x4DCC1`、退场 `0x4ACB1` 清 false。
+
+**三、`0x37217` = UI 收起/隐藏动画（G 类）**
+
+- `initstack[2,1]`，arg2 缺省 1、arg1 缺省 120（`g1589==1` 减半、`g1589==0` 钳 1）；
+  `call 0x23804` 显隐 prim 790/513/36/514；`call 0x3F389`/`0x3F53E` 让 514/37/552 以 arg1 为时长滑出；
+  收尾置 `g53`/`g28`。
+
+门禁：`tests/verify_script_sprite_anim.py` 增加 0x3E64F 包前缀与 g[563+k] 的 14 条断言。
+覆盖 2,249/2,249（A 103 / G 2,146 / ? 0）；`check-docs` PASS。
+
 ## [未发布] — 2026-12-02（三百零八续）：背景特效线程 `0x43EDE` 与退场切换器 `0x4AC89`
 
 第 164–165 轮。

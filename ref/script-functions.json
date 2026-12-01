@@ -42444,9 +42444,9 @@
    "immediates_n": 14,
    "strings": [],
    "sig": "(none)",
-   "purpose": "写 `global[28]`/`global[53]` 的状态设置（209 条指令）",
-   "purpose_evidence": "0x37217 209 条指令；写 g28/g53；10 调用点",
-   "purpose_next": "g28/g53 语义未定（g28 也出现在说话者函数里），下一步读 0x37217..0x37250",
+   "purpose": "**UI 收起/隐藏动画**（2 参）：`call 0x23804(prim, bool)` 显隐 prim **790 / 513 / 36 / 514**；`call 0x3F389` 与 `call 0x3F53E` 让 prim **514 / 37 / 552** 以 arg1 为时长滑出/淡出（arg1 缺省 **120**，`g1589==1` 时减半、`g1589==0` 时钳成 1）；收尾置 `g53 = true / g28 = 0`（另一支 `g53 = false / g28 = 0`）。",
+   "purpose_evidence": "initstack[2,1]；0x3721A arg2 缺省 1；0x37227 arg1 缺省 120（0x37230 pushint8 120）；0x3723B `g1589==1` → arg1 /= 2、local0 = arg1/2；0x37254/0x37262 钳 ≥1；0x37270 `g1589==0` → arg1 = 1、local0 = 1；0x3729E/0x372B3/0x372C6 `call 0x23804(790|513|36|514, 1)`，0x372D5.. 同四条传 0；0x372F2..0x37341 `call 0x3F389(514|37|552, …, 255, arg1, …)` 与 `call 0x3F53E(37, …, 1000, arg1, 3, …)`；0x37346 `pushtrue → popglobal 53` + `pushint8 0 → popglobal 28`；0x373F9 `pushfalse → popglobal 53` + `0 → g28`；10 个调用点",
+   "purpose_next": "0x23804（显隐）与 0x3F389 / 0x3F53E（8 参滑动）的实参语义未逐个读：下一步读 0x23804 与 0x3F389 的 handler 侧（脚本函数，先看它们体内 syscall）",
    "purpose_confidence": "G"
   },
   {
@@ -44567,10 +44567,10 @@
     "graph_vis/"
    ],
    "sig": "GraphLoad|PrimSetNull|PrimSetRS|PrimSetZ",
-   "purpose": "**立绘差分装载器**（10 参）：对 prim **190 / 191** 做 `GraphLoad`/`PrimSetNull`；**arg4 → `PrimSetZ(191,arg4)`**、**arg3 → `PrimSetRS(191,arg3,1000)`**；**arg2 → `global[76]`**；**arg5** 与 2000 比较（时长）、**arg6** 是浮点值（经 `0x3639B` FloatToInt）、**arg7** 是装载开关（false/0 时不装载）、**arg8** 是槽位（false/0/1/2 四路 switch）、**arg9** 是 id（-1 特殊）、**arg1/arg10** 参与位置相加；坐标经 `0x35AB7`（x×1.0 / y×0.375）",
-   "purpose_evidence": "initstack[10,0]；0x3E886/0x3E893 GraphLoad+PrimSetNull prim 190/191；0x3E9DF slot251=arg4 → 0x3E9E1 PrimSetZ；0x3E9E7 slot252=arg3 + 1000 → 0x3E9EC PrimSetRS；0x3E6EA（slot253=arg2）→ popglobal 76；0x3E665（slot247=arg8）四路 switch；0x3E6B9（slot246=arg9）与 -1 比较；0x3E829（slot251? 实为 arg5）与 2000 比较；0x3E7D7（slot249=arg6）→ call 0x3639B；0x3E8B4/0x3E8D6（slot245=arg10）与本地相加 → 位置；arg7（slot 248）：0x3E6D0 与 false 比较、0x3E869 与 0 比较后决定是否走装载分支",
-   "purpose_next": "arg1 的确切角色未定，下一步读 0x3E680..0x3E6D0 与 0x3E8A0..0x3E900",
-   "purpose_confidence": "G"
+   "purpose": "**立绘差分装载器**（10 参）：对 prim **190 / 191** 做 `GraphLoad`/`PrimSetNull`；**arg4 → `PrimSetZ(191,arg4)`**、**arg3 → `PrimSetRS(191,arg3,1000)`**；**arg2 → `global[76]`**；**arg5** 与 2000 比较（时长）、**arg6** 是浮点值（经 `0x3639B` FloatToInt）、**arg7** 是装载开关（false/0 时不装载）、**arg8** 是槽位（false/0/1/2 四路）、**arg9** 是 id（-1 特殊）、**arg10** 是资源名基串；**arg1 = 资源包选择码**：1 → 前缀 `graph_vis1/`、2 → `graph_vis2/`、其它 → `graph_vis/`，拼到 arg10 前面再交给 `GraphLoad`；坐标经 `0x35AB7`（x×1.0 / y×0.375）。",
+   "purpose_evidence": "initstack[10,0]；0x3E886/0x3E893 GraphLoad+PrimSetNull prim 190/191；**arg1 选择包前缀**：0x3E89C `pushstack 254`(arg1) == 1 → 0x3E8A6 `pushstring 'graph_vis1/'`；== 2 → 0x3E8C8 `pushstring 'graph_vis2/'`；否则 0x3E8E0 `pushstring 'graph_vis/'`；三支都 `pushstack 245`(arg10) `add` → copystack 245；随后 0x3E8F2 把拼接串交给 `call 0x3EA99`（GraphLoad 包装）。0x3E9DF slot251=arg4 → 0x3E9E1 PrimSetZ；0x3E9E7 slot252=arg3 + 1000 → 0x3E9EC PrimSetRS；0x3E6EA arg2 → popglobal 76；0x3E665 arg8 四路 switch；0x3E6B9 arg9 与 -1 比较；0x3E829 arg5 与 2000 比较；0x3E7D7 arg6 → call 0x3639B",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x3EA97",

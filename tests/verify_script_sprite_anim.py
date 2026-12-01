@@ -63,7 +63,8 @@ def verify_frozen():
     d = json.load(io.open(REF, encoding='utf-8'))
     by = {x['fn'].lower(): x for x in d['functions']}
     for fn, want in (('0x4ac89', ('立绘退场切换器', 'A')),
-                     ('0x43ede', ('背景特效线程', 'A'))):
+                     ('0x43ede', ('背景特效线程', 'A')),
+                     ('0x3e64f', ('立绘差分装载器', 'A'))):
         r = by.get(fn) or {}
         p = r.get('purpose') or ''
         check(want[0] in p, '%s 用途含「%s」' % (fn, want[0]))
@@ -176,6 +177,42 @@ def verify_hcb(ins):
         check(at(pc)[0] == 0x03 and at(pc)[2][0] == sid,
               '0x%05X syscall %d = %s' % (pc, sid, name))
 
+
+
+    print('== 3. 0x3E64F 的 arg1 = 资源包选择码（graph_vis / vis1 / vis2）')
+    e = at(0x3E64F)
+    check(e and e[0] == 0x01 and e[2] == [10, 0],
+          '0x3E64F: initstack[10,0]（实际 %r）' % (e,))
+    check(at(0x3E89C)[0] == 0x10 and at(0x3E89C)[2][0] == 254,
+          '0x3E89C pushstack 254 = arg1')
+    check(at(0x3E89E)[0] == 0x0C and at(0x3E89E)[2][0] == 1 and
+          at(0x3E8A0)[0] == 0x22,
+          'arg1 == 1 的比较（0x3E89E pushint8 1 / 0x3E8A0 eq）')
+    for pc, s in ((0x3E8A6, 'graph_vis1/'), (0x3E8C8, 'graph_vis2/'),
+                  (0x3E8E0, 'graph_vis/')):
+        check(at(pc)[0] == 0x0E and at(pc)[2][0] == s,
+              '0x%05X pushstring %r（包前缀）' % (pc, s))
+    check(at(0x3E8B6)[0] == 0x1A and at(0x3E8B7)[0] == 0x16 and
+          at(0x3E8B7)[2][0] == 245,
+          '前缀 + arg10 → copystack 245（拼资源名）')
+
+    print('== 4. g[563+k] = 「该槽已刷新/已着色」标志')
+    check(at(0x4B61D)[0] == 0x09 and at(0x4B61E)[0] == 0x15 and
+          at(0x4B61E)[2][0] == 563,
+          '0x4B61D pushtrue → popglobal 563（槽块里置 true）')
+    check(at(0x4C4A9)[0] == 0x0F and at(0x4C4A9)[2][0] == 563 and
+          at(0x4C4AC)[0] == 0x08 and at(0x4C4AD)[0] == 0x22,
+          '0x4C4A9 读 g563 与 false 比（只在没刷新过时才补 RGB）')
+    for pc, g in ((0x4C4C1, 524), (0x4C4C4, 525), (0x4C4C7, 526)):
+        check(at(pc)[0] == 0x0F and at(pc)[2][0] == g,
+              '0x%05X 读 g%d（RGB 三色）' % (pc, g))
+    check(at(0x4C4CA)[0] == 0x03 and at(0x4C4CA)[2][0] == 23,
+          '0x4C4CA syscall 23 = GraphRGB(prim, g524, g525, g526)')
+    check(at(0x4C4DC)[0] == 0x03 and at(0x4C4DC)[2][0] == 70,
+          '0x4C4DC syscall 70 = PartsRGB(prim, g524, g525, g526)')
+    check(at(0x4DCC0)[0] == 0x08 and at(0x4DCC1)[0] == 0x15 and
+          at(0x4DCC1)[2][0] == 563,
+          '0x4DCC1 pushfalse → popglobal 563（重载段清 false）')
 
 def main():
     verify_frozen()
