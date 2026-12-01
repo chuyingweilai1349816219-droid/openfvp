@@ -552,6 +552,22 @@ def check_option(d, ins):
     if dkeys - akeys != {0, 60, 70, 200, 201, 202, 203, 204, 255, 300}:
         fails.append('definition-only keys %r, expected display-only set'
                      % (sorted(dkeys - akeys, key=str),))
+
+    # 第 135 轮：配置 -> 运行时 拷贝块 0x6CE71，与 §3 的 7 个确认框开关逐条吻合
+    pairs = [(0x6CEF0, 976, 1596), (0x6CEF6, 977, 1597), (0x6CEFC, 978, 1598),
+             (0x6CF02, 979, 1593), (0x6CF08, 980, 1599), (0x6CF0E, 981, 1595),
+             (0x6CF14, 982, 1594)]
+    for pc, src, dst in pairs:
+        want(pc, 'pushglobal', src, 'config copy src %d' % src)
+        want(pc + 3, 'popglobal', dst, 'config copy dst %d' % dst)
+    if ins[0x6CE71][2] != [1, 0]:
+        fails.append('0x6CE71 is not initstack[1,0]')
+    # global[918] 的档位表（13 个赋值点）
+    lv = [pc for pc in order
+          if 0x69140 <= pc < 0x69300 and ins[pc][1] == 'popglobal'
+          and ins[pc][2][0] == 918]
+    if len(lv) != 13:
+        fails.append('global[918] level table has %d sites, expected 13' % len(lv))
     return fails
 
 
