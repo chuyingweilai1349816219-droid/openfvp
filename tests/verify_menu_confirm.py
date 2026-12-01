@@ -427,6 +427,50 @@ def check_option(d, ins):
     want(0x72BA8, 'pushint8', 10, 'math step factor')
     want(0x72BAA, 'mul', None, 'math mul')
     want(0x72BB0, 'div', None, 'math div')
+
+    # 第 129 轮：冻结 105 个定义点的 22 个实参，回字节码逐条比对
+    defs = json.load(io.open(os.path.join(ROOT, 'ref', 'script-option-defs.json'),
+                             encoding='utf-8'))
+    if defs.get('total') != 105:
+        fails.append('defs total %r, expected 105' % defs.get('total'))
+
+    def val(e):
+        n, a = e[1], e[2]
+        if n == 'pushglobal':
+            return 'g%d' % a[0]
+        if n == 'pushstack':
+            return 's%d' % a[0]
+        if n == 'pushstring':
+            return a[0]
+        if n == 'pushtrue':
+            return True
+        if n == 'pushfalse':
+            return False
+        if n == 'pushfloat':
+            return 'f'
+        return a[0]
+
+    live = []
+    for c in calls:
+        got = []
+        j = pos[c] - 1
+        while len(got) < 22 and j >= 0 and ins[order[j]][1] in PUSH:
+            got.append(ins[order[j]])
+            j -= 1
+        if len(got) != 22:
+            live.append({'pc': '0x%05X' % c, 'kind': 'expression'})
+        elif got[-1][1] == 'pushstack' and got[0][1] == 'pushstack':
+            live.append({'pc': '0x%05X' % c, 'kind': 'wrapper'})
+        else:
+            live.append({'pc': '0x%05X' % c, 'kind': 'literal',
+                         'args': [val(e) for e in reversed(got)]})
+    if live != defs['sites']:
+        for a, b in zip(live, defs['sites']):
+            if a != b:
+                fails.append('defs mismatch at %s' % a.get('pc'))
+                break
+        else:
+            fails.append('defs length mismatch %d vs %d' % (len(live), len(defs['sites'])))
     return fails
 
 
