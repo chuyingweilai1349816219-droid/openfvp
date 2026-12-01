@@ -27,10 +27,10 @@
    "next": "0x6FBA3 属于哪个界面（疑似回想/章节选择列表）？下一步读 0x6FB00..0x6FC00 的列表项标题"
   },
   "0x474AD": {
-   "purpose": "13 参的立绘(parts/CHR_*)装载与显示总入口；1,559 个调用点全部是 9 参生成包装器，统一压常量前缀 (1,1,2,N) 后转发自己的 9 个实参",
-   "evidence": "initstack[13,16]；调用点样本 0x15817/0x1583A/0x1585D 均为 initstack[9,0] + pushint8 1/1/2/N + pushstack 246..254 + call；N 按调用点 pc 顺序从 0 递增；体内 syscall PartsAssign×12、PartsSelect×12、PrimSetZ×4、PrimSetRS×4、GraphLoad/PartsLoad/PrimSetAlpha，字符串 graph_bs/CHR_真紅/CHR_加奈…；0x474B8 先调 0x756C2(arg13..arg10)，0x474BD 若 arg9==246 则调 0x756F9 后直接返回",
-   "confidence": "?",
-   "next": "13 个形参逐个定名：先读 0x474CD..0x47700 的分支（global[838]/global[355]/global[329]/global[381]/global[407] 的比对），再确认常量 N 是不是 prim id（对照 PrimSetZ 实参来源）与 arg9==246 这个哨兵的含义"
+   "purpose": "**立绘（角色 parts）显示/切换总函数**：按 arg13=角色 id 选 12 张角色表、arg12=表情 id、arg11=服装 id 拼出 `graph_bs/CHR_<角色><表情><服装>` 并 PartsAssign/PartsSelect/GraphLoad 到 prim；arg 为 false 时用 global[355]/[329]/[381]/[407] 记住的当前状态（“只传要改的”）",
+   "evidence": "initstack[13,16]；0x474E1/0x47810/0x47CFF/0x48064/0x48405/0x48752/0x489B7/0x48C76/0x48FB7/0x492E0/0x49519/0x49754 对 arg13 逐值比较 1,2,3,4,5,7,8,9,10,11,12,0（= 角色 id，与说话者 id 同空间）；12 张角色表入口 0x4759E(CHR_真紅)/0x478CD(加奈)/0x47DBC(澪)/0x48121(鏡)/0x484C2(つかさ)/0x4880F(蓮)/0x48A74(白)/0x48D33(鈴)/0x49074(あゆむ)/0x4939D(時雨)/0x495D6(とおる)/0x49811(悠馬)；0x475B4 起 arg12: 1→_基 2→_喜 3→_悲（11/12/13 同组）；0x4764B 起 arg11: 2→_白衣制服（服装枚举 1..6）；0x474E1 处 arg13==1 且 global[838]=1/2 时对 arg11 加 10/20（吹出 L/R 变体）；0x47514/0x47522/0x47530/0x4753E 把 arg12/arg11/arg9/arg8 的 false 缺省成 global[355]/[329]/[381]/[407]；这些状态全局只在本函数与 0x4B189/0x43EDE 里出现 ⇒ 立绘系统私有状态；syscall PartsAssign×12、PartsSelect×12、PrimSetZ×4、PrimSetRS×4、GraphLoad/PartsLoad/PrimSetAlpha",
+   "confidence": "A",
+   "next": "第 4 常量（arg10，0..37）语义未定：0x47565..0x47579 把它交给 0x4ED1D(1, arg10, false, false)，下一步读 0x4ED1D 与 0x4AC89"
   },
   "0x7E77F": {
    "purpose": "共通ルート：プロローグ＋１章 的整章剧情脚本主体",

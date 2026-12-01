@@ -1,4 +1,4 @@
-# 项目现状与差距总表（第 145 轮收尾）
+# 项目现状与差距总表（第 146 轮收尾）
 
 > 本项目由 **6amm** 辅助 DeepSeek 完成，其中所有代码由 DeepSeek 生成。
 > 赞助：<https://afdian.com/a/6ammm>
@@ -96,6 +96,9 @@
 | 主输入轮询循环 | `0x3AB0D`（`initstack[0,20]`）把 InputGetState/Down/Up/Wheel/Curs、TimerSet×13、AudioState、ControlPulse、PrimHit 读一遍，`global[1566]` 决定提前返回；被 `0x3B216`（51,079 调用点）调 | 字节码 + syscall 统计 |
 | 立绘合成主函数 | `0x4B189`（5,289 指令）：PartsLoad/GraphLoad/PrimSetNull 各 36 组、MotionAlpha 72、MotionMoveZ 24、PartsMotion 12；8 个调用点 | syscall 统计；`0x4AFAC`=758 thunk 指向它 |
 | 覆盖口径（第 145 轮） | 用途落点 **1,617 / 2,249 = 71.9%**（A 31 / G 1,584 / ? 2），指令 **81.6%**；剩余 632 个：21+ 仅 38 / 6-20 112 / 2-5 223 / 1 次 239 | `scripts/apply-script-purposes.py --check`；`docs/script-map.md` §2/§7 |
+| `0x474AD` 形参（立绘总入口） | arg13=**角色 id**（1 真紅/2 加奈/3 澪/4 鏡/5 つかさ/7 蓮/8 白/9 鈴/10 あゆむ/11 時雨/12 とおる/0 未指定）、arg12=**表情 id**（1`_基`/2`_喜`/3`_悲`…）、arg11=**服装 id**（1..6，2`_白衣制服`…；g838=1/2 时 +10/+20 = 吹出 L/R）、arg10=**(?) 0..37** 交给 `0x4ED1D` | `0x474E1`…`0x49754` 逐值 switch；12 张 `graph_bs/CHR_*` 表 `0x4759E`…`0x49811`；`0x475B4`/`0x4764B` 串链 |
+| 立绘状态全局 | `global[355]/[329]/[381]/[407]` = 立绘系统私有「当前表情/服装/…」，实参传 false 时沿用 | 只出现在 `0x474AD`、`0x4B189`、`0x43EDE`；`0x47514`..`0x4753E` 缺省化 |
+| W1 包装器语义升级 | 674 条 W1 从「立绘显示语句」升级为「**角色 X 表情 Y 服装 Z** → 0x474AD」；第 4 常量 ? 指向 `0x4ED1D` | `ref/script-purposes-wrappers.json`（重新生成）；门禁 `tests/verify_script_wrappers.py` |
 
 ### 主动降级（缺最后一环，不猜、不改坏）
 
