@@ -489,3 +489,13 @@ MISSING              0
   —— 点击终于被标题确认体看到；仍未启动正文，下一步读 `0x5949A..0x59520` 与 `0x592ED/0x59319` 的分派。
 - 门禁：`test_clickmenu` 26 项（新增 5 条 click_hold 断言）；`compare.py` 仍 PASS。
 
+
+### 第 347 轮：主入口线程启动链 + `pctrace-hits.py`
+
+- **结构**：主入口 `0x22F48` → `0x363AC` → `ThreadStart(1, 0x5AAEC)` / `ThreadStart(2, 0x5C079)`
+  （`0x36437..0x36448`），此前还有三个初始化与 `TimerSet(0/4/5)`。⇒ 正文线程启动阶段就起了，
+  "New Game 没进正文"是标题线程没交棒，不是线程没起。
+- **工具**：新增 `scripts/pctrace-hits.py`（单点/区间/`--top`/`--require`，退出码可当断言）——
+  把"分支走没走到"固定成一条命令，避免反复现写统计脚本写错口径。
+- **门禁**：`tests/verify_pctrace_hits.py`（6 项）已接 `run_all`（用临时 trace，不依赖游戏数据）。
+

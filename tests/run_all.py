@@ -312,6 +312,11 @@ def build_steps(args):
                                'it (-1 when the state is 2); script 0x5BDA5 '
                                'needs the return value'))
 
+    # 4h5. pctrace-hits.py tool gate (pc histogram over a --pctrace file)
+    vph = os.path.join(HERE, 'verify_pctrace_hits.py')
+    steps.append(Step('verify_pctrace_hits.py', [PY, '-X', 'utf8', vph], 120,
+                      note='single/range counts, --top, --require exit codes'))
+
     # 4i. animation tween core (Motion* timeline math, not wired to gfx yet)
     test_motion = tools['test_motion']
     if not os.path.isfile(test_motion):

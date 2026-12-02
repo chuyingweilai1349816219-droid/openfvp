@@ -2273,3 +2273,29 @@ $env:FVP_DBG_PRIMHIT='1'
 
 **门禁**：`tests/test_clickmenu.c` 增加 5 条 `click_hold` 断言（共 **26 项**）；
 `tests/compare.py` 仍 PASS（默认 `click_hold = 1`，冻结基线不受影响）。
+
+### 12 第 347 轮：结构定位（`0x22F48` 主入口 → 线程 1/2）+ `pctrace-hits.py` 工具
+
+**结构定位**
+
+| 事实 | 证据 |
+|---|---|
+| 主入口 `0x22F48` 调用 **`0x363AC`**（`0x232D3` / `0x232EE` 两处） | `call` 反查 |
+| `0x363AC` 先 `0x3672D`/`0x38526`/`0x3695E` 三个初始化，再 `0x4F92F(1)` | `0x363AF..0x363C0` |
+| 之后设定时器 `TimerSet(0,1000)`、`(4,1000)`、`(5,20000)`，再 **`ThreadStart(1, 0x5AAEC)`、`ThreadStart(2, 0x5C079)`** | `0x36421..0x36448` |
+| ⇒ headless 日志里的 `[thread 1] start at 0x5aaec` / `[thread 2] start at 0x5c079` 就是这里 | 对应实测 |
+
+也就是说**正文/场景的两个线程在启动阶段就起来了**，标题菜单与它们是并行的不同线程；
+"New Game 没进正文"不是线程没起，而是标题线程没有把控制权交给它们。
+
+**新工具 `scripts/pctrace-hits.py`**（本轮实现）：把"某个分支到底走没走到"固定成一条命令，
+不用每轮现写统计脚本（历史上多次把相邻地址当成目标地址）。
+
+```powershell
+# 单点 / 区间 / 明细 / 断言
+.\out\pyenv\runner.exe scripts\pctrace-hits.py out\t.txt 0x5948A 0x59492 0x59000..0x59100 --top 3
+.\out\pyenv\runner.exe scripts\pctrace-hits.py out\t.txt --require 0x5948A   # 0 次则退出码 1
+```
+
+门禁 `tests/verify_pctrace_hits.py`（6 项）钉住：单点计数、区间 `distinct/hits`、`--top` 明细条数、
+`--require` 的两种退出码；已接入 `tests/run_all.py`（用临时 trace，不依赖游戏数据）。
