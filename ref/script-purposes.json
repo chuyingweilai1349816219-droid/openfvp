@@ -357,10 +357,10 @@
    "next": "`0x35BCC`（同族，sprite 配置）用同一对常数，两处互证；但「为什么 x 用 1.875、y 用 1.6875」（HD 1920×1080 相对 1024×640 的比例？）未与引擎侧分辨率核对"
   },
   "0x35B4C": {
-   "purpose": "雪/粒子系统调用包装：`FloatToInt` + `Snow`",
-   "evidence": "0x35B4C 62 条指令；syscall FloatToInt、Snow；74 个调用点",
-   "confidence": "G",
-   "next": "Snow 的参数（范围/强度）未定"
+   "purpose": "**`Snow` 雪效果（18 参，62 条）**：`arg15..arg18` 四参各做「false 归一」（存 local0..3）；`arg2 × 1.875`、`arg3 × 1.6875` 经 `FloatToInt` 缩放 → `Snow(arg1, 缩放x, 缩放y, arg4..arg14, local0..3)`（syscall 97，18 参）。",
+   "evidence": "initstack[18,4]（args 槽 237..254 = arg1..arg18）；函数体 0x35B4C..0x35BCA（62 条）；四参归一：0x35B5B `arg15`、0x35B68 `arg16`、0x35B75 `arg17`、0x35B82 `arg18` 各自 `!= false` -> `copystack 0..3`；缩放：0x35B93 `arg2 × 1.875`（`pushfloat 1072693248`）-> 0x35B99 `syscall 20`；0x35B9F `arg3 × 1.6875`（`pushfloat 1071120384`）-> 0x35BA5 `syscall 20`；压 18 实参（arg1、两缩放、arg4..arg14、local0..3）-> 0x35BC7 `syscall 97`（Snow）；`ret`。",
+   "confidence": "A",
+   "next": "18 个形参的语义未整理（只知 arg2/arg3 是坐标、后四个是布尔开关）；与 §4.76 `0x66751`（`SnowStop`）是同一子系统的开/停一对"
   },
   "0x35B08": {
    "purpose": "**`PrimSetSnow` 雪效果参数包装（4 参）**：`arg3 != false` ⇒ `local0 = FloatToInt(arg3 × 1.875)`、`arg4 != false` ⇒ `local1 = FloatToInt(arg4 × 1.6875)`（否则两者 false）→ `PrimSetSnow(arg1, arg2, local0, local1)`（syscall 84，4 参）。",
@@ -2139,10 +2139,10 @@
    "next": "`1.24` 是新出现的缩放常数（此前见 1.875/1.6875）；`arg1 == 500` 的语义（字号档位？）未定；`+40` / `+20` 是行高偏移，未证"
   },
   "0x363AC": {
-   "purpose": "计时器设置 + 线程启动（TimerSet×6、ThreadStart×2、TextClear×1；66 条指令）",
-   "evidence": "syscall 统计：TimerSet×6、ThreadStart×2、TextClear×1；2 个调用点；写全局 g74,g94,g114",
-   "confidence": "G",
-   "next": "具体作用的图元/界面未定：下一步读调用者 0x23804, 0x3646D 与函数体"
+   "purpose": "**游戏启动初始化（1 参，66 条，重要）**：依次 `0x3646D()`、`0x38526()`、`0x3695E()`、`0x4F92F(1)`、`0x39F27(F×5)`、`0x3AA78()`、`0x37084()`、`0x3AA6E(160)` → `g94 = -1`、`g114 = true`、`0x23804(18, 0)`、`g74 = 0` → 若 `arg1 == false`：`TextClear(0)` + **6 个定时器** `TimerSet(0..4, 1000)` 与 `TimerSet(5, 20000)` + **两个线程** `ThreadStart(1, 0x5AAEC)`、`ThreadStart(2, 0x5C079)` → 最后若 `g0 == true && g2 == false` 才返回。",
+   "evidence": "initstack[1,0]；函数体 0x363AC..0x3645B（66 条）；0x363AF `call 0x3646D`；0x363B4 `call 0x38526`；0x363B9 `call 0x3695E`；0x363BE `pushint8 1` -> 0x363C0 `call 0x4F92F`；0x363CA `call 0x39F27`(F×5)；0x363CF `call 0x3AA78`；0x363D4 `call 0x37084`；0x363D9 `pushint16 160` -> 0x363DC `call 0x3AA6E`；0x363E1 `1; neg` -> 0x363E4 `popglobal 94`；0x363E7 `pushtrue` -> 0x363E8 `popglobal 114`；0x363EF `call 0x23804(18,0)`；0x363F6 `popglobal 74`；0x363F9 `arg1 == false` -> 0x363FD `jmpcond 0x3644B`；真支：0x36404 `syn 111`（TextClear 0）；0x36407/0x3640F/0x36417/0x3641F/0x36427 五次 `TimerSet(0..4, 1000)`；0x3642F `TimerSet(5, 20000)`；0x3643E `syscall 136`（ThreadStart(1, 0x5AAEC)）；0x36448 `syscall 136`（ThreadStart(2, 0x5C079)）；0x3644B `g0 == true && g2 == false` -> 0x36456 `jmpcond 0x3645B`；`ret`。",
+   "confidence": "A",
+   "next": "**这是主初始化函数**：8 个前置调用 + 6 定时器 + 2 线程入口（`0x5AAEC`、`0x5C079`）；`0x5AAEC`/`0x5C079` 两个线程体未读（应为「定时器/帧驱动」与「输入/消息循环」）；`g0`/`g2`/`g74`/`g94`/`g114` 语义未定；`160`（`0x3AA6E` 的实参）未解"
   },
   "0x3646D": {
    "purpose": "图元 alpha/淡入淡出设置 + 图元加入父组（PrimSetAlpha×4、PrimGroupIn×1、TextFont×1、TextColor×1、TextSpeed×1；115 条指令）",
@@ -2943,10 +2943,10 @@
    "next": "具体作用的图元/界面未定：下一步读调用者 0x415AE, 0x696E7 与函数体"
   },
   "0x696E7": {
-   "purpose": "整数转文本 + 音频停止（IntToText×1、AudioStop×1、AudioVol×1、AudioLoad×1、AudioPlay×1；63 条指令）",
-   "evidence": "syscall 统计：IntToText×1、AudioStop×1、AudioVol×1、AudioLoad×1、AudioPlay×1；1 个调用点；写全局 （无）",
-   "confidence": "G",
-   "next": "具体作用的图元/界面未定：下一步读调用者 0x2977D, 0x29C1F 与函数体"
+   "purpose": "**语音播放（2 参，63 条）**：由 `0x2977D(arg2)` 取记录 → `local1 = 0x6BCCD(记录)`（音量，缺省 100）；路径 `'voice/'`；若 `0x6C18E(记录) == 2` ⇒ **`arg1 = arg1 + 0x29C1F(记录, arg1, false, false)`**（变体偏移）；文件名 = `'voice/' + IntToText(arg1, 8)`（**8 位**）；`AudioStop(g213, false)` → 若 `arg1 != 0` ⇒ `0x423D1(false, 100)` → `AudioVol(g213, local1, false)` → `AudioLoad(g213, 路径)` → `AudioPlay(g213, false)`。",
+   "evidence": "initstack[2,3]（args 槽 253/254 = arg1/arg2）；函数体 0x696E7..0x69779（63 条）；0x696EA `pushint8 100` -> 0x696EC `copystack 1`；0x696F0 `arg2` -> 0x696F0 `call 0x2977D` -> 0x696F6 `copystack 2`；0x696FA `local2` -> 0x696FA `call 0x6BCCD` -> 0x69700 `copystack 1`；0x69704 `local1 == false` -> 0x69706 `jmpcond 0x6970F`；真 0x6970B `100` -> 0x6970D `copystack 1`；0x6970F `'voice/'` -> 0x69718 `copystack 0`；0x6971C `local2` -> 0x6971C `call 0x6C18E` -> 0x69722 `pushint8 2` + 0x69724 `eq` -> 0x69725 `jmpcond 0x6973B`；相等：0x6972A `arg1` + 0x6972C `local2` + 0x6972E `arg1` + 0x69730/0x69731 `pushfalse`×2 -> 0x69732 `call 0x29C1F` -> 0x69738 `add` -> 0x69739 `copystack 253`；0x6973B `local0 + IntToText(arg1, 8)` -> 0x69746 `copystack 0`；0x69748 `g213` -> 0x6974C `syscall 4`（AudioStop）；0x6974F `arg1 != 0` -> 0x69754 `jmpcond 0x69761`；真 0x69759 `false, 100` -> 0x6975C `call 0x423D1`；0x69761 `AudioVol(g213, local1, false)`（syscall 6）；0x6976A `AudioLoad(g213, local0)`（syscall 0）；0x69772 `AudioPlay(g213, false)`（syscall 1）。",
+   "confidence": "A",
+   "next": "**语音文件名 = `'voice/'` + 8 位十进制编号**（`IntToText(arg1, 8)`），这是语音子系统的关键约定；`0x29C1F`（变体偏移）/`0x2977D`（记录取数）/`0x6C18E`（第 3 列）未读；`g213` 是音频通道/资源槽未与 BGM 表对上"
   },
   "0x69919": {
    "purpose": "**按表刷新 5 个图元（0 参，37 条）**：`local0 = 0`；**while (`local0 < 5`)**：若 `garr[925][local0] != false` ⇒ `PrimSetDraw(2530 + local0, 1)` + `PrimSetXY(2530 + local0, 0, garr[925][local0])`；否则 ⇒ `PrimSetDraw(2530 + local0, 0)`；`local0 += 1`。",
@@ -3249,16 +3249,16 @@
    "next": "`arg1` 只是开关（非 false 才执行），语义未定；prim 2506 属于哪层未查"
   },
   "0x73060": {
-   "purpose": "图元 sprite 配置 + 图元加入父组（PrimSetSprt×1、PrimGroupIn×1、PrimSetDraw×1、PrimSetXY×1；64 条指令）",
-   "evidence": "syscall 统计：PrimSetSprt×1、PrimGroupIn×1、PrimSetDraw×1、PrimSetXY×1；1 个调用点；写全局 g1430",
-   "confidence": "G",
-   "next": "具体作用的图元/界面未定：下一步读调用者 0x706CB, 0x7303E 与函数体"
+   "purpose": "**头像/立绘小图显示（1 参，64 条）**：`arg1 == -1` ⇒ `0x7303E(false)` 且 `g1430 = ''`；`g1430 == garr[1354][arg1]` 且 `g1430 != ''` ⇒ 直接返回 `true`（已显示同一张）；`garr[1354][arg1] == ''` ⇒ 清理（同 -1 支）；否则 ⇒ `0x706CB(2519, garr[1354][arg1], false)` → `PrimSetSprt(2506, 2519, F, F)` → `PrimGroupIn(2506, 2503)` → `PrimSetDraw(2506, 1)` → `g1430 = garr[1354][arg1]` → `PrimSetXY(2506, 215, 925)` → 返回 `true`。",
+   "evidence": "initstack[1,4]；函数体 0x73060..0x73102（64 条）；0x73066 `arg1 == -1` -> 0x7306C `jmpcond 0x7307E`；真 0x73072 `call 0x7303E`(false) + `''` -> `popglobal 1430` -> `ret`；0x7307E `g1430 == garr[1354][arg1]` -> 0x73087 `jmpcond 0x730A1`；相等时 0x7308C `g1430 != ''` -> 0x73093 `jmpcond 0x7309C`；真 0x73098 `pushtrue` -> 0x73099 `copystack 3` -> `ret2`；0x730A1 `garr[1354][arg1] == ''` -> 0x730AA `jmpcond 0x730C1`；真 0x730B0 `call 0x7303E`(false) + `''` -> `g1430` -> `ret`；0x730C1 `0x706CB(2519, garr[1354][arg1], false)` -> 0x730D7 `syscall 85`（PrimSetSprt 2506）-> 0x730E0 `PrimGroupIn(2506, 2503)` -> 0x730E8 `PrimSetDraw(2506, 1)` -> 0x730F0 `popglobal 1430` -> 0x730F9 `PrimSetXY(2506, 215, 925)` -> `ret`。",
+   "confidence": "A",
+   "next": "固定坐标 **(215, 925)** 与 prim 2506/2519 的用途未查；`g1430` 是「当前显示的图名」缓存；`0x7303E` 是清理函数（§4.75 已读：`PrimGroupOut`/`PrimSetNull`/`PrimSetDraw(2506,0)`）"
   },
   "0x73104": {
-   "purpose": "光标移动（CursorMove×1；62 条指令）",
-   "evidence": "syscall 统计：CursorMove×1；5 个调用点；写全局 g1423,g1424",
-   "confidence": "G",
-   "next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体"
+   "purpose": "**光标定位（按类型选偏移，1 参，64 条）**：`g1564 == 1 && g1407 != arg1` 时：类型 `garr[1336][arg1] ∈ {2, 4}` ⇒ `x = garr[1339]+garr[1343]−3`、`y = garr[1340]+garr[1344]−3`；否则 ⇒ `x = …−10`、`y = …−10`；然后 `CursorMove(x, y, false)` 并记 `g1423 = x`、`g1424 = y`。",
+   "evidence": "initstack[1,2]（args 槽 254 = arg1）；函数体 0x73104..0x7318A（64 条）；0x73107 `g1564 == 1` 与 0x73112 `g1407 != arg1` 两个 `jmpcond` 把关；0x7311F `garr_read 1336 == 2` 或 0x73127 `== 4` -> 0x7312D `logor` -> 0x7312E `jmpcond 0x73158`；类型 2/4 支：0x73135 `garr_read 1339` + 0x73135 `garr_read 1343` + 0x7313D `add` + 0x7313E `pushint8 3` + 0x73140 `sub` -> `copystack 0`；y 同形（0x73143/0x7314A/0x7314D/0x7314E/0x73151）；否则 0x73158..0x73176 同样但 `pushint8 10`；0x7317D `syscall 11`（CursorMove）；0x73182 `popglobal 1423`；0x73187 `popglobal 1424`。",
+   "confidence": "A",
+   "next": "与 §4.85 `0x68597`（偏移 −10 / 高度 ÷2）**不同**：本函数按类型 2/4 用 −3、其它用 −10 —— **同一「光标定位」有两套偏移规则**，实现要分开；`g1564`/`g1407` 语义未定"
   },
   "0x73196": {
    "purpose": "光标 X 读取 + 光标 Y 读取（InputGetCursX×1、InputGetCursY×1；13 条指令）",
