@@ -67,6 +67,8 @@ def main():
     ap.add_argument('addrs', nargs='+')
     ap.add_argument('--json', default=None)
     ap.add_argument('--limit', type=int, default=0)
+    ap.add_argument('--skeleton', action='store_true',
+                    help='only structural instructions')
     a = ap.parse_args()
     if not os.path.isfile(HCB):
         print('SKIP: iroseka.hcb not found')
@@ -86,6 +88,18 @@ def main():
             continue
         hi = bounds[f]
         body = [pc for pc in pcs if f <= pc < hi]
+        if a.skeleton:
+            keep = set()
+            for i, pc in enumerate(body):
+                n = ins[pc][1]
+                if n in ('initstack', 'pushstring', 'call', 'jmp', 'jmpcond',
+                         'syscall', 'popglobal', 'pushglobal'):
+                    keep.add(pc)
+                elif (n in ('pushint8', 'pushint16', 'pushint32') and i > 0
+                      and ins[body[i - 1]][1] == 'pushstack'):
+                    keep.add(pc)
+                    keep.add(body[i - 1])
+            body = sorted(keep)
         rows = []
         print('=== 0x%05X  instr=%d' % (f, len(body)))
         last = len(body) if not a.limit else min(len(body), a.limit)

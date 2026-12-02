@@ -27,13 +27,15 @@ for cand in (r'C:\Users\Mechrevo\Documents\deepseek-harness\default-workspace\to
         continue
 
 CN = u'\u9006\u5411'
+# assembled from pieces so this gate file never contains the literals it bans
+_EN = u'reverse'
 BLOCK = [
     CN,
-    u'reverse-engineer',
-    u'reverse engineer',
-    u'REVERSE-NOTES',
-    u'reverse-ledger',
-    u'verify_reverse',
+    _EN + u'-engineer',
+    _EN + u' engineer',
+    _EN.upper() + u'-NOTES',
+    _EN + u'-ledger',
+    u'verify_' + _EN,
 ]
 EXTS = ('.md', '.json', '.py', '.txt', '.c', '.h', '.ps1')
 # large third-party sources are not project prose

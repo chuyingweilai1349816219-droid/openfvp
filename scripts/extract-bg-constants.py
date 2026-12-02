@@ -62,6 +62,7 @@ def build():
         hi = bounds[f]
         body = [pc for pc in pcs if f <= pc < hi]
         title = None
+        title_pc = None
         g862 = None
         g862_writes = []
         variants = []
@@ -79,6 +80,7 @@ def build():
                     for j in range(i - 1, max(-1, i - 4), -1):
                         if ins[body[j]][1] == 'pushstring':
                             title = ins[body[j]][2][0]
+                            title_pc = body[j]
                             break
                 elif av[0] == LOAD186 and load186 is None:
                     load186 = pc
@@ -120,6 +122,7 @@ def build():
             'instr': m['instr'],
             'callers': m['callers'],
             'title': title,
+            'title_pc': '0x%05X' % title_pc if title_pc else None,
             'g862': g862,
             'g862_writes': g862_writes,
             'variants': variants,
