@@ -3769,3 +3769,26 @@ dest = 父链累加 + prim(x,y) + 图头(x,y)
 `?` 仍未解（不阻碍默认切换）：
 1. 真紅帧图片下沿露出 49 px（`rh=1031 < 1080`）原版是否也这样；
 2. `+0x510/+0x512 ≠ 0`（有裁剪的立绘）时的构图。
+
+### 59 第 393 轮：桌面壳补 `--sprite-anchor`（此前它只能"吃"引擎默认）
+
+第 392 轮把默认立绘落点改成 `chain` 后，桌面壳（`bin/fvp.exe`）是**自动跟随**的 ——
+它从不调用 `gfx_set_sprite_anchor`（全文件只有 3 处 `gfx_set_exe_leaf`，没有 sprite_anchor），
+所以引擎默认值就是它的行为。
+
+但这也意味着**桌面壳没法做模型对比**（无法临时切 `centre`/`exe`/`bottom`）。本轮补上：
+
+| 位置 | 改动 |
+|---|---|
+| `Options` | 新增 `int sprite_anchor`，默认 **`-1` = 用引擎默认** |
+| 命令行 | `--sprite-anchor centre|exe|head|bottom|chain` |
+| 应用点 | 与 `gfx_set_exe_leaf` 同处（`gfx_set_exe_leaf(gfx, !opts.legacy_frames)` 之后），仅当 `>= 0` 时覆盖 |
+
+⇒ 现在两条外壳（`fvp.exe` / `fvp-headless.exe`）的落点模型选项**对等**，
+`--sprite-anchor chain` 是显式的默认值，`centre|exe|head|bottom` 是可选诊断模型。
+
+**验证**：`build.ps1 -B win32` 通过；`tests/verify_win32_shell.py` **9/9 PASS**（该门禁跑真实桌面壳：
+标题→正文、文本层 0/8、无未实现命令、截图尺寸）。
+
+`?` 仍缺：桌面壳在**真实剧情里出现站立立绘**的那一帧截图（本轮 60 s 跑到的是存档界面，没有立绘）
+——下一轮用更长的 `--run-seconds` 或 `--menu-at-ms` 组合去撞那一帧，用肉眼确认新默认在交互路径上也对。

@@ -995,3 +995,11 @@ MISSING              0
 - 默认仍 `centre`（缺原版同场景帧这一外部证据）。
 - `?` 下一轮：量化"切默认成 chain"会改哪些冻结基线（render-hash / frame-map / 像素基线），逐项判断。
 
+
+### 第 393 轮：桌面壳补 `--sprite-anchor`（与 headless 对等）
+
+- 桌面壳此前从不设 `sprite_anchor`（只有 3 处 `gfx_set_exe_leaf`）⇒ 自动跟随引擎默认（chain），
+  但无法做模型对比。本轮补 `--sprite-anchor centre|exe|head|bottom|chain`，默认 `-1` = 引擎默认。
+- 验证：`verify_win32_shell` **9/9 PASS**。
+- `?` 桌面壳在真实剧情里的**站立立绘帧**仍没截到（60 s 撞到的是存档界面）——下一轮换更长的运行时间。
+

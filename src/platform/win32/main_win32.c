@@ -207,6 +207,8 @@ typedef struct Options {
      * 2026-12-03 之前桌面壳只有 --bool-type（那个还会改比较矩阵/极性），
      * 所以 headless 能跑出的标题/正文，桌面壳复现不了。 */
     int typed_bool;
+    /* --sprite-anchor centre|exe|head|bottom|chain：站立立绘落点模型（-1 = 引擎默认 chain）。 */
+    int sprite_anchor;
     /* --auto-click MS：每 MS 毫秒注入一次合成点击（与 --no-input 一起用，
      * 让"推进对话"这件事可确定性复现）。 */
     int auto_click_ms;
@@ -782,6 +784,7 @@ static void defaults(Options *o)
     o->title_bg_div = 1;
     o->auto_click_ms = 0;
     o->typed_bool = 0;
+    o->sprite_anchor = -1;
     o->click_mask = 0;
     o->click_mask_n = 0;
     o->click_mask_idx = 0;
@@ -1142,6 +1145,20 @@ static int parse_args(int argc, wchar_t **argv, Options *o)
         o->null_unset = 1;
     } else if (wcscmp(a, L"--cmp-matrix") == 0) {
         o->cmp_matrix = 1;
+    } else if (wcscmp(a, L"--sprite-anchor") == 0 && i + 1 < argc) {
+        const wchar_t *sa = argv[++i];
+
+        if (wcscmp(sa, L"exe") == 0) {
+            o->sprite_anchor = 1;
+        } else if (wcscmp(sa, L"head") == 0) {
+            o->sprite_anchor = 2;
+        } else if (wcscmp(sa, L"bottom") == 0) {
+            o->sprite_anchor = 3;
+        } else if (wcscmp(sa, L"chain") == 0) {
+            o->sprite_anchor = 4;
+        } else {
+            o->sprite_anchor = 0;
+        }
     } else if (wcscmp(a, L"--typed-bool") == 0) {
         o->typed_bool = 1;
     } else if (wcscmp(a, L"--bool-type") == 0) {
@@ -4607,6 +4624,9 @@ int WINAPI WinMain(HINSTANCE inst, HINSTANCE prev, LPSTR cmdline, int show)
     /* exe 落点语义：叶子不叠加自身 x/y、超尺寸图不居中、转组时 x/y 归零。
      * 窗口默认开（= exe），`--legacy-frames` 关掉以保持旧版式/参考帧。 */
     gfx_set_exe_leaf(gfx, !opts.legacy_frames);
+    if (opts.sprite_anchor >= 0) {
+        gfx_set_sprite_anchor(gfx, opts.sprite_anchor);
+    }
     fvp_logf("motion: %s",
              opts.motion ? "enabled (tweens modify prims)"
                          : "disabled (static prims, pixel baseline kept)");
