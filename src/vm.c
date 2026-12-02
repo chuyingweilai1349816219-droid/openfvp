@@ -16,6 +16,8 @@
 /* 诊断用：gfx.c 定义、这里每步调一次，供 FVP_DBG_PRIM_SET 打印"是哪个 pc
  * 改了图元字段"。headless 不链接 gfx.c，weak 函数缺失时为 NULL、安全跳过。 */
 extern void fvp_dbg_set_pc(unsigned pc) __attribute__((weak));
+extern void fvp_dbg_set_steps(unsigned long long steps)
+    __attribute__((weak));
 
 /* Audio / resource symbols are optional for the same reason the gfx ones are
  * (see syscall.c): bin/fvm.exe links neither src/snd.c nor src/bin.c, so a
@@ -2727,6 +2729,9 @@ uint64_t fvp_vm_run(FvpVM *vm, uint64_t max_steps)
         FvpThread *t = vm->threads[0];
         size_t i;
         int stepped = 0;
+        if (fvp_dbg_set_steps != NULL) {
+            fvp_dbg_set_steps(vm->steps);
+        }
         if (fvp_dbg_set_pc != NULL) {
             fvp_dbg_set_pc(t->pc);
         }
