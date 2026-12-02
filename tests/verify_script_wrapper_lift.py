@@ -17,7 +17,7 @@
   3. `ref/script-functions.json` 里这 1,406 条都是 confidence=A；
   3. 45 条 BGM 播放包装（第三遍）的曲目码集合 = {1..38, 40,41,42, 45,46, 50,51}，
      标记全局 1616..1660 在包装块内升序；每条都标出音乐鉴赏 `0x322B3` 里同全局的表项串名。
-  4. 主索引的 A/G 计数为 1,646 / 603（三遍抬 A + `0x41C24` 本身抬 A 之后）。
+  4. 主索引的 A/G 计数为 1,656 / 593（三遍抬 A + `0x41C24` 本身抬 A 之后）。
 
 缺 iroseka.hcb 时打印 SKIP 并返回 0。
 """
@@ -38,8 +38,8 @@ HCB = os.path.join(r'C:\Users\Mechrevo\Downloads', '五彩斑斓的世界HD',
                    'iroseka.hcb')
 
 WANT_COUNT = 1451
-WANT_A = 1646
-WANT_G = 603
+WANT_A = 1656
+WANT_G = 593
 # 前三例是主索引里的活包装；0x15840 是零调用桶成员（由 verify_script_zero_calls 覆盖），
 # 这里只验主索引三例 —— 它的解码结果见 docs/script-map.md §11.13。
 CASES = {0x157FA: (1, 1, 2, 0), 0x1581D: (1, 1, 2, 1), 0x15863: (1, 1, 2, 3)}

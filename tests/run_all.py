@@ -764,10 +764,10 @@ def build_steps(args):
     steps.append(Step('verify_twin_lifts.py',
                       [PY, '-X', 'utf8', vtl], 600,
                       skip_reason=None,
-                      note='twin-of-live gate: 3 zero-call functions lifted to A because their '
-                           'skeleton matches the hand-read 0x10102 exactly (jump targets compared '
-                           'by in-body index; diffs are pushint*/pushstring only); zero bucket '
-                           'now A 1,181 / G 8'))
+                      note='twin-of-live gate: 17 functions (10 zero-call + 7 main index) lifted '
+                           'to A via skeleton identity against hand-read representatives '
+                           '(0x10102 / 0x0E827 / 0x10280 / 0x14BC3; jump targets compared by '
+                           'in-body index); zero bucket now A 1,188 / G 1'))
 
     # 6.47995 素材 N 态切换族（第 240 轮：49 条 cut_* 切换包装按 N 路分派模板抬 A）
     vms = os.path.join(HERE, 'verify_multistate_asset_family.py')

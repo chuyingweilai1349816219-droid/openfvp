@@ -36,6 +36,7 @@ HCB = os.path.join(r'C:\Users\Mechrevo\Downloads', '五彩斑斓的世界HD',
 FUNCS = os.path.join(ROOT, 'ref', 'script-functions.json')
 ZERO = os.path.join(ROOT, 'ref', 'script-zero-calls.json')
 ZPURP = os.path.join(ROOT, 'ref', 'script-zero-purposes.json')
+PURPOSES = os.path.join(ROOT, 'ref', 'script-purposes.json')
 OUT = os.path.join(ROOT, 'ref', 'script-twin-lifts.json')
 
 IMM = ('pushint8', 'pushint16', 'pushint32', 'pushstring')
@@ -81,25 +82,55 @@ def main():
     live_by_key = {}
     for fn in live:
         live_by_key.setdefault(key_of(int(fn, 16)), []).append(fn)
-
-    # 只跳过「人工 A」（script-zero-purposes.json 里 confidence=A 的手写结论）；
-    # 本脚本自己抬的 A 不算 —— 否则 --check 重算时会因为「已经是 A」而算出 0 条。
+    # 只跳过「人工 A」（两个手写结论源里 confidence=A 的条目）
     human_a = {k for k, v in json.load(
         io.open(ZPURP, encoding='utf-8'))['purposes'].items()
         if v.get('confidence') == 'A'}
+    human_a |= {k for k, v in json.load(
+        io.open(PURPOSES, encoding='utf-8'))['purposes'].items()
+        if v.get('confidence') == 'A'}
+
+    # REPS = 手读成 A 的「族代表」；只有这些代表所属**骨架族**的成员才做孪生推导。
+    # 这样 --check 可复现（族成员固定），也不会把「别的机检 A」（如 876 个立绘包装）当参照。
+    REPS = ('0x10102', '0x0E827', '0x10280', '0x14BC3')
+    all_by_key = {}
+    for fn in list(live) + [r['fn'] for r in dead]:
+        all_by_key.setdefault(key_of(int(fn, 16)), []).append(fn)
+    rep_keys = set()
+    for rep in REPS:
+        if rep in live:
+            rep_keys.add(key_of(int(rep, 16)))
+    fam = set()
+    for k in rep_keys:
+        fam |= set(all_by_key.get(k) or [])
+
+    pool = []
+    for fn in sorted(fam):
+        if fn in human_a:
+            continue
+        if fn in live:
+            pool.append(live[fn])
+        else:
+            pool.append(next(r for r in dead if r['fn'] == fn))
     out = {}
     no_twin = []
     twins_g = []
-    for rec in dead:
+    for rec in pool:
         if rec['fn'] in human_a:
             continue
         f = int(rec['fn'], 16)
         k = key_of(f)
         cand = live_by_key.get(k) or []
-        if len(cand) != 1:
-            no_twin.append((rec['fn'], len(cand)))
+        # 同骨架可能有多个成员：只要「有别的一个已经 A」即可当参照；多个就取地址最小的那个
+        # （确定性 ⇒ --check 可复现）。第 242 轮：背景族一个骨架 4~9 个成员，读一个代表后其余批量抬。
+        # 只认「属于 REPS 手读代表族」的参照
+        a_cand = sorted(c for c in cand
+                        if c != rec['fn'] and c in human_a
+                        and c in live and live[c].get('purpose_confidence') == 'A')
+        if not a_cand:
+            no_twin.append((rec['fn'], len(cand), 0))
             continue
-        twin = cand[0]
+        twin = a_cand[0]
         # 自孪生（preseen 的 3 条同时出现在两个索引里）不算：twin 必须不是自己
         if twin == rec['fn']:
             no_twin.append((rec['fn'], 'self'))
@@ -134,14 +165,20 @@ def main():
                    and isinstance(d['dead'][0], str)]
         ints = [(d['dead'][0], d['live'][0]) for d in diffs
                 if d['op'] != 'pushstring' and d['dead'] and d['live']]
-        purpose = (
-            '**活孪生骨架的另一条语句（A：逐条比对）**：与活函数 `%s` 的指令骨架逐条同一'
-            '（opcode 序列 / `call` 目标 / 全局号 / 槽号 / `syscall` 号全同，%d 条指令一一对应），'
-            '**只有 %d 处立即数不同**%s。⇒ 同一句型的另一条语句，语义随活孪生 `%s`：%s'
-            % (twin, len(b1), len(diffs),
-               ('（字符串 %s）' % '、'.join('`%s`' % s for s in strings)
-                if strings else ''),
-               twin, (live[twin].get('purpose') or '')[:60]))
+        if not diffs:
+            purpose = ('**与活函数 `%s` 完全相同的重复函数（A：逐条比对）**：%d 条指令逐条一致'
+                       '（含全部立即数），是同一段代码的第二份拷贝；语义 = `%s`：%s'
+                       % (twin, len(b1), twin,
+                          (live[twin].get('purpose') or '')[:60]))
+        else:
+            purpose = (
+                '**活孪生骨架的另一条语句（A：逐条比对）**：与活函数 `%s` 的指令骨架逐条同一'
+                '（opcode 序列 / `call` 目标 / 全局号 / 槽号 / `syscall` 号全同，%d 条指令一一对应），'
+                '**只有 %d 处立即数不同**%s。⇒ 同一句型的另一条语句，语义随活孪生 `%s`：%s'
+                % (twin, len(b1), len(diffs),
+                   ('（字符串 %s）' % '、'.join('`%s`' % s for s in strings)
+                    if strings else ''),
+                   twin, (live[twin].get('purpose') or '')[:60]))
         ev = ('活孪生 `%s`（%d 条指令，confidence=%s）；本条 `%s`（%d 条）。'
               '骨架键一致（pushint*/pushstring 立即数抹平后逐条相等）。逐条差异 %d 处：%s。'
               % (twin, len(b2), live[twin].get('purpose_confidence'), rec['fn'],

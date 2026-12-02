@@ -22428,10 +22428,10 @@
     "BG001_000"
    ],
    "sig": "(none)",
-   "purpose": "背景装载：管理人室（默认素材 `BG001_000`，变体 BG001_000/BG001_010/BG001_020/BG001_030）",
-   "purpose_evidence": "0x0E82A pushstring '管理人室' → call 0x3AAEF；默认背景写 global[62]；体内 BG 串 BG001_000/BG001_010/BG001_020/BG001_030",
-   "purpose_next": null,
-   "purpose_confidence": "G"
+   "purpose": "**背景装载（`管理人室`，K2 骨架：多变体）**：`0x3AA57('管理人室')` 设地点名 → `g862 = 1`（场景类别）→ `0x15466(false,false)` 清场 → **arg4 缺省 = 1280/2 = 640** → 按 `arg8`/`arg7`/`g859`/`g860`/`arg9` 选背景素材写 **`g62`**（本房间素材：`BG001_000` / `BG001_010` / `BG001_020` / `BG001_030`）→ `0x3DB1F(g62, false, 50, arg1..arg5, false)` 载入 → `g62 += 'b'` → `0x3DC4A(g62, false, 50, arg1..arg5, false)` 载第二层。",
+   "purpose_evidence": "initstack[9,0]（args 槽 246..254）；函数体 0x0E827..0x0E9A8（125 条）。0x0E82A `pushstring '管理人室'` → 0x0E835 `call 0x3AA57`；0x0E83A `pushint8 1` → 0x0E83C `popglobal 862`；0x0E841 `call 0x15466`；0x0E846 `arg4==false` → 0x0E84F `1280/2` → 0x0E855 `copystack 249`（缺省 640）。**分派**：`arg8 == −1`（0x0E857..0x0E85D）→ 0x0E862 `g62='BG001_000'` → END；否则 `arg7`：==1 → 0x0E8EE（`g62='BG001_000'`）；==2 → 0x0E90D（`g62='BG001_010'` + 0x0E923 `call 0x4F0B9(1, -1, 253, false, false)`）；==3 → 0x0E938（`arg9 == 1` → `g62='BG001_030'`，否则 `g62='BG001_020'` + 0x0E96C `call 0x4F0B9(1, -1, 252, false, false)`）；其它/false → 0x0E8B6：`(g860 == 254) || (g860 == 253 && g859 >= 1)` 为真 → 0x0E902（`g860 == 253` → 0x0E92D 那支；否则 `g62='BG001_010'` + `0x4F0B9(1,-1,253,…)`）；否则 `g859 >= 1` → 0x0E8EE（`BG001_000`）；再否则 0x0E8DA `g62='BG001_000'`。**尾部**：0x0E982 `call 0x3DB1F(g62,false,50,arg1..arg5,false)` → 0x0E98F `g62 += 'b'` → 0x0E9A3 `call 0x3DC4A(g62,…)` → `ret`。",
+   "purpose_next": "`0x3DB1F`/`0x3DC4A`/`0x4F0B9`/`0x3AA57` 的形参语义未读；`g859`/`g860` 只证是分派条件、语义未定；`arg9` 只在 `arg7 == 3` 一支参与选 020/030，含义未定",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x0E9AA",
@@ -22772,10 +22772,10 @@
     "BG010_000"
    ],
    "sig": "(none)",
-   "purpose": "背景装载：鈴の部屋（默认素材 `BG010_000`，变体 BG010_000/BG010_010/BG010_020/BG010_030）",
-   "purpose_evidence": "0x0F84B pushstring '鈴の部屋' → call 0x3AAEF；默认背景写 global[62]；体内 BG 串 BG010_000/BG010_010/BG010_020/BG010_030",
+   "purpose": "**活孪生骨架的另一条语句（A：逐条比对）**：与活函数 `0x0E827` 的指令骨架逐条同一（opcode 序列 / `call` 目标 / 全局号 / 槽号 / `syscall` 号全同，125 条指令一一对应），**只有 7 处立即数不同**（字符串 `鈴の部屋`、`BG010_000`、`BG010_000`、`BG010_000`、`BG010_010`、`BG010_030`、`BG010_020`）。⇒ 同一句型的另一条语句，语义随活孪生 `0x0E827`：**背景装载（`管理人室`，K2 骨架：多变体）**：`0x3AA57('管理人室')` 设地点名 → `g862 = ",
+   "purpose_evidence": "活孪生 `0x0E827`（125 条指令，confidence=A）；本条 `0x0F848`（125 条）。骨架键一致（pushint*/pushstring 立即数抹平后逐条相等）。逐条差异 7 处：0x0F84B[pushstring] `pushstring ['鈴の部屋']` → 活侧 `['管理人室']`；0x0F883[pushstring] `pushstring ['BG010_000']` → 活侧 `['BG001_000']`；0x0F8FB[pushstring] `pushstring ['BG010_000']` → 活侧 `['BG001_000']`；0x0F90F[pushstring] `pushstring ['BG010_000']` → 活侧 `['BG001_000']`；0x0F92E[pushstring] `pushstring ['BG010_010']` → 活侧 `['BG001_010']`；0x0F963[pushstring] `pushstring ['BG010_030']` → 活侧 `['BG001_030']`；0x0F977[pushstring] `pushstring ['BG010_020']` → 活侧 `['BG001_020']`。",
    "purpose_next": null,
-   "purpose_confidence": "G"
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x0F9CB",
@@ -22840,10 +22840,10 @@
     "BG013_000"
    ],
    "sig": "(none)",
-   "purpose": "背景装载：地下室（默认素材 `BG013_000`）",
-   "purpose_evidence": "0x0FB73 pushstring '地下室' → call 0x3AAEF；默认背景写 global[62]；体内 BG 串 BG013_000",
+   "purpose": "**活孪生骨架的另一条语句（A：逐条比对）**：与活函数 `0x0E827` 的指令骨架逐条同一（opcode 序列 / `call` 目标 / 全局号 / 槽号 / `syscall` 号全同，125 条指令一一对应），**只有 7 处立即数不同**（字符串 `地下室`、`BG013_000`、`BG013_000`、`BG013_000`、`BG013_000`、`BG013_000`、`BG013_000`）。⇒ 同一句型的另一条语句，语义随活孪生 `0x0E827`：**背景装载（`管理人室`，K2 骨架：多变体）**：`0x3AA57('管理人室')` 设地点名 → `g862 = ",
+   "purpose_evidence": "活孪生 `0x0E827`（125 条指令，confidence=A）；本条 `0x0FB70`（125 条）。骨架键一致（pushint*/pushstring 立即数抹平后逐条相等）。逐条差异 7 处：0x0FB73[pushstring] `pushstring ['地下室']` → 活侧 `['管理人室']`；0x0FBA9[pushstring] `pushstring ['BG013_000']` → 活侧 `['BG001_000']`；0x0FC21[pushstring] `pushstring ['BG013_000']` → 活侧 `['BG001_000']`；0x0FC35[pushstring] `pushstring ['BG013_000']` → 活侧 `['BG001_000']`；0x0FC54[pushstring] `pushstring ['BG013_000']` → 活侧 `['BG001_010']`；0x0FC89[pushstring] `pushstring ['BG013_000']` → 活侧 `['BG001_030']`；0x0FC9D[pushstring] `pushstring ['BG013_000']` → 活侧 `['BG001_020']`。",
    "purpose_next": null,
-   "purpose_confidence": "G"
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x0FCF1",
@@ -22979,10 +22979,10 @@
     "BG018_000"
    ],
    "sig": "(none)",
-   "purpose": "背景装载：異界２（默认素材 `BG018_000`）",
-   "purpose_evidence": "0x10283 pushstring '異界２' → call 0x3AAEF；默认背景写 global[62]；体内 BG 串 BG018_000",
-   "purpose_next": null,
-   "purpose_confidence": "G"
+   "purpose": "**背景装载（`異界２`，K3 骨架：单素材）**：`0x3AA57('異界２')` → `g862 = 0` → `0x15466(false,false)` 清场 → arg4 缺省 640 → 按 `arg8`/`arg7`/`g859`/`g860` 分派，但**所有分支都写同一张 `BG018_000`** → `0x3DB1F(g62,…)` 载入 → `g62 += 'b'` → `0x3DC4A(g62,…)` 载第二层。",
+   "purpose_evidence": "initstack[9,0]；函数体 0x10280..0x103D5（112 条）。0x10283 `pushstring '異界２'` → 0x1028C `call 0x3AA57`；0x10291 `pushint8 0` → 0x10293 `popglobal 862`；0x10298 `call 0x15466`；0x1029D..0x102AC `arg4` 缺省 640。`arg8 == −1` → 0x102B9 `g62='BG018_000'`；`arg7 == 1` → 0x10345、==2 → 0x10364（+`0x4F0B9(1,-1,253,…)`）、==3 → 0x1038F；其它/false → 0x1030D 的 `(g860==254)||(g860==253&&g859>=1)` 链 —— **五支全部写 `BG018_000`**（`異界２` 只有一张底图）。尾部 0x103AF `0x3DB1F(...)` → 0x103BB `g62 += 'b'` → 0x103D0 `0x3DC4A(...)` → `ret`。",
+   "purpose_next": "与 0x0E827 同一族但只有单素材；`arg7 == 2` 那支仍带 `0x4F0B9(1,-1,253,...)` 调用，说明该调用与「选素材」无关（可能是遮罩/淡入设置），语义待读",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x103D7",
@@ -23013,10 +23013,10 @@
     "BG019_000"
    ],
    "sig": "(none)",
-   "purpose": "背景装载：異界２・時計塔の広場（默认素材 `BG019_000`）",
-   "purpose_evidence": "0x103DA pushstring '異界２・時計塔の広場' → call 0x3AAEF；默认背景写 global[62]；体内 BG 串 BG019_000",
+   "purpose": "**活孪生骨架的另一条语句（A：逐条比对）**：与活函数 `0x10280` 的指令骨架逐条同一（opcode 序列 / `call` 目标 / 全局号 / 槽号 / `syscall` 号全同，112 条指令一一对应），**只有 6 处立即数不同**（字符串 `異界２・時計塔の広場`、`BG019_000`、`BG019_000`、`BG019_000`、`BG019_000`、`BG019_000`）。⇒ 同一句型的另一条语句，语义随活孪生 `0x10280`：**背景装载（`異界２`，K3 骨架：单素材）**：`0x3AA57('異界２')` → `g862 = 0` → `0",
+   "purpose_evidence": "活孪生 `0x10280`（112 条指令，confidence=A）；本条 `0x103D7`（112 条）。骨架键一致（pushint*/pushstring 立即数抹平后逐条相等）。逐条差异 6 处：0x103DA[pushstring] `pushstring ['異界２・時計塔の広場']` → 活侧 `['異界２']`；0x1041E[pushstring] `pushstring ['BG019_000']` → 活侧 `['BG018_000']`；0x10496[pushstring] `pushstring ['BG019_000']` → 活侧 `['BG018_000']`；0x104AA[pushstring] `pushstring ['BG019_000']` → 活侧 `['BG018_000']`；0x104C9[pushstring] `pushstring ['BG019_000']` → 活侧 `['BG018_000']`；0x104F4[pushstring] `pushstring ['BG019_000']` → 活侧 `['BG018_000']`。",
    "purpose_next": null,
-   "purpose_confidence": "G"
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x1053C",
@@ -23559,10 +23559,10 @@
     "BG046_000"
    ],
    "sig": "(none)",
-   "purpose": "背景装载：悠馬のアパートの部屋（默认素材 `BG046_000`，变体 BG046_000/BG046_010/BG046_020/BG046_030）",
-   "purpose_evidence": "0x12545 pushstring '悠馬のアパートの部屋' → call 0x3AAEF；默认背景写 global[62]；体内 BG 串 BG046_000/BG046_010/BG046_020/BG046_030",
+   "purpose": "**活孪生骨架的另一条语句（A：逐条比对）**：与活函数 `0x0E827` 的指令骨架逐条同一（opcode 序列 / `call` 目标 / 全局号 / 槽号 / `syscall` 号全同，125 条指令一一对应），**只有 7 处立即数不同**（字符串 `悠馬のアパートの部屋`、`BG046_000`、`BG046_000`、`BG046_000`、`BG046_010`、`BG046_030`、`BG046_020`）。⇒ 同一句型的另一条语句，语义随活孪生 `0x0E827`：**背景装载（`管理人室`，K2 骨架：多变体）**：`0x3AA57('管理人室')` 设地点名 → `g862 = ",
+   "purpose_evidence": "活孪生 `0x0E827`（125 条指令，confidence=A）；本条 `0x12542`（125 条）。骨架键一致（pushint*/pushstring 立即数抹平后逐条相等）。逐条差异 7 处：0x12545[pushstring] `pushstring ['悠馬のアパートの部屋']` → 活侧 `['管理人室']`；0x12589[pushstring] `pushstring ['BG046_000']` → 活侧 `['BG001_000']`；0x12601[pushstring] `pushstring ['BG046_000']` → 活侧 `['BG001_000']`；0x12615[pushstring] `pushstring ['BG046_000']` → 活侧 `['BG001_000']`；0x12634[pushstring] `pushstring ['BG046_010']` → 活侧 `['BG001_010']`；0x12669[pushstring] `pushstring ['BG046_030']` → 活侧 `['BG001_030']`；0x1267D[pushstring] `pushstring ['BG046_020']` → 活侧 `['BG001_020']`。",
    "purpose_next": null,
-   "purpose_confidence": "G"
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x126D1",
@@ -24148,10 +24148,10 @@
     "b"
    ],
    "sig": "(none)",
-   "purpose": "背景装载：一本道（默认素材 `BG100_000`）",
-   "purpose_evidence": "0x14BC6 pushstring '一本道' → call 0x3AAEF；默认背景写 global[62]；体内 BG 串 BG100_000",
-   "purpose_next": null,
-   "purpose_confidence": "G"
+   "purpose": "**背景装载（`一本道`，K5 骨架：最短形态）**：`0x3AA57('一本道')` → `g862 = 0` → `0x15466(false,false)` 清场 → arg4 缺省 640 → `arg8 == −1` 与否则**两条路都写 `BG100_000`** → `0x3DB1F(g62,…)` 载入 → `g62 += 'b'` → `0x3DC4A(g62,…)` 载第二层。",
+   "purpose_evidence": "initstack[9,0]；函数体 0x14BC3..0x14C56（52 条）。0x14BC6 `pushstring '一本道'` → 0x14BCF `call 0x3AA57`；0x14BD4 `pushint8 0` → 0x14BD6 `popglobal 862`；0x14BDB `call 0x15466`；0x14BE0..0x14BEF `arg4` 缺省 640；0x14BF1 `arg8 == −1` → 0x14BFC `g62='BG100_000'` → 0x14C1F 尾部；否则 0x14C10 `g62='BG100_000'` 直接落进尾部。尾部 0x14C30 `0x3DB1F(...)` → 0x14C3C `g62 += 'b'` → 0x14C51 `0x3DC4A(...)` → `ret`。",
+   "purpose_next": "K5 形态里 `arg7`/`arg9`/`g859`/`g860` 完全没被读（无变体分派）；`0x3DB1F`/`0x3DC4A` 的形参仍未读",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x14C58",
@@ -24181,10 +24181,10 @@
     "b"
    ],
    "sig": "(none)",
-   "purpose": "背景装载：御魂送り・春（默认素材 `BG101_000`）",
-   "purpose_evidence": "0x14C5B pushstring '御魂送り・春' → call 0x3AAEF；默认背景写 global[62]；体内 BG 串 BG101_000",
+   "purpose": "**活孪生骨架的另一条语句（A：逐条比对）**：与活函数 `0x14BC3` 的指令骨架逐条同一（opcode 序列 / `call` 目标 / 全局号 / 槽号 / `syscall` 号全同，52 条指令一一对应），**只有 3 处立即数不同**（字符串 `御魂送り・春`、`BG101_000`、`BG101_000`）。⇒ 同一句型的另一条语句，语义随活孪生 `0x14BC3`：**背景装载（`一本道`，K5 骨架：最短形态）**：`0x3AA57('一本道')` → `g862 = 0` → `",
+   "purpose_evidence": "活孪生 `0x14BC3`（52 条指令，confidence=A）；本条 `0x14C58`（52 条）。骨架键一致（pushint*/pushstring 立即数抹平后逐条相等）。逐条差异 3 处：0x14C5B[pushstring] `pushstring ['御魂送り・春']` → 活侧 `['一本道']`；0x14C97[pushstring] `pushstring ['BG101_000']` → 活侧 `['BG100_000']`；0x14CAB[pushstring] `pushstring ['BG101_000']` → 活侧 `['BG100_000']`。",
    "purpose_next": null,
-   "purpose_confidence": "G"
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x14CF3",
@@ -24214,10 +24214,10 @@
     "b"
    ],
    "sig": "(none)",
-   "purpose": "背景装载：御魂送り・夏（默认素材 `BG102_000`）",
-   "purpose_evidence": "0x14CF6 pushstring '御魂送り・夏' → call 0x3AAEF；默认背景写 global[62]；体内 BG 串 BG102_000",
+   "purpose": "**活孪生骨架的另一条语句（A：逐条比对）**：与活函数 `0x14BC3` 的指令骨架逐条同一（opcode 序列 / `call` 目标 / 全局号 / 槽号 / `syscall` 号全同，52 条指令一一对应），**只有 3 处立即数不同**（字符串 `御魂送り・夏`、`BG102_000`、`BG102_000`）。⇒ 同一句型的另一条语句，语义随活孪生 `0x14BC3`：**背景装载（`一本道`，K5 骨架：最短形态）**：`0x3AA57('一本道')` → `g862 = 0` → `",
+   "purpose_evidence": "活孪生 `0x14BC3`（52 条指令，confidence=A）；本条 `0x14CF3`（52 条）。骨架键一致（pushint*/pushstring 立即数抹平后逐条相等）。逐条差异 3 处：0x14CF6[pushstring] `pushstring ['御魂送り・夏']` → 活侧 `['一本道']`；0x14D32[pushstring] `pushstring ['BG102_000']` → 活侧 `['BG100_000']`；0x14D46[pushstring] `pushstring ['BG102_000']` → 活侧 `['BG100_000']`。",
    "purpose_next": null,
-   "purpose_confidence": "G"
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x14D8E",
@@ -24247,10 +24247,10 @@
     "b"
    ],
    "sig": "(none)",
-   "purpose": "背景装载：御魂送り・夏・空（默认素材 `BG102_001`）",
-   "purpose_evidence": "0x14D91 pushstring '御魂送り・夏・空' → call 0x3AAEF；默认背景写 global[62]；体内 BG 串 BG102_001",
+   "purpose": "**活孪生骨架的另一条语句（A：逐条比对）**：与活函数 `0x14BC3` 的指令骨架逐条同一（opcode 序列 / `call` 目标 / 全局号 / 槽号 / `syscall` 号全同，52 条指令一一对应），**只有 3 处立即数不同**（字符串 `御魂送り・夏・空`、`BG102_001`、`BG102_001`）。⇒ 同一句型的另一条语句，语义随活孪生 `0x14BC3`：**背景装载（`一本道`，K5 骨架：最短形态）**：`0x3AA57('一本道')` → `g862 = 0` → `",
+   "purpose_evidence": "活孪生 `0x14BC3`（52 条指令，confidence=A）；本条 `0x14D8E`（52 条）。骨架键一致（pushint*/pushstring 立即数抹平后逐条相等）。逐条差异 3 处：0x14D91[pushstring] `pushstring ['御魂送り・夏・空']` → 活侧 `['一本道']`；0x14DD1[pushstring] `pushstring ['BG102_001']` → 活侧 `['BG100_000']`；0x14DE5[pushstring] `pushstring ['BG102_001']` → 活侧 `['BG100_000']`。",
    "purpose_next": null,
-   "purpose_confidence": "G"
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x14E2D",

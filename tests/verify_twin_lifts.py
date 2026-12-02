@@ -14,9 +14,9 @@
 本门禁锁死：
   1. `ref/script-twin-lifts.json` 与 `scripts/diff-twin-lifts.py` 重算一致（3 条）；
   2. 每条都写出活孪生地址 + 差异条数 + 差异清单（至少 1 条差异必须出现在证据里）；
-  3. 差异只允许 `pushint8/pushint16/pushint32/pushstring`；
-  4. 这 3 条在 `ref/script-zero-calls.json` 里都是 confidence=A；
-  5. 剩余的零调用桶 G 仍在 JSON 的 `no_twin` / `twin_not_a` 里被点名（不静默丢弃）。
+  3. 差异只允许 `pushint8/pushint16/pushint32/pushstring`（`diffs == 0` 表示完全相同的重复函数）；
+  4. 17 条里 10 条属零调用桶、7 条属主索引，两边都是 confidence=A；
+  5. 未被收的仍在 JSON 的 `no_twin` / `twin_not_a` 里被点名（不静默丢弃）。
 
 缺 iroseka.hcb 时打印 SKIP 并返回 0。
 """
@@ -36,7 +36,7 @@ EXTRACT = os.path.join(ROOT, 'scripts', 'diff-twin-lifts.py')
 HCB = os.path.join(r'C:\Users\Mechrevo\Downloads', '五彩斑斓的世界HD',
                    'iroseka.hcb')
 
-WANT = 3
+WANT = 17
 IMM = {'pushint8', 'pushint16', 'pushint32', 'pushstring'}
 CASES = {'0x10B70': '0x10102', '0x10CF2': '0x10102', '0x1105E': '0x10102'}
 
@@ -75,21 +75,27 @@ def main():
         if not any(repr(d['dead']) in v['evidence'] or str(d['dead']) in v['evidence']
                    for d in v['diffs'][:8]):
             bad.append((k, 'diff not in evidence'))
-    check(not bad, '3 条都引用活孪生 + 差异清单 + 差异仅立即数（异常 %r）' % (bad[:3],))
+    check(not bad, '样本都引用活孪生 + 差异清单 + 差异仅立即数（异常 %r）' % (bad[:3],))
     check(T.get('twin_not_a') == [] or isinstance(T.get('twin_not_a'), list),
           'twin_not_a 是列表（%d 条）' % len(T.get('twin_not_a') or []))
 
     Z = {r['fn']: r for r in
          json.load(io.open(ZERO, encoding='utf-8'))['functions']}
-    bad2 = [k for k in P if (Z.get(k) or {}).get('purpose_confidence') != 'A']
-    check(not bad2, '3 条在零调用桶里都是 A（异常 %r）' % (bad2[:3],))
+    F = {r['fn']: r for r in
+         json.load(io.open(FUNCS, encoding='utf-8'))['functions']}
+    bad2 = [k for k in P
+            if (Z.get(k) or F.get(k) or {}).get('purpose_confidence') != 'A']
+    check(not bad2, '17 条（零调用桶 + 主索引）都是 A（异常 %r）' % (bad2[:3],))
+    nz = sum(1 for k in P if k in Z)
+    check(nz == 10 and len(P) - nz == 7,
+          '17 条 = 10 零调用桶 + 7 主索引（实得 %d + %d）' % (nz, len(P) - nz))
 
     if os.path.isfile(HCB) and os.path.isfile(EXTRACT):
         r = subprocess.run([sys.executable, EXTRACT, '--check'],
                            capture_output=True, text=True)
         print('   diff-twin-lifts --check rc=%d %s'
               % (r.returncode, (r.stdout or '').strip()[:90]))
-        check(r.returncode == 0, '3 条与 HCB 重算一致')
+        check(r.returncode == 0, '17 条与 HCB 重算一致')
     else:
         print('SKIP: 缺 HCB 或 extract 脚本 -> 重算跳过')
 
@@ -98,7 +104,7 @@ def main():
         for f in fails:
             print('  -', f)
         return 1
-    print('OK: 活孪生骨架 3 条（活孪生 0x10102，差异仅立即数）抬 A；'
+    print('OK: 活孪生骨架 17 条（10 零调用桶 + 7 主索引，差异仅立即数）抬 A；'
           '剩余零调用桶 G 在 no_twin / twin_not_a 里点名')
     return 0
 
