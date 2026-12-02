@@ -47941,10 +47941,10 @@
    "immediates_n": 7,
    "strings": [],
    "sig": "DissolveWait",
-   "purpose": "转场（dissolve）执行一步：arg1==1 时先读输入，置 global[23]=true，再 7 实参 + (-1) 调 0x42D32 并 `DissolveWait`",
-   "purpose_evidence": "0x42E17 arg1==1 → 0x42E25 call 0x37913（InputGetState 包装）；0x42E2B global[23]=true；0x42E2E..0x42E3A push 248..254 七个实参 + 0x42E3C (-1) → call 0x42D32；0x42E45 syscall 15（DissolveWait）",
-   "purpose_next": "0x42D32 与 7 个实参的语义未定，下一步读 0x42D32",
-   "purpose_confidence": "G"
+   "purpose": "**过场（dissolve）执行一步（7 参）**：`arg7 == 1` 时先 `0x37913(false×4)`（输入 + motion 推进）并 **`g23 = true`** → `0x42C92(arg1..arg7, -1)`（调色板设置）→ `DissolveWait(true)`（syscall 15）→ 按 `arg2` 给 `local0` 选一个值（`-1 → 1`、`-2 → 255`、`-3 → 250`、`-4 → 251`、其它 `0`；本函数内 `local0` 之后未被使用）→ **`g23 = false`** → `ret`。",
+   "purpose_evidence": "initstack[7,1]（args 槽 248..254 = arg1..arg7）；函数体 0x42E14..0x42E9A（59 条）；0x42E17 `arg7 == 1` → 0x42E21..0x42E25 `0x37913(false×4)` → 0x42E2B `g23 = true`；0x42E2E..0x42E3E 压 `arg1..arg7, -1` → 0x42E3F `call 0x42C92`（调色板设置，169 条）；0x42E44 `pushtrue` → 0x42E45 `syscall 15`（DissolveWait）；`local0` 分档：0x42E4D `arg2 == -1` → 1；0x42E5C `arg2 == -2` → 255；0x42E71 `arg2 == -3` → 250；0x42E86 `arg2 == -4` → 251；否则 0；0x42E96 `g23 = false`；`ret`。",
+   "purpose_next": "`local0` 分档算出来后**没被使用**（可能原脚本里有后续语句被删/或该分档是给别处的残留）——这条只是如实记录结构，不解释意图；`g23` 的语义未定（只证是\"过场进行中\"标志，与 §4.56 的`0x419B9` 门控不同）；`0x42C92` 的 8 个形参未逐项读",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x42E9C",
@@ -61197,9 +61197,9 @@
     "EF_e08"
    ],
    "sig": "PrimSetBlend|ThreadExit|ThreadStart",
-   "purpose": "**立绘特效 `EF_e08` 播放（3 参）**：`arg1 == 1` 时按 `arg3` 选素材装到 prim 493 —— `arg3 == 1` → `'EF_e08_B'`、`arg3 == 2` → `'EF_e08_C'`、其它 → `'EF_e08'`（都经 `0x2354B(493, 素材, false, false)`）→ `0x35AB7(493, 1024/2 = 512, 640/2 = 320, false)`（居中对齐）→ `0x235E8(493, 777, 5)`（`PrimGroupIn` 三参版）→ `PrimSetDraw(493, 1)`（syscall 78）→ `arg2` 缺省 1；`arg2 == 1` 时 `ThreadCreate(12, 0x7BCF0)`（起动画线程）→ 若 `arg3 != 2` 则 `ThreadWait(12)`（syscall 132），`arg3 == 2` 时改为 `0x3F389(493, 0, 150, 500, false×4)`（MotionAlpha 执行器）→ `0x235C9(493)`（释放三连）。",
-   "purpose_evidence": "initstack[3,0]（args 槽 252..254 = arg1..arg3）；函数体 0x7BC0B..0x7BCEE（79 条）；0x7BC0E `arg1 == 1`（否则跳到释放/收尾）；素材三支：0x7BC1D `arg3 == 1` → 0x7BC32 `0x2354B(493, 'EF_e08_B', false, false)`；0x7BC41 `arg3 == 2` → 0x7BC56 `0x2354B(493, 'EF_e08_C', …)`；其它 0x7BC6E `0x2354B(493, 'EF_e08', …)`；居中对齐：0x7BC73..0x7BC83 `0x35AB7(493, 1024/2, 640/2, false)`；挂组：0x7BC90 `0x235E8(493, 777, 5)`（PrimGroupIn 三参版）；显示：0x7BC9A `PrimSetDraw(493, 1)`（syscall 78）；线程：0x7BC9D `arg2 == false → 1`；0x7BCAF `arg2 == 1` → 0x7BCBB `ThreadCreate(12, 0x7BCF0)`（syscall 136）；第二段：0x7BCC2 `arg3 == 2` → 0x7BCD7 `0x3F389(493, 0, 150, 500, false, false, false, false)`；否则 0x7BCE3 `ThreadWait(12)`（syscall 132）；收尾：0x7BCE9 `0x235C9(493)`（释放三连）；`ret`。",
-   "purpose_next": "`0x235E8` 的第 3 实参 5 含义（组号？层号？）未定；`0x7BCF0` 动画线程本体（29 条）未读；`0x3F389` 的 8 个实参里 150/500 按执行器表应是「目标 alpha / 时长」，但本记录只按位置记；`arg1 != 1` 时的行为（直接跳到释放）未单独描述",
+   "purpose": "**立绘特效 `EF_e08` 播放（3 参）**：`arg1 == 1` 时按 `arg3` 选素材装到 prim 493 —— `arg3 == 1` → `'EF_e08_B'`、`arg3 == 2` → `'EF_e08_C'`、其它 → `'EF_e08'`（都经 `0x2354B(493, 素材, false, false)`）→ `0x35AB7(493, 1024/2 = 512, 640/2 = 320, false)`（居中对齐）→ `0x235E8(493, 777, 5)`（`PrimGroupIn` 三参版）→ `PrimSetDraw(493, 1)`（syscall 78）→ `arg2` 缺省 1；`arg2 == 1` 时 `ThreadCreate(12, 0x7BCF0)`（起动画线程）→ 若 `arg3 != 2` 则 `ThreadExit(12)`（syscall 132），`arg3 == 2` 时改为 `0x3F389(493, 0, 150, 500, false×4)`（MotionAlpha 执行器）→ `0x235C9(493)`（释放三连）。",
+   "purpose_evidence": "initstack[3,0]（args 槽 252..254 = arg1..arg3）；函数体 0x7BC0B..0x7BCEE（79 条）；0x7BC0E `arg1 == 1`（否则跳到释放/收尾）；素材三支：0x7BC1D `arg3 == 1` → 0x7BC32 `0x2354B(493, 'EF_e08_B', false, false)`；0x7BC41 `arg3 == 2` → 0x7BC56 `0x2354B(493, 'EF_e08_C', …)`；其它 0x7BC6E `0x2354B(493, 'EF_e08', …)`；居中对齐：0x7BC73..0x7BC83 `0x35AB7(493, 1024/2, 640/2, false)`；挂组：0x7BC90 `0x235E8(493, 777, 5)`（PrimGroupIn 三参版）；显示：0x7BC9A `PrimSetDraw(493, 1)`（syscall 78）；线程：0x7BC9D `arg2 == false → 1`；0x7BCAF `arg2 == 1` → 0x7BCBB `ThreadCreate(12, 0x7BCF0)`（syscall 136）；第二段：0x7BCC2 `arg3 == 2` → 0x7BCD7 `0x3F389(493, 0, 150, 500, false, false, false, false)`；否则 0x7BCE3 `ThreadExit(12)`（syscall 132）；收尾：0x7BCE9 `0x235C9(493)`（释放三连）；`ret`。",
+   "purpose_next": "`0x235E8` 的第 3 实参 5 含义（组号？层号？）未定；`0x7BCF0` 动画线程已读（见其记录）；`0x3F389` 的 8 个实参里 150/500 按执行器表应是「目标 alpha / 时长」，但本记录只按位置记；`arg1 != 1` 时的行为（直接跳到释放）未单独描述。**第 270 轮修正**：本条原先写作 `ThreadWait(12)`，实际 syscall 132 是 `ThreadExit`（查 `ref/cmd_table.json`）",
    "purpose_confidence": "A"
   },
   {
@@ -61220,10 +61220,10 @@
    "immediates_n": 6,
    "strings": [],
    "sig": "(none)",
-   "purpose": "线程入口：特效 `EF_e08` 的动画线程（29 条指令）",
-   "purpose_evidence": "被 `0x7BC0B` 在 0x7BCB6 作为线程入口压栈（initstack 入口，无任何 call 指向）；29 条指令",
-   "purpose_next": null,
-   "purpose_confidence": "G"
+   "purpose": "**`EF_e08` 特效动画线程（0 参）**：`pushint8 0 + jmpcond`（**永不跳**，同 §4.53 的编译产物模式）→ `0x23827()`（ThreadNext 让出一帧）→ 两段 `0x3F53E`（MotionMoveS2 执行器，10 参）：`0x3F53E(493, false, 1100, false, 1100, 2000, 1, true, 1, false)` 与 `0x3F53E(493, false, 1000, false, 1000, 2000, 1, true, 1, false)` —— 即 **prim 493 从 (1100,1100) 移到 (1000,1000)，每段 2000ms**（两段同参，第二段是重复触发/覆盖同一动画）→ `ret`（线程结束）。",
+   "purpose_evidence": "initstack[0,0]；函数体 0x7BCF0..0x7BD36（29 条）；0x7BCF3 `pushint8 0` → 0x7BCF5 `jmpcond 0x7BD36`（int 0 不是 false ⇒ 永不跳，纯编译产物）；0x7BCFA `call 0x23827`（ThreadNext）；第一段：0x7BCFF..0x7BD12 压 `493, false, 1100, false, 1100, 2000, 1, true, 1, false` → 0x7BD13 `call 0x3F53E`；第二段：0x7BD18..0x7BD2B 压 `493, false, 1000, false, 1000, 2000, 1, true, 1, false` → 0x7BD2C `call 0x3F53E`；0x7BD31 `jmp 0x7BD36`；`ret`。",
+   "purpose_next": "两段 MotionMoveS2 参数完全相同（1100→1000），为什么发两次未证（可能是\"立刻到位 + 补一次\"）；`0x3F53E` 后 4 个实参（2000, 1, true, 1）的位置语义按 §4.21 表应为时长/模式/等待/标志，但本记录只按位置记",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x7C04A",

@@ -3147,3 +3147,45 @@ arg3 == 2 → 0x3F389(493, 0, 150, 500, false×4)      ; 否则 ThreadWait(12)
   装到 prim 493 → 居中 → 挂组 777/5 → 显示 → 起动画线程 → 等线程或设 MotionAlpha → 释放。
 - 主索引 **A 1,810 → 1,812 / G 439 → 437**；零调用桶 A 1,189 / G 0；
   合计 **A 3,001 / G 437 = 87.3%**（总 A 首次破 3,000）。
+
+### 4.70 第 270 轮：`0x7BCF0`（EF_e08 动画线程）+ `0x42E14`（过场一步）；并修正上一轮的一处结论
+
+#### 4.70.1 修正：`syscall 132` 是 `ThreadExit`，不是 `ThreadWait`
+上一轮（§4.69.2）我把 `0x7BC0B` 尾部的 `syscall 132(12)` 写成了「`ThreadWait(12)`」。
+查 `ref/cmd_table.json`：**132 = `ThreadExit`**（136 = `ThreadStart`）。已就地修正，并在 `next` 里留痕。
+**教训**：syscall 名字不能凭语义猜，一律查表。
+
+#### 4.70.2 `0x7BCF0`：`EF_e08` 动画线程（0 参，29 条）
+
+```
+pushint8 0 / jmpcond 0x7BD36      ; 永不跳（int 0 不是 false —— 同 §4.53）
+call 0x23827                      ; ThreadNext 让出一帧
+0x3F53E(493, false, 1100, false, 1100, 2000, 1, true, 1, false)   ; MotionMoveS2
+0x3F53E(493, false, 1000, false, 1000, 2000, 1, true, 1, false)   ; 第二段（同参）
+ret
+```
+⇒ **prim 493 从 (1100,1100) 移到 (1000,1000)，每段 2000ms**。两段参数完全相同，为什么发两次未证
+（可能「立刻到位 + 补一次」）—— 写进 `next`，不解释。
+
+#### 4.70.3 `0x42E14`：过场（dissolve）执行一步（7 参，59 条）
+
+```
+arg7 == 1 → 0x37913(false×4)（输入 + motion 推进）+ g23 = true
+0x42C92(arg1..arg7, -1)                          ; 调色板设置
+DissolveWait(true)                               ; syscall 15
+local0 = 按 arg2 分档（-1→1、-2→255、-3→250、-4→251、其它 0）   ; 之后未被使用
+g23 = false
+ret
+```
+`local0` 算出来却**没被使用** —— 如实记录结构，不臆测意图（可能是脚本生成器残留）。
+
+
+### 11.50 第 270 轮：**两只抬 A + 一处修正**（主索引 A 1,814 / G 435；A 87.3%）
+
+- `0x7BCF0`（0 参，29 条）：`EF_e08` 动画线程 —— ThreadNext 后两段
+  `0x3F53E(493, false, 1100→1000, …, 2000, 1, true, 1, false)`（MotionMoveS2）。
+- `0x42E14`（7 参，59 条）：过场一步 —— `arg7 == 1` 时 `0x37913(false×4)` + `g23 = true` →
+  `0x42C92(arg1..arg7, -1)` → `DissolveWait(true)` → `local0` 分档（未使用）→ `g23 = false`。
+- **修正**：`syscall 132` 是 **`ThreadExit`**（上一轮误写 `ThreadWait`），已就地改正。
+- 主索引 **A 1,812 → 1,814 / G 437 → 435**；零调用桶 A 1,189 / G 0；
+  合计 **A 3,003 / G 435 = 87.3%**。

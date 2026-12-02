@@ -4,6 +4,23 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-02（四百零九续）：`0x7BCF0` 特效线程 + `0x42E14` 过场一步；修正 syscall 132
+
+第 270 轮。
+
+- **`0x7BCF0`**（0 参，29 条）G → A：`EF_e08` 特效动画线程 —— `pushint8 0 + jmpcond`（永不跳）→
+  `0x23827()`（ThreadNext）→ 两段 `0x3F53E(493, false, 1100→1000, …, 2000, 1, true, 1, false)`
+  （MotionMoveS2 执行器）→ `ret`。两段参数完全相同，为什么发两次未证（写进 `next`）。
+- **`0x42E14`**（7 参，59 条）G → A：过场（dissolve）执行一步 —— `arg7 == 1` 时 `0x37913(false×4)`
+  （输入 + motion 推进）+ **`g23 = true`** → `0x42C92(arg1..arg7, -1)`（调色板设置）→
+  `DissolveWait(true)`（syscall 15）→ 按 `arg2` 给 `local0` 分档（`-1→1`/`-2→255`/`-3→250`/`-4→251`，
+  **算出来未被使用**）→ `g23 = false`。
+- **修正上一轮一处结论**：`syscall 132` 是 **`ThreadExit`**（不是 `ThreadWait`）——
+  见 `ref/cmd_table.json`；`0x7BC0B` 的记录已就地改正。教训：syscall 名字一律查表，不凭语义猜。
+- 主索引 **A 1,812 → 1,814 / G 437 → 435**；零调用桶 A 1,189 / G 0；
+  合计 **A 3,003 / G 435 = 87.3%**。
+- 过程台账：`work/REVERSE-NOTES.md` **§137**。
+
 ## [未发布] — 2026-12-02（四百零八续）：两只热函数抬 A；总 A 破 3,000（全局 A 87.3%）
 
 第 269 轮。

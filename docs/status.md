@@ -218,6 +218,18 @@
 **已办（第 219 轮）**：`ref/script-callgraph.json` 已按 `ThreadStart` 口径重冻结
 （线程入口 22→**19**、`never_only` 1,186→**1,189**），证据见 `docs/script-map.md` §10。
 
+### 第 270 轮小结（`0x7BCF0` 特效线程 + `0x42E14` 过场一步；修正 syscall 132 = ThreadExit）
+
+- `0x7BCF0`（0 参，29 条）：`EF_e08` 动画线程 —— `0x23827`（ThreadNext）后两段
+  `0x3F53E(493, false, 1100, false, 1100, 2000, 1, true, 1, false)` 与 `(…1000, false, 1000, …)`
+  （MotionMoveS2）；两段同参的原因未证（写进 next）。
+- `0x42E14`（7 参，59 条）：过场一步 —— `arg7 == 1` 时 `0x37913(false×4)` + `g23 = true` →
+  `0x42C92(arg1..arg7, -1)`（调色板设置）→ `DissolveWait(true)`（syscall 15）→ `local0` 分档
+  （**算出来未被使用**）→ `g23 = false`。
+- **修正**：`syscall 132` = **`ThreadExit`**（第 269 轮误写 `ThreadWait`），已改正并在 next 留痕。
+- 主索引 **A 1,812 → 1,814 / G 437 → 435**；零调用桶 A 1,189 / G 0；
+  合计 **A 3,003 / G 435 = 87.3%**。
+
 ### 第 269 轮小结（`0x42AE0` alpha 包装 148 + `0x7BC0B` EF_e08 特效 365；**总 A 破 3,000**）
 
 - `0x42AE0`（2 参，81 条）：时长缺省 **650**，经 `g6`/`g1588`/`g1551`/`g245` 四处门控修整
