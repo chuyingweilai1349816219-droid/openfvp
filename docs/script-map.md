@@ -2215,3 +2215,51 @@ g70 = 0
 - **零调用桶**保持 A 1,189 / G 0；合计 **A 2,854 / G 584 = 83.0%**。
 - 门禁 `verify_evidence_addresses` 当场拦下我手算错的 3 个地址（`0x3DBEA/0x3DBF4/0x3DBFE` →
   `0x3DBEE/0x3DBF8/0x3DBFF`），已订正 —— 证明第 244 轮加的门禁确实在起作用。
+### 4.46 第 246 轮：图元「装载链」三条手读定死（`0x2354B` 648 调用点 / `0x234A3` 89 / `0x234E5` 49）
+
+#### 4.46.1 `0x234A3`：图形装载包装（3 参，28 条）
+
+```
+arg3 == 1 || arg3 == 2  → local0 = arg2          ; 模式 1/2：名字已含路径，不加前缀
+否则                    → local0 = 'graph/' + arg2
+PrimSetNull(arg1)                                 ; syscall 80
+GraphLoad(arg1, false)                            ; syscall 22 → 先复位
+GraphLoad(arg1, local0)                           ; syscall 22 → 真装载
+```
+地址：`0x234A6/0x234AD`（两处 `arg3` 比较）、`0x234B1 jmpcond`、`0x234BF 'graph/'`、
+`0x234D1 syscall 80`、`0x234D6..0x234D9 GraphLoad(false)`、`0x234DC..0x234E0 GraphLoad(local0)`。
+
+#### 4.46.2 `0x234E5`：图元 sprite 配置包装（3 参，47 条）
+
+```
+arg3 == -1 → 0x35BCC(arg1, -1, false, false)
+arg3 == -2 → 0x35BCC(arg1, -2, false, false)
+其它       → 0x35BCC(arg1, arg1, false, false)    ; 注意第二实参是 arg1 自己
+若 arg2 != false && 0 <= arg2 <= 32 → 0x2361E(arg1, arg2)   ; = PrimGroupIn 包装
+```
+地址：`0x234E8`(-1)、`0x23504`(-2)、`0x23520`+`0x23522`（arg1 传两次）、`0x234FA`/`0x23516`/`0x23526`
+（三次 `call 0x35BCC`）、`0x2352B..0x2353A`（范围门控）、`0x23544 call 0x2361E`。
+
+#### 4.46.3 `0x2354B`：图元装载 + 分组（4 参，26 条，**648 个调用点**）
+
+```
+0x234A3(arg1, arg2, arg4)          ; 图形装载（arg4 = 前缀模式）
+0x234E5(arg1, false, false)        ; sprite 配置
+若 arg3 != false && 0 <= arg3 <= 32 → 0x2361E(arg1, arg3)   ; 挂进组 arg3
+```
+⇒ 引擎侧一句话：**「把素材 `arg2` 装到图元 `arg1` 上，然后挂进组 `arg3`」**。
+地址：`0x2354E..0x23554 call 0x234A3`、`0x23559..0x2355D call 0x234E5`、`0x23562..0x2356C`（门控）、
+`0x2357B call 0x2361E`。
+
+**链式关系**：`0x2354B`（648 调用点）→ `0x234A3`（89）＋`0x234E5`（49）→ `0x234A3` 里
+`PrimSetNull`+`GraphLoad`×2、`0x234E5` 里 `0x35BCC`（sprite 配置，仍是 G）＋`0x2361E`（PrimGroupIn，G）。
+
+### 11.26 第 246 轮：**图元装载链 3 条抬 A**（主索引 A 1,665 → 1,668）
+
+- `0x234A3`（图形装载，89 调用点）：模式 1/2 不加前缀，否则 `graph/`；`PrimSetNull` → `GraphLoad(false)` → `GraphLoad(path)`。
+- `0x234E5`（sprite 配置，49 调用点）：`arg3 == -1/-2` 走特殊值，其它把 **arg1 自己**当第二实参喂
+  `0x35BCC`；随后 `arg2 ∈ [0,32]` 时 `0x2361E`（PrimGroupIn）。
+- `0x2354B`（**648 调用点**）：= `0x234A3(arg1,arg2,arg4)` → `0x234E5(arg1,false,false)` →
+  `arg3 ∈ [0,32]` 时 `0x2361E(arg1,arg3)`。一句话：**「把素材 arg2 装到图元 arg1 上，再挂进组 arg3」**。
+- **主索引 A 1,665 → 1,668 / G 584 → 581**；零调用桶 A 1,189 / G 0；合计 **A 2,857 / G 581 = 83.1%**。
+- 断言数 11,694 → **11,704**（两条新证据带来的），0 不一致。

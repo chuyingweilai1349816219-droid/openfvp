@@ -4,6 +4,22 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-02（三百八十五续）：图元装载链 3 条抬 A（全局 A 83.1%）
+
+第 246 轮。
+
+- **`0x234A3`**（图形装载包装，3 参，89 调用点）G → A：`arg3 == 1/2` 时名字不加前缀、否则加
+  `graph/` → `PrimSetNull(arg1)` → `GraphLoad(arg1, false)`（复位）→ `GraphLoad(arg1, local0)`。
+- **`0x234E5`**（图元 sprite 配置包装，3 参，49 调用点）G → A：`arg3 == -1/-2` 分别传 `-1`/`-2` 给
+  `0x35BCC(prim, ?, false, false)`，其它情况把 **arg1 自己**当第二实参；随后 `arg2 != false &&
+  0 <= arg2 <= 32` 时 `0x2361E(arg1, arg2)`（PrimGroupIn 包装）。
+- **`0x2354B`**（图元装载 + 分组，4 参，**648 个调用点**）G → A：
+  `0x234A3(arg1,arg2,arg4)` → `0x234E5(arg1,false,false)` → `arg3 ∈ [0,32]` 时
+  `0x2361E(arg1,arg3)`。⇒ 一句话「把素材 `arg2` 装到图元 `arg1` 上，再挂进组 `arg3`」。
+- **主索引 A 1,665 → 1,668 / G 584 → 581**；零调用桶 A 1,189 / G 0；合计 **A 2,857 / G 581 = 83.1%**。
+- 证据断言 11,694 → **11,704**，`verify_evidence_addresses` 仍 0 不一致。
+- 过程台账：`work/REVERSE-NOTES.md` **§113**。
+
 ## [未发布] — 2026-12-02（三百八十四续）：`0x3F6A0`（1035 调用点）+ `0x3DB1F` 手读抬 A（全局 A 83.0%）
 
 第 245 轮。

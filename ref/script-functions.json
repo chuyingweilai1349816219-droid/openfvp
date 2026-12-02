@@ -40493,10 +40493,10 @@
     "graph/"
    ],
    "sig": "GraphLoad|PrimSetNull",
-   "purpose": "图形装载包装：`GraphLoad` + `PrimSetNull`，资源前缀 `graph/`",
-   "purpose_evidence": "0x234A3 28 条指令；syscall GraphLoad、PrimSetNull；字符串 graph/；89 个调用点",
-   "purpose_next": null,
-   "purpose_confidence": "G"
+   "purpose": "**图形装载包装（3 参）**：按 `arg3`（模式）决定资源名前缀 —— `arg3 == 1 或 2` 时**不加前缀**（`local0 = arg2`），否则 `local0 = 'graph/' + arg2` → `PrimSetNull(arg1)` → `GraphLoad(arg1, false)`（先复位）→ `GraphLoad(arg1, local0)`（真装载）。",
+   "purpose_evidence": "initstack[3,1]（args 槽 252..254 = arg1..arg3）；函数体 0x234A3..0x234E3（28 条）。0x234A6/0x234AD：`arg3 == 1` 与 `arg3 == 2` 取 `logor` → 0x234B1 `jmpcond`；为真时 0x234B6..0x234B8 `local0 = arg2`；否则 0x234BF `pushstring 'graph/'` + 0x234C8 `copystack 0` + 0x234CA..0x234CF `local0 = local0 + arg2`；0x234D1 `PrimSetNull(arg1)`（syscall 80）；0x234D6..0x234D9 `GraphLoad(arg1, false)`（syscall 22）；0x234DC..0x234E0 `GraphLoad(arg1, local0)`（syscall 22）；`ret`。",
+   "purpose_next": "`arg3`（模式码）为什么 1/2 表示\"名字已含路径\"未深究；`GraphLoad` 两次调用里第一次传 false 的作用（复位上一次装载）未在引擎侧确认",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x234E5",
@@ -40516,10 +40516,10 @@
    "immediates_n": 4,
    "strings": [],
    "sig": "(none)",
-   "purpose": "按 arg3 ∈ {-1,-2} 选分支后调 0x35BCC；并对 arg2 做 0..32 范围检查后调 0x2361E（PrimGroupIn）",
-   "purpose_evidence": "0x234E5 47 条：`s254 1 neg eq` / `s254 2 neg eq` 两分支 → c0x35BCC；`s253 0 le` + `s253 32 ge` 范围检查 → c0x2361E",
-   "purpose_next": "arg3 的 -1/-2 语义与 0x35BCC 的职责未定，下一步读 0x35BCC",
-   "purpose_confidence": "G"
+   "purpose": "**图元 sprite 配置包装（3 参）**：按 `arg3` 分三支调 `0x35BCC`（浮点转整数 + 图元 sprite 配置）—— `arg3 == -1` → `0x35BCC(arg1, -1, false, false)`；`arg3 == -2` → `0x35BCC(arg1, -2, false, false)`；其它 → `0x35BCC(arg1, arg1, false, false)`（**注意第二实参传的是 arg1 自己**）→ 随后若 `arg2 != false && 0 <= arg2 <= 32` 则 `0x2361E(arg1, arg2)`（图元组加入包装 = `PrimGroupIn`）。",
+   "purpose_evidence": "initstack[3,0]（args 槽 252..254 = arg1..arg3）；函数体 0x234E5..0x23549（47 条）。0x234E8 `arg3 == -1`（`pushint8 1`+`neg`）→ 0x234F3..0x234F9 压 `arg1, -1, false, false` → 0x234FA `call 0x35BCC`；0x23504 `arg3 == -2`（`pushint8 2`+`neg`）→ 0x2350F..0x23515 压 `arg1, -2, false, false` → 0x23516 `call 0x35BCC`；否则 0x23520..0x23525 压 `arg1, arg1, false, false` → 0x23526 `call 0x35BCC`（`pushstack 252` 出现两次 = 0x23520/0x23522）；随后 0x2352B..0x2353A 判 `arg2 != false && arg2 >= 0 && arg2 <= 32`，为真时 0x23540..0x23544 压 `arg1, arg2` → 0x23544 `call 0x2361E`（PrimGroupIn 包装）；`ret`。",
+   "purpose_next": "`0x35BCC` 的 4 个形参名未定（本函数只给了三种传法：-1 / -2 / arg1 自己）；`arg2` 的 0..32 范围为什么是\"组号\"上限未与引擎侧 PrimGroupIn 的索引表核对",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x2354B",
@@ -40540,10 +40540,10 @@
    "immediates_n": 2,
    "strings": [],
    "sig": "(none)",
-   "purpose": "图元装载+分组：`0x234A3(arg1,arg2,arg4)` → `0x234E5(arg1,0,0)` → 校验 arg2 ∈ [0,32] → `PrimGroupIn(arg1,arg2)`",
-   "purpose_evidence": "0x2354B 26 条：`s251 s252 s254 c0x234A3`；`s251 F F c0x234E5`；`s253 F neq`、`s253 0 le`、`s253 32 ge` 校验 → `s251 s253 c0x2361E`",
-   "purpose_next": "arg2 的 0..32 是组号还是槽位未定",
-   "purpose_confidence": "G"
+   "purpose": "**图元装载 + 分组（4 参，648 个调用点）**：`0x234B3(arg1, arg2, arg4)`（图形装载：`arg4` 决定要不要 `graph/` 前缀）→ `0x234E5(arg1, false, false)`（图元 sprite 配置）→ 若 `arg3 != false && 0 <= arg3 <= 32` 则 `0x2361E(arg1, arg3)`（`PrimGroupIn`，把图元挂到组 `arg3`）。⇒ 引擎侧一句话：**「把素材 `arg2` 装到图元 `arg1` 上，然后挂进组 `arg3`」**。",
+   "purpose_evidence": "initstack[4,0]（args 槽 251..254 = arg1..arg4）；函数体 0x2354B..0x23580（26 条）。0x2354E..0x23552 压 `arg1, arg2, arg4` → 0x23554 `call 0x234A3`（= §4.46.1 的图形装载）；0x23559..0x2355D 压 `arg1, false, false` → 0x2355D `call 0x234E5`（= §4.46.2 的 sprite 配置）；0x23562..0x2356C 判 `arg3 != false && arg3 >= 0 && arg3 <= 32`，为真时 0x23577..0x2357B 压 `arg1, arg3` → 0x2357B `call 0x2361E`（`PrimGroupIn` 包装）；`ret`。",
+   "purpose_next": "`arg4` 的取值集合（调用点常见 5 / false / 0）未统计；`0x2361E`（PrimGroupIn 包装）本身仍是 G，它的形参表未读",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x235C9",
