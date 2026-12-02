@@ -562,3 +562,12 @@ MISSING              0
 - 新增 `--click-mask-alt N`（交替掩码，默认关）——外壳输入模型的补充。
 - `?` 下一步：读 `0x5BD91` 跳回的 `0x5AC13` 与出字路径，判断"推进"缺的具体条件。
 
+
+### 第 352 轮：推进/跳过判的是 `InputGetState` 位 1（`slot0` 来自 `0x5AB20`）
+
+- `0x5AAEC` 里 `copystack 0` 只有一处：`0x5AB20` = `InputGetState()` ⇒ `0x5BD50` 的 `test 位 1` 判的是 **state**。
+- 实测（800k 步）：`--key-mask` 0/1/4/8/16（无位 1）→ **0 行**；2/3/6（有位 1）→ **2 行** ⇒ state 位 1 必需。
+- `0x5BD4C` 每次执行都置 `g80 = true`（294 次）⇒ state 位 1 恒真时脚本认为"确认一直按着"。
+- 新增外壳模型 `--key-follow-click`（状态跟随点击，产生边沿），但标题阶段反而 0 行 —— `?` 下一轮定位。
+- 门禁 `verify_title_start.py` 扩到 **9 项**（含 key-mask 0/2 两条）。
+

@@ -2460,3 +2460,38 @@ $env:FVP_DBG_PRIMHIT='1'
 `?` 下一步：读 `0x5BD4C..0x5BD91` 之后跳回的 `0x5AC13`，以及正文**出字**那条路径
 （本轮 2 行文本来自哪两个 `TextPrint`/窗口更新），判断"推进"到底缺哪个条件 —— 是位 1 的边沿、
 `g80`（skip 标志）的消费端，还是 `MotionAlphaTest(97)` 那条未完成的淡入。
+
+### 19 第 352 轮：`slot0 = InputGetState`（`0x5AB20`）—— 推进/跳过判的是 **state 位 1**
+
+上一轮看到 `0x5BD50` 用 `test(位 1, slot0)`，但没确认 `slot0` 是什么。本轮按 `copystack 0` 扫 `0x5AAEC`
+的全部写入点，**只有一个**：
+
+```
+0x5AB20  popglobal 180      ; g180 = InputGetState()
+0x5AB21? syscall 34 ...     ; 实际序列：syscall 34; pushtemp; copystack 0
+```
+
+⇒ `slot0 = InputGetState()`，所以 `0x5BD50` 判的是 **`InputGetState` 的位 1**（不是 `InputGetDown`）。
+
+**实测（`--typed-bool`，`FVP_CURSOR=1600,530`，`--click 2000 --click-hold 800 --click-mask 0x0D --cursor-jitter`，800k 步）**
+
+| `--key-mask`（= `InputGetState`） | 含位 1？ | 正文行数 |
+|---|---|---:|
+| 0 | 否 | **0** |
+| 1 | 否 | **0** |
+| 4 | 否 | **0** |
+| 8 / 16 | 否 | **0** |
+| **2** | **是** | **2** |
+| **3** | **是** | **2** |
+| **6** | **是** | **2** |
+
+⇒ **state 的位 1 同时是"能开始"和"能推进"的前提**。而 `0x5BD4C` 在 294 次执行里每次都置 `g80 = true`
+（`0x5BD8D`）——说明在 state 位 1 恒成立时，脚本一直认为"玩家按着确认"，这既让它能推进、
+也可能就是正文只出 2 行的原因（等边沿的地方永远等不到）。
+
+**本轮新增外壳模型**：`--key-follow-click`（`FvpVM.key_follow_click`，默认 0）—— 让 `InputGetState`
+跟随合成点击（按下窗口内 = 当前掩码、窗口外 = 0），这样"按住→松开"有边沿。实测在标题阶段它**反而让
+标题打不开**（0 行），说明标题的某些门控需要 state 位 1 在特定时刻为真 —— 这条留给下一轮定位。
+
+**门禁**：`tests/verify_title_start.py` 扩到 **9 项**，新增：`--key-mask 0` 必须 0 行、`--key-mask 2`
+必须出正文 —— 把"state 位 1 必需"钉住。

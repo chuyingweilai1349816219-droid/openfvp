@@ -1873,7 +1873,13 @@ void fvp_syscall(FvpVM *vm, FvpThread *t, uint16_t cid)
         t->temp = fvp_make_int(vm->cy);
         return;
     case 34: /* InputGetState */
-        t->temp = fvp_make_int(vm->key_mask);
+        if (vm->key_follow_click) {
+            /* 外壳模型：状态跟随合成点击（按下窗口内 = 当前掩码、窗口外 = 0），
+             * 这样"按住→松开"的边沿才有；恒定 key_mask 没有边沿。 */
+            t->temp = fvp_make_int(fvp_vm_synth_click_mask(vm, 0));
+        } else {
+            t->temp = fvp_make_int(vm->key_mask);
+        }
         return;
     case 32: /* InputGetEvent */
         t->temp = fvp_make_int(0);

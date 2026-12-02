@@ -4,6 +4,22 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-03（四百八十七续）：推进/跳过判 `InputGetState` 位 1 + `--key-follow-click`
+
+第 352 轮（实现阶段第 15 轮）：
+
+- **定位 `slot0`**：`0x5AAEC` 里 `copystack 0` 只有一处 `0x5AB20` = `InputGetState()` ⇒ 上一轮看到的
+  `0x5BD50 test(位 1, slot0)` 判的是 **state 的位 1**（不是 `InputGetDown`）。
+- **实测**（`--typed-bool`，800k 步，`--click-mask 0x0D`）：`--key-mask` = 0/1/4/8/16（无位 1）→ **0 行**；
+  = 2/3/6（有位 1）→ **2 行** ⇒ **state 位 1 是"能开始 + 能推进"的前提**。
+- `0x5BD4C` 每次执行都置 `g80 = true`（294 次）⇒ state 位 1 恒真时脚本认为"确认一直按着"，
+  这也解释了为什么正文只有 2 行（等边沿的判定永远等不到）。
+- **新增外壳模型**：`--key-follow-click`（`FvpVM.key_follow_click`，默认 0）—— `InputGetState` 跟随合成点击
+  （按下窗口内 = 掩码、窗口外 = 0），产生"按住→松开"边沿。实测标题阶段反而 0 行，说明标题的某些门控
+  需要 state 位 1 在特定时刻为真；`?` 下一轮定位。
+- **门禁**：`tests/verify_title_start.py` 扩到 **9 项**（新增 `--key-mask 0` 必须 0 行、`--key-mask 2` 必须出正文）。
+- **回归**：`tests/compare.py` 仍 **PASS**（默认路径未动）；`test_clickmenu` 26 项全过。
+
 ## [未发布] — 2026-12-03（四百八十六续）：交棒后卡在每帧分派器 + `--click-mask-alt`
 
 第 351 轮（实现阶段第 14 轮）：

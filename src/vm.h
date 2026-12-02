@@ -331,6 +331,11 @@ typedef struct FvpVM {
      * 配第二个掩码：第 2k 次点击用 click_mask、第 2k+1 次用 click_mask_alt，
      * 模拟"玩家换了个键"。属**外壳输入模型**，默认关闭（-1）。 */
     int click_mask_alt;
+    /* 让 InputGetState(34) 跟随合成点击（1 = 开）：真实玩家按键是"按下→抬起"，
+     * 状态会变；恒定 key_mask 没有边沿，脚本里等边沿的判定永远不会触发。
+     * 打开后 34 返回与 31 相同的合成掩码（按下窗口内非 0、窗口外 0），
+     * 于是"按住/松开"就都有了。属**外壳输入模型**，默认 0。 */
+    int key_follow_click;
     int menu_every;
     /* ThreadNext(133) 的调用次数。一次 ThreadNext = 所有线程让出一次 = 原版的一帧；
      * 没有逐帧循环的外壳（headless）用它推算动画时钟该走多少毫秒。 */

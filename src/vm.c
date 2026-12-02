@@ -1274,6 +1274,7 @@ void fvp_vm_init(FvpVM *vm, FvpHcb *hcb, int quiet)
     vm->menu_mask = 0x200;
     vm->click_hold = 1;
     vm->click_mask_alt = -1;
+    vm->key_follow_click = 0;
     vm->menu_every = 0;
     vm->typed_bool = 0;
     fvp_arena_init(&vm->arena);

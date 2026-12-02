@@ -49,7 +49,7 @@ def find_hcb():
     return None
 
 
-def run(hcb, mask, tag):
+def run(hcb, mask, tag, key_mask='3', extra=()):
     text = os.path.join(OUT, 'title-start-%s.txt' % tag)
     glob = os.path.join(OUT, 'title-start-%s-globals.txt' % tag)
     for p in (text, glob):
@@ -59,8 +59,8 @@ def run(hcb, mask, tag):
     env['FVP_CURSOR'] = '1600,530'
     cmd = [HEADLESS, hcb, '--steps', '900000', '--typed-bool',
            '--click', '2000', '--click-hold', '1500',
-           '--click-mask', mask, '--key-mask', '3', '--cursor-jitter',
-           '--text-out', text, '--dump-globals', glob, '--quiet']
+           '--click-mask', mask, '--key-mask', key_mask, '--cursor-jitter',
+           '--text-out', text, '--dump-globals', glob, '--quiet'] + list(extra)
     p = subprocess.run(cmd, capture_output=True, text=True, env=env,
                        encoding='utf-8', errors='replace', timeout=600)
     lines = 0
@@ -107,6 +107,16 @@ def main():
     # 掩码值本身：0x0D 含位 2、0x0B 不含
     check((0x0D & 0x04) != 0 and (0x0B & 0x04) == 0,
           '掩码常量应满足 0x0D 含位 2 / 0x0B 不含')
+
+    # 第 352 轮：正文线程的分派器把 `InputGetState` 存进 slot0（`0x5AB20`），
+    # 推进/跳过块 `0x5BD50` 判 `test 位 1, slot0` —— 所以 state 的位 1 必须存在。
+    # 实测：key-mask 含位 1（3 或 2）才有 2 行；不含（0/1/4/8）都是 0 行。
+    rc, lines_k0, _gl, _log = run(hcb, '0x0D', 'k0', key_mask='0')
+    check(lines_k0 == 0,
+          'key-mask 0（state 无位 1）应出 0 行（实际 %d 行）' % lines_k0)
+    rc, lines_k2, _gl, _log = run(hcb, '0x0D', 'k2', key_mask='2')
+    check(lines_k2 >= 2,
+          'key-mask 2（state 位 1）应出正文（实际 %d 行）' % lines_k2)
 
     print('verify_title_start: %d passed, %d failed' % (passes, len(fails)))
     for f in fails:
