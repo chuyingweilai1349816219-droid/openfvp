@@ -219,6 +219,12 @@ typedef struct Options {
     int click_masks[8];
     int click_mask_n;
     int click_mask_idx;
+    /* --menu-at-ms MS / --menu-every N：先把剧情跑一段时间（积累回想历史），
+     * 之后每 N 次合成点击里有一次带上**菜单键位 9（0x200）**。
+     * 动机：脚本侧 BACKLOG 只显示**已读**台词，开局就点菜单只会得到空列表。 */
+    int menu_at_ms;
+    int menu_every;
+    int click_index;
     /* --key-mask N：把 InputGetState(34) 的位掩码固定成 N（诊断用）。
      * 原版引擎把输入子系统采到的键位掩码交给脚本；脚本用它判断"右键/菜单键
      * 有没有按下"（系统菜单打开点在 0x5B596：`InputGetState` 与 `InputGetDown`
@@ -779,6 +785,9 @@ static void defaults(Options *o)
     o->click_mask = 0;
     o->click_mask_n = 0;
     o->click_mask_idx = 0;
+    o->menu_at_ms = 0;
+    o->menu_every = 4;
+    o->click_index = 0;
     o->key_mask = 0;
     o->skip_to_story = 0;
     o->click_xy_set = 0;
@@ -1084,6 +1093,12 @@ static int parse_args(int argc, wchar_t **argv, Options *o)
             int ms = _wtoi(argv[++i]);
 
             o->auto_click_ms = ms < 50 ? 50 : (ms > 60000 ? 60000 : ms);
+        } else if (wcscmp(a, L"--menu-at-ms") == 0 && i + 1 < argc) {
+            o->menu_at_ms = _wtoi(argv[++i]);
+        } else if (wcscmp(a, L"--menu-every") == 0 && i + 1 < argc) {
+            int n = _wtoi(argv[++i]);
+
+            o->menu_every = n < 1 ? 1 : n;
         } else if (wcscmp(a, L"--click-mask") == 0 && i + 1 < argc) {
             wchar_t *end = NULL;
 
@@ -5464,6 +5479,12 @@ int WINAPI WinMain(HINSTANCE inst, HINSTANCE prev, LPSTR cmdline, int show)
                                           opts.click_mask_n;
                 } else if (opts.click_mask > 0) {
                     vm.click_mask = opts.click_mask;
+                }
+                /* 菜单键位注入：阈值后每 menu_every 次点击带一次 bit 9（0x200）。 */
+                opts.click_index += 1;
+                if (opts.menu_at_ms > 0 && now * 1000.0 >= (double)opts.menu_at_ms &&
+                    opts.click_index % opts.menu_every == 0) {
+                    vm.click_mask = (vm.click_mask > 0 ? vm.click_mask : 1) | 0x200;
                 }
                 vm.frame_click_mask = vm.click_mask > 0 ? vm.click_mask : 1;
             }
