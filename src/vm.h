@@ -344,6 +344,16 @@ typedef struct FvpVM {
      * "无输入窗口"。真实玩家读字时既不按键也不移动；我们的合成输入一直按着
      * 会驱动 g80（推进/跳过）恒真、文本帧几乎采不到。开这个窗口后脚本会停在
      * 当前文本上，--screenshot-text-dir 才有连续可读帧。默认 0 = 关。 */
+    /* 脚本化输入（外壳模型，按 VM 步号触发）：`script_until` 之前一律返回
+     * `script_mask`。用途：让"先跑剧情、再按菜单键"这类时序**完全可复现**
+     * —— 靠周期轮换掩码时，同一参数两次跑会走不同分支（375/376 轮踩过）。 */
+    int script_mask;
+    uint64_t script_until;
+    /* 按"点击周期"覆盖掩码：第 k 个周期的掩码 = script_period_mask[k]，-1 表示
+     * 该周期不覆盖（继续用 click_masks 轮换）。这样脚本化输入**复用**已有的
+     * click_hold/释放边沿逻辑（直接铺窗口会丢掉 InputGetUp 的边沿）。 */
+    int script_period_mask[4096];
+    int script_period_n;
     int pause_every;
     int pause_len;
     int click_masks[16];

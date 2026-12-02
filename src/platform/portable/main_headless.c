@@ -51,6 +51,8 @@ static void usage(FILE *f, const char *argv0)
     fprintf(f, "  --click N         synthetic click every N steps\n");
     fprintf(f, "  --seed-global N=V  set script global N to V before running "
                "(debug aid, repeatable)\n");
+    fprintf(f, "  --input-script FILE  step-triggered input masks "
+               "(lines: step=N mask=0xM [key=0xK] [hold=K])\n");
     fprintf(f, "  --frame-hash-log FILE  per rendered frame, write a "
                "canvas FNV-1a fingerprint (render determinism)\n");
     fprintf(f, "  --dump-prims FILE  per rendered frame, dump every prim "
@@ -275,6 +277,14 @@ int main(int argc, char **argv)
     FILE *tp_f = NULL;                  /* --dump-text-prims 打开的文件 */
     FILE *pr_f = NULL;                  /* --dump-prims 打开的文件 */
     FILE *fh_f = NULL;                  /* --frame-hash-log 打开的文件 */
+    /* --input-script FILE：按 VM 步号下发掩码，格式每行 `step=N mask=0xM [hold=K]`
+     * （hold 默认 400 步）。用于让"先跑剧情、再按菜单键"完全可复现。 */
+    const char *input_script = NULL;
+    struct { uint64_t step; int mask; int hold; int key; } in_entries[64];
+    int cli_masks[16];
+    int cli_mask_n = 0;
+    int in_n = 0;
+    int in_idx = 0;
     int shot_text_max = 12;
     int shot_text_n = 0;
     const char *font_paths[8]; /* --font FILE（可重复）：GFXF 位图字体图集 */
@@ -353,6 +363,8 @@ int main(int argc, char **argv)
                 fprintf(stderr, "fvp-headless: bad --seed-global %s\n",
                         argv[i]);
             }
+        } else if (strcmp(a, "--input-script") == 0 && i + 1 < argc) {
+            input_script = argv[++i];
         } else if (strcmp(a, "--frame-hash-log") == 0 && i + 1 < argc) {
             frame_hash_log = argv[++i];
         } else if (strcmp(a, "--dump-prims") == 0 && i + 1 < argc) {
@@ -618,6 +630,14 @@ int main(int argc, char **argv)
         int k;
 
         for (k = 0; k < click_mask_n; ++k) {
+            cli_masks[k] = click_masks[k];
+        }
+        cli_mask_n = click_mask_n;
+    }
+    {
+        int k;
+
+        for (k = 0; k < click_mask_n; ++k) {
             vm.click_masks[k] = click_masks[k];
         }
     }
@@ -675,6 +695,45 @@ int main(int argc, char **argv)
 
         uint64_t last_render_bucket = (uint64_t)-1;
 
+        if (input_script != NULL) {
+            FILE *cf = fopen(input_script, "rb");
+
+            if (cf != NULL) {
+                char line[256];
+
+                while (fgets(line, (int)sizeof line, cf) != NULL && in_n < 64) {
+                    unsigned long long st = 0;
+                    unsigned mk = 0;
+                    unsigned hd = 400;
+
+                    unsigned kk = 0;
+                    int have_key = 0;
+
+                    if (strstr(line, "key=") != NULL) {
+                        have_key = 1;
+                    }
+                    if (sscanf(line, "step=%llu mask=0x%x hold=%u key=0x%x",
+                               &st, &mk, &hd, &kk) >= 2 ||
+                        sscanf(line, "step=%llu mask=%u hold=%u key=%u",
+                               &st, &mk, &hd, &kk) >= 2 ||
+                        sscanf(line, "step=%llu mask=0x%x key=0x%x",
+                               &st, &mk, &kk) >= 2 ||
+                        sscanf(line, "step=%llu mask=%u key=%u",
+                               &st, &mk, &kk) >= 2) {
+                        in_entries[in_n].step = (uint64_t)st;
+                        in_entries[in_n].mask = (int)mk;
+                        in_entries[in_n].hold = (int)(hd > 0 ? hd : 400);
+                        in_entries[in_n].key = have_key ? (int)kk : -1;
+                        in_n += 1;
+                    }
+                }
+                fclose(cf);
+                fprintf(stderr, "fvp-headless: input script %s, %d entr%s\n",
+                        input_script, in_n, in_n == 1 ? "y" : "ies");
+            } else {
+                fprintf(stderr, "fvp-headless: cannot read %s\n", input_script);
+            }
+        }
         if (dump_text_prims != NULL) {
             tp_f = fopen(dump_text_prims, "wb");
         }
@@ -689,6 +748,39 @@ int main(int argc, char **argv)
             target += 2000u;
             if (target > steps) {
                 target = steps;
+            }
+            /* 脚本化输入（按周期覆盖）：若某个条目的 step 落在**当前周期**内，
+             * 就用它的掩码替换轮换表；否则恢复 CLI 的轮换表。
+             * 这样按下/释放边沿仍由 click_period/click_hold 统一给出，语义一致。 */
+            if (in_n > 0 && vm.click_period > 0) {
+                uint64_t period = (uint64_t)vm.click_period;
+                uint64_t k0 = vm.steps / period;
+                int hit = -1;
+                int e;
+
+                for (e = 0; e < in_n; ++e) {
+                    if (in_entries[e].step / period == k0) {
+                        hit = e;
+                        break;
+                    }
+                }
+                if (hit >= 0) {
+                    vm.click_mask = in_entries[hit].mask;
+                    vm.click_mask_n = 0;
+                    /* 条目可同时给出 InputGetState 的掩码（脚本菜单键是
+                     * **state 位 9**，只发 Down 打不开菜单）。 */
+                    if (in_entries[hit].key >= 0) {
+                        vm.key_mask = in_entries[hit].key;
+                    }
+                } else {
+                    int k;
+
+                    vm.click_mask = 0;
+                    vm.click_mask_n = cli_mask_n;
+                    for (k = 0; k < cli_mask_n; ++k) {
+                        vm.click_masks[k] = cli_masks[k];
+                    }
+                }
             }
             (void)fvp_vm_run(&vm, target);
             if (cursor_jitter) {

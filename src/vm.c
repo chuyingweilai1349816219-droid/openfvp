@@ -1279,6 +1279,9 @@ void fvp_vm_init(FvpVM *vm, FvpHcb *hcb, int quiet)
     vm->key_follow_click = 0;
     vm->click_mask_n = 0;
     vm->pause_every = 0;
+    vm->script_mask = -1;
+    vm->script_until = 0;
+    vm->script_period_n = 0;
     vm->pause_len = 0;
     vm->menu_every = 0;
     vm->typed_bool = 0;
@@ -2568,6 +2571,12 @@ int fvp_vm_wheel_take(FvpVM *vm)
  * 这样「菜单键位模型」只有一处实现，单测（tests/test_clickmenu.c）可以直接覆盖。 */
 int fvp_vm_synth_click_mask(FvpVM *vm, int release)
 {
+    /* 脚本化输入优先：命中窗口内直接给出指定掩码（0 = 明确"没有输入"）。 */
+    if (vm->script_until > vm->steps) {
+        return vm->script_mask > 0 ? vm->script_mask : 0;
+    }
+    /* 周期覆盖：只在"周期的按下窗口"内生效，释放窗口仍由下面的通用逻辑给出。 */
+
     /* 阅读停顿窗口内一律回答"没有输入"。 */
     if (vm->pause_every > 0 && vm->pause_len > 0 &&
         (int)(vm->steps % (uint64_t)vm->pause_every) < vm->pause_len) {
