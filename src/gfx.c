@@ -2029,6 +2029,12 @@ static void render_sprite(Gfx *g, GfxPrim *p, const GfxXf *xf)
         if (getenv("FVP_SPR_NOHDR_Y") != NULL) {
             gy = xf->ty + (double)p->y;
         }
+        /* 诊断 FVP_SPR_NOHDR_BOTH=1：图头 x/y 都不参与落点（假设：图头是裁剪矩形、
+         * 不是屏幕位置；blit 里 +0x510/+0x512 只用于 clip）。 */
+        if (getenv("FVP_SPR_NOHDR_BOTH") != NULL) {
+            gx = xf->tx + (double)p->x;
+            gy = xf->ty + (double)p->y;
+        }
 
         rw = py_round((double)cw * scx);
         rh = py_round((double)ch * scy);
@@ -2042,7 +2048,15 @@ static void render_sprite(Gfx *g, GfxPrim *p, const GfxXf *xf)
                     scy, rw, rh, gx, gy, g->sprite_anchor,
                     (int)p->alpha, (int)p->z);
         }
-        if (g->sprite_anchor == 3) {
+        if (g->sprite_anchor == 4) {
+            /* 候选 4（第 390 轮）：**图头 x/y 不参与落点**。
+             * 依据：blit 里记录 `+0x510/+0x512` 只用于裁剪比较（0x42af55 之后那段是 clip），
+             * 真正的目标坐标由实参 (x,y)（= 父链累加 + prim）加上去（0x42b22e/0x42b257）；
+             * 而装载器 `0x428BD0` 经 `0x4289F0` 只把 w/h 写进记录、x/y 归零。
+             * ⇒ dest = 父链 + prim，1:1，**不加图头**。 */
+            x = (int)floor(xf->tx + (double)p->x);
+            y = (int)floor(xf->ty + (double)p->y);
+        } else if (g->sprite_anchor == 3) {
             /* 候选 3（第 385 轮，两帧稳定立绘都成立）：脚贴画布底、水平按图头居中。
              *   x = 图头x + prim.x − rw/2
              *   y = 画布高 − rh            （图底落在画布底，天然藏掉图片自身的截断边）
@@ -3877,7 +3891,7 @@ int gfx_exe_leaf(const Gfx *g)
 void gfx_set_sprite_anchor(Gfx *g, int mode)
 {
     if (g != NULL) {
-        g->sprite_anchor = (mode < 0 || mode > 3) ? 0 : mode;
+        g->sprite_anchor = (mode < 0 || mode > 4) ? 0 : mode;
     }
 }
 

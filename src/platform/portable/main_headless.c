@@ -66,7 +66,7 @@ static void usage(FILE *f, const char *argv0)
                "actually drew text\n");
     fprintf(f, "  --screenshot-text-max N  cap those BMPs (default 12)\n");
     fprintf(f, "  --sprite-anchor M  standing sprite placement: centre "
-               "(legacy) | exe (1:1) | head (header is centre) | bottom (feet at canvas bottom)\n");
+               "(legacy) | exe (1:1) | head (header=centre) | bottom (feet at canvas bottom) | chain (header ignored)\n");
     fprintf(f, "  --font FILE       load a GFXF bitmap font atlas "
                "(bin/gfx-font-NN.bin; repeatable)\n");
     fprintf(f, "  --render-every N  render one frame every N steps "
@@ -391,6 +391,8 @@ int main(int argc, char **argv)
                 sprite_anchor = 2;
             } else if (strcmp(m, "bottom") == 0) {
                 sprite_anchor = 3;
+            } else if (strcmp(m, "chain") == 0) {
+                sprite_anchor = 4;
             } else {
                 sprite_anchor = 0;
             }
