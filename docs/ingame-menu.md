@@ -2628,3 +2628,33 @@ headless: frames=47 texts_total=4 text_prims_total=4
 `?` 下一轮：`texts_total=4` 仍然偏少（脚本大部分时间在快速跳过），接下来让输入模型在
 "推进 / 停住阅读"之间交替（例如每 N 次点击插入无输入窗口），以便用 `--screenshot-on-text` 采集
 连续可读帧，为逐帧像素对比打基础。
+
+### 24 第 357 轮：阅读停顿 + 连续文本帧（`texts_total` 4 → 51）
+
+**问题**：合成输入一直"按着"，脚本始终在快速跳过（`g80` 恒真），能采到的文本帧极少（上一轮 `texts_total=4`）。
+
+**改动（外壳输入模型）**：
+
+| 选项 | 语义 |
+|---|---|
+| `--pause-every N` / `--pause-len L` | 每 N 步里前 L 步是**无输入窗口**（`InputGetDown`/`InputGetState` 都答 0）—— 模拟"玩家停下来读字" |
+| `--screenshot-text-dir DIR` / `--screenshot-text-max N` | 每次渲染到"有文本的帧"就存一张 BMP（默认最多 12 张） |
+
+`FvpVM.pause_every/pause_len` 在 `fvp_vm_synth_click_mask()` 与 `InputGetState(34)` 两处生效，
+默认 0（关闭，冻结基线不受影响）。
+
+**实测**（1.4M 步，`--pause-every 10000 --pause-len 6000 --render-every 5000`，5 个字号图集全载）：
+
+```
+frames=282 texts_total=51 text_prims_total=51          # 上一轮是 texts_total=4
+```
+
+12 张文本帧全部可读，例如：
+`いつもの夢を見た後は、決まってどこか感傷的な気持ちにさせられ…`
+（序章旁白，天空背景 + SKIP + 快捷栏）
+
+**顺带确定的一件事实**：只加载 `gfx-font-34.bin` 时，同一段文本会变回**豆腐块**；把
+30/32/34/56/61 五个字号**全部**加载后才正常 —— 说明脚本会按 `TextFont(113)` 选**不同字号槽**，
+外壳少给一个字号就落到内置 8×16 兜底字体上（豆腐）。这条对"用画面验收"很关键。
+
+**门禁**：`tests/verify_title_start.py` 扩到 **13 项**，新增「开阅读停顿后 `texts_total ≥ 10`」。

@@ -614,3 +614,15 @@ MISSING              0
 - 门禁 `verify_title_start.py` 扩到 **12 项**（新增"确实有帧画出文本"与"字体被接受"；缺图集自动 SKIP）。
 - `?` 下一步：`texts_total=4` 偏少 ⇒ 输入模型加"阅读停顿"，采集连续可读帧，为逐帧像素对比做准备。
 
+
+### 第 357 轮：阅读停顿 + 连续文本帧（texts_total 4 → 51）
+
+- 外壳输入模型新增 `--pause-every N` / `--pause-len L`（每 N 步前 L 步无输入），
+  `FvpVM.pause_every/pause_len` 在合成掩码与 `InputGetState(34)` 两处生效；默认 0 不影响基线。
+- 新增 `--screenshot-text-dir DIR` / `--screenshot-text-max N`：每个"画了文本"的帧存一张 BMP。
+- 实测（1.4M 步）：`frames=282 texts_total=51`（此前 4）；12 张连续可读帧，
+  例：`いつもの夢を見た後は、決まってどこか感傷的な気持ちにさせられ…`。
+- **字号槽事实**：只载 34 号时同一段文本会变豆腐；30/32/34/56/61 全载才正常 ⇒ 脚本按
+  `TextFont(113)` 选不同字号槽，少给一个就落到内置字体。
+- 门禁 `verify_title_start.py` 扩到 **13 项**（新增 texts_total ≥ 10）。
+

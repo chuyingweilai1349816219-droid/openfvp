@@ -1276,6 +1276,8 @@ void fvp_vm_init(FvpVM *vm, FvpHcb *hcb, int quiet)
     vm->click_mask_alt = -1;
     vm->key_follow_click = 0;
     vm->click_mask_n = 0;
+    vm->pause_every = 0;
+    vm->pause_len = 0;
     vm->menu_every = 0;
     vm->typed_bool = 0;
     fvp_arena_init(&vm->arena);
@@ -2564,6 +2566,12 @@ int fvp_vm_wheel_take(FvpVM *vm)
  * 这样「菜单键位模型」只有一处实现，单测（tests/test_clickmenu.c）可以直接覆盖。 */
 int fvp_vm_synth_click_mask(FvpVM *vm, int release)
 {
+    /* 阅读停顿窗口内一律回答"没有输入"。 */
+    if (vm->pause_every > 0 && vm->pause_len > 0 &&
+        (int)(vm->steps % (uint64_t)vm->pause_every) < vm->pause_len) {
+        return 0;
+    }
+
     unsigned long long idx;
     int mask;
 

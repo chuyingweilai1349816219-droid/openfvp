@@ -51,6 +51,12 @@ static void usage(FILE *f, const char *argv0)
     fprintf(f, "  --click N         synthetic click every N steps\n");
     fprintf(f, "  --seed-global N=V  set script global N to V before running "
                "(debug aid, repeatable)\n");
+    fprintf(f, "  --pause-every N   start a no-input window every N steps\n");
+    fprintf(f, "  --pause-len N     length of that window in steps "
+               "(reading pause shell model)\n");
+    fprintf(f, "  --screenshot-text-dir DIR  save a BMP per frame that "
+               "actually drew text\n");
+    fprintf(f, "  --screenshot-text-max N  cap those BMPs (default 12)\n");
     fprintf(f, "  --font FILE       load a GFXF bitmap font atlas "
                "(bin/gfx-font-NN.bin; repeatable)\n");
     fprintf(f, "  --render-every N  render one frame every N steps "
@@ -254,6 +260,11 @@ int main(int argc, char **argv)
     int key_follow_click = 0; /* --key-follow-click：InputGetState 跟随合成点击 */
     long render_every = 0;   /* --render-every N：每 N 步渲染一帧（诊断文本绘制） */
     const char *shot_on_text = NULL; /* --screenshot-on-text FILE */
+    long pause_every = 0;       /* --pause-every N：每 N 步一个无输入窗口 */
+    long pause_len = 0;         /* --pause-len N：窗口长度（步） */
+    const char *shot_text_dir = NULL; /* --screenshot-text-dir DIR */
+    int shot_text_max = 12;
+    int shot_text_n = 0;
     const char *font_paths[8]; /* --font FILE（可重复）：GFXF 位图字体图集 */
     int font_n = 0;
     int shot_on_text_done = 0;
@@ -330,6 +341,14 @@ int main(int argc, char **argv)
                 fprintf(stderr, "fvp-headless: bad --seed-global %s\n",
                         argv[i]);
             }
+        } else if (strcmp(a, "--pause-every") == 0 && i + 1 < argc) {
+            pause_every = strtol(argv[++i], NULL, 0);
+        } else if (strcmp(a, "--pause-len") == 0 && i + 1 < argc) {
+            pause_len = strtol(argv[++i], NULL, 0);
+        } else if (strcmp(a, "--screenshot-text-dir") == 0 && i + 1 < argc) {
+            shot_text_dir = argv[++i];
+        } else if (strcmp(a, "--screenshot-text-max") == 0 && i + 1 < argc) {
+            shot_text_max = (int)strtol(argv[++i], NULL, 0);
         } else if (strcmp(a, "--font") == 0 && i + 1 < argc) {
             if (font_n < 8) {
                 font_paths[font_n++] = argv[++i];
@@ -574,6 +593,8 @@ int main(int argc, char **argv)
     vm.click_hold = click_hold > 0 ? click_hold : 1;
     vm.click_mask_alt = click_mask_alt;
     vm.key_follow_click = key_follow_click;
+    vm.pause_every = (int)pause_every;
+    vm.pause_len = (int)pause_len;
     vm.click_mask_n = click_mask_n;
     {
         int k;
@@ -666,6 +687,27 @@ int main(int argc, char **argv)
                 if (bucket != last_render_bucket) {
                     last_render_bucket = bucket;
                     gfx_render(gfx);
+                    if (shot_text_dir != NULL && shot_text_n < shot_text_max) {
+                        unsigned long long fr2 = 0, tx2 = 0, tp2 = 0;
+
+                        if (gfx_stats_snapshot(&fr2, &tx2, &tp2) && tx2 > 0) {
+                            int cw3 = 0;
+                            int ch3 = 0;
+                            const uint32_t *px3 =
+                                gfx_canvas(gfx, &cw3, &ch3);
+                            char path[512];
+
+                            snprintf(path, sizeof path,
+                                     "%s\\frame-%05d-step%llu.bmp",
+                                     shot_text_dir, shot_text_n,
+                                     (unsigned long long)vm.steps);
+                            if (px3 != NULL &&
+                                write_bmp(path, (const unsigned char *)px3,
+                                          cw3, ch3)) {
+                                shot_text_n += 1;
+                            }
+                        }
+                    }
                     if (shot_on_text != NULL && !shot_on_text_done) {
                         unsigned long long fr = 0, tx = 0, tp = 0;
 

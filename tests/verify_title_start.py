@@ -20,6 +20,7 @@
 """
 import glob
 import io
+import re
 import os
 import subprocess
 import sys
@@ -147,6 +148,26 @@ def main():
               % log_f[-500:])
     else:
         print('SKIP: %s missing (run scripts/make-font-atlas.py)' % font)
+
+    # 第 357 轮：阅读停顿（--pause-every/--pause-len）让脚本停在文本上，
+    # 配合 --render-every 能采到大量文本帧（此前全程只有 4 次文本绘制）。
+    if os.path.isfile(font):
+        rc, _l, _g, log_p = run(
+            hcb, '0x0D', 'pause', key_mask='2',
+            extra=['--click-masks', '0x0D,0x0B,0x0F,0x104',
+                   '--pause-every', '10000', '--pause-len', '6000',
+                   '--render-every', '5000',
+                   '--screenshot-text-dir',
+                   os.path.join(OUT, 'title-start-frames'),
+                   '--screenshot-text-max', '4',
+                   '--font', font])
+        m = re.search(r'texts_total=(\d+)', log_p)
+        total = int(m.group(1)) if m else -1
+        check(total >= 10,
+              '阅读停顿应采到 ≥10 次文本绘制（实际 %d）\n%s'
+              % (total, log_p[-500:]))
+    else:
+        print('SKIP: pause-window check needs %s' % font)
 
     print('verify_title_start: %d passed, %d failed' % (passes, len(fails)))
     for f in fails:

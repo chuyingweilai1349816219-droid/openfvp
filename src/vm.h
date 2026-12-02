@@ -340,6 +340,12 @@ typedef struct FvpVM {
      * 位 0/1/2/5/6/8/9/10/11/12/13/24（0x5AD16..0x5BD54 共 25 处），
      * 单一掩码不可能同时满足；真实玩家是一段时间按不同键。这里允许给一串
      * 掩码，按点击次序轮换：第 k 次点击用 masks[k % n]。默认 n = 0（关）。 */
+    /* 阅读停顿（外壳输入模型）：每 pause_every 步里取前 pause_len 步作为
+     * "无输入窗口"。真实玩家读字时既不按键也不移动；我们的合成输入一直按着
+     * 会驱动 g80（推进/跳过）恒真、文本帧几乎采不到。开这个窗口后脚本会停在
+     * 当前文本上，--screenshot-text-dir 才有连续可读帧。默认 0 = 关。 */
+    int pause_every;
+    int pause_len;
     int click_masks[16];
     int click_mask_n;
     int key_follow_click2_unused; /* 占位，保持结构体对齐无忧 */

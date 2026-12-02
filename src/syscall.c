@@ -1886,6 +1886,9 @@ void fvp_syscall(FvpVM *vm, FvpThread *t, uint16_t cid)
             /* 外壳模型：状态跟随合成点击（按下窗口内 = 当前掩码、窗口外 = 0），
              * 这样"按住→松开"的边沿才有；恒定 key_mask 没有边沿。 */
             t->temp = fvp_make_int(fvp_vm_synth_click_mask(vm, 0));
+        } else if (vm->pause_every > 0 && vm->pause_len > 0 &&
+                   (int)(vm->steps % (uint64_t)vm->pause_every) < vm->pause_len) {
+            t->temp = fvp_make_int(0); /* 阅读停顿：状态也归零 */
         } else {
             t->temp = fvp_make_int(vm->key_mask);
         }
