@@ -1,0 +1,5292 @@
+{
+ "schema": "fvp-script-bg-constants/1",
+ "source": "ref/script-bg-family.json",
+ "count": 68,
+ "members": [
+  {
+   "fn": "0x0E827",
+   "instr": 125,
+   "callers": 102,
+   "title": "管理人室",
+   "g862": 1,
+   "g862_writes": [
+    {
+     "pc": "0x0E83C",
+     "value": 1
+    }
+   ],
+   "variants": [
+    "BG001_000",
+    "BG001_010",
+    "BG001_030",
+    "BG001_020"
+   ],
+   "variant_pcs": [
+    {
+     "pc": "0x0E862",
+     "s": "BG001_000"
+    },
+    {
+     "pc": "0x0E8DA",
+     "s": "BG001_000"
+    },
+    {
+     "pc": "0x0E8EE",
+     "s": "BG001_000"
+    },
+    {
+     "pc": "0x0E90D",
+     "s": "BG001_010"
+    },
+    {
+     "pc": "0x0E942",
+     "s": "BG001_030"
+    },
+    {
+     "pc": "0x0E956",
+     "s": "BG001_020"
+    }
+   ],
+   "compares": [
+    {
+     "pc": "0x0E859",
+     "slot": 253,
+     "value": -1,
+     "neq": false
+    },
+    {
+     "pc": "0x0E881",
+     "slot": 252,
+     "value": 1,
+     "neq": false
+    },
+    {
+     "pc": "0x0E895",
+     "slot": 252,
+     "value": 2,
+     "neq": false
+    },
+    {
+     "pc": "0x0E8A9",
+     "slot": 252,
+     "value": 3,
+     "neq": false
+    },
+    {
+     "pc": "0x0E93A",
+     "slot": 254,
+     "value": 1,
+     "neq": false
+    }
+   ],
+   "clear_pc": "0x0E841",
+   "loader_186": "0x0E982",
+   "loader_187": "0x0E9A3",
+   "adds_b": "0x0E98A"
+  },
+  {
+   "fn": "0x0E9AA",
+   "instr": 134,
+   "callers": 118,
+   "title": "食堂",
+   "g862": 1,
+   "g862_writes": [
+    {
+     "pc": "0x0E9BB",
+     "value": 1
+    },
+    {
+     "pc": "0x0EAE1",
+     "value": 0
+    }
+   ],
+   "variants": [
+    "BG002_000",
+    "BG002_011",
+    "BG002_010",
+    "BG002_030",
+    "BG002_020"
+   ],
+   "variant_pcs": [
+    {
+     "pc": "0x0E9E1",
+     "s": "BG002_000"
+    },
+    {
+     "pc": "0x0EA59",
+     "s": "BG002_000"
+    },
+    {
+     "pc": "0x0EA6D",
+     "s": "BG002_000"
+    },
+    {
+     "pc": "0x0EA96",
+     "s": "BG002_011"
+    },
+    {
+     "pc": "0x0EAAA",
+     "s": "BG002_010"
+    },
+    {
+     "pc": "0x0EAE4",
+     "s": "BG002_030"
+    },
+    {
+     "pc": "0x0EAF8",
+     "s": "BG002_020"
+    }
+   ],
+   "compares": [
+    {
+     "pc": "0x0E9D8",
+     "slot": 253,
+     "value": -1,
+     "neq": false
+    },
+    {
+     "pc": "0x0EA00",
+     "slot": 252,
+     "value": 1,
+     "neq": false
+    },
+    {
+     "pc": "0x0EA14",
+     "slot": 252,
+     "value": 2,
+     "neq": false
+    },
+    {
+     "pc": "0x0EA28",
+     "slot": 252,
+     "value": 3,
+     "neq": false
+    },
+    {
+     "pc": "0x0EA8E",
+     "slot": 254,
+     "value": 1,
+     "neq": false
+    },
+    {
+     "pc": "0x0EAD7",
+     "slot": 254,
+     "value": 1,
+     "neq": false
+    }
+   ],
+   "clear_pc": "0x0E9C0",
+   "loader_186": "0x0EB24",
+   "loader_187": "0x0EB45",
+   "adds_b": "0x0EB2C"
+  },
+  {
+   "fn": "0x0EB4C",
+   "instr": 122,
+   "callers": 14,
+   "title": "厨房",
+   "g862": 1,
+   "g862_writes": [
+    {
+     "pc": "0x0EB5D",
+     "value": 1
+    }
+   ],
+   "variants": [
+    "BG003_000",
+    "BG003_010",
+    "BG003_020"
+   ],
+   "variant_pcs": [
+    {
+     "pc": "0x0EB83",
+     "s": "BG003_000"
+    },
+    {
+     "pc": "0x0EBFB",
+     "s": "BG003_000"
+    },
+    {
+     "pc": "0x0EC0F",
+     "s": "BG003_000"
+    },
+    {
+     "pc": "0x0EC2E",
+     "s": "BG003_010"
+    },
+    {
+     "pc": "0x0EC5E",
+     "s": "BG003_020"
+    }
+   ],
+   "compares": [
+    {
+     "pc": "0x0EB7A",
+     "slot": 253,
+     "value": -1,
+     "neq": false
+    },
+    {
+     "pc": "0x0EBA2",
+     "slot": 252,
+     "value": 1,
+     "neq": false
+    },
+    {
+     "pc": "0x0EBB6",
+     "slot": 252,
+     "value": 2,
+     "neq": false
+    },
+    {
+     "pc": "0x0EBCA",
+     "slot": 252,
+     "value": 3,
+     "neq": false
+    }
+   ],
+   "clear_pc": "0x0EB62",
+   "loader_186": "0x0EC8A",
+   "loader_187": "0x0ECAB",
+   "adds_b": "0x0EC92"
+  },
+  {
+   "fn": "0x0ECB7",
+   "instr": 143,
+   "callers": 41,
+   "title": "廊下",
+   "g862": 1,
+   "g862_writes": [
+    {
+     "pc": "0x0ECC8",
+     "value": 1
+    }
+   ],
+   "variants": [
+    "BG004_000",
+    "BG004_010",
+    "BG004_030",
+    "BG004_020"
+   ],
+   "variant_pcs": [
+    {
+     "pc": "0x0ECEE",
+     "s": "BG004_000"
+    },
+    {
+     "pc": "0x0ED66",
+     "s": "BG004_000"
+    },
+    {
+     "pc": "0x0ED86",
+     "s": "BG004_000"
+    },
+    {
+     "pc": "0x0EDB1",
+     "s": "BG004_010"
+    },
+    {
+     "pc": "0x0EDF2",
+     "s": "BG004_030"
+    },
+    {
+     "pc": "0x0EE06",
+     "s": "BG004_020"
+    }
+   ],
+   "compares": [
+    {
+     "pc": "0x0ECE5",
+     "slot": 253,
+     "value": -1,
+     "neq": false
+    },
+    {
+     "pc": "0x0ED0D",
+     "slot": 252,
+     "value": 1,
+     "neq": false
+    },
+    {
+     "pc": "0x0ED21",
+     "slot": 252,
+     "value": 2,
+     "neq": false
+    },
+    {
+     "pc": "0x0ED35",
+     "slot": 252,
+     "value": 3,
+     "neq": false
+    },
+    {
+     "pc": "0x0EDEA",
+     "slot": 254,
+     "value": 1,
+     "neq": false
+    }
+   ],
+   "clear_pc": "0x0ECCD",
+   "loader_186": "0x0EE32",
+   "loader_187": "0x0EE53",
+   "adds_b": "0x0EE3A"
+  },
+  {
+   "fn": "0x0EE5A",
+   "instr": 143,
+   "callers": 27,
+   "title": "廊下",
+   "g862": 1,
+   "g862_writes": [
+    {
+     "pc": "0x0EE6B",
+     "value": 1
+    }
+   ],
+   "variants": [
+    "BG004_100",
+    "BG004_110",
+    "BG004_130",
+    "BG004_120"
+   ],
+   "variant_pcs": [
+    {
+     "pc": "0x0EE91",
+     "s": "BG004_100"
+    },
+    {
+     "pc": "0x0EF09",
+     "s": "BG004_100"
+    },
+    {
+     "pc": "0x0EF29",
+     "s": "BG004_100"
+    },
+    {
+     "pc": "0x0EF54",
+     "s": "BG004_110"
+    },
+    {
+     "pc": "0x0EF95",
+     "s": "BG004_130"
+    },
+    {
+     "pc": "0x0EFA9",
+     "s": "BG004_120"
+    }
+   ],
+   "compares": [
+    {
+     "pc": "0x0EE88",
+     "slot": 253,
+     "value": -1,
+     "neq": false
+    },
+    {
+     "pc": "0x0EEB0",
+     "slot": 252,
+     "value": 1,
+     "neq": false
+    },
+    {
+     "pc": "0x0EEC4",
+     "slot": 252,
+     "value": 2,
+     "neq": false
+    },
+    {
+     "pc": "0x0EED8",
+     "slot": 252,
+     "value": 3,
+     "neq": false
+    },
+    {
+     "pc": "0x0EF8D",
+     "slot": 254,
+     "value": 1,
+     "neq": false
+    }
+   ],
+   "clear_pc": "0x0EE70",
+   "loader_186": "0x0EFD5",
+   "loader_187": "0x0EFF6",
+   "adds_b": "0x0EFDD"
+  },
+  {
+   "fn": "0x0EFFD",
+   "instr": 143,
+   "callers": 18,
+   "title": "廊下",
+   "g862": 1,
+   "g862_writes": [
+    {
+     "pc": "0x0F00E",
+     "value": 1
+    }
+   ],
+   "variants": [
+    "BG004_200",
+    "BG004_210",
+    "BG004_230",
+    "BG004_220"
+   ],
+   "variant_pcs": [
+    {
+     "pc": "0x0F034",
+     "s": "BG004_200"
+    },
+    {
+     "pc": "0x0F0AC",
+     "s": "BG004_200"
+    },
+    {
+     "pc": "0x0F0CC",
+     "s": "BG004_200"
+    },
+    {
+     "pc": "0x0F0F7",
+     "s": "BG004_210"
+    },
+    {
+     "pc": "0x0F138",
+     "s": "BG004_230"
+    },
+    {
+     "pc": "0x0F14C",
+     "s": "BG004_220"
+    }
+   ],
+   "compares": [
+    {
+     "pc": "0x0F02B",
+     "slot": 253,
+     "value": -1,
+     "neq": false
+    },
+    {
+     "pc": "0x0F053",
+     "slot": 252,
+     "value": 1,
+     "neq": false
+    },
+    {
+     "pc": "0x0F067",
+     "slot": 252,
+     "value": 2,
+     "neq": false
+    },
+    {
+     "pc": "0x0F07B",
+     "slot": 252,
+     "value": 3,
+     "neq": false
+    },
+    {
+     "pc": "0x0F130",
+     "slot": 254,
+     "value": 1,
+     "neq": false
+    }
+   ],
+   "clear_pc": "0x0F013",
+   "loader_186": "0x0F178",
+   "loader_187": "0x0F199",
+   "adds_b": "0x0F180"
+  },
+  {
+   "fn": "0x0F1A0",
+   "instr": 132,
+   "callers": 16,
+   "title": "加奈の部屋",
+   "g862": 1,
+   "g862_writes": [
+    {
+     "pc": "0x0F1B7",
+     "value": 1
+    }
+   ],
+   "variants": [
+    "BG005_000",
+    "BG005_500",
+    "BG005_010",
+    "BG005_030",
+    "BG005_020"
+   ],
+   "variant_pcs": [
+    {
+     "pc": "0x0F1DD",
+     "s": "BG005_000"
+    },
+    {
+     "pc": "0x0F255",
+     "s": "BG005_000"
+    },
+    {
+     "pc": "0x0F273",
+     "s": "BG005_500"
+    },
+    {
+     "pc": "0x0F287",
+     "s": "BG005_000"
+    },
+    {
+     "pc": "0x0F2A6",
+     "s": "BG005_010"
+    },
+    {
+     "pc": "0x0F2DB",
+     "s": "BG005_030"
+    },
+    {
+     "pc": "0x0F2EF",
+     "s": "BG005_020"
+    }
+   ],
+   "compares": [
+    {
+     "pc": "0x0F1D4",
+     "slot": 253,
+     "value": -1,
+     "neq": false
+    },
+    {
+     "pc": "0x0F1FC",
+     "slot": 252,
+     "value": 1,
+     "neq": false
+    },
+    {
+     "pc": "0x0F210",
+     "slot": 252,
+     "value": 2,
+     "neq": false
+    },
+    {
+     "pc": "0x0F224",
+     "slot": 252,
+     "value": 3,
+     "neq": false
+    },
+    {
+     "pc": "0x0F26B",
+     "slot": 254,
+     "value": 1,
+     "neq": false
+    },
+    {
+     "pc": "0x0F2D3",
+     "slot": 254,
+     "value": 1,
+     "neq": false
+    }
+   ],
+   "clear_pc": "0x0F1BC",
+   "loader_186": "0x0F31B",
+   "loader_187": "0x0F33C",
+   "adds_b": "0x0F323"
+  },
+  {
+   "fn": "0x0F343",
+   "instr": 139,
+   "callers": 17,
+   "title": "澪の部屋",
+   "g862": 1,
+   "g862_writes": [
+    {
+     "pc": "0x0F358",
+     "value": 1
+    }
+   ],
+   "variants": [
+    "BG006_000",
+    "BG006_500",
+    "BG006_011",
+    "BG006_010",
+    "BG006_030",
+    "BG006_020"
+   ],
+   "variant_pcs": [
+    {
+     "pc": "0x0F37E",
+     "s": "BG006_000"
+    },
+    {
+     "pc": "0x0F3F6",
+     "s": "BG006_000"
+    },
+    {
+     "pc": "0x0F414",
+     "s": "BG006_500"
+    },
+    {
+     "pc": "0x0F428",
+     "s": "BG006_000"
+    },
+    {
+     "pc": "0x0F451",
+     "s": "BG006_011"
+    },
+    {
+     "pc": "0x0F465",
+     "s": "BG006_010"
+    },
+    {
+     "pc": "0x0F49A",
+     "s": "BG006_030"
+    },
+    {
+     "pc": "0x0F4AE",
+     "s": "BG006_020"
+    }
+   ],
+   "compares": [
+    {
+     "pc": "0x0F375",
+     "slot": 253,
+     "value": -1,
+     "neq": false
+    },
+    {
+     "pc": "0x0F39D",
+     "slot": 252,
+     "value": 1,
+     "neq": false
+    },
+    {
+     "pc": "0x0F3B1",
+     "slot": 252,
+     "value": 2,
+     "neq": false
+    },
+    {
+     "pc": "0x0F3C5",
+     "slot": 252,
+     "value": 3,
+     "neq": false
+    },
+    {
+     "pc": "0x0F40C",
+     "slot": 254,
+     "value": 1,
+     "neq": false
+    },
+    {
+     "pc": "0x0F449",
+     "slot": 254,
+     "value": 1,
+     "neq": false
+    },
+    {
+     "pc": "0x0F492",
+     "slot": 254,
+     "value": 1,
+     "neq": false
+    }
+   ],
+   "clear_pc": "0x0F35D",
+   "loader_186": "0x0F4DA",
+   "loader_187": "0x0F4FB",
+   "adds_b": "0x0F4E2"
+  },
+  {
+   "fn": "0x0F502",
+   "instr": 132,
+   "callers": 55,
+   "title": "鏡の部屋",
+   "g862": 1,
+   "g862_writes": [
+    {
+     "pc": "0x0F517",
+     "value": 1
+    }
+   ],
+   "variants": [
+    "BG007_000",
+    "BG007_500"
+   ],
+   "variant_pcs": [
+    {
+     "pc": "0x0F53D",
+     "s": "BG007_000"
+    },
+    {
+     "pc": "0x0F5B5",
+     "s": "BG007_000"
+    },
+    {
+     "pc": "0x0F5D3",
+     "s": "BG007_500"
+    },
+    {
+     "pc": "0x0F5E7",
+     "s": "BG007_000"
+    },
+    {
+     "pc": "0x0F606",
+     "s": "BG007_000"
+    },
+    {
+     "pc": "0x0F63B",
+     "s": "BG007_000"
+    },
+    {
+     "pc": "0x0F64F",
+     "s": "BG007_000"
+    }
+   ],
+   "compares": [
+    {
+     "pc": "0x0F534",
+     "slot": 253,
+     "value": -1,
+     "neq": false
+    },
+    {
+     "pc": "0x0F55C",
+     "slot": 252,
+     "value": 1,
+     "neq": false
+    },
+    {
+     "pc": "0x0F570",
+     "slot": 252,
+     "value": 2,
+     "neq": false
+    },
+    {
+     "pc": "0x0F584",
+     "slot": 252,
+     "value": 3,
+     "neq": false
+    },
+    {
+     "pc": "0x0F5CB",
+     "slot": 254,
+     "value": 1,
+     "neq": false
+    },
+    {
+     "pc": "0x0F633",
+     "slot": 254,
+     "value": 1,
+     "neq": false
+    }
+   ],
+   "clear_pc": "0x0F51C",
+   "loader_186": "0x0F67B",
+   "loader_187": "0x0F69C",
+   "adds_b": "0x0F683"
+  },
+  {
+   "fn": "0x0F6A3",
+   "instr": 132,
+   "callers": 10,
+   "title": "つかさの部屋",
+   "g862": 1,
+   "g862_writes": [
+    {
+     "pc": "0x0F6BC",
+     "value": 1
+    }
+   ],
+   "variants": [
+    "BG008_000",
+    "BG008_500",
+    "BG008_010",
+    "BG008_030",
+    "BG008_020"
+   ],
+   "variant_pcs": [
+    {
+     "pc": "0x0F6E2",
+     "s": "BG008_000"
+    },
+    {
+     "pc": "0x0F75A",
+     "s": "BG008_000"
+    },
+    {
+     "pc": "0x0F778",
+     "s": "BG008_500"
+    },
+    {
+     "pc": "0x0F78C",
+     "s": "BG008_000"
+    },
+    {
+     "pc": "0x0F7AB",
+     "s": "BG008_010"
+    },
+    {
+     "pc": "0x0F7E0",
+     "s": "BG008_030"
+    },
+    {
+     "pc": "0x0F7F4",
+     "s": "BG008_020"
+    }
+   ],
+   "compares": [
+    {
+     "pc": "0x0F6D9",
+     "slot": 253,
+     "value": -1,
+     "neq": false
+    },
+    {
+     "pc": "0x0F701",
+     "slot": 252,
+     "value": 1,
+     "neq": false
+    },
+    {
+     "pc": "0x0F715",
+     "slot": 252,
+     "value": 2,
+     "neq": false
+    },
+    {
+     "pc": "0x0F729",
+     "slot": 252,
+     "value": 3,
+     "neq": false
+    },
+    {
+     "pc": "0x0F770",
+     "slot": 254,
+     "value": 1,
+     "neq": false
+    },
+    {
+     "pc": "0x0F7D8",
+     "slot": 254,
+     "value": 1,
+     "neq": false
+    }
+   ],
+   "clear_pc": "0x0F6C1",
+   "loader_186": "0x0F820",
+   "loader_187": "0x0F841",
+   "adds_b": "0x0F828"
+  },
+  {
+   "fn": "0x0F848",
+   "instr": 125,
+   "callers": 47,
+   "title": "鈴の部屋",
+   "g862": 1,
+   "g862_writes": [
+    {
+     "pc": "0x0F85D",
+     "value": 1
+    }
+   ],
+   "variants": [
+    "BG010_000",
+    "BG010_010",
+    "BG010_030",
+    "BG010_020"
+   ],
+   "variant_pcs": [
+    {
+     "pc": "0x0F883",
+     "s": "BG010_000"
+    },
+    {
+     "pc": "0x0F8FB",
+     "s": "BG010_000"
+    },
+    {
+     "pc": "0x0F90F",
+     "s": "BG010_000"
+    },
+    {
+     "pc": "0x0F92E",
+     "s": "BG010_010"
+    },
+    {
+     "pc": "0x0F963",
+     "s": "BG010_030"
+    },
+    {
+     "pc": "0x0F977",
+     "s": "BG010_020"
+    }
+   ],
+   "compares": [
+    {
+     "pc": "0x0F87A",
+     "slot": 253,
+     "value": -1,
+     "neq": false
+    },
+    {
+     "pc": "0x0F8A2",
+     "slot": 252,
+     "value": 1,
+     "neq": false
+    },
+    {
+     "pc": "0x0F8B6",
+     "slot": 252,
+     "value": 2,
+     "neq": false
+    },
+    {
+     "pc": "0x0F8CA",
+     "slot": 252,
+     "value": 3,
+     "neq": false
+    },
+    {
+     "pc": "0x0F95B",
+     "slot": 254,
+     "value": 1,
+     "neq": false
+    }
+   ],
+   "clear_pc": "0x0F862",
+   "loader_186": "0x0F9A3",
+   "loader_187": "0x0F9C4",
+   "adds_b": "0x0F9AB"
+  },
+  {
+   "fn": "0x0F9CB",
+   "instr": 132,
+   "callers": 12,
+   "title": "あゆむの部屋",
+   "g862": 1,
+   "g862_writes": [
+    {
+     "pc": "0x0F9E4",
+     "value": 1
+    }
+   ],
+   "variants": [
+    "BG011_000",
+    "BG011_500",
+    "BG011_010",
+    "BG011_030",
+    "BG011_020"
+   ],
+   "variant_pcs": [
+    {
+     "pc": "0x0FA0A",
+     "s": "BG011_000"
+    },
+    {
+     "pc": "0x0FA82",
+     "s": "BG011_000"
+    },
+    {
+     "pc": "0x0FAA0",
+     "s": "BG011_500"
+    },
+    {
+     "pc": "0x0FAB4",
+     "s": "BG011_000"
+    },
+    {
+     "pc": "0x0FAD3",
+     "s": "BG011_010"
+    },
+    {
+     "pc": "0x0FB08",
+     "s": "BG011_030"
+    },
+    {
+     "pc": "0x0FB1C",
+     "s": "BG011_020"
+    }
+   ],
+   "compares": [
+    {
+     "pc": "0x0FA01",
+     "slot": 253,
+     "value": -1,
+     "neq": false
+    },
+    {
+     "pc": "0x0FA29",
+     "slot": 252,
+     "value": 1,
+     "neq": false
+    },
+    {
+     "pc": "0x0FA3D",
+     "slot": 252,
+     "value": 2,
+     "neq": false
+    },
+    {
+     "pc": "0x0FA51",
+     "slot": 252,
+     "value": 3,
+     "neq": false
+    },
+    {
+     "pc": "0x0FA98",
+     "slot": 254,
+     "value": 1,
+     "neq": false
+    },
+    {
+     "pc": "0x0FB00",
+     "slot": 254,
+     "value": 1,
+     "neq": false
+    }
+   ],
+   "clear_pc": "0x0F9E9",
+   "loader_186": "0x0FB48",
+   "loader_187": "0x0FB69",
+   "adds_b": "0x0FB50"
+  },
+  {
+   "fn": "0x0FB70",
+   "instr": 125,
+   "callers": 17,
+   "title": "地下室",
+   "g862": 1,
+   "g862_writes": [
+    {
+     "pc": "0x0FB83",
+     "value": 1
+    }
+   ],
+   "variants": [
+    "BG013_000"
+   ],
+   "variant_pcs": [
+    {
+     "pc": "0x0FBA9",
+     "s": "BG013_000"
+    },
+    {
+     "pc": "0x0FC21",
+     "s": "BG013_000"
+    },
+    {
+     "pc": "0x0FC35",
+     "s": "BG013_000"
+    },
+    {
+     "pc": "0x0FC54",
+     "s": "BG013_000"
+    },
+    {
+     "pc": "0x0FC89",
+     "s": "BG013_000"
+    },
+    {
+     "pc": "0x0FC9D",
+     "s": "BG013_000"
+    }
+   ],
+   "compares": [
+    {
+     "pc": "0x0FBA0",
+     "slot": 253,
+     "value": -1,
+     "neq": false
+    },
+    {
+     "pc": "0x0FBC8",
+     "slot": 252,
+     "value": 1,
+     "neq": false
+    },
+    {
+     "pc": "0x0FBDC",
+     "slot": 252,
+     "value": 2,
+     "neq": false
+    },
+    {
+     "pc": "0x0FBF0",
+     "slot": 252,
+     "value": 3,
+     "neq": false
+    },
+    {
+     "pc": "0x0FC81",
+     "slot": 254,
+     "value": 1,
+     "neq": false
+    }
+   ],
+   "clear_pc": "0x0FB88",
+   "loader_186": "0x0FCC9",
+   "loader_187": "0x0FCEA",
+   "adds_b": "0x0FCD1"
+  },
+  {
+   "fn": "0x0FCF1",
+   "instr": 183,
+   "callers": 27,
+   "title": "玄関",
+   "g862": 1,
+   "g862_writes": [
+    {
+     "pc": "0x0FD02",
+     "value": 1
+    }
+   ],
+   "variants": [
+    "BG014_000",
+    "BG014_001",
+    "BG014_002",
+    "BG014_011",
+    "BG014_012",
+    "BG014_010",
+    "BG014_021",
+    "BG014_022",
+    "BG014_020"
+   ],
+   "variant_pcs": [
+    {
+     "pc": "0x0FD28",
+     "s": "BG014_000"
+    },
+    {
+     "pc": "0x0FDA0",
+     "s": "BG014_000"
+    },
+    {
+     "pc": "0x0FDCA",
+     "s": "BG014_001"
+    },
+    {
+     "pc": "0x0FDE8",
+     "s": "BG014_002"
+    },
+    {
+     "pc": "0x0FDFC",
+     "s": "BG014_000"
+    },
+    {
+     "pc": "0x0FE31",
+     "s": "BG014_011"
+    },
+    {
+     "pc": "0x0FE4F",
+     "s": "BG014_012"
+    },
+    {
+     "pc": "0x0FE63",
+     "s": "BG014_010"
+    },
+    {
+     "pc": "0x0FEB3",
+     "s": "BG014_021"
+    },
+    {
+     "pc": "0x0FED1",
+     "s": "BG014_022"
+    },
+    {
+     "pc": "0x0FEE5",
+     "s": "BG014_020"
+    }
+   ],
+   "compares": [
+    {
+     "pc": "0x0FD1F",
+     "slot": 253,
+     "value": -1,
+     "neq": false
+    },
+    {
+     "pc": "0x0FD47",
+     "slot": 252,
+     "value": 1,
+     "neq": false
+    },
+    {
+     "pc": "0x0FD5B",
+     "slot": 252,
+     "value": 2,
+     "neq": false
+    },
+    {
+     "pc": "0x0FD6F",
+     "slot": 252,
+     "value": 3,
+     "neq": false
+    },
+    {
+     "pc": "0x0FDC2",
+     "slot": 251,
+     "value": 1,
+     "neq": false
+    },
+    {
+     "pc": "0x0FDE0",
+     "slot": 251,
+     "value": 2,
+     "neq": false
+    },
+    {
+     "pc": "0x0FE29",
+     "slot": 251,
+     "value": 1,
+     "neq": false
+    },
+    {
+     "pc": "0x0FE47",
+     "slot": 251,
+     "value": 2,
+     "neq": false
+    },
+    {
+     "pc": "0x0FE9C",
+     "slot": 254,
+     "value": 1,
+     "neq": false
+    },
+    {
+     "pc": "0x0FEAB",
+     "slot": 251,
+     "value": 1,
+     "neq": false
+    },
+    {
+     "pc": "0x0FEC9",
+     "slot": 251,
+     "value": 2,
+     "neq": false
+    }
+   ],
+   "clear_pc": "0x0FD07",
+   "loader_186": "0x0FF11",
+   "loader_187": "0x0FF32",
+   "adds_b": "0x0FF19"
+  },
+  {
+   "fn": "0x0FF39",
+   "instr": 161,
+   "callers": 72,
+   "title": "寮門前",
+   "g862": 0,
+   "g862_writes": [
+    {
+     "pc": "0x0FF4C",
+     "value": 0
+    }
+   ],
+   "variants": [
+    "BG015_000",
+    "BG015_010",
+    "BG015_030",
+    "BG015_020"
+   ],
+   "variant_pcs": [
+    {
+     "pc": "0x0FF72",
+     "s": "BG015_000"
+    },
+    {
+     "pc": "0x0FFEA",
+     "s": "BG015_000"
+    },
+    {
+     "pc": "0x10016",
+     "s": "BG015_000"
+    },
+    {
+     "pc": "0x1004D",
+     "s": "BG015_010"
+    },
+    {
+     "pc": "0x1009A",
+     "s": "BG015_030"
+    },
+    {
+     "pc": "0x100AE",
+     "s": "BG015_020"
+    }
+   ],
+   "compares": [
+    {
+     "pc": "0x0FF69",
+     "slot": 253,
+     "value": -1,
+     "neq": false
+    },
+    {
+     "pc": "0x0FF91",
+     "slot": 252,
+     "value": 1,
+     "neq": false
+    },
+    {
+     "pc": "0x0FFA5",
+     "slot": 252,
+     "value": 2,
+     "neq": false
+    },
+    {
+     "pc": "0x0FFB9",
+     "slot": 252,
+     "value": 3,
+     "neq": false
+    },
+    {
+     "pc": "0x10092",
+     "slot": 254,
+     "value": 1,
+     "neq": false
+    }
+   ],
+   "clear_pc": "0x0FF51",
+   "loader_186": "0x100DA",
+   "loader_187": "0x100FB",
+   "adds_b": "0x100E2"
+  },
+  {
+   "fn": "0x10102",
+   "instr": 130,
+   "callers": 4,
+   "title": "異界１",
+   "g862": 0,
+   "g862_writes": [
+    {
+     "pc": "0x10115",
+     "value": 0
+    }
+   ],
+   "variants": [
+    "BG017_000"
+   ],
+   "variant_pcs": [
+    {
+     "pc": "0x1013B",
+     "s": "BG017_000"
+    },
+    {
+     "pc": "0x101B3",
+     "s": "BG017_000"
+    },
+    {
+     "pc": "0x101D4",
+     "s": "BG017_000"
+    },
+    {
+     "pc": "0x10200",
+     "s": "BG017_000"
+    },
+    {
+     "pc": "0x10238",
+     "s": "BG017_000"
+    }
+   ],
+   "compares": [
+    {
+     "pc": "0x10132",
+     "slot": 253,
+     "value": -1,
+     "neq": false
+    },
+    {
+     "pc": "0x1015A",
+     "slot": 252,
+     "value": 1,
+     "neq": false
+    },
+    {
+     "pc": "0x1016E",
+     "slot": 252,
+     "value": 2,
+     "neq": false
+    },
+    {
+     "pc": "0x10182",
+     "slot": 252,
+     "value": 3,
+     "neq": false
+    }
+   ],
+   "clear_pc": "0x1011A",
+   "loader_186": "0x10258",
+   "loader_187": "0x10279",
+   "adds_b": "0x10260"
+  },
+  {
+   "fn": "0x10280",
+   "instr": 112,
+   "callers": 5,
+   "title": "異界２",
+   "g862": 0,
+   "g862_writes": [
+    {
+     "pc": "0x10293",
+     "value": 0
+    }
+   ],
+   "variants": [
+    "BG018_000"
+   ],
+   "variant_pcs": [
+    {
+     "pc": "0x102B9",
+     "s": "BG018_000"
+    },
+    {
+     "pc": "0x10331",
+     "s": "BG018_000"
+    },
+    {
+     "pc": "0x10345",
+     "s": "BG018_000"
+    },
+    {
+     "pc": "0x10364",
+     "s": "BG018_000"
+    },
+    {
+     "pc": "0x1038F",
+     "s": "BG018_000"
+    }
+   ],
+   "compares": [
+    {
+     "pc": "0x102B0",
+     "slot": 253,
+     "value": -1,
+     "neq": false
+    },
+    {
+     "pc": "0x102D8",
+     "slot": 252,
+     "value": 1,
+     "neq": false
+    },
+    {
+     "pc": "0x102EC",
+     "slot": 252,
+     "value": 2,
+     "neq": false
+    },
+    {
+     "pc": "0x10300",
+     "slot": 252,
+     "value": 3,
+     "neq": false
+    }
+   ],
+   "clear_pc": "0x10298",
+   "loader_186": "0x103AF",
+   "loader_187": "0x103D0",
+   "adds_b": "0x103B7"
+  },
+  {
+   "fn": "0x103D7",
+   "instr": 112,
+   "callers": 7,
+   "title": "異界２・時計塔の広場",
+   "g862": 0,
+   "g862_writes": [
+    {
+     "pc": "0x103F8",
+     "value": 0
+    }
+   ],
+   "variants": [
+    "BG019_000"
+   ],
+   "variant_pcs": [
+    {
+     "pc": "0x1041E",
+     "s": "BG019_000"
+    },
+    {
+     "pc": "0x10496",
+     "s": "BG019_000"
+    },
+    {
+     "pc": "0x104AA",
+     "s": "BG019_000"
+    },
+    {
+     "pc": "0x104C9",
+     "s": "BG019_000"
+    },
+    {
+     "pc": "0x104F4",
+     "s": "BG019_000"
+    }
+   ],
+   "compares": [
+    {
+     "pc": "0x10415",
+     "slot": 253,
+     "value": -1,
+     "neq": false
+    },
+    {
+     "pc": "0x1043D",
+     "slot": 252,
+     "value": 1,
+     "neq": false
+    },
+    {
+     "pc": "0x10451",
+     "slot": 252,
+     "value": 2,
+     "neq": false
+    },
+    {
+     "pc": "0x10465",
+     "slot": 252,
+     "value": 3,
+     "neq": false
+    }
+   ],
+   "clear_pc": "0x103FD",
+   "loader_186": "0x10514",
+   "loader_187": "0x10535",
+   "adds_b": "0x1051C"
+  },
+  {
+   "fn": "0x1053C",
+   "instr": 78,
+   "callers": 11,
+   "title": "商人の町・裏路地",
+   "g862": 0,
+   "g862_writes": [
+    {
+     "pc": "0x10566",
+     "value": 0
+    }
+   ],
+   "variants": [
+    "BG020_000",
+    "BG020_001"
+   ],
+   "variant_pcs": [
+    {
+     "pc": "0x1058C",
+     "s": "BG020_000"
+    },
+    {
+     "pc": "0x105AB",
+     "s": "BG020_000"
+    },
+    {
+     "pc": "0x105D6",
+     "s": "BG020_001"
+    },
+    {
+     "pc": "0x105EA",
+     "s": "BG020_000"
+    }
+   ],
+   "compares": [
+    {
+     "pc": "0x10583",
+     "slot": 253,
+     "value": -1,
+     "neq": false
+    },
+    {
+     "pc": "0x105CE",
+     "slot": 251,
+     "value": 1,
+     "neq": false
+    }
+   ],
+   "clear_pc": "0x1056B",
+   "loader_186": "0x1060A",
+   "loader_187": "0x1062B",
+   "adds_b": "0x10612"
+  },
+  {
+   "fn": "0x10632",
+   "instr": 98,
+   "callers": 37,
+   "title": "商人の町",
+   "g862": 0,
+   "g862_writes": [
+    {
+     "pc": "0x10654",
+     "value": 0
+    }
+   ],
+   "variants": [
+    "BG021_000",
+    "BG021_500",
+    "BG021_100",
+    "BG021_001"
+   ],
+   "variant_pcs": [
+    {
+     "pc": "0x1067A",
+     "s": "BG021_000"
+    },
+    {
+     "pc": "0x10699",
+     "s": "BG021_000"
+    },
+    {
+     "pc": "0x106C4",
+     "s": "BG021_500"
+    },
+    {
+     "pc": "0x106E2",
+     "s": "BG021_100"
+    },
+    {
+     "pc": "0x1070D",
+     "s": "BG021_001"
+    },
+    {
+     "pc": "0x10721",
+     "s": "BG021_000"
+    }
+   ],
+   "compares": [
+    {
+     "pc": "0x10671",
+     "slot": 253,
+     "value": -1,
+     "neq": false
+    },
+    {
+     "pc": "0x106AF",
+     "slot": 254,
+     "value": 1,
+     "neq": false
+    },
+    {
+     "pc": "0x106DA",
+     "slot": 254,
+     "value": 2,
+     "neq": false
+    },
+    {
+     "pc": "0x106F8",
+     "slot": 251,
+     "value": 1,
+     "neq": false
+    }
+   ],
+   "clear_pc": "0x10659",
+   "loader_186": "0x10741",
+   "loader_187": "0x10762",
+   "adds_b": "0x10749"
+  },
+  {
+   "fn": "0x1076E",
+   "instr": 65,
+   "callers": 1,
+   "title": "賭博屋",
+   "g862": 1,
+   "g862_writes": [
+    {
+     "pc": "0x10781",
+     "value": 1
+    }
+   ],
+   "variants": [
+    "BG023_000"
+   ],
+   "variant_pcs": [
+    {
+     "pc": "0x107A7",
+     "s": "BG023_000"
+    },
+    {
+     "pc": "0x107C6",
+     "s": "BG023_000"
+    },
+    {
+     "pc": "0x107E7",
+     "s": "BG023_000"
+    }
+   ],
+   "compares": [
+    {
+     "pc": "0x1079E",
+     "slot": 253,
+     "value": -1,
+     "neq": false
+    }
+   ],
+   "clear_pc": "0x10786",
+   "loader_186": "0x10807",
+   "loader_187": "0x10828",
+   "adds_b": "0x1080F"
+  },
+  {
+   "fn": "0x1082F",
+   "instr": 72,
+   "callers": 33,
+   "title": "時雨の仕事場",
+   "g862": 1,
+   "g862_writes": [
+    {
+     "pc": "0x10848",
+     "value": 1
+    }
+   ],
+   "variants": [
+    "BG024_000",
+    "BG024_100"
+   ],
+   "variant_pcs": [
+    {
+     "pc": "0x1086E",
+     "s": "BG024_000"
+    },
+    {
+     "pc": "0x1088D",
+     "s": "BG024_000"
+    },
+    {
+     "pc": "0x108AB",
+     "s": "BG024_100"
+    },
+    {
+     "pc": "0x108CC",
+     "s": "BG024_000"
+    }
+   ],
+   "compares": [
+    {
+     "pc": "0x10865",
+     "slot": 253,
+     "value": -1,
+     "neq": false
+    },
+    {
+     "pc": "0x108A3",
+     "slot": 254,
+     "value": 1,
+     "neq": false
+    }
+   ],
+   "clear_pc": "0x1084D",
+   "loader_186": "0x108EC",
+   "loader_187": "0x1090D",
+   "adds_b": "0x108F4"
+  },
+  {
+   "fn": "0x10914",
+   "instr": 65,
+   "callers": 8,
+   "title": "白の家",
+   "g862": 1,
+   "g862_writes": [
+    {
+     "pc": "0x10927",
+     "value": 1
+    }
+   ],
+   "variants": [
+    "BG025_000"
+   ],
+   "variant_pcs": [
+    {
+     "pc": "0x1094D",
+     "s": "BG025_000"
+    },
+    {
+     "pc": "0x1096C",
+     "s": "BG025_000"
+    },
+    {
+     "pc": "0x1098D",
+     "s": "BG025_000"
+    }
+   ],
+   "compares": [
+    {
+     "pc": "0x10944",
+     "slot": 253,
+     "value": -1,
+     "neq": false
+    }
+   ],
+   "clear_pc": "0x1092C",
+   "loader_186": "0x109AD",
+   "loader_187": "0x109CE",
+   "adds_b": "0x109B5"
+  },
+  {
+   "fn": "0x109D5",
+   "instr": 59,
+   "callers": 5,
+   "title": "白の家・遠巻き（雑踏）",
+   "g862": 0,
+   "g862_writes": [
+    {
+     "pc": "0x109F8",
+     "value": 0
+    }
+   ],
+   "variants": [
+    "BG026_020",
+    "BG026_000"
+   ],
+   "variant_pcs": [
+    {
+     "pc": "0x10A1E",
+     "s": "BG026_020"
+    },
+    {
+     "pc": "0x10A3C",
+     "s": "BG026_000"
+    },
+    {
+     "pc": "0x10A50",
+     "s": "BG026_020"
+    }
+   ],
+   "compares": [
+    {
+     "pc": "0x10A15",
+     "slot": 253,
+     "value": -1,
+     "neq": false
+    },
+    {
+     "pc": "0x10A34",
+     "slot": 251,
+     "value": 1,
+     "neq": false
+    }
+   ],
+   "clear_pc": "0x109FD",
+   "loader_186": "0x10A70",
+   "loader_187": "0x10A91",
+   "adds_b": "0x10A78"
+  },
+  {
+   "fn": "0x10A98",
+   "instr": 66,
+   "callers": 8,
+   "title": "白の家・玄関",
+   "g862": 1,
+   "g862_writes": [
+    {
+     "pc": "0x10AB1",
+     "value": 1
+    }
+   ],
+   "variants": [
+    "BG027_000",
+    "BG027_100"
+   ],
+   "variant_pcs": [
+    {
+     "pc": "0x10AD7",
+     "s": "BG027_000"
+    },
+    {
+     "pc": "0x10AF6",
+     "s": "BG027_000"
+    },
+    {
+     "pc": "0x10B14",
+     "s": "BG027_100"
+    },
+    {
+     "pc": "0x10B28",
+     "s": "BG027_000"
+    }
+   ],
+   "compares": [
+    {
+     "pc": "0x10ACE",
+     "slot": 253,
+     "value": -1,
+     "neq": false
+    },
+    {
+     "pc": "0x10B0C",
+     "slot": 254,
+     "value": 1,
+     "neq": false
+    }
+   ],
+   "clear_pc": "0x10AB6",
+   "loader_186": "0x10B48",
+   "loader_187": "0x10B69",
+   "adds_b": "0x10B50"
+  },
+  {
+   "fn": "0x10B70",
+   "instr": 130,
+   "callers": 0,
+   "title": "旅先の旅籠",
+   "g862": 1,
+   "g862_writes": [
+    {
+     "pc": "0x10B87",
+     "value": 1
+    }
+   ],
+   "variants": [
+    "BG029_000"
+   ],
+   "variant_pcs": [
+    {
+     "pc": "0x10BAD",
+     "s": "BG029_000"
+    },
+    {
+     "pc": "0x10C25",
+     "s": "BG029_000"
+    },
+    {
+     "pc": "0x10C46",
+     "s": "BG029_000"
+    },
+    {
+     "pc": "0x10C72",
+     "s": "BG029_000"
+    },
+    {
+     "pc": "0x10CAA",
+     "s": "BG029_000"
+    }
+   ],
+   "compares": [
+    {
+     "pc": "0x10BA4",
+     "slot": 253,
+     "value": -1,
+     "neq": false
+    },
+    {
+     "pc": "0x10BCC",
+     "slot": 252,
+     "value": 1,
+     "neq": false
+    },
+    {
+     "pc": "0x10BE0",
+     "slot": 252,
+     "value": 2,
+     "neq": false
+    },
+    {
+     "pc": "0x10BF4",
+     "slot": 252,
+     "value": 3,
+     "neq": false
+    }
+   ],
+   "clear_pc": "0x10B8C",
+   "loader_186": "0x10CCA",
+   "loader_187": "0x10CEB",
+   "adds_b": "0x10CD2"
+  },
+  {
+   "fn": "0x10CF2",
+   "instr": 130,
+   "callers": 0,
+   "title": "朝霧の街",
+   "g862": 0,
+   "g862_writes": [
+    {
+     "pc": "0x10D07",
+     "value": 0
+    }
+   ],
+   "variants": [
+    "BG030_000"
+   ],
+   "variant_pcs": [
+    {
+     "pc": "0x10D2D",
+     "s": "BG030_000"
+    },
+    {
+     "pc": "0x10DA5",
+     "s": "BG030_000"
+    },
+    {
+     "pc": "0x10DC6",
+     "s": "BG030_000"
+    },
+    {
+     "pc": "0x10DF2",
+     "s": "BG030_000"
+    },
+    {
+     "pc": "0x10E2A",
+     "s": "BG030_000"
+    }
+   ],
+   "compares": [
+    {
+     "pc": "0x10D24",
+     "slot": 253,
+     "value": -1,
+     "neq": false
+    },
+    {
+     "pc": "0x10D4C",
+     "slot": 252,
+     "value": 1,
+     "neq": false
+    },
+    {
+     "pc": "0x10D60",
+     "slot": 252,
+     "value": 2,
+     "neq": false
+    },
+    {
+     "pc": "0x10D74",
+     "slot": 252,
+     "value": 3,
+     "neq": false
+    }
+   ],
+   "clear_pc": "0x10D0C",
+   "loader_186": "0x10E4A",
+   "loader_187": "0x10E6B",
+   "adds_b": "0x10E52"
+  },
+  {
+   "fn": "0x10E72",
+   "instr": 145,
+   "callers": 2,
+   "title": "とある名もないふたりの話・遊郭のある町",
+   "g862": 0,
+   "g862_writes": [
+    {
+     "pc": "0x10EA5",
+     "value": 0
+    }
+   ],
+   "variants": [
+    "BG031_000",
+    "BG031_001"
+   ],
+   "variant_pcs": [
+    {
+     "pc": "0x10ECB",
+     "s": "BG031_000"
+    },
+    {
+     "pc": "0x10F43",
+     "s": "BG031_000"
+    },
+    {
+     "pc": "0x10F6E",
+     "s": "BG031_001"
+    },
+    {
+     "pc": "0x10F82",
+     "s": "BG031_000"
+    },
+    {
+     "pc": "0x10FB8",
+     "s": "BG031_001"
+    },
+    {
+     "pc": "0x10FCC",
+     "s": "BG031_000"
+    },
+    {
+     "pc": "0x11002",
+     "s": "BG031_001"
+    },
+    {
+     "pc": "0x11016",
+     "s": "BG031_000"
+    }
+   ],
+   "compares": [
+    {
+     "pc": "0x10EC2",
+     "slot": 253,
+     "value": -1,
+     "neq": false
+    },
+    {
+     "pc": "0x10EEA",
+     "slot": 252,
+     "value": 1,
+     "neq": false
+    },
+    {
+     "pc": "0x10EFE",
+     "slot": 252,
+     "value": 2,
+     "neq": false
+    },
+    {
+     "pc": "0x10F12",
+     "slot": 252,
+     "value": 3,
+     "neq": false
+    },
+    {
+     "pc": "0x10F66",
+     "slot": 251,
+     "value": 1,
+     "neq": false
+    },
+    {
+     "pc": "0x10FB0",
+     "slot": 251,
+     "value": 1,
+     "neq": false
+    },
+    {
+     "pc": "0x10FFA",
+     "slot": 251,
+     "value": 1,
+     "neq": false
+    }
+   ],
+   "clear_pc": "0x10EAA",
+   "loader_186": "0x11036",
+   "loader_187": "0x11057",
+   "adds_b": "0x1103E"
+  },
+  {
+   "fn": "0x1105E",
+   "instr": 130,
+   "callers": 0,
+   "title": "とある名もないふたりの話・遊郭「いざなぎ」・建物の中",
+   "g862": 1,
+   "g862_writes": [
+    {
+     "pc": "0x1109F",
+     "value": 1
+    }
+   ],
+   "variants": [
+    "BG032_000"
+   ],
+   "variant_pcs": [
+    {
+     "pc": "0x110C5",
+     "s": "BG032_000"
+    },
+    {
+     "pc": "0x1113D",
+     "s": "BG032_000"
+    },
+    {
+     "pc": "0x1115E",
+     "s": "BG032_000"
+    },
+    {
+     "pc": "0x1118A",
+     "s": "BG032_000"
+    },
+    {
+     "pc": "0x111C2",
+     "s": "BG032_000"
+    }
+   ],
+   "compares": [
+    {
+     "pc": "0x110BC",
+     "slot": 253,
+     "value": -1,
+     "neq": false
+    },
+    {
+     "pc": "0x110E4",
+     "slot": 252,
+     "value": 1,
+     "neq": false
+    },
+    {
+     "pc": "0x110F8",
+     "slot": 252,
+     "value": 2,
+     "neq": false
+    },
+    {
+     "pc": "0x1110C",
+     "slot": 252,
+     "value": 3,
+     "neq": false
+    }
+   ],
+   "clear_pc": "0x110A4",
+   "loader_186": "0x111E2",
+   "loader_187": "0x11203",
+   "adds_b": "0x111EA"
+  },
+  {
+   "fn": "0x1120A",
+   "instr": 73,
+   "callers": 2,
+   "title": "とある名もないふたりの話・丘",
+   "g862": 0,
+   "g862_writes": [
+    {
+     "pc": "0x11233",
+     "value": 0
+    }
+   ],
+   "variants": [
+    "BG033_000",
+    "BG033_001"
+   ],
+   "variant_pcs": [
+    {
+     "pc": "0x1126A",
+     "s": "BG033_000"
+    },
+    {
+     "pc": "0x11295",
+     "s": "BG033_001"
+    },
+    {
+     "pc": "0x112A9",
+     "s": "BG033_000"
+    }
+   ],
+   "compares": [
+    {
+     "pc": "0x11261",
+     "slot": 253,
+     "value": -1,
+     "neq": false
+    },
+    {
+     "pc": "0x1128D",
+     "slot": 254,
+     "value": 1,
+     "neq": false
+    }
+   ],
+   "clear_pc": "0x11238",
+   "loader_186": "0x112C9",
+   "loader_187": "0x112EA",
+   "adds_b": "0x112D1"
+  },
+  {
+   "fn": "0x112F1",
+   "instr": 112,
+   "callers": 0,
+   "title": "流星群の夜に・人間庭園",
+   "g862": 1,
+   "g862_writes": [
+    {
+     "pc": "0x11314",
+     "value": 1
+    }
+   ],
+   "variants": [
+    "BG035_000"
+   ],
+   "variant_pcs": [
+    {
+     "pc": "0x1133A",
+     "s": "BG035_000"
+    },
+    {
+     "pc": "0x113B2",
+     "s": "BG035_000"
+    },
+    {
+     "pc": "0x113C6",
+     "s": "BG035_000"
+    },
+    {
+     "pc": "0x113E5",
+     "s": "BG035_000"
+    },
+    {
+     "pc": "0x11410",
+     "s": "BG035_000"
+    }
+   ],
+   "compares": [
+    {
+     "pc": "0x11331",
+     "slot": 253,
+     "value": -1,
+     "neq": false
+    },
+    {
+     "pc": "0x11359",
+     "slot": 252,
+     "value": 1,
+     "neq": false
+    },
+    {
+     "pc": "0x1136D",
+     "slot": 252,
+     "value": 2,
+     "neq": false
+    },
+    {
+     "pc": "0x11381",
+     "slot": 252,
+     "value": 3,
+     "neq": false
+    }
+   ],
+   "clear_pc": "0x11319",
+   "loader_186": "0x11430",
+   "loader_187": "0x11451",
+   "adds_b": "0x11438"
+  },
+  {
+   "fn": "0x11458",
+   "instr": 112,
+   "callers": 0,
+   "title": "流星群の夜に・四季の部屋",
+   "g862": 1,
+   "g862_writes": [
+    {
+     "pc": "0x1147D",
+     "value": 1
+    }
+   ],
+   "variants": [
+    "BG036_000"
+   ],
+   "variant_pcs": [
+    {
+     "pc": "0x114A3",
+     "s": "BG036_000"
+    },
+    {
+     "pc": "0x1151B",
+     "s": "BG036_000"
+    },
+    {
+     "pc": "0x1152F",
+     "s": "BG036_000"
+    },
+    {
+     "pc": "0x1154E",
+     "s": "BG036_000"
+    },
+    {
+     "pc": "0x11579",
+     "s": "BG036_000"
+    }
+   ],
+   "compares": [
+    {
+     "pc": "0x1149A",
+     "slot": 253,
+     "value": -1,
+     "neq": false
+    },
+    {
+     "pc": "0x114C2",
+     "slot": 252,
+     "value": 1,
+     "neq": false
+    },
+    {
+     "pc": "0x114D6",
+     "slot": 252,
+     "value": 2,
+     "neq": false
+    },
+    {
+     "pc": "0x114EA",
+     "slot": 252,
+     "value": 3,
+     "neq": false
+    }
+   ],
+   "clear_pc": "0x11482",
+   "loader_186": "0x11599",
+   "loader_187": "0x115BA",
+   "adds_b": "0x115A1"
+  },
+  {
+   "fn": "0x115C1",
+   "instr": 67,
+   "callers": 16,
+   "title": "最果ての古書店",
+   "g862": 1,
+   "g862_writes": [
+    {
+     "pc": "0x115DC",
+     "value": 1
+    }
+   ],
+   "variants": [
+    "BG038_000",
+    "BG038_500"
+   ],
+   "variant_pcs": [
+    {
+     "pc": "0x11614",
+     "s": "BG038_000"
+    },
+    {
+     "pc": "0x11632",
+     "s": "BG038_500"
+    },
+    {
+     "pc": "0x11646",
+     "s": "BG038_000"
+    }
+   ],
+   "compares": [
+    {
+     "pc": "0x1160B",
+     "slot": 253,
+     "value": -1,
+     "neq": false
+    },
+    {
+     "pc": "0x1162A",
+     "slot": 254,
+     "value": 1,
+     "neq": false
+    }
+   ],
+   "clear_pc": "0x115E1",
+   "loader_186": "0x11666",
+   "loader_187": "0x11687",
+   "adds_b": "0x1166E"
+  },
+  {
+   "fn": "0x1168E",
+   "instr": 238,
+   "callers": 60,
+   "title": "悠馬の教室",
+   "g862": 1,
+   "g862_writes": [
+    {
+     "pc": "0x116A5",
+     "value": 1
+    }
+   ],
+   "variants": [
+    "BG039_000",
+    "BG039_005",
+    "BG039_002",
+    "BG039_001",
+    "BG039_010",
+    "BG039_020"
+   ],
+   "variant_pcs": [
+    {
+     "pc": "0x116CB",
+     "s": "BG039_000"
+    },
+    {
+     "pc": "0x11743",
+     "s": "BG039_000"
+    },
+    {
+     "pc": "0x11788",
+     "s": "BG039_005"
+    },
+    {
+     "pc": "0x1179C",
+     "s": "BG039_000"
+    },
+    {
+     "pc": "0x117DC",
+     "s": "BG039_002"
+    },
+    {
+     "pc": "0x11846",
+     "s": "BG039_001"
+    },
+    {
+     "pc": "0x11866",
+     "s": "BG039_000"
+    },
+    {
+     "pc": "0x11891",
+     "s": "BG039_010"
+    },
+    {
+     "pc": "0x118C8",
+     "s": "BG039_020"
+    }
+   ],
+   "compares": [
+    {
+     "pc": "0x116C2",
+     "slot": 253,
+     "value": -1,
+     "neq": false
+    },
+    {
+     "pc": "0x116EA",
+     "slot": 252,
+     "value": 1,
+     "neq": false
+    },
+    {
+     "pc": "0x116FE",
+     "slot": 252,
+     "value": 2,
+     "neq": false
+    },
+    {
+     "pc": "0x11712",
+     "slot": 252,
+     "value": 3,
+     "neq": false
+    },
+    {
+     "pc": "0x11780",
+     "slot": 254,
+     "value": 1,
+     "neq": false
+    }
+   ],
+   "clear_pc": "0x116AA",
+   "loader_186": "0x118F4",
+   "loader_187": "0x11915",
+   "adds_b": "0x118FC"
+  },
+  {
+   "fn": "0x1191C",
+   "instr": 149,
+   "callers": 0,
+   "title": "加奈の教室",
+   "g862": 1,
+   "g862_writes": [
+    {
+     "pc": "0x11933",
+     "value": 1
+    }
+   ],
+   "variants": [
+    "BG040_000",
+    "BG040_010",
+    "BG040_030",
+    "BG040_020"
+   ],
+   "variant_pcs": [
+    {
+     "pc": "0x11959",
+     "s": "BG040_000"
+    },
+    {
+     "pc": "0x119D1",
+     "s": "BG040_000"
+    },
+    {
+     "pc": "0x119F1",
+     "s": "BG040_000"
+    },
+    {
+     "pc": "0x11A28",
+     "s": "BG040_010"
+    },
+    {
+     "pc": "0x11A69",
+     "s": "BG040_030"
+    },
+    {
+     "pc": "0x11A7D",
+     "s": "BG040_020"
+    }
+   ],
+   "compares": [
+    {
+     "pc": "0x11950",
+     "slot": 253,
+     "value": -1,
+     "neq": false
+    },
+    {
+     "pc": "0x11978",
+     "slot": 252,
+     "value": 1,
+     "neq": false
+    },
+    {
+     "pc": "0x1198C",
+     "slot": 252,
+     "value": 2,
+     "neq": false
+    },
+    {
+     "pc": "0x119A0",
+     "slot": 252,
+     "value": 3,
+     "neq": false
+    },
+    {
+     "pc": "0x11A61",
+     "slot": 254,
+     "value": 1,
+     "neq": false
+    }
+   ],
+   "clear_pc": "0x11938",
+   "loader_186": "0x11AA9",
+   "loader_187": "0x11ACA",
+   "adds_b": "0x11AB1"
+  },
+  {
+   "fn": "0x11AD1",
+   "instr": 220,
+   "callers": 8,
+   "title": "学校・廊下",
+   "g862": 1,
+   "g862_writes": [
+    {
+     "pc": "0x11AE8",
+     "value": 1
+    }
+   ],
+   "variants": [
+    "BG041_000",
+    "BG041_600",
+    "BG041_001",
+    "BG041_010",
+    "BG041_030",
+    "BG041_020"
+   ],
+   "variant_pcs": [
+    {
+     "pc": "0x11B0E",
+     "s": "BG041_000"
+    },
+    {
+     "pc": "0x11B86",
+     "s": "BG041_000"
+    },
+    {
+     "pc": "0x11BBF",
+     "s": "BG041_600"
+    },
+    {
+     "pc": "0x11BDF",
+     "s": "BG041_000"
+    },
+    {
+     "pc": "0x11C55",
+     "s": "BG041_001"
+    },
+    {
+     "pc": "0x11C75",
+     "s": "BG041_000"
+    },
+    {
+     "pc": "0x11CA0",
+     "s": "BG041_010"
+    },
+    {
+     "pc": "0x11CD5",
+     "s": "BG041_030"
+    },
+    {
+     "pc": "0x11CE9",
+     "s": "BG041_020"
+    }
+   ],
+   "compares": [
+    {
+     "pc": "0x11B05",
+     "slot": 253,
+     "value": -1,
+     "neq": false
+    },
+    {
+     "pc": "0x11B2D",
+     "slot": 252,
+     "value": 1,
+     "neq": false
+    },
+    {
+     "pc": "0x11B41",
+     "slot": 252,
+     "value": 2,
+     "neq": false
+    },
+    {
+     "pc": "0x11B55",
+     "slot": 252,
+     "value": 3,
+     "neq": false
+    },
+    {
+     "pc": "0x11BB7",
+     "slot": 254,
+     "value": 100,
+     "neq": false
+    },
+    {
+     "pc": "0x11CCD",
+     "slot": 254,
+     "value": 1,
+     "neq": false
+    }
+   ],
+   "clear_pc": "0x11AED",
+   "loader_186": "0x11D15",
+   "loader_187": "0x11D36",
+   "adds_b": "0x11D1D"
+  },
+  {
+   "fn": "0x11D3D",
+   "instr": 238,
+   "callers": 22,
+   "title": "学校・校門前",
+   "g862": 0,
+   "g862_writes": [
+    {
+     "pc": "0x11D56",
+     "value": 0
+    }
+   ],
+   "variants": [
+    "BG042_000",
+    "BG042_001",
+    "BG042_002",
+    "BG042_010",
+    "BG042_030",
+    "BG042_020"
+   ],
+   "variant_pcs": [
+    {
+     "pc": "0x11D7C",
+     "s": "BG042_000"
+    },
+    {
+     "pc": "0x11DF4",
+     "s": "BG042_000"
+    },
+    {
+     "pc": "0x11E3B",
+     "s": "BG042_000"
+    },
+    {
+     "pc": "0x11E79",
+     "s": "BG042_001"
+    },
+    {
+     "pc": "0x11EB7",
+     "s": "BG042_002"
+    },
+    {
+     "pc": "0x11EE3",
+     "s": "BG042_000"
+    },
+    {
+     "pc": "0x11F1F",
+     "s": "BG042_010"
+    },
+    {
+     "pc": "0x11F6C",
+     "s": "BG042_030"
+    },
+    {
+     "pc": "0x11F80",
+     "s": "BG042_020"
+    }
+   ],
+   "compares": [
+    {
+     "pc": "0x11D73",
+     "slot": 253,
+     "value": -1,
+     "neq": false
+    },
+    {
+     "pc": "0x11D9B",
+     "slot": 252,
+     "value": 1,
+     "neq": false
+    },
+    {
+     "pc": "0x11DAF",
+     "slot": 252,
+     "value": 2,
+     "neq": false
+    },
+    {
+     "pc": "0x11DC3",
+     "slot": 252,
+     "value": 3,
+     "neq": false
+    },
+    {
+     "pc": "0x11F64",
+     "slot": 254,
+     "value": 1,
+     "neq": false
+    }
+   ],
+   "clear_pc": "0x11D5B",
+   "loader_186": "0x11FAC",
+   "loader_187": "0x11FCD",
+   "adds_b": "0x11FB4"
+  },
+  {
+   "fn": "0x11FD9",
+   "instr": 194,
+   "callers": 28,
+   "title": "学校・屋上",
+   "g862": 0,
+   "g862_writes": [
+    {
+     "pc": "0x11FF0",
+     "value": 0
+    }
+   ],
+   "variants": [
+    "BG043_000",
+    "BG043_500",
+    "BG043_600",
+    "BG043_010",
+    "BG043_520",
+    "BG043_020"
+   ],
+   "variant_pcs": [
+    {
+     "pc": "0x12016",
+     "s": "BG043_000"
+    },
+    {
+     "pc": "0x1208E",
+     "s": "BG043_000"
+    },
+    {
+     "pc": "0x120AC",
+     "s": "BG043_500"
+    },
+    {
+     "pc": "0x120CA",
+     "s": "BG043_600"
+    },
+    {
+     "pc": "0x12102",
+     "s": "BG043_000"
+    },
+    {
+     "pc": "0x12145",
+     "s": "BG043_010"
+    },
+    {
+     "pc": "0x1217A",
+     "s": "BG043_520"
+    },
+    {
+     "pc": "0x12198",
+     "s": "BG043_520"
+    },
+    {
+     "pc": "0x121C4",
+     "s": "BG043_020"
+    }
+   ],
+   "compares": [
+    {
+     "pc": "0x1200D",
+     "slot": 253,
+     "value": -1,
+     "neq": false
+    },
+    {
+     "pc": "0x12035",
+     "slot": 252,
+     "value": 1,
+     "neq": false
+    },
+    {
+     "pc": "0x12049",
+     "slot": 252,
+     "value": 2,
+     "neq": false
+    },
+    {
+     "pc": "0x1205D",
+     "slot": 252,
+     "value": 3,
+     "neq": false
+    },
+    {
+     "pc": "0x120A4",
+     "slot": 254,
+     "value": 1,
+     "neq": false
+    },
+    {
+     "pc": "0x120C2",
+     "slot": 254,
+     "value": 100,
+     "neq": false
+    },
+    {
+     "pc": "0x12172",
+     "slot": 254,
+     "value": 1,
+     "neq": false
+    },
+    {
+     "pc": "0x12190",
+     "slot": 254,
+     "value": 2,
+     "neq": false
+    }
+   ],
+   "clear_pc": "0x11FF5",
+   "loader_186": "0x121F0",
+   "loader_187": "0x12211",
+   "adds_b": "0x121F8"
+  },
+  {
+   "fn": "0x12218",
+   "instr": 132,
+   "callers": 7,
+   "title": "学校・階段",
+   "g862": 1,
+   "g862_writes": [
+    {
+     "pc": "0x1222F",
+     "value": 1
+    }
+   ],
+   "variants": [
+    "BG044_000",
+    "BG044_600",
+    "BG044_010",
+    "BG044_030",
+    "BG044_020"
+   ],
+   "variant_pcs": [
+    {
+     "pc": "0x12255",
+     "s": "BG044_000"
+    },
+    {
+     "pc": "0x122CD",
+     "s": "BG044_000"
+    },
+    {
+     "pc": "0x122EB",
+     "s": "BG044_600"
+    },
+    {
+     "pc": "0x122FF",
+     "s": "BG044_000"
+    },
+    {
+     "pc": "0x1231E",
+     "s": "BG044_010"
+    },
+    {
+     "pc": "0x12353",
+     "s": "BG044_030"
+    },
+    {
+     "pc": "0x12367",
+     "s": "BG044_020"
+    }
+   ],
+   "compares": [
+    {
+     "pc": "0x1224C",
+     "slot": 253,
+     "value": -1,
+     "neq": false
+    },
+    {
+     "pc": "0x12274",
+     "slot": 252,
+     "value": 1,
+     "neq": false
+    },
+    {
+     "pc": "0x12288",
+     "slot": 252,
+     "value": 2,
+     "neq": false
+    },
+    {
+     "pc": "0x1229C",
+     "slot": 252,
+     "value": 3,
+     "neq": false
+    },
+    {
+     "pc": "0x122E3",
+     "slot": 254,
+     "value": 100,
+     "neq": false
+    },
+    {
+     "pc": "0x1234B",
+     "slot": 254,
+     "value": 1,
+     "neq": false
+    }
+   ],
+   "clear_pc": "0x12234",
+   "loader_186": "0x12393",
+   "loader_187": "0x123B4",
+   "adds_b": "0x1239B"
+  },
+  {
+   "fn": "0x123BB",
+   "instr": 125,
+   "callers": 0,
+   "title": "学校・放送室",
+   "g862": 1,
+   "g862_writes": [
+    {
+     "pc": "0x123D4",
+     "value": 1
+    }
+   ],
+   "variants": [
+    "BG045_000",
+    "BG045_010",
+    "BG045_030",
+    "BG045_020"
+   ],
+   "variant_pcs": [
+    {
+     "pc": "0x123FA",
+     "s": "BG045_000"
+    },
+    {
+     "pc": "0x12472",
+     "s": "BG045_000"
+    },
+    {
+     "pc": "0x12486",
+     "s": "BG045_000"
+    },
+    {
+     "pc": "0x124A5",
+     "s": "BG045_010"
+    },
+    {
+     "pc": "0x124DA",
+     "s": "BG045_030"
+    },
+    {
+     "pc": "0x124EE",
+     "s": "BG045_020"
+    }
+   ],
+   "compares": [
+    {
+     "pc": "0x123F1",
+     "slot": 253,
+     "value": -1,
+     "neq": false
+    },
+    {
+     "pc": "0x12419",
+     "slot": 252,
+     "value": 1,
+     "neq": false
+    },
+    {
+     "pc": "0x1242D",
+     "slot": 252,
+     "value": 2,
+     "neq": false
+    },
+    {
+     "pc": "0x12441",
+     "slot": 252,
+     "value": 3,
+     "neq": false
+    },
+    {
+     "pc": "0x124D2",
+     "slot": 254,
+     "value": 1,
+     "neq": false
+    }
+   ],
+   "clear_pc": "0x123D9",
+   "loader_186": "0x1251A",
+   "loader_187": "0x1253B",
+   "adds_b": "0x12522"
+  },
+  {
+   "fn": "0x12542",
+   "instr": 125,
+   "callers": 65,
+   "title": "悠馬のアパートの部屋",
+   "g862": 1,
+   "g862_writes": [
+    {
+     "pc": "0x12563",
+     "value": 1
+    }
+   ],
+   "variants": [
+    "BG046_000",
+    "BG046_010",
+    "BG046_030",
+    "BG046_020"
+   ],
+   "variant_pcs": [
+    {
+     "pc": "0x12589",
+     "s": "BG046_000"
+    },
+    {
+     "pc": "0x12601",
+     "s": "BG046_000"
+    },
+    {
+     "pc": "0x12615",
+     "s": "BG046_000"
+    },
+    {
+     "pc": "0x12634",
+     "s": "BG046_010"
+    },
+    {
+     "pc": "0x12669",
+     "s": "BG046_030"
+    },
+    {
+     "pc": "0x1267D",
+     "s": "BG046_020"
+    }
+   ],
+   "compares": [
+    {
+     "pc": "0x12580",
+     "slot": 253,
+     "value": -1,
+     "neq": false
+    },
+    {
+     "pc": "0x125A8",
+     "slot": 252,
+     "value": 1,
+     "neq": false
+    },
+    {
+     "pc": "0x125BC",
+     "slot": 252,
+     "value": 2,
+     "neq": false
+    },
+    {
+     "pc": "0x125D0",
+     "slot": 252,
+     "value": 3,
+     "neq": false
+    },
+    {
+     "pc": "0x12661",
+     "slot": 254,
+     "value": 1,
+     "neq": false
+    }
+   ],
+   "clear_pc": "0x12568",
+   "loader_186": "0x126A9",
+   "loader_187": "0x126CA",
+   "adds_b": "0x126B1"
+  },
+  {
+   "fn": "0x126D1",
+   "instr": 161,
+   "callers": 24,
+   "title": "アパートの外",
+   "g862": 0,
+   "g862_writes": [
+    {
+     "pc": "0x126EA",
+     "value": 0
+    }
+   ],
+   "variants": [
+    "BG047_000",
+    "BG047_010",
+    "BG047_030",
+    "BG047_020"
+   ],
+   "variant_pcs": [
+    {
+     "pc": "0x12710",
+     "s": "BG047_000"
+    },
+    {
+     "pc": "0x12788",
+     "s": "BG047_000"
+    },
+    {
+     "pc": "0x127B4",
+     "s": "BG047_000"
+    },
+    {
+     "pc": "0x127EB",
+     "s": "BG047_010"
+    },
+    {
+     "pc": "0x12838",
+     "s": "BG047_030"
+    },
+    {
+     "pc": "0x1284C",
+     "s": "BG047_020"
+    }
+   ],
+   "compares": [
+    {
+     "pc": "0x12707",
+     "slot": 253,
+     "value": -1,
+     "neq": false
+    },
+    {
+     "pc": "0x1272F",
+     "slot": 252,
+     "value": 1,
+     "neq": false
+    },
+    {
+     "pc": "0x12743",
+     "slot": 252,
+     "value": 2,
+     "neq": false
+    },
+    {
+     "pc": "0x12757",
+     "slot": 252,
+     "value": 3,
+     "neq": false
+    },
+    {
+     "pc": "0x12830",
+     "slot": 254,
+     "value": 1,
+     "neq": false
+    }
+   ],
+   "clear_pc": "0x126EF",
+   "loader_186": "0x12878",
+   "loader_187": "0x12899",
+   "adds_b": "0x12880"
+  },
+  {
+   "fn": "0x128A0",
+   "instr": 324,
+   "callers": 61,
+   "title": "商店街",
+   "g862": 0,
+   "g862_writes": [
+    {
+     "pc": "0x128C0",
+     "value": 0
+    }
+   ],
+   "variants": [
+    "BG048_000",
+    "BG048_500",
+    "BG048_001",
+    "BG048_010",
+    "BG048_011",
+    "BG048_520",
+    "BG048_020",
+    "BG048_021"
+   ],
+   "variant_pcs": [
+    {
+     "pc": "0x128E6",
+     "s": "BG048_000"
+    },
+    {
+     "pc": "0x1295E",
+     "s": "BG048_000"
+    },
+    {
+     "pc": "0x12987",
+     "s": "BG048_500"
+    },
+    {
+     "pc": "0x129BF",
+     "s": "BG048_000"
+    },
+    {
+     "pc": "0x12A01",
+     "s": "BG048_001"
+    },
+    {
+     "pc": "0x12A2D",
+     "s": "BG048_000"
+    },
+    {
+     "pc": "0x12A7B",
+     "s": "BG048_010"
+    },
+    {
+     "pc": "0x12ABD",
+     "s": "BG048_011"
+    },
+    {
+     "pc": "0x12AE9",
+     "s": "BG048_010"
+    },
+    {
+     "pc": "0x12B29",
+     "s": "BG048_520"
+    },
+    {
+     "pc": "0x12B61",
+     "s": "BG048_020"
+    },
+    {
+     "pc": "0x12BA3",
+     "s": "BG048_021"
+    },
+    {
+     "pc": "0x12BCF",
+     "s": "BG048_020"
+    }
+   ],
+   "compares": [
+    {
+     "pc": "0x128DD",
+     "slot": 253,
+     "value": -1,
+     "neq": false
+    },
+    {
+     "pc": "0x12905",
+     "slot": 252,
+     "value": 1,
+     "neq": false
+    },
+    {
+     "pc": "0x12919",
+     "slot": 252,
+     "value": 2,
+     "neq": false
+    },
+    {
+     "pc": "0x1292D",
+     "slot": 252,
+     "value": 3,
+     "neq": false
+    },
+    {
+     "pc": "0x1297F",
+     "slot": 254,
+     "value": 1,
+     "neq": false
+    },
+    {
+     "pc": "0x129D5",
+     "slot": 251,
+     "value": 1,
+     "neq": false
+    },
+    {
+     "pc": "0x12A91",
+     "slot": 251,
+     "value": 1,
+     "neq": false
+    },
+    {
+     "pc": "0x12B21",
+     "slot": 254,
+     "value": 1,
+     "neq": false
+    },
+    {
+     "pc": "0x12B77",
+     "slot": 251,
+     "value": 1,
+     "neq": false
+    }
+   ],
+   "clear_pc": "0x128C5",
+   "loader_186": "0x12BFB",
+   "loader_187": "0x12C1C",
+   "adds_b": "0x12C03"
+  },
+  {
+   "fn": "0x12C23",
+   "instr": 125,
+   "callers": 0,
+   "title": "商店街・路地裏",
+   "g862": 0,
+   "g862_writes": [
+    {
+     "pc": "0x12C3E",
+     "value": 0
+    }
+   ],
+   "variants": [
+    "BG049_000",
+    "BG049_010",
+    "BG049_030",
+    "BG049_020"
+   ],
+   "variant_pcs": [
+    {
+     "pc": "0x12C64",
+     "s": "BG049_000"
+    },
+    {
+     "pc": "0x12CDC",
+     "s": "BG049_000"
+    },
+    {
+     "pc": "0x12CF0",
+     "s": "BG049_000"
+    },
+    {
+     "pc": "0x12D0F",
+     "s": "BG049_010"
+    },
+    {
+     "pc": "0x12D44",
+     "s": "BG049_030"
+    },
+    {
+     "pc": "0x12D58",
+     "s": "BG049_020"
+    }
+   ],
+   "compares": [
+    {
+     "pc": "0x12C5B",
+     "slot": 253,
+     "value": -1,
+     "neq": false
+    },
+    {
+     "pc": "0x12C83",
+     "slot": 252,
+     "value": 1,
+     "neq": false
+    },
+    {
+     "pc": "0x12C97",
+     "slot": 252,
+     "value": 2,
+     "neq": false
+    },
+    {
+     "pc": "0x12CAB",
+     "slot": 252,
+     "value": 3,
+     "neq": false
+    },
+    {
+     "pc": "0x12D3C",
+     "slot": 254,
+     "value": 1,
+     "neq": false
+    }
+   ],
+   "clear_pc": "0x12C43",
+   "loader_186": "0x12D84",
+   "loader_187": "0x12DA5",
+   "adds_b": "0x12D8C"
+  },
+  {
+   "fn": "0x12DAC",
+   "instr": 189,
+   "callers": 61,
+   "title": "海沿いの道",
+   "g862": 0,
+   "g862_writes": [
+    {
+     "pc": "0x12DC3",
+     "value": 0
+    }
+   ],
+   "variants": [
+    "BG050_000",
+    "BG050_010",
+    "BG050_030",
+    "BG050_020"
+   ],
+   "variant_pcs": [
+    {
+     "pc": "0x12DE9",
+     "s": "BG050_000"
+    },
+    {
+     "pc": "0x12E61",
+     "s": "BG050_000"
+    },
+    {
+     "pc": "0x12EA5",
+     "s": "BG050_000"
+    },
+    {
+     "pc": "0x12EED",
+     "s": "BG050_010"
+    },
+    {
+     "pc": "0x12F46",
+     "s": "BG050_030"
+    },
+    {
+     "pc": "0x12F5A",
+     "s": "BG050_020"
+    }
+   ],
+   "compares": [
+    {
+     "pc": "0x12DE0",
+     "slot": 253,
+     "value": -1,
+     "neq": false
+    },
+    {
+     "pc": "0x12E08",
+     "slot": 252,
+     "value": 1,
+     "neq": false
+    },
+    {
+     "pc": "0x12E1C",
+     "slot": 252,
+     "value": 2,
+     "neq": false
+    },
+    {
+     "pc": "0x12E30",
+     "slot": 252,
+     "value": 3,
+     "neq": false
+    },
+    {
+     "pc": "0x12F3E",
+     "slot": 254,
+     "value": 1,
+     "neq": false
+    }
+   ],
+   "clear_pc": "0x12DC8",
+   "loader_186": "0x12F86",
+   "loader_187": "0x12FA7",
+   "adds_b": "0x12F8E"
+  },
+  {
+   "fn": "0x12FB3",
+   "instr": 149,
+   "callers": 3,
+   "title": "商店街・銭湯「はなのゆ」",
+   "g862": 0,
+   "g862_writes": [
+    {
+     "pc": "0x12FD8",
+     "value": 0
+    }
+   ],
+   "variants": [
+    "BG051_000",
+    "BG051_020"
+   ],
+   "variant_pcs": [
+    {
+     "pc": "0x12FFE",
+     "s": "BG051_000"
+    },
+    {
+     "pc": "0x13076",
+     "s": "BG051_020"
+    },
+    {
+     "pc": "0x13096",
+     "s": "BG051_020"
+    },
+    {
+     "pc": "0x130C1",
+     "s": "BG051_020"
+    },
+    {
+     "pc": "0x1310E",
+     "s": "BG051_020"
+    },
+    {
+     "pc": "0x13122",
+     "s": "BG051_020"
+    }
+   ],
+   "compares": [
+    {
+     "pc": "0x12FF5",
+     "slot": 253,
+     "value": -1,
+     "neq": false
+    },
+    {
+     "pc": "0x1301D",
+     "slot": 252,
+     "value": 1,
+     "neq": false
+    },
+    {
+     "pc": "0x13031",
+     "slot": 252,
+     "value": 2,
+     "neq": false
+    },
+    {
+     "pc": "0x13045",
+     "slot": 252,
+     "value": 3,
+     "neq": false
+    },
+    {
+     "pc": "0x13106",
+     "slot": 254,
+     "value": 1,
+     "neq": false
+    }
+   ],
+   "clear_pc": "0x12FDD",
+   "loader_186": "0x1314E",
+   "loader_187": "0x1316F",
+   "adds_b": "0x13156"
+  },
+  {
+   "fn": "0x13176",
+   "instr": 125,
+   "callers": 0,
+   "title": "商店街・銭湯「はなのゆ」・内部",
+   "g862": 1,
+   "g862_writes": [
+    {
+     "pc": "0x131A1",
+     "value": 1
+    }
+   ],
+   "variants": [
+    "BG052_000",
+    "BG052_010",
+    "BG052_030",
+    "BG052_020"
+   ],
+   "variant_pcs": [
+    {
+     "pc": "0x131C7",
+     "s": "BG052_000"
+    },
+    {
+     "pc": "0x1323F",
+     "s": "BG052_000"
+    },
+    {
+     "pc": "0x13253",
+     "s": "BG052_000"
+    },
+    {
+     "pc": "0x13272",
+     "s": "BG052_010"
+    },
+    {
+     "pc": "0x132A7",
+     "s": "BG052_030"
+    },
+    {
+     "pc": "0x132BB",
+     "s": "BG052_020"
+    }
+   ],
+   "compares": [
+    {
+     "pc": "0x131BE",
+     "slot": 253,
+     "value": -1,
+     "neq": false
+    },
+    {
+     "pc": "0x131E6",
+     "slot": 252,
+     "value": 1,
+     "neq": false
+    },
+    {
+     "pc": "0x131FA",
+     "slot": 252,
+     "value": 2,
+     "neq": false
+    },
+    {
+     "pc": "0x1320E",
+     "slot": 252,
+     "value": 3,
+     "neq": false
+    },
+    {
+     "pc": "0x1329F",
+     "slot": 254,
+     "value": 1,
+     "neq": false
+    }
+   ],
+   "clear_pc": "0x131A6",
+   "loader_186": "0x132E7",
+   "loader_187": "0x13308",
+   "adds_b": "0x132EF"
+  },
+  {
+   "fn": "0x1330F",
+   "instr": 125,
+   "callers": 0,
+   "title": "商店街・銭湯「はなのゆ」・女湯、脱衣所",
+   "g862": 1,
+   "g862_writes": [
+    {
+     "pc": "0x13342",
+     "value": 1
+    }
+   ],
+   "variants": [
+    "BG053_000",
+    "BG053_010",
+    "BG053_030",
+    "BG053_020"
+   ],
+   "variant_pcs": [
+    {
+     "pc": "0x13368",
+     "s": "BG053_000"
+    },
+    {
+     "pc": "0x133E0",
+     "s": "BG053_000"
+    },
+    {
+     "pc": "0x133F4",
+     "s": "BG053_000"
+    },
+    {
+     "pc": "0x13413",
+     "s": "BG053_010"
+    },
+    {
+     "pc": "0x13448",
+     "s": "BG053_030"
+    },
+    {
+     "pc": "0x1345C",
+     "s": "BG053_020"
+    }
+   ],
+   "compares": [
+    {
+     "pc": "0x1335F",
+     "slot": 253,
+     "value": -1,
+     "neq": false
+    },
+    {
+     "pc": "0x13387",
+     "slot": 252,
+     "value": 1,
+     "neq": false
+    },
+    {
+     "pc": "0x1339B",
+     "slot": 252,
+     "value": 2,
+     "neq": false
+    },
+    {
+     "pc": "0x133AF",
+     "slot": 252,
+     "value": 3,
+     "neq": false
+    },
+    {
+     "pc": "0x13440",
+     "slot": 254,
+     "value": 1,
+     "neq": false
+    }
+   ],
+   "clear_pc": "0x13347",
+   "loader_186": "0x13488",
+   "loader_187": "0x134A9",
+   "adds_b": "0x13490"
+  },
+  {
+   "fn": "0x134B0",
+   "instr": 161,
+   "callers": 2,
+   "title": "公園",
+   "g862": 0,
+   "g862_writes": [
+    {
+     "pc": "0x134C1",
+     "value": 0
+    }
+   ],
+   "variants": [
+    "BG061_000",
+    "BG061_010",
+    "BG061_030",
+    "BG061_020"
+   ],
+   "variant_pcs": [
+    {
+     "pc": "0x134E7",
+     "s": "BG061_000"
+    },
+    {
+     "pc": "0x1355F",
+     "s": "BG061_000"
+    },
+    {
+     "pc": "0x1358B",
+     "s": "BG061_000"
+    },
+    {
+     "pc": "0x135C2",
+     "s": "BG061_010"
+    },
+    {
+     "pc": "0x1360F",
+     "s": "BG061_030"
+    },
+    {
+     "pc": "0x13623",
+     "s": "BG061_020"
+    }
+   ],
+   "compares": [
+    {
+     "pc": "0x134DE",
+     "slot": 253,
+     "value": -1,
+     "neq": false
+    },
+    {
+     "pc": "0x13506",
+     "slot": 252,
+     "value": 1,
+     "neq": false
+    },
+    {
+     "pc": "0x1351A",
+     "slot": 252,
+     "value": 2,
+     "neq": false
+    },
+    {
+     "pc": "0x1352E",
+     "slot": 252,
+     "value": 3,
+     "neq": false
+    },
+    {
+     "pc": "0x13607",
+     "slot": 254,
+     "value": 1,
+     "neq": false
+    }
+   ],
+   "clear_pc": "0x134C6",
+   "loader_186": "0x1364F",
+   "loader_187": "0x13670",
+   "adds_b": "0x13657"
+  },
+  {
+   "fn": "0x13677",
+   "instr": 170,
+   "callers": 285,
+   "title": "空",
+   "g862": 0,
+   "g862_writes": [
+    {
+     "pc": "0x13686",
+     "value": 0
+    }
+   ],
+   "variants": [
+    "BG062_000",
+    "BG062_500",
+    "BG062_501",
+    "BG062_502",
+    "BG062_001",
+    "BG062_011",
+    "BG062_010",
+    "BG062_020"
+   ],
+   "variant_pcs": [
+    {
+     "pc": "0x136AC",
+     "s": "BG062_000"
+    },
+    {
+     "pc": "0x136CA",
+     "s": "BG062_500"
+    },
+    {
+     "pc": "0x136ED",
+     "s": "BG062_501"
+    },
+    {
+     "pc": "0x13710",
+     "s": "BG062_502"
+    },
+    {
+     "pc": "0x13788",
+     "s": "BG062_000"
+    },
+    {
+     "pc": "0x137A6",
+     "s": "BG062_001"
+    },
+    {
+     "pc": "0x137BA",
+     "s": "BG062_000"
+    },
+    {
+     "pc": "0x137E3",
+     "s": "BG062_011"
+    },
+    {
+     "pc": "0x137F7",
+     "s": "BG062_010"
+    },
+    {
+     "pc": "0x13830",
+     "s": "BG062_001"
+    },
+    {
+     "pc": "0x13848",
+     "s": "BG062_020"
+    }
+   ],
+   "compares": [
+    {
+     "pc": "0x136A3",
+     "slot": 253,
+     "value": -1,
+     "neq": false
+    },
+    {
+     "pc": "0x136C2",
+     "slot": 254,
+     "value": 1,
+     "neq": false
+    },
+    {
+     "pc": "0x136E5",
+     "slot": 254,
+     "value": 2,
+     "neq": false
+    },
+    {
+     "pc": "0x13708",
+     "slot": 254,
+     "value": 3,
+     "neq": false
+    },
+    {
+     "pc": "0x1372F",
+     "slot": 252,
+     "value": 1,
+     "neq": false
+    },
+    {
+     "pc": "0x13743",
+     "slot": 252,
+     "value": 2,
+     "neq": false
+    },
+    {
+     "pc": "0x13757",
+     "slot": 252,
+     "value": 3,
+     "neq": false
+    },
+    {
+     "pc": "0x1379E",
+     "slot": 254,
+     "value": 10,
+     "neq": false
+    },
+    {
+     "pc": "0x137DB",
+     "slot": 254,
+     "value": 10,
+     "neq": false
+    },
+    {
+     "pc": "0x13828",
+     "slot": 254,
+     "value": 10,
+     "neq": false
+    },
+    {
+     "pc": "0x1387B",
+     "slot": 0,
+     "value": 1,
+     "neq": true
+    }
+   ],
+   "clear_pc": "0x1368B",
+   "loader_186": "0x13874",
+   "loader_187": "0x1389F",
+   "adds_b": "0x13886"
+  },
+  {
+   "fn": "0x138A6",
+   "instr": 119,
+   "callers": 41,
+   "title": "空",
+   "g862": 0,
+   "g862_writes": [
+    {
+     "pc": "0x138B5",
+     "value": 0
+    }
+   ],
+   "variants": [
+    "BG062_025",
+    "BG062_030"
+   ],
+   "variant_pcs": [
+    {
+     "pc": "0x138DB",
+     "s": "BG062_025"
+    },
+    {
+     "pc": "0x13953",
+     "s": "BG062_025"
+    },
+    {
+     "pc": "0x13967",
+     "s": "BG062_025"
+    },
+    {
+     "pc": "0x13986",
+     "s": "BG062_025"
+    },
+    {
+     "pc": "0x139AF",
+     "s": "BG062_030"
+    },
+    {
+     "pc": "0x139C3",
+     "s": "BG062_025"
+    }
+   ],
+   "compares": [
+    {
+     "pc": "0x138D2",
+     "slot": 253,
+     "value": -1,
+     "neq": false
+    },
+    {
+     "pc": "0x138FA",
+     "slot": 252,
+     "value": 1,
+     "neq": false
+    },
+    {
+     "pc": "0x1390E",
+     "slot": 252,
+     "value": 2,
+     "neq": false
+    },
+    {
+     "pc": "0x13922",
+     "slot": 252,
+     "value": 3,
+     "neq": false
+    },
+    {
+     "pc": "0x139A7",
+     "slot": 254,
+     "value": 1,
+     "neq": false
+    }
+   ],
+   "clear_pc": "0x138BA",
+   "loader_186": "0x139EF",
+   "loader_187": "0x13A10",
+   "adds_b": "0x139F7"
+  },
+  {
+   "fn": "0x13A17",
+   "instr": 132,
+   "callers": 30,
+   "title": "空",
+   "g862": 0,
+   "g862_writes": [
+    {
+     "pc": "0x13A26",
+     "value": 0
+    }
+   ],
+   "variants": [
+    "BG063_000",
+    "BG062_600",
+    "BG063_010",
+    "BG063_030",
+    "BG063_020"
+   ],
+   "variant_pcs": [
+    {
+     "pc": "0x13A4C",
+     "s": "BG063_000"
+    },
+    {
+     "pc": "0x13AC4",
+     "s": "BG063_000"
+    },
+    {
+     "pc": "0x13AE2",
+     "s": "BG062_600"
+    },
+    {
+     "pc": "0x13AF6",
+     "s": "BG063_000"
+    },
+    {
+     "pc": "0x13B15",
+     "s": "BG063_010"
+    },
+    {
+     "pc": "0x13B4A",
+     "s": "BG063_030"
+    },
+    {
+     "pc": "0x13B5E",
+     "s": "BG063_020"
+    }
+   ],
+   "compares": [
+    {
+     "pc": "0x13A43",
+     "slot": 253,
+     "value": -1,
+     "neq": false
+    },
+    {
+     "pc": "0x13A6B",
+     "slot": 252,
+     "value": 1,
+     "neq": false
+    },
+    {
+     "pc": "0x13A7F",
+     "slot": 252,
+     "value": 2,
+     "neq": false
+    },
+    {
+     "pc": "0x13A93",
+     "slot": 252,
+     "value": 3,
+     "neq": false
+    },
+    {
+     "pc": "0x13ADA",
+     "slot": 254,
+     "value": 100,
+     "neq": false
+    },
+    {
+     "pc": "0x13B42",
+     "slot": 254,
+     "value": 1,
+     "neq": false
+    }
+   ],
+   "clear_pc": "0x13A2B",
+   "loader_186": "0x13B8A",
+   "loader_187": "0x13BAB",
+   "adds_b": "0x13B92"
+  },
+  {
+   "fn": "0x13BB2",
+   "instr": 125,
+   "callers": 5,
+   "title": "空",
+   "g862": 0,
+   "g862_writes": [
+    {
+     "pc": "0x13BC1",
+     "value": 0
+    }
+   ],
+   "variants": [
+    "BG063_100",
+    "BG063_110",
+    "BG105_010",
+    "BG063_120"
+   ],
+   "variant_pcs": [
+    {
+     "pc": "0x13BE7",
+     "s": "BG063_100"
+    },
+    {
+     "pc": "0x13C5F",
+     "s": "BG063_100"
+    },
+    {
+     "pc": "0x13C73",
+     "s": "BG063_100"
+    },
+    {
+     "pc": "0x13C92",
+     "s": "BG063_110"
+    },
+    {
+     "pc": "0x13CC8",
+     "s": "BG105_010"
+    },
+    {
+     "pc": "0x13CDC",
+     "s": "BG063_120"
+    }
+   ],
+   "compares": [
+    {
+     "pc": "0x13BDE",
+     "slot": 253,
+     "value": -1,
+     "neq": false
+    },
+    {
+     "pc": "0x13C06",
+     "slot": 252,
+     "value": 1,
+     "neq": false
+    },
+    {
+     "pc": "0x13C1A",
+     "slot": 252,
+     "value": 2,
+     "neq": false
+    },
+    {
+     "pc": "0x13C2E",
+     "slot": 252,
+     "value": 3,
+     "neq": false
+    },
+    {
+     "pc": "0x13CBF",
+     "slot": 254,
+     "value": 1000,
+     "neq": false
+    }
+   ],
+   "clear_pc": "0x13BC6",
+   "loader_186": "0x13D08",
+   "loader_187": "0x13D29",
+   "adds_b": "0x13D10"
+  },
+  {
+   "fn": "0x13D30",
+   "instr": 143,
+   "callers": 8,
+   "title": "空",
+   "g862": 0,
+   "g862_writes": [
+    {
+     "pc": "0x13D3F",
+     "value": 0
+    }
+   ],
+   "variants": [
+    "BG063_025",
+    "BG063_030"
+   ],
+   "variant_pcs": [
+    {
+     "pc": "0x13D65",
+     "s": "BG063_025"
+    },
+    {
+     "pc": "0x13DDD",
+     "s": "BG063_025"
+    },
+    {
+     "pc": "0x13DFD",
+     "s": "BG063_025"
+    },
+    {
+     "pc": "0x13E28",
+     "s": "BG063_025"
+    },
+    {
+     "pc": "0x13E69",
+     "s": "BG063_030"
+    },
+    {
+     "pc": "0x13E7D",
+     "s": "BG063_025"
+    }
+   ],
+   "compares": [
+    {
+     "pc": "0x13D5C",
+     "slot": 253,
+     "value": -1,
+     "neq": false
+    },
+    {
+     "pc": "0x13D84",
+     "slot": 252,
+     "value": 1,
+     "neq": false
+    },
+    {
+     "pc": "0x13D98",
+     "slot": 252,
+     "value": 2,
+     "neq": false
+    },
+    {
+     "pc": "0x13DAC",
+     "slot": 252,
+     "value": 3,
+     "neq": false
+    },
+    {
+     "pc": "0x13E61",
+     "slot": 254,
+     "value": 1,
+     "neq": false
+    }
+   ],
+   "clear_pc": "0x13D44",
+   "loader_186": "0x13EA9",
+   "loader_187": "0x13ECA",
+   "adds_b": "0x13EB1"
+  },
+  {
+   "fn": "0x13ED1",
+   "instr": 205,
+   "callers": 44,
+   "title": "灯台・周辺",
+   "g862": 0,
+   "g862_writes": [
+    {
+     "pc": "0x13EE8",
+     "value": 0
+    }
+   ],
+   "variants": [
+    "BG064_000",
+    "BG064_500",
+    "BG064_010",
+    "BG064_520",
+    "BG064_521",
+    "BG064_020"
+   ],
+   "variant_pcs": [
+    {
+     "pc": "0x13F0E",
+     "s": "BG064_000"
+    },
+    {
+     "pc": "0x13F86",
+     "s": "BG064_000"
+    },
+    {
+     "pc": "0x13FA4",
+     "s": "BG064_500"
+    },
+    {
+     "pc": "0x13FE8",
+     "s": "BG064_000"
+    },
+    {
+     "pc": "0x14037",
+     "s": "BG064_010"
+    },
+    {
+     "pc": "0x1406C",
+     "s": "BG064_520"
+    },
+    {
+     "pc": "0x1408A",
+     "s": "BG064_521"
+    },
+    {
+     "pc": "0x140C2",
+     "s": "BG064_020"
+    }
+   ],
+   "compares": [
+    {
+     "pc": "0x13F05",
+     "slot": 253,
+     "value": -1,
+     "neq": false
+    },
+    {
+     "pc": "0x13F2D",
+     "slot": 252,
+     "value": 1,
+     "neq": false
+    },
+    {
+     "pc": "0x13F41",
+     "slot": 252,
+     "value": 2,
+     "neq": false
+    },
+    {
+     "pc": "0x13F55",
+     "slot": 252,
+     "value": 3,
+     "neq": false
+    },
+    {
+     "pc": "0x13F9C",
+     "slot": 254,
+     "value": 1,
+     "neq": false
+    },
+    {
+     "pc": "0x14064",
+     "slot": 254,
+     "value": 1,
+     "neq": false
+    },
+    {
+     "pc": "0x14082",
+     "slot": 254,
+     "value": 2,
+     "neq": false
+    }
+   ],
+   "clear_pc": "0x13EED",
+   "loader_186": "0x140EE",
+   "loader_187": "0x1410F",
+   "adds_b": "0x140F6"
+  },
+  {
+   "fn": "0x14116",
+   "instr": 125,
+   "callers": 0,
+   "title": "灯台・バルコニー",
+   "g862": 0,
+   "g862_writes": [
+    {
+     "pc": "0x14133",
+     "value": 0
+    }
+   ],
+   "variants": [
+    "BG065_000",
+    "BG065_010",
+    "BG065_030",
+    "BG065_020"
+   ],
+   "variant_pcs": [
+    {
+     "pc": "0x14159",
+     "s": "BG065_000"
+    },
+    {
+     "pc": "0x141D1",
+     "s": "BG065_000"
+    },
+    {
+     "pc": "0x141E5",
+     "s": "BG065_000"
+    },
+    {
+     "pc": "0x14204",
+     "s": "BG065_010"
+    },
+    {
+     "pc": "0x14239",
+     "s": "BG065_030"
+    },
+    {
+     "pc": "0x1424D",
+     "s": "BG065_020"
+    }
+   ],
+   "compares": [
+    {
+     "pc": "0x14150",
+     "slot": 253,
+     "value": -1,
+     "neq": false
+    },
+    {
+     "pc": "0x14178",
+     "slot": 252,
+     "value": 1,
+     "neq": false
+    },
+    {
+     "pc": "0x1418C",
+     "slot": 252,
+     "value": 2,
+     "neq": false
+    },
+    {
+     "pc": "0x141A0",
+     "slot": 252,
+     "value": 3,
+     "neq": false
+    },
+    {
+     "pc": "0x14231",
+     "slot": 254,
+     "value": 1,
+     "neq": false
+    }
+   ],
+   "clear_pc": "0x14138",
+   "loader_186": "0x14279",
+   "loader_187": "0x1429A",
+   "adds_b": "0x14281"
+  },
+  {
+   "fn": "0x142A1",
+   "instr": 191,
+   "callers": 46,
+   "title": "海岸",
+   "g862": 0,
+   "g862_writes": [
+    {
+     "pc": "0x142B2",
+     "value": 0
+    }
+   ],
+   "variants": [
+    "BG066_000",
+    "BG066_010",
+    "BG066_030",
+    "BG066_020"
+   ],
+   "variant_pcs": [
+    {
+     "pc": "0x142D8",
+     "s": "BG066_000"
+    },
+    {
+     "pc": "0x14350",
+     "s": "BG066_000"
+    },
+    {
+     "pc": "0x14394",
+     "s": "BG066_000"
+    },
+    {
+     "pc": "0x143E3",
+     "s": "BG066_010"
+    },
+    {
+     "pc": "0x1443C",
+     "s": "BG066_030"
+    },
+    {
+     "pc": "0x14450",
+     "s": "BG066_020"
+    }
+   ],
+   "compares": [
+    {
+     "pc": "0x142CF",
+     "slot": 253,
+     "value": -1,
+     "neq": false
+    },
+    {
+     "pc": "0x142F7",
+     "slot": 252,
+     "value": 1,
+     "neq": false
+    },
+    {
+     "pc": "0x1430B",
+     "slot": 252,
+     "value": 2,
+     "neq": false
+    },
+    {
+     "pc": "0x1431F",
+     "slot": 252,
+     "value": 3,
+     "neq": false
+    },
+    {
+     "pc": "0x14434",
+     "slot": 254,
+     "value": 1,
+     "neq": false
+    }
+   ],
+   "clear_pc": "0x142B7",
+   "loader_186": "0x1447C",
+   "loader_187": "0x1449D",
+   "adds_b": "0x14484"
+  },
+  {
+   "fn": "0x144A4",
+   "instr": 154,
+   "callers": 5,
+   "title": "風車",
+   "g862": 0,
+   "g862_writes": [
+    {
+     "pc": "0x144B5",
+     "value": 0
+    }
+   ],
+   "variants": [
+    "BG070_000"
+   ],
+   "variant_pcs": [
+    {
+     "pc": "0x144DB",
+     "s": "BG070_000"
+    },
+    {
+     "pc": "0x14553",
+     "s": "BG070_000"
+    },
+    {
+     "pc": "0x1457F",
+     "s": "BG070_000"
+    },
+    {
+     "pc": "0x145B6",
+     "s": "BG070_000"
+    },
+    {
+     "pc": "0x145F9",
+     "s": "BG070_000"
+    }
+   ],
+   "compares": [
+    {
+     "pc": "0x144D2",
+     "slot": 253,
+     "value": -1,
+     "neq": false
+    },
+    {
+     "pc": "0x144FA",
+     "slot": 252,
+     "value": 1,
+     "neq": false
+    },
+    {
+     "pc": "0x1450E",
+     "slot": 252,
+     "value": 2,
+     "neq": false
+    },
+    {
+     "pc": "0x14522",
+     "slot": 252,
+     "value": 3,
+     "neq": false
+    }
+   ],
+   "clear_pc": "0x144BA",
+   "loader_186": "0x14625",
+   "loader_187": "0x14646",
+   "adds_b": "0x1462D"
+  },
+  {
+   "fn": "0x1464D",
+   "instr": 154,
+   "callers": 3,
+   "title": "風車",
+   "g862": 0,
+   "g862_writes": [
+    {
+     "pc": "0x1465E",
+     "value": 0
+    }
+   ],
+   "variants": [
+    "BG071_000",
+    "BG071_020"
+   ],
+   "variant_pcs": [
+    {
+     "pc": "0x14684",
+     "s": "BG071_000"
+    },
+    {
+     "pc": "0x146FC",
+     "s": "BG071_000"
+    },
+    {
+     "pc": "0x14728",
+     "s": "BG071_000"
+    },
+    {
+     "pc": "0x1475F",
+     "s": "BG071_000"
+    },
+    {
+     "pc": "0x147A2",
+     "s": "BG071_020"
+    }
+   ],
+   "compares": [
+    {
+     "pc": "0x1467B",
+     "slot": 253,
+     "value": -1,
+     "neq": false
+    },
+    {
+     "pc": "0x146A3",
+     "slot": 252,
+     "value": 1,
+     "neq": false
+    },
+    {
+     "pc": "0x146B7",
+     "slot": 252,
+     "value": 2,
+     "neq": false
+    },
+    {
+     "pc": "0x146CB",
+     "slot": 252,
+     "value": 3,
+     "neq": false
+    }
+   ],
+   "clear_pc": "0x14663",
+   "loader_186": "0x147CE",
+   "loader_187": "0x147EF",
+   "adds_b": "0x147D6"
+  },
+  {
+   "fn": "0x147F6",
+   "instr": 118,
+   "callers": 29,
+   "title": "異世界・森",
+   "g862": 0,
+   "g862_writes": [
+    {
+     "pc": "0x1480D",
+     "value": 0
+    }
+   ],
+   "variants": [
+    "BG080_000"
+   ],
+   "variant_pcs": [
+    {
+     "pc": "0x14840",
+     "s": "BG080_000"
+    },
+    {
+     "pc": "0x148B8",
+     "s": "BG080_000"
+    },
+    {
+     "pc": "0x148CC",
+     "s": "BG080_000"
+    },
+    {
+     "pc": "0x148EB",
+     "s": "BG080_000"
+    },
+    {
+     "pc": "0x14916",
+     "s": "BG080_000"
+    }
+   ],
+   "compares": [
+    {
+     "pc": "0x1482A",
+     "slot": 253,
+     "value": -1,
+     "neq": false
+    },
+    {
+     "pc": "0x1485F",
+     "slot": 252,
+     "value": 1,
+     "neq": false
+    },
+    {
+     "pc": "0x14873",
+     "slot": 252,
+     "value": 2,
+     "neq": false
+    },
+    {
+     "pc": "0x14887",
+     "slot": 252,
+     "value": 3,
+     "neq": false
+    }
+   ],
+   "clear_pc": "0x14812",
+   "loader_186": "0x14936",
+   "loader_187": "0x14957",
+   "adds_b": "0x1493E"
+  },
+  {
+   "fn": "0x1495E",
+   "instr": 175,
+   "callers": 121,
+   "title": "空",
+   "g862": 0,
+   "g862_writes": [
+    {
+     "pc": "0x1496D",
+     "value": 0
+    }
+   ],
+   "variants": [
+    "BG085_000",
+    "BG085_001",
+    "BG085_010",
+    "BG085_030",
+    "BG085_021",
+    "BG085_022",
+    "BG085_025",
+    "BG085_050",
+    "BG085_020"
+   ],
+   "variant_pcs": [
+    {
+     "pc": "0x14993",
+     "s": "BG085_000"
+    },
+    {
+     "pc": "0x14A16",
+     "s": "BG085_001"
+    },
+    {
+     "pc": "0x14A2A",
+     "s": "BG085_000"
+    },
+    {
+     "pc": "0x14A49",
+     "s": "BG085_001"
+    },
+    {
+     "pc": "0x14A5D",
+     "s": "BG085_000"
+    },
+    {
+     "pc": "0x14A87",
+     "s": "BG085_001"
+    },
+    {
+     "pc": "0x14A9B",
+     "s": "BG085_010"
+    },
+    {
+     "pc": "0x14AD0",
+     "s": "BG085_030"
+    },
+    {
+     "pc": "0x14AEE",
+     "s": "BG085_021"
+    },
+    {
+     "pc": "0x14B0C",
+     "s": "BG085_022"
+    },
+    {
+     "pc": "0x14B2A",
+     "s": "BG085_025"
+    },
+    {
+     "pc": "0x14B48",
+     "s": "BG085_050"
+    },
+    {
+     "pc": "0x14B67",
+     "s": "BG085_001"
+    },
+    {
+     "pc": "0x14B7B",
+     "s": "BG085_020"
+    }
+   ],
+   "compares": [
+    {
+     "pc": "0x1498A",
+     "slot": 253,
+     "value": -1,
+     "neq": false
+    },
+    {
+     "pc": "0x149B2",
+     "slot": 252,
+     "value": 1,
+     "neq": false
+    },
+    {
+     "pc": "0x149C6",
+     "slot": 252,
+     "value": 2,
+     "neq": false
+    },
+    {
+     "pc": "0x149DA",
+     "slot": 252,
+     "value": 3,
+     "neq": false
+    },
+    {
+     "pc": "0x14A0D",
+     "slot": 254,
+     "value": 1000,
+     "neq": false
+    },
+    {
+     "pc": "0x14A40",
+     "slot": 254,
+     "value": 1000,
+     "neq": false
+    },
+    {
+     "pc": "0x14A7E",
+     "slot": 254,
+     "value": 1000,
+     "neq": false
+    },
+    {
+     "pc": "0x14AC8",
+     "slot": 254,
+     "value": 1,
+     "neq": false
+    },
+    {
+     "pc": "0x14AE6",
+     "slot": 254,
+     "value": 2,
+     "neq": false
+    },
+    {
+     "pc": "0x14B04",
+     "slot": 254,
+     "value": 3,
+     "neq": false
+    },
+    {
+     "pc": "0x14B22",
+     "slot": 254,
+     "value": 4,
+     "neq": false
+    },
+    {
+     "pc": "0x14B40",
+     "slot": 254,
+     "value": 10,
+     "neq": false
+    },
+    {
+     "pc": "0x14B5E",
+     "slot": 254,
+     "value": 1000,
+     "neq": false
+    }
+   ],
+   "clear_pc": "0x14972",
+   "loader_186": "0x14B9B",
+   "loader_187": "0x14BBC",
+   "adds_b": "0x14BA3"
+  },
+  {
+   "fn": "0x14BC3",
+   "instr": 52,
+   "callers": 6,
+   "title": "一本道",
+   "g862": 0,
+   "g862_writes": [
+    {
+     "pc": "0x14BD6",
+     "value": 0
+    }
+   ],
+   "variants": [
+    "BG100_000"
+   ],
+   "variant_pcs": [
+    {
+     "pc": "0x14BFC",
+     "s": "BG100_000"
+    },
+    {
+     "pc": "0x14C10",
+     "s": "BG100_000"
+    }
+   ],
+   "compares": [
+    {
+     "pc": "0x14BF3",
+     "slot": 253,
+     "value": -1,
+     "neq": false
+    }
+   ],
+   "clear_pc": "0x14BDB",
+   "loader_186": "0x14C30",
+   "loader_187": "0x14C51",
+   "adds_b": "0x14C38"
+  },
+  {
+   "fn": "0x14C58",
+   "instr": 52,
+   "callers": 4,
+   "title": "御魂送り・春",
+   "g862": 0,
+   "g862_writes": [
+    {
+     "pc": "0x14C71",
+     "value": 0
+    }
+   ],
+   "variants": [
+    "BG101_000"
+   ],
+   "variant_pcs": [
+    {
+     "pc": "0x14C97",
+     "s": "BG101_000"
+    },
+    {
+     "pc": "0x14CAB",
+     "s": "BG101_000"
+    }
+   ],
+   "compares": [
+    {
+     "pc": "0x14C8E",
+     "slot": 253,
+     "value": -1,
+     "neq": false
+    }
+   ],
+   "clear_pc": "0x14C76",
+   "loader_186": "0x14CCB",
+   "loader_187": "0x14CEC",
+   "adds_b": "0x14CD3"
+  },
+  {
+   "fn": "0x14CF3",
+   "instr": 52,
+   "callers": 6,
+   "title": "御魂送り・夏",
+   "g862": 0,
+   "g862_writes": [
+    {
+     "pc": "0x14D0C",
+     "value": 0
+    }
+   ],
+   "variants": [
+    "BG102_000"
+   ],
+   "variant_pcs": [
+    {
+     "pc": "0x14D32",
+     "s": "BG102_000"
+    },
+    {
+     "pc": "0x14D46",
+     "s": "BG102_000"
+    }
+   ],
+   "compares": [
+    {
+     "pc": "0x14D29",
+     "slot": 253,
+     "value": -1,
+     "neq": false
+    }
+   ],
+   "clear_pc": "0x14D11",
+   "loader_186": "0x14D66",
+   "loader_187": "0x14D87",
+   "adds_b": "0x14D6E"
+  },
+  {
+   "fn": "0x14D8E",
+   "instr": 52,
+   "callers": 7,
+   "title": "御魂送り・夏・空",
+   "g862": 0,
+   "g862_writes": [
+    {
+     "pc": "0x14DAB",
+     "value": 0
+    }
+   ],
+   "variants": [
+    "BG102_001"
+   ],
+   "variant_pcs": [
+    {
+     "pc": "0x14DD1",
+     "s": "BG102_001"
+    },
+    {
+     "pc": "0x14DE5",
+     "s": "BG102_001"
+    }
+   ],
+   "compares": [
+    {
+     "pc": "0x14DC8",
+     "slot": 253,
+     "value": -1,
+     "neq": false
+    }
+   ],
+   "clear_pc": "0x14DB0",
+   "loader_186": "0x14E05",
+   "loader_187": "0x14E26",
+   "adds_b": "0x14E0D"
+  },
+  {
+   "fn": "0x14E2D",
+   "instr": 60,
+   "callers": 2,
+   "title": "秋の世界",
+   "g862": 0,
+   "g862_writes": [
+    {
+     "pc": "0x14E42",
+     "value": 0
+    }
+   ],
+   "variants": [
+    "BG103_000"
+   ],
+   "variant_pcs": [
+    {
+     "pc": "0x14E79",
+     "s": "BG103_000"
+    },
+    {
+     "pc": "0x14E8D",
+     "s": "BG103_000"
+    }
+   ],
+   "compares": [
+    {
+     "pc": "0x14E70",
+     "slot": 253,
+     "value": -1,
+     "neq": false
+    }
+   ],
+   "clear_pc": "0x14E47",
+   "loader_186": "0x14EAD",
+   "loader_187": "0x14ECE",
+   "adds_b": "0x14EB5"
+  },
+  {
+   "fn": "0x14ED5",
+   "instr": 59,
+   "callers": 18,
+   "title": "一本道・暗闇の木立",
+   "g862": 0,
+   "g862_writes": [
+    {
+     "pc": "0x14EF4",
+     "value": 0
+    }
+   ],
+   "variants": [
+    "BG104_000",
+    "BG104_100"
+   ],
+   "variant_pcs": [
+    {
+     "pc": "0x14F1A",
+     "s": "BG104_000"
+    },
+    {
+     "pc": "0x14F38",
+     "s": "BG104_100"
+    },
+    {
+     "pc": "0x14F4C",
+     "s": "BG104_000"
+    }
+   ],
+   "compares": [
+    {
+     "pc": "0x14F11",
+     "slot": 253,
+     "value": -1,
+     "neq": false
+    },
+    {
+     "pc": "0x14F30",
+     "slot": 254,
+     "value": 1,
+     "neq": false
+    }
+   ],
+   "clear_pc": "0x14EF9",
+   "loader_186": "0x14F6C",
+   "loader_187": "0x14F8D",
+   "adds_b": "0x14F74"
+  },
+  {
+   "fn": "0x14F94",
+   "instr": 59,
+   "callers": 2,
+   "title": "異世界・空",
+   "g862": 0,
+   "g862_writes": [
+    {
+     "pc": "0x14FAB",
+     "value": 0
+    }
+   ],
+   "variants": [
+    "BG105_000",
+    "BG105_010"
+   ],
+   "variant_pcs": [
+    {
+     "pc": "0x14FD1",
+     "s": "BG105_000"
+    },
+    {
+     "pc": "0x14FEF",
+     "s": "BG105_010"
+    },
+    {
+     "pc": "0x15003",
+     "s": "BG105_000"
+    }
+   ],
+   "compares": [
+    {
+     "pc": "0x14FC8",
+     "slot": 253,
+     "value": -1,
+     "neq": false
+    },
+    {
+     "pc": "0x14FE7",
+     "slot": 254,
+     "value": 1,
+     "neq": false
+    }
+   ],
+   "clear_pc": "0x14FB0",
+   "loader_186": "0x15023",
+   "loader_187": "0x15044",
+   "adds_b": "0x1502B"
+  }
+ ]
+}

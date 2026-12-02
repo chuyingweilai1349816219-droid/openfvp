@@ -64,6 +64,20 @@ def main():
         r = subprocess.run([sys.executable, SCRIPT, '--check'], capture_output=True, text=True)
         if r.returncode != 0:
             errs.append('scan-bg-family.py --check failed: %s' % (r.stdout + r.stderr).strip()[:300])
+    # constants table (title / g862 / variants / compares per member)
+    const_script = os.path.join(ROOT, 'scripts', 'extract-bg-constants.py')
+    const_ref = os.path.join(ROOT, 'ref', 'script-bg-constants.json')
+    if os.path.isfile(const_script) and os.path.isfile(const_ref):
+        C = json.load(io.open(const_ref, encoding='utf-8'))
+        if C.get('schema') != 'fvp-script-bg-constants/1':
+            errs.append('constants schema mismatch: %r' % C.get('schema'))
+        if len(C.get('members') or []) != len(members):
+            errs.append('constants members %d != family members %d'
+                        % (len(C.get('members') or []), len(members)))
+        r = subprocess.run([sys.executable, const_script, '--check'], capture_output=True, text=True)
+        if r.returncode != 0:
+            errs.append('extract-bg-constants.py --check failed: %s'
+                        % (r.stdout + r.stderr).strip()[:300])
     if errs:
         print('FAIL:')
         for e in errs[:20]:
