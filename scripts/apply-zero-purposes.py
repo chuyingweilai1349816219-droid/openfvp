@@ -76,12 +76,24 @@ def main():
         print('ERROR: purposes 提到不在桶里的函数：%s' % ', '.join(unknown))
         return 2
 
-    # 机器分类源先铺底，人工结论覆盖
+    # 机器分类源先铺底（G），LIFTED（A）覆盖它，人工结论最高
     shaped, n_shaped = shape_entries()
     table = {}
     for k, v in shaped.items():
         if k in recs:
             table[k] = v
+    lifted = os.path.join(ROOT, 'ref', 'script-purposes-lifted.json')
+    n_lifted = 0
+    if os.path.isfile(lifted):
+        d = json.load(io.open(lifted, encoding='utf-8'))
+        for k, v in (d.get('purposes') or {}).items():
+            if k not in recs:
+                continue
+            table[k] = {'purpose': v.get('purpose'),
+                        'purpose_evidence': v.get('evidence'),
+                        'purpose_confidence': v.get('confidence') or 'A',
+                        'purpose_next': v.get('next')}
+            n_lifted += 1
     for k, v in purp.items():
         table[k] = v
 

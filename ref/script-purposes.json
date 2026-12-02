@@ -525,10 +525,10 @@
    "next": "g459..461 的语义与组内顺序未定，下一步读 0x4E555..0x4E600"
   },
   "0x41C24": {
-   "purpose": "**BGM 装载/播放**：按曲目号拼 `BGM/`、`BGM2/` 资源并 AudioLoad/AudioPlay，通道状态 g207/g208/g209",
-   "evidence": "0x41C24 555 条指令；syscall AudioLoad/AudioPlay/AudioStop/AudioState/AudioVol；字符串 BGM/、BGM2/、001；写 g207/g208/g209；56 个调用点（42 个 W2 包装器都指向它）",
-   "confidence": "G",
-   "next": "曲目号→资源名的拼接规则与通道选择未逐条读，下一步读 0x41C24..0x41C60"
+   "purpose": "**BGM 装载/播放**（引擎 5 参，`initstack[5,3]`）：**arg1（槽 250）= 曲目码**（2..46；`g3013` 为 BGM2 模式时曲目码 ±1000 平移，见下）→ 拼 `BGM/` 或 `BGM2/` + 3 位曲目号 → `AudioStop(g207,0)` → `AudioType(g207,1)` → `AudioLoad(g207, 路径)` → `AudioVol(g207, arg4, false)` → `AudioPlay(g207, arg3 布尔)`；**arg2（槽 251）= 旧曲停止时长参数**（false → 1000，再 +1000 交给 `0x4222D` 音频停止）；**arg3（槽 252）= `AudioPlay` 的布尔**（1 或 false → true，其它 → false）；**arg4（槽 253）= 音量**（false → 100，同时写 `global[211]`）；**arg5（槽 254）未被使用**（全程 0 个槽 254 读点）。通道句柄在 `g207/g208/g209`。",
+   "evidence": "initstack[5,3]；函数体 0x41C24..0x4222C（555 条，末尾 0x4222B `ret`）。**arg1 = 曲目码**：槽 250 共 58 个读点；`0x41C34 pushstring 'BGM/'`+`copystack 0`，串表 `'001'..'051'`（38 个 `pushstring`）逐曲号对应；**`g3013` = BGM2 模式开关**：0x41C3D `pushglobal 3013`+`pushtrue`+`eq`+`jmpcond`；g3013 == true 支：0x41C47 `槽250 >= 1000` → 不跳时 0x41C57 `槽250 += 1000`；g3013 != true 支：0x41C64 `槽250 >= 1000` → 0x41C6F `槽250 -= 1000`。**arg4 = 音量**：0x41C27 `pushstack 253`+`pushfalse`+`eq` → 0x41C30 `pushint8 100`+`copystack 253`（缺省 100）；0x421DB `pushglobal 207`+0x421DE `pushstack 253`+`pushfalse` → 0x421E1 `syscall 6` AudioVol；0x421E4 `pushstack 253` → `popglobal 211`。**arg3 = AudioPlay 布尔**：0x421E9 `槽252 == 1` 或 0x421F0 `槽252 == false` → 0x421F8 `AudioPlay(g207, true)`；否则 0x42204 `AudioPlay(g207, false)`。**arg2 = 旧曲停止参数**：0x4220B `槽251 != -1`；0x42216 `槽251 == false` → 0x4221F `pushint16 1000`；0x42224 `pushstack 251` → 0x42226 `call 0x4222D`（= 音频停止包装：0x42230 `==false→4500`，否则 `+1000`，0x4224E `AudioStop(g208, n)`）。**arg5 未用**：`pushstack 254` 在 0x41C24..0x4222C 内 0 次。**调用者（第 236 轮）**：42 个「BGM 播放语句包装」+ 8 个其它函数（0x33FC4 5 处、0x34356 3 处等），共 56 个 call 站点 / 50 个函数，见 docs/script-map.md §11.16。",
+   "confidence": "A",
+   "next": "音乐鉴赏 `0x322B3` 的表项构造器 `0x6E1BA`（10 参）里那一堆实参的名字未定（`pushglobal 1616+曲目`、`pushint16 2505`、`pushstring 'a_sndt_0NN'`、`pushint8 曲目偏移`）；下一步读 0x6E1BA 的槽位用法，才能确定「标记全局」到底是「已解锁」还是「当前项」"
   },
   "0x7618D": {
    "purpose": "名前输入窗口（WndCh_NameEntry）的 Hide/状态检查 thunk → 0x74C04",

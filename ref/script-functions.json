@@ -39421,10 +39421,10 @@
    "immediates_n": 1,
    "strings": [],
    "sig": "(none)",
-   "purpose": "BGM 播放包装：曲目 2，先置 global[1617]=true → 0x41C24（BGM 装载/播放）",
-   "purpose_evidence": "0x22BD6..0x22BE9：initstack[1,0] + pushtrue/popglobal 1617 + pushint8 2 + pushstack 254 + call 0x41C24",
-   "purpose_next": "0x41C24 的曲目号→资源映射与其 3 个全局（见 §6）",
-   "purpose_confidence": "G"
+   "purpose": "**BGM 播放语句包装**（曲目码 2）：`g1617 = true`（该曲目的播放标记；音乐鉴赏 `0x322B3` 的表项 `a_sndt_002` 用的同一个全局）→ `0x41C24(曲目码 2, false, pushfalse, <自身 arg1 = 音量>, false)` —— 即「播放 BGM 曲目 2，音量取本函数唯一实参（false/0 → 100）」；资源名 = `BGM/` 或 `BGM2/` + `002`（`g3013` = BGM2 模式时曲目码 ±1000 平移）。",
+   "purpose_evidence": "0x22BD6 `initstack[1,0]`；0x22BD9 `pushtrue`；0x22BDA `popglobal 1617`；0x22BDD `pushint8 2`（引擎 arg1 = 曲目码）；0x22BDF `pushfalse`（arg2 = 旧曲停止时长参数，false→1000）；0x22BE0 `pushfalse`（arg3 = `AudioPlay` 的布尔）；0x22BE1 `pushstack 254`（**本包装的引擎 arg1**，转成 `0x41C24` 的**音量位** = 它的引擎 arg4 / 槽 253）；0x22BE3 `pushfalse`（arg5，`0x41C24` 里 0 个槽 254 读点 = 未使用）；0x22BE4 `call 0x41C24`；0x22BE9 `ret`。**0x41C24 形参表（A，第 236 轮人读）**：槽 250 = 曲目码（58 个读点；`BGM/`+`001..051` 串表；`g3013` 的 ±1000 平移 `0x41C47..0x41C75`）、槽 251 = 旧曲停止时长（`0x4220B` != −1、`0x42216` false→1000、`0x42224 call 0x4222D` = 音频停止）、槽 252 = `AudioPlay` 的布尔（`0x421E9` ==1 或 ==false → `0x421FB AudioPlay(→true)`，否则 `0x42207` false）、槽 253 = 音量（缺省 100 `0x41C2B..0x41C32`；`0x421DE AudioVol(g207, arg4, false)`；`0x421E4 g211 = arg4`）。标记的读点：`0x322B3` 音乐鉴赏的显示序号 2 那一项（`pushglobal 1617` + `pushstring 'a_sndt_002'`）⇒ 45 个标记全局 1616..1660 在包装块里按曲目码升序分配（曲目码缺 39/43/44/47/48/49，所以「全局号 = 曲目码 + 1615」只在连续段成立，不能当通式用）。",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x22BEA",
@@ -39445,10 +39445,10 @@
    "immediates_n": 1,
    "strings": [],
    "sig": "(none)",
-   "purpose": "BGM 播放包装：曲目 3，先置 global[1618]=true → 0x41C24（BGM 装载/播放）",
-   "purpose_evidence": "0x22BEA..0x22BFD：initstack[1,0] + pushtrue/popglobal 1618 + pushint8 3 + pushstack 254 + call 0x41C24",
-   "purpose_next": "0x41C24 的曲目号→资源映射与其 3 个全局（见 §6）",
-   "purpose_confidence": "G"
+   "purpose": "**BGM 播放语句包装**（曲目码 3）：`g1618 = true`（该曲目的播放标记；音乐鉴赏 `0x322B3` 的表项 `a_sndt_003` 用的同一个全局）→ `0x41C24(曲目码 3, false, pushfalse, <自身 arg1 = 音量>, false)` —— 即「播放 BGM 曲目 3，音量取本函数唯一实参（false/0 → 100）」；资源名 = `BGM/` 或 `BGM2/` + `003`（`g3013` = BGM2 模式时曲目码 ±1000 平移）。",
+   "purpose_evidence": "0x22BEA `initstack[1,0]`；0x22BED `pushtrue`；0x22BEE `popglobal 1618`；0x22BF1 `pushint8 3`（引擎 arg1 = 曲目码）；0x22BF3 `pushfalse`（arg2 = 旧曲停止时长参数，false→1000）；0x22BF4 `pushfalse`（arg3 = `AudioPlay` 的布尔）；0x22BF5 `pushstack 254`（**本包装的引擎 arg1**，转成 `0x41C24` 的**音量位** = 它的引擎 arg4 / 槽 253）；0x22BF7 `pushfalse`（arg5，`0x41C24` 里 0 个槽 254 读点 = 未使用）；0x22BF8 `call 0x41C24`；0x22BFD `ret`。**0x41C24 形参表（A，第 236 轮人读）**：槽 250 = 曲目码（58 个读点；`BGM/`+`001..051` 串表；`g3013` 的 ±1000 平移 `0x41C47..0x41C75`）、槽 251 = 旧曲停止时长（`0x4220B` != −1、`0x42216` false→1000、`0x42224 call 0x4222D` = 音频停止）、槽 252 = `AudioPlay` 的布尔（`0x421E9` ==1 或 ==false → `0x421FB AudioPlay(→true)`，否则 `0x42207` false）、槽 253 = 音量（缺省 100 `0x41C2B..0x41C32`；`0x421DE AudioVol(g207, arg4, false)`；`0x421E4 g211 = arg4`）。标记的读点：`0x322B3` 音乐鉴赏的显示序号 3 那一项（`pushglobal 1618` + `pushstring 'a_sndt_003'`）⇒ 45 个标记全局 1616..1660 在包装块里按曲目码升序分配（曲目码缺 39/43/44/47/48/49，所以「全局号 = 曲目码 + 1615」只在连续段成立，不能当通式用）。",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x22BFE",
@@ -39469,10 +39469,10 @@
    "immediates_n": 1,
    "strings": [],
    "sig": "(none)",
-   "purpose": "BGM 播放包装：曲目 4，先置 global[1619]=true → 0x41C24（BGM 装载/播放）",
-   "purpose_evidence": "0x22BFE..0x22C11：initstack[1,0] + pushtrue/popglobal 1619 + pushint8 4 + pushstack 254 + call 0x41C24",
-   "purpose_next": "0x41C24 的曲目号→资源映射与其 3 个全局（见 §6）",
-   "purpose_confidence": "G"
+   "purpose": "**BGM 播放语句包装**（曲目码 4）：`g1619 = true`（该曲目的播放标记；音乐鉴赏 `0x322B3` 的表项 `a_sndt_004` 用的同一个全局）→ `0x41C24(曲目码 4, false, pushfalse, <自身 arg1 = 音量>, false)` —— 即「播放 BGM 曲目 4，音量取本函数唯一实参（false/0 → 100）」；资源名 = `BGM/` 或 `BGM2/` + `004`（`g3013` = BGM2 模式时曲目码 ±1000 平移）。",
+   "purpose_evidence": "0x22BFE `initstack[1,0]`；0x22C01 `pushtrue`；0x22C02 `popglobal 1619`；0x22C05 `pushint8 4`（引擎 arg1 = 曲目码）；0x22C07 `pushfalse`（arg2 = 旧曲停止时长参数，false→1000）；0x22C08 `pushfalse`（arg3 = `AudioPlay` 的布尔）；0x22C09 `pushstack 254`（**本包装的引擎 arg1**，转成 `0x41C24` 的**音量位** = 它的引擎 arg4 / 槽 253）；0x22C0B `pushfalse`（arg5，`0x41C24` 里 0 个槽 254 读点 = 未使用）；0x22C0C `call 0x41C24`；0x22C11 `ret`。**0x41C24 形参表（A，第 236 轮人读）**：槽 250 = 曲目码（58 个读点；`BGM/`+`001..051` 串表；`g3013` 的 ±1000 平移 `0x41C47..0x41C75`）、槽 251 = 旧曲停止时长（`0x4220B` != −1、`0x42216` false→1000、`0x42224 call 0x4222D` = 音频停止）、槽 252 = `AudioPlay` 的布尔（`0x421E9` ==1 或 ==false → `0x421FB AudioPlay(→true)`，否则 `0x42207` false）、槽 253 = 音量（缺省 100 `0x41C2B..0x41C32`；`0x421DE AudioVol(g207, arg4, false)`；`0x421E4 g211 = arg4`）。标记的读点：`0x322B3` 音乐鉴赏的显示序号 4 那一项（`pushglobal 1619` + `pushstring 'a_sndt_004'`）⇒ 45 个标记全局 1616..1660 在包装块里按曲目码升序分配（曲目码缺 39/43/44/47/48/49，所以「全局号 = 曲目码 + 1615」只在连续段成立，不能当通式用）。",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x22C12",
@@ -39493,10 +39493,10 @@
    "immediates_n": 1,
    "strings": [],
    "sig": "(none)",
-   "purpose": "BGM 播放包装：曲目 5，先置 global[1620]=true → 0x41C24（BGM 装载/播放）",
-   "purpose_evidence": "0x22C12..0x22C25：initstack[1,0] + pushtrue/popglobal 1620 + pushint8 5 + pushstack 254 + call 0x41C24",
-   "purpose_next": "0x41C24 的曲目号→资源映射与其 3 个全局（见 §6）",
-   "purpose_confidence": "G"
+   "purpose": "**BGM 播放语句包装**（曲目码 5）：`g1620 = true`（该曲目的播放标记；音乐鉴赏 `0x322B3` 的表项 `a_sndt_005` 用的同一个全局）→ `0x41C24(曲目码 5, false, pushfalse, <自身 arg1 = 音量>, false)` —— 即「播放 BGM 曲目 5，音量取本函数唯一实参（false/0 → 100）」；资源名 = `BGM/` 或 `BGM2/` + `005`（`g3013` = BGM2 模式时曲目码 ±1000 平移）。",
+   "purpose_evidence": "0x22C12 `initstack[1,0]`；0x22C15 `pushtrue`；0x22C16 `popglobal 1620`；0x22C19 `pushint8 5`（引擎 arg1 = 曲目码）；0x22C1B `pushfalse`（arg2 = 旧曲停止时长参数，false→1000）；0x22C1C `pushfalse`（arg3 = `AudioPlay` 的布尔）；0x22C1D `pushstack 254`（**本包装的引擎 arg1**，转成 `0x41C24` 的**音量位** = 它的引擎 arg4 / 槽 253）；0x22C1F `pushfalse`（arg5，`0x41C24` 里 0 个槽 254 读点 = 未使用）；0x22C20 `call 0x41C24`；0x22C25 `ret`。**0x41C24 形参表（A，第 236 轮人读）**：槽 250 = 曲目码（58 个读点；`BGM/`+`001..051` 串表；`g3013` 的 ±1000 平移 `0x41C47..0x41C75`）、槽 251 = 旧曲停止时长（`0x4220B` != −1、`0x42216` false→1000、`0x42224 call 0x4222D` = 音频停止）、槽 252 = `AudioPlay` 的布尔（`0x421E9` ==1 或 ==false → `0x421FB AudioPlay(→true)`，否则 `0x42207` false）、槽 253 = 音量（缺省 100 `0x41C2B..0x41C32`；`0x421DE AudioVol(g207, arg4, false)`；`0x421E4 g211 = arg4`）。标记的读点：`0x322B3` 音乐鉴赏的显示序号 5 那一项（`pushglobal 1620` + `pushstring 'a_sndt_005'`）⇒ 45 个标记全局 1616..1660 在包装块里按曲目码升序分配（曲目码缺 39/43/44/47/48/49，所以「全局号 = 曲目码 + 1615」只在连续段成立，不能当通式用）。",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x22C26",
@@ -39517,10 +39517,10 @@
    "immediates_n": 1,
    "strings": [],
    "sig": "(none)",
-   "purpose": "BGM 播放包装：曲目 6，先置 global[1621]=true → 0x41C24（BGM 装载/播放）",
-   "purpose_evidence": "0x22C26..0x22C39：initstack[1,0] + pushtrue/popglobal 1621 + pushint8 6 + pushstack 254 + call 0x41C24",
-   "purpose_next": "0x41C24 的曲目号→资源映射与其 3 个全局（见 §6）",
-   "purpose_confidence": "G"
+   "purpose": "**BGM 播放语句包装**（曲目码 6）：`g1621 = true`（该曲目的播放标记；音乐鉴赏 `0x322B3` 的表项 `a_sndt_006` 用的同一个全局）→ `0x41C24(曲目码 6, false, pushfalse, <自身 arg1 = 音量>, false)` —— 即「播放 BGM 曲目 6，音量取本函数唯一实参（false/0 → 100）」；资源名 = `BGM/` 或 `BGM2/` + `006`（`g3013` = BGM2 模式时曲目码 ±1000 平移）。",
+   "purpose_evidence": "0x22C26 `initstack[1,0]`；0x22C29 `pushtrue`；0x22C2A `popglobal 1621`；0x22C2D `pushint8 6`（引擎 arg1 = 曲目码）；0x22C2F `pushfalse`（arg2 = 旧曲停止时长参数，false→1000）；0x22C30 `pushfalse`（arg3 = `AudioPlay` 的布尔）；0x22C31 `pushstack 254`（**本包装的引擎 arg1**，转成 `0x41C24` 的**音量位** = 它的引擎 arg4 / 槽 253）；0x22C33 `pushfalse`（arg5，`0x41C24` 里 0 个槽 254 读点 = 未使用）；0x22C34 `call 0x41C24`；0x22C39 `ret`。**0x41C24 形参表（A，第 236 轮人读）**：槽 250 = 曲目码（58 个读点；`BGM/`+`001..051` 串表；`g3013` 的 ±1000 平移 `0x41C47..0x41C75`）、槽 251 = 旧曲停止时长（`0x4220B` != −1、`0x42216` false→1000、`0x42224 call 0x4222D` = 音频停止）、槽 252 = `AudioPlay` 的布尔（`0x421E9` ==1 或 ==false → `0x421FB AudioPlay(→true)`，否则 `0x42207` false）、槽 253 = 音量（缺省 100 `0x41C2B..0x41C32`；`0x421DE AudioVol(g207, arg4, false)`；`0x421E4 g211 = arg4`）。标记的读点：`0x322B3` 音乐鉴赏的显示序号 6 那一项（`pushglobal 1621` + `pushstring 'a_sndt_006'`）⇒ 45 个标记全局 1616..1660 在包装块里按曲目码升序分配（曲目码缺 39/43/44/47/48/49，所以「全局号 = 曲目码 + 1615」只在连续段成立，不能当通式用）。",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x22C3A",
@@ -39541,10 +39541,10 @@
    "immediates_n": 1,
    "strings": [],
    "sig": "(none)",
-   "purpose": "BGM 播放包装：曲目 7，先置 global[1622]=true → 0x41C24（BGM 装载/播放）",
-   "purpose_evidence": "0x22C3A..0x22C4D：initstack[1,0] + pushtrue/popglobal 1622 + pushint8 7 + pushstack 254 + call 0x41C24",
-   "purpose_next": "0x41C24 的曲目号→资源映射与其 3 个全局（见 §6）",
-   "purpose_confidence": "G"
+   "purpose": "**BGM 播放语句包装**（曲目码 7）：`g1622 = true`（该曲目的播放标记；音乐鉴赏 `0x322B3` 的表项 `a_sndt_007` 用的同一个全局）→ `0x41C24(曲目码 7, false, pushfalse, <自身 arg1 = 音量>, false)` —— 即「播放 BGM 曲目 7，音量取本函数唯一实参（false/0 → 100）」；资源名 = `BGM/` 或 `BGM2/` + `007`（`g3013` = BGM2 模式时曲目码 ±1000 平移）。",
+   "purpose_evidence": "0x22C3A `initstack[1,0]`；0x22C3D `pushtrue`；0x22C3E `popglobal 1622`；0x22C41 `pushint8 7`（引擎 arg1 = 曲目码）；0x22C43 `pushfalse`（arg2 = 旧曲停止时长参数，false→1000）；0x22C44 `pushfalse`（arg3 = `AudioPlay` 的布尔）；0x22C45 `pushstack 254`（**本包装的引擎 arg1**，转成 `0x41C24` 的**音量位** = 它的引擎 arg4 / 槽 253）；0x22C47 `pushfalse`（arg5，`0x41C24` 里 0 个槽 254 读点 = 未使用）；0x22C48 `call 0x41C24`；0x22C4D `ret`。**0x41C24 形参表（A，第 236 轮人读）**：槽 250 = 曲目码（58 个读点；`BGM/`+`001..051` 串表；`g3013` 的 ±1000 平移 `0x41C47..0x41C75`）、槽 251 = 旧曲停止时长（`0x4220B` != −1、`0x42216` false→1000、`0x42224 call 0x4222D` = 音频停止）、槽 252 = `AudioPlay` 的布尔（`0x421E9` ==1 或 ==false → `0x421FB AudioPlay(→true)`，否则 `0x42207` false）、槽 253 = 音量（缺省 100 `0x41C2B..0x41C32`；`0x421DE AudioVol(g207, arg4, false)`；`0x421E4 g211 = arg4`）。标记的读点：`0x322B3` 音乐鉴赏的显示序号 7 那一项（`pushglobal 1622` + `pushstring 'a_sndt_007'`）⇒ 45 个标记全局 1616..1660 在包装块里按曲目码升序分配（曲目码缺 39/43/44/47/48/49，所以「全局号 = 曲目码 + 1615」只在连续段成立，不能当通式用）。",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x22C4E",
@@ -39565,10 +39565,10 @@
    "immediates_n": 1,
    "strings": [],
    "sig": "(none)",
-   "purpose": "BGM 播放包装：曲目 8，先置 global[1623]=true → 0x41C24（BGM 装载/播放）",
-   "purpose_evidence": "0x22C4E..0x22C61：initstack[1,0] + pushtrue/popglobal 1623 + pushint8 8 + pushstack 254 + call 0x41C24",
-   "purpose_next": "0x41C24 的曲目号→资源映射与其 3 个全局（见 §6）",
-   "purpose_confidence": "G"
+   "purpose": "**BGM 播放语句包装**（曲目码 8）：`g1623 = true`（该曲目的播放标记；音乐鉴赏 `0x322B3` 的表项 `a_sndt_008` 用的同一个全局）→ `0x41C24(曲目码 8, false, pushfalse, <自身 arg1 = 音量>, false)` —— 即「播放 BGM 曲目 8，音量取本函数唯一实参（false/0 → 100）」；资源名 = `BGM/` 或 `BGM2/` + `008`（`g3013` = BGM2 模式时曲目码 ±1000 平移）。",
+   "purpose_evidence": "0x22C4E `initstack[1,0]`；0x22C51 `pushtrue`；0x22C52 `popglobal 1623`；0x22C55 `pushint8 8`（引擎 arg1 = 曲目码）；0x22C57 `pushfalse`（arg2 = 旧曲停止时长参数，false→1000）；0x22C58 `pushfalse`（arg3 = `AudioPlay` 的布尔）；0x22C59 `pushstack 254`（**本包装的引擎 arg1**，转成 `0x41C24` 的**音量位** = 它的引擎 arg4 / 槽 253）；0x22C5B `pushfalse`（arg5，`0x41C24` 里 0 个槽 254 读点 = 未使用）；0x22C5C `call 0x41C24`；0x22C61 `ret`。**0x41C24 形参表（A，第 236 轮人读）**：槽 250 = 曲目码（58 个读点；`BGM/`+`001..051` 串表；`g3013` 的 ±1000 平移 `0x41C47..0x41C75`）、槽 251 = 旧曲停止时长（`0x4220B` != −1、`0x42216` false→1000、`0x42224 call 0x4222D` = 音频停止）、槽 252 = `AudioPlay` 的布尔（`0x421E9` ==1 或 ==false → `0x421FB AudioPlay(→true)`，否则 `0x42207` false）、槽 253 = 音量（缺省 100 `0x41C2B..0x41C32`；`0x421DE AudioVol(g207, arg4, false)`；`0x421E4 g211 = arg4`）。标记的读点：`0x322B3` 音乐鉴赏的显示序号 8 那一项（`pushglobal 1623` + `pushstring 'a_sndt_008'`）⇒ 45 个标记全局 1616..1660 在包装块里按曲目码升序分配（曲目码缺 39/43/44/47/48/49，所以「全局号 = 曲目码 + 1615」只在连续段成立，不能当通式用）。",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x22C62",
@@ -39589,10 +39589,10 @@
    "immediates_n": 1,
    "strings": [],
    "sig": "(none)",
-   "purpose": "BGM 播放包装：曲目 9，先置 global[1624]=true → 0x41C24（BGM 装载/播放）",
-   "purpose_evidence": "0x22C62..0x22C75：initstack[1,0] + pushtrue/popglobal 1624 + pushint8 9 + pushstack 254 + call 0x41C24",
-   "purpose_next": "0x41C24 的曲目号→资源映射与其 3 个全局（见 §6）",
-   "purpose_confidence": "G"
+   "purpose": "**BGM 播放语句包装**（曲目码 9）：`g1624 = true`（该曲目的播放标记；音乐鉴赏 `0x322B3` 的表项 `a_sndt_012` 用的同一个全局）→ `0x41C24(曲目码 9, false, pushfalse, <自身 arg1 = 音量>, false)` —— 即「播放 BGM 曲目 9，音量取本函数唯一实参（false/0 → 100）」；资源名 = `BGM/` 或 `BGM2/` + `009`（`g3013` = BGM2 模式时曲目码 ±1000 平移）。",
+   "purpose_evidence": "0x22C62 `initstack[1,0]`；0x22C65 `pushtrue`；0x22C66 `popglobal 1624`；0x22C69 `pushint8 9`（引擎 arg1 = 曲目码）；0x22C6B `pushfalse`（arg2 = 旧曲停止时长参数，false→1000）；0x22C6C `pushfalse`（arg3 = `AudioPlay` 的布尔）；0x22C6D `pushstack 254`（**本包装的引擎 arg1**，转成 `0x41C24` 的**音量位** = 它的引擎 arg4 / 槽 253）；0x22C6F `pushfalse`（arg5，`0x41C24` 里 0 个槽 254 读点 = 未使用）；0x22C70 `call 0x41C24`；0x22C75 `ret`。**0x41C24 形参表（A，第 236 轮人读）**：槽 250 = 曲目码（58 个读点；`BGM/`+`001..051` 串表；`g3013` 的 ±1000 平移 `0x41C47..0x41C75`）、槽 251 = 旧曲停止时长（`0x4220B` != −1、`0x42216` false→1000、`0x42224 call 0x4222D` = 音频停止）、槽 252 = `AudioPlay` 的布尔（`0x421E9` ==1 或 ==false → `0x421FB AudioPlay(→true)`，否则 `0x42207` false）、槽 253 = 音量（缺省 100 `0x41C2B..0x41C32`；`0x421DE AudioVol(g207, arg4, false)`；`0x421E4 g211 = arg4`）。标记的读点：`0x322B3` 音乐鉴赏的显示序号 9 那一项（`pushglobal 1624` + `pushstring 'a_sndt_012'`）⇒ 45 个标记全局 1616..1660 在包装块里按曲目码升序分配（曲目码缺 39/43/44/47/48/49，所以「全局号 = 曲目码 + 1615」只在连续段成立，不能当通式用）。",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x22C76",
@@ -39613,10 +39613,10 @@
    "immediates_n": 1,
    "strings": [],
    "sig": "(none)",
-   "purpose": "BGM 播放包装：曲目 10，先置 global[1625]=true → 0x41C24（BGM 装载/播放）",
-   "purpose_evidence": "0x22C76..0x22C89：initstack[1,0] + pushtrue/popglobal 1625 + pushint8 10 + pushstack 254 + call 0x41C24",
-   "purpose_next": "0x41C24 的曲目号→资源映射与其 3 个全局（见 §6）",
-   "purpose_confidence": "G"
+   "purpose": "**BGM 播放语句包装**（曲目码 10）：`g1625 = true`（该曲目的播放标记；音乐鉴赏 `0x322B3` 的表项 `a_sndt_013` 用的同一个全局）→ `0x41C24(曲目码 10, false, pushfalse, <自身 arg1 = 音量>, false)` —— 即「播放 BGM 曲目 10，音量取本函数唯一实参（false/0 → 100）」；资源名 = `BGM/` 或 `BGM2/` + `010`（`g3013` = BGM2 模式时曲目码 ±1000 平移）。",
+   "purpose_evidence": "0x22C76 `initstack[1,0]`；0x22C79 `pushtrue`；0x22C7A `popglobal 1625`；0x22C7D `pushint8 10`（引擎 arg1 = 曲目码）；0x22C7F `pushfalse`（arg2 = 旧曲停止时长参数，false→1000）；0x22C80 `pushfalse`（arg3 = `AudioPlay` 的布尔）；0x22C81 `pushstack 254`（**本包装的引擎 arg1**，转成 `0x41C24` 的**音量位** = 它的引擎 arg4 / 槽 253）；0x22C83 `pushfalse`（arg5，`0x41C24` 里 0 个槽 254 读点 = 未使用）；0x22C84 `call 0x41C24`；0x22C89 `ret`。**0x41C24 形参表（A，第 236 轮人读）**：槽 250 = 曲目码（58 个读点；`BGM/`+`001..051` 串表；`g3013` 的 ±1000 平移 `0x41C47..0x41C75`）、槽 251 = 旧曲停止时长（`0x4220B` != −1、`0x42216` false→1000、`0x42224 call 0x4222D` = 音频停止）、槽 252 = `AudioPlay` 的布尔（`0x421E9` ==1 或 ==false → `0x421FB AudioPlay(→true)`，否则 `0x42207` false）、槽 253 = 音量（缺省 100 `0x41C2B..0x41C32`；`0x421DE AudioVol(g207, arg4, false)`；`0x421E4 g211 = arg4`）。标记的读点：`0x322B3` 音乐鉴赏的显示序号 10 那一项（`pushglobal 1625` + `pushstring 'a_sndt_013'`）⇒ 45 个标记全局 1616..1660 在包装块里按曲目码升序分配（曲目码缺 39/43/44/47/48/49，所以「全局号 = 曲目码 + 1615」只在连续段成立，不能当通式用）。",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x22C8A",
@@ -39637,10 +39637,10 @@
    "immediates_n": 1,
    "strings": [],
    "sig": "(none)",
-   "purpose": "BGM 播放包装：曲目 11，先置 global[1626]=true → 0x41C24（BGM 装载/播放）",
-   "purpose_evidence": "0x22C8A..0x22C9D：initstack[1,0] + pushtrue/popglobal 1626 + pushint8 11 + pushstack 254 + call 0x41C24",
-   "purpose_next": "0x41C24 的曲目号→资源映射与其 3 个全局（见 §6）",
-   "purpose_confidence": "G"
+   "purpose": "**BGM 播放语句包装**（曲目码 11）：`g1626 = true`（该曲目的播放标记；音乐鉴赏 `0x322B3` 的表项 `a_sndt_014` 用的同一个全局）→ `0x41C24(曲目码 11, false, pushfalse, <自身 arg1 = 音量>, false)` —— 即「播放 BGM 曲目 11，音量取本函数唯一实参（false/0 → 100）」；资源名 = `BGM/` 或 `BGM2/` + `011`（`g3013` = BGM2 模式时曲目码 ±1000 平移）。",
+   "purpose_evidence": "0x22C8A `initstack[1,0]`；0x22C8D `pushtrue`；0x22C8E `popglobal 1626`；0x22C91 `pushint8 11`（引擎 arg1 = 曲目码）；0x22C93 `pushfalse`（arg2 = 旧曲停止时长参数，false→1000）；0x22C94 `pushfalse`（arg3 = `AudioPlay` 的布尔）；0x22C95 `pushstack 254`（**本包装的引擎 arg1**，转成 `0x41C24` 的**音量位** = 它的引擎 arg4 / 槽 253）；0x22C97 `pushfalse`（arg5，`0x41C24` 里 0 个槽 254 读点 = 未使用）；0x22C98 `call 0x41C24`；0x22C9D `ret`。**0x41C24 形参表（A，第 236 轮人读）**：槽 250 = 曲目码（58 个读点；`BGM/`+`001..051` 串表；`g3013` 的 ±1000 平移 `0x41C47..0x41C75`）、槽 251 = 旧曲停止时长（`0x4220B` != −1、`0x42216` false→1000、`0x42224 call 0x4222D` = 音频停止）、槽 252 = `AudioPlay` 的布尔（`0x421E9` ==1 或 ==false → `0x421FB AudioPlay(→true)`，否则 `0x42207` false）、槽 253 = 音量（缺省 100 `0x41C2B..0x41C32`；`0x421DE AudioVol(g207, arg4, false)`；`0x421E4 g211 = arg4`）。标记的读点：`0x322B3` 音乐鉴赏的显示序号 11 那一项（`pushglobal 1626` + `pushstring 'a_sndt_014'`）⇒ 45 个标记全局 1616..1660 在包装块里按曲目码升序分配（曲目码缺 39/43/44/47/48/49，所以「全局号 = 曲目码 + 1615」只在连续段成立，不能当通式用）。",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x22C9E",
@@ -39661,10 +39661,10 @@
    "immediates_n": 1,
    "strings": [],
    "sig": "(none)",
-   "purpose": "BGM 播放包装：曲目 12，先置 global[1627]=true → 0x41C24（BGM 装载/播放）",
-   "purpose_evidence": "0x22C9E..0x22CB1：initstack[1,0] + pushtrue/popglobal 1627 + pushint8 12 + pushstack 254 + call 0x41C24",
-   "purpose_next": "0x41C24 的曲目号→资源映射与其 3 个全局（见 §6）",
-   "purpose_confidence": "G"
+   "purpose": "**BGM 播放语句包装**（曲目码 12）：`g1627 = true`（该曲目的播放标记；音乐鉴赏 `0x322B3` 的表项 `a_sndt_017` 用的同一个全局）→ `0x41C24(曲目码 12, false, pushfalse, <自身 arg1 = 音量>, false)` —— 即「播放 BGM 曲目 12，音量取本函数唯一实参（false/0 → 100）」；资源名 = `BGM/` 或 `BGM2/` + `012`（`g3013` = BGM2 模式时曲目码 ±1000 平移）。",
+   "purpose_evidence": "0x22C9E `initstack[1,0]`；0x22CA1 `pushtrue`；0x22CA2 `popglobal 1627`；0x22CA5 `pushint8 12`（引擎 arg1 = 曲目码）；0x22CA7 `pushfalse`（arg2 = 旧曲停止时长参数，false→1000）；0x22CA8 `pushfalse`（arg3 = `AudioPlay` 的布尔）；0x22CA9 `pushstack 254`（**本包装的引擎 arg1**，转成 `0x41C24` 的**音量位** = 它的引擎 arg4 / 槽 253）；0x22CAB `pushfalse`（arg5，`0x41C24` 里 0 个槽 254 读点 = 未使用）；0x22CAC `call 0x41C24`；0x22CB1 `ret`。**0x41C24 形参表（A，第 236 轮人读）**：槽 250 = 曲目码（58 个读点；`BGM/`+`001..051` 串表；`g3013` 的 ±1000 平移 `0x41C47..0x41C75`）、槽 251 = 旧曲停止时长（`0x4220B` != −1、`0x42216` false→1000、`0x42224 call 0x4222D` = 音频停止）、槽 252 = `AudioPlay` 的布尔（`0x421E9` ==1 或 ==false → `0x421FB AudioPlay(→true)`，否则 `0x42207` false）、槽 253 = 音量（缺省 100 `0x41C2B..0x41C32`；`0x421DE AudioVol(g207, arg4, false)`；`0x421E4 g211 = arg4`）。标记的读点：`0x322B3` 音乐鉴赏的显示序号 12 那一项（`pushglobal 1627` + `pushstring 'a_sndt_017'`）⇒ 45 个标记全局 1616..1660 在包装块里按曲目码升序分配（曲目码缺 39/43/44/47/48/49，所以「全局号 = 曲目码 + 1615」只在连续段成立，不能当通式用）。",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x22CB2",
@@ -39685,10 +39685,10 @@
    "immediates_n": 1,
    "strings": [],
    "sig": "(none)",
-   "purpose": "BGM 播放包装：曲目 13，先置 global[1628]=true → 0x41C24（BGM 装载/播放）",
-   "purpose_evidence": "0x22CB2..0x22CC5：initstack[1,0] + pushtrue/popglobal 1628 + pushint8 13 + pushstack 254 + call 0x41C24",
-   "purpose_next": "0x41C24 的曲目号→资源映射与其 3 个全局（见 §6）",
-   "purpose_confidence": "G"
+   "purpose": "**BGM 播放语句包装**（曲目码 13）：`g1628 = true`（该曲目的播放标记；音乐鉴赏 `0x322B3` 的表项 `a_sndt_018` 用的同一个全局）→ `0x41C24(曲目码 13, false, pushfalse, <自身 arg1 = 音量>, false)` —— 即「播放 BGM 曲目 13，音量取本函数唯一实参（false/0 → 100）」；资源名 = `BGM/` 或 `BGM2/` + `013`（`g3013` = BGM2 模式时曲目码 ±1000 平移）。",
+   "purpose_evidence": "0x22CB2 `initstack[1,0]`；0x22CB5 `pushtrue`；0x22CB6 `popglobal 1628`；0x22CB9 `pushint8 13`（引擎 arg1 = 曲目码）；0x22CBB `pushfalse`（arg2 = 旧曲停止时长参数，false→1000）；0x22CBC `pushfalse`（arg3 = `AudioPlay` 的布尔）；0x22CBD `pushstack 254`（**本包装的引擎 arg1**，转成 `0x41C24` 的**音量位** = 它的引擎 arg4 / 槽 253）；0x22CBF `pushfalse`（arg5，`0x41C24` 里 0 个槽 254 读点 = 未使用）；0x22CC0 `call 0x41C24`；0x22CC5 `ret`。**0x41C24 形参表（A，第 236 轮人读）**：槽 250 = 曲目码（58 个读点；`BGM/`+`001..051` 串表；`g3013` 的 ±1000 平移 `0x41C47..0x41C75`）、槽 251 = 旧曲停止时长（`0x4220B` != −1、`0x42216` false→1000、`0x42224 call 0x4222D` = 音频停止）、槽 252 = `AudioPlay` 的布尔（`0x421E9` ==1 或 ==false → `0x421FB AudioPlay(→true)`，否则 `0x42207` false）、槽 253 = 音量（缺省 100 `0x41C2B..0x41C32`；`0x421DE AudioVol(g207, arg4, false)`；`0x421E4 g211 = arg4`）。标记的读点：`0x322B3` 音乐鉴赏的显示序号 13 那一项（`pushglobal 1628` + `pushstring 'a_sndt_018'`）⇒ 45 个标记全局 1616..1660 在包装块里按曲目码升序分配（曲目码缺 39/43/44/47/48/49，所以「全局号 = 曲目码 + 1615」只在连续段成立，不能当通式用）。",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x22CC6",
@@ -39709,10 +39709,10 @@
    "immediates_n": 1,
    "strings": [],
    "sig": "(none)",
-   "purpose": "BGM 播放包装：曲目 14，先置 global[1629]=true → 0x41C24（BGM 装载/播放）",
-   "purpose_evidence": "0x22CC6..0x22CD9：initstack[1,0] + pushtrue/popglobal 1629 + pushint8 14 + pushstack 254 + call 0x41C24",
-   "purpose_next": "0x41C24 的曲目号→资源映射与其 3 个全局（见 §6）",
-   "purpose_confidence": "G"
+   "purpose": "**BGM 播放语句包装**（曲目码 14）：`g1629 = true`（该曲目的播放标记；音乐鉴赏 `0x322B3` 的表项 `a_sndt_020` 用的同一个全局）→ `0x41C24(曲目码 14, false, pushfalse, <自身 arg1 = 音量>, false)` —— 即「播放 BGM 曲目 14，音量取本函数唯一实参（false/0 → 100）」；资源名 = `BGM/` 或 `BGM2/` + `014`（`g3013` = BGM2 模式时曲目码 ±1000 平移）。",
+   "purpose_evidence": "0x22CC6 `initstack[1,0]`；0x22CC9 `pushtrue`；0x22CCA `popglobal 1629`；0x22CCD `pushint8 14`（引擎 arg1 = 曲目码）；0x22CCF `pushfalse`（arg2 = 旧曲停止时长参数，false→1000）；0x22CD0 `pushfalse`（arg3 = `AudioPlay` 的布尔）；0x22CD1 `pushstack 254`（**本包装的引擎 arg1**，转成 `0x41C24` 的**音量位** = 它的引擎 arg4 / 槽 253）；0x22CD3 `pushfalse`（arg5，`0x41C24` 里 0 个槽 254 读点 = 未使用）；0x22CD4 `call 0x41C24`；0x22CD9 `ret`。**0x41C24 形参表（A，第 236 轮人读）**：槽 250 = 曲目码（58 个读点；`BGM/`+`001..051` 串表；`g3013` 的 ±1000 平移 `0x41C47..0x41C75`）、槽 251 = 旧曲停止时长（`0x4220B` != −1、`0x42216` false→1000、`0x42224 call 0x4222D` = 音频停止）、槽 252 = `AudioPlay` 的布尔（`0x421E9` ==1 或 ==false → `0x421FB AudioPlay(→true)`，否则 `0x42207` false）、槽 253 = 音量（缺省 100 `0x41C2B..0x41C32`；`0x421DE AudioVol(g207, arg4, false)`；`0x421E4 g211 = arg4`）。标记的读点：`0x322B3` 音乐鉴赏的显示序号 14 那一项（`pushglobal 1629` + `pushstring 'a_sndt_020'`）⇒ 45 个标记全局 1616..1660 在包装块里按曲目码升序分配（曲目码缺 39/43/44/47/48/49，所以「全局号 = 曲目码 + 1615」只在连续段成立，不能当通式用）。",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x22CDA",
@@ -39733,10 +39733,10 @@
    "immediates_n": 1,
    "strings": [],
    "sig": "(none)",
-   "purpose": "BGM 播放包装：曲目 15，先置 global[1630]=true → 0x41C24（BGM 装载/播放）",
-   "purpose_evidence": "0x22CDA..0x22CED：initstack[1,0] + pushtrue/popglobal 1630 + pushint8 15 + pushstack 254 + call 0x41C24",
-   "purpose_next": "0x41C24 的曲目号→资源映射与其 3 个全局（见 §6）",
-   "purpose_confidence": "G"
+   "purpose": "**BGM 播放语句包装**（曲目码 15）：`g1630 = true`（该曲目的播放标记；音乐鉴赏 `0x322B3` 的表项 `a_sndt_021` 用的同一个全局）→ `0x41C24(曲目码 15, false, pushfalse, <自身 arg1 = 音量>, false)` —— 即「播放 BGM 曲目 15，音量取本函数唯一实参（false/0 → 100）」；资源名 = `BGM/` 或 `BGM2/` + `015`（`g3013` = BGM2 模式时曲目码 ±1000 平移）。",
+   "purpose_evidence": "0x22CDA `initstack[1,0]`；0x22CDD `pushtrue`；0x22CDE `popglobal 1630`；0x22CE1 `pushint8 15`（引擎 arg1 = 曲目码）；0x22CE3 `pushfalse`（arg2 = 旧曲停止时长参数，false→1000）；0x22CE4 `pushfalse`（arg3 = `AudioPlay` 的布尔）；0x22CE5 `pushstack 254`（**本包装的引擎 arg1**，转成 `0x41C24` 的**音量位** = 它的引擎 arg4 / 槽 253）；0x22CE7 `pushfalse`（arg5，`0x41C24` 里 0 个槽 254 读点 = 未使用）；0x22CE8 `call 0x41C24`；0x22CED `ret`。**0x41C24 形参表（A，第 236 轮人读）**：槽 250 = 曲目码（58 个读点；`BGM/`+`001..051` 串表；`g3013` 的 ±1000 平移 `0x41C47..0x41C75`）、槽 251 = 旧曲停止时长（`0x4220B` != −1、`0x42216` false→1000、`0x42224 call 0x4222D` = 音频停止）、槽 252 = `AudioPlay` 的布尔（`0x421E9` ==1 或 ==false → `0x421FB AudioPlay(→true)`，否则 `0x42207` false）、槽 253 = 音量（缺省 100 `0x41C2B..0x41C32`；`0x421DE AudioVol(g207, arg4, false)`；`0x421E4 g211 = arg4`）。标记的读点：`0x322B3` 音乐鉴赏的显示序号 15 那一项（`pushglobal 1630` + `pushstring 'a_sndt_021'`）⇒ 45 个标记全局 1616..1660 在包装块里按曲目码升序分配（曲目码缺 39/43/44/47/48/49，所以「全局号 = 曲目码 + 1615」只在连续段成立，不能当通式用）。",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x22CEE",
@@ -39757,10 +39757,10 @@
    "immediates_n": 1,
    "strings": [],
    "sig": "(none)",
-   "purpose": "BGM 播放包装：曲目 16，先置 global[1631]=true → 0x41C24（BGM 装载/播放）",
-   "purpose_evidence": "0x22CEE..0x22D01：initstack[1,0] + pushtrue/popglobal 1631 + pushint8 16 + pushstack 254 + call 0x41C24",
-   "purpose_next": "0x41C24 的曲目号→资源映射与其 3 个全局（见 §6）",
-   "purpose_confidence": "G"
+   "purpose": "**BGM 播放语句包装**（曲目码 16）：`g1631 = true`（该曲目的播放标记；音乐鉴赏 `0x322B3` 的表项 `a_sndt_022` 用的同一个全局）→ `0x41C24(曲目码 16, false, pushfalse, <自身 arg1 = 音量>, false)` —— 即「播放 BGM 曲目 16，音量取本函数唯一实参（false/0 → 100）」；资源名 = `BGM/` 或 `BGM2/` + `016`（`g3013` = BGM2 模式时曲目码 ±1000 平移）。",
+   "purpose_evidence": "0x22CEE `initstack[1,0]`；0x22CF1 `pushtrue`；0x22CF2 `popglobal 1631`；0x22CF5 `pushint8 16`（引擎 arg1 = 曲目码）；0x22CF7 `pushfalse`（arg2 = 旧曲停止时长参数，false→1000）；0x22CF8 `pushfalse`（arg3 = `AudioPlay` 的布尔）；0x22CF9 `pushstack 254`（**本包装的引擎 arg1**，转成 `0x41C24` 的**音量位** = 它的引擎 arg4 / 槽 253）；0x22CFB `pushfalse`（arg5，`0x41C24` 里 0 个槽 254 读点 = 未使用）；0x22CFC `call 0x41C24`；0x22D01 `ret`。**0x41C24 形参表（A，第 236 轮人读）**：槽 250 = 曲目码（58 个读点；`BGM/`+`001..051` 串表；`g3013` 的 ±1000 平移 `0x41C47..0x41C75`）、槽 251 = 旧曲停止时长（`0x4220B` != −1、`0x42216` false→1000、`0x42224 call 0x4222D` = 音频停止）、槽 252 = `AudioPlay` 的布尔（`0x421E9` ==1 或 ==false → `0x421FB AudioPlay(→true)`，否则 `0x42207` false）、槽 253 = 音量（缺省 100 `0x41C2B..0x41C32`；`0x421DE AudioVol(g207, arg4, false)`；`0x421E4 g211 = arg4`）。标记的读点：`0x322B3` 音乐鉴赏的显示序号 16 那一项（`pushglobal 1631` + `pushstring 'a_sndt_022'`）⇒ 45 个标记全局 1616..1660 在包装块里按曲目码升序分配（曲目码缺 39/43/44/47/48/49，所以「全局号 = 曲目码 + 1615」只在连续段成立，不能当通式用）。",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x22D02",
@@ -39781,10 +39781,10 @@
    "immediates_n": 1,
    "strings": [],
    "sig": "(none)",
-   "purpose": "BGM 播放包装：曲目 17，先置 global[1632]=true → 0x41C24（BGM 装载/播放）",
-   "purpose_evidence": "0x22D02..0x22D15：initstack[1,0] + pushtrue/popglobal 1632 + pushint8 17 + pushstack 254 + call 0x41C24",
-   "purpose_next": "0x41C24 的曲目号→资源映射与其 3 个全局（见 §6）",
-   "purpose_confidence": "G"
+   "purpose": "**BGM 播放语句包装**（曲目码 17）：`g1632 = true`（该曲目的播放标记；音乐鉴赏 `0x322B3` 的表项 `a_sndt_023` 用的同一个全局）→ `0x41C24(曲目码 17, false, pushfalse, <自身 arg1 = 音量>, false)` —— 即「播放 BGM 曲目 17，音量取本函数唯一实参（false/0 → 100）」；资源名 = `BGM/` 或 `BGM2/` + `017`（`g3013` = BGM2 模式时曲目码 ±1000 平移）。",
+   "purpose_evidence": "0x22D02 `initstack[1,0]`；0x22D05 `pushtrue`；0x22D06 `popglobal 1632`；0x22D09 `pushint8 17`（引擎 arg1 = 曲目码）；0x22D0B `pushfalse`（arg2 = 旧曲停止时长参数，false→1000）；0x22D0C `pushfalse`（arg3 = `AudioPlay` 的布尔）；0x22D0D `pushstack 254`（**本包装的引擎 arg1**，转成 `0x41C24` 的**音量位** = 它的引擎 arg4 / 槽 253）；0x22D0F `pushfalse`（arg5，`0x41C24` 里 0 个槽 254 读点 = 未使用）；0x22D10 `call 0x41C24`；0x22D15 `ret`。**0x41C24 形参表（A，第 236 轮人读）**：槽 250 = 曲目码（58 个读点；`BGM/`+`001..051` 串表；`g3013` 的 ±1000 平移 `0x41C47..0x41C75`）、槽 251 = 旧曲停止时长（`0x4220B` != −1、`0x42216` false→1000、`0x42224 call 0x4222D` = 音频停止）、槽 252 = `AudioPlay` 的布尔（`0x421E9` ==1 或 ==false → `0x421FB AudioPlay(→true)`，否则 `0x42207` false）、槽 253 = 音量（缺省 100 `0x41C2B..0x41C32`；`0x421DE AudioVol(g207, arg4, false)`；`0x421E4 g211 = arg4`）。标记的读点：`0x322B3` 音乐鉴赏的显示序号 17 那一项（`pushglobal 1632` + `pushstring 'a_sndt_023'`）⇒ 45 个标记全局 1616..1660 在包装块里按曲目码升序分配（曲目码缺 39/43/44/47/48/49，所以「全局号 = 曲目码 + 1615」只在连续段成立，不能当通式用）。",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x22D16",
@@ -39805,10 +39805,10 @@
    "immediates_n": 1,
    "strings": [],
    "sig": "(none)",
-   "purpose": "BGM 播放包装：曲目 18，先置 global[1633]=true → 0x41C24（BGM 装载/播放）",
-   "purpose_evidence": "0x22D16..0x22D29：initstack[1,0] + pushtrue/popglobal 1633 + pushint8 18 + pushstack 254 + call 0x41C24",
-   "purpose_next": "0x41C24 的曲目号→资源映射与其 3 个全局（见 §6）",
-   "purpose_confidence": "G"
+   "purpose": "**BGM 播放语句包装**（曲目码 18）：`g1633 = true`（该曲目的播放标记；音乐鉴赏 `0x322B3` 的表项 `a_sndt_024` 用的同一个全局）→ `0x41C24(曲目码 18, false, pushfalse, <自身 arg1 = 音量>, false)` —— 即「播放 BGM 曲目 18，音量取本函数唯一实参（false/0 → 100）」；资源名 = `BGM/` 或 `BGM2/` + `018`（`g3013` = BGM2 模式时曲目码 ±1000 平移）。",
+   "purpose_evidence": "0x22D16 `initstack[1,0]`；0x22D19 `pushtrue`；0x22D1A `popglobal 1633`；0x22D1D `pushint8 18`（引擎 arg1 = 曲目码）；0x22D1F `pushfalse`（arg2 = 旧曲停止时长参数，false→1000）；0x22D20 `pushfalse`（arg3 = `AudioPlay` 的布尔）；0x22D21 `pushstack 254`（**本包装的引擎 arg1**，转成 `0x41C24` 的**音量位** = 它的引擎 arg4 / 槽 253）；0x22D23 `pushfalse`（arg5，`0x41C24` 里 0 个槽 254 读点 = 未使用）；0x22D24 `call 0x41C24`；0x22D29 `ret`。**0x41C24 形参表（A，第 236 轮人读）**：槽 250 = 曲目码（58 个读点；`BGM/`+`001..051` 串表；`g3013` 的 ±1000 平移 `0x41C47..0x41C75`）、槽 251 = 旧曲停止时长（`0x4220B` != −1、`0x42216` false→1000、`0x42224 call 0x4222D` = 音频停止）、槽 252 = `AudioPlay` 的布尔（`0x421E9` ==1 或 ==false → `0x421FB AudioPlay(→true)`，否则 `0x42207` false）、槽 253 = 音量（缺省 100 `0x41C2B..0x41C32`；`0x421DE AudioVol(g207, arg4, false)`；`0x421E4 g211 = arg4`）。标记的读点：`0x322B3` 音乐鉴赏的显示序号 18 那一项（`pushglobal 1633` + `pushstring 'a_sndt_024'`）⇒ 45 个标记全局 1616..1660 在包装块里按曲目码升序分配（曲目码缺 39/43/44/47/48/49，所以「全局号 = 曲目码 + 1615」只在连续段成立，不能当通式用）。",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x22D2A",
@@ -39829,10 +39829,10 @@
    "immediates_n": 1,
    "strings": [],
    "sig": "(none)",
-   "purpose": "BGM 播放包装：曲目 19，先置 global[1634]=true → 0x41C24（BGM 装载/播放）",
-   "purpose_evidence": "0x22D2A..0x22D3D：initstack[1,0] + pushtrue/popglobal 1634 + pushint8 19 + pushstack 254 + call 0x41C24",
-   "purpose_next": "0x41C24 的曲目号→资源映射与其 3 个全局（见 §6）",
-   "purpose_confidence": "G"
+   "purpose": "**BGM 播放语句包装**（曲目码 19）：`g1634 = true`（该曲目的播放标记；音乐鉴赏 `0x322B3` 的表项 `a_sndt_025` 用的同一个全局）→ `0x41C24(曲目码 19, false, pushfalse, <自身 arg1 = 音量>, false)` —— 即「播放 BGM 曲目 19，音量取本函数唯一实参（false/0 → 100）」；资源名 = `BGM/` 或 `BGM2/` + `019`（`g3013` = BGM2 模式时曲目码 ±1000 平移）。",
+   "purpose_evidence": "0x22D2A `initstack[1,0]`；0x22D2D `pushtrue`；0x22D2E `popglobal 1634`；0x22D31 `pushint8 19`（引擎 arg1 = 曲目码）；0x22D33 `pushfalse`（arg2 = 旧曲停止时长参数，false→1000）；0x22D34 `pushfalse`（arg3 = `AudioPlay` 的布尔）；0x22D35 `pushstack 254`（**本包装的引擎 arg1**，转成 `0x41C24` 的**音量位** = 它的引擎 arg4 / 槽 253）；0x22D37 `pushfalse`（arg5，`0x41C24` 里 0 个槽 254 读点 = 未使用）；0x22D38 `call 0x41C24`；0x22D3D `ret`。**0x41C24 形参表（A，第 236 轮人读）**：槽 250 = 曲目码（58 个读点；`BGM/`+`001..051` 串表；`g3013` 的 ±1000 平移 `0x41C47..0x41C75`）、槽 251 = 旧曲停止时长（`0x4220B` != −1、`0x42216` false→1000、`0x42224 call 0x4222D` = 音频停止）、槽 252 = `AudioPlay` 的布尔（`0x421E9` ==1 或 ==false → `0x421FB AudioPlay(→true)`，否则 `0x42207` false）、槽 253 = 音量（缺省 100 `0x41C2B..0x41C32`；`0x421DE AudioVol(g207, arg4, false)`；`0x421E4 g211 = arg4`）。标记的读点：`0x322B3` 音乐鉴赏的显示序号 19 那一项（`pushglobal 1634` + `pushstring 'a_sndt_025'`）⇒ 45 个标记全局 1616..1660 在包装块里按曲目码升序分配（曲目码缺 39/43/44/47/48/49，所以「全局号 = 曲目码 + 1615」只在连续段成立，不能当通式用）。",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x22D3E",
@@ -39853,10 +39853,10 @@
    "immediates_n": 1,
    "strings": [],
    "sig": "(none)",
-   "purpose": "BGM 播放包装：曲目 20，先置 global[1635]=true → 0x41C24（BGM 装载/播放）",
-   "purpose_evidence": "0x22D3E..0x22D51：initstack[1,0] + pushtrue/popglobal 1635 + pushint8 20 + pushstack 254 + call 0x41C24",
-   "purpose_next": "0x41C24 的曲目号→资源映射与其 3 个全局（见 §6）",
-   "purpose_confidence": "G"
+   "purpose": "**BGM 播放语句包装**（曲目码 20）：`g1635 = true`（该曲目的播放标记；音乐鉴赏 `0x322B3` 的表项 `a_sndt_026` 用的同一个全局）→ `0x41C24(曲目码 20, false, pushfalse, <自身 arg1 = 音量>, false)` —— 即「播放 BGM 曲目 20，音量取本函数唯一实参（false/0 → 100）」；资源名 = `BGM/` 或 `BGM2/` + `020`（`g3013` = BGM2 模式时曲目码 ±1000 平移）。",
+   "purpose_evidence": "0x22D3E `initstack[1,0]`；0x22D41 `pushtrue`；0x22D42 `popglobal 1635`；0x22D45 `pushint8 20`（引擎 arg1 = 曲目码）；0x22D47 `pushfalse`（arg2 = 旧曲停止时长参数，false→1000）；0x22D48 `pushfalse`（arg3 = `AudioPlay` 的布尔）；0x22D49 `pushstack 254`（**本包装的引擎 arg1**，转成 `0x41C24` 的**音量位** = 它的引擎 arg4 / 槽 253）；0x22D4B `pushfalse`（arg5，`0x41C24` 里 0 个槽 254 读点 = 未使用）；0x22D4C `call 0x41C24`；0x22D51 `ret`。**0x41C24 形参表（A，第 236 轮人读）**：槽 250 = 曲目码（58 个读点；`BGM/`+`001..051` 串表；`g3013` 的 ±1000 平移 `0x41C47..0x41C75`）、槽 251 = 旧曲停止时长（`0x4220B` != −1、`0x42216` false→1000、`0x42224 call 0x4222D` = 音频停止）、槽 252 = `AudioPlay` 的布尔（`0x421E9` ==1 或 ==false → `0x421FB AudioPlay(→true)`，否则 `0x42207` false）、槽 253 = 音量（缺省 100 `0x41C2B..0x41C32`；`0x421DE AudioVol(g207, arg4, false)`；`0x421E4 g211 = arg4`）。标记的读点：`0x322B3` 音乐鉴赏的显示序号 20 那一项（`pushglobal 1635` + `pushstring 'a_sndt_026'`）⇒ 45 个标记全局 1616..1660 在包装块里按曲目码升序分配（曲目码缺 39/43/44/47/48/49，所以「全局号 = 曲目码 + 1615」只在连续段成立，不能当通式用）。",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x22D52",
@@ -39877,10 +39877,10 @@
    "immediates_n": 1,
    "strings": [],
    "sig": "(none)",
-   "purpose": "BGM 播放包装：曲目 21，先置 global[1636]=true → 0x41C24（BGM 装载/播放）",
-   "purpose_evidence": "0x22D52..0x22D65：initstack[1,0] + pushtrue/popglobal 1636 + pushint8 21 + pushstack 254 + call 0x41C24",
-   "purpose_next": "0x41C24 的曲目号→资源映射与其 3 个全局（见 §6）",
-   "purpose_confidence": "G"
+   "purpose": "**BGM 播放语句包装**（曲目码 21）：`g1636 = true`（该曲目的播放标记；音乐鉴赏 `0x322B3` 的表项 `a_sndt_027` 用的同一个全局）→ `0x41C24(曲目码 21, false, pushfalse, <自身 arg1 = 音量>, false)` —— 即「播放 BGM 曲目 21，音量取本函数唯一实参（false/0 → 100）」；资源名 = `BGM/` 或 `BGM2/` + `021`（`g3013` = BGM2 模式时曲目码 ±1000 平移）。",
+   "purpose_evidence": "0x22D52 `initstack[1,0]`；0x22D55 `pushtrue`；0x22D56 `popglobal 1636`；0x22D59 `pushint8 21`（引擎 arg1 = 曲目码）；0x22D5B `pushfalse`（arg2 = 旧曲停止时长参数，false→1000）；0x22D5C `pushfalse`（arg3 = `AudioPlay` 的布尔）；0x22D5D `pushstack 254`（**本包装的引擎 arg1**，转成 `0x41C24` 的**音量位** = 它的引擎 arg4 / 槽 253）；0x22D5F `pushfalse`（arg5，`0x41C24` 里 0 个槽 254 读点 = 未使用）；0x22D60 `call 0x41C24`；0x22D65 `ret`。**0x41C24 形参表（A，第 236 轮人读）**：槽 250 = 曲目码（58 个读点；`BGM/`+`001..051` 串表；`g3013` 的 ±1000 平移 `0x41C47..0x41C75`）、槽 251 = 旧曲停止时长（`0x4220B` != −1、`0x42216` false→1000、`0x42224 call 0x4222D` = 音频停止）、槽 252 = `AudioPlay` 的布尔（`0x421E9` ==1 或 ==false → `0x421FB AudioPlay(→true)`，否则 `0x42207` false）、槽 253 = 音量（缺省 100 `0x41C2B..0x41C32`；`0x421DE AudioVol(g207, arg4, false)`；`0x421E4 g211 = arg4`）。标记的读点：`0x322B3` 音乐鉴赏的显示序号 21 那一项（`pushglobal 1636` + `pushstring 'a_sndt_027'`）⇒ 45 个标记全局 1616..1660 在包装块里按曲目码升序分配（曲目码缺 39/43/44/47/48/49，所以「全局号 = 曲目码 + 1615」只在连续段成立，不能当通式用）。",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x22D66",
@@ -39901,10 +39901,10 @@
    "immediates_n": 1,
    "strings": [],
    "sig": "(none)",
-   "purpose": "BGM 播放包装：曲目 22，先置 global[1637]=true → 0x41C24（BGM 装载/播放）",
-   "purpose_evidence": "0x22D66..0x22D79：initstack[1,0] + pushtrue/popglobal 1637 + pushint8 22 + pushstack 254 + call 0x41C24",
-   "purpose_next": "0x41C24 的曲目号→资源映射与其 3 个全局（见 §6）",
-   "purpose_confidence": "G"
+   "purpose": "**BGM 播放语句包装**（曲目码 22）：`g1637 = true`（该曲目的播放标记；音乐鉴赏 `0x322B3` 的表项 `a_sndt_028` 用的同一个全局）→ `0x41C24(曲目码 22, false, pushfalse, <自身 arg1 = 音量>, false)` —— 即「播放 BGM 曲目 22，音量取本函数唯一实参（false/0 → 100）」；资源名 = `BGM/` 或 `BGM2/` + `022`（`g3013` = BGM2 模式时曲目码 ±1000 平移）。",
+   "purpose_evidence": "0x22D66 `initstack[1,0]`；0x22D69 `pushtrue`；0x22D6A `popglobal 1637`；0x22D6D `pushint8 22`（引擎 arg1 = 曲目码）；0x22D6F `pushfalse`（arg2 = 旧曲停止时长参数，false→1000）；0x22D70 `pushfalse`（arg3 = `AudioPlay` 的布尔）；0x22D71 `pushstack 254`（**本包装的引擎 arg1**，转成 `0x41C24` 的**音量位** = 它的引擎 arg4 / 槽 253）；0x22D73 `pushfalse`（arg5，`0x41C24` 里 0 个槽 254 读点 = 未使用）；0x22D74 `call 0x41C24`；0x22D79 `ret`。**0x41C24 形参表（A，第 236 轮人读）**：槽 250 = 曲目码（58 个读点；`BGM/`+`001..051` 串表；`g3013` 的 ±1000 平移 `0x41C47..0x41C75`）、槽 251 = 旧曲停止时长（`0x4220B` != −1、`0x42216` false→1000、`0x42224 call 0x4222D` = 音频停止）、槽 252 = `AudioPlay` 的布尔（`0x421E9` ==1 或 ==false → `0x421FB AudioPlay(→true)`，否则 `0x42207` false）、槽 253 = 音量（缺省 100 `0x41C2B..0x41C32`；`0x421DE AudioVol(g207, arg4, false)`；`0x421E4 g211 = arg4`）。标记的读点：`0x322B3` 音乐鉴赏的显示序号 22 那一项（`pushglobal 1637` + `pushstring 'a_sndt_028'`）⇒ 45 个标记全局 1616..1660 在包装块里按曲目码升序分配（曲目码缺 39/43/44/47/48/49，所以「全局号 = 曲目码 + 1615」只在连续段成立，不能当通式用）。",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x22D7A",
@@ -39925,10 +39925,10 @@
    "immediates_n": 1,
    "strings": [],
    "sig": "(none)",
-   "purpose": "BGM 播放包装：曲目 23，先置 global[1638]=true → 0x41C24（BGM 装载/播放）",
-   "purpose_evidence": "0x22D7A..0x22D8D：initstack[1,0] + pushtrue/popglobal 1638 + pushint8 23 + pushstack 254 + call 0x41C24",
-   "purpose_next": "0x41C24 的曲目号→资源映射与其 3 个全局（见 §6）",
-   "purpose_confidence": "G"
+   "purpose": "**BGM 播放语句包装**（曲目码 23）：`g1638 = true`（该曲目的播放标记；音乐鉴赏 `0x322B3` 的表项 `a_sndt_029` 用的同一个全局）→ `0x41C24(曲目码 23, false, pushfalse, <自身 arg1 = 音量>, false)` —— 即「播放 BGM 曲目 23，音量取本函数唯一实参（false/0 → 100）」；资源名 = `BGM/` 或 `BGM2/` + `023`（`g3013` = BGM2 模式时曲目码 ±1000 平移）。",
+   "purpose_evidence": "0x22D7A `initstack[1,0]`；0x22D7D `pushtrue`；0x22D7E `popglobal 1638`；0x22D81 `pushint8 23`（引擎 arg1 = 曲目码）；0x22D83 `pushfalse`（arg2 = 旧曲停止时长参数，false→1000）；0x22D84 `pushfalse`（arg3 = `AudioPlay` 的布尔）；0x22D85 `pushstack 254`（**本包装的引擎 arg1**，转成 `0x41C24` 的**音量位** = 它的引擎 arg4 / 槽 253）；0x22D87 `pushfalse`（arg5，`0x41C24` 里 0 个槽 254 读点 = 未使用）；0x22D88 `call 0x41C24`；0x22D8D `ret`。**0x41C24 形参表（A，第 236 轮人读）**：槽 250 = 曲目码（58 个读点；`BGM/`+`001..051` 串表；`g3013` 的 ±1000 平移 `0x41C47..0x41C75`）、槽 251 = 旧曲停止时长（`0x4220B` != −1、`0x42216` false→1000、`0x42224 call 0x4222D` = 音频停止）、槽 252 = `AudioPlay` 的布尔（`0x421E9` ==1 或 ==false → `0x421FB AudioPlay(→true)`，否则 `0x42207` false）、槽 253 = 音量（缺省 100 `0x41C2B..0x41C32`；`0x421DE AudioVol(g207, arg4, false)`；`0x421E4 g211 = arg4`）。标记的读点：`0x322B3` 音乐鉴赏的显示序号 23 那一项（`pushglobal 1638` + `pushstring 'a_sndt_029'`）⇒ 45 个标记全局 1616..1660 在包装块里按曲目码升序分配（曲目码缺 39/43/44/47/48/49，所以「全局号 = 曲目码 + 1615」只在连续段成立，不能当通式用）。",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x22D8E",
@@ -39949,10 +39949,10 @@
    "immediates_n": 1,
    "strings": [],
    "sig": "(none)",
-   "purpose": "BGM 播放包装：曲目 24，先置 global[1639]=true → 0x41C24（BGM 装载/播放）",
-   "purpose_evidence": "0x22D8E..0x22DA1：initstack[1,0] + pushtrue/popglobal 1639 + pushint8 24 + pushstack 254 + call 0x41C24",
-   "purpose_next": "0x41C24 的曲目号→资源映射与其 3 个全局（见 §6）",
-   "purpose_confidence": "G"
+   "purpose": "**BGM 播放语句包装**（曲目码 24）：`g1639 = true`（该曲目的播放标记；音乐鉴赏 `0x322B3` 的表项 `a_sndt_030` 用的同一个全局）→ `0x41C24(曲目码 24, false, pushfalse, <自身 arg1 = 音量>, false)` —— 即「播放 BGM 曲目 24，音量取本函数唯一实参（false/0 → 100）」；资源名 = `BGM/` 或 `BGM2/` + `024`（`g3013` = BGM2 模式时曲目码 ±1000 平移）。",
+   "purpose_evidence": "0x22D8E `initstack[1,0]`；0x22D91 `pushtrue`；0x22D92 `popglobal 1639`；0x22D95 `pushint8 24`（引擎 arg1 = 曲目码）；0x22D97 `pushfalse`（arg2 = 旧曲停止时长参数，false→1000）；0x22D98 `pushfalse`（arg3 = `AudioPlay` 的布尔）；0x22D99 `pushstack 254`（**本包装的引擎 arg1**，转成 `0x41C24` 的**音量位** = 它的引擎 arg4 / 槽 253）；0x22D9B `pushfalse`（arg5，`0x41C24` 里 0 个槽 254 读点 = 未使用）；0x22D9C `call 0x41C24`；0x22DA1 `ret`。**0x41C24 形参表（A，第 236 轮人读）**：槽 250 = 曲目码（58 个读点；`BGM/`+`001..051` 串表；`g3013` 的 ±1000 平移 `0x41C47..0x41C75`）、槽 251 = 旧曲停止时长（`0x4220B` != −1、`0x42216` false→1000、`0x42224 call 0x4222D` = 音频停止）、槽 252 = `AudioPlay` 的布尔（`0x421E9` ==1 或 ==false → `0x421FB AudioPlay(→true)`，否则 `0x42207` false）、槽 253 = 音量（缺省 100 `0x41C2B..0x41C32`；`0x421DE AudioVol(g207, arg4, false)`；`0x421E4 g211 = arg4`）。标记的读点：`0x322B3` 音乐鉴赏的显示序号 24 那一项（`pushglobal 1639` + `pushstring 'a_sndt_030'`）⇒ 45 个标记全局 1616..1660 在包装块里按曲目码升序分配（曲目码缺 39/43/44/47/48/49，所以「全局号 = 曲目码 + 1615」只在连续段成立，不能当通式用）。",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x22DA2",
@@ -39973,10 +39973,10 @@
    "immediates_n": 1,
    "strings": [],
    "sig": "(none)",
-   "purpose": "BGM 播放包装：曲目 25，先置 global[1640]=true → 0x41C24（BGM 装载/播放）",
-   "purpose_evidence": "0x22DA2..0x22DB5：initstack[1,0] + pushtrue/popglobal 1640 + pushint8 25 + pushstack 254 + call 0x41C24",
-   "purpose_next": "0x41C24 的曲目号→资源映射与其 3 个全局（见 §6）",
-   "purpose_confidence": "G"
+   "purpose": "**BGM 播放语句包装**（曲目码 25）：`g1640 = true`（该曲目的播放标记；音乐鉴赏 `0x322B3` 的表项 `a_sndt_031` 用的同一个全局）→ `0x41C24(曲目码 25, false, pushfalse, <自身 arg1 = 音量>, false)` —— 即「播放 BGM 曲目 25，音量取本函数唯一实参（false/0 → 100）」；资源名 = `BGM/` 或 `BGM2/` + `025`（`g3013` = BGM2 模式时曲目码 ±1000 平移）。",
+   "purpose_evidence": "0x22DA2 `initstack[1,0]`；0x22DA5 `pushtrue`；0x22DA6 `popglobal 1640`；0x22DA9 `pushint8 25`（引擎 arg1 = 曲目码）；0x22DAB `pushfalse`（arg2 = 旧曲停止时长参数，false→1000）；0x22DAC `pushfalse`（arg3 = `AudioPlay` 的布尔）；0x22DAD `pushstack 254`（**本包装的引擎 arg1**，转成 `0x41C24` 的**音量位** = 它的引擎 arg4 / 槽 253）；0x22DAF `pushfalse`（arg5，`0x41C24` 里 0 个槽 254 读点 = 未使用）；0x22DB0 `call 0x41C24`；0x22DB5 `ret`。**0x41C24 形参表（A，第 236 轮人读）**：槽 250 = 曲目码（58 个读点；`BGM/`+`001..051` 串表；`g3013` 的 ±1000 平移 `0x41C47..0x41C75`）、槽 251 = 旧曲停止时长（`0x4220B` != −1、`0x42216` false→1000、`0x42224 call 0x4222D` = 音频停止）、槽 252 = `AudioPlay` 的布尔（`0x421E9` ==1 或 ==false → `0x421FB AudioPlay(→true)`，否则 `0x42207` false）、槽 253 = 音量（缺省 100 `0x41C2B..0x41C32`；`0x421DE AudioVol(g207, arg4, false)`；`0x421E4 g211 = arg4`）。标记的读点：`0x322B3` 音乐鉴赏的显示序号 25 那一项（`pushglobal 1640` + `pushstring 'a_sndt_031'`）⇒ 45 个标记全局 1616..1660 在包装块里按曲目码升序分配（曲目码缺 39/43/44/47/48/49，所以「全局号 = 曲目码 + 1615」只在连续段成立，不能当通式用）。",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x22DB6",
@@ -39997,10 +39997,10 @@
    "immediates_n": 1,
    "strings": [],
    "sig": "(none)",
-   "purpose": "BGM 播放包装：曲目 26，先置 global[1641]=true → 0x41C24（BGM 装载/播放）",
-   "purpose_evidence": "0x22DB6..0x22DC9：initstack[1,0] + pushtrue/popglobal 1641 + pushint8 26 + pushstack 254 + call 0x41C24",
-   "purpose_next": "0x41C24 的曲目号→资源映射与其 3 个全局（见 §6）",
-   "purpose_confidence": "G"
+   "purpose": "**BGM 播放语句包装**（曲目码 26）：`g1641 = true`（该曲目的播放标记；音乐鉴赏 `0x322B3` 的表项 `a_sndt_032` 用的同一个全局）→ `0x41C24(曲目码 26, false, pushfalse, <自身 arg1 = 音量>, false)` —— 即「播放 BGM 曲目 26，音量取本函数唯一实参（false/0 → 100）」；资源名 = `BGM/` 或 `BGM2/` + `026`（`g3013` = BGM2 模式时曲目码 ±1000 平移）。",
+   "purpose_evidence": "0x22DB6 `initstack[1,0]`；0x22DB9 `pushtrue`；0x22DBA `popglobal 1641`；0x22DBD `pushint8 26`（引擎 arg1 = 曲目码）；0x22DBF `pushfalse`（arg2 = 旧曲停止时长参数，false→1000）；0x22DC0 `pushfalse`（arg3 = `AudioPlay` 的布尔）；0x22DC1 `pushstack 254`（**本包装的引擎 arg1**，转成 `0x41C24` 的**音量位** = 它的引擎 arg4 / 槽 253）；0x22DC3 `pushfalse`（arg5，`0x41C24` 里 0 个槽 254 读点 = 未使用）；0x22DC4 `call 0x41C24`；0x22DC9 `ret`。**0x41C24 形参表（A，第 236 轮人读）**：槽 250 = 曲目码（58 个读点；`BGM/`+`001..051` 串表；`g3013` 的 ±1000 平移 `0x41C47..0x41C75`）、槽 251 = 旧曲停止时长（`0x4220B` != −1、`0x42216` false→1000、`0x42224 call 0x4222D` = 音频停止）、槽 252 = `AudioPlay` 的布尔（`0x421E9` ==1 或 ==false → `0x421FB AudioPlay(→true)`，否则 `0x42207` false）、槽 253 = 音量（缺省 100 `0x41C2B..0x41C32`；`0x421DE AudioVol(g207, arg4, false)`；`0x421E4 g211 = arg4`）。标记的读点：`0x322B3` 音乐鉴赏的显示序号 26 那一项（`pushglobal 1641` + `pushstring 'a_sndt_032'`）⇒ 45 个标记全局 1616..1660 在包装块里按曲目码升序分配（曲目码缺 39/43/44/47/48/49，所以「全局号 = 曲目码 + 1615」只在连续段成立，不能当通式用）。",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x22DCA",
@@ -40021,10 +40021,10 @@
    "immediates_n": 1,
    "strings": [],
    "sig": "(none)",
-   "purpose": "BGM 播放包装：曲目 27，先置 global[1642]=true → 0x41C24（BGM 装载/播放）",
-   "purpose_evidence": "0x22DCA..0x22DDD：initstack[1,0] + pushtrue/popglobal 1642 + pushint8 27 + pushstack 254 + call 0x41C24",
-   "purpose_next": "0x41C24 的曲目号→资源映射与其 3 个全局（见 §6）",
-   "purpose_confidence": "G"
+   "purpose": "**BGM 播放语句包装**（曲目码 27）：`g1642 = true`（该曲目的播放标记；音乐鉴赏 `0x322B3` 的表项 `a_sndt_033` 用的同一个全局）→ `0x41C24(曲目码 27, false, pushfalse, <自身 arg1 = 音量>, false)` —— 即「播放 BGM 曲目 27，音量取本函数唯一实参（false/0 → 100）」；资源名 = `BGM/` 或 `BGM2/` + `027`（`g3013` = BGM2 模式时曲目码 ±1000 平移）。",
+   "purpose_evidence": "0x22DCA `initstack[1,0]`；0x22DCD `pushtrue`；0x22DCE `popglobal 1642`；0x22DD1 `pushint8 27`（引擎 arg1 = 曲目码）；0x22DD3 `pushfalse`（arg2 = 旧曲停止时长参数，false→1000）；0x22DD4 `pushfalse`（arg3 = `AudioPlay` 的布尔）；0x22DD5 `pushstack 254`（**本包装的引擎 arg1**，转成 `0x41C24` 的**音量位** = 它的引擎 arg4 / 槽 253）；0x22DD7 `pushfalse`（arg5，`0x41C24` 里 0 个槽 254 读点 = 未使用）；0x22DD8 `call 0x41C24`；0x22DDD `ret`。**0x41C24 形参表（A，第 236 轮人读）**：槽 250 = 曲目码（58 个读点；`BGM/`+`001..051` 串表；`g3013` 的 ±1000 平移 `0x41C47..0x41C75`）、槽 251 = 旧曲停止时长（`0x4220B` != −1、`0x42216` false→1000、`0x42224 call 0x4222D` = 音频停止）、槽 252 = `AudioPlay` 的布尔（`0x421E9` ==1 或 ==false → `0x421FB AudioPlay(→true)`，否则 `0x42207` false）、槽 253 = 音量（缺省 100 `0x41C2B..0x41C32`；`0x421DE AudioVol(g207, arg4, false)`；`0x421E4 g211 = arg4`）。标记的读点：`0x322B3` 音乐鉴赏的显示序号 27 那一项（`pushglobal 1642` + `pushstring 'a_sndt_033'`）⇒ 45 个标记全局 1616..1660 在包装块里按曲目码升序分配（曲目码缺 39/43/44/47/48/49，所以「全局号 = 曲目码 + 1615」只在连续段成立，不能当通式用）。",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x22DDE",
@@ -40045,10 +40045,10 @@
    "immediates_n": 1,
    "strings": [],
    "sig": "(none)",
-   "purpose": "BGM 播放包装：曲目 28，先置 global[1643]=true → 0x41C24（BGM 装载/播放）",
-   "purpose_evidence": "0x22DDE..0x22DF1：initstack[1,0] + pushtrue/popglobal 1643 + pushint8 28 + pushstack 254 + call 0x41C24",
-   "purpose_next": "0x41C24 的曲目号→资源映射与其 3 个全局（见 §6）",
-   "purpose_confidence": "G"
+   "purpose": "**BGM 播放语句包装**（曲目码 28）：`g1643 = true`（该曲目的播放标记；音乐鉴赏 `0x322B3` 的表项 `a_sndt_034` 用的同一个全局）→ `0x41C24(曲目码 28, false, pushfalse, <自身 arg1 = 音量>, false)` —— 即「播放 BGM 曲目 28，音量取本函数唯一实参（false/0 → 100）」；资源名 = `BGM/` 或 `BGM2/` + `028`（`g3013` = BGM2 模式时曲目码 ±1000 平移）。",
+   "purpose_evidence": "0x22DDE `initstack[1,0]`；0x22DE1 `pushtrue`；0x22DE2 `popglobal 1643`；0x22DE5 `pushint8 28`（引擎 arg1 = 曲目码）；0x22DE7 `pushfalse`（arg2 = 旧曲停止时长参数，false→1000）；0x22DE8 `pushfalse`（arg3 = `AudioPlay` 的布尔）；0x22DE9 `pushstack 254`（**本包装的引擎 arg1**，转成 `0x41C24` 的**音量位** = 它的引擎 arg4 / 槽 253）；0x22DEB `pushfalse`（arg5，`0x41C24` 里 0 个槽 254 读点 = 未使用）；0x22DEC `call 0x41C24`；0x22DF1 `ret`。**0x41C24 形参表（A，第 236 轮人读）**：槽 250 = 曲目码（58 个读点；`BGM/`+`001..051` 串表；`g3013` 的 ±1000 平移 `0x41C47..0x41C75`）、槽 251 = 旧曲停止时长（`0x4220B` != −1、`0x42216` false→1000、`0x42224 call 0x4222D` = 音频停止）、槽 252 = `AudioPlay` 的布尔（`0x421E9` ==1 或 ==false → `0x421FB AudioPlay(→true)`，否则 `0x42207` false）、槽 253 = 音量（缺省 100 `0x41C2B..0x41C32`；`0x421DE AudioVol(g207, arg4, false)`；`0x421E4 g211 = arg4`）。标记的读点：`0x322B3` 音乐鉴赏的显示序号 28 那一项（`pushglobal 1643` + `pushstring 'a_sndt_034'`）⇒ 45 个标记全局 1616..1660 在包装块里按曲目码升序分配（曲目码缺 39/43/44/47/48/49，所以「全局号 = 曲目码 + 1615」只在连续段成立，不能当通式用）。",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x22DF2",
@@ -40069,10 +40069,10 @@
    "immediates_n": 1,
    "strings": [],
    "sig": "(none)",
-   "purpose": "BGM 播放包装：曲目 29，先置 global[1644]=true → 0x41C24（BGM 装载/播放）",
-   "purpose_evidence": "0x22DF2..0x22E05：initstack[1,0] + pushtrue/popglobal 1644 + pushint8 29 + pushstack 254 + call 0x41C24",
-   "purpose_next": "0x41C24 的曲目号→资源映射与其 3 个全局（见 §6）",
-   "purpose_confidence": "G"
+   "purpose": "**BGM 播放语句包装**（曲目码 29）：`g1644 = true`（该曲目的播放标记；音乐鉴赏 `0x322B3` 的表项 `a_sndt_035` 用的同一个全局）→ `0x41C24(曲目码 29, false, pushfalse, <自身 arg1 = 音量>, false)` —— 即「播放 BGM 曲目 29，音量取本函数唯一实参（false/0 → 100）」；资源名 = `BGM/` 或 `BGM2/` + `029`（`g3013` = BGM2 模式时曲目码 ±1000 平移）。",
+   "purpose_evidence": "0x22DF2 `initstack[1,0]`；0x22DF5 `pushtrue`；0x22DF6 `popglobal 1644`；0x22DF9 `pushint8 29`（引擎 arg1 = 曲目码）；0x22DFB `pushfalse`（arg2 = 旧曲停止时长参数，false→1000）；0x22DFC `pushfalse`（arg3 = `AudioPlay` 的布尔）；0x22DFD `pushstack 254`（**本包装的引擎 arg1**，转成 `0x41C24` 的**音量位** = 它的引擎 arg4 / 槽 253）；0x22DFF `pushfalse`（arg5，`0x41C24` 里 0 个槽 254 读点 = 未使用）；0x22E00 `call 0x41C24`；0x22E05 `ret`。**0x41C24 形参表（A，第 236 轮人读）**：槽 250 = 曲目码（58 个读点；`BGM/`+`001..051` 串表；`g3013` 的 ±1000 平移 `0x41C47..0x41C75`）、槽 251 = 旧曲停止时长（`0x4220B` != −1、`0x42216` false→1000、`0x42224 call 0x4222D` = 音频停止）、槽 252 = `AudioPlay` 的布尔（`0x421E9` ==1 或 ==false → `0x421FB AudioPlay(→true)`，否则 `0x42207` false）、槽 253 = 音量（缺省 100 `0x41C2B..0x41C32`；`0x421DE AudioVol(g207, arg4, false)`；`0x421E4 g211 = arg4`）。标记的读点：`0x322B3` 音乐鉴赏的显示序号 29 那一项（`pushglobal 1644` + `pushstring 'a_sndt_035'`）⇒ 45 个标记全局 1616..1660 在包装块里按曲目码升序分配（曲目码缺 39/43/44/47/48/49，所以「全局号 = 曲目码 + 1615」只在连续段成立，不能当通式用）。",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x22E06",
@@ -40093,10 +40093,10 @@
    "immediates_n": 1,
    "strings": [],
    "sig": "(none)",
-   "purpose": "BGM 播放包装：曲目 30，先置 global[1645]=true → 0x41C24（BGM 装载/播放）",
-   "purpose_evidence": "0x22E06..0x22E19：initstack[1,0] + pushtrue/popglobal 1645 + pushint8 30 + pushstack 254 + call 0x41C24",
-   "purpose_next": "0x41C24 的曲目号→资源映射与其 3 个全局（见 §6）",
-   "purpose_confidence": "G"
+   "purpose": "**BGM 播放语句包装**（曲目码 30）：`g1645 = true`（该曲目的播放标记；音乐鉴赏 `0x322B3` 的表项 `a_sndt_036` 用的同一个全局）→ `0x41C24(曲目码 30, false, pushfalse, <自身 arg1 = 音量>, false)` —— 即「播放 BGM 曲目 30，音量取本函数唯一实参（false/0 → 100）」；资源名 = `BGM/` 或 `BGM2/` + `030`（`g3013` = BGM2 模式时曲目码 ±1000 平移）。",
+   "purpose_evidence": "0x22E06 `initstack[1,0]`；0x22E09 `pushtrue`；0x22E0A `popglobal 1645`；0x22E0D `pushint8 30`（引擎 arg1 = 曲目码）；0x22E0F `pushfalse`（arg2 = 旧曲停止时长参数，false→1000）；0x22E10 `pushfalse`（arg3 = `AudioPlay` 的布尔）；0x22E11 `pushstack 254`（**本包装的引擎 arg1**，转成 `0x41C24` 的**音量位** = 它的引擎 arg4 / 槽 253）；0x22E13 `pushfalse`（arg5，`0x41C24` 里 0 个槽 254 读点 = 未使用）；0x22E14 `call 0x41C24`；0x22E19 `ret`。**0x41C24 形参表（A，第 236 轮人读）**：槽 250 = 曲目码（58 个读点；`BGM/`+`001..051` 串表；`g3013` 的 ±1000 平移 `0x41C47..0x41C75`）、槽 251 = 旧曲停止时长（`0x4220B` != −1、`0x42216` false→1000、`0x42224 call 0x4222D` = 音频停止）、槽 252 = `AudioPlay` 的布尔（`0x421E9` ==1 或 ==false → `0x421FB AudioPlay(→true)`，否则 `0x42207` false）、槽 253 = 音量（缺省 100 `0x41C2B..0x41C32`；`0x421DE AudioVol(g207, arg4, false)`；`0x421E4 g211 = arg4`）。标记的读点：`0x322B3` 音乐鉴赏的显示序号 30 那一项（`pushglobal 1645` + `pushstring 'a_sndt_036'`）⇒ 45 个标记全局 1616..1660 在包装块里按曲目码升序分配（曲目码缺 39/43/44/47/48/49，所以「全局号 = 曲目码 + 1615」只在连续段成立，不能当通式用）。",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x22E1A",
@@ -40117,10 +40117,10 @@
    "immediates_n": 1,
    "strings": [],
    "sig": "(none)",
-   "purpose": "BGM 播放包装：曲目 31，先置 global[1646]=true → 0x41C24（BGM 装载/播放）",
-   "purpose_evidence": "0x22E1A..0x22E2D：initstack[1,0] + pushtrue/popglobal 1646 + pushint8 31 + pushstack 254 + call 0x41C24",
-   "purpose_next": "0x41C24 的曲目号→资源映射与其 3 个全局（见 §6）",
-   "purpose_confidence": "G"
+   "purpose": "**BGM 播放语句包装**（曲目码 31）：`g1646 = true`（该曲目的播放标记；音乐鉴赏 `0x322B3` 的表项 `a_sndt_038` 用的同一个全局）→ `0x41C24(曲目码 31, false, pushfalse, <自身 arg1 = 音量>, false)` —— 即「播放 BGM 曲目 31，音量取本函数唯一实参（false/0 → 100）」；资源名 = `BGM/` 或 `BGM2/` + `031`（`g3013` = BGM2 模式时曲目码 ±1000 平移）。",
+   "purpose_evidence": "0x22E1A `initstack[1,0]`；0x22E1D `pushtrue`；0x22E1E `popglobal 1646`；0x22E21 `pushint8 31`（引擎 arg1 = 曲目码）；0x22E23 `pushfalse`（arg2 = 旧曲停止时长参数，false→1000）；0x22E24 `pushfalse`（arg3 = `AudioPlay` 的布尔）；0x22E25 `pushstack 254`（**本包装的引擎 arg1**，转成 `0x41C24` 的**音量位** = 它的引擎 arg4 / 槽 253）；0x22E27 `pushfalse`（arg5，`0x41C24` 里 0 个槽 254 读点 = 未使用）；0x22E28 `call 0x41C24`；0x22E2D `ret`。**0x41C24 形参表（A，第 236 轮人读）**：槽 250 = 曲目码（58 个读点；`BGM/`+`001..051` 串表；`g3013` 的 ±1000 平移 `0x41C47..0x41C75`）、槽 251 = 旧曲停止时长（`0x4220B` != −1、`0x42216` false→1000、`0x42224 call 0x4222D` = 音频停止）、槽 252 = `AudioPlay` 的布尔（`0x421E9` ==1 或 ==false → `0x421FB AudioPlay(→true)`，否则 `0x42207` false）、槽 253 = 音量（缺省 100 `0x41C2B..0x41C32`；`0x421DE AudioVol(g207, arg4, false)`；`0x421E4 g211 = arg4`）。标记的读点：`0x322B3` 音乐鉴赏的显示序号 31 那一项（`pushglobal 1646` + `pushstring 'a_sndt_038'`）⇒ 45 个标记全局 1616..1660 在包装块里按曲目码升序分配（曲目码缺 39/43/44/47/48/49，所以「全局号 = 曲目码 + 1615」只在连续段成立，不能当通式用）。",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x22E2E",
@@ -40141,10 +40141,10 @@
    "immediates_n": 1,
    "strings": [],
    "sig": "(none)",
-   "purpose": "BGM 播放包装：曲目 32，先置 global[1647]=true → 0x41C24（BGM 装载/播放）",
-   "purpose_evidence": "0x22E2E..0x22E41：initstack[1,0] + pushtrue/popglobal 1647 + pushint8 32 + pushstack 254 + call 0x41C24",
-   "purpose_next": "0x41C24 的曲目号→资源映射与其 3 个全局（见 §6）",
-   "purpose_confidence": "G"
+   "purpose": "**BGM 播放语句包装**（曲目码 32）：`g1647 = true`（该曲目的播放标记；音乐鉴赏 `0x322B3` 的表项 `a_sndt_039` 用的同一个全局）→ `0x41C24(曲目码 32, false, pushfalse, <自身 arg1 = 音量>, false)` —— 即「播放 BGM 曲目 32，音量取本函数唯一实参（false/0 → 100）」；资源名 = `BGM/` 或 `BGM2/` + `032`（`g3013` = BGM2 模式时曲目码 ±1000 平移）。",
+   "purpose_evidence": "0x22E2E `initstack[1,0]`；0x22E31 `pushtrue`；0x22E32 `popglobal 1647`；0x22E35 `pushint8 32`（引擎 arg1 = 曲目码）；0x22E37 `pushfalse`（arg2 = 旧曲停止时长参数，false→1000）；0x22E38 `pushfalse`（arg3 = `AudioPlay` 的布尔）；0x22E39 `pushstack 254`（**本包装的引擎 arg1**，转成 `0x41C24` 的**音量位** = 它的引擎 arg4 / 槽 253）；0x22E3B `pushfalse`（arg5，`0x41C24` 里 0 个槽 254 读点 = 未使用）；0x22E3C `call 0x41C24`；0x22E41 `ret`。**0x41C24 形参表（A，第 236 轮人读）**：槽 250 = 曲目码（58 个读点；`BGM/`+`001..051` 串表；`g3013` 的 ±1000 平移 `0x41C47..0x41C75`）、槽 251 = 旧曲停止时长（`0x4220B` != −1、`0x42216` false→1000、`0x42224 call 0x4222D` = 音频停止）、槽 252 = `AudioPlay` 的布尔（`0x421E9` ==1 或 ==false → `0x421FB AudioPlay(→true)`，否则 `0x42207` false）、槽 253 = 音量（缺省 100 `0x41C2B..0x41C32`；`0x421DE AudioVol(g207, arg4, false)`；`0x421E4 g211 = arg4`）。标记的读点：`0x322B3` 音乐鉴赏的显示序号 32 那一项（`pushglobal 1647` + `pushstring 'a_sndt_039'`）⇒ 45 个标记全局 1616..1660 在包装块里按曲目码升序分配（曲目码缺 39/43/44/47/48/49，所以「全局号 = 曲目码 + 1615」只在连续段成立，不能当通式用）。",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x22E42",
@@ -40165,10 +40165,10 @@
    "immediates_n": 1,
    "strings": [],
    "sig": "(none)",
-   "purpose": "BGM 播放包装：曲目 33，先置 global[1648]=true → 0x41C24（BGM 装载/播放）",
-   "purpose_evidence": "0x22E42..0x22E55：initstack[1,0] + pushtrue/popglobal 1648 + pushint8 33 + pushstack 254 + call 0x41C24",
-   "purpose_next": "0x41C24 的曲目号→资源映射与其 3 个全局（见 §6）",
-   "purpose_confidence": "G"
+   "purpose": "**BGM 播放语句包装**（曲目码 33）：`g1648 = true`（该曲目的播放标记；音乐鉴赏 `0x322B3` 的表项 `a_sndt_011` 用的同一个全局）→ `0x41C24(曲目码 33, false, pushfalse, <自身 arg1 = 音量>, false)` —— 即「播放 BGM 曲目 33，音量取本函数唯一实参（false/0 → 100）」；资源名 = `BGM/` 或 `BGM2/` + `033`（`g3013` = BGM2 模式时曲目码 ±1000 平移）。",
+   "purpose_evidence": "0x22E42 `initstack[1,0]`；0x22E45 `pushtrue`；0x22E46 `popglobal 1648`；0x22E49 `pushint8 33`（引擎 arg1 = 曲目码）；0x22E4B `pushfalse`（arg2 = 旧曲停止时长参数，false→1000）；0x22E4C `pushfalse`（arg3 = `AudioPlay` 的布尔）；0x22E4D `pushstack 254`（**本包装的引擎 arg1**，转成 `0x41C24` 的**音量位** = 它的引擎 arg4 / 槽 253）；0x22E4F `pushfalse`（arg5，`0x41C24` 里 0 个槽 254 读点 = 未使用）；0x22E50 `call 0x41C24`；0x22E55 `ret`。**0x41C24 形参表（A，第 236 轮人读）**：槽 250 = 曲目码（58 个读点；`BGM/`+`001..051` 串表；`g3013` 的 ±1000 平移 `0x41C47..0x41C75`）、槽 251 = 旧曲停止时长（`0x4220B` != −1、`0x42216` false→1000、`0x42224 call 0x4222D` = 音频停止）、槽 252 = `AudioPlay` 的布尔（`0x421E9` ==1 或 ==false → `0x421FB AudioPlay(→true)`，否则 `0x42207` false）、槽 253 = 音量（缺省 100 `0x41C2B..0x41C32`；`0x421DE AudioVol(g207, arg4, false)`；`0x421E4 g211 = arg4`）。标记的读点：`0x322B3` 音乐鉴赏的显示序号 33 那一项（`pushglobal 1648` + `pushstring 'a_sndt_011'`）⇒ 45 个标记全局 1616..1660 在包装块里按曲目码升序分配（曲目码缺 39/43/44/47/48/49，所以「全局号 = 曲目码 + 1615」只在连续段成立，不能当通式用）。",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x22E56",
@@ -40189,10 +40189,10 @@
    "immediates_n": 1,
    "strings": [],
    "sig": "(none)",
-   "purpose": "BGM 播放包装：曲目 34，先置 global[1649]=true → 0x41C24（BGM 装载/播放）",
-   "purpose_evidence": "0x22E56..0x22E69：initstack[1,0] + pushtrue/popglobal 1649 + pushint8 34 + pushstack 254 + call 0x41C24",
-   "purpose_next": "0x41C24 的曲目号→资源映射与其 3 个全局（见 §6）",
-   "purpose_confidence": "G"
+   "purpose": "**BGM 播放语句包装**（曲目码 34）：`g1649 = true`（该曲目的播放标记；音乐鉴赏 `0x322B3` 的表项 `a_sndt_009` 用的同一个全局）→ `0x41C24(曲目码 34, false, pushfalse, <自身 arg1 = 音量>, false)` —— 即「播放 BGM 曲目 34，音量取本函数唯一实参（false/0 → 100）」；资源名 = `BGM/` 或 `BGM2/` + `034`（`g3013` = BGM2 模式时曲目码 ±1000 平移）。",
+   "purpose_evidence": "0x22E56 `initstack[1,0]`；0x22E59 `pushtrue`；0x22E5A `popglobal 1649`；0x22E5D `pushint8 34`（引擎 arg1 = 曲目码）；0x22E5F `pushfalse`（arg2 = 旧曲停止时长参数，false→1000）；0x22E60 `pushfalse`（arg3 = `AudioPlay` 的布尔）；0x22E61 `pushstack 254`（**本包装的引擎 arg1**，转成 `0x41C24` 的**音量位** = 它的引擎 arg4 / 槽 253）；0x22E63 `pushfalse`（arg5，`0x41C24` 里 0 个槽 254 读点 = 未使用）；0x22E64 `call 0x41C24`；0x22E69 `ret`。**0x41C24 形参表（A，第 236 轮人读）**：槽 250 = 曲目码（58 个读点；`BGM/`+`001..051` 串表；`g3013` 的 ±1000 平移 `0x41C47..0x41C75`）、槽 251 = 旧曲停止时长（`0x4220B` != −1、`0x42216` false→1000、`0x42224 call 0x4222D` = 音频停止）、槽 252 = `AudioPlay` 的布尔（`0x421E9` ==1 或 ==false → `0x421FB AudioPlay(→true)`，否则 `0x42207` false）、槽 253 = 音量（缺省 100 `0x41C2B..0x41C32`；`0x421DE AudioVol(g207, arg4, false)`；`0x421E4 g211 = arg4`）。标记的读点：`0x322B3` 音乐鉴赏的显示序号 34 那一项（`pushglobal 1649` + `pushstring 'a_sndt_009'`）⇒ 45 个标记全局 1616..1660 在包装块里按曲目码升序分配（曲目码缺 39/43/44/47/48/49，所以「全局号 = 曲目码 + 1615」只在连续段成立，不能当通式用）。",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x22E6A",
@@ -40213,10 +40213,10 @@
    "immediates_n": 1,
    "strings": [],
    "sig": "(none)",
-   "purpose": "BGM 播放包装：曲目 35，先置 global[1650]=true → 0x41C24（BGM 装载/播放）",
-   "purpose_evidence": "0x22E6A..0x22E7D：initstack[1,0] + pushtrue/popglobal 1650 + pushint8 35 + pushstack 254 + call 0x41C24",
-   "purpose_next": "0x41C24 的曲目号→资源映射与其 3 个全局（见 §6）",
-   "purpose_confidence": "G"
+   "purpose": "**BGM 播放语句包装**（曲目码 35）：`g1650 = true`（该曲目的播放标记；音乐鉴赏 `0x322B3` 的表项 `a_sndt_010` 用的同一个全局）→ `0x41C24(曲目码 35, false, pushfalse, <自身 arg1 = 音量>, false)` —— 即「播放 BGM 曲目 35，音量取本函数唯一实参（false/0 → 100）」；资源名 = `BGM/` 或 `BGM2/` + `035`（`g3013` = BGM2 模式时曲目码 ±1000 平移）。",
+   "purpose_evidence": "0x22E6A `initstack[1,0]`；0x22E6D `pushtrue`；0x22E6E `popglobal 1650`；0x22E71 `pushint8 35`（引擎 arg1 = 曲目码）；0x22E73 `pushfalse`（arg2 = 旧曲停止时长参数，false→1000）；0x22E74 `pushfalse`（arg3 = `AudioPlay` 的布尔）；0x22E75 `pushstack 254`（**本包装的引擎 arg1**，转成 `0x41C24` 的**音量位** = 它的引擎 arg4 / 槽 253）；0x22E77 `pushfalse`（arg5，`0x41C24` 里 0 个槽 254 读点 = 未使用）；0x22E78 `call 0x41C24`；0x22E7D `ret`。**0x41C24 形参表（A，第 236 轮人读）**：槽 250 = 曲目码（58 个读点；`BGM/`+`001..051` 串表；`g3013` 的 ±1000 平移 `0x41C47..0x41C75`）、槽 251 = 旧曲停止时长（`0x4220B` != −1、`0x42216` false→1000、`0x42224 call 0x4222D` = 音频停止）、槽 252 = `AudioPlay` 的布尔（`0x421E9` ==1 或 ==false → `0x421FB AudioPlay(→true)`，否则 `0x42207` false）、槽 253 = 音量（缺省 100 `0x41C2B..0x41C32`；`0x421DE AudioVol(g207, arg4, false)`；`0x421E4 g211 = arg4`）。标记的读点：`0x322B3` 音乐鉴赏的显示序号 35 那一项（`pushglobal 1650` + `pushstring 'a_sndt_010'`）⇒ 45 个标记全局 1616..1660 在包装块里按曲目码升序分配（曲目码缺 39/43/44/47/48/49，所以「全局号 = 曲目码 + 1615」只在连续段成立，不能当通式用）。",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x22E7E",
@@ -40237,10 +40237,10 @@
    "immediates_n": 1,
    "strings": [],
    "sig": "(none)",
-   "purpose": "BGM 播放包装：曲目 36，先置 global[1651]=true → 0x41C24（BGM 装载/播放）",
-   "purpose_evidence": "0x22E7E..0x22E91：initstack[1,0] + pushtrue/popglobal 1651 + pushint8 36 + pushstack 254 + call 0x41C24",
-   "purpose_next": "0x41C24 的曲目号→资源映射与其 3 个全局（见 §6）",
-   "purpose_confidence": "G"
+   "purpose": "**BGM 播放语句包装**（曲目码 36）：`g1651 = true`（该曲目的播放标记；音乐鉴赏 `0x322B3` 的表项 `a_sndt_019` 用的同一个全局）→ `0x41C24(曲目码 36, false, pushfalse, <自身 arg1 = 音量>, false)` —— 即「播放 BGM 曲目 36，音量取本函数唯一实参（false/0 → 100）」；资源名 = `BGM/` 或 `BGM2/` + `036`（`g3013` = BGM2 模式时曲目码 ±1000 平移）。",
+   "purpose_evidence": "0x22E7E `initstack[1,0]`；0x22E81 `pushtrue`；0x22E82 `popglobal 1651`；0x22E85 `pushint8 36`（引擎 arg1 = 曲目码）；0x22E87 `pushfalse`（arg2 = 旧曲停止时长参数，false→1000）；0x22E88 `pushfalse`（arg3 = `AudioPlay` 的布尔）；0x22E89 `pushstack 254`（**本包装的引擎 arg1**，转成 `0x41C24` 的**音量位** = 它的引擎 arg4 / 槽 253）；0x22E8B `pushfalse`（arg5，`0x41C24` 里 0 个槽 254 读点 = 未使用）；0x22E8C `call 0x41C24`；0x22E91 `ret`。**0x41C24 形参表（A，第 236 轮人读）**：槽 250 = 曲目码（58 个读点；`BGM/`+`001..051` 串表；`g3013` 的 ±1000 平移 `0x41C47..0x41C75`）、槽 251 = 旧曲停止时长（`0x4220B` != −1、`0x42216` false→1000、`0x42224 call 0x4222D` = 音频停止）、槽 252 = `AudioPlay` 的布尔（`0x421E9` ==1 或 ==false → `0x421FB AudioPlay(→true)`，否则 `0x42207` false）、槽 253 = 音量（缺省 100 `0x41C2B..0x41C32`；`0x421DE AudioVol(g207, arg4, false)`；`0x421E4 g211 = arg4`）。标记的读点：`0x322B3` 音乐鉴赏的显示序号 36 那一项（`pushglobal 1651` + `pushstring 'a_sndt_019'`）⇒ 45 个标记全局 1616..1660 在包装块里按曲目码升序分配（曲目码缺 39/43/44/47/48/49，所以「全局号 = 曲目码 + 1615」只在连续段成立，不能当通式用）。",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x22E92",
@@ -40261,10 +40261,10 @@
    "immediates_n": 1,
    "strings": [],
    "sig": "(none)",
-   "purpose": "BGM 播放包装：曲目 37，先置 global[1652]=true → 0x41C24（BGM 装载/播放）",
-   "purpose_evidence": "0x22E92..0x22EA5：initstack[1,0] + pushtrue/popglobal 1652 + pushint8 37 + pushstack 254 + call 0x41C24",
-   "purpose_next": "0x41C24 的曲目号→资源映射与其 3 个全局（见 §6）",
-   "purpose_confidence": "G"
+   "purpose": "**BGM 播放语句包装**（曲目码 37）：`g1652 = true`（该曲目的播放标记；音乐鉴赏 `0x322B3` 的表项 `a_sndt_040` 用的同一个全局）→ `0x41C24(曲目码 37, false, pushfalse, <自身 arg1 = 音量>, false)` —— 即「播放 BGM 曲目 37，音量取本函数唯一实参（false/0 → 100）」；资源名 = `BGM/` 或 `BGM2/` + `037`（`g3013` = BGM2 模式时曲目码 ±1000 平移）。",
+   "purpose_evidence": "0x22E92 `initstack[1,0]`；0x22E95 `pushtrue`；0x22E96 `popglobal 1652`；0x22E99 `pushint8 37`（引擎 arg1 = 曲目码）；0x22E9B `pushfalse`（arg2 = 旧曲停止时长参数，false→1000）；0x22E9C `pushfalse`（arg3 = `AudioPlay` 的布尔）；0x22E9D `pushstack 254`（**本包装的引擎 arg1**，转成 `0x41C24` 的**音量位** = 它的引擎 arg4 / 槽 253）；0x22E9F `pushfalse`（arg5，`0x41C24` 里 0 个槽 254 读点 = 未使用）；0x22EA0 `call 0x41C24`；0x22EA5 `ret`。**0x41C24 形参表（A，第 236 轮人读）**：槽 250 = 曲目码（58 个读点；`BGM/`+`001..051` 串表；`g3013` 的 ±1000 平移 `0x41C47..0x41C75`）、槽 251 = 旧曲停止时长（`0x4220B` != −1、`0x42216` false→1000、`0x42224 call 0x4222D` = 音频停止）、槽 252 = `AudioPlay` 的布尔（`0x421E9` ==1 或 ==false → `0x421FB AudioPlay(→true)`，否则 `0x42207` false）、槽 253 = 音量（缺省 100 `0x41C2B..0x41C32`；`0x421DE AudioVol(g207, arg4, false)`；`0x421E4 g211 = arg4`）。标记的读点：`0x322B3` 音乐鉴赏的显示序号 37 那一项（`pushglobal 1652` + `pushstring 'a_sndt_040'`）⇒ 45 个标记全局 1616..1660 在包装块里按曲目码升序分配（曲目码缺 39/43/44/47/48/49，所以「全局号 = 曲目码 + 1615」只在连续段成立，不能当通式用）。",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x22EA6",
@@ -40285,10 +40285,10 @@
    "immediates_n": 1,
    "strings": [],
    "sig": "(none)",
-   "purpose": "BGM 播放包装：曲目 38，先置 global[1653]=true → 0x41C24（BGM 装载/播放）",
-   "purpose_evidence": "0x22EA6..0x22EB9：initstack[1,0] + pushtrue/popglobal 1653 + pushint8 38 + pushstack 254 + call 0x41C24",
-   "purpose_next": "0x41C24 的曲目号→资源映射与其 3 个全局（见 §6）",
-   "purpose_confidence": "G"
+   "purpose": "**BGM 播放语句包装**（曲目码 38）：`g1653 = true`（该曲目的播放标记；音乐鉴赏 `0x322B3` 的表项 `a_sndt_037` 用的同一个全局）→ `0x41C24(曲目码 38, false, pushfalse, <自身 arg1 = 音量>, false)` —— 即「播放 BGM 曲目 38，音量取本函数唯一实参（false/0 → 100）」；资源名 = `BGM/` 或 `BGM2/` + `038`（`g3013` = BGM2 模式时曲目码 ±1000 平移）。",
+   "purpose_evidence": "0x22EA6 `initstack[1,0]`；0x22EA9 `pushtrue`；0x22EAA `popglobal 1653`；0x22EAD `pushint8 38`（引擎 arg1 = 曲目码）；0x22EAF `pushfalse`（arg2 = 旧曲停止时长参数，false→1000）；0x22EB0 `pushfalse`（arg3 = `AudioPlay` 的布尔）；0x22EB1 `pushstack 254`（**本包装的引擎 arg1**，转成 `0x41C24` 的**音量位** = 它的引擎 arg4 / 槽 253）；0x22EB3 `pushfalse`（arg5，`0x41C24` 里 0 个槽 254 读点 = 未使用）；0x22EB4 `call 0x41C24`；0x22EB9 `ret`。**0x41C24 形参表（A，第 236 轮人读）**：槽 250 = 曲目码（58 个读点；`BGM/`+`001..051` 串表；`g3013` 的 ±1000 平移 `0x41C47..0x41C75`）、槽 251 = 旧曲停止时长（`0x4220B` != −1、`0x42216` false→1000、`0x42224 call 0x4222D` = 音频停止）、槽 252 = `AudioPlay` 的布尔（`0x421E9` ==1 或 ==false → `0x421FB AudioPlay(→true)`，否则 `0x42207` false）、槽 253 = 音量（缺省 100 `0x41C2B..0x41C32`；`0x421DE AudioVol(g207, arg4, false)`；`0x421E4 g211 = arg4`）。标记的读点：`0x322B3` 音乐鉴赏的显示序号 38 那一项（`pushglobal 1653` + `pushstring 'a_sndt_037'`）⇒ 45 个标记全局 1616..1660 在包装块里按曲目码升序分配（曲目码缺 39/43/44/47/48/49，所以「全局号 = 曲目码 + 1615」只在连续段成立，不能当通式用）。",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x22EBA",
@@ -40309,10 +40309,10 @@
    "immediates_n": 1,
    "strings": [],
    "sig": "(none)",
-   "purpose": "BGM 播放包装：曲目 40，先置 global[1654]=true → 0x41C24（BGM 装载/播放）",
-   "purpose_evidence": "0x22EBA..0x22ECD：initstack[1,0] + pushtrue/popglobal 1654 + pushint8 40 + pushstack 254 + call 0x41C24",
-   "purpose_next": "0x41C24 的曲目号→资源映射与其 3 个全局（见 §6）",
-   "purpose_confidence": "G"
+   "purpose": "**BGM 播放语句包装**（曲目码 40）：`g1654 = true`（该曲目的播放标记；音乐鉴赏 `0x322B3` 的表项 `a_sndt_041` 用的同一个全局）→ `0x41C24(曲目码 40, false, pushfalse, <自身 arg1 = 音量>, false)` —— 即「播放 BGM 曲目 40，音量取本函数唯一实参（false/0 → 100）」；资源名 = `BGM/` 或 `BGM2/` + `040`（`g3013` = BGM2 模式时曲目码 ±1000 平移）。",
+   "purpose_evidence": "0x22EBA `initstack[1,0]`；0x22EBD `pushtrue`；0x22EBE `popglobal 1654`；0x22EC1 `pushint8 40`（引擎 arg1 = 曲目码）；0x22EC3 `pushfalse`（arg2 = 旧曲停止时长参数，false→1000）；0x22EC4 `pushfalse`（arg3 = `AudioPlay` 的布尔）；0x22EC5 `pushstack 254`（**本包装的引擎 arg1**，转成 `0x41C24` 的**音量位** = 它的引擎 arg4 / 槽 253）；0x22EC7 `pushfalse`（arg5，`0x41C24` 里 0 个槽 254 读点 = 未使用）；0x22EC8 `call 0x41C24`；0x22ECD `ret`。**0x41C24 形参表（A，第 236 轮人读）**：槽 250 = 曲目码（58 个读点；`BGM/`+`001..051` 串表；`g3013` 的 ±1000 平移 `0x41C47..0x41C75`）、槽 251 = 旧曲停止时长（`0x4220B` != −1、`0x42216` false→1000、`0x42224 call 0x4222D` = 音频停止）、槽 252 = `AudioPlay` 的布尔（`0x421E9` ==1 或 ==false → `0x421FB AudioPlay(→true)`，否则 `0x42207` false）、槽 253 = 音量（缺省 100 `0x41C2B..0x41C32`；`0x421DE AudioVol(g207, arg4, false)`；`0x421E4 g211 = arg4`）。标记的读点：`0x322B3` 音乐鉴赏的显示序号 40 那一项（`pushglobal 1654` + `pushstring 'a_sndt_041'`）⇒ 45 个标记全局 1616..1660 在包装块里按曲目码升序分配（曲目码缺 39/43/44/47/48/49，所以「全局号 = 曲目码 + 1615」只在连续段成立，不能当通式用）。",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x22ECE",
@@ -40333,10 +40333,10 @@
    "immediates_n": 1,
    "strings": [],
    "sig": "(none)",
-   "purpose": "BGM 播放包装：曲目 41，先置 global[1655]=true → 0x41C24（BGM 装载/播放）",
-   "purpose_evidence": "0x22ECE..0x22EE1：initstack[1,0] + pushtrue/popglobal 1655 + pushint8 41 + pushstack 254 + call 0x41C24",
-   "purpose_next": "0x41C24 的曲目号→资源映射与其 3 个全局（见 §6）",
-   "purpose_confidence": "G"
+   "purpose": "**BGM 播放语句包装**（曲目码 41）：`g1655 = true`（该曲目的播放标记；音乐鉴赏 `0x322B3` 的表项 `a_sndt_042` 用的同一个全局）→ `0x41C24(曲目码 41, false, pushfalse, <自身 arg1 = 音量>, false)` —— 即「播放 BGM 曲目 41，音量取本函数唯一实参（false/0 → 100）」；资源名 = `BGM/` 或 `BGM2/` + `041`（`g3013` = BGM2 模式时曲目码 ±1000 平移）。",
+   "purpose_evidence": "0x22ECE `initstack[1,0]`；0x22ED1 `pushtrue`；0x22ED2 `popglobal 1655`；0x22ED5 `pushint8 41`（引擎 arg1 = 曲目码）；0x22ED7 `pushfalse`（arg2 = 旧曲停止时长参数，false→1000）；0x22ED8 `pushfalse`（arg3 = `AudioPlay` 的布尔）；0x22ED9 `pushstack 254`（**本包装的引擎 arg1**，转成 `0x41C24` 的**音量位** = 它的引擎 arg4 / 槽 253）；0x22EDB `pushfalse`（arg5，`0x41C24` 里 0 个槽 254 读点 = 未使用）；0x22EDC `call 0x41C24`；0x22EE1 `ret`。**0x41C24 形参表（A，第 236 轮人读）**：槽 250 = 曲目码（58 个读点；`BGM/`+`001..051` 串表；`g3013` 的 ±1000 平移 `0x41C47..0x41C75`）、槽 251 = 旧曲停止时长（`0x4220B` != −1、`0x42216` false→1000、`0x42224 call 0x4222D` = 音频停止）、槽 252 = `AudioPlay` 的布尔（`0x421E9` ==1 或 ==false → `0x421FB AudioPlay(→true)`，否则 `0x42207` false）、槽 253 = 音量（缺省 100 `0x41C2B..0x41C32`；`0x421DE AudioVol(g207, arg4, false)`；`0x421E4 g211 = arg4`）。标记的读点：`0x322B3` 音乐鉴赏的显示序号 41 那一项（`pushglobal 1655` + `pushstring 'a_sndt_042'`）⇒ 45 个标记全局 1616..1660 在包装块里按曲目码升序分配（曲目码缺 39/43/44/47/48/49，所以「全局号 = 曲目码 + 1615」只在连续段成立，不能当通式用）。",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x22EE2",
@@ -40357,10 +40357,10 @@
    "immediates_n": 1,
    "strings": [],
    "sig": "(none)",
-   "purpose": "BGM 播放包装：曲目 42，先置 global[1656]=true → 0x41C24（BGM 装载/播放）",
-   "purpose_evidence": "0x22EE2..0x22EF5：initstack[1,0] + pushtrue/popglobal 1656 + pushint8 42 + pushstack 254 + call 0x41C24",
-   "purpose_next": "0x41C24 的曲目号→资源映射与其 3 个全局（见 §6）",
-   "purpose_confidence": "G"
+   "purpose": "**BGM 播放语句包装**（曲目码 42）：`g1656 = true`（该曲目的播放标记；音乐鉴赏 `0x322B3` 的表项 `a_sndt_043` 用的同一个全局）→ `0x41C24(曲目码 42, false, pushfalse, <自身 arg1 = 音量>, false)` —— 即「播放 BGM 曲目 42，音量取本函数唯一实参（false/0 → 100）」；资源名 = `BGM/` 或 `BGM2/` + `042`（`g3013` = BGM2 模式时曲目码 ±1000 平移）。",
+   "purpose_evidence": "0x22EE2 `initstack[1,0]`；0x22EE5 `pushtrue`；0x22EE6 `popglobal 1656`；0x22EE9 `pushint8 42`（引擎 arg1 = 曲目码）；0x22EEB `pushfalse`（arg2 = 旧曲停止时长参数，false→1000）；0x22EEC `pushfalse`（arg3 = `AudioPlay` 的布尔）；0x22EED `pushstack 254`（**本包装的引擎 arg1**，转成 `0x41C24` 的**音量位** = 它的引擎 arg4 / 槽 253）；0x22EEF `pushfalse`（arg5，`0x41C24` 里 0 个槽 254 读点 = 未使用）；0x22EF0 `call 0x41C24`；0x22EF5 `ret`。**0x41C24 形参表（A，第 236 轮人读）**：槽 250 = 曲目码（58 个读点；`BGM/`+`001..051` 串表；`g3013` 的 ±1000 平移 `0x41C47..0x41C75`）、槽 251 = 旧曲停止时长（`0x4220B` != −1、`0x42216` false→1000、`0x42224 call 0x4222D` = 音频停止）、槽 252 = `AudioPlay` 的布尔（`0x421E9` ==1 或 ==false → `0x421FB AudioPlay(→true)`，否则 `0x42207` false）、槽 253 = 音量（缺省 100 `0x41C2B..0x41C32`；`0x421DE AudioVol(g207, arg4, false)`；`0x421E4 g211 = arg4`）。标记的读点：`0x322B3` 音乐鉴赏的显示序号 42 那一项（`pushglobal 1656` + `pushstring 'a_sndt_043'`）⇒ 45 个标记全局 1616..1660 在包装块里按曲目码升序分配（曲目码缺 39/43/44/47/48/49，所以「全局号 = 曲目码 + 1615」只在连续段成立，不能当通式用）。",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x22EF6",
@@ -40381,10 +40381,10 @@
    "immediates_n": 1,
    "strings": [],
    "sig": "(none)",
-   "purpose": "BGM 播放包装：曲目 45，先置 global[1657]=true → 0x41C24（BGM 装载/播放）",
-   "purpose_evidence": "0x22EF6..0x22F09：initstack[1,0] + pushtrue/popglobal 1657 + pushint8 45 + pushstack 254 + call 0x41C24",
-   "purpose_next": "0x41C24 的曲目号→资源映射与其 3 个全局（见 §6）",
-   "purpose_confidence": "G"
+   "purpose": "**BGM 播放语句包装**（曲目码 45）：`g1657 = true`（该曲目的播放标记；音乐鉴赏 `0x322B3` 的表项 `a_sndt_015` 用的同一个全局）→ `0x41C24(曲目码 45, false, pushfalse, <自身 arg1 = 音量>, false)` —— 即「播放 BGM 曲目 45，音量取本函数唯一实参（false/0 → 100）」；资源名 = `BGM/` 或 `BGM2/` + `045`（`g3013` = BGM2 模式时曲目码 ±1000 平移）。",
+   "purpose_evidence": "0x22EF6 `initstack[1,0]`；0x22EF9 `pushtrue`；0x22EFA `popglobal 1657`；0x22EFD `pushint8 45`（引擎 arg1 = 曲目码）；0x22EFF `pushfalse`（arg2 = 旧曲停止时长参数，false→1000）；0x22F00 `pushfalse`（arg3 = `AudioPlay` 的布尔）；0x22F01 `pushstack 254`（**本包装的引擎 arg1**，转成 `0x41C24` 的**音量位** = 它的引擎 arg4 / 槽 253）；0x22F03 `pushfalse`（arg5，`0x41C24` 里 0 个槽 254 读点 = 未使用）；0x22F04 `call 0x41C24`；0x22F09 `ret`。**0x41C24 形参表（A，第 236 轮人读）**：槽 250 = 曲目码（58 个读点；`BGM/`+`001..051` 串表；`g3013` 的 ±1000 平移 `0x41C47..0x41C75`）、槽 251 = 旧曲停止时长（`0x4220B` != −1、`0x42216` false→1000、`0x42224 call 0x4222D` = 音频停止）、槽 252 = `AudioPlay` 的布尔（`0x421E9` ==1 或 ==false → `0x421FB AudioPlay(→true)`，否则 `0x42207` false）、槽 253 = 音量（缺省 100 `0x41C2B..0x41C32`；`0x421DE AudioVol(g207, arg4, false)`；`0x421E4 g211 = arg4`）。标记的读点：`0x322B3` 音乐鉴赏的显示序号 45 那一项（`pushglobal 1657` + `pushstring 'a_sndt_015'`）⇒ 45 个标记全局 1616..1660 在包装块里按曲目码升序分配（曲目码缺 39/43/44/47/48/49，所以「全局号 = 曲目码 + 1615」只在连续段成立，不能当通式用）。",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x22F0A",
@@ -40405,10 +40405,10 @@
    "immediates_n": 1,
    "strings": [],
    "sig": "(none)",
-   "purpose": "BGM 播放包装：曲目 46，先置 global[1658]=true → 0x41C24（BGM 装载/播放）",
-   "purpose_evidence": "0x22F0A..0x22F1D：initstack[1,0] + pushtrue/popglobal 1658 + pushint8 46 + pushstack 254 + call 0x41C24",
-   "purpose_next": "0x41C24 的曲目号→资源映射与其 3 个全局（见 §6）",
-   "purpose_confidence": "G"
+   "purpose": "**BGM 播放语句包装**（曲目码 46）：`g1658 = true`（该曲目的播放标记；音乐鉴赏 `0x322B3` 的表项 `a_sndt_016` 用的同一个全局）→ `0x41C24(曲目码 46, false, pushfalse, <自身 arg1 = 音量>, false)` —— 即「播放 BGM 曲目 46，音量取本函数唯一实参（false/0 → 100）」；资源名 = `BGM/` 或 `BGM2/` + `046`（`g3013` = BGM2 模式时曲目码 ±1000 平移）。",
+   "purpose_evidence": "0x22F0A `initstack[1,0]`；0x22F0D `pushtrue`；0x22F0E `popglobal 1658`；0x22F11 `pushint8 46`（引擎 arg1 = 曲目码）；0x22F13 `pushfalse`（arg2 = 旧曲停止时长参数，false→1000）；0x22F14 `pushfalse`（arg3 = `AudioPlay` 的布尔）；0x22F15 `pushstack 254`（**本包装的引擎 arg1**，转成 `0x41C24` 的**音量位** = 它的引擎 arg4 / 槽 253）；0x22F17 `pushfalse`（arg5，`0x41C24` 里 0 个槽 254 读点 = 未使用）；0x22F18 `call 0x41C24`；0x22F1D `ret`。**0x41C24 形参表（A，第 236 轮人读）**：槽 250 = 曲目码（58 个读点；`BGM/`+`001..051` 串表；`g3013` 的 ±1000 平移 `0x41C47..0x41C75`）、槽 251 = 旧曲停止时长（`0x4220B` != −1、`0x42216` false→1000、`0x42224 call 0x4222D` = 音频停止）、槽 252 = `AudioPlay` 的布尔（`0x421E9` ==1 或 ==false → `0x421FB AudioPlay(→true)`，否则 `0x42207` false）、槽 253 = 音量（缺省 100 `0x41C2B..0x41C32`；`0x421DE AudioVol(g207, arg4, false)`；`0x421E4 g211 = arg4`）。标记的读点：`0x322B3` 音乐鉴赏的显示序号 46 那一项（`pushglobal 1658` + `pushstring 'a_sndt_016'`）⇒ 45 个标记全局 1616..1660 在包装块里按曲目码升序分配（曲目码缺 39/43/44/47/48/49，所以「全局号 = 曲目码 + 1615」只在连续段成立，不能当通式用）。",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x23376",
@@ -47454,10 +47454,10 @@
     "001"
    ],
    "sig": "AudioLoad|AudioPlay|AudioStop|AudioType|AudioVol",
-   "purpose": "**BGM 装载/播放**：按曲目号拼 `BGM/`、`BGM2/` 资源并 AudioLoad/AudioPlay，通道状态 g207/g208/g209",
-   "purpose_evidence": "0x41C24 555 条指令；syscall AudioLoad/AudioPlay/AudioStop/AudioState/AudioVol；字符串 BGM/、BGM2/、001；写 g207/g208/g209；56 个调用点（42 个 W2 包装器都指向它）",
-   "purpose_next": "曲目号→资源名的拼接规则与通道选择未逐条读，下一步读 0x41C24..0x41C60",
-   "purpose_confidence": "G"
+   "purpose": "**BGM 装载/播放**（引擎 5 参，`initstack[5,3]`）：**arg1（槽 250）= 曲目码**（2..46；`g3013` 为 BGM2 模式时曲目码 ±1000 平移，见下）→ 拼 `BGM/` 或 `BGM2/` + 3 位曲目号 → `AudioStop(g207,0)` → `AudioType(g207,1)` → `AudioLoad(g207, 路径)` → `AudioVol(g207, arg4, false)` → `AudioPlay(g207, arg3 布尔)`；**arg2（槽 251）= 旧曲停止时长参数**（false → 1000，再 +1000 交给 `0x4222D` 音频停止）；**arg3（槽 252）= `AudioPlay` 的布尔**（1 或 false → true，其它 → false）；**arg4（槽 253）= 音量**（false → 100，同时写 `global[211]`）；**arg5（槽 254）未被使用**（全程 0 个槽 254 读点）。通道句柄在 `g207/g208/g209`。",
+   "purpose_evidence": "initstack[5,3]；函数体 0x41C24..0x4222C（555 条，末尾 0x4222B `ret`）。**arg1 = 曲目码**：槽 250 共 58 个读点；`0x41C34 pushstring 'BGM/'`+`copystack 0`，串表 `'001'..'051'`（38 个 `pushstring`）逐曲号对应；**`g3013` = BGM2 模式开关**：0x41C3D `pushglobal 3013`+`pushtrue`+`eq`+`jmpcond`；g3013 == true 支：0x41C47 `槽250 >= 1000` → 不跳时 0x41C57 `槽250 += 1000`；g3013 != true 支：0x41C64 `槽250 >= 1000` → 0x41C6F `槽250 -= 1000`。**arg4 = 音量**：0x41C27 `pushstack 253`+`pushfalse`+`eq` → 0x41C30 `pushint8 100`+`copystack 253`（缺省 100）；0x421DB `pushglobal 207`+0x421DE `pushstack 253`+`pushfalse` → 0x421E1 `syscall 6` AudioVol；0x421E4 `pushstack 253` → `popglobal 211`。**arg3 = AudioPlay 布尔**：0x421E9 `槽252 == 1` 或 0x421F0 `槽252 == false` → 0x421F8 `AudioPlay(g207, true)`；否则 0x42204 `AudioPlay(g207, false)`。**arg2 = 旧曲停止参数**：0x4220B `槽251 != -1`；0x42216 `槽251 == false` → 0x4221F `pushint16 1000`；0x42224 `pushstack 251` → 0x42226 `call 0x4222D`（= 音频停止包装：0x42230 `==false→4500`，否则 `+1000`，0x4224E `AudioStop(g208, n)`）。**arg5 未用**：`pushstack 254` 在 0x41C24..0x4222C 内 0 次。**调用者（第 236 轮）**：42 个「BGM 播放语句包装」+ 8 个其它函数（0x33FC4 5 处、0x34356 3 处等），共 56 个 call 站点 / 50 个函数，见 docs/script-map.md §11.16。",
+   "purpose_next": "音乐鉴赏 `0x322B3` 的表项构造器 `0x6E1BA`（10 参）里那一堆实参的名字未定（`pushglobal 1616+曲目`、`pushint16 2505`、`pushstring 'a_sndt_0NN'`、`pushint8 曲目偏移`）；下一步读 0x6E1BA 的槽位用法，才能确定「标记全局」到底是「已解锁」还是「当前项」",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x4222D",

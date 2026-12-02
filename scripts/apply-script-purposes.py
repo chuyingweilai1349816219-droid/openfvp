@@ -46,6 +46,10 @@ def main():
             g = json.load(io.open(path, encoding='utf-8'))['purposes']
             gen_n += len(g)
             for k, v in g.items():
+                # LIFTED 里同时收零调用桶的成员（如 BGM 包装 0x22BC1/0x22F1E/0x22F33），
+                # 那些不属本索引，交给 apply-zero-purposes.py 处理。
+                if path == LIFTED and k not in {r['fn'] for r in funcs['functions']}:
+                    continue
                 table.setdefault(k, v)
 
     known = {r['fn'] for r in funcs['functions']}

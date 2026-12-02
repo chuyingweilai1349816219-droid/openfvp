@@ -1884,8 +1884,8 @@
    "strings": [
     "SHINKU_e03e1"
    ],
-   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g1679 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `SHINKU_e03e1`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
-   "purpose_evidence": "0x01C52 `initstack[6,0]`；0x01C55 `pushtrue`；0x01C58 `popglobal 1679`；0x01C59 `call 0x0E4ED`（清场）；`pushstring 'SHINKU_e03e1'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x01C7C `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x01C85 `call 0x0E514`（显示）；0x01C8A `ret`。**三个被调函数的语义都是 A 级**（见 `ref/script-functions.json`）：`0x0E4ED` = 立绘差分包装族第一步「清场」（复位 motion/prims/text，末 `g79=0`）；`0x3E64F` = 立绘差分装载器（10 参，`arg4→PrimSetZ(191,·)`、`arg3→PrimSetRS(191,·,1000)`、`arg2→g76`）；`0x0E514` = 第三步「显示/等待」（缺省化后显示，末 `g15=false`）。本函数自身 20 条指令已逐条列出 ⇒ 用途与参数全部可核对。",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g1679 = true` → `0x0E4ED`（清场，G 级语义）→ `0x3E64F`（差分装载器 `0x3E64F`，引擎 arg1（槽 245）= 资产 `SHINKU_e03e1`、引擎 arg10（槽 254）= 包码 `false`）→ `0x0E514`（显示/等待，G 级语义）。",
+   "purpose_evidence": "0x01C52 `initstack[6,0]`；0x01C55 `pushtrue`；0x01C58 `popglobal 1679`；0x01C59 `call 0x0E4ED`（清场）；`pushstring 'SHINKU_e03e1'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x01C7C `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x01C85 `call 0x0E514`（显示）；0x01C8A `ret`。**被调三者置信度（逐条核）**：`0x3E64F`=A（人读 10 参，槽 245..254；见 docs/script-map.md §4.16 与 ref/script-arg-convention.json）、`0x0E4ED`=G（清场：调用链已读，被调职责未定）、`0x0E514`=G（显示/等待：只读到缺省化与收尾）。包装自身「置哪个 global / 资产名 / 包码 / 转发哪些实参」是 A 级（自身立即数）。",
    "purpose_confidence": "A",
    "purpose_next": null
   },
@@ -17150,8 +17150,8 @@
    "globals_read_n": 0,
    "garr": [],
    "strings": [],
-   "purpose": "**立绘显示语句包装（W1 族未引用成员）**：`0x474AD(role=2, face=3, costume=2, parts=20, <自身 9 个实参→arg5..arg13>)` —— 角色「加奈」、表情 3、服装 2、Parts 参数 20（→ `global[433+槽号]`）；其余 9 个实参原样转发。**零调用**：本语句没有调用点（同族活包装见 §5.1）。",
-   "purpose_evidence": "0x1A214 `initstack[9,0]`；**四个常量是本函数自己的立即数**：0x1A217 `pushint8 2`(role)、0x1A219 `pushint8 3`(face)、0x1A21B `pushint8 2`(costume)、0x1A21D `pushint8 20`(parts)；随后 `pushstack 246..254`（自身 arg1..arg9 → 0x474AD 的 arg5..arg13）；0x1A231 `call 0x474AD`；0x1A236 `ret`。形参表依据 `docs/script-map.md` §6（旧 arg13/12/11/10 = 引擎 arg1/2/3/4）。",
+   "purpose": "**立绘显示语句包装（W1 族）**：`0x474AD(role=2, face=3, costume=2, parts=20, <自身 9 个实参→arg5..arg13>)` —— 角色「加奈」、表情 3、服装 2、Parts 参数 20（→ `global[433+槽号]`）；其余 9 个实参原样转发。",
+   "purpose_evidence": "0x1A214 `initstack[9,0]`；**四个常量是本函数自己的立即数**：0x1A217 `pushint8 2`(role)、0x1A219 `pushint8 3`(face)、0x1A21B `pushint8 2`(costume)、0x1A21D `pushint8 20`(parts)；随后 `pushstack 246..254`（自身 arg1..arg9 → 0x474AD 的 arg5..arg13）；0x1A231 `call 0x474AD`；0x1A236 `ret`。形参表依据 `docs/script-map.md` §6（旧 arg13/12/11/10 = 引擎 arg1/2/3/4）；四个活包装 `0x157FA`/`0x1581D`/`0x15863` 的解码结果与人工结论逐项一致（§11.13）。",
    "purpose_confidence": "A",
    "purpose_next": null
   },

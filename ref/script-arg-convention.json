@@ -9,11 +9,11 @@
   "script-purposes-lifted.json"
  ],
  "counts": {
-  "engine": 43,
+  "engine": 89,
   "callee_engine": 1,
   "old_marked": 0,
   "unmarked": 0
  },
- "pairs": 44,
+ "pairs": 90,
  "rows": []
 }

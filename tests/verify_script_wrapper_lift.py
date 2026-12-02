@@ -11,11 +11,13 @@
   与转发槽；**被调三者置信度 A/G/G**（`0x3E64F`=A、`0x0E4ED`=G、`0x0E514`=G），不得写成「均为 A」。
 
 本门禁锁死：
-  1. `ref/script-purposes-lifted.json` 的 1,406 条与 HCB 重算一致（`extract-script-wrappers.py --check`）；
+  1. `ref/script-purposes-lifted.json` 的 1,451 条与 HCB 重算一致（`extract-script-wrappers.py --check`）；
   2. 已知 3 例的解码结果与其人工结论逐项一致：
      `0x157FA`→(1,1,2,0)、`0x1581D`→(1,1,2,1)、`0x15863`→(1,1,2,3)；
   3. `ref/script-functions.json` 里这 1,406 条都是 confidence=A；
-  4. 主索引的 A/G 计数为 1,524 / 725（两遍抬 A 后）。
+  3. 45 条 BGM 播放包装（第三遍）的曲目码集合 = {1..38, 40,41,42, 45,46, 50,51}，
+     标记全局 1616..1660 在包装块内升序；每条都标出音乐鉴赏 `0x322B3` 里同全局的表项串名。
+  4. 主索引的 A/G 计数为 1,567 / 682（三遍抬 A + `0x41C24` 本身抬 A 之后）。
 
 缺 iroseka.hcb 时打印 SKIP 并返回 0。
 """
@@ -35,9 +37,9 @@ EXTRACT = os.path.join(ROOT, 'scripts', 'extract-script-wrappers.py')
 HCB = os.path.join(r'C:\Users\Mechrevo\Downloads', '五彩斑斓的世界HD',
                    'iroseka.hcb')
 
-WANT_COUNT = 1406
-WANT_A = 1524
-WANT_G = 725
+WANT_COUNT = 1451
+WANT_A = 1567
+WANT_G = 682
 # 前三例是主索引里的活包装；0x15840 是零调用桶成员（由 verify_script_zero_calls 覆盖），
 # 这里只验主索引三例 —— 它的解码结果见 docs/script-map.md §11.13。
 CASES = {0x157FA: (1, 1, 2, 0), 0x1581D: (1, 1, 2, 1), 0x15863: (1, 1, 2, 3)}
@@ -90,14 +92,38 @@ def main():
             continue
         if r.get('purpose_confidence') != 'A':
             bad.append(key)
-    check(not bad, '1406 条在索引里都是 A（异常 %r）' % (bad[:5],))
+    check(not bad, '1451 条里属主索引的都是 A（异常 %r）' % (bad[:5],))
+
+    # ---- 第三遍：BGM 播放包装（第 236 轮）----
+    bgm = {k: v for k, v in purposes.items()
+           if 'BGM 播放语句包装' in v['purpose']}
+    check(len(bgm) == 45, 'BGM 播放包装 %d == 45' % len(bgm))
+    want_t = set(range(1, 39)) | {40, 41, 42, 45, 46, 50, 51}
+    got_t, got_g, bad = set(), [], []
+    for k, v in bgm.items():
+        import re as _re
+        m = _re.search(r'pushint8 (\d+)', v['evidence'])
+        g = _re.search(r'popglobal (\d+)', v['evidence'])
+        if not m or not g:
+            bad.append(k)
+            continue
+        got_t.add(int(m.group(1)))
+        got_g.append(int(g.group(1)))
+        if 'a_sndt_' not in v['evidence']:
+            bad.append(k)
+    check(got_t == want_t, 'BGM 曲目码集合 %r == 期望' % (sorted(got_t),))
+    check(sorted(got_g) == list(range(1616, 1661)),
+          'BGM 标记全局 = 1616..1660 连续 45 个')
+    check(not bad, '每条都写出音乐鉴赏表项串名（异常 %r）' % (bad[:3],))
+    check(sum(1 for k in bgm if k in by) == 42,
+          'BGM 包装里 42 条属主索引、3 条属零调用桶')
 
     if os.path.isfile(HCB) and os.path.isfile(EXTRACT):
         r = subprocess.run([sys.executable, EXTRACT, '--check'],
                            capture_output=True, text=True)
         print('   extract-script-wrappers --check rc=%d %s'
               % (r.returncode, (r.stdout or '').strip()[:80]))
-        check(r.returncode == 0, '1406 条与 HCB 重算一致')
+        check(r.returncode == 0, '1451 条与 HCB 重算一致')
     else:
         print('SKIP: 缺 HCB 或 extract 脚本 -> 重算跳过')
 
@@ -106,7 +132,7 @@ def main():
         for f in fails:
             print('  -', f)
         return 1
-    print('OK: 1406 个包装（674 立绘显示 + 732 立绘差分）按自身立即数解出参数（A 级）；'
+    print('OK: 1451 个包装（674 立绘显示 + 732 立绘差分 + 45 BGM）按自身立即数解出参数（A 级）；'
           '主索引 A %d / G %d' % (WANT_A, WANT_G))
     return 0
 

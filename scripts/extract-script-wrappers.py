@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """extract-script-wrappers.py —— 把两类「立绘包装」按**自身立即数**解成 A 级结论。
 
@@ -40,6 +40,8 @@ OUT = os.path.join(ROOT, 'ref', 'script-purposes-lifted.json')
 FUNCS = os.path.join(ROOT, 'ref', 'script-functions.json')
 
 W474AD = 0x474AD
+WBGM = 0x41C24
+WST = 0x322B3
 # role 0：§6 记作「未指定」、§4.20 的立绘槽表对应「悠馬」；两处口径未统一，如实并列。
 DIFF_SHAPE = ['initstack', 'pushtrue', 'popglobal', 'call', 'pushstring',
               'pushstack', 'pushint8', 'pushfalse', 'pushstack', 'pushstack',
@@ -81,6 +83,11 @@ def main():
         bodies.setdefault(f, []).append(p)
     known = {r['fn'] for r in
              json.load(io.open(FUNCS, encoding='utf-8'))['functions']}
+    zero = os.path.join(ROOT, 'ref', 'script-zero-calls.json')
+    known_any = set(known)
+    if os.path.isfile(zero):
+        known_any |= {r['fn'] for r in
+                      json.load(io.open(zero, encoding='utf-8'))['functions']}
 
     out = {}
     hist = Counter()
@@ -165,15 +172,104 @@ def main():
         }
         diff_n += 1
 
+    # ---- 第三遍：BGM 播放包装（10 条固定骨架，call 0x41C24；第 236 轮）----
+    #   骨架：initstack[1,0] + pushtrue + popglobal G + pushint8 T + pushfalse
+    #         + (pushfalse | pushint8 0) + pushstack 254 + pushfalse + call 0x41C24 + ret
+    #   自身立即数：G（曲目播放标记全局）、T（曲目码）。其余 5 个实参向量里
+    #   只有第 4 个是「自身 arg1」（音量），其余是常量。0x41C24 的形参表本轮人读成 A（§4.36）。
+    bgm_n = 0
+    BGM_NAME = ['initstack', 'pushtrue', 'popglobal', 'pushint8', 'pushfalse',
+                None, 'pushstack', 'pushfalse', 'call', 'ret']
+    # 音乐鉴赏 0x322B3：45 个表项，每项形如
+    #   pushfalse / pushint8 <显示序号> / pushglobal <标记> / pushint16 2505 /
+    #   pushstring 'a_sndt_0NN' / pushint8 0 / pushint8 <偏移> / pushfalse×3 / call 0x6E1BA
+    # 这里只取 (标记全局 → 显示序号, 串名)，用来给每个包装标出「同一个全局还被哪一项用」。
+    st = {}
+    if WST in bodies:
+        sb = bodies[WST]
+        for i, p in enumerate(sb):
+            if ins[p][1] != 'pushstring' or not str(ins[p][2][0]).startswith('a_sndt'):
+                continue
+            g_, idx_ = None, None
+            for q in sb[max(0, i - 7):i]:
+                if ins[q][1] == 'pushglobal':
+                    g_ = ins[q][2][0]
+                elif ins[q][1] == 'pushint8':
+                    idx_ = ins[q][2][0]
+            if g_ is not None:
+                st[g_] = (idx_, ins[p][2][0])
+    for f in inits:
+        ps = bodies.get(f, [])
+        names = [ins[p][1] for p in ps]
+        if len(names) != len(BGM_NAME):
+            continue
+        ok = True
+        for i, want in enumerate(BGM_NAME):
+            if want is None:
+                if names[i] not in ('pushfalse', 'pushint8'):
+                    ok = False
+            elif names[i] != want:
+                ok = False
+        if not ok:
+            continue
+        if ins[ps[8]][2] != [WBGM] or ins[ps[6]][2] != [254]:
+            continue
+        if ins[ps[0]][2][0] != 1:
+            continue
+        key = '0x%05X' % f
+        if key not in known_any or key in out:
+            continue
+        g = ins[ps[2]][2][0]
+        track = ins[ps[3]][2][0]
+        a3 = 'pushint8 0' if names[5] == 'pushint8' else 'pushfalse'
+        st_idx, st_str = st.get(g, ('?', '?'))
+        out[key] = {
+            'purpose': ('**BGM 播放语句包装**（曲目码 %(t)d）：`g%(g)d = true`（该曲目的播放标记；'
+                        '音乐鉴赏 `0x322B3` 的表项 `%(sstr)s` 用的同一个全局）→ '
+                        '`0x41C24(曲目码 %(t)d, false, %(a3)s, <自身 arg1 = 音量>, false)` —— '
+                        '即「播放 BGM 曲目 %(t)d，音量取本函数唯一实参（false/0 → 100）」；'
+                        '资源名 = `BGM/` 或 `BGM2/` + `%(res)s`（`g3013` = BGM2 模式时曲目码 ±1000 平移）。'
+                        % {'g': g, 't': track, 'a3': a3, 'res': '%03d' % track,
+                           'sstr': st_str}),
+            'evidence': (
+                '0x%(fn)05X `initstack[1,0]`；0x%(p0)05X `pushtrue`；0x%(p1)05X `popglobal %(g)d`；'
+                '0x%(p2)05X `pushint8 %(t)d`（引擎 arg1 = 曲目码）；0x%(p3)05X `pushfalse`'
+                '（arg2 = 旧曲停止时长参数，false→1000）；0x%(p4)05X `%(a3)s`（arg3 = `AudioPlay` '
+                '的布尔）；0x%(p5)05X `pushstack 254`（**本包装的引擎 arg1**，转成 `0x41C24` 的'
+                '**音量位** = 它的引擎 arg4 / 槽 253）；'
+                '0x%(p6)05X `pushfalse`（arg5，`0x41C24` 里 0 个槽 254 读点 = 未使用）；'
+                '0x%(p7)05X `call 0x41C24`；0x%(p8)05X `ret`。'
+                '**0x41C24 形参表（A，第 236 轮人读）**：槽 250 = 曲目码（58 个读点；'
+                '`BGM/`+`001..051` 串表；`g3013` 的 ±1000 平移 `0x41C47..0x41C75`）、'
+                '槽 251 = 旧曲停止时长（`0x4220B` != −1、`0x42216` false→1000、'
+                '`0x42224 call 0x4222D` = 音频停止）、槽 252 = `AudioPlay` 的布尔'
+                '（`0x421E9` ==1 或 ==false → `0x421FB AudioPlay(→true)`，否则 `0x42207` false）、'
+                '槽 253 = 音量（缺省 100 `0x41C2B..0x41C32`；`0x421DE AudioVol(g207, arg4, false)`；'
+                '`0x421E4 g211 = arg4`）。'
+                '标记的读点：`0x322B3` 音乐鉴赏的显示序号 %(sidx)s 那一项（`pushglobal %(g)d` + `pushstring \'%(sstr)s\'`）'
+                '⇒ 45 个标记全局 1616..1660 在包装块里按曲目码升序分配（曲目码缺 39/43/44/47/48/49，'
+                '所以「全局号 = 曲目码 + 1615」只在连续段成立，不能当通式用）。'
+                % {'fn': f, 'p0': ps[1], 'p1': ps[2], 'g': g, 'p2': ps[3], 't': track,
+                   'p3': ps[4], 'p4': ps[5], 'a3': a3, 'p5': ps[6], 'p6': ps[7],
+                   'p7': ps[8], 'p8': ps[9], 'sidx': ('%s' % st_idx), 'sstr': st_str}),
+            'confidence': 'A',
+            'next': None,
+        }
+        bgm_n += 1
+
     res = {
         'schema': 'fvp-script-purposes-lifted/1',
-        'source': 'iroseka.hcb + docs/script-map.md §6（0x474AD 形参表）',
+        'source': ('iroseka.hcb + docs/script-map.md §6（0x474AD 形参表）/ §4.36'
+                   '（0x41C24 形参表）'),
         'rule': ('pass 1: body == initstack[9,0] + 4 pushconst (role/face/costume/parts) + '
                  'pushstack 246..254 + call 0x474AD + ret;  '
                  'pass 2: body == 20-instr diff-show skeleton (pushtrue/popglobal + call 0x0E4ED '
-                 '+ pushstring asset + call 0x3E64F + call 0x0E514 + ret)'),
+                 '+ pushstring asset + call 0x3E64F + call 0x0E514 + ret);  '
+                 'pass 3: body == 10-instr BGM skeleton (pushtrue/popglobal G + pushint8 track + '
+                 'pushfalse x2 + pushstack 254 + pushfalse + call 0x41C24 + ret)'),
         'count': len(out),
         'diff_wrapper_count': diff_n,
+        'bgm_wrapper_count': bgm_n,
         'role_hist': dict(sorted(hist.items(), key=lambda kv: -kv[1])),
         'purposes': out,
     }
@@ -185,12 +281,12 @@ def main():
         if old.get('count') != res['count']:
             print('check: FAIL count %r -> %r' % (old.get('count'), res['count']))
             return 1
-        print('check: OK（%d 个包装器，按自身立即数解出 role/face/costume/parts）'
+        print('check: OK（%d 个包装器：立绘显示 + 立绘差分 + BGM，均按自身立即数解出）'
               % res['count'])
         return 0
     io.open(OUT, 'w', encoding='utf-8', newline='\n').write(
         json.dumps(res, ensure_ascii=False, indent=1))
-    print('lifted wrappers: %d（其中立绘差分显示包装 %d）' % (res['count'], diff_n))
+    print('lifted wrappers: %d（立绘差分 %d + BGM %d）' % (res['count'], diff_n, bgm_n))
     for k, v in list(res['role_hist'].items())[:12]:
         print('   role %-24s %d' % (k, v))
     print('wrote', OUT)
