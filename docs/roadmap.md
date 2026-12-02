@@ -647,3 +647,13 @@ MISSING              0
 - 门禁升级：`verify_text_prims.py` 采样 900k → **1.4M**、`MIN_FRAMES` → 150、新增两项正文可见性断言
   （**11 项全过**）；基线记录 `frames=281 text_frames=258 prims=671 body_visible=51 name_visible=0`。
 
+
+### 第 360 轮：人名板不可见 = 旁白无说话人（排除渲染 bug）
+
+- **静态**：全脚本 `PrimSetAlpha(552, N)` 只有 `0x36513` 一处、`N = 0`（函数 `0x3646D` 的初始化：
+  `PrimGroupIn(552, 790)` → alpha 0）；270 个 `MotionAlpha` 调用点里没有一个引用 552。
+- **运行时**（新增 `FVP_DBG_TEXTALPHA=1`，在 `PrimSetAlpha` 里只对 type-5 文本图元打印 alpha/tw/pc）：
+  1.4M 步内 tw=8（人名）**只被写 2 次、都是 0**；tw=9（章节）70 次；tw=0（正文）1 次 255。
+- ⇒ 人名板不可见是**旁白没有说话人**的设计行为，不是渲染 bug（第 359 轮列的两种可能排除了第 2 种）。
+- `?` 下一轮：把采样提到 3–5M 步，找第一次 `tw=8 alpha>0` 的时刻，才能验证人名板渲染。
+

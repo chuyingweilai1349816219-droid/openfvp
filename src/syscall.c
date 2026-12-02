@@ -616,6 +616,24 @@ static int fvp_sys_gfx(FvpVM *vm, FvpThread *t, const FvpValue *a,
             if (alpha >= 0 && alpha <= 0xFF) {
                 (void)gfx_set_prim(g, id, GFX_F_ALPHA, alpha);
             }
+            /* 诊断（FVP_DBG_TEXTALPHA=1）：只打**文本图元**的 alpha 写入，带 tw 与 pc。
+             * 用途：人名层（tw=8）/章节层（tw=9）的淡入淡出到底由谁驱动 ——
+             * 静态扫描显示脚本里只有 `PrimSetAlpha(552, 0)` 一处（0x36513，初始化），
+             * 所以"人名板何时上屏"只能靠运行时观察（prim id 来自变量，扫不到）。 */
+            if (getenv("FVP_DBG_TEXTALPHA") != NULL && g != NULL) {
+                int ptype = -1;
+                int ptw = -1;
+
+                (void)gfx_get_prim(g, id, GFX_F_TYPE, &ptype);
+                (void)gfx_get_prim(g, id, GFX_F_TW, &ptw);
+                if (ptype == 5) {
+                    fprintf(stderr,
+                            "textalpha prim=%d tw=%d alpha=%d pc=0x%x steps=%llu\n",
+                            id, ptw, argc > 1 ? fvp_gfx_int(&a[1]) : -1,
+                            (unsigned)vm->last_pc,
+                            (unsigned long long)vm->steps);
+                }
+            }
         }
         break;
     /* 原版把这些字段按 u16 存、按 int16 读回（handler 0x43BF50/0x43BFA0 等），
