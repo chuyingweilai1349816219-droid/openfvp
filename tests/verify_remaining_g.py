@@ -30,11 +30,11 @@ SCRIPT = os.path.join(ROOT, 'scripts', 'assess-remaining-g.py')
 TYPES = os.path.join(ROOT, 'ref', 'remaining-g-types.json')
 CLASSIFY = os.path.join(ROOT, 'scripts', 'classify-remaining-g.py')
 
-# Frozen snapshot recomputed at round 328: key -> (name, count, instr).
+# Frozen snapshot recomputed at round 329: key -> (name, count, instr).
 # Regenerate with scripts/classify-remaining-g.py after any lift to A.
 TYPES_SCHEMA = 'fvp-remaining-g-types-v1'
-TYPES_FUNCS = 174
-TYPES_INSTR = 114369
+TYPES_FUNCS = 173
+TYPES_INSTR = 111612
 EXPECTED_TYPES = {
     'A': ('剧情对白事件流', 10, 46913),
     'B': ('スタッフロール', 2, 8852),
@@ -43,7 +43,7 @@ EXPECTED_TYPES = {
     'E': ('OPTION 选项定义表/调试', 8, 5971),
     'F': ('背景帧序列数据表', 1, 1893),
     'G': ('纯状态机/标志计算', 6, 2085),
-    'H': ('输入驱动菜单/模态 UI', 20, 10191),
+    'H': ('输入驱动菜单/模态 UI', 19, 7434),
     'I': ('输入轮询/光标包装', 17, 5492),
     'J': ('位移动画执行器', 35, 8347),
     'K': ('音频设置/播放控制', 2, 2213),
