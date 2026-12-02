@@ -2025,6 +2025,14 @@ static void render_sprite(Gfx *g, GfxPrim *p, const GfxXf *xf)
 
         rw = py_round((double)cw * scx);
         rh = py_round((double)ch * scy);
+        if (getenv("FVP_DBG_SPRITE") != NULL) {
+            fprintf(stderr,
+                    "sprite name=%s img_xy=%d,%d prim_xy=%d,%d "
+                    "img_wh=%dx%d scale=%.4f,%.4f rw,rh=%d,%d "
+                    "gx,gy=%.1f,%.1f anchor=%d\n",
+                    s->name, s->tex->img.x, s->tex->img.y, p->x, p->y,
+                    cw, ch, scx, scy, rw, rh, gx, gy, g->sprite_anchor);
+        }
         if (g->sprite_anchor == 1) {
             /* exe 语义：dest = 图头 + prim + 父链累加（无锚点，仅裁剪）。 */
             x = (int)floor(gx);
@@ -2061,10 +2069,24 @@ static void render_sprite(Gfx *g, GfxPrim *p, const GfxXf *xf)
          * `PrimSetRS scale=1000` 是"素材原始比例"而不是输出尺寸。
          * 按 1:1 画会只露出素材左上 1/4，就是用户报的"立绘跑到右下角、
          * 只露头顶"。见 CHANGELOG 二百零三续。 */
+        if (getenv("FVP_DBG_SPRITE") != NULL) {
+            fprintf(stderr,
+                    "vis name=%s img_xy=%d,%d prim_xy=%d,%d img_wh=%dx%d "
+                    "scale=%.4f,%.4f\n",
+                    s->name, s->tex->img.x, s->tex->img.y, p->x, p->y,
+                    cw, ch, scx, scy);
+        }
         rw = cw / 2;
         rh = ch / 2;
-        x = (int)floor(gax);
-        y = (int)floor(gay);
+        if (getenv("FVP_VIS_FRAME") != NULL) {
+            /* 诊断候选：2× 素材 = 整帧画布，按 (0,0) 落位（脚本偏移不参与）。
+             * 用来验证"prim 偏移是 2× 空间的动画残留、不是画布偏移"这个假设。 */
+            x = 0;
+            y = 0;
+        } else {
+            x = (int)floor(gax);
+            y = (int)floor(gay);
+        }
         mode = GFX_MODE_BG;
     } else if (cw > (int)((double)g->w * 1.15) ||
                ch > (int)((double)g->h * 1.15)) {
