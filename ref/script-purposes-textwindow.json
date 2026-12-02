@@ -1,0 +1,340 @@
+{
+ "schema": "fvp-script-purposes-textwindow/1",
+ "source": "iroseka.hcb（0x52F3B..0x53368 那一族）",
+ "rule": "template: initstack[0,0] + 4x(pushint16 prim/pushint8 draw/call 0x23804) + pushglobal G/pushint8 1/(eq|neq)/jmpcond + TextColor(112)/TextClear(111)/TextPrint(123) + popglobal G [+ popglobal 101] + tail (g251 true|false) + ret/ret",
+ "count": 12,
+ "windows": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6
+ ],
+ "purposes": {
+  "0x52F3B": {
+   "purpose": "**文本窗口 1 的显示**：把图元 301/302/305/306 的显示置成 0/1/0/1；若 `g107 != 1`（当前不是显示态）则 `TextColor(1, 10, 16, 100)` + `TextClear(1)` + `TextPrint(1, g95)` + `g107 = 1`、`g101 = 1`（= 窗口号；`g101` 全脚本 125 读点 / 16 写点）；`g251 == false` 时置 `g251 = true`（`g251` 只有本族 6 个显示版读它）。",
+   "evidence": "0x52F3B `initstack[0,0]`；0x52F3E `pushint16 301`+`pushint8 0`+`call 0x23804`；0x52F48 `pushint16 302`+`pushint8 1`+`call 0x23804`；0x52F52 `pushint16 305`+`pushint8 0`+`call 0x23804`；0x52F5C `pushint16 306`+`pushint8 1`+`call 0x23804`；0x52F6B `pushglobal 107`+`pushint8 1`+`neq`+`jmpcond`（g107 != 1 时才执行下面一段）；0x52F79 `syscall 112` TextColor(1,10,16,100)；0x52F7E `syscall 111` TextClear(1)；0x52F86 `syscall 123` TextPrint(1, g95)；0x52F8B `pushint8 1`+`popglobal 107`；0x52F90 `pushint8 1`+`popglobal 101`（当前活动窗口）；0x52F9D `pushtrue`+`popglobal 251`（窗口可见）；`ret`。",
+   "confidence": "A",
+   "next": "`g101` 在章体里的具体用法（125 个读点，取 `0x14450D` 第一处）与 `TextPrint` 第 2 实参（= `g95..g100`）的含义未定；`g251` 只有本族 6 个显示版读，语义按「窗口已显示闩锁」记，未证",
+   "pairs": [
+    [
+     301,
+     0
+    ],
+    [
+     302,
+     1
+    ],
+    [
+     305,
+     0
+    ],
+    [
+     306,
+     1
+    ]
+   ],
+   "win": 1,
+   "tail": "show",
+   "other": "0x531AB"
+  },
+  "0x52FA3": {
+   "purpose": "**文本窗口 2 的显示**：把图元 308/309/312/313 的显示置成 0/1/0/1；若 `g108 != 1`（当前不是显示态）则 `TextColor(2, 10, 16, 100)` + `TextClear(2)` + `TextPrint(2, g96)` + `g108 = 1`、`g101 = 2`（= 窗口号；`g101` 全脚本 125 读点 / 16 写点）；`g251 == false` 时置 `g251 = true`（`g251` 只有本族 6 个显示版读它）。",
+   "evidence": "0x52FA3 `initstack[0,0]`；0x52FA6 `pushint16 308`+`pushint8 0`+`call 0x23804`；0x52FB0 `pushint16 309`+`pushint8 1`+`call 0x23804`；0x52FBA `pushint16 312`+`pushint8 0`+`call 0x23804`；0x52FC4 `pushint16 313`+`pushint8 1`+`call 0x23804`；0x52FD3 `pushglobal 108`+`pushint8 1`+`neq`+`jmpcond`（g108 != 1 时才执行下面一段）；0x52FE1 `syscall 112` TextColor(2,10,16,100)；0x52FE6 `syscall 111` TextClear(2)；0x52FEE `syscall 123` TextPrint(2, g96)；0x52FF3 `pushint8 1`+`popglobal 108`；0x52FF8 `pushint8 2`+`popglobal 101`（当前活动窗口）；0x53005 `pushtrue`+`popglobal 251`（窗口可见）；`ret`。",
+   "confidence": "A",
+   "next": "`g101` 在章体里的具体用法（125 个读点，取 `0x14450D` 第一处）与 `TextPrint` 第 2 实参（= `g95..g100`）的含义未定；`g251` 只有本族 6 个显示版读，语义按「窗口已显示闩锁」记，未证",
+   "pairs": [
+    [
+     308,
+     0
+    ],
+    [
+     309,
+     1
+    ],
+    [
+     312,
+     0
+    ],
+    [
+     313,
+     1
+    ]
+   ],
+   "win": 2,
+   "tail": "show",
+   "other": "0x53204"
+  },
+  "0x5300B": {
+   "purpose": "**文本窗口 3 的显示**：把图元 315/316/319/320 的显示置成 0/1/0/1；若 `g109 != 1`（当前不是显示态）则 `TextColor(3, 10, 16, 100)` + `TextClear(3)` + `TextPrint(3, g97)` + `g109 = 1`、`g101 = 3`（= 窗口号；`g101` 全脚本 125 读点 / 16 写点）；`g251 == false` 时置 `g251 = true`（`g251` 只有本族 6 个显示版读它）。",
+   "evidence": "0x5300B `initstack[0,0]`；0x5300E `pushint16 315`+`pushint8 0`+`call 0x23804`；0x53018 `pushint16 316`+`pushint8 1`+`call 0x23804`；0x53022 `pushint16 319`+`pushint8 0`+`call 0x23804`；0x5302C `pushint16 320`+`pushint8 1`+`call 0x23804`；0x5303B `pushglobal 109`+`pushint8 1`+`neq`+`jmpcond`（g109 != 1 时才执行下面一段）；0x53049 `syscall 112` TextColor(3,10,16,100)；0x5304E `syscall 111` TextClear(3)；0x53056 `syscall 123` TextPrint(3, g97)；0x5305B `pushint8 1`+`popglobal 109`；0x53060 `pushint8 3`+`popglobal 101`（当前活动窗口）；0x5306D `pushtrue`+`popglobal 251`（窗口可见）；`ret`。",
+   "confidence": "A",
+   "next": "`g101` 在章体里的具体用法（125 个读点，取 `0x14450D` 第一处）与 `TextPrint` 第 2 实参（= `g95..g100`）的含义未定；`g251` 只有本族 6 个显示版读，语义按「窗口已显示闩锁」记，未证",
+   "pairs": [
+    [
+     315,
+     0
+    ],
+    [
+     316,
+     1
+    ],
+    [
+     319,
+     0
+    ],
+    [
+     320,
+     1
+    ]
+   ],
+   "win": 3,
+   "tail": "show",
+   "other": "0x5325D"
+  },
+  "0x53073": {
+   "purpose": "**文本窗口 4 的显示**：把图元 322/323/326/327 的显示置成 0/1/0/1；若 `g110 != 1`（当前不是显示态）则 `TextColor(4, 10, 16, 100)` + `TextClear(4)` + `TextPrint(4, g98)` + `g110 = 1`、`g101 = 4`（= 窗口号；`g101` 全脚本 125 读点 / 16 写点）；`g251 == false` 时置 `g251 = true`（`g251` 只有本族 6 个显示版读它）。",
+   "evidence": "0x53073 `initstack[0,0]`；0x53076 `pushint16 322`+`pushint8 0`+`call 0x23804`；0x53080 `pushint16 323`+`pushint8 1`+`call 0x23804`；0x5308A `pushint16 326`+`pushint8 0`+`call 0x23804`；0x53094 `pushint16 327`+`pushint8 1`+`call 0x23804`；0x530A3 `pushglobal 110`+`pushint8 1`+`neq`+`jmpcond`（g110 != 1 时才执行下面一段）；0x530B1 `syscall 112` TextColor(4,10,16,100)；0x530B6 `syscall 111` TextClear(4)；0x530BE `syscall 123` TextPrint(4, g98)；0x530C3 `pushint8 1`+`popglobal 110`；0x530C8 `pushint8 4`+`popglobal 101`（当前活动窗口）；0x530D5 `pushtrue`+`popglobal 251`（窗口可见）；`ret`。",
+   "confidence": "A",
+   "next": "`g101` 在章体里的具体用法（125 个读点，取 `0x14450D` 第一处）与 `TextPrint` 第 2 实参（= `g95..g100`）的含义未定；`g251` 只有本族 6 个显示版读，语义按「窗口已显示闩锁」记，未证",
+   "pairs": [
+    [
+     322,
+     0
+    ],
+    [
+     323,
+     1
+    ],
+    [
+     326,
+     0
+    ],
+    [
+     327,
+     1
+    ]
+   ],
+   "win": 4,
+   "tail": "show",
+   "other": "0x532B6"
+  },
+  "0x530DB": {
+   "purpose": "**文本窗口 5 的显示**：把图元 329/330/333/334 的显示置成 0/1/0/1；若 `g111 != 1`（当前不是显示态）则 `TextColor(5, 10, 16, 100)` + `TextClear(5)` + `TextPrint(5, g99)` + `g111 = 1`、`g101 = 5`（= 窗口号；`g101` 全脚本 125 读点 / 16 写点）；`g251 == false` 时置 `g251 = true`（`g251` 只有本族 6 个显示版读它）。",
+   "evidence": "0x530DB `initstack[0,0]`；0x530DE `pushint16 329`+`pushint8 0`+`call 0x23804`；0x530E8 `pushint16 330`+`pushint8 1`+`call 0x23804`；0x530F2 `pushint16 333`+`pushint8 0`+`call 0x23804`；0x530FC `pushint16 334`+`pushint8 1`+`call 0x23804`；0x5310B `pushglobal 111`+`pushint8 1`+`neq`+`jmpcond`（g111 != 1 时才执行下面一段）；0x53119 `syscall 112` TextColor(5,10,16,100)；0x5311E `syscall 111` TextClear(5)；0x53126 `syscall 123` TextPrint(5, g99)；0x5312B `pushint8 1`+`popglobal 111`；0x53130 `pushint8 5`+`popglobal 101`（当前活动窗口）；0x5313D `pushtrue`+`popglobal 251`（窗口可见）；`ret`。",
+   "confidence": "A",
+   "next": "`g101` 在章体里的具体用法（125 个读点，取 `0x14450D` 第一处）与 `TextPrint` 第 2 实参（= `g95..g100`）的含义未定；`g251` 只有本族 6 个显示版读，语义按「窗口已显示闩锁」记，未证",
+   "pairs": [
+    [
+     329,
+     0
+    ],
+    [
+     330,
+     1
+    ],
+    [
+     333,
+     0
+    ],
+    [
+     334,
+     1
+    ]
+   ],
+   "win": 5,
+   "tail": "show",
+   "other": "0x5330F"
+  },
+  "0x53143": {
+   "purpose": "**文本窗口 6 的显示**：把图元 336/337/340/341 的显示置成 0/1/0/1；若 `g112 != 1`（当前不是显示态）则 `TextColor(6, 10, 16, 100)` + `TextClear(6)` + `TextPrint(6, g100)` + `g112 = 1`、`g101 = 6`（= 窗口号；`g101` 全脚本 125 读点 / 16 写点）；`g251 == false` 时置 `g251 = true`（`g251` 只有本族 6 个显示版读它）。",
+   "evidence": "0x53143 `initstack[0,0]`；0x53146 `pushint16 336`+`pushint8 0`+`call 0x23804`；0x53150 `pushint16 337`+`pushint8 1`+`call 0x23804`；0x5315A `pushint16 340`+`pushint8 0`+`call 0x23804`；0x53164 `pushint16 341`+`pushint8 1`+`call 0x23804`；0x53173 `pushglobal 112`+`pushint8 1`+`neq`+`jmpcond`（g112 != 1 时才执行下面一段）；0x53181 `syscall 112` TextColor(6,10,16,100)；0x53186 `syscall 111` TextClear(6)；0x5318E `syscall 123` TextPrint(6, g100)；0x53193 `pushint8 1`+`popglobal 112`；0x53198 `pushint8 6`+`popglobal 101`（当前活动窗口）；0x531A5 `pushtrue`+`popglobal 251`（窗口可见）；`ret`。",
+   "confidence": "A",
+   "next": "`g101` 在章体里的具体用法（125 个读点，取 `0x14450D` 第一处）与 `TextPrint` 第 2 实参（= `g95..g100`）的含义未定；`g251` 只有本族 6 个显示版读，语义按「窗口已显示闩锁」记，未证",
+   "pairs": [
+    [
+     336,
+     0
+    ],
+    [
+     337,
+     1
+    ],
+    [
+     340,
+     0
+    ],
+    [
+     341,
+     1
+    ]
+   ],
+   "win": 6,
+   "tail": "show",
+   "other": "0x53368"
+  },
+  "0x531AB": {
+   "purpose": "**文本窗口 1 的隐藏**：把图元 301/302/305/306 的显示置成 1/0/1/0；若 `g107 == 1`（当前是显示态）则 `TextColor(1, 13, 15, 100)` + `TextClear(1)` + `TextPrint(1, g95)` + `g107 = 0`；置 `g251 = false`（`g251` 只有本族 6 个显示版读它）。",
+   "evidence": "0x531AB `initstack[0,0]`；0x531AE `pushint16 301`+`pushint8 1`+`call 0x23804`；0x531B8 `pushint16 302`+`pushint8 0`+`call 0x23804`；0x531C2 `pushint16 305`+`pushint8 1`+`call 0x23804`；0x531CC `pushint16 306`+`pushint8 0`+`call 0x23804`；0x531DB `pushglobal 107`+`pushint8 1`+`eq`+`jmpcond`（g107 == 1 时才执行下面一段）；0x531E9 `syscall 112` TextColor(1,13,15,100)；0x531EE `syscall 111` TextClear(1)；0x531F6 `syscall 123` TextPrint(1, g95)；0x531FB `pushint8 0`+`popglobal 107`；0x531FE `pushfalse`+`popglobal 251`（窗口不可见）；`ret`。",
+   "confidence": "A",
+   "next": "`g101` 在章体里的具体用法（125 个读点，取 `0x14450D` 第一处）与 `TextPrint` 第 2 实参（= `g95..g100`）的含义未定；`g251` 只有本族 6 个显示版读，语义按「窗口已显示闩锁」记，未证",
+   "pairs": [
+    [
+     301,
+     1
+    ],
+    [
+     302,
+     0
+    ],
+    [
+     305,
+     1
+    ],
+    [
+     306,
+     0
+    ]
+   ],
+   "win": 1,
+   "tail": "hide",
+   "other": "0x52F3B"
+  },
+  "0x53204": {
+   "purpose": "**文本窗口 2 的隐藏**：把图元 308/309/312/313 的显示置成 1/0/1/0；若 `g108 == 1`（当前是显示态）则 `TextColor(2, 13, 15, 100)` + `TextClear(2)` + `TextPrint(2, g96)` + `g108 = 0`；置 `g251 = false`（`g251` 只有本族 6 个显示版读它）。",
+   "evidence": "0x53204 `initstack[0,0]`；0x53207 `pushint16 308`+`pushint8 1`+`call 0x23804`；0x53211 `pushint16 309`+`pushint8 0`+`call 0x23804`；0x5321B `pushint16 312`+`pushint8 1`+`call 0x23804`；0x53225 `pushint16 313`+`pushint8 0`+`call 0x23804`；0x53234 `pushglobal 108`+`pushint8 1`+`eq`+`jmpcond`（g108 == 1 时才执行下面一段）；0x53242 `syscall 112` TextColor(2,13,15,100)；0x53247 `syscall 111` TextClear(2)；0x5324F `syscall 123` TextPrint(2, g96)；0x53254 `pushint8 0`+`popglobal 108`；0x53257 `pushfalse`+`popglobal 251`（窗口不可见）；`ret`。",
+   "confidence": "A",
+   "next": "`g101` 在章体里的具体用法（125 个读点，取 `0x14450D` 第一处）与 `TextPrint` 第 2 实参（= `g95..g100`）的含义未定；`g251` 只有本族 6 个显示版读，语义按「窗口已显示闩锁」记，未证",
+   "pairs": [
+    [
+     308,
+     1
+    ],
+    [
+     309,
+     0
+    ],
+    [
+     312,
+     1
+    ],
+    [
+     313,
+     0
+    ]
+   ],
+   "win": 2,
+   "tail": "hide",
+   "other": "0x52FA3"
+  },
+  "0x5325D": {
+   "purpose": "**文本窗口 3 的隐藏**：把图元 315/316/319/320 的显示置成 1/0/1/0；若 `g109 == 1`（当前是显示态）则 `TextColor(3, 13, 15, 100)` + `TextClear(3)` + `TextPrint(3, g97)` + `g109 = 0`；置 `g251 = false`（`g251` 只有本族 6 个显示版读它）。",
+   "evidence": "0x5325D `initstack[0,0]`；0x53260 `pushint16 315`+`pushint8 1`+`call 0x23804`；0x5326A `pushint16 316`+`pushint8 0`+`call 0x23804`；0x53274 `pushint16 319`+`pushint8 1`+`call 0x23804`；0x5327E `pushint16 320`+`pushint8 0`+`call 0x23804`；0x5328D `pushglobal 109`+`pushint8 1`+`eq`+`jmpcond`（g109 == 1 时才执行下面一段）；0x5329B `syscall 112` TextColor(3,13,15,100)；0x532A0 `syscall 111` TextClear(3)；0x532A8 `syscall 123` TextPrint(3, g97)；0x532AD `pushint8 0`+`popglobal 109`；0x532B0 `pushfalse`+`popglobal 251`（窗口不可见）；`ret`。",
+   "confidence": "A",
+   "next": "`g101` 在章体里的具体用法（125 个读点，取 `0x14450D` 第一处）与 `TextPrint` 第 2 实参（= `g95..g100`）的含义未定；`g251` 只有本族 6 个显示版读，语义按「窗口已显示闩锁」记，未证",
+   "pairs": [
+    [
+     315,
+     1
+    ],
+    [
+     316,
+     0
+    ],
+    [
+     319,
+     1
+    ],
+    [
+     320,
+     0
+    ]
+   ],
+   "win": 3,
+   "tail": "hide",
+   "other": "0x5300B"
+  },
+  "0x532B6": {
+   "purpose": "**文本窗口 4 的隐藏**：把图元 322/323/326/327 的显示置成 1/0/1/0；若 `g110 == 1`（当前是显示态）则 `TextColor(4, 13, 15, 100)` + `TextClear(4)` + `TextPrint(4, g98)` + `g110 = 0`；置 `g251 = false`（`g251` 只有本族 6 个显示版读它）。",
+   "evidence": "0x532B6 `initstack[0,0]`；0x532B9 `pushint16 322`+`pushint8 1`+`call 0x23804`；0x532C3 `pushint16 323`+`pushint8 0`+`call 0x23804`；0x532CD `pushint16 326`+`pushint8 1`+`call 0x23804`；0x532D7 `pushint16 327`+`pushint8 0`+`call 0x23804`；0x532E6 `pushglobal 110`+`pushint8 1`+`eq`+`jmpcond`（g110 == 1 时才执行下面一段）；0x532F4 `syscall 112` TextColor(4,13,15,100)；0x532F9 `syscall 111` TextClear(4)；0x53301 `syscall 123` TextPrint(4, g98)；0x53306 `pushint8 0`+`popglobal 110`；0x53309 `pushfalse`+`popglobal 251`（窗口不可见）；`ret`。",
+   "confidence": "A",
+   "next": "`g101` 在章体里的具体用法（125 个读点，取 `0x14450D` 第一处）与 `TextPrint` 第 2 实参（= `g95..g100`）的含义未定；`g251` 只有本族 6 个显示版读，语义按「窗口已显示闩锁」记，未证",
+   "pairs": [
+    [
+     322,
+     1
+    ],
+    [
+     323,
+     0
+    ],
+    [
+     326,
+     1
+    ],
+    [
+     327,
+     0
+    ]
+   ],
+   "win": 4,
+   "tail": "hide",
+   "other": "0x53073"
+  },
+  "0x5330F": {
+   "purpose": "**文本窗口 5 的隐藏**：把图元 329/330/333/334 的显示置成 1/0/1/0；若 `g111 == 1`（当前是显示态）则 `TextColor(5, 13, 15, 100)` + `TextClear(5)` + `TextPrint(5, g99)` + `g111 = 0`；置 `g251 = false`（`g251` 只有本族 6 个显示版读它）。",
+   "evidence": "0x5330F `initstack[0,0]`；0x53312 `pushint16 329`+`pushint8 1`+`call 0x23804`；0x5331C `pushint16 330`+`pushint8 0`+`call 0x23804`；0x53326 `pushint16 333`+`pushint8 1`+`call 0x23804`；0x53330 `pushint16 334`+`pushint8 0`+`call 0x23804`；0x5333F `pushglobal 111`+`pushint8 1`+`eq`+`jmpcond`（g111 == 1 时才执行下面一段）；0x5334D `syscall 112` TextColor(5,13,15,100)；0x53352 `syscall 111` TextClear(5)；0x5335A `syscall 123` TextPrint(5, g99)；0x5335F `pushint8 0`+`popglobal 111`；0x53362 `pushfalse`+`popglobal 251`（窗口不可见）；`ret`。",
+   "confidence": "A",
+   "next": "`g101` 在章体里的具体用法（125 个读点，取 `0x14450D` 第一处）与 `TextPrint` 第 2 实参（= `g95..g100`）的含义未定；`g251` 只有本族 6 个显示版读，语义按「窗口已显示闩锁」记，未证",
+   "pairs": [
+    [
+     329,
+     1
+    ],
+    [
+     330,
+     0
+    ],
+    [
+     333,
+     1
+    ],
+    [
+     334,
+     0
+    ]
+   ],
+   "win": 5,
+   "tail": "hide",
+   "other": "0x530DB"
+  },
+  "0x53368": {
+   "purpose": "**文本窗口 6 的隐藏**：把图元 336/337/340/341 的显示置成 1/0/1/0；若 `g112 == 1`（当前是显示态）则 `TextColor(6, 13, 15, 100)` + `TextClear(6)` + `TextPrint(6, g100)` + `g112 = 0`；置 `g251 = false`（`g251` 只有本族 6 个显示版读它）。",
+   "evidence": "0x53368 `initstack[0,0]`；0x5336B `pushint16 336`+`pushint8 1`+`call 0x23804`；0x53375 `pushint16 337`+`pushint8 0`+`call 0x23804`；0x5337F `pushint16 340`+`pushint8 1`+`call 0x23804`；0x53389 `pushint16 341`+`pushint8 0`+`call 0x23804`；0x53398 `pushglobal 112`+`pushint8 1`+`eq`+`jmpcond`（g112 == 1 时才执行下面一段）；0x533A6 `syscall 112` TextColor(6,13,15,100)；0x533AB `syscall 111` TextClear(6)；0x533B3 `syscall 123` TextPrint(6, g100)；0x533B8 `pushint8 0`+`popglobal 112`；0x533BB `pushfalse`+`popglobal 251`（窗口不可见）；`ret`。",
+   "confidence": "A",
+   "next": "`g101` 在章体里的具体用法（125 个读点，取 `0x14450D` 第一处）与 `TextPrint` 第 2 实参（= `g95..g100`）的含义未定；`g251` 只有本族 6 个显示版读，语义按「窗口已显示闩锁」记，未证",
+   "pairs": [
+    [
+     336,
+     1
+    ],
+    [
+     337,
+     0
+    ],
+    [
+     340,
+     1
+    ],
+    [
+     341,
+     0
+    ]
+   ],
+   "win": 6,
+   "tail": "hide",
+   "other": "0x53143"
+  }
+ }
+}

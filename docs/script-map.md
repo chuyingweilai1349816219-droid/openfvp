@@ -1843,3 +1843,51 @@ initstack[1,0] / pushtrue / popglobal G / pushint8 T / pushfalse /
 - **全局 A/G：主索引 A 1,567 → 1,584（G 682 → 665）+ 零调用桶 A 1,176 / G 13
   = A 2,760 / G 678 = A 占 80.3%**。
 - 门禁 `tests/verify_straightline_tables.py`（16 条 + 三类计数 + 8 个样本实参表 + 4 个 fanout 常量 + `0x70707` A）。
+### 4.38 第 238 轮：文本窗口「显示 / 隐藏」12 条状态函数（6 窗口 × 2，A 类）
+
+`0x52F3B..0x53368` 共 12 条，**骨架完全一致**（判据见 `scripts/extract-text-window-family.py`）：
+
+```
+initstack[0,0]
+<4 ×> pushint16 <prim> / pushint8 <draw> / call 0x23804        ; ① 切窗口的 4 个图元
+pushglobal <G> / pushint8 1 / (eq | neq) / jmpcond <目标>       ; ② 守卫
+  pushint8 <w> / pushint8 <r> / pushint8 <g> / pushint8 <b> / syscall 112 TextColor
+  pushint8 <w> / syscall 111 TextClear
+  pushint8 <w> / pushglobal <T> / syscall 123 TextPrint
+  pushint8 <v> / popglobal <G>                                 ; ③ 记下新状态
+[显示版] pushint8 <w> / popglobal 101                          ; ④ g101 = 当前窗口号
+显示版尾：pushglobal 251 / pushfalse / eq / jmpcond / pushtrue / popglobal 251
+隐藏版尾：pushfalse / popglobal 251
+ret / ret
+```
+
+| 窗口 | 图元四元组 | 状态全局 | 文本全局 | 显示：draw / TextColor / 写回 | 隐藏：draw / TextColor / 写回 |
+|---:|---|---|---|---|---|
+| 1 | 301/302/305/306 | g107 | g95  | 0/1/0/1 · (1,10,16,100) · g107=1 | 1/0/1/0 · (1,13,15,100) · g107=0 |
+| 2 | 308/309/312/313 | g108 | g96  | 0/1/0/1 · (2,10,16,100) · g108=1 | 1/0/1/0 · (2,13,15,100) · g108=0 |
+| 3 | 315/316/319/320 | g109 | g97  | 0/1/0/1 · (3,10,16,100) · g109=1 | 1/0/1/0 · (3,13,15,100) · g109=0 |
+| 4 | 322/323/326/327 | g110 | g98  | 0/1/0/1 · (4,10,16,100) · g110=1 | 1/0/1/0 · (4,13,15,100) · g110=0 |
+| 5 | 329/330/333/334 | g111 | g99  | 0/1/0/1 · (5,10,16,100) · g111=1 | 1/0/1/0 · (5,13,15,100) · g111=0 |
+| 6 | 336/337/340/341 | g112 | g100 | 0/1/0/1 · (6,10,16,100) · g112=1 | 1/0/1/0 · (6,13,15,100) · g112=0 |
+
+例：`0x52F3B`（窗口 1 显示）= 图元 301/302/305/306 置 0/1/0/1 → `g107 != 1` 时
+`TextColor(1,10,16,100)`（`0x52F79 syscall 112`）+ `TextClear(1)`（`0x52F7E syscall 111`）+
+`TextPrint(1, g95)`（`0x52F86 syscall 123`）+ `g107=1`（`0x52F8B`）+ `g101=1`（`0x52F90`）→
+`g251==false` 时 `g251=true`（`0x52F9E`）。隐藏版 `0x531AB` 对称：置 1/0/1/0、`g107==1` 时
+`TextColor(1,13,15,100)`、`g107=0`、`g251=false`。
+
+**未定（写进 `next`）**：`g101` 在章体里的具体用法（125 读点 / 16 写点，与 `0x50B96` 同写）、
+`TextPrint` 第 2 实参（`g95..g100`）的含义、`g251` 的语义（只有这 6 个显示版读它，按「已显示闩锁」记）。
+
+### 11.18 第 238 轮：**文本窗口族 12 条抬 A**（主索引 A 1,584 → 1,596）
+
+- `0x52F3B..0x53368` 的 **6 窗口 × (显示/隐藏) = 12 条** G 按 §4.38 的模板抬 A：
+  图元四元组、4 个 `PrimSetDraw` 的 0/1、`TextColor` 的 (w,r,g,b)、`TextClear`/`TextPrint` 的窗口号、
+  守卫全局与极性、写回值、`g101`/`g251` 的尾处理 —— 全部来自函数自己的字节。
+- 生成器 `scripts/extract-text-window-family.py` → `ref/script-purposes-textwindow.json`
+  （**12 条**，`windows = [1..6]`）；由 `apply-script-purposes.py` 作为第四个机检 A 源接入
+  （优先级：人工 A > LIFTED / TABLES / TEXTWIN > 人工 G/? > GEN(G)）。
+- **全局 A/G：主索引 A 1,584 → 1,596（G 665 → 653）+ 零调用桶 A 1,176 / G 13
+  = A 2,772 / G 666 = A 占 80.6%**。
+- 门禁 `tests/verify_text_window_family.py`（12 条 + 窗口 1..6 × 2 + 图元四元组 + draw 极性 +
+  文字色 + 守卫 + 状态写回 + 索引 A）。

@@ -759,6 +759,16 @@ def build_steps(args):
                            'wrappers (global/asset/pkg); three hand-read 0x474AD cases agree '
                            'exactly; main index A 1,524 / G 725'))
 
+    # 6.47993 文本窗口族（第 238 轮：6 窗口 × 显示/隐藏 = 12 条按模板抬 A）
+    vtw = os.path.join(HERE, 'verify_text_window_family.py')
+    steps.append(Step('verify_text_window_family.py',
+                      [PY, '-X', 'utf8', vtw], 600,
+                      skip_reason=None,
+                      note='text-window family gate: 6 windows x (show/hide) = 12 G functions '
+                           'lifted to A from a fixed template (4 PrimSetDraw pairs + guarded '
+                           'TextColor/TextClear/TextPrint + state writeback); main index '
+                           'A 1,596 / G 653'))
+
     # 6.47992 直线表三类（第 237 轮：syscall 7 / call 5 / garr_fanout 4 = 16 条按自身立即数抬 A）
     vst = os.path.join(HERE, 'verify_straightline_tables.py')
     steps.append(Step('verify_straightline_tables.py',

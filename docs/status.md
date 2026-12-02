@@ -218,6 +218,19 @@
 **已办（第 219 轮）**：`ref/script-callgraph.json` 已按 `ThreadStart` 口径重冻结
 （线程入口 22→**19**、`never_only` 1,186→**1,189**），证据见 `docs/script-map.md` §10。
 
+### 第 238 轮小结（文本窗口族 12 条抬 A；全局 A 80.6%）
+
+- **`0x52F3B..0x53368` 的文本窗口族 12 条**（6 窗口 × 显示/隐藏）抬 A：骨架 =
+  4 次 `0x23804(prim, draw)` 切图元 → 守卫 `g(106+w) (≠|==) 1` → `TextColor(w,r,g,b)` +
+  `TextClear(w)` + `TextPrint(w, g(94+w))` + 状态写回 → 显示版再 `g101 = w`、`g251` 抬 true，
+  隐藏版 `g251 = false`。见 §4.38 / §11.18。
+- 生成器 `scripts/extract-text-window-family.py` → `ref/script-purposes-textwindow.json`（12 条，
+  模板严格匹配，不匹配就不收）；作为第四个机检 A 源接入合并链。
+- **诚实标注**：`g101`（125 读点，主要在章体）、`TextPrint` 第 2 实参（`g95..g100`）、
+  `g251`（只有本族 6 个显示版读）的语义都写进 `next`，未当已证。
+- **全局 A/G：主索引 A 1,584 → 1,596（G 665 → 653）+ 零调用桶 1,176/13 = A 2,772 / G 666 = 80.6%**。
+- 门禁 `verify_text_window_family.py`（12 条 / 窗口 1..6 × 2 / 图元四元组 / draw 极性 / 文字色 / 写回）。
+
 ### 第 237 轮小结（16 条「直线表」+ `0x70707` 抬 A；全局 A 80.3%）
 
 - **`0x70707`（图元 sprite 配置器，9 参）G → A**：`PrimSetSprt(arg1,arg2,false,false)` →
