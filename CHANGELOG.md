@@ -4,6 +4,23 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-02（三百八十六续）：装载链闭合 3 条抬 A（全局 A 83.2%）
+
+第 247 轮。
+
+- **`0x2361E`**（图元组加入包装，2 参）G → A：`PrimGroupIn(arg1, arg2)`（syscall 73）→
+  `0x2363E(arg1, arg2)`。
+- **`0x35BCC`**（图元 sprite 配置，4 参）G → A：`arg3` 乘 `pushfloat 0x3FF00000`（**1.875**）、
+  `arg4` 乘 `pushfloat 0x3FD80000`（**1.6875**）后 FloatToInt（syscall 20）→
+  `PrimSetSprt(arg1, arg2, local0, local1)`（syscall 85）。**这是第三个独立样本复证 §4.34 的
+  两个 float32 常数**（另两个：`0x35AB7`、`0x3E64F` 一侧）。
+- **`0x36C84`**（0 参）G → A：`MotionAnimStop(210)` → `PrimSetAlpha(210, 0)` → `0x23804(788, 0)` →
+  `g119 = 0`。
+- **图元装载链至此全 A**：`0x2354B`(648 调用点) → `0x234A3`(89) + `0x234E5`(49) → `0x2361E` + `0x35BCC`。
+- **主索引 A 1,668 → 1,671 / G 581 → 578**；零调用桶 A 1,189 / G 0；合计 **A 2,860 / G 578 = 83.2%**。
+- 证据断言 11,704 → **11,729**，`verify_evidence_addresses` 仍 0 不一致。
+- 过程台账：`work/REVERSE-NOTES.md` **§114**。
+
 ## [未发布] — 2026-12-02（三百八十五续）：图元装载链 3 条抬 A（全局 A 83.1%）
 
 第 246 轮。

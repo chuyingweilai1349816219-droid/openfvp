@@ -2263,3 +2263,47 @@ arg3 == -2 → 0x35BCC(arg1, -2, false, false)
   `arg3 ∈ [0,32]` 时 `0x2361E(arg1,arg3)`。一句话：**「把素材 arg2 装到图元 arg1 上，再挂进组 arg3」**。
 - **主索引 A 1,665 → 1,668 / G 584 → 581**；零调用桶 A 1,189 / G 0；合计 **A 2,857 / G 581 = 83.1%**。
 - 断言数 11,694 → **11,704**（两条新证据带来的），0 不一致。
+### 4.47 第 247 轮：装载链闭合 + 背景族黑盒 —— `0x2361E` / `0x35BCC` / `0x36C84`
+
+#### 4.47.1 `0x2361E`：图元组加入包装（2 参，7 条）
+
+```
+0x23621/0x23623  PrimGroupIn(arg1, arg2)      ; syscall 73
+0x23628          call 0x2363E(arg1, arg2)     ; 组加入后的后续处理（原样转发）
+```
+⇒ `0x234E5` / `0x2354B` 末尾调的就是它（§4.46）。
+
+#### 4.47.2 `0x35BCC`：图元 sprite 配置（4 参，32 条，**带 HD 缩放常数**）
+
+```
+local0 = false ; local1 = false
+arg3 != false → local0 = FloatToInt(arg3 × float32(0x3FF00000 = 1.875))
+arg4 != false → local1 = FloatToInt(arg4 × float32(0x3FD80000 = 1.6875))
+PrimSetSprt(arg1, arg2, local0, local1)       ; syscall 85（4 参）
+```
+地址：`0x35BE0 pushfloat 0x3FF00000`（1.875）、`0x35BE6 syscall 20`（FloatToInt）、
+`0x35BF7 pushfloat 0x3FD80000`（1.6875）、`0x35BFD syscall 20`、`0x35C0B syscall 85`。
+**这是第三个独立样本复证 §4.34 的两个 float32 常数**（前两个：`0x35AB7`、`0x3E64F` 一侧）。
+
+#### 4.47.3 `0x36C84`：帧动画停止 + 图元隐藏（0 参，13 条）
+
+```
+MotionAnimStop(210)     ; syscall 46
+PrimSetAlpha(210, 0)    ; syscall 77
+0x23804(788, 0)         ; PrimSetDraw(788, 0)  → 隐藏 prim 788
+g119 = 0
+```
+⇒ 背景族 `0x3DB1F` 开头调的就是它（§4.45.2）。
+
+**至此「图元装载链」全链 A**：`0x2354B`(648 调用点) → `0x234A3`(89) + `0x234E5`(49) →
+`0x2361E` + `0x35BCC`，链上不再有 G。
+
+### 11.27 第 247 轮：**装载链闭合 + 背景族黑盒 3 条抬 A**（主索引 A 1,668 → 1,671）
+
+- `0x2361E`（图元组加入包装，2 参）：`PrimGroupIn(arg1,arg2)` → `0x2363E(arg1,arg2)`。
+- `0x35BCC`（图元 sprite 配置，4 参）：`arg3 × **1.875**` / `arg4 × **1.6875**` 经 FloatToInt 后
+  `PrimSetSprt(arg1,arg2,local0,local1)` —— **第三个独立样本复证 §4.34 的两个 float32 常数**。
+- `0x36C84`（0 参）：`MotionAnimStop(210)` + `PrimSetAlpha(210,0)` + `0x23804(788,0)` + `g119=0`。
+- **图元装载链全 A**：`0x2354B`(648) → `0x234A3`(89) + `0x234E5`(49) → `0x2361E` + `0x35BCC`。
+- 主索引 **A 1,668 → 1,671 / G 581 → 578**；零调用桶 A 1,189 / G 0；合计 **A 2,860 / G 578 = 83.2%**。
+- 断言 11,704 → **11,729**，0 不一致。

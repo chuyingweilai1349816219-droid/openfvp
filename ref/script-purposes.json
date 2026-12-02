@@ -405,10 +405,10 @@
    "next": null
   },
   "0x2361E": {
-   "purpose": "图元组加入包装：`PrimGroupIn`",
-   "evidence": "0x2361E 7 条指令；syscall PrimGroupIn；142 个调用点",
-   "confidence": "G",
-   "next": null
+   "purpose": "**图元组加入包装（2 参）**：`PrimGroupIn(arg1, arg2)`（syscall 73）→ 紧接着 `0x2363E(arg1, arg2)`（组加入后的后续处理，参数原样转发）。",
+   "evidence": "initstack[2,0]（args 槽 253/254 = arg1/arg2）；函数体 0x2361E..0x2362D（7 条）。0x23621 `pushstack 253` + 0x23623 `pushstack 254` → 0x23625 `syscall 73` = PrimGroupIn；0x23628 `call 0x2363E`（2 参，同两个实参）；`ret`。",
+   "confidence": "A",
+   "next": "`0x2363E` 的用途未读（组加入后的刷新/重排？）；它仍是 G"
   },
   "0x235E8": {
    "purpose": "图元组加入包装（3 实参版）：`PrimGroupIn(父, 子, ?)`",
@@ -2091,10 +2091,10 @@
    "next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体"
   },
   "0x35BCC": {
-   "purpose": "浮点转整数 + 图元 sprite 配置（FloatToInt×2、PrimSetSprt×1；32 条指令）",
-   "evidence": "syscall 统计：FloatToInt×2、PrimSetSprt×1；5 个调用点；写全局 （无）",
-   "confidence": "G",
-   "next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体"
+   "purpose": "**图元 sprite 配置包装（4 参，带 HD 缩放常数）**：`arg3 != false` 时 `local0 = FloatToInt(arg3 × float32(0x3FF00000 = **1.875**))`；`arg4 != false` 时 `local1 = FloatToInt(arg4 × float32(0x3FD80000 = **1.6875**))`；否则两者取 `false` → `PrimSetSprt(arg1, arg2, local0, local1)`（syscall 85，4 参）。⇒ 即「按 **x×1.875 / y×1.6875** 的 HD 比例把浮点坐标换成整数后配 sprite」。",
+   "evidence": "initstack[4,2]（args 槽 251..254 = arg1..arg4）；函数体 0x35BCC..0x35C0E（32 条）。0x35BCF/0x35BD0 `local0 = false`、0x35BD2/0x35BD3 `local1 = false`；0x35BD5 `arg3 != false` → 0x35BDE `pushstack 253` + 0x35BE0 `pushfloat 0x3FF00000`（= 1.875）+ 0x35BE5 `mul` + 0x35BE6 `syscall 20`（FloatToInt）+ 0x35BEA `copystack 0`；0x35BEC `arg4 != false` → 0x35BF5 `pushstack 254` + 0x35BF7 `pushfloat 0x3FD80000`（= 1.6875）+ 0x35BFC `mul` + 0x35BFD `syscall 20` + 0x35C01 `copystack 1`；0x35C03..0x35C09 压 `arg1, arg2, local0, local1` → 0x35C0B `syscall 85` = PrimSetSprt；`ret`。",
+   "confidence": "A",
+   "next": "`arg2`（sprite 号）与 `PrimSetSprt` 的 4 个形参名在引擎侧未逐个定名；本节独立复证了 §4.34 的两个 float32 常数（1.875 / 1.6875）—— 这是第三处独立样本"
   },
   "0x35C10": {
    "purpose": "浮点转整数 + 图元文本设置（FloatToInt×2、PrimSetText×1；32 条指令）",
@@ -2157,10 +2157,10 @@
    "next": "具体作用的图元/界面未定：下一步读调用者 0x36CA6 与函数体"
   },
   "0x36C84": {
-   "purpose": "帧动画停止 + 图元 alpha/淡入淡出设置（MotionAnimStop×1、PrimSetAlpha×1；13 条指令）",
-   "evidence": "syscall 统计：MotionAnimStop×1、PrimSetAlpha×1；5 个调用点；写全局 g119",
-   "confidence": "G",
-   "next": "具体作用的图元/界面未定：下一步读调用者 0x23804 与函数体"
+   "purpose": "**帧动画停止 + 图元隐藏（0 参）**：`MotionAnimStop(210)`（syscall 46）→ `PrimSetAlpha(210, 0)`（syscall 77）→ `0x23804(788, 0)`（PrimSetDraw 包装，把 prim 788 隐掉）→ `g119 = 0`。",
+   "evidence": "initstack[0,0]；函数体 0x36C84..0x36CA4（13 条）。0x36C87 `pushint16 210` → 0x36C8A `syscall 46` MotionAnimStop；0x36C8D `pushint16 210` + 0x36C90 `pushint8 0` → 0x36C92 `syscall 77` PrimSetAlpha；0x36C95 `pushint16 788` + 0x36C98 `pushint8 0` → 0x36C9A `call 0x23804`（PrimSetDraw(788,0)）；0x36C9F `pushint8 0` → 0x36CA1 `popglobal 119`；`ret`。",
+   "confidence": "A",
+   "next": "`g119` 的语义未定（本函数是唯一写点之一）；prim 210 / 788 属于哪个界面层未查"
   },
   "0x36CA6": {
    "purpose": "alpha 动画（MotionAlpha×1；45 条指令）",
