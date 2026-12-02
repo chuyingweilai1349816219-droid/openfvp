@@ -1,7 +1,7 @@
 {
  "schema": "fvp-script-purposes-namewrappers/1",
  "source": "iroseka.hcb（callees 含 0x6BCCD + 0x3A0A0 的「名前显示包装」族）",
- "rule": "callees include 0x6BCCD and 0x3A0A0; body has groups of pushstring/pushfalse x1-2 -> call 0x3A0A0 -> call 0x7618D|0x7619B",
+ "rule": "callees include 0x6BCCD and 0x3A0A0; body: g222 = N (speaker id), groups of pushstring/pushfalse -> call 0x3A0A0 -> call 0x7618D|0x7619B; arg2 key per group read from pushstack 253/pushint8 k[/neg]/eq/jmpcond",
  "count": 18,
  "names": [
   " 【あゆむ】 ",
@@ -65,13 +65,146 @@
   "あゆむ／悠馬",
   "つかさ／悠馬"
  ],
+ "speakers": [
+  [
+   2,
+   "　 ？？？ 　"
+  ],
+  [
+   3,
+   "　 ？？？ 　"
+  ],
+  [
+   4,
+   "　 ？？？ 　"
+  ],
+  [
+   5,
+   "　 ？？？ 　"
+  ],
+  [
+   7,
+   "　 ？？？ 　"
+  ],
+  [
+   8,
+   "　 ？？？ 　"
+  ],
+  [
+   9,
+   "　 ？？？ 　"
+  ],
+  [
+   10,
+   "　 ？？？ 　"
+  ],
+  [
+   11,
+   "　 ？？？ 　"
+  ],
+  [
+   12,
+   "　 ？？？ 　"
+  ],
+  [
+   31,
+   "　担任教師　"
+  ],
+  [
+   32,
+   "　 ？？？ 　"
+  ],
+  [
+   33,
+   "　 ？？？ 　"
+  ],
+  [
+   38,
+   "　 ？？？ 　"
+  ],
+  [
+   39,
+   "　 ？？？ 　"
+  ],
+  [
+   40,
+   "　 ？？？ 　"
+  ],
+  [
+   49,
+   "　 ？？？ 　"
+  ],
+  [
+   99,
+   "　 ？？？ 　"
+  ]
+ ],
  "purposes": {
   "0x00117": {
-   "purpose": "**名前（角色名）显示包装（族同 `0x00004`）**：`g222 = 1` → `0x1476(g222)`（说话者文本配色）→ 按 `arg2`（名字 id）在 **7 组名字串**里选：1) '　 ？？？ 　' / '　？加奈　　'；2) '　　少女　　' / '　　加奈　　'；3) ' 加奈／悠馬 ' / '　　加奈　　'；4) '　　少女　　' / '　加奈幼少　'；5) '　　加奈　　' / '　加奈幼少　'；6) '　【加奈】　' / false；7) '　　加奈　　' / false —— 每组都 `0x3A0A0(串…, 第二串)`（名前/台词窗口文本设置）→ `0x7618D|0x7619B(g222, true)`（刷新）；尾部写 g28/g280/g281/g282 与 `g282 = 0x6BCCD(1)`（表项 getter）。",
-   "evidence": "0x00117 `initstack[3, 0]`；第1组：0x0015B `pushstring '　 ？？？ 　'`、0x0016A `pushstring '　？加奈　　'` → 0x00179 `call 0x3A0A0` → 0x00182 `call 0x7618D`；第2组：0x00196 `pushstring '　　少女　　'`、0x001A5 `pushstring '　　加奈　　'` → 0x001B4 `call 0x3A0A0` → 0x001BD `call 0x7618D`；第3组：0x001D1 `pushstring ' 加奈／悠馬 '`、0x001E0 `pushstring '　　加奈　　'` → 0x001EF `call 0x3A0A0` → 0x001F8 `call 0x7618D`；第4组：0x0020C `pushstring '　　少女　　'`、0x0021B `pushstring '　加奈幼少　'` → 0x0022A `call 0x3A0A0` → 0x00233 `call 0x7618D`；第5组：0x00247 `pushstring '　　加奈　　'`、0x00256 `pushstring '　加奈幼少　'` → 0x00265 `call 0x3A0A0` → 0x0026E `call 0x7618D`；第6组：0x00282 `pushstring '　【加奈】　'`、0x00291 `pushfalse` → 0x00292 `call 0x3A0A0` → 0x0029B `call 0x7618D`；第7组：0x002A5 `pushstring '　　加奈　　'`、0x002B4 `pushfalse` → 0x002B5 `call 0x3A0A0` → 0x002BE `call 0x7618D`；`0x6BCCD(1)` 的调用在尾部（表项 getter）；`ret`。",
+   "purpose": "**名前（角色名）显示包装（角色 id = `g222` = 2）**：`0x1476(2)`（说话者配色）→ 按 `arg2`（名字变体 id）的映射：`arg2 == -1` → '　 ？？？ 　' / '　？加奈　　'；`arg2 == 1` → '　　少女　　' / '　　加奈　　'；`arg2 == 2` → ' 加奈／悠馬 ' / '　　加奈　　'；`arg2 == 4` → '　　少女　　' / '　加奈幼少　'；`arg2 == 9` → '　　加奈　　' / '　加奈幼少　'；`arg2 == 10` → '　【加奈】　' / false；其它/else → '　　加奈　　' / false —— 每组 `0x3A0A0(名字串, 备用串)` → `0x7618D|0x7619B(g222, true)`（刷新）；尾部 `g282 = 0x6BCCD(2)`（表项 getter）。",
+   "evidence": "0x00117 `initstack[3, 0]`；`g222 = 2`；第1组（`arg2 == -1`）：0x0015B `pushstring '　 ？？？ 　'`、0x0016A `pushstring '　？加奈　　'` → 0x00179 `call 0x3A0A0` → 0x00182 `call 0x7618D`；第2组（`arg2 == 1`）：0x00196 `pushstring '　　少女　　'`、0x001A5 `pushstring '　　加奈　　'` → 0x001B4 `call 0x3A0A0` → 0x001BD `call 0x7618D`；第3组（`arg2 == 2`）：0x001D1 `pushstring ' 加奈／悠馬 '`、0x001E0 `pushstring '　　加奈　　'` → 0x001EF `call 0x3A0A0` → 0x001F8 `call 0x7618D`；第4组（`arg2 == 4`）：0x0020C `pushstring '　　少女　　'`、0x0021B `pushstring '　加奈幼少　'` → 0x0022A `call 0x3A0A0` → 0x00233 `call 0x7618D`；第5组（`arg2 == 9`）：0x00247 `pushstring '　　加奈　　'`、0x00256 `pushstring '　加奈幼少　'` → 0x00265 `call 0x3A0A0` → 0x0026E `call 0x7618D`；第6组（`arg2 == 10`）：0x00282 `pushstring '　【加奈】　'`、0x00291 `pushfalse` → 0x00292 `call 0x3A0A0` → 0x0029B `call 0x7618D`；第7组（`arg2 == 其它`）：0x002A5 `pushstring '　　加奈　　'`、0x002B4 `pushfalse` → 0x002B5 `call 0x3A0A0` → 0x002BE `call 0x7618D`；`0x6BCCD(2)` 在尾部（表项 getter）；`ret`。",
    "confidence": "A",
-   "next": "`arg2` 的每个取值具体对应哪一组名字串，需要读分派条件（`pushstack 253 / pushint8 k / eq / jmpcond` 链）—— 本脚本只列组与串，不猜映射",
+   "next": null,
    "groups": 7,
+   "speaker_id": 2,
+   "id_map": [
+    {
+     "group": 1,
+     "arg2": -1,
+     "strings": [
+      "　 ？？？ 　",
+      "　？加奈　　"
+     ]
+    },
+    {
+     "group": 2,
+     "arg2": 1,
+     "strings": [
+      "　　少女　　",
+      "　　加奈　　"
+     ]
+    },
+    {
+     "group": 3,
+     "arg2": 2,
+     "strings": [
+      " 加奈／悠馬 ",
+      "　　加奈　　"
+     ]
+    },
+    {
+     "group": 4,
+     "arg2": 4,
+     "strings": [
+      "　　少女　　",
+      "　加奈幼少　"
+     ]
+    },
+    {
+     "group": 5,
+     "arg2": 9,
+     "strings": [
+      "　　加奈　　",
+      "　加奈幼少　"
+     ]
+    },
+    {
+     "group": 6,
+     "arg2": 10,
+     "strings": [
+      "　【加奈】　",
+      false
+     ]
+    },
+    {
+     "group": 7,
+     "arg2": null,
+     "strings": [
+      "　　加奈　　",
+      false
+     ]
+    }
+   ],
    "names": [
     "　 ？？？ 　",
     "　？加奈　　",
@@ -88,11 +221,62 @@
    ]
   },
   "0x00318": {
-   "purpose": "**名前（角色名）显示包装（族同 `0x00004`）**：`g222 = 1` → `0x1476(g222)`（说话者文本配色）→ 按 `arg2`（名字 id）在 **6 组名字串**里选：1) '　 ？？？ 　' / '　 ？澪　　 '；2) '　 ？？？ 　' / '　 澪幼少 　'；3) '　　 澪　　 ' / '　 澪幼少 　'；4) '　 【澪】 　' / false；5) '　澪／悠馬　' / '　　 澪　　 '；6) '　　 澪　　 ' / false —— 每组都 `0x3A0A0(串…, 第二串)`（名前/台词窗口文本设置）→ `0x7618D|0x7619B(g222, true)`（刷新）；尾部写 g28/g280/g281/g282 与 `g282 = 0x6BCCD(1)`（表项 getter）。",
-   "evidence": "0x00318 `initstack[3, 0]`；第1组：0x0035C `pushstring '　 ？？？ 　'`、0x0036B `pushstring '　 ？澪　　 '` → 0x0037A `call 0x3A0A0` → 0x00383 `call 0x7618D`；第2组：0x00397 `pushstring '　 ？？？ 　'`、0x003A6 `pushstring '　 澪幼少 　'` → 0x003B5 `call 0x3A0A0` → 0x003BE `call 0x7618D`；第3组：0x003D2 `pushstring '　　 澪　　 '`、0x003E1 `pushstring '　 澪幼少 　'` → 0x003F0 `call 0x3A0A0` → 0x003F9 `call 0x7618D`；第4组：0x0040D `pushstring '　 【澪】 　'`、0x0041C `pushfalse` → 0x0041D `call 0x3A0A0` → 0x00426 `call 0x7618D`；第5组：0x0043A `pushstring '　澪／悠馬　'`、0x00449 `pushstring '　　 澪　　 '` → 0x00458 `call 0x3A0A0` → 0x00461 `call 0x7618D`；第6组：0x0046B `pushstring '　　 澪　　 '`、0x0047A `pushfalse` → 0x0047B `call 0x3A0A0` → 0x00484 `call 0x7618D`；`0x6BCCD(1)` 的调用在尾部（表项 getter）；`ret`。",
+   "purpose": "**名前（角色名）显示包装（角色 id = `g222` = 3）**：`0x1476(3)`（说话者配色）→ 按 `arg2`（名字变体 id）的映射：`arg2 == -1` → '　 ？？？ 　' / '　 ？澪　　 '；`arg2 == 8` → '　 ？？？ 　' / '　 澪幼少 　'；`arg2 == 9` → '　　 澪　　 ' / '　 澪幼少 　'；`arg2 == 10` → '　 【澪】 　' / false；`arg2 == 11` → '　澪／悠馬　' / '　　 澪　　 '；其它/else → '　　 澪　　 ' / false —— 每组 `0x3A0A0(名字串, 备用串)` → `0x7618D|0x7619B(g222, true)`（刷新）；尾部 `g282 = 0x6BCCD(3)`（表项 getter）。",
+   "evidence": "0x00318 `initstack[3, 0]`；`g222 = 3`；第1组（`arg2 == -1`）：0x0035C `pushstring '　 ？？？ 　'`、0x0036B `pushstring '　 ？澪　　 '` → 0x0037A `call 0x3A0A0` → 0x00383 `call 0x7618D`；第2组（`arg2 == 8`）：0x00397 `pushstring '　 ？？？ 　'`、0x003A6 `pushstring '　 澪幼少 　'` → 0x003B5 `call 0x3A0A0` → 0x003BE `call 0x7618D`；第3组（`arg2 == 9`）：0x003D2 `pushstring '　　 澪　　 '`、0x003E1 `pushstring '　 澪幼少 　'` → 0x003F0 `call 0x3A0A0` → 0x003F9 `call 0x7618D`；第4组（`arg2 == 10`）：0x0040D `pushstring '　 【澪】 　'`、0x0041C `pushfalse` → 0x0041D `call 0x3A0A0` → 0x00426 `call 0x7618D`；第5组（`arg2 == 11`）：0x0043A `pushstring '　澪／悠馬　'`、0x00449 `pushstring '　　 澪　　 '` → 0x00458 `call 0x3A0A0` → 0x00461 `call 0x7618D`；第6组（`arg2 == 其它`）：0x0046B `pushstring '　　 澪　　 '`、0x0047A `pushfalse` → 0x0047B `call 0x3A0A0` → 0x00484 `call 0x7618D`；`0x6BCCD(3)` 在尾部（表项 getter）；`ret`。",
    "confidence": "A",
-   "next": "`arg2` 的每个取值具体对应哪一组名字串，需要读分派条件（`pushstack 253 / pushint8 k / eq / jmpcond` 链）—— 本脚本只列组与串，不猜映射",
+   "next": null,
    "groups": 6,
+   "speaker_id": 3,
+   "id_map": [
+    {
+     "group": 1,
+     "arg2": -1,
+     "strings": [
+      "　 ？？？ 　",
+      "　 ？澪　　 "
+     ]
+    },
+    {
+     "group": 2,
+     "arg2": 8,
+     "strings": [
+      "　 ？？？ 　",
+      "　 澪幼少 　"
+     ]
+    },
+    {
+     "group": 3,
+     "arg2": 9,
+     "strings": [
+      "　　 澪　　 ",
+      "　 澪幼少 　"
+     ]
+    },
+    {
+     "group": 4,
+     "arg2": 10,
+     "strings": [
+      "　 【澪】 　",
+      false
+     ]
+    },
+    {
+     "group": 5,
+     "arg2": 11,
+     "strings": [
+      "　澪／悠馬　",
+      "　　 澪　　 "
+     ]
+    },
+    {
+     "group": 6,
+     "arg2": null,
+     "strings": [
+      "　　 澪　　 ",
+      false
+     ]
+    }
+   ],
    "names": [
     "　 ？？？ 　",
     "　 ？澪　　 ",
@@ -107,11 +291,46 @@
    ]
   },
   "0x004DE": {
-   "purpose": "**名前（角色名）显示包装（族同 `0x00004`）**：`g222 = 1` → `0x1476(g222)`（说话者文本配色）→ 按 `arg2`（名字 id）在 **4 组名字串**里选：1) '　 ？？？ 　' / '　 ？鏡　　 '；2) '　　 鏡　　 ' / '　 鏡幼少　 '；3) '　 【鏡】 　' / false；4) '　　 鏡　　 ' / false —— 每组都 `0x3A0A0(串…, 第二串)`（名前/台词窗口文本设置）→ `0x7618D|0x7619B(g222, true)`（刷新）；尾部写 g28/g280/g281/g282 与 `g282 = 0x6BCCD(1)`（表项 getter）。",
-   "evidence": "0x004DE `initstack[3, 0]`；第1组：0x00522 `pushstring '　 ？？？ 　'`、0x00531 `pushstring '　 ？鏡　　 '` → 0x00540 `call 0x3A0A0` → 0x00549 `call 0x7618D`；第2组：0x0055D `pushstring '　　 鏡　　 '`、0x0056C `pushstring '　 鏡幼少　 '` → 0x0057B `call 0x3A0A0` → 0x00584 `call 0x7618D`；第3组：0x00598 `pushstring '　 【鏡】 　'`、0x005A7 `pushfalse` → 0x005A8 `call 0x3A0A0` → 0x005B1 `call 0x7618D`；第4组：0x005BB `pushstring '　　 鏡　　 '`、0x005CA `pushfalse` → 0x005CB `call 0x3A0A0` → 0x005D4 `call 0x7618D`；`0x6BCCD(1)` 的调用在尾部（表项 getter）；`ret`。",
+   "purpose": "**名前（角色名）显示包装（角色 id = `g222` = 4）**：`0x1476(4)`（说话者配色）→ 按 `arg2`（名字变体 id）的映射：`arg2 == -1` → '　 ？？？ 　' / '　 ？鏡　　 '；`arg2 == 9` → '　　 鏡　　 ' / '　 鏡幼少　 '；`arg2 == 10` → '　 【鏡】 　' / false；其它/else → '　　 鏡　　 ' / false —— 每组 `0x3A0A0(名字串, 备用串)` → `0x7618D|0x7619B(g222, true)`（刷新）；尾部 `g282 = 0x6BCCD(4)`（表项 getter）。",
+   "evidence": "0x004DE `initstack[3, 0]`；`g222 = 4`；第1组（`arg2 == -1`）：0x00522 `pushstring '　 ？？？ 　'`、0x00531 `pushstring '　 ？鏡　　 '` → 0x00540 `call 0x3A0A0` → 0x00549 `call 0x7618D`；第2组（`arg2 == 9`）：0x0055D `pushstring '　　 鏡　　 '`、0x0056C `pushstring '　 鏡幼少　 '` → 0x0057B `call 0x3A0A0` → 0x00584 `call 0x7618D`；第3组（`arg2 == 10`）：0x00598 `pushstring '　 【鏡】 　'`、0x005A7 `pushfalse` → 0x005A8 `call 0x3A0A0` → 0x005B1 `call 0x7618D`；第4组（`arg2 == 其它`）：0x005BB `pushstring '　　 鏡　　 '`、0x005CA `pushfalse` → 0x005CB `call 0x3A0A0` → 0x005D4 `call 0x7618D`；`0x6BCCD(4)` 在尾部（表项 getter）；`ret`。",
    "confidence": "A",
-   "next": "`arg2` 的每个取值具体对应哪一组名字串，需要读分派条件（`pushstack 253 / pushint8 k / eq / jmpcond` 链）—— 本脚本只列组与串，不猜映射",
+   "next": null,
    "groups": 4,
+   "speaker_id": 4,
+   "id_map": [
+    {
+     "group": 1,
+     "arg2": -1,
+     "strings": [
+      "　 ？？？ 　",
+      "　 ？鏡　　 "
+     ]
+    },
+    {
+     "group": 2,
+     "arg2": 9,
+     "strings": [
+      "　　 鏡　　 ",
+      "　 鏡幼少　 "
+     ]
+    },
+    {
+     "group": 3,
+     "arg2": 10,
+     "strings": [
+      "　 【鏡】 　",
+      false
+     ]
+    },
+    {
+     "group": 4,
+     "arg2": null,
+     "strings": [
+      "　　 鏡　　 ",
+      false
+     ]
+    }
+   ],
    "names": [
     "　 ？？？ 　",
     "　 ？鏡　　 ",
@@ -122,11 +341,54 @@
    ]
   },
   "0x0061E": {
-   "purpose": "**名前（角色名）显示包装（族同 `0x00004`）**：`g222 = 1` → `0x1476(g222)`（说话者文本配色）→ 按 `arg2`（名字 id）在 **5 组名字串**里选：1) '　 ？？？ 　' / '　？つかさ　'；2) '　 女の子　 ' / '　 つかさ　 '；3) 'つかさ／悠馬' / '　 つかさ　 '；4) '　 つかさ　 ' / ' つかさ幼少 '；5) '　 つかさ　 ' / false —— 每组都 `0x3A0A0(串…, 第二串)`（名前/台词窗口文本设置）→ `0x7618D|0x7619B(g222, true)`（刷新）；尾部写 g28/g280/g281/g282 与 `g282 = 0x6BCCD(1)`（表项 getter）。",
-   "evidence": "0x0061E `initstack[3, 0]`；第1组：0x00662 `pushstring '　 ？？？ 　'`、0x00671 `pushstring '　？つかさ　'` → 0x00680 `call 0x3A0A0` → 0x00689 `call 0x7618D`；第2组：0x0069D `pushstring '　 女の子　 '`、0x006AC `pushstring '　 つかさ　 '` → 0x006BB `call 0x3A0A0` → 0x006C4 `call 0x7618D`；第3组：0x006D8 `pushstring 'つかさ／悠馬'`、0x006E7 `pushstring '　 つかさ　 '` → 0x006F6 `call 0x3A0A0` → 0x006FF `call 0x7618D`；第4组：0x00713 `pushstring '　 つかさ　 '`、0x00722 `pushstring ' つかさ幼少 '` → 0x00731 `call 0x3A0A0` → 0x0073A `call 0x7618D`；第5组：0x00744 `pushstring '　 つかさ　 '`、0x00753 `pushfalse` → 0x00754 `call 0x3A0A0` → 0x0075D `call 0x7618D`；`0x6BCCD(1)` 的调用在尾部（表项 getter）；`ret`。",
+   "purpose": "**名前（角色名）显示包装（角色 id = `g222` = 5）**：`0x1476(5)`（说话者配色）→ 按 `arg2`（名字变体 id）的映射：`arg2 == -1` → '　 ？？？ 　' / '　？つかさ　'；`arg2 == 1` → '　 女の子　 ' / '　 つかさ　 '；`arg2 == 2` → 'つかさ／悠馬' / '　 つかさ　 '；`arg2 == 9` → '　 つかさ　 ' / ' つかさ幼少 '；其它/else → '　 つかさ　 ' / false —— 每组 `0x3A0A0(名字串, 备用串)` → `0x7618D|0x7619B(g222, true)`（刷新）；尾部 `g282 = 0x6BCCD(5)`（表项 getter）。",
+   "evidence": "0x0061E `initstack[3, 0]`；`g222 = 5`；第1组（`arg2 == -1`）：0x00662 `pushstring '　 ？？？ 　'`、0x00671 `pushstring '　？つかさ　'` → 0x00680 `call 0x3A0A0` → 0x00689 `call 0x7618D`；第2组（`arg2 == 1`）：0x0069D `pushstring '　 女の子　 '`、0x006AC `pushstring '　 つかさ　 '` → 0x006BB `call 0x3A0A0` → 0x006C4 `call 0x7618D`；第3组（`arg2 == 2`）：0x006D8 `pushstring 'つかさ／悠馬'`、0x006E7 `pushstring '　 つかさ　 '` → 0x006F6 `call 0x3A0A0` → 0x006FF `call 0x7618D`；第4组（`arg2 == 9`）：0x00713 `pushstring '　 つかさ　 '`、0x00722 `pushstring ' つかさ幼少 '` → 0x00731 `call 0x3A0A0` → 0x0073A `call 0x7618D`；第5组（`arg2 == 其它`）：0x00744 `pushstring '　 つかさ　 '`、0x00753 `pushfalse` → 0x00754 `call 0x3A0A0` → 0x0075D `call 0x7618D`；`0x6BCCD(5)` 在尾部（表项 getter）；`ret`。",
    "confidence": "A",
-   "next": "`arg2` 的每个取值具体对应哪一组名字串，需要读分派条件（`pushstack 253 / pushint8 k / eq / jmpcond` 链）—— 本脚本只列组与串，不猜映射",
+   "next": null,
    "groups": 5,
+   "speaker_id": 5,
+   "id_map": [
+    {
+     "group": 1,
+     "arg2": -1,
+     "strings": [
+      "　 ？？？ 　",
+      "　？つかさ　"
+     ]
+    },
+    {
+     "group": 2,
+     "arg2": 1,
+     "strings": [
+      "　 女の子　 ",
+      "　 つかさ　 "
+     ]
+    },
+    {
+     "group": 3,
+     "arg2": 2,
+     "strings": [
+      "つかさ／悠馬",
+      "　 つかさ　 "
+     ]
+    },
+    {
+     "group": 4,
+     "arg2": 9,
+     "strings": [
+      "　 つかさ　 ",
+      " つかさ幼少 "
+     ]
+    },
+    {
+     "group": 5,
+     "arg2": null,
+     "strings": [
+      "　 つかさ　 ",
+      false
+     ]
+    }
+   ],
    "names": [
     "　 ？？？ 　",
     "　？つかさ　",
@@ -140,11 +402,38 @@
    ]
   },
   "0x007A7": {
-   "purpose": "**名前（角色名）显示包装（族同 `0x00004`）**：`g222 = 1` → `0x1476(g222)`（说话者文本配色）→ 按 `arg2`（名字 id）在 **3 组名字串**里选：1) '　 ？？？ 　' / '　　？蓮　　'；2) '　　 蓮　　 ' / '　蓮赤ん坊　'；3) '　　 蓮　　 ' / false —— 每组都 `0x3A0A0(串…, 第二串)`（名前/台词窗口文本设置）→ `0x7618D|0x7619B(g222, true)`（刷新）；尾部写 g28/g280/g281/g282 与 `g282 = 0x6BCCD(1)`（表项 getter）。",
-   "evidence": "0x007A7 `initstack[3, 0]`；第1组：0x007EB `pushstring '　 ？？？ 　'`、0x007FA `pushstring '　　？蓮　　'` → 0x00809 `call 0x3A0A0` → 0x00812 `call 0x7618D`；第2组：0x00826 `pushstring '　　 蓮　　 '`、0x00835 `pushstring '　蓮赤ん坊　'` → 0x00844 `call 0x3A0A0` → 0x0084D `call 0x7618D`；第3组：0x00857 `pushstring '　　 蓮　　 '`、0x00866 `pushfalse` → 0x00867 `call 0x3A0A0` → 0x00870 `call 0x7618D`；`0x6BCCD(1)` 的调用在尾部（表项 getter）；`ret`。",
+   "purpose": "**名前（角色名）显示包装（角色 id = `g222` = 7）**：`0x1476(7)`（说话者配色）→ 按 `arg2`（名字变体 id）的映射：`arg2 == -1` → '　 ？？？ 　' / '　　？蓮　　'；`arg2 == 9` → '　　 蓮　　 ' / '　蓮赤ん坊　'；其它/else → '　　 蓮　　 ' / false —— 每组 `0x3A0A0(名字串, 备用串)` → `0x7618D|0x7619B(g222, true)`（刷新）；尾部 `g282 = 0x6BCCD(7)`（表项 getter）。",
+   "evidence": "0x007A7 `initstack[3, 0]`；`g222 = 7`；第1组（`arg2 == -1`）：0x007EB `pushstring '　 ？？？ 　'`、0x007FA `pushstring '　　？蓮　　'` → 0x00809 `call 0x3A0A0` → 0x00812 `call 0x7618D`；第2组（`arg2 == 9`）：0x00826 `pushstring '　　 蓮　　 '`、0x00835 `pushstring '　蓮赤ん坊　'` → 0x00844 `call 0x3A0A0` → 0x0084D `call 0x7618D`；第3组（`arg2 == 其它`）：0x00857 `pushstring '　　 蓮　　 '`、0x00866 `pushfalse` → 0x00867 `call 0x3A0A0` → 0x00870 `call 0x7618D`；`0x6BCCD(7)` 在尾部（表项 getter）；`ret`。",
    "confidence": "A",
-   "next": "`arg2` 的每个取值具体对应哪一组名字串，需要读分派条件（`pushstack 253 / pushint8 k / eq / jmpcond` 链）—— 本脚本只列组与串，不猜映射",
+   "next": null,
    "groups": 3,
+   "speaker_id": 7,
+   "id_map": [
+    {
+     "group": 1,
+     "arg2": -1,
+     "strings": [
+      "　 ？？？ 　",
+      "　　？蓮　　"
+     ]
+    },
+    {
+     "group": 2,
+     "arg2": 9,
+     "strings": [
+      "　　 蓮　　 ",
+      "　蓮赤ん坊　"
+     ]
+    },
+    {
+     "group": 3,
+     "arg2": null,
+     "strings": [
+      "　　 蓮　　 ",
+      false
+     ]
+    }
+   ],
    "names": [
     "　 ？？？ 　",
     "　　？蓮　　",
@@ -154,11 +443,38 @@
    ]
   },
   "0x008BA": {
-   "purpose": "**名前（角色名）显示包装（族同 `0x00004`）**：`g222 = 1` → `0x1476(g222)`（说话者文本配色）→ 按 `arg2`（名字 id）在 **3 组名字串**里选：1) '　 ？？？ 　' / '　　？白　　'；2) '　　 白 　　' / '　 白幼少 　'；3) '　　 白 　　' / false —— 每组都 `0x3A0A0(串…, 第二串)`（名前/台词窗口文本设置）→ `0x7618D|0x7619B(g222, true)`（刷新）；尾部写 g28/g280/g281/g282 与 `g282 = 0x6BCCD(1)`（表项 getter）。",
-   "evidence": "0x008BA `initstack[3, 0]`；第1组：0x008FE `pushstring '　 ？？？ 　'`、0x0090D `pushstring '　　？白　　'` → 0x0091C `call 0x3A0A0` → 0x00925 `call 0x7618D`；第2组：0x00939 `pushstring '　　 白 　　'`、0x00948 `pushstring '　 白幼少 　'` → 0x00957 `call 0x3A0A0` → 0x00960 `call 0x7618D`；第3组：0x0096A `pushstring '　　 白 　　'`、0x00979 `pushfalse` → 0x0097A `call 0x3A0A0` → 0x00983 `call 0x7618D`；`0x6BCCD(1)` 的调用在尾部（表项 getter）；`ret`。",
+   "purpose": "**名前（角色名）显示包装（角色 id = `g222` = 8）**：`0x1476(8)`（说话者配色）→ 按 `arg2`（名字变体 id）的映射：`arg2 == -1` → '　 ？？？ 　' / '　　？白　　'；`arg2 == 9` → '　　 白 　　' / '　 白幼少 　'；其它/else → '　　 白 　　' / false —— 每组 `0x3A0A0(名字串, 备用串)` → `0x7618D|0x7619B(g222, true)`（刷新）；尾部 `g282 = 0x6BCCD(8)`（表项 getter）。",
+   "evidence": "0x008BA `initstack[3, 0]`；`g222 = 8`；第1组（`arg2 == -1`）：0x008FE `pushstring '　 ？？？ 　'`、0x0090D `pushstring '　　？白　　'` → 0x0091C `call 0x3A0A0` → 0x00925 `call 0x7618D`；第2组（`arg2 == 9`）：0x00939 `pushstring '　　 白 　　'`、0x00948 `pushstring '　 白幼少 　'` → 0x00957 `call 0x3A0A0` → 0x00960 `call 0x7618D`；第3组（`arg2 == 其它`）：0x0096A `pushstring '　　 白 　　'`、0x00979 `pushfalse` → 0x0097A `call 0x3A0A0` → 0x00983 `call 0x7618D`；`0x6BCCD(8)` 在尾部（表项 getter）；`ret`。",
    "confidence": "A",
-   "next": "`arg2` 的每个取值具体对应哪一组名字串，需要读分派条件（`pushstack 253 / pushint8 k / eq / jmpcond` 链）—— 本脚本只列组与串，不猜映射",
+   "next": null,
    "groups": 3,
+   "speaker_id": 8,
+   "id_map": [
+    {
+     "group": 1,
+     "arg2": -1,
+     "strings": [
+      "　 ？？？ 　",
+      "　　？白　　"
+     ]
+    },
+    {
+     "group": 2,
+     "arg2": 9,
+     "strings": [
+      "　　 白 　　",
+      "　 白幼少 　"
+     ]
+    },
+    {
+     "group": 3,
+     "arg2": null,
+     "strings": [
+      "　　 白 　　",
+      false
+     ]
+    }
+   ],
    "names": [
     "　 ？？？ 　",
     "　　？白　　",
@@ -168,11 +484,70 @@
    ]
   },
   "0x009CD": {
-   "purpose": "**名前（角色名）显示包装（族同 `0x00004`）**：`g222 = 1` → `0x1476(g222)`（说话者文本配色）→ 按 `arg2`（名字 id）在 **7 组名字串**里选：1) '　 ？？？ 　' / '　　？鈴　　'；2) '　 不審者 　' / '　　？鈴　　'；3) '　不審者？　' / '　　 鈴　　 '；4) '　新聞屋？　' / '　　 鈴　　 '；5) '　　魔女　　' / '　　？鈴　　'；6) '　　 鈴　　 ' / '　 鈴幼少 　'；7) '　　 鈴　　 ' / false —— 每组都 `0x3A0A0(串…, 第二串)`（名前/台词窗口文本设置）→ `0x7618D|0x7619B(g222, true)`（刷新）；尾部写 g28/g280/g281/g282 与 `g282 = 0x6BCCD(1)`（表项 getter）。",
-   "evidence": "0x009CD `initstack[3, 0]`；第1组：0x00A11 `pushstring '　 ？？？ 　'`、0x00A20 `pushstring '　　？鈴　　'` → 0x00A2F `call 0x3A0A0` → 0x00A38 `call 0x7618D`；第2组：0x00A4C `pushstring '　 不審者 　'`、0x00A5B `pushstring '　　？鈴　　'` → 0x00A6A `call 0x3A0A0` → 0x00A73 `call 0x7618D`；第3组：0x00A87 `pushstring '　不審者？　'`、0x00A96 `pushstring '　　 鈴　　 '` → 0x00AA5 `call 0x3A0A0` → 0x00AAE `call 0x7618D`；第4组：0x00AC2 `pushstring '　新聞屋？　'`、0x00AD1 `pushstring '　　 鈴　　 '` → 0x00AE0 `call 0x3A0A0` → 0x00AE9 `call 0x7618D`；第5组：0x00AFD `pushstring '　　魔女　　'`、0x00B0C `pushstring '　　？鈴　　'` → 0x00B1B `call 0x3A0A0` → 0x00B24 `call 0x7618D`；第6组：0x00B38 `pushstring '　　 鈴　　 '`、0x00B47 `pushstring '　 鈴幼少 　'` → 0x00B56 `call 0x3A0A0` → 0x00B5F `call 0x7618D`；第7组：0x00B69 `pushstring '　　 鈴　　 '`、0x00B78 `pushfalse` → 0x00B79 `call 0x3A0A0` → 0x00B82 `call 0x7618D`；`0x6BCCD(1)` 的调用在尾部（表项 getter）；`ret`。",
+   "purpose": "**名前（角色名）显示包装（角色 id = `g222` = 9）**：`0x1476(9)`（说话者配色）→ 按 `arg2`（名字变体 id）的映射：`arg2 == -1` → '　 ？？？ 　' / '　　？鈴　　'；`arg2 == 1` → '　 不審者 　' / '　　？鈴　　'；`arg2 == 2` → '　不審者？　' / '　　 鈴　　 '；`arg2 == 3` → '　新聞屋？　' / '　　 鈴　　 '；`arg2 == 4` → '　　魔女　　' / '　　？鈴　　'；`arg2 == 9` → '　　 鈴　　 ' / '　 鈴幼少 　'；其它/else → '　　 鈴　　 ' / false —— 每组 `0x3A0A0(名字串, 备用串)` → `0x7618D|0x7619B(g222, true)`（刷新）；尾部 `g282 = 0x6BCCD(9)`（表项 getter）。",
+   "evidence": "0x009CD `initstack[3, 0]`；`g222 = 9`；第1组（`arg2 == -1`）：0x00A11 `pushstring '　 ？？？ 　'`、0x00A20 `pushstring '　　？鈴　　'` → 0x00A2F `call 0x3A0A0` → 0x00A38 `call 0x7618D`；第2组（`arg2 == 1`）：0x00A4C `pushstring '　 不審者 　'`、0x00A5B `pushstring '　　？鈴　　'` → 0x00A6A `call 0x3A0A0` → 0x00A73 `call 0x7618D`；第3组（`arg2 == 2`）：0x00A87 `pushstring '　不審者？　'`、0x00A96 `pushstring '　　 鈴　　 '` → 0x00AA5 `call 0x3A0A0` → 0x00AAE `call 0x7618D`；第4组（`arg2 == 3`）：0x00AC2 `pushstring '　新聞屋？　'`、0x00AD1 `pushstring '　　 鈴　　 '` → 0x00AE0 `call 0x3A0A0` → 0x00AE9 `call 0x7618D`；第5组（`arg2 == 4`）：0x00AFD `pushstring '　　魔女　　'`、0x00B0C `pushstring '　　？鈴　　'` → 0x00B1B `call 0x3A0A0` → 0x00B24 `call 0x7618D`；第6组（`arg2 == 9`）：0x00B38 `pushstring '　　 鈴　　 '`、0x00B47 `pushstring '　 鈴幼少 　'` → 0x00B56 `call 0x3A0A0` → 0x00B5F `call 0x7618D`；第7组（`arg2 == 其它`）：0x00B69 `pushstring '　　 鈴　　 '`、0x00B78 `pushfalse` → 0x00B79 `call 0x3A0A0` → 0x00B82 `call 0x7618D`；`0x6BCCD(9)` 在尾部（表项 getter）；`ret`。",
    "confidence": "A",
-   "next": "`arg2` 的每个取值具体对应哪一组名字串，需要读分派条件（`pushstack 253 / pushint8 k / eq / jmpcond` 链）—— 本脚本只列组与串，不猜映射",
+   "next": null,
    "groups": 7,
+   "speaker_id": 9,
+   "id_map": [
+    {
+     "group": 1,
+     "arg2": -1,
+     "strings": [
+      "　 ？？？ 　",
+      "　　？鈴　　"
+     ]
+    },
+    {
+     "group": 2,
+     "arg2": 1,
+     "strings": [
+      "　 不審者 　",
+      "　　？鈴　　"
+     ]
+    },
+    {
+     "group": 3,
+     "arg2": 2,
+     "strings": [
+      "　不審者？　",
+      "　　 鈴　　 "
+     ]
+    },
+    {
+     "group": 4,
+     "arg2": 3,
+     "strings": [
+      "　新聞屋？　",
+      "　　 鈴　　 "
+     ]
+    },
+    {
+     "group": 5,
+     "arg2": 4,
+     "strings": [
+      "　　魔女　　",
+      "　　？鈴　　"
+     ]
+    },
+    {
+     "group": 6,
+     "arg2": 9,
+     "strings": [
+      "　　 鈴　　 ",
+      "　 鈴幼少 　"
+     ]
+    },
+    {
+     "group": 7,
+     "arg2": null,
+     "strings": [
+      "　　 鈴　　 ",
+      false
+     ]
+    }
+   ],
    "names": [
     "　 ？？？ 　",
     "　　？鈴　　",
@@ -190,11 +565,62 @@
    ]
   },
   "0x00BCC": {
-   "purpose": "**名前（角色名）显示包装（族同 `0x00004`）**：`g222 = 1` → `0x1476(g222)`（说话者文本配色）→ 按 `arg2`（名字 id）在 **6 组名字串**里选：1) '　 ？？？ 　' / '　？あゆむ　'；2) 'あゆむ／悠馬' / '　 あゆむ 　'；3) '　 ？？？ 　' / '　あゆむ猫　'；4) '　 あゆむ 　' / '　？あゆむ　'；5) ' 【あゆむ】 ' / false；6) '　 あゆむ 　' / false —— 每组都 `0x3A0A0(串…, 第二串)`（名前/台词窗口文本设置）→ `0x7618D|0x7619B(g222, true)`（刷新）；尾部写 g28/g280/g281/g282 与 `g282 = 0x6BCCD(1)`（表项 getter）。",
-   "evidence": "0x00BCC `initstack[3, 0]`；第1组：0x00C10 `pushstring '　 ？？？ 　'`、0x00C1F `pushstring '　？あゆむ　'` → 0x00C2E `call 0x3A0A0` → 0x00C37 `call 0x7618D`；第2组：0x00C4B `pushstring 'あゆむ／悠馬'`、0x00C5A `pushstring '　 あゆむ 　'` → 0x00C69 `call 0x3A0A0` → 0x00C72 `call 0x7618D`；第3组：0x00C86 `pushstring '　 ？？？ 　'`、0x00C95 `pushstring '　あゆむ猫　'` → 0x00CA4 `call 0x3A0A0` → 0x00CAD `call 0x7618D`；第4组：0x00CC1 `pushstring '　 あゆむ 　'`、0x00CD0 `pushstring '　？あゆむ　'` → 0x00CDF `call 0x3A0A0` → 0x00CE8 `call 0x7618D`；第5组：0x00CFC `pushstring ' 【あゆむ】 '`、0x00D0B `pushfalse` → 0x00D0C `call 0x3A0A0` → 0x00D15 `call 0x7618D`；第6组：0x00D1F `pushstring '　 あゆむ 　'`、0x00D2E `pushfalse` → 0x00D2F `call 0x3A0A0` → 0x00D38 `call 0x7618D`；`0x6BCCD(1)` 的调用在尾部（表项 getter）；`ret`。",
+   "purpose": "**名前（角色名）显示包装（角色 id = `g222` = 10）**：`0x1476(10)`（说话者配色）→ 按 `arg2`（名字变体 id）的映射：`arg2 == -1` → '　 ？？？ 　' / '　？あゆむ　'；`arg2 == 1` → 'あゆむ／悠馬' / '　 あゆむ 　'；`arg2 == 8` → '　 ？？？ 　' / '　あゆむ猫　'；`arg2 == 9` → '　 あゆむ 　' / '　？あゆむ　'；`arg2 == 10` → ' 【あゆむ】 ' / false；其它/else → '　 あゆむ 　' / false —— 每组 `0x3A0A0(名字串, 备用串)` → `0x7618D|0x7619B(g222, true)`（刷新）；尾部 `g282 = 0x6BCCD(10)`（表项 getter）。",
+   "evidence": "0x00BCC `initstack[3, 0]`；`g222 = 10`；第1组（`arg2 == -1`）：0x00C10 `pushstring '　 ？？？ 　'`、0x00C1F `pushstring '　？あゆむ　'` → 0x00C2E `call 0x3A0A0` → 0x00C37 `call 0x7618D`；第2组（`arg2 == 1`）：0x00C4B `pushstring 'あゆむ／悠馬'`、0x00C5A `pushstring '　 あゆむ 　'` → 0x00C69 `call 0x3A0A0` → 0x00C72 `call 0x7618D`；第3组（`arg2 == 8`）：0x00C86 `pushstring '　 ？？？ 　'`、0x00C95 `pushstring '　あゆむ猫　'` → 0x00CA4 `call 0x3A0A0` → 0x00CAD `call 0x7618D`；第4组（`arg2 == 9`）：0x00CC1 `pushstring '　 あゆむ 　'`、0x00CD0 `pushstring '　？あゆむ　'` → 0x00CDF `call 0x3A0A0` → 0x00CE8 `call 0x7618D`；第5组（`arg2 == 10`）：0x00CFC `pushstring ' 【あゆむ】 '`、0x00D0B `pushfalse` → 0x00D0C `call 0x3A0A0` → 0x00D15 `call 0x7618D`；第6组（`arg2 == 其它`）：0x00D1F `pushstring '　 あゆむ 　'`、0x00D2E `pushfalse` → 0x00D2F `call 0x3A0A0` → 0x00D38 `call 0x7618D`；`0x6BCCD(10)` 在尾部（表项 getter）；`ret`。",
    "confidence": "A",
-   "next": "`arg2` 的每个取值具体对应哪一组名字串，需要读分派条件（`pushstack 253 / pushint8 k / eq / jmpcond` 链）—— 本脚本只列组与串，不猜映射",
+   "next": null,
    "groups": 6,
+   "speaker_id": 10,
+   "id_map": [
+    {
+     "group": 1,
+     "arg2": -1,
+     "strings": [
+      "　 ？？？ 　",
+      "　？あゆむ　"
+     ]
+    },
+    {
+     "group": 2,
+     "arg2": 1,
+     "strings": [
+      "あゆむ／悠馬",
+      "　 あゆむ 　"
+     ]
+    },
+    {
+     "group": 3,
+     "arg2": 8,
+     "strings": [
+      "　 ？？？ 　",
+      "　あゆむ猫　"
+     ]
+    },
+    {
+     "group": 4,
+     "arg2": 9,
+     "strings": [
+      "　 あゆむ 　",
+      "　？あゆむ　"
+     ]
+    },
+    {
+     "group": 5,
+     "arg2": 10,
+     "strings": [
+      " 【あゆむ】 ",
+      false
+     ]
+    },
+    {
+     "group": 6,
+     "arg2": null,
+     "strings": [
+      "　 あゆむ 　",
+      false
+     ]
+    }
+   ],
    "names": [
     "　 ？？？ 　",
     "　？あゆむ　",
@@ -209,11 +635,30 @@
    ]
   },
   "0x00D82": {
-   "purpose": "**名前（角色名）显示包装（族同 `0x00004`）**：`g222 = 1` → `0x1476(g222)`（说话者文本配色）→ 按 `arg2`（名字 id）在 **2 组名字串**里选：1) '　 ？？？ 　' / '　 ？時雨 　'；2) '　　時雨　　' / false —— 每组都 `0x3A0A0(串…, 第二串)`（名前/台词窗口文本设置）→ `0x7618D|0x7619B(g222, true)`（刷新）；尾部写 g28/g280/g281/g282 与 `g282 = 0x6BCCD(1)`（表项 getter）。",
-   "evidence": "0x00D82 `initstack[3, 0]`；第1组：0x00DC6 `pushstring '　 ？？？ 　'`、0x00DD5 `pushstring '　 ？時雨 　'` → 0x00DE4 `call 0x3A0A0` → 0x00DED `call 0x7618D`；第2组：0x00DF7 `pushstring '　　時雨　　'`、0x00E06 `pushfalse` → 0x00E07 `call 0x3A0A0` → 0x00E10 `call 0x7618D`；`0x6BCCD(1)` 的调用在尾部（表项 getter）；`ret`。",
+   "purpose": "**名前（角色名）显示包装（角色 id = `g222` = 11）**：`0x1476(11)`（说话者配色）→ 按 `arg2`（名字变体 id）的映射：`arg2 == -1` → '　 ？？？ 　' / '　 ？時雨 　'；其它/else → '　　時雨　　' / false —— 每组 `0x3A0A0(名字串, 备用串)` → `0x7618D|0x7619B(g222, true)`（刷新）；尾部 `g282 = 0x6BCCD(11)`（表项 getter）。",
+   "evidence": "0x00D82 `initstack[3, 0]`；`g222 = 11`；第1组（`arg2 == -1`）：0x00DC6 `pushstring '　 ？？？ 　'`、0x00DD5 `pushstring '　 ？時雨 　'` → 0x00DE4 `call 0x3A0A0` → 0x00DED `call 0x7618D`；第2组（`arg2 == 其它`）：0x00DF7 `pushstring '　　時雨　　'`、0x00E06 `pushfalse` → 0x00E07 `call 0x3A0A0` → 0x00E10 `call 0x7618D`；`0x6BCCD(11)` 在尾部（表项 getter）；`ret`。",
    "confidence": "A",
-   "next": "`arg2` 的每个取值具体对应哪一组名字串，需要读分派条件（`pushstack 253 / pushint8 k / eq / jmpcond` 链）—— 本脚本只列组与串，不猜映射",
+   "next": null,
    "groups": 2,
+   "speaker_id": 11,
+   "id_map": [
+    {
+     "group": 1,
+     "arg2": -1,
+     "strings": [
+      "　 ？？？ 　",
+      "　 ？時雨 　"
+     ]
+    },
+    {
+     "group": 2,
+     "arg2": null,
+     "strings": [
+      "　　時雨　　",
+      false
+     ]
+    }
+   ],
    "names": [
     "　 ？？？ 　",
     "　 ？時雨 　",
@@ -221,21 +666,51 @@
    ]
   },
   "0x00EA0": {
-   "purpose": "**名前（角色名）显示包装（族同 `0x00004`）**：`g222 = 1` → `0x1476(g222)`（说话者文本配色）→ 按 `arg2`（名字 id）在 **1 组名字串**里选：1) '　担任教師　' / false —— 每组都 `0x3A0A0(串…, 第二串)`（名前/台词窗口文本设置）→ `0x7618D|0x7619B(g222, true)`（刷新）；尾部写 g28/g280/g281/g282 与 `g282 = 0x6BCCD(1)`（表项 getter）。",
-   "evidence": "0x00EA0 `initstack[3, 0]`；第1组：0x00ED3 `pushstring '　担任教師　'`、0x00EE2 `pushfalse` → 0x00EE3 `call 0x3A0A0`；`0x6BCCD(1)` 的调用在尾部（表项 getter）；`ret`。",
+   "purpose": "**名前（角色名）显示包装（角色 id = `g222` = 31）**：`0x1476(31)`（说话者配色）→ 按 `arg2`（名字变体 id）的映射：其它/else → '　担任教師　' / false —— 每组 `0x3A0A0(名字串, 备用串)` → `0x7618D|0x7619B(g222, true)`（刷新）；尾部 `g282 = 0x6BCCD(31)`（表项 getter）。",
+   "evidence": "0x00EA0 `initstack[3, 0]`；`g222 = 31`；第1组（`arg2 == 其它`）：0x00ED3 `pushstring '　担任教師　'`、0x00EE2 `pushfalse` → 0x00EE3 `call 0x3A0A0`；`0x6BCCD(31)` 在尾部（表项 getter）；`ret`。",
    "confidence": "A",
-   "next": "`arg2` 的每个取值具体对应哪一组名字串，需要读分派条件（`pushstack 253 / pushint8 k / eq / jmpcond` 链）—— 本脚本只列组与串，不猜映射",
+   "next": null,
    "groups": 1,
+   "speaker_id": 31,
+   "id_map": [
+    {
+     "group": 1,
+     "arg2": null,
+     "strings": [
+      "　担任教師　",
+      false
+     ]
+    }
+   ],
    "names": [
     "　担任教師　"
    ]
   },
   "0x00F09": {
-   "purpose": "**名前（角色名）显示包装（族同 `0x00004`）**：`g222 = 1` → `0x1476(g222)`（说话者文本配色）→ 按 `arg2`（名字 id）在 **2 组名字串**里选：1) '　 ？？？ 　' / '　　 女１ 　'；2) '　 女の子 　' / false —— 每组都 `0x3A0A0(串…, 第二串)`（名前/台词窗口文本设置）→ `0x7618D|0x7619B(g222, true)`（刷新）；尾部写 g28/g280/g281/g282 与 `g282 = 0x6BCCD(1)`（表项 getter）。",
-   "evidence": "0x00F09 `initstack[3, 0]`；第1组：0x00F24 `pushstring '　 ？？？ 　'`、0x00F33 `pushstring '　　 女１ 　'` → 0x00F42 `call 0x3A0A0`；第2组：0x00F4C `pushstring '　 女の子 　'`、0x00F5B `pushfalse` → 0x00F5C `call 0x3A0A0`；`0x6BCCD(1)` 的调用在尾部（表项 getter）；`ret`。",
+   "purpose": "**名前（角色名）显示包装（角色 id = `g222` = 32）**：`0x1476(32)`（说话者配色）→ 按 `arg2`（名字变体 id）的映射：`arg2 == -1` → '　 ？？？ 　' / '　　 女１ 　'；其它/else → '　 女の子 　' / false —— 每组 `0x3A0A0(名字串, 备用串)` → `0x7618D|0x7619B(g222, true)`（刷新）；尾部 `g282 = 0x6BCCD(32)`（表项 getter）。",
+   "evidence": "0x00F09 `initstack[3, 0]`；`g222 = 32`；第1组（`arg2 == -1`）：0x00F24 `pushstring '　 ？？？ 　'`、0x00F33 `pushstring '　　 女１ 　'` → 0x00F42 `call 0x3A0A0`；第2组（`arg2 == 其它`）：0x00F4C `pushstring '　 女の子 　'`、0x00F5B `pushfalse` → 0x00F5C `call 0x3A0A0`；`0x6BCCD(32)` 在尾部（表项 getter）；`ret`。",
    "confidence": "A",
-   "next": "`arg2` 的每个取值具体对应哪一组名字串，需要读分派条件（`pushstack 253 / pushint8 k / eq / jmpcond` 链）—— 本脚本只列组与串，不猜映射",
+   "next": null,
    "groups": 2,
+   "speaker_id": 32,
+   "id_map": [
+    {
+     "group": 1,
+     "arg2": -1,
+     "strings": [
+      "　 ？？？ 　",
+      "　　 女１ 　"
+     ]
+    },
+    {
+     "group": 2,
+     "arg2": null,
+     "strings": [
+      "　 女の子 　",
+      false
+     ]
+    }
+   ],
    "names": [
     "　 ？？？ 　",
     "　　 女１ 　",
@@ -243,11 +718,30 @@
    ]
   },
   "0x00F82": {
-   "purpose": "**名前（角色名）显示包装（族同 `0x00004`）**：`g222 = 1` → `0x1476(g222)`（说话者文本配色）→ 按 `arg2`（名字 id）在 **2 组名字串**里选：1) '　 ？？？ 　' / '　　祖母　　'；2) '　　祖母　　' / false —— 每组都 `0x3A0A0(串…, 第二串)`（名前/台词窗口文本设置）→ `0x7618D|0x7619B(g222, true)`（刷新）；尾部写 g28/g280/g281/g282 与 `g282 = 0x6BCCD(1)`（表项 getter）。",
-   "evidence": "0x00F82 `initstack[3, 0]`；第1组：0x00F9D `pushstring '　 ？？？ 　'`、0x00FAC `pushstring '　　祖母　　'` → 0x00FBB `call 0x3A0A0`；第2组：0x00FC5 `pushstring '　　祖母　　'`、0x00FD4 `pushfalse` → 0x00FD5 `call 0x3A0A0`；`0x6BCCD(1)` 的调用在尾部（表项 getter）；`ret`。",
+   "purpose": "**名前（角色名）显示包装（角色 id = `g222` = 33）**：`0x1476(33)`（说话者配色）→ 按 `arg2`（名字变体 id）的映射：`arg2 == -1` → '　 ？？？ 　' / '　　祖母　　'；其它/else → '　　祖母　　' / false —— 每组 `0x3A0A0(名字串, 备用串)` → `0x7618D|0x7619B(g222, true)`（刷新）；尾部 `g282 = 0x6BCCD(33)`（表项 getter）。",
+   "evidence": "0x00F82 `initstack[3, 0]`；`g222 = 33`；第1组（`arg2 == -1`）：0x00F9D `pushstring '　 ？？？ 　'`、0x00FAC `pushstring '　　祖母　　'` → 0x00FBB `call 0x3A0A0`；第2组（`arg2 == 其它`）：0x00FC5 `pushstring '　　祖母　　'`、0x00FD4 `pushfalse` → 0x00FD5 `call 0x3A0A0`；`0x6BCCD(33)` 在尾部（表项 getter）；`ret`。",
    "confidence": "A",
-   "next": "`arg2` 的每个取值具体对应哪一组名字串，需要读分派条件（`pushstack 253 / pushint8 k / eq / jmpcond` 链）—— 本脚本只列组与串，不猜映射",
+   "next": null,
    "groups": 2,
+   "speaker_id": 33,
+   "id_map": [
+    {
+     "group": 1,
+     "arg2": -1,
+     "strings": [
+      "　 ？？？ 　",
+      "　　祖母　　"
+     ]
+    },
+    {
+     "group": 2,
+     "arg2": null,
+     "strings": [
+      "　　祖母　　",
+      false
+     ]
+    }
+   ],
    "names": [
     "　 ？？？ 　",
     "　　祖母　　",
@@ -255,11 +749,46 @@
    ]
   },
   "0x00FFB": {
-   "purpose": "**名前（角色名）显示包装（族同 `0x00004`）**：`g222 = 1` → `0x1476(g222)`（说话者文本配色）→ 按 `arg2`（名字 id）在 **4 组名字串**里选：1) '　 ？？？ 　' / '　？とおる　'；2) '　 ？？？ 　' / ' とおる幼少 '；3) '　 とおる 　' / ' とおる幼少 '；4) '　 とおる 　' / false —— 每组都 `0x3A0A0(串…, 第二串)`（名前/台词窗口文本设置）→ `0x7618D|0x7619B(g222, true)`（刷新）；尾部写 g28/g280/g281/g282 与 `g282 = 0x6BCCD(1)`（表项 getter）。",
-   "evidence": "0x00FFB `initstack[3, 0]`；第1组：0x0103F `pushstring '　 ？？？ 　'`、0x0104E `pushstring '　？とおる　'` → 0x0105D `call 0x3A0A0` → 0x01066 `call 0x7618D`；第2组：0x0107A `pushstring '　 ？？？ 　'`、0x01089 `pushstring ' とおる幼少 '` → 0x01098 `call 0x3A0A0` → 0x010A1 `call 0x7618D`；第3组：0x010B5 `pushstring '　 とおる 　'`、0x010C4 `pushstring ' とおる幼少 '` → 0x010D3 `call 0x3A0A0` → 0x010DC `call 0x7618D`；第4组：0x010E6 `pushstring '　 とおる 　'`、0x010F5 `pushfalse` → 0x010F6 `call 0x3A0A0` → 0x010FF `call 0x7618D`；`0x6BCCD(1)` 的调用在尾部（表项 getter）；`ret`。",
+   "purpose": "**名前（角色名）显示包装（角色 id = `g222` = 12）**：`0x1476(12)`（说话者配色）→ 按 `arg2`（名字变体 id）的映射：`arg2 == -1` → '　 ？？？ 　' / '　？とおる　'；`arg2 == 8` → '　 ？？？ 　' / ' とおる幼少 '；`arg2 == 9` → '　 とおる 　' / ' とおる幼少 '；其它/else → '　 とおる 　' / false —— 每组 `0x3A0A0(名字串, 备用串)` → `0x7618D|0x7619B(g222, true)`（刷新）；尾部 `g282 = 0x6BCCD(12)`（表项 getter）。",
+   "evidence": "0x00FFB `initstack[3, 0]`；`g222 = 12`；第1组（`arg2 == -1`）：0x0103F `pushstring '　 ？？？ 　'`、0x0104E `pushstring '　？とおる　'` → 0x0105D `call 0x3A0A0` → 0x01066 `call 0x7618D`；第2组（`arg2 == 8`）：0x0107A `pushstring '　 ？？？ 　'`、0x01089 `pushstring ' とおる幼少 '` → 0x01098 `call 0x3A0A0` → 0x010A1 `call 0x7618D`；第3组（`arg2 == 9`）：0x010B5 `pushstring '　 とおる 　'`、0x010C4 `pushstring ' とおる幼少 '` → 0x010D3 `call 0x3A0A0` → 0x010DC `call 0x7618D`；第4组（`arg2 == 其它`）：0x010E6 `pushstring '　 とおる 　'`、0x010F5 `pushfalse` → 0x010F6 `call 0x3A0A0` → 0x010FF `call 0x7618D`；`0x6BCCD(12)` 在尾部（表项 getter）；`ret`。",
    "confidence": "A",
-   "next": "`arg2` 的每个取值具体对应哪一组名字串，需要读分派条件（`pushstack 253 / pushint8 k / eq / jmpcond` 链）—— 本脚本只列组与串，不猜映射",
+   "next": null,
    "groups": 4,
+   "speaker_id": 12,
+   "id_map": [
+    {
+     "group": 1,
+     "arg2": -1,
+     "strings": [
+      "　 ？？？ 　",
+      "　？とおる　"
+     ]
+    },
+    {
+     "group": 2,
+     "arg2": 8,
+     "strings": [
+      "　 ？？？ 　",
+      " とおる幼少 "
+     ]
+    },
+    {
+     "group": 3,
+     "arg2": 9,
+     "strings": [
+      "　 とおる 　",
+      " とおる幼少 "
+     ]
+    },
+    {
+     "group": 4,
+     "arg2": null,
+     "strings": [
+      "　 とおる 　",
+      false
+     ]
+    }
+   ],
    "names": [
     "　 ？？？ 　",
     "　？とおる　",
@@ -271,11 +800,30 @@
    ]
   },
   "0x01149": {
-   "purpose": "**名前（角色名）显示包装（族同 `0x00004`）**：`g222 = 1` → `0x1476(g222)`（说话者文本配色）→ 按 `arg2`（名字 id）在 **2 组名字串**里选：1) '　 ？？？ 　' / '　お母さん　'；2) '　お母さん　' / false —— 每组都 `0x3A0A0(串…, 第二串)`（名前/台词窗口文本设置）→ `0x7618D|0x7619B(g222, true)`（刷新）；尾部写 g28/g280/g281/g282 与 `g282 = 0x6BCCD(1)`（表项 getter）。",
-   "evidence": "0x01149 `initstack[3, 0]`；第1组：0x01164 `pushstring '　 ？？？ 　'`、0x01173 `pushstring '　お母さん　'` → 0x01182 `call 0x3A0A0`；第2组：0x0118C `pushstring '　お母さん　'`、0x0119B `pushfalse` → 0x0119C `call 0x3A0A0`；`0x6BCCD(1)` 的调用在尾部（表项 getter）；`ret`。",
+   "purpose": "**名前（角色名）显示包装（角色 id = `g222` = 38）**：`0x1476(38)`（说话者配色）→ 按 `arg2`（名字变体 id）的映射：`arg2 == -1` → '　 ？？？ 　' / '　お母さん　'；其它/else → '　お母さん　' / false —— 每组 `0x3A0A0(名字串, 备用串)` → `0x7618D|0x7619B(g222, true)`（刷新）；尾部 `g282 = 0x6BCCD(38)`（表项 getter）。",
+   "evidence": "0x01149 `initstack[3, 0]`；`g222 = 38`；第1组（`arg2 == -1`）：0x01164 `pushstring '　 ？？？ 　'`、0x01173 `pushstring '　お母さん　'` → 0x01182 `call 0x3A0A0`；第2组（`arg2 == 其它`）：0x0118C `pushstring '　お母さん　'`、0x0119B `pushfalse` → 0x0119C `call 0x3A0A0`；`0x6BCCD(38)` 在尾部（表项 getter）；`ret`。",
    "confidence": "A",
-   "next": "`arg2` 的每个取值具体对应哪一组名字串，需要读分派条件（`pushstack 253 / pushint8 k / eq / jmpcond` 链）—— 本脚本只列组与串，不猜映射",
+   "next": null,
    "groups": 2,
+   "speaker_id": 38,
+   "id_map": [
+    {
+     "group": 1,
+     "arg2": -1,
+     "strings": [
+      "　 ？？？ 　",
+      "　お母さん　"
+     ]
+    },
+    {
+     "group": 2,
+     "arg2": null,
+     "strings": [
+      "　お母さん　",
+      false
+     ]
+    }
+   ],
    "names": [
     "　 ？？？ 　",
     "　お母さん　",
@@ -283,11 +831,30 @@
    ]
   },
   "0x011C2": {
-   "purpose": "**名前（角色名）显示包装（族同 `0x00004`）**：`g222 = 1` → `0x1476(g222)`（说话者文本配色）→ 按 `arg2`（名字 id）在 **2 组名字串**里选：1) '　 ？？？ 　' / '　　？藍　　'；2) '　　 藍 　　' / false —— 每组都 `0x3A0A0(串…, 第二串)`（名前/台词窗口文本设置）→ `0x7618D|0x7619B(g222, true)`（刷新）；尾部写 g28/g280/g281/g282 与 `g282 = 0x6BCCD(1)`（表项 getter）。",
-   "evidence": "0x011C2 `initstack[3, 0]`；第1组：0x011DD `pushstring '　 ？？？ 　'`、0x011EC `pushstring '　　？藍　　'` → 0x011FB `call 0x3A0A0`；第2组：0x01205 `pushstring '　　 藍 　　'`、0x01214 `pushfalse` → 0x01215 `call 0x3A0A0`；`0x6BCCD(1)` 的调用在尾部（表项 getter）；`ret`。",
+   "purpose": "**名前（角色名）显示包装（角色 id = `g222` = 39）**：`0x1476(39)`（说话者配色）→ 按 `arg2`（名字变体 id）的映射：`arg2 == -1` → '　 ？？？ 　' / '　　？藍　　'；其它/else → '　　 藍 　　' / false —— 每组 `0x3A0A0(名字串, 备用串)` → `0x7618D|0x7619B(g222, true)`（刷新）；尾部 `g282 = 0x6BCCD(39)`（表项 getter）。",
+   "evidence": "0x011C2 `initstack[3, 0]`；`g222 = 39`；第1组（`arg2 == -1`）：0x011DD `pushstring '　 ？？？ 　'`、0x011EC `pushstring '　　？藍　　'` → 0x011FB `call 0x3A0A0`；第2组（`arg2 == 其它`）：0x01205 `pushstring '　　 藍 　　'`、0x01214 `pushfalse` → 0x01215 `call 0x3A0A0`；`0x6BCCD(39)` 在尾部（表项 getter）；`ret`。",
    "confidence": "A",
-   "next": "`arg2` 的每个取值具体对应哪一组名字串，需要读分派条件（`pushstack 253 / pushint8 k / eq / jmpcond` 链）—— 本脚本只列组与串，不猜映射",
+   "next": null,
    "groups": 2,
+   "speaker_id": 39,
+   "id_map": [
+    {
+     "group": 1,
+     "arg2": -1,
+     "strings": [
+      "　 ？？？ 　",
+      "　　？藍　　"
+     ]
+    },
+    {
+     "group": 2,
+     "arg2": null,
+     "strings": [
+      "　　 藍 　　",
+      false
+     ]
+    }
+   ],
    "names": [
     "　 ？？？ 　",
     "　　？藍　　",
@@ -295,11 +862,38 @@
    ]
   },
   "0x0123B": {
-   "purpose": "**名前（角色名）显示包装（族同 `0x00004`）**：`g222 = 1` → `0x1476(g222)`（说话者文本配色）→ 按 `arg2`（名字 id）在 **3 组名字串**里选：1) '　 ？？？ 　' / ' ？かみさま '；2) '　かみさま　' / false；3) '　　祟り　　' / false —— 每组都 `0x3A0A0(串…, 第二串)`（名前/台词窗口文本设置）→ `0x7618D|0x7619B(g222, true)`（刷新）；尾部写 g28/g280/g281/g282 与 `g282 = 0x6BCCD(1)`（表项 getter）。",
-   "evidence": "0x0123B `initstack[3, 0]`；第1组：0x01279 `pushstring '　 ？？？ 　'`、0x01288 `pushstring ' ？かみさま '` → 0x01297 `call 0x3A0A0`；第2组：0x012AB `pushstring '　かみさま　'`、0x012BA `pushfalse` → 0x012BB `call 0x3A0A0`；第3组：0x012C5 `pushstring '　　祟り　　'`、0x012D4 `pushfalse` → 0x012D5 `call 0x3A0A0`；`0x6BCCD(1)` 的调用在尾部（表项 getter）；`ret`。",
+   "purpose": "**名前（角色名）显示包装（角色 id = `g222` = 40）**：`0x1476(40)`（说话者配色）→ 按 `arg2`（名字变体 id）的映射：`arg2 == -1` → '　 ？？？ 　' / ' ？かみさま '；`arg2 == 2` → '　かみさま　' / false；其它/else → '　　祟り　　' / false —— 每组 `0x3A0A0(名字串, 备用串)` → `0x7618D|0x7619B(g222, true)`（刷新）；尾部 `g282 = 0x6BCCD(40)`（表项 getter）。",
+   "evidence": "0x0123B `initstack[3, 0]`；`g222 = 40`；第1组（`arg2 == -1`）：0x01279 `pushstring '　 ？？？ 　'`、0x01288 `pushstring ' ？かみさま '` → 0x01297 `call 0x3A0A0`；第2组（`arg2 == 2`）：0x012AB `pushstring '　かみさま　'`、0x012BA `pushfalse` → 0x012BB `call 0x3A0A0`；第3组（`arg2 == 其它`）：0x012C5 `pushstring '　　祟り　　'`、0x012D4 `pushfalse` → 0x012D5 `call 0x3A0A0`；`0x6BCCD(40)` 在尾部（表项 getter）；`ret`。",
    "confidence": "A",
-   "next": "`arg2` 的每个取值具体对应哪一组名字串，需要读分派条件（`pushstack 253 / pushint8 k / eq / jmpcond` 链）—— 本脚本只列组与串，不猜映射",
+   "next": null,
    "groups": 3,
+   "speaker_id": 40,
+   "id_map": [
+    {
+     "group": 1,
+     "arg2": -1,
+     "strings": [
+      "　 ？？？ 　",
+      " ？かみさま "
+     ]
+    },
+    {
+     "group": 2,
+     "arg2": 2,
+     "strings": [
+      "　かみさま　",
+      false
+     ]
+    },
+    {
+     "group": 3,
+     "arg2": null,
+     "strings": [
+      "　　祟り　　",
+      false
+     ]
+    }
+   ],
    "names": [
     "　 ？？？ 　",
     " ？かみさま ",
@@ -308,11 +902,30 @@
    ]
   },
   "0x012FB": {
-   "purpose": "**名前（角色名）显示包装（族同 `0x00004`）**：`g222 = 1` → `0x1476(g222)`（说话者文本配色）→ 按 `arg2`（名字 id）在 **2 组名字串**里选：1) '　 ？？？ 　' / '　 ？蓮也 　'；2) '　　蓮也　　' / false —— 每组都 `0x3A0A0(串…, 第二串)`（名前/台词窗口文本设置）→ `0x7618D|0x7619B(g222, true)`（刷新）；尾部写 g28/g280/g281/g282 与 `g282 = 0x6BCCD(1)`（表项 getter）。",
-   "evidence": "0x012FB `initstack[3, 0]`；第1组：0x01316 `pushstring '　 ？？？ 　'`、0x01325 `pushstring '　 ？蓮也 　'` → 0x01334 `call 0x3A0A0`；第2组：0x0133E `pushstring '　　蓮也　　'`、0x0134D `pushfalse` → 0x0134E `call 0x3A0A0`；`0x6BCCD(1)` 的调用在尾部（表项 getter）；`ret`。",
+   "purpose": "**名前（角色名）显示包装（角色 id = `g222` = 49）**：`0x1476(49)`（说话者配色）→ 按 `arg2`（名字变体 id）的映射：`arg2 == -1` → '　 ？？？ 　' / '　 ？蓮也 　'；其它/else → '　　蓮也　　' / false —— 每组 `0x3A0A0(名字串, 备用串)` → `0x7618D|0x7619B(g222, true)`（刷新）；尾部 `g282 = 0x6BCCD(49)`（表项 getter）。",
+   "evidence": "0x012FB `initstack[3, 0]`；`g222 = 49`；第1组（`arg2 == -1`）：0x01316 `pushstring '　 ？？？ 　'`、0x01325 `pushstring '　 ？蓮也 　'` → 0x01334 `call 0x3A0A0`；第2组（`arg2 == 其它`）：0x0133E `pushstring '　　蓮也　　'`、0x0134D `pushfalse` → 0x0134E `call 0x3A0A0`；`0x6BCCD(49)` 在尾部（表项 getter）；`ret`。",
    "confidence": "A",
-   "next": "`arg2` 的每个取值具体对应哪一组名字串，需要读分派条件（`pushstack 253 / pushint8 k / eq / jmpcond` 链）—— 本脚本只列组与串，不猜映射",
+   "next": null,
    "groups": 2,
+   "speaker_id": 49,
+   "id_map": [
+    {
+     "group": 1,
+     "arg2": -1,
+     "strings": [
+      "　 ？？？ 　",
+      "　 ？蓮也 　"
+     ]
+    },
+    {
+     "group": 2,
+     "arg2": null,
+     "strings": [
+      "　　蓮也　　",
+      false
+     ]
+    }
+   ],
    "names": [
     "　 ？？？ 　",
     "　 ？蓮也 　",
@@ -320,11 +933,46 @@
    ]
   },
   "0x01374": {
-   "purpose": "**名前（角色名）显示包装（族同 `0x00004`）**：`g222 = 1` → `0x1476(g222)`（说话者文本配色）→ 按 `arg2`（名字 id）在 **4 组名字串**里选：1) '　 ？？？ 　' / '　 ？悠馬 　'；2) '　　悠馬　　' / '　悠馬幼少　'；3) '　【悠馬】　' / false；4) '　　悠馬　　' / false —— 每组都 `0x3A0A0(串…, 第二串)`（名前/台词窗口文本设置）→ `0x7618D|0x7619B(g222, true)`（刷新）；尾部写 g28/g280/g280/g281/g282 与 `g282 = 0x6BCCD(1)`（表项 getter）。",
-   "evidence": "0x01374 `initstack[5, 0]`；第1组：0x01394 `pushstring '　 ？？？ 　'`、0x013A3 `pushstring '　 ？悠馬 　'` → 0x013B2 `call 0x3A0A0` → 0x013BA `call 0x7618D`；第2组：0x013CE `pushstring '　　悠馬　　'`、0x013DD `pushstring '　悠馬幼少　'` → 0x013EC `call 0x3A0A0` → 0x013F4 `call 0x7618D`；第3组：0x01408 `pushstring '　【悠馬】　'`、0x01417 `pushfalse` → 0x01418 `call 0x3A0A0` → 0x01420 `call 0x7618D`；第4组：0x0142A `pushstring '　　悠馬　　'`、0x01439 `pushfalse` → 0x0143A `call 0x3A0A0` → 0x01442 `call 0x7618D`；`0x6BCCD(1)` 的调用在尾部（表项 getter）；`ret`。",
+   "purpose": "**名前（角色名）显示包装（角色 id = `g222` = 99）**：`0x1476(99)`（说话者配色）→ 按 `arg2`（名字变体 id）的映射：`arg2 == -1` → '　 ？？？ 　' / '　 ？悠馬 　'；`arg2 == 9` → '　　悠馬　　' / '　悠馬幼少　'；`arg2 == 10` → '　【悠馬】　' / false；其它/else → '　　悠馬　　' / false —— 每组 `0x3A0A0(名字串, 备用串)` → `0x7618D|0x7619B(g222, true)`（刷新）；尾部 `g282 = 0x6BCCD(99)`（表项 getter）。",
+   "evidence": "0x01374 `initstack[5, 0]`；`g222 = 99`；第1组（`arg2 == -1`）：0x01394 `pushstring '　 ？？？ 　'`、0x013A3 `pushstring '　 ？悠馬 　'` → 0x013B2 `call 0x3A0A0` → 0x013BA `call 0x7618D`；第2组（`arg2 == 9`）：0x013CE `pushstring '　　悠馬　　'`、0x013DD `pushstring '　悠馬幼少　'` → 0x013EC `call 0x3A0A0` → 0x013F4 `call 0x7618D`；第3组（`arg2 == 10`）：0x01408 `pushstring '　【悠馬】　'`、0x01417 `pushfalse` → 0x01418 `call 0x3A0A0` → 0x01420 `call 0x7618D`；第4组（`arg2 == 其它`）：0x0142A `pushstring '　　悠馬　　'`、0x01439 `pushfalse` → 0x0143A `call 0x3A0A0` → 0x01442 `call 0x7618D`；`0x6BCCD(99)` 在尾部（表项 getter）；`ret`。",
    "confidence": "A",
-   "next": "`arg2` 的每个取值具体对应哪一组名字串，需要读分派条件（`pushstack 253 / pushint8 k / eq / jmpcond` 链）—— 本脚本只列组与串，不猜映射",
+   "next": null,
    "groups": 4,
+   "speaker_id": 99,
+   "id_map": [
+    {
+     "group": 1,
+     "arg2": -1,
+     "strings": [
+      "　 ？？？ 　",
+      "　 ？悠馬 　"
+     ]
+    },
+    {
+     "group": 2,
+     "arg2": 9,
+     "strings": [
+      "　　悠馬　　",
+      "　悠馬幼少　"
+     ]
+    },
+    {
+     "group": 3,
+     "arg2": 10,
+     "strings": [
+      "　【悠馬】　",
+      false
+     ]
+    },
+    {
+     "group": 4,
+     "arg2": null,
+     "strings": [
+      "　　悠馬　　",
+      false
+     ]
+    }
+   ],
    "names": [
     "　 ？？？ 　",
     "　 ？悠馬 　",

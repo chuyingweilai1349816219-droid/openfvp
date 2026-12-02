@@ -9,10 +9,13 @@
 本门禁锁死：
   1. `ref/script-purposes-namewrappers.json` 与重算一致（`extract-name-wrappers.py --check`）；
   2. **18 条 / 60 个互不相同的名字串**；
-  3. 抽 4 条核对组数与首组名字串：
+  3. **`arg2` 取值 → 名字串组** 的映射（第 250 轮补）：样本 `0x00D82`（speaker id 11）第一组
+     `arg2 == -1`、第二组为 else；`0x00117`（id 2）第一组 `-1`、第二组 `1`；`0x00318`（id 3）
+     第二组 `arg2 == 8`；18 条每条都有 `speaker_id` 与 `id_map`；
+  4. 抽 4 条核对组数与首组名字串：
      `0x00117` 7 组 `'　 ？？？ 　'`/`'　？加奈　　'`；`0x00318` 6 组；`0x004DE` 4 组；`0x0061E` 5 组；
-  4. 每条都写出 `0x3A0A0` 与 `0x6BCCD` 的证据；
-  5. 18 条在 `ref/script-functions.json` 里都是 confidence=A。
+  5. 每条都写出 `0x3A0A0` 与 `0x6BCCD` 的证据；
+  6. 18 条在 `ref/script-functions.json` 里都是 confidence=A。
 
 缺 iroseka.hcb 时打印 SKIP 并返回 0。
 """
@@ -76,6 +79,24 @@ def main():
     bad2 = [k for k, v in P.items()
             if '0x3A0A0' not in v['evidence'] or '0x6BCCD' not in v['evidence']]
     check(not bad2, '每条证据都含 0x3A0A0 与 0x6BCCD（异常 %r）' % (bad2[:3],))
+
+    # arg2 映射断言
+    map_bad = []
+    for k, want_id, want_keys in (('0x00D82', 11, (-1, None)),
+                                  ('0x00117', 2, (-1, 1)),
+                                  ('0x00318', 3, (-1, 8))):
+        v = P.get(k) or {}
+        if v.get('speaker_id') != want_id:
+            map_bad.append((k, 'speaker_id', v.get('speaker_id')))
+            continue
+        got = tuple(e.get('arg2') for e in (v.get('id_map') or [])[:2])
+        if got != want_keys:
+            map_bad.append((k, 'arg2', got))
+    check(not map_bad, '3 条样本的 speaker_id 与 arg2 映射全对（异常 %r）' % (map_bad,))
+    check(len(T.get('speakers') or []) == 18,
+          'speakers 表 18 条（实得 %d）' % len(T.get('speakers') or []))
+    check(all((v.get('id_map') or []) for v in P.values()),
+          '18 条都有 id_map')
 
     F = {r['fn']: r for r in
          json.load(io.open(FUNCS, encoding='utf-8'))['functions']}

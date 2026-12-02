@@ -4,6 +4,23 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-02（三百八十九续）：名前包装的 `arg2` → 名字串映射补齐（说话者 id 表）
+
+第 250 轮。
+
+- `scripts/extract-name-wrappers.py` 增加「守卫 → `arg2` 取值」解析：每组的入口守卫
+  （`pushstack 253 / pushint8 k [/ neg] / eq / jmpcond`，target 越过该组）读出 **`arg2 == k`**
+  （有 `neg` 则 `-k`），无守卫的组 = **else/其它**；同时把 `g222 = N` 读成**说话者 id**
+  （与尾部 `g282 = 0x6BCCD(N)` 呼应）。
+- 名字表因此从「组 + 名字串」升级为「**`arg2` 取值 → 显示名**」，例：`0x00D82`（id 11 時雨）
+  `arg2 == -1` → `'　 ？？？ 　'`/`'　 ？時雨 　'`，其它 → `'　　時雨　　'`。
+- **说话者 id 与 §4.20 角色表对得上**：2 加奈 / 3 澪 / 4 鏡 / 5 つかさ / 7 蓮 / 8 白 / 9 鈴 /
+  10 あゆむ / 11 時雨 / 12 とおる，另加 31 `担任教師`、32/33/38/39/40/49/99 等配角 id。
+- `ref/script-purposes-namewrappers.json` 增 `speaker_id` / `id_map` / `speakers` 三个字段；
+  门禁 `verify_name_wrappers.py` 加对应断言（3 样本的 id 与 arg2、18 条 id_map、speakers 表）。
+- A/G 计数不变：主索引 A 1,692 / G 557；零调用桶 A 1,189 / G 0；合计 **A 2,881 / G 557 = 83.8%**。
+- 过程台账：`work/REVERSE-NOTES.md` **§117**。
+
 ## [未发布] — 2026-12-02（三百八十八续）：名前显示包装族 18 条按模板抬 A（全局 A 83.8%）
 
 第 249 轮。
