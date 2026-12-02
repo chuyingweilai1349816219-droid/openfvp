@@ -2329,6 +2329,16 @@ static void walk_tree(Gfx *g, int pid, int depth, const GfxXf *parent)
          * 旧路径（text_fixed_layout）仍把全部窗口留到最后按版面表画。 */
         int origin[2];
 
+        /* 诊断 FVP_DBG_TEXTGATE=1：把每个文本图元过门禁时的四个量打出来，
+         * 回答"文本为什么一个字都没画"（draw / alpha / tw_hidden / text_visible）。 */
+        if (getenv("FVP_DBG_TEXTGATE") != NULL && p->type == 5) {
+            fprintf(stderr,
+                    "textgate id=%d tw=%d draw=%d alpha=%d hidden=%d visible=%d\n",
+                    (int)p->id, (int)p->tw, (int)p->draw, (int)p->alpha,
+                    p->tw >= 0 && p->tw < GFX_TEXT_MAX ? (int)g->tw_hidden[p->tw] : -1,
+                    p->tw >= 0 && p->tw < GFX_TEXT_MAX
+                        ? (int)text_visible(&g->tw[p->tw]) : -1);
+        }
         if (p->draw && p->alpha > 0 && p->tw >= 0 && p->tw < GFX_TEXT_MAX &&
             !g->tw_hidden[p->tw] && text_visible(&g->tw[p->tw])) {
             prim_abs_xy(g, pid, &origin[0], &origin[1]);

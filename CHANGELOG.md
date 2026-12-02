@@ -4,6 +4,22 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-03（五百三十九续）：卡在 `text_visible(层 0)==0`，图元本身没问题
+
+第 404 轮（实现阶段第 67 轮）：
+
+- **追 draw 写入：一次都没有**。`FVP_DBG_PRIM_SET=551` 桌面 25 s 仅 14 次写入（field 0/17/2/5/6），
+  **无 `field=1`(draw)**；静态扫描确认脚本里**没有** `PrimSetDraw(551/552/553, …)`。
+- **新增门禁诊断 `FVP_DBG_TEXTGATE=1`**，直接打印文本绘制门禁的四个量：
+  `textgate id=551 tw=0 draw=1 alpha=255 hidden=0 **visible=0**`
+  ⇒ `draw/alpha/hidden` 全正常，唯一挡路的是 **`text_visible(层 0) == 0`**：窗口里没有可见文本。
+- **修正第 403 轮结论**：当时写"文本图元 draw=0 / alpha=0，一个字都没画"是**错读**
+  `--dump-prims` 的 stale 视图；实际图元正常、**窗口内容为空**。
+  `TextOutSize` 的 `layer 0: a=5 b=4` 说明尺寸接口收到调用，但文本没真正进窗口（或进去后被清）。
+- `?` 下一步（≤1 函数）：读 `text_visible()` 判据 + `TextPrint/TextOut` 写入路径，确认
+  「TextOutSize(a=5,b=4) 之后窗口为何仍空」。
+- **回归**：`tests/compare.py` **PASS**；`verify_win32_shell` **9/9**。
+
 ## [未发布] — 2026-12-03（五百三十八续）：`--shot-on-text` 改判据后仍不触发 ⇒ 正文图元没在画
 
 第 403 轮（实现阶段第 66 轮）：

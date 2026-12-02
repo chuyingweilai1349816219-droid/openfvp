@@ -1102,3 +1102,13 @@ MISSING              0
 - ⇒ 45 s 截图"只有标题没正文"的原因是**正文没画**，不是标题遮挡（修正第 398–402 轮的判断方向）。
 - `?` 下一步：`FVP_DBG_PRIM_SET=551` 追正文窗口的 draw 写入点，确认是谁把它关掉的。
 
+
+### 第 404 轮：卡在 `text_visible(层 0)==0`（图元本身没问题）
+
+- `FVP_DBG_PRIM_SET=551`：25 s 内仅 14 次写入，**无 draw 写入**；静态扫描确认脚本从不 `PrimSetDraw(551…)`。
+- 新诊断 `FVP_DBG_TEXTGATE=1` 直接打门禁各量：`id=551 tw=0 draw=1 alpha=255 hidden=0` **`visible=0`**
+  ⇒ 唯一挡路的是 **`text_visible(层 0)==0`**（窗口里没有可见文本）。
+- **修正第 403 轮**：当时说"文本图元 draw=0/alpha=0"是错读了 `--dump-prims` 的 stale 视图；
+  实际图元正常、窗口内容为空。
+- `?` 下一步：读 `text_visible()` 判据与 `TextPrint/TextOut` 写入路径，查 `TextOutSize(a=5,b=4)` 后窗口为何仍空。
+

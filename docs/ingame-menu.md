@@ -4149,3 +4149,41 @@ text out  layer 9: a=5 b=16
 `?` 下一步（≤1 函数）：查"谁把正文文本图元关掉的"——
 `docs/ingame-menu.md` 附五里已有线索：正文窗口在标题态被脚本用 `PrimSetDraw(551,0)` 之类隐藏过；
 用 `FVP_DBG_PRIM_SET=551` 追它的 draw 写入点，确认是脚本关的、还是我们漏执行了"打开"的那一步。
+
+### 70 第 404 轮：**排除了"图元被关掉"** —— 卡在 `text_visible(层 0) == 0`
+
+**一、先按计划追 draw 写入：一次都没有**
+
+`FVP_DBG_PRIM_SET=551` 跑桌面 25 s：prim 551 只有 **14 次**写入，全是 `field=0/17/2/5/6`
+（type / 未知 / alpha / x / y），**没有任何 `field=1`（draw）写入**；静态扫描也确认脚本里
+**没有** `PrimSetDraw(551/552/553, …)`。
+
+**二、于是直接给文本绘制门禁加诊断（`FVP_DBG_TEXTGATE=1`）**
+
+```c
+if (p->draw && p->alpha > 0 && p->tw >= 0 && p->tw < GFX_TEXT_MAX &&
+    !g->tw_hidden[p->tw] && text_visible(&g->tw[p->tw])) { … 画 … }
+```
+
+实测输出（桌面 20 s，末尾几行）：
+
+```
+textgate id=551 tw=0 draw=1 alpha=255 hidden=0 visible=0
+textgate id=551 tw=0 draw=1 alpha=255 hidden=0 visible=0
+```
+
+⇒ **`draw=1`、`alpha=255`、`tw_hidden=0` 全部正常**，唯一挡路的是 **`text_visible(层 0) == 0`**：
+**层 0 的文本窗口里没有"可见文本"**。
+
+**三、这修正了第 403 轮的结论**
+
+第 403 轮我写"文本图元 draw=0 / alpha=0，一个字都没画"——**错了**（那是 `--dump-prims` 里读到的
+stale 视图，与实际绘制门禁的实时值不一致）。真实情况是：
+
+- 图元本身是好的（draw=1、alpha=255）；
+- **窗口内容是空的/不可见**（`text_visible` 为 0）；
+- 而 `TextOutSize` 报的 `layer 0: a=5 b=4` 说明**尺寸接口收到了调用**，但**没把文本真正放进窗口**（或放进去又被清掉）。
+
+`?` 下一步（≤1 函数）：读我们 `text_visible()` 的判据 + `TextPrint/TextOut` 的写入路径，
+确认「收到 TextOutSize(a=5,b=4) 之后窗口里为什么还是空的」——
+是 `TextOut` 没写进去，还是写完被 `TextClear/换行` 清掉，还是 `visible` 判据本身把空行当不可见。
