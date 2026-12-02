@@ -1,13 +1,20 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""extract-script-wrappers.py —— 把「立绘显示语句包装」按**自身立即数**解成 A 级结论。
+"""extract-script-wrappers.py —— 把两类「立绘包装」按**自身立即数**解成 A 级结论。
 
-背景（第 231 轮起）：`0x474AD` 的 13 个形参里，**角色/表情/服装/Parts** 是调用方最先压的
+第一遍（第 231-232 轮）：`0x474AD` 的 13 个形参里，**角色/表情/服装/Parts** 是调用方最先压的
 4 个常量（引擎 arg1..arg4；旧口径 arg13/12/11/10，见 docs/script-map.md §6）。因此每个
 「9 个 `pushstack` 透传 + 4 个常量 + `call 0x474AD`」的包装器，参数**就在它自己的字节里**，
 不需要靠家族推断 —— 这就是把这批函数从 G 抬到 A 的判据。
 
-适用对象：`ref/script-functions.json` 里所有匹配该形状的函数（被调用的 W1 族 + 零调用成员）。
+第二遍（第 234 轮）：「立绘差分显示包装」，20 条固定骨架
+  `initstack[6,0]` + `pushtrue` + `popglobal G` + `call 0x0E4ED` + `pushstring 'ASSET'`
+  + 5 条 `pushstack` + 2 条 `pushfalse` + `call 0x3E64F` + 3 条压栈 + `call 0x0E514` + `ret`。
+  包装**自己**决定的东西（A 级）= 置哪个 global、资产名、包码、转发哪几个自身实参；
+  三个被调函数的**语义标签**另有置信度（0x3E64F=A / 0x0E4ED=G / 0x0E514=G），本文件如实分列，
+  不得一律写成 A。
+
+适用对象：`ref/script-functions.json` 里所有匹配这两种形状的函数（被调用的 W1 族 + 零调用成员）。
 输出：`ref/script-purposes-lifted.json`（机器结论源，confidence=A，人类结论优先于它）。
 
 用法：
@@ -34,6 +41,25 @@ FUNCS = os.path.join(ROOT, 'ref', 'script-functions.json')
 
 W474AD = 0x474AD
 # role 0：§6 记作「未指定」、§4.20 的立绘槽表对应「悠馬」；两处口径未统一，如实并列。
+DIFF_SHAPE = ['initstack', 'pushtrue', 'popglobal', 'call', 'pushstring',
+              'pushstack', 'pushint8', 'pushfalse', 'pushstack', 'pushstack',
+              'pushstack', 'pushstack', 'pushfalse', None, 'call',
+              'pushfalse', 'pushfalse', 'pushstack', 'call', 'ret']
+
+
+def _is_diff(names):
+    """立绘差分显示包装：20 条固定骨架，第 14 条是 pushfalse 或 pushint8（包码）。"""
+    if len(names) != len(DIFF_SHAPE):
+        return False
+    for i, want in enumerate(DIFF_SHAPE):
+        if want is None:
+            if names[i] not in ('pushfalse', 'pushint8'):
+                return False
+        elif names[i] != want:
+            return False
+    return True
+
+
 ROLE_NAME = {0: '0（§6 记作未指定 / §4.20 对应悠馬）', 1: '真紅', 2: '加奈', 3: '澪',
              4: '鏡', 5: 'つかさ', 7: '蓮', 8: '白', 9: '鈴', 10: 'あゆむ',
              11: '時雨', 12: 'とおる'}
@@ -100,12 +126,54 @@ def main():
             'next': None,
         }
 
+    # ---- 第二遍：立绘差分显示包装（0x0E4ED -> 0x3E64F -> 0x0E514，20 条固定骨架）----
+    diff_n = 0
+    for f in inits:
+        ps = bodies.get(f, [])
+        names = [ins[p][1] for p in ps]
+        if not _is_diff(names):
+            continue
+        key = '0x%05X' % f
+        if key not in known or key in out:
+            continue
+        g = ins[ps[2]][2][0]
+        asset = ins[ps[4]][2][0]
+        pkg = ins[ps[13]][2][0] if names[13] == 'pushint8' else False
+        out[key] = {
+            'purpose': ('**立绘差分显示语句包装**（20 条固定骨架）：置 `g%(g)d = true` → '
+                        '`0x%(c0)05X`（清场，G 级语义）→ `0x%(c1)05X`（差分装载器 `0x3E64F`，'
+                        '引擎 arg1（槽 245）= 资产 `%(asset)s`、引擎 arg10（槽 254）= 包码 `%(pkg)s`）'
+                        '→ `0x%(c2)05X`（显示/等待，G 级语义）。'
+                        % {'g': g, 'c0': ins[ps[3]][2][0], 'c1': ins[ps[14]][2][0],
+                           'asset': asset, 'pkg': '1' if pkg == 1 else 'false',
+                           'c2': ins[ps[18]][2][0]}),
+            'evidence': ('0x%05X `initstack[6,0]`；0x%05X `pushtrue`；0x%05X `popglobal %d`；'
+                         '0x%05X `call 0x%05X`（清场）；`pushstring \'%s\'` + `pushstack 249` + '
+                         '`pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `%s`；'
+                         '0x%05X `call 0x%05X`（0x3E64F 差分装载）；`pushfalse`×2 + '
+                         '`pushstack 254`；0x%05X `call 0x%05X`（显示）；0x%05X `ret`。'
+                         '**被调三者置信度（逐条核）**：`0x3E64F`=A（人读 10 参，槽 245..254；'
+                         '见 docs/script-map.md §4.16 与 ref/script-arg-convention.json）、'
+                         '`0x0E4ED`=G（清场：调用链已读，被调职责未定）、'
+                         '`0x0E514`=G（显示/等待：只读到缺省化与收尾）。'
+                         '包装自身「置哪个 global / 资产名 / 包码 / 转发哪些实参」是 A 级（自身立即数）。'
+                         % (f, f + 3, f + 6, g, ps[3], ins[ps[3]][2][0], asset,
+                            'pushint8 1' if pkg == 1 else 'pushfalse',
+                            ps[14], ins[ps[14]][2][0], ps[18], ins[ps[18]][2][0], ps[19])),
+            'confidence': 'A',
+            'next': None,
+        }
+        diff_n += 1
+
     res = {
         'schema': 'fvp-script-purposes-lifted/1',
         'source': 'iroseka.hcb + docs/script-map.md §6（0x474AD 形参表）',
-        'rule': ('a wrapper matches when its body is initstack[9,0] + 4 pushconst '
-                 '(role/face/costume/parts) + pushstack 246..254 + call 0x474AD + ret'),
+        'rule': ('pass 1: body == initstack[9,0] + 4 pushconst (role/face/costume/parts) + '
+                 'pushstack 246..254 + call 0x474AD + ret;  '
+                 'pass 2: body == 20-instr diff-show skeleton (pushtrue/popglobal + call 0x0E4ED '
+                 '+ pushstring asset + call 0x3E64F + call 0x0E514 + ret)'),
         'count': len(out),
+        'diff_wrapper_count': diff_n,
         'role_hist': dict(sorted(hist.items(), key=lambda kv: -kv[1])),
         'purposes': out,
     }
@@ -122,7 +190,7 @@ def main():
         return 0
     io.open(OUT, 'w', encoding='utf-8', newline='\n').write(
         json.dumps(res, ensure_ascii=False, indent=1))
-    print('lifted wrappers: %d' % res['count'])
+    print('lifted wrappers: %d（其中立绘差分显示包装 %d）' % (res['count'], diff_n))
     for k, v in list(res['role_hist'].items())[:12]:
         print('   role %-24s %d' % (k, v))
     print('wrote', OUT)

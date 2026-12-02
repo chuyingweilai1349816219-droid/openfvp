@@ -4,6 +4,49 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-02（三百七十四续）：结论源口径机检 —— 11 处「槽位↔argN」旧编号订正
+
+第 235 轮。
+
+- 新增 `scripts/check-arg-convention.py`：把 5 个结论源（`script-purposes` / `-zero-purposes` /
+  `-generated` / `-wrappers` / `-lifted`）里所有「`slot NNN` ↔ `argN`」配对抽出来，
+  按**引擎口径**（`slot(i) = 254 + i − argc`，arg1 = 最先压栈；`docs/script-map.md` §2.1）判定。
+  **44 处配对里 11 处是没标注的旧口径**（`argN = 255 − slot`）。
+- 改写 5 条结论（**只改编号、不改结论**，旧号留在正文备查）：
+  `0x23804`（253→arg1 prim id / 254→arg2 画不画）、`0x3E64F`（245→arg1 资源名基串 … 254→arg10 包码）、
+  `0x4ED5D`（251→arg1 角色 id / 252→arg2 Parts 值）、`0x23582`（251→arg1 / 252→arg2 / 253→arg3）、
+  `0x3B220`（`slot 247` = **arg1**；旧稿写 arg9，但 `initstack[8,21]` 的 args 区只有 247..254）。
+- **自洽性连带修复**：`0x3B220` 正文早写「arg1 = `InputGetDown` 的返回值」，掩码段却标 arg9；
+  按槽位订正后「`test` 掩码作用在 arg1 = 键位掩码」才讲得通。
+- **诚实性订正**：732 条立绘差分包装的 evidence 上一版写「三个被调函数语义均为 A 级」——错。
+  实为 `0x3E64F`=A、`0x0E4ED`=G（清场）、`0x0E514`=G（显示/等待）；现逐条分列三者置信度。
+- `docs/script-map.md` §2.1 增加机检说明 + 5 条改写表；§4.15 增加「引擎口径重排（槽 → argN）」表；
+  §4.16 打「旧回扫公式本身就是旧口径」的订正横幅；§11.15 订正「均为 A 级」的说法。
+- 新增门禁 `tests/verify_arg_convention.py`（44 = 43 本函数 + 1 被调函数上下文，未标注 0）
+  并入 `tests/run_all.py`；`ref/script-arg-convention.json` 为机检产物。
+- **本轮自己犯的一个错，已订正并锁进门禁**：第一版把 `0x3EAAF`/`0x3EABC`/`0x3EAE9`/`0x3EAED`
+  当成 `0x3E64F` 的证据 —— 实测函数边界 `0x3E64F..0x3EA96`（434 条，末尾 `0x3EA96 ret`），
+  那 4 个地址属**下一个函数 `0x3EA97`**（`initstack[8,0]`，即它自己调用的 GraphLoad 包装）。
+  教训：扫 slot 命中点必须先用「下一条 `initstack`」定右边界，不能拍固定上界。
+- A/G 计数不变（主索引 A 1,524 / G 725；零调用桶 A 1,176 / G 13）；`check-docs` PASS。
+- 过程台账：`work/REVERSE-NOTES.md` **§102**。
+
+## [未发布] — 2026-12-02（三百七十三续）：732 个立绘差分包装抬 A（全局 A 2,700 = 78.5%）
+
+第 234 轮。
+
+- 主索引里「第一被调 `0x0E4ED`」的 **732 个立绘差分显示包装**（§4.3 那族）用「按自身立即数解码」
+  抬到 A：判据是 20 条固定骨架，参数是**该函数自己的**专属全局 `g` + 资产名 + 包码；
+  三个被调函数（`0x0E4ED` 清场 / `0x3E64F` 差分装载器 10 参 / `0x0E514` 显示）语义均为 A 级。
+- `scripts/extract-script-wrappers.py` 改为两遍：W1 族 **674** + 本族 **732** = **1,406** 条 A 级
+  结论（`ref/script-purposes-lifted.json`）；样本 `0x01A1E` = `g1669=true` → 清场 →
+  装 `SHINKU_e01a`（包码 false）→ 显示。
+- **全局 A/G：主索引 A 792 → 1,524（G 1457 → 725）+ 零调用桶 1176 / 13
+  = A 2,700 / G 738 = A 占 78.5%**（第 230 轮 12.2% → 第 232 轮 57.2% → 本轮 78.5%）。
+- 门禁 `tests/verify_script_wrapper_lift.py` 同步（1,406 条 / A 1,524 / G 725）。
+
+`check-docs` PASS。
+
 ## [未发布] — 2026-12-02（三百七十二续）：主索引 674 个立绘包装抬 **A**（全局 A 418 → 1,968）
 
 第 232 轮续。

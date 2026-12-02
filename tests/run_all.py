@@ -749,14 +749,26 @@ def build_steps(args):
                            '(0 callers, .mpg); the .mpg fallback is unreachable because '
                            '0x426FF is an unconditional jmp and nothing targets 0x42704'))
 
-    # 6.4799 立绘包装抬 A（第 232 轮：674 条按自身立即数解出 role/face/costume/parts）
+    # 6.4799 立绘包装抬 A（第 232/234 轮：674 + 732 = 1,406 条按自身立即数解出参数）
     vwl = os.path.join(HERE, 'verify_script_wrapper_lift.py')
     steps.append(Step('verify_script_wrapper_lift.py',
                       [PY, '-X', 'utf8', vwl], 900,
                       skip_reason=None,
-                      note='674 live 0x474AD wrappers re-derived from their own four '
-                           'immediates (role/face/costume/parts); three hand-read cases '
-                           'agree exactly; main index A 792 / G 1457'))
+                      note='1,406 wrappers re-derived from their own immediates: 674 live '
+                           '0x474AD wrappers (role/face/costume/parts) + 732 diff-show '
+                           'wrappers (global/asset/pkg); three hand-read 0x474AD cases agree '
+                           'exactly; main index A 1,524 / G 725'))
+
+    # 6.47991 结论源的栈槽↔argN 口径（第 235 轮：44 处配对全扫，11 处未标注旧口径已改写）
+    vac = os.path.join(HERE, 'verify_arg_convention.py')
+    steps.append(Step('verify_arg_convention.py',
+                      [PY, '-X', 'utf8', vac], 600,
+                      skip_reason=None,
+                      note='arg-slot convention gate: slot(i) = 254 + i - argc, arg1 = first '
+                           'pushed; 44 slot<->argN pairs in the purpose sources (43 engine + '
+                           '1 callee context), 0 unmarked old-convention; 5 records '
+                           '(0x23804/0x3E64F/0x4ED5D/0x23582/0x3B220) rewritten to engine '
+                           'numbering; 732 diff wrappers now state callee confidence A/G/G'))
 
     # 6.48 标题画面场景的脚本侧事实（素材/槽位/菜单项图元号；缺 HCB 时自己 SKIP）
     vts = os.path.join(HERE, 'verify_title_scene.py')

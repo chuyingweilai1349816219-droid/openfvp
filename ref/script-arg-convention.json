@@ -1,0 +1,19 @@
+{
+ "schema": "fvp-script-arg-convention/1",
+ "note": "结论源里「栈槽 ↔ 引擎 argN」配对的机检结果。口径见 docs/script-map.md §2.1：slot(i) = 254 + i − argc，arg1 = 最先压栈；旧口径 argN = 255 − slot，换算 i_new = argc + 1 − i_old。kind: engine=符合引擎口径、callee_engine=符合窗口内被调函数的引擎口径、old_marked=旧口径且已标「旧口径」、unmarked=未标注且不合引擎口径（错误）。",
+ "sources": [
+  "script-purposes.json",
+  "script-zero-purposes.json",
+  "script-purposes-generated.json",
+  "script-purposes-wrappers.json",
+  "script-purposes-lifted.json"
+ ],
+ "counts": {
+  "engine": 43,
+  "callee_engine": 1,
+  "old_marked": 0,
+  "unmarked": 0
+ },
+ "pairs": 44,
+ "rows": []
+}

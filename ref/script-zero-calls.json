@@ -1608,8 +1608,8 @@
    "strings": [
     "graph/"
    ],
-   "purpose": "**素材路径自动补 `graph/` 前缀的加载包装**（`initstack[4,1]`，32 条）：`local0 = 'graph/' + arg2` → `GraphLoad(arg1, local0)` → `0x35BCC(arg3, arg4, false, false)`（浮点转整数 + 图元 sprite 配置）→ 若 `arg4 != false && 0 <= arg4 <= 32` 则 `call 0x235BE`（图元组加入）。",
-   "purpose_evidence": "0x23582 `initstack[4,1]`；0x23585 `pushstring 'graph/'`→0x2358E `copystack 0`；0x23590..0x23595 `pushstack 0`+`pushstack 253`(arg2)+`add`→`copystack 0`；0x23597 `pushstack 252`(arg1)+`pushstack 0`→0x2359B `syscall 22 GraphLoad`；0x2359E..0x235A4 `pushstack 251`(arg3)/`252`(arg1)/`false`/`false`→`call 0x35BCC`；0x235A9..0x235B9 `arg4 != false && arg4 >= 0 && arg4 <= 32`；0x235BE `pushstack 251`+`pushstack 254`(arg4)→0x235C2 `call 0x2361E`（图元组加入包装）；0x235C7 `ret`。",
+   "purpose": "**素材路径自动补 `graph/` 前缀的加载包装**（引擎 4 参，`initstack[4,1]`，32 条）：`local0 = 'graph/' + arg3`（槽 253）→ `GraphLoad(arg2, local0)`（arg2 = 槽 252）→ `0x35BCC(arg1, arg4, false, false)`（arg1 = 槽 251；浮点转整数 + 图元 sprite 配置）→ 若 `arg4 != false && 0 <= arg4 <= 32` 则 `call 0x235BE(arg1, arg4)`（图元组加入）。",
+   "purpose_evidence": "0x23582 `initstack[4,1]`；0x23585 `pushstring 'graph/'`→0x2358E `copystack 0`；0x23590..0x23595 `pushstack 0` + `pushstack 253`(引擎 arg3) + `add` → `copystack 0`；0x23597 `pushstack 252`(引擎 arg2) + `pushstack 0` → 0x2359B `syscall 22` = GraphLoad；0x2359E..0x235A4 `pushstack 251`(引擎 arg1) / `pushstack 254`(引擎 arg4) / `false` / `false` → `call 0x35BCC`；0x235A9..0x235B9 `arg4 != false && arg4 >= 0 && arg4 <= 32`；0x235BE `pushstack 251` + `pushstack 254` → 0x235C2 `call 0x2361E`（图元组加入包装）；0x235C7 `ret`。**第 235 轮按引擎口径改写编号**：旧稿的 arg1/2/3 = 新 arg2/3/1（错位一档，`argN = 255 − slot`）。",
    "purpose_confidence": "A",
    "purpose_next": null
   },
