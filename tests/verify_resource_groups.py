@@ -11,7 +11,9 @@
      6=ETC/7=ETC/8=SD）；
   3. **组号 1..5 的 speaker_id_match 分别 = 1..5**（与 §4.50 的 speaker id 表互证）；
   4. 每组的槽区间与 `resource-table.json` 实际最小/最大槽一致；
-  5. `0x2C08A` 的 purpose 里点名了 `ref/resource-table.json`（数据来源可追）。
+  5. `0x2C08A` 的 purpose 里点名了 `ref/resource-table.json`（数据来源可追）；
+  6. **字段语义**（第 264 轮补）：10 个字段里第 1/3/4/5 个已定 —— 组号 / 全局槽 /
+     **组内变体序号** / 组号，其中 field4 == 变体序号是 773/773 行验证的。
 """
 import io
 import json
@@ -63,6 +65,35 @@ def main():
         if [slots[0], slots[-1]] != v['slot_range']:
             bad.append((k, v['slot_range'], slots[0], slots[-1]))
     check(not bad, '每组槽区间与实际一致（异常 %r）' % (bad[:3],))
+    # 第 264 轮：字段语义（field4 = 组内变体序号；field5 == 组号）
+    vc = G.get('variant_index_check') or {}
+    check(vc.get('rows') == T['count'] and vc.get('mismatch') == 0,
+          'field4 == 组内变体序号（%r 行 / mismatch %r）'
+          % (vc.get('rows'), vc.get('mismatch')))
+    f5 = G.get('field5_equals_group_check') or {}
+    check(f5.get('rows') == T['count'] and f5.get('mismatch') == 0,
+          'field5 == 组号（%r 行 / mismatch %r）' % (f5.get('rows'), f5.get('mismatch')))
+    import re as _re
+    def _base(n):
+        return _re.sub(r'[a-z]+\d*$', '', n)
+    import collections as _c
+    bad_f4 = 0
+    by = _c.defaultdict(list)
+    for r in T['rows']:
+        by[r['group']].append(r)
+    for g, rs in by.items():
+        order = {}
+        for r in rs:
+            b = _base(r['name'])
+            if b not in order:
+                order[b] = len(order) + 1
+            if order[b] != int(r['field4']):
+                bad_f4 += 1
+    check(bad_f4 == 0, '回 HCB 数据重算 field4：%d 处不一致' % bad_f4)
+    check(G.get('variant_bases_per_group') == {'1': 21, '2': 22, '3': 20, '4': 14,
+                                              '5': 13, '6': 14, '7': 18, '8': 15},
+          '各组变体 base 数 %r' % (G.get('variant_bases_per_group'),))
+
     F = {x['fn']: x for x in json.load(io.open(FUNCS, encoding='utf-8'))['functions']}
     check('ref/resource-table.json' in ((F.get('0x2C08A') or {}).get('purpose') or ''),
           '0x2C08A 的 purpose 点名 ref/resource-table.json（来源可追）')

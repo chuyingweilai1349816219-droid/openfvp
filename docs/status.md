@@ -218,6 +218,17 @@
 **已办（第 219 轮）**：`ref/script-callgraph.json` 已按 `ThreadStart` 口径重冻结
 （线程入口 22→**19**、`never_only` 1,186→**1,189**），证据见 `docs/script-map.md` §10。
 
+### 第 264 轮小结（资源表字段语义补全：field4 = 组内变体序号，773/773）
+
+- 10 个字段里第 1/3/4/5 个已定：**组号（=角色 id）/ 全局槽 gN / 组内变体序号 / 组号**；
+  第 6–10 字段仍是 `false/0/false/false/false` 形态，语义未读。
+- **field4 = 组内变体序号**，按「名字 base 首次出现顺序」逐个核对，**773/773 行一致**。
+  它与文件名 `eNN` 大体同步但**不是同一编号**（`SHINKU_e14a` 的 field4 = 13，因组 1 里此前只有 12 个 base）。
+- 各组变体 base 数 21/22/20/14/13/14/18/15。
+- `ref/resource-groups.json` 增 `fields` / `variant_index_check` / `variant_bases_per_group` /
+  `field5_equals_group_check`；门禁加 4 条断言。
+- A/G 计数不变（分析轮）：**A 2,992 / G 446 = 87.0%**。
+
 ### 第 263 轮小结（资源组分析：**组号 = 角色 id**，资源表与名字表互证）
 
 - 从 `ref/resource-table.json` 773 行统计出 8 组：1=真紅 130 / 2=加奈 148 / 3=澪 150 / 4=鏡 108 /

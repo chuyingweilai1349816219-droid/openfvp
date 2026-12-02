@@ -492,5 +492,33 @@
     "g2614"
    ]
   }
+ },
+ "fields": {
+  "1": "组号（= 角色 id；见 groups 的 character / speaker_id_match）",
+  "2": "资源名：`<PREFIX>_<e|h><NN><字母变体>`，PREFIX 与组一一对应",
+  "3": "该资源在脚本里的全局槽 `gN`（773 行互不相同）",
+  "4": "**组内变体序号**（1..N，按名字 base 首次出现顺序编号；773/773 行验证一致）",
+  "5": "组号（与第 1 字段恒等，773/773 行验证一致）",
+  "6-10": "其余 5 个字段（false / 0 / false / false / false 形态），语义未读"
+ },
+ "variant_index_check": {
+  "rows": 773,
+  "ok": 773,
+  "mismatch": 0,
+  "rule": "field4 == 该名字 base 在本组内首次出现的序号"
+ },
+ "variant_bases_per_group": {
+  "1": 21,
+  "2": 22,
+  "3": 20,
+  "4": 14,
+  "5": 13,
+  "6": 14,
+  "7": 18,
+  "8": 15
+ },
+ "field5_equals_group_check": {
+  "rows": 773,
+  "mismatch": 0
  }
 }

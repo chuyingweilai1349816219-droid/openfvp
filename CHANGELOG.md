@@ -4,6 +4,22 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-02（四百零三续）：资源表字段语义补全（field4 = 组内变体序号，773/773）
+
+第 264 轮。
+
+- `ref/resource-groups.json` 增 **`fields`**：10 个字段里第 1/3/4/5 个已定 ——
+  **组号（= 角色 id）/ 全局槽 `gN` / 组内变体序号 / 组号**；第 6–10 字段（`false/0/false/false/false`）
+  语义未读。
+- **`field4` = 组内变体序号**：按「资源名 base（去掉末尾字母变体）首次出现顺序」编号，
+  **773/773 行一致**。它与文件名里的 `eNN` 大体同步但**不是同一编号**（例：`SHINKU_e14a` 的
+  field4 = 13，因为组 1 里此前的 base 只有 12 个）。
+- 各组变体 base 数：21 / 22 / 20 / 14 / 13 / 14 / 18 / 15。
+- 门禁 `tests/verify_resource_groups.py` 增加 4 条断言（field4 检查 / variant bases / field5 /
+  从 `resource-table.json` 回算），并入 `run_all` 6.48002。
+- A/G 计数不变（分析轮）：**A 2,992 / G 446 = 87.0%**。
+- 过程台账：`work/REVERSE-NOTES.md` **§131**。
+
 ## [未发布] — 2026-12-02（四百零二续）：资源组分析 —— 组号 = 角色 id（资源表与名字表互证）
 
 第 263 轮。
