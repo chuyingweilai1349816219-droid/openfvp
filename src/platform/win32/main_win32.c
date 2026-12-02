@@ -3981,43 +3981,6 @@ int WINAPI WinMain(HINSTANCE inst, HINSTANCE prev, LPSTR cmdline, int show)
     int click_armed = 0;
     double click_armed_at = 0.0;
 
-    /* --input-script：按 VM 步号覆盖输入（与 headless 同格式）。 */
-    struct { uint64_t step; int mask; int key; } in_scr[4096];
-    int in_scr_n = 0;
-    int in_scr_idx = -1;
-
-    if (opts.input_script_path != NULL) {
-        FILE *cf = _wfopen(opts.input_script_path, L"rb");
-
-        if (cf != NULL) {
-            char line[256];
-
-            while (fgets(line, (int)sizeof line, cf) != NULL && in_scr_n < 4096) {
-                unsigned long long st = 0;
-                unsigned mk = 0;
-                unsigned kk = 0;
-                int have_key = (strstr(line, "key=") != NULL);
-
-                if (sscanf(line, "step=%llu mask=0x%x key=0x%x", &st, &mk, &kk) >= 2 ||
-                    sscanf(line, "step=%llu mask=%u key=%u", &st, &mk, &kk) >= 2) {
-                    in_scr[in_scr_n].step = (uint64_t)st;
-                    in_scr[in_scr_n].mask = (int)mk;
-                    in_scr[in_scr_n].key = have_key ? (int)kk : -1;
-                    in_scr_n += 1;
-                }
-            }
-            fclose(cf);
-        {
-            char u8p[PATH_CAP * 3];
-
-            fvp_logf("input-script: %s, %d entr%s",
-                     w2u(opts.input_script_path, u8p, sizeof(u8p)), in_scr_n,
-                     in_scr_n == 1 ? "y" : "ies");
-        }
-        } else {
-            fvp_logf("input-script: cannot read %ls", opts.input_script_path);
-        }
-    }
 
     double last_auto_click = 0.0;
     int click_flash = 0;
@@ -4113,6 +4076,44 @@ int WINAPI WinMain(HINSTANCE inst, HINSTANCE prev, LPSTR cmdline, int show)
              (unsigned long)GetCurrentProcessId());
 
     parsed = parse_args(argc, argv, &opts);
+
+    /* --input-script：按 VM 步号覆盖输入（与 headless 同格式）。 */
+    struct { uint64_t step; int mask; int key; } in_scr[4096];
+    int in_scr_n = 0;
+    int in_scr_idx = -1;
+
+    if (opts.input_script_path != NULL) {
+        FILE *cf = _wfopen(opts.input_script_path, L"rb");
+
+        if (cf != NULL) {
+            char line[256];
+
+            while (fgets(line, (int)sizeof line, cf) != NULL && in_scr_n < 4096) {
+                unsigned long long st = 0;
+                unsigned mk = 0;
+                unsigned kk = 0;
+                int have_key = (strstr(line, "key=") != NULL);
+
+                if (sscanf(line, "step=%llu mask=0x%x key=0x%x", &st, &mk, &kk) >= 2 ||
+                    sscanf(line, "step=%llu mask=%u key=%u", &st, &mk, &kk) >= 2) {
+                    in_scr[in_scr_n].step = (uint64_t)st;
+                    in_scr[in_scr_n].mask = (int)mk;
+                    in_scr[in_scr_n].key = have_key ? (int)kk : -1;
+                    in_scr_n += 1;
+                }
+            }
+            fclose(cf);
+        {
+            char u8p[PATH_CAP * 3];
+
+            fvp_logf("input-script: %s, %d entr%s",
+                     w2u(opts.input_script_path, u8p, sizeof(u8p)), in_scr_n,
+                     in_scr_n == 1 ? "y" : "ies");
+        }
+        } else {
+            fvp_logf("input-script: cannot read %ls", opts.input_script_path);
+        }
+    }
     if (parsed != 0) {
         if (parsed == 2) {
             show_info(L"fvp.exe",
@@ -5582,6 +5583,14 @@ int WINAPI WinMain(HINSTANCE inst, HINSTANCE prev, LPSTR cmdline, int show)
                     vm.click_mask = (vm.click_mask > 0 ? vm.click_mask : 1) | 0x200;
                 }
                 vm.frame_click_mask = vm.click_mask > 0 ? vm.click_mask : 1;
+                /* 诊断 FVP_DBG_CLICK=1：每次"点击武装"时把当前掩码打出来，
+                 * 回答"--input-script 的掩码到底有没有进 frame_click_mask"。 */
+                if (getenv("FVP_DBG_CLICK") != NULL) {
+                    fprintf(stderr,
+                            "click steps=%llu mask=%d frame=%d key=%d armed=%d\n",
+                            (unsigned long long)vm.steps, vm.click_mask,
+                            vm.frame_click_mask, vm.key_mask, click_armed);
+                }
             }
             while (vm.steps < target && vm.nthreads > 0 && !win.quit) {
                 int is_poll = 0;

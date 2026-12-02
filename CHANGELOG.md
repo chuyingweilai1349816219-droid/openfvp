@@ -4,6 +4,23 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-03（五百三十二续）：修 `--input-script` 接线 bug；桌面壳步号≠剧情进度
+
+第 397 轮（实现阶段第 60 轮）：
+
+- **真 bug（第 396 轮引入）**：`--input-script` 的文件解析块被插在 `WinMain` 的声明区、
+  **`parse_args` 之前** ⇒ `opts.input_script_path` 尚未赋值，整块是死代码，掩码覆盖从未生效。
+- **定位手段**：新增诊断 `FVP_DBG_CLICK=1`（每次点击武装打印 `steps/mask/frame/key`）。
+  修复前恒为 `mask=1 frame=1`；把解析块移到 `parsed = parse_args(...)` 之后，立刻变成
+  `mask=13 / 15 / 11`（0x0D/0x0F/0x0B，与脚本一致）⇒ 接线修复。
+- **方法学结论（重要）**：桌面壳的 **VM 步号不是剧情进度**。`--shot-at-step 4,000,000` 在 **16.8 s**
+  就触发，而画面仍是标题 —— 因为桌面壳每帧 burst **40,000 步**（`--burst-steps` 默认），
+  标题界面空转也会累积步号。⇒ 第 396 轮"桌面壳停在标题"的**结论对、理由错**：
+  真正原因不是"输入没送到"，而是"步号不表征进度"。
+- `?` 下一步：给桌面壳加 `--shot-on-text`（状态触发：`vm.ntext > 0` 时截图并退出），
+  用它撞"有立绘的那一句"，再检验 `chain` 默认的肉眼效果。
+- **回归**：`tests/compare.py` **PASS**；`verify_win32_shell` **9/9**。
+
 ## [未发布] — 2026-12-03（五百三十一续）：桌面壳补 `--input-script` / `--shot-at-step`；桌面步号≠headless 步号
 
 第 396 轮（实现阶段第 59 轮）：
