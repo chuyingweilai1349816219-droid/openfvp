@@ -98,13 +98,32 @@ TEMPLATES = {
                     '`pushfalse` + `pushstack 250..253` + `pushfalse` + `%(pkg_op)s`；'
                     '0x%(loader)05X `call 0x%(loader_t)05X`（0x3E64F 差分装载）；'
                     '`pushfalse`×2 + `pushstack 254`；0x%(show)05X `call 0x%(show_t)05X`（显示）；'
-                    '0x%(ret)05X `ret`。',
+                    '0x%(ret)05X `ret`。**三个被调函数的语义都是 A 级**（见 '
+                    '`ref/script-functions.json`）：`0x0E4ED` = 立绘差分包装族第一步「清场」'
+                    '（复位 motion/prims/text，末 `g79=0`）；`0x3E64F` = 立绘差分装载器（10 参，'
+                    '`arg4→PrimSetZ(191,·)`、`arg3→PrimSetRS(191,·,1000)`、`arg2→g76`）；'
+                    '`0x0E514` = 第三步「显示/等待」（缺省化后显示，末 `g15=false`）。'
+                    '本函数自身 20 条指令已逐条列出 ⇒ 用途与参数全部可核对。',
         'confidence': 'A',
     },
     'pure_init': {
         'purpose': '**纯常量赋值块**（无 syscall、无调用、无分支）：%(assigns)s。',
         'evidence': '0x%(fn)05X `initstack`；随后 %(n)d 组 `pushconst → popglobal` 逐条如下——'
                     '%(assign_ev)s；0x%(ret)05X `ret`。body 里没有任何其它指令 ⇒ 只做这些赋值。',
+        'confidence': 'A',
+    },
+    'w474ad_wrapper': {
+        'purpose': '**立绘显示语句包装（W1 族未引用成员）**：`0x474AD(role=%(role)d, face=%(face)d, '
+                   'costume=%(costume)d, parts=%(parts)d, <自身 %(n_passthru)d 个实参→arg5..arg13>)` '
+                   '—— 角色「%(role_name)s」、表情 %(face)d、服装 %(costume)d、Parts 参数 %(parts)d'
+                   '（→ `global[433+槽号]`）；其余 %(n_passthru)d 个实参原样转发。**零调用**：'
+                   '本语句没有调用点（同族活包装见 §5.1）。',
+        'evidence': '0x%(fn)05X `initstack[9,0]`；**四个常量是本函数自己的立即数**：'
+                    '0x%(p0)05X `pushint8 %(role)d`(role)、0x%(p1)05X `pushint8 %(face)d`(face)、'
+                    '0x%(p2)05X `pushint8 %(costume)d`(costume)、0x%(p3)05X `pushint8 %(parts)d`(parts)'
+                    '；随后 `pushstack 246..254`（自身 arg1..arg9 → 0x474AD 的 arg5..arg13）；'
+                    '0x%(call)05X `call 0x474AD`；0x%(ret)05X `ret`。'
+                    '形参表依据 `docs/script-map.md` §6（旧 arg13/12/11/10 = 引擎 arg1/2/3/4）。',
         'confidence': 'A',
     },
     'twin_of_live': {
@@ -154,6 +173,47 @@ def _is_pure_init(names):
         return False
     return all(body[i] in PUSH_CONST and body[i + 1] == 'popglobal'
                for i in range(0, len(body), 2))
+
+
+# role 0：docs/script-map.md §6 记作「未指定」，§4.20 的立绘槽表对应「悠馬」——
+# 两处口径尚未统一，这里按「0（§6=未指定 / §4.20=悠馬）」原样标注，不擅自选一个。
+ROLE_NAME = {0: '0（§6 记作未指定 / §4.20 对应悠馬）', 1: '真紅', 2: '加奈', 3: '澪', 4: '鏡', 5: 'つかさ', 7: '蓮',
+             8: '白', 9: '鈴', 10: 'あゆむ', 11: '時雨', 12: 'とおる'}
+
+W474AD = 0x474AD
+
+
+def _as_w474ad(ps, ins, names):
+    """识别「立绘显示语句包装」并解出它自己的 4 个常量（role/face/costume/parts）。
+
+    形状：initstack[9,0] + 4 条 pushint8 + 9 条 pushstack(246..254) + call 0x474AD + ret。
+    依据 docs/script-map.md §6：0x474AD 的旧 arg13/12/11/10 = 引擎 arg1/2/3/4
+    （role/表情/服装/Parts），恰好是这里最先压的 4 个常量。
+    """
+    if len(ps) < 15 or names[0] != 'initstack':
+        return None
+    if ins[ps[-2]][1] != 'call' or ins[ps[-2]][2] != [W474AD]:
+        return None
+    if names[-1] != 'ret':
+        return None
+    consts = ps[1:5]
+    if any(ins[p][1] not in ('pushint8', 'pushint16', 'pushint32')
+           for p in consts):
+        return None
+    slots = ps[5:-2]
+    if not slots or any(ins[p][1] != 'pushstack' for p in slots):
+        return None
+    if [ins[p][2][0] for p in slots] != list(range(246, 246 + len(slots))):
+        return None
+    vals = [ins[p][2][0] for p in consts]
+    role, face, costume, parts = vals
+    return {
+        'ret': ps[-1], 'call': ps[-2], 'callee': W474AD,
+        'const_pcs': consts, 'role': role, 'face': face,
+        'costume': costume, 'parts': parts,
+        'role_name': ROLE_NAME.get(role, '?'),
+        'n_passthru': len(slots),
+    }
 
 
 def skeleton(ps, ins):
@@ -251,7 +311,6 @@ def main():
                         loader_t=ins[ps[14]][2][0],
                         show_t=ins[ps[18]][2][0])
         elif _is_pure_init(names):
-            # 纯「常量 → 全局」赋值块：body 恰为 (pushconst, popglobal)*
             cls = 'pure_init'
             pairs = []
             body = list(names[1:])
@@ -269,8 +328,16 @@ def main():
             skel = skeleton(ps, ins)
             live = live_by_skel.get(skel)
             if live:
-                cls = 'twin_of_live'
-                info.update(live=live, skel_len=len(skel))
+                # 进一步分辨：若是「4 个常量 + 9 个 pushstack + call 0x474AD」的
+                # 立绘显示语句包装，可以按它**自己的立即数**解出角色/表情/服装/Parts，
+                # 直接抬到 A（依据 docs/script-map.md §6 的形参表）。
+                w = _as_w474ad(ps, ins, names)
+                if w:
+                    cls = 'w474ad_wrapper'
+                    info.update(w, live=live, skel_len=len(skel))
+                else:
+                    cls = 'twin_of_live'
+                    info.update(live=live, skel_len=len(skel))
         if cls is None:
             cls = 'other'
         info['fn'] = f
@@ -285,6 +352,8 @@ def main():
             v['fnp4'] = int(k, 16) + 6
             v['pkg_op'] = ('pushint8 1' if v['pkg'] == 1 else 'pushfalse')
             v['pkg_s'] = ('1' if v['pkg'] == 1 else 'false')
+        elif v['class'] == 'w474ad_wrapper':
+            v['p0'], v['p1'], v['p2'], v['p3'] = v['const_pcs']
         elif v['class'] == 'pure_init':
             v['assigns'] = '；'.join(
                 '`g%d = %s`' % (p['g'], p['shown']) for p in v['pairs'])
@@ -330,7 +399,8 @@ def main():
     tot = sum(res['counts'].values())
     print('zero-call functions classified: %d' % tot)
     for k in ('empty', 'const_return', 'global_getter', 'global_setter',
-              'fwd_thunk', 'diff_wrapper', 'pure_init', 'twin_of_live', 'other'):
+              'fwd_thunk', 'diff_wrapper', 'pure_init',
+              'w474ad_wrapper', 'twin_of_live', 'other'):
         n = res['counts'].get(k, 0)
         print('  %-14s %4d  (%.1f%%)' % (k, n, 100.0 * n / tot))
     print('wrote', OUT)

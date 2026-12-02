@@ -27,8 +27,8 @@ HCB = os.path.join(r'C:\Users\Mechrevo\Downloads', '五彩斑斓的世界HD',
                    'iroseka.hcb')
 
 WANT_PURPOSES = 1189
-WANT_A = 300
-WANT_G = 889
+WANT_A = 1176
+WANT_G = 13
 WANT_SHAPES = 901
 WANT_HUMAN = 69
 WANT_COUNT = 1189
@@ -160,8 +160,10 @@ def shapes_gate():
         if sum(got.values()) != WANT_COUNT:
             fails.append('形状分类总数 %d != %d'
                          % (sum(got.values()), WANT_COUNT))
-        if got.get('twin_of_live', 0) != 891:
-            fails.append('twin_of_live %d != 891' % got.get('twin_of_live', 0))
+        if got.get('twin_of_live', 0) != 15:
+            fails.append('twin_of_live %d != 15' % got.get('twin_of_live', 0))
+        if got.get('w474ad_wrapper', 0) != 876:
+            fails.append('w474ad_wrapper %d != 876' % got.get('w474ad_wrapper', 0))
         if got.get('diff_wrapper', 0) != 215:
             fails.append('diff_wrapper %d != 215' % got.get('diff_wrapper', 0))
         if got.get('pure_init', 0) != 6:
