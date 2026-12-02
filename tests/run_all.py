@@ -738,6 +738,17 @@ def build_steps(args):
                            '(1.875, 1.6875, 1.4, 1.24, 0.75); the old double-high-word '
                            'reading (1.0 / 0.375) is corrected'))
 
+    # 6.4798 OP/ED（Movie）链路（第 225 轮：handler 0x43B120 记账 + 活/死两个播放器）
+    vmv = os.path.join(HERE, 'verify_movie_chain.py')
+    steps.append(Step('verify_movie_chain.py',
+                      [PY, '-X', 'utf8', vmv], 900,
+                      skip_reason=None,
+                      note='Movie(61) -> handler 0x43B120: path / -> \\, call 0x422430 '
+                           '(open), 0x4221c0 (prepare), sets thread return slot 0x814 = 1; '
+                           'live player 0x426A7 (4 callers, .wmv) vs dead 0x4297B '
+                           '(0 callers, .mpg); the .mpg fallback is unreachable because '
+                           '0x426FF is an unconditional jmp and nothing targets 0x42704'))
+
     # 6.48 标题画面场景的脚本侧事实（素材/槽位/菜单项图元号；缺 HCB 时自己 SKIP）
     vts = os.path.join(HERE, 'verify_title_scene.py')
     steps.append(Step('verify_title_scene.py', [PY, '-X', 'utf8', vts], 900,

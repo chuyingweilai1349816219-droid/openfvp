@@ -141,6 +141,30 @@
    "purpose_evidence": "0x3A71B `initstack[0,0]`；`syscall 21?` 实为 `TextClear` 两处（0x3A72F、0x3A74F）与 `TextPrint` 两处（0x3A74A、0x3A757）；调用序列 `0x3AA02`（TextSpeed）→ `0x01476`（说话者配色）→ `0x3A900`（文本字模式）→ `0x35FA0`（TextSize 包装）→ `0x3AA02` 再次。",
    "purpose_confidence": "A",
    "purpose_next": "`TextClear`/`TextPrint` 四次调用的实参（本轮只拿到 syscall 集合与调用点，未逐参读）；下一步读 0x3A71B..0x3A75A 的压栈序列。"
+  },
+  "0x4297B": {
+   "purpose": "**早期版 Movie（OP/ED）播放器**（`initstack[4,1]`，122 条，**零调用**）：`arg1` = 影片号（`false`/0 ⇒ 走停止分支）、`arg2` = 播放模式（`1/2/3` ⇒ 把 prim 292 加入组 `12/11/5`，缺省 1）、`arg3` = alpha（缺省 255）、`arg4` = blend（缺省 0）。播放分支：拼 `movie/` + `IntToText(arg1, 2)` + **`.mpg`** → `Movie(path,false)`；成功则 prim 292 装载（`0x234E5(292,false,-2)`）→ 宽高 800×600（`0x35CF2`）→ `PrimSetAlpha`/`PrimSetBlend` → 按 `arg2` 分组。停止分支：`MovieStop` + `0x235C9(292)`（图元释放三连）。",
+   "purpose_evidence": "0x4297E..0x42989 `arg1 == false` → 0；0x4298B..0x42990 `arg1 == 0` → `jmpcond 0x42AB9`（停止）；0x42995 `pushstring 'movie/'`→`copystack 0`；0x429A0..0x429AA `local0 + IntToText(arg1,2)`（0x429A4 `pushint8 2`、0x429A6 `syscall 24 IntToText`）；0x429AD..0x429B7 追加 `pushstring '.mpg'`；0x429B9 `Movie(local0, false)`（`syscall 61`）；0x429C0..0x429C2 `pushtemp == false` ⇒ `jmp 0x42AB9`（打开失败即停止）；0x429D6 `pushint16 292` + `pushfalse` + `pushint8 2`/`neg` → 0x429DD `call 0x234E5`；0x429E2 `pushint16 800`/`600` → 0x429EB `call 0x35CF2`（图元宽高）；0x429F9 `pushint16 255` 缺省 alpha → 0x42A03 `syscall 77 PrimSetAlpha`；0x42A0F `pushint8 0` 缺省 blend → 0x42A18 `syscall 78 PrimSetBlend`；0x42A24 `pushint8 1` 缺省模式；0x42A2D `arg2 == 1` → 0x42A38 `PrimSetAlpha(292,200)`、0x42A40 `PrimSetBlend(292,0)`、0x42A4D `call 0x35A57(292,400,300,false)`、0x42A59 `call 0x35D14(292,0,0)`、0x42A67 `syscall 91 PrimSetZ(292,3600)`、0x42A75 `syscall 82 PrimSetRS(292,4000)`、0x42A7D `call 0x2361E(292,12)`；`arg2 == 2` → 组 11（0x42A96）；`arg2 == 3` → 组 5（0x42AAF）；停止分支 0x42AB9 `syscall 63 MovieStop` + 0x42ABF `call 0x235C9(292)`。**零调用**：全脚本无 `call` 指向、也不在 39 个 ThreadStart 字面量里 ⇒ 被现行播放器 `0x426A7` 取代。",
+   "purpose_confidence": "A",
+   "purpose_next": "① 谁曾经调用它（无调用点 ⇒ 只能是更早版本脚本残留）；② `arg2` 的 1/2/3 三档是否对应 OP/ED/预告（下一步比对 `0x426A7` 的分组写法）。"
+  },
+  "0x4034D": {
+   "purpose": "**同步/异步启动器**（`initstack[10,0]`）：把 10 个实参逐个搬进全局（g807, g800, g801, g802, g808, g809, g810, g811, g812, g806），然后按 `g22` 选路 —— `g22 == 1` 时**直接 `call 0x403BD`**（同步）、否则 `ThreadStart(5, 0x403BD)` 起一条优先级 5 的线程；随后循环 `ThreadNext` 直到 `g20 != 1`；最后置 `g22 = 1` 返回。",
+   "purpose_evidence": "以 `0x4034D` 为例：0x40350..0x4037F 十组 `pushstack 245..254` → `popglobal` （g807/g800/g801/g802/g808/g809/g810/g811/g812/g806）；0x40382..0x40388 `g22 == 1` 判断（`jmpcond 0x4039C`）；0x4038D `pushint8 5` + 0x4038F `pushint32 263101`(=0x403BD) → 0x40394 `syscall 136 ThreadStart`；否则 0x4039C `call 0x403BD`；0x403A1..0x403A7 `g20 == 1` 时 0x403AC `call 0x23827`(ThreadNext) 并 `jmp 0x403A1` 回圈；0x403B6 `g22 = 1`；0x403BB `ret`。`0x409FC`（0x409FF..0x40A15 五个实参 → g813/g800/g801/g802/g806；0x40A25 `pushint32 264787`=0x40A53；其余同形）与 `0x4107A`（0x4107D..0x41093 五个实参 → g800/g801/g802/g803/g806；0x410A3 `pushint32 266449`=0x410D1；其余同形）**逐条同模板**，只有实参个数/全局/被启动地址不同。三个被启动者 `0x403BD`/`0x40A53`/`0x410D1` 都在「19 个零调用线程入口」名单里。",
+   "purpose_confidence": "A",
+   "purpose_next": "`g22`（同步标志）与 `g20`（运行中标志）的写者与语义：下一步扫 `popglobal 22` / `popglobal 20` 的全部写点，确认这两者是「已在内层 ⇒ 直接调用」与「子线程结束」的标志。"
+  },
+  "0x409FC": {
+   "purpose": "**同步/异步启动器**（`initstack[5,0]`）：把 5 个实参逐个搬进全局（g813, g800, g801, g802, g806），然后按 `g22` 选路 —— `g22 == 1` 时**直接 `call 0x40A53`**（同步）、否则 `ThreadStart(5, 0x40A53)` 起一条优先级 5 的线程；随后循环 `ThreadNext` 直到 `g20 != 1`；最后置 `g22 = 1` 返回。",
+   "purpose_evidence": "以 `0x4034D` 为例：0x40350..0x4037F 十组 `pushstack 245..254` → `popglobal` （g807/g800/g801/g802/g808/g809/g810/g811/g812/g806）；0x40382..0x40388 `g22 == 1` 判断（`jmpcond 0x4039C`）；0x4038D `pushint8 5` + 0x4038F `pushint32 263101`(=0x403BD) → 0x40394 `syscall 136 ThreadStart`；否则 0x4039C `call 0x403BD`；0x403A1..0x403A7 `g20 == 1` 时 0x403AC `call 0x23827`(ThreadNext) 并 `jmp 0x403A1` 回圈；0x403B6 `g22 = 1`；0x403BB `ret`。`0x409FC`（0x409FF..0x40A15 五个实参 → g813/g800/g801/g802/g806；0x40A25 `pushint32 264787`=0x40A53；其余同形）与 `0x4107A`（0x4107D..0x41093 五个实参 → g800/g801/g802/g803/g806；0x410A3 `pushint32 266449`=0x410D1；其余同形）**逐条同模板**，只有实参个数/全局/被启动地址不同。三个被启动者 `0x403BD`/`0x40A53`/`0x410D1` 都在「19 个零调用线程入口」名单里。",
+   "purpose_confidence": "A",
+   "purpose_next": "`g22`（同步标志）与 `g20`（运行中标志）的写者与语义：下一步扫 `popglobal 22` / `popglobal 20` 的全部写点，确认这两者是「已在内层 ⇒ 直接调用」与「子线程结束」的标志。"
+  },
+  "0x4107A": {
+   "purpose": "**同步/异步启动器**（`initstack[5,0]`）：把 5 个实参逐个搬进全局（g800, g801, g802, g803, g806），然后按 `g22` 选路 —— `g22 == 1` 时**直接 `call 0x410D1`**（同步）、否则 `ThreadStart(5, 0x410D1)` 起一条优先级 5 的线程；随后循环 `ThreadNext` 直到 `g20 != 1`；最后置 `g22 = 1` 返回。",
+   "purpose_evidence": "以 `0x4034D` 为例：0x40350..0x4037F 十组 `pushstack 245..254` → `popglobal` （g807/g800/g801/g802/g808/g809/g810/g811/g812/g806）；0x40382..0x40388 `g22 == 1` 判断（`jmpcond 0x4039C`）；0x4038D `pushint8 5` + 0x4038F `pushint32 263101`(=0x403BD) → 0x40394 `syscall 136 ThreadStart`；否则 0x4039C `call 0x403BD`；0x403A1..0x403A7 `g20 == 1` 时 0x403AC `call 0x23827`(ThreadNext) 并 `jmp 0x403A1` 回圈；0x403B6 `g22 = 1`；0x403BB `ret`。`0x409FC`（0x409FF..0x40A15 五个实参 → g813/g800/g801/g802/g806；0x40A25 `pushint32 264787`=0x40A53；其余同形）与 `0x4107A`（0x4107D..0x41093 五个实参 → g800/g801/g802/g803/g806；0x410A3 `pushint32 266449`=0x410D1；其余同形）**逐条同模板**，只有实参个数/全局/被启动地址不同。三个被启动者 `0x403BD`/`0x40A53`/`0x410D1` 都在「19 个零调用线程入口」名单里。",
+   "purpose_confidence": "A",
+   "purpose_next": "`g22`（同步标志）与 `g20`（运行中标志）的写者与语义：下一步扫 `popglobal 22` / `popglobal 20` 的全部写点，确认这两者是「已在内层 ⇒ 直接调用」与「子线程结束」的标志。"
   }
  }
 }

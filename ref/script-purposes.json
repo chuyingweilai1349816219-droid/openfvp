@@ -2409,10 +2409,10 @@
    "next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体"
   },
   "0x426A7": {
-   "purpose": "整数转文本 + 输入状态读取（MovieState×3、IntToText×2、Movie×2、InputGetState×2、MovieStop×2；257 条指令）",
-   "evidence": "syscall 统计：MovieState×3、IntToText×2、Movie×2、InputGetState×2、MovieStop×2；4 个调用点；写全局 g285",
-   "confidence": "G",
-   "next": "具体作用的图元/界面未定：下一步读调用者 0x0E75B, 0x234E5 与函数体"
+   "purpose": "**现行 Movie（OP/ED）播放器**（`initstack[2,1]`，257 条，4 个调用点）：`arg1` = 影片号（`-1` ⇒ 走拆除分支 `0x428C8`）；`arg2` 归一成 0/1。播放：置 `g285 = 1` → `0x42255(false)`（音乐淡出）→ 拼 `movie/` + `IntToText(arg1,2)` + **`.wmv`** → `Movie(path,false)`；成功则 prim 292 装载（`0x234E5(292,false,-2)`、`0x35CF2(292,1024,640)`）→ 淡出其它图元 769/770/771/772/773/774/776 → **`MovieState(1)` 轮询**（每帧 `ThreadNext`，直到返回值 `!= true`，期间 `InputGetState` 的 bit 3/1 可提前跳出）→ 收尾按 `arg2` 选 `0x42AC6(50,0/‑2,…)`，再 `MovieStop` + 把 768/772/773/774 重新显示。",
+   "evidence": "0x426AA..0x426B0 `arg1 == -1` → `jmpcond 0x428C8`（拆除）；0x426B7..0x426C0 `arg2 == false` → 0；0x426C2 `g285 = 1`；0x426C7..0x426C8 `call 0x42255(false)`；0x426CD `pushstring 'movie/'`、0x426DE `syscall 24 IntToText(arg1,2)`、0x426E7 `pushstring '.wmv'` → 0x426F4 `syscall 61 Movie`；0x426F8..0x426FA 成功（`!= false`）→ `jmpcond 0x42709` → 0x4274F，失败（`== false`）→ 0x426FF `jmp 0x4282E`；**0x42704 `jmp 0x4270E` 无任何跳转目标指向它，且它紧跟在 0x426FF 的无条件 `jmp` 之后 ⇒ 0x42704 与 0x4270E（`.mpg` 回退段 0x4270E..0x4274A）都是不可达死代码**；0x4274F `pushint16 292` + `pushfalse` + `pushint8 2`/`neg` → 0x42756 `call 0x234E5`；0x4275E `pushint16 1024`/`640` → `0x35CF2`；0x427D1..0x427F9 对 769/770/771/772/773/774/776 七个 prim `call 0x23804`（隐藏）；0x427FE `pushint8 1` → 0x42800 `syscall 62 MovieState`；0x42804..0x42806 `pushtemp != true` → `jmpcond 0x4282E`（结束）；0x4280B `call 0x23827`(ThreadNext)、0x42810/0x42817 `syscall 34 InputGetState` 的 `test 3`/`test 1` OR → 命中即 `jmp 0x4282E`，否则 `jmp 0x427FE` 回圈；0x4282E..0x42854 按 `arg2 != 1`（0x42838 `pushint8 50`+六个 false → `call 0x42AC6`）或 `== 1`（0x4284A `pushint8 50`+`-2` → 同）收尾；0x42859 `syscall 63 MovieStop`；0x4285C..0x4287F 把 774/768/773/772 重新 `call 0x23804(…,1)`（显示）。",
+   "confidence": "A",
+   "next": "① `0x428C8` 拆除分支的完整步骤；② `g285` 的读者；③ `.mpg` 回退段是否在更早版本里可达（与零调用的 `0x4297B` 对照）。"
   },
   "0x42C92": {
    "purpose": "调色板设置（ColorSet×1；169 条指令）",
