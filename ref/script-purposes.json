@@ -1653,10 +1653,10 @@
    "next": null
   },
   "0x78EF2": {
-   "purpose": "素材包装（显示/播放）：`cut_e11_10`（52 条指令）",
-   "evidence": "体内 pushstring：0x78F02 'cut_e11_10'；syscall：PrimSetAlpha×1；2 个调用点",
-   "confidence": "G",
-   "next": null
+   "purpose": "素材包装 `cut_e11_10` 的出现/退场（1 参）：`arg1 == 1` ⇒ 装 prim 480（组 5）到 (512,300)、α 0→255（700ms）+ 700ms 位移（起点 y=100）；否则（含 0 与 −1）α 255→0（400ms）淡出，**且不像 `0x7894F` 那样先推进一帧**",
+   "evidence": "initstack[1,0]；0x78EF9 `eq` + 0x78EFA `jmpcond 0x78F61`（出现/退场分派）。出现支：0x78F12 `call 0x2354B`(480,'cut_e11_10',5,false) → 0x78F1C `syscall 77`（PrimSetAlpha 480,0）→ 0x78F22 `pushint16 1024` + 0x78F27 `div`（512）+ 0x78F28 `pushint16 300` → 0x78F2C `call 0x35AB7`(480,512,300,false) → 0x78F40 `call 0x3F389`(480,0,255,700,…) → 0x78F57 `call 0x3F436`(480,false,100,false,0,700,3,false,1,false) → 0x78F5C `jmp 0x78F76`。退场支：0x78F71 `call 0x3F389`(480,255,0,400,false,false,false,false,1)；0x78F76 `ret`",
+   "confidence": "A",
+   "next": "① 位移实参 (false,100,false,0) 映射到 MotionMove 后是「y≈169 滑到 0」，与 `0x7894F` 的 (false,50,…)→y≈84 不同，差异原因（不同 CG 的入场高度）未查；② `cut_e04`/`cut_e11`/`cut_e21` 三条同模板但时长 700/700/1000 且退场 700/400/800，是逐 CG 手调还是按类型，未查；③ 退场**不推进帧**、出现支也不推进帧，而 `0x7894F` 退场支会推进 —— 三者的调用时序假设未验证"
   },
   "0x78F78": {
    "purpose": "素材包装（显示/播放）：`cut_e12_10`（61 条指令）",
@@ -2259,10 +2259,10 @@
    "next": "具体作用的图元/界面未定：下一步读调用者 0x23804, 0x23890 与函数体"
   },
   "0x3CD9C": {
-   "purpose": "输入闪烁（InputFlash×1；66 条指令）",
-   "evidence": "syscall 统计：InputFlash×1；3 个调用点；写全局 g204",
-   "confidence": "G",
-   "next": "具体作用的图元/界面未定：下一步读调用者 0x24093, 0x36CA6 与函数体"
+   "purpose": "菜单/页切换的一次性动作（无参，`g204` 防重入）：`g204 != true` 时才执行 —— 先按 `g814` 选实参推进一帧（`0x37913`，差一个 −1），置 `g204 = true`，`0x24093(1,false)` → `0x68D79()` → `0x24093(0,false)` 包夹，`InputFlash()` 清输入，`0x42E9C(0,250,…)` 转场，复位 `g204`，再按 `g814` 调 `0x374E8(false,false,false)` 或 `0x374E8(false,false,-1)` 恢复，最后 `g248 == 0` 时调 `0x36CA6`",
+   "evidence": "initstack[0,0]；0x3CDA3 `neq`（g204 != true）+ 0x3CDA4 `jmpcond 0x3CE33`（非真跳过）。按 g814 分支：0x3CDAD `neq`（g814 != true）+ 0x3CDAE `jmpcond 0x3CDC3` → 0x3CDB5 `pushint8 1` + 0x3CDB7 `neg` + 0x3CDB9 `call 0x37913`(false,false,−1,false)，否则 0x3CDC8 `pushint8 1` + 0x3CDCA `neg` + 0x3CDCB `call 0x37913`(false,false,−1,−1)。0x3CDD1 `popglobal 204`（true）→ 0x3CDD7 `call 0x24093`(1,false) → 0x3CDDC `call 0x68D79` → 0x3CDE4 `call 0x24093`(0,false) → 0x3CDE9 `syscall 27`（InputFlash）→ 0x3CDF9 `call 0x42E9C`(0,250,false×4,1,false,false) → 0x3CDFF `popglobal 204`（false）。恢复：0x3CE06 `neq`（g814 != true）+ 0x3CE07 `jmpcond 0x3CE19` → 0x3CE0F `call 0x374E8`(false,false,false) 否则 0x3CE1E `call 0x374E8`(false,false,−1)。0x3CE28 `eq`（g248==0）+ 0x3CE29 `jmpcond 0x3CE33` → 0x3CE2E `call 0x36CA6`；0x3CE33 `ret`",
+   "confidence": "A",
+   "next": "① `g814`（分支键，可能是「AUTO/快进」或「窗口布局」）、`g204`（防重入）、`g248` 三个全局语义未证；② `0x24093`（暂停/恢复）、`0x68D79`、`0x374E8`、`0x36CA6` 四个下游未读；③ 该函数与 `0x3D4A4`（按钮按下：切 prim 79/80、调 0x3C277/0x3C415）可能是同一套菜单切换流程的两半，未归组"
   },
   "0x3D17D": {
    "purpose": "控制脉冲（ControlPulse×1；74 条指令）",
@@ -3009,10 +3009,10 @@
    "next": "文本图元段 **12..31**（20 个）与 UI 图元段 **2500..3499**（1000 个）在这里同时被清 —— 这是「全清」函数；2500..3499 被清两遍（先 null 再 GraphLoad(false)）的原因未证"
   },
   "0x6E46B": {
-   "purpose": "引擎命令组合（InputGetRepeat×1；129 条指令）",
-   "evidence": "syscall 统计：InputGetRepeat×1；2 个调用点；写全局 g1399,g1405,g1410,g1438",
-   "confidence": "G",
-   "next": "具体作用的图元/界面未定：下一步读调用者 0x28312, 0x42E9C 与函数体"
+   "purpose": "OPTION 子界面主循环（1 参 = 界面类型，写 `g1399`）：初始化 `0x70993` → 清 `g1438/g1410/g1441`、两个延迟项 `g1439/g1440 = 99999`、`g3018` 钳到 ≥1 → `0x6E2E1`、`0x28312(false)`、`0x6F14D` → `0x42E9C(0,200,…)` 转场 → 光标 `0x705B7(false,29)`；随后**无限循环**：读 `InputGetRepeat` 存 `g1405`，按 `g1425` 走两套事件分发（`0x6E5DB` / `0x6E6EB`），把「上一项 `g1406` → 当前项 `g1407`」的变化反映到对象表（类型 5 走 `0x6F220`，其它走 `0x6F4A7`），再刷新 `0x6F10C`/`0x7318C`/`0x73196`，`g1441` 为真时处理挂起的 99999 项（`0x6F461`）；`g1410` 为真时跳出循环并调 `0x6E37B` 收尾",
+   "evidence": "initstack[1,1]；0x6E46E `call 0x70993` → 0x6E473 `pushstack 254` + 0x6E475 `popglobal 1399` → 0x6E47A `popglobal 1438`（0）、0x6E47E `popglobal 1410`（false）、0x6E482 `popglobal 1441`（false）、0x6E48A `popglobal 1439`（99999）、0x6E492 `popglobal 1440`（99999）→ 0x6E485/0x6E48D 两处 `pushint32 99999`。`g3018` 钳制：0x6E499 `eq` + 0x6E49E `eq` + 0x6E49F `logor` + 0x6E4A5 `lt` + 0x6E4A6 `logor` + 0x6E4A7 `jmpcond 0x6E4B1` → 0x6E4AE `popglobal 3018`（1）。0x6E4B1 `call 0x6E2E1` → 0x6E4B7 `call 0x28312`(false) → 0x6E4BC `call 0x6F14D` → 0x6E4CE `call 0x42E9C`(0,200,false×4,1,true,false) → 0x6E4D6 `call 0x705B7`(false,29)。循环头 0x6E4DB `pushint8 1` + 0x6E4DD `jmpcond 0x6E5D4`（常量 1 恒真 → 不跳，进循环体）。循环体：0x6E4E2 `syscall 33`（InputGetRepeat）→ 0x6E4E6 `popglobal 1405`；0x6E4ED `eq`（g1425==false）+ 0x6E4EE `jmpcond 0x6E4FD` → 0x6E4F3 `call 0x6E5DB` 否则 0x6E4FD `call 0x6E6EB` + 0x6E506 `call 0x705B7`(g1406,false)。项变化：0x6E511 `neq`（g1407 != g1406）+ 0x6E518 `neq`（g1407 != −1）+ 0x6E519 `logand` + 0x6E51A `jmpcond 0x6E545` → 0x6E522 `garr_read`（garr[1336][g1407]）+ 0x6E527 `eq`（==5）→ 0x6E540 `call 0x6F220`(g1407,false)，否则 0x6E532 `call 0x6F4A7`(g1407,2)。0x6E54C `jmpcond 0x6E556`（g1406 != −1）→ 0x6E551 `call 0x6F10C`。退出判定 0x6E55A `eq`（g1410==true）+ 0x6E55B `jmpcond 0x6E565` → 0x6E560 `jmp 0x6E5D4`（退出）。0x6E565 `call 0x7318C` → 0x6E56B `call 0x70944`(false) → 0x6E570 `call 0x73196`。延迟项：0x6E579 `eq`（g1441==true）+ 0x6E57A `jmpcond 0x6E5CF` → 0x6E587 `neq`（g1440 != 99999）→ 0x6E597 `popglobal 1440`（99999）→ 0x6E59C `call 0x6F461`；0x6E5A9 `neq`（g1439 != 99999）→ 0x6E5B9 `popglobal 1439` → 0x6E5BE `call 0x6F461` → 0x6E5C6 `call 0x6F4A7`(slot0,false) → 0x6E5CC `popglobal 1441`（false）；0x6E5CF `jmp 0x6E4DB`。退出：0x6E5D4 `call 0x6E37B` → 0x6E5D9 `ret`",
+   "confidence": "A",
+   "next": "① 循环里 0x6E5DB / 0x6E6EB 两套事件分发（g1425 选）是核心但未读，键盘/鼠标两条路径的差异未定；② `0x70993`（初始化）、`0x6E2E1`、`0x6F4A7`、`0x6F461`、`0x7268A` 六个下游只到「调了谁」；③ `g1405`（重复键）、`g1406`/`g1407`（上一项/当前项）、`g1410`（退出）、`g1425`（输入源）、`g1439`/`g1440`（延迟项）、`g1441`（延迟处理中）七个状态全局的写入端未扫；④ 循环条件 `pushint8 1` 是「恒真」写法，退出只能靠 `g1410`，已证但风格上要留意"
   },
   "0x6E5DB": {
    "purpose": "prim 命中测试 + 按键按下读取（PrimHit×1、InputGetDown×1；109 条指令）",
@@ -3105,16 +3105,16 @@
    "next": "① `0x71277`（376 条，G）是声音面板装载器、`0x6E46B`（129 条，G）是音量步进器 —— 两条未读，导致 1/2/3 三个操作码的具体效果只到「调了谁」；② `g1411` 的 65535 续项机制说明 0x7076A 在一个事件里会被连调多次，调用点未统计；③ `g1312`/`g1557` 与 prim 36 的关系未证；④ `0x42E9C(0,250,…)` 是标准转场，但第 2 实参 250 的含义（时长？）需回查 §过场文档"
   },
   "0x7088D": {
-   "purpose": "引擎命令组合（WindowMode×6；68 条指令）",
-   "evidence": "syscall 统计：WindowMode×6；3 个调用点；写全局 g2626",
-   "confidence": "G",
-   "next": "具体作用的图元/界面未定：下一步读调用者 0x709B4, 0x71985 与函数体"
+   "purpose": "窗口模式切换/恢复（1 参）：`arg1 == 1` ⇒ 查 `WindowMode(2)`（当前模式），非 0 时用 `g3014`（保存的模式）恢复 —— `g2626 = g3014` 后 `WindowMode(g2626)`；为 0 时把 `g2626` 记成 `WindowMode(2)` 的返回值。否则（切换）⇒ `g2626 != 0` 时归零并 `WindowMode(0)`，否则 `g2626 = g3014` 并 `WindowMode(g3014)` + `WindowMode(1)`。随后若 `g1404 == true` 调 `0x709B4(1, g2626)`，若 `g1422 == 1` 则遍历 `garr[1353]` 中值为 1 的行调 `0x71985(i, false)` 重建",
+   "evidence": "initstack[1,1]；0x70894 `eq` + 0x70895 `jmpcond 0x708C7`（恢复/切换分派）。恢复支：0x7089A `pushint8 0`（比较值）+ 0x7089E `syscall 147`（WindowMode 2）+ 0x708A2 `neq` + 0x708A3 `jmpcond 0x708B9` → 非 0 时 0x708AB `popglobal 2626`（= g3014）+ 0x708B1 `syscall 147`（WindowMode g2626）；为 0 时 0x708BB `syscall 147`（WindowMode 2）+ 0x708BF `popglobal 2626`。切换支：0x708C7 `pushglobal 2626` + 0x708CC `neq` + 0x708CD `jmpcond 0x708E2` → 非 0 时 0x708D4 `popglobal 2626`（0）+ 0x708DA `syscall 147`（WindowMode 0）；为 0 时 0x708E5 `popglobal 2626`（= g3014）+ 0x708EB `syscall 147`（WindowMode g3014）+ 0x708F0 `syscall 147`（WindowMode 1）。后续：0x708F7 `eq`（g1404==true）+ 0x708F8 `jmpcond 0x70942` → 0x70902 `call 0x709B4`(1,g2626)；0x7090C `eq`（g1422==1）+ 0x7090D `jmpcond 0x70942` → 循环 0x70918 `pushglobal 1314` + 0x7091B `lt` + 0x7091C `jmpcond 0x70942`：0x70923 `garr_read`（garr[1353][i]）+ 0x70928 `eq`（==1）→ 0x70931 `call 0x71985`(i,false)；0x7093A `add` + 0x7093B `copystack 0` + 0x7093D `jmp 0x70916`；0x70942 `ret`",
+   "confidence": "A",
+   "next": "① `WindowMode(2)` 的返回值语义已由引擎文档给出（返回当前模式；当前为 2 时返回 −1；模式 0/1 = 窗口/全屏），本函数就是在这张表上做「恢复/切换」；② `g3014`（保存的模式）、`g1404`、`g1422`、`g2626` 四个全局写入端未扫；③ `0x709B4`（窗口模式下游重建）与 `0x71985`（单行重建）未读 —— 这两条决定「切窗口后图元怎么重排」"
   },
   "0x70A9B": {
-   "purpose": "图元可见性设置（PrimSetDraw×2；56 条指令）",
-   "evidence": "syscall 统计：PrimSetDraw×2；2 个调用点；写全局 （无）",
-   "confidence": "G",
-   "next": "具体作用的图元/界面未定：下一步读调用者 0x26A63, 0x70707 与函数体"
+   "purpose": "OPTION 单行重绘（1 参 = 行号）：从对象表取该行 8 列参数交给 `0x70707`（sprite 配置器，末参常量 **2502**）；若该行类型为 3 且 `g1408 == garr[1352][行]`，调 `0x26A63(g1408, false)`（音量状态机）；若类型为 11 且 `garr[1351][行] == 0` 则把该行图元 `PrimSetDraw(…,0)` 隐藏（否则 1）；最后 `0x7268A(行, false)`",
+   "evidence": "initstack[1,0]；0x70AA0/0x70AA5/0x70AAA/0x70AAF/0x70AB4/0x70AB9/0x70ABE/0x70AC3 八次 `garr_read`（garr[1337]..garr[1344] 的第 arg1 行）→ 0x70AC6 `pushint16 2502` + 0x70AC9 `call 0x70707`。类型 3 + 音量：0x70AD0 `garr_read`（garr[1336][arg1]）+ 0x70AD5 `eq`（==3）+ 0x70ADB `garr_read`（garr[1352][arg1]）+ 0x70ADE `eq`（== g1408）+ 0x70ADF `logand` + 0x70AE0 `jmpcond 0x70AEE` → 0x70AE9 `call 0x26A63`(g1408,false)。类型 11 + 显隐：0x70AF0 `garr_read`（garr[1336][arg1]）+ 0x70AF5 `eq`（==11）+ 0x70AF8 `garr_read`（garr[1351][arg1]）+ 0x70AFD `eq`（==0）+ 0x70AFE `logand` + 0x70AFF `jmpcond 0x70B13` → 0x70B0B `syscall 79`（PrimSetDraw garr[1337],0）否则 0x70B1A `syscall 79`（garr[1337],1）。0x70B20 `call 0x7268A`(arg1,false)；0x70B25 `ret`",
+   "confidence": "A",
+   "next": "① `0x70707`（sprite 配置器）、`0x7268A`、`0x26A63`（2,054 条音量状态机，G）三者未读；② 常量 2502 与 `0x67313`(250x)/`0x6741E`(2501)/`0x67453`(2503) 是同一批 sprite 类型号，编号规律未查；③ 类型 3 = 音量类、类型 11 = 开关类（`garr[1351]` 是它的值列）是**推定**，需与 `docs/option-screen.md` 的控件表核对"
   },
   "0x70BA0": {
    "purpose": "图元 alpha/淡入淡出设置 + 图元可见性设置（PrimSetAlpha×1、PrimSetDraw×1；175 条指令）",

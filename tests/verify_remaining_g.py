@@ -30,11 +30,11 @@ SCRIPT = os.path.join(ROOT, 'scripts', 'assess-remaining-g.py')
 TYPES = os.path.join(ROOT, 'ref', 'remaining-g-types.json')
 CLASSIFY = os.path.join(ROOT, 'scripts', 'classify-remaining-g.py')
 
-# Frozen snapshot recomputed at round 319: key -> (name, count, instr).
+# Frozen snapshot recomputed at round 320: key -> (name, count, instr).
 # Regenerate with scripts/classify-remaining-g.py after any lift to A.
 TYPES_SCHEMA = 'fvp-remaining-g-types-v1'
-TYPES_FUNCS = 230
-TYPES_INSTR = 121489
+TYPES_FUNCS = 225
+TYPES_INSTR = 121118
 EXPECTED_TYPES = {
     'A': ('剧情对白事件流', 10, 46913),
     'B': ('スタッフロール', 2, 8852),
@@ -44,13 +44,13 @@ EXPECTED_TYPES = {
     'F': ('背景帧序列数据表', 1, 1893),
     'G': ('纯状态机/标志计算', 7, 2151),
     'H': ('输入驱动菜单/模态 UI', 21, 10300),
-    'I': ('输入轮询/光标包装', 21, 5949),
+    'I': ('输入轮询/光标包装', 19, 5754),
     'J': ('位移动画执行器', 40, 8718),
     'K': ('音频设置/播放控制', 3, 2274),
-    'L': ('图元装载/演出包装', 57, 14959),
+    'L': ('图元装载/演出包装', 55, 14851),
     'M': ('存档界面/读写', 4, 383),
     'N': ('文本排版/显示控制', 3, 438),
-    'O': ('其它引擎 syscall', 13, 2862),
+    'O': ('其它引擎 syscall', 12, 2794),
     'P': ('数据表(字符串为主)', 14, 2606),
     'Q': ('纯脚本逻辑(无 syscall)', 23, 5541),
 }

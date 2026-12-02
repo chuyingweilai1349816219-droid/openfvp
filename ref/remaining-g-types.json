@@ -1,8 +1,8 @@
 {
  "schema": "fvp-remaining-g-types-v1",
  "note": "由 scripts/classify-remaining-g.py 生成：对 purpose_confidence == \"G\" 的函数按 opcode 画像机器分类，口径见脚本 docstring，可用 --check 复算校验。",
- "total_functions": 230,
- "total_instr": 121489,
+ "total_functions": 225,
+ "total_instr": 121118,
  "types": [
   {
    "key": "A",
@@ -75,8 +75,8 @@
   {
    "key": "L",
    "name": "图元装载/演出包装",
-   "count": 57,
-   "instr": 14959,
+   "count": 55,
+   "instr": 14851,
    "entries": [
     {
      "fn": "0x6478E",
@@ -351,16 +351,6 @@
     {
      "fn": "0x79142",
      "instr": 59,
-     "callers": 2
-    },
-    {
-     "fn": "0x70A9B",
-     "instr": 56,
-     "callers": 2
-    },
-    {
-     "fn": "0x78EF2",
-     "instr": 52,
      "callers": 2
     }
    ]
@@ -755,8 +745,8 @@
   {
    "key": "I",
    "name": "输入轮询/光标包装",
-   "count": 21,
-   "instr": 5949,
+   "count": 19,
+   "instr": 5754,
    "entries": [
     {
      "fn": "0x3FBDC",
@@ -819,11 +809,6 @@
      "callers": 1
     },
     {
-     "fn": "0x6E46B",
-     "instr": 129,
-     "callers": 2
-    },
-    {
      "fn": "0x68D79",
      "instr": 118,
      "callers": 1
@@ -857,11 +842,6 @@
      "fn": "0x7475B",
      "instr": 68,
      "callers": 1
-    },
-    {
-     "fn": "0x3CD9C",
-     "instr": 66,
-     "callers": 3
     }
    ]
   },
@@ -991,8 +971,8 @@
   {
    "key": "O",
    "name": "其它引擎 syscall",
-   "count": 13,
-   "instr": 2862,
+   "count": 12,
+   "instr": 2794,
    "entries": [
     {
      "fn": "0x6B4CC",
@@ -1053,11 +1033,6 @@
      "fn": "0x3D17D",
      "instr": 74,
      "callers": 1
-    },
-    {
-     "fn": "0x7088D",
-     "instr": 68,
-     "callers": 3
     }
    ]
   },
