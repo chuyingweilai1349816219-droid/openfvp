@@ -2951,3 +2951,33 @@ step=50000 fnv=e0b7c85f640af4b4
 
 固定参数：`--steps 3000000 --render-every 50000` + 掩码轮播 + 五字号图集全载。基线文件
 `tests/render-hash-baseline.json`。无游戏数据/字体时自动 SKIP。
+
+### 34 第 368 轮：确定性基线覆盖到 12M 步 + 帧对照表 `frame-map.py`
+
+**1）确定性基线加深**：`tests/verify_render_determinism.py` 的采样从
+`--steps 3000000 --render-every 50000` 改为 **`--steps 12000000 --render-every 200000`**
+（仍 61 帧，但覆盖到**角色 CG 场景**），基线重写为
+`{"steps":"12000000","render_every":"200000","frames":61,"sha256":"ec191a7b…"}`。
+两次跑仍逐字节一致（6 项全过）。
+
+**2）新工具 `scripts/frame-map.py`**：把两份 sidecar 按 `step=` 合并成**帧对照表**：
+
+```powershell
+.\bin\fvp-headless.exe <hcb> --steps 12000000 --render-every 200000 `
+    --frame-hash-log out\fh.txt --dump-text-prims out\tp.txt ...
+.\out\pyenv\runner.exe scripts\frame-map.py --hash out\fh.txt --text out\tp.txt `
+    --out tests\frame-map.json
+```
+
+产物 `tests/frame-map.json`（**只有几何/计数与 8 字节指纹，不含画面**）：
+61 帧（step 2000 → 12,000,000），其中 **13 帧有可见文本**；每帧带
+`prim/tw/abs/draw/alpha/lines/size` 与 `fnv`。
+
+**3）新门禁 `tests/verify_frame_map.py`**（**7 项全过**）：用合成 sidecar 钉住 ——
+① 只保留两边都有的 step；② fnv 与几何来自正确输入；③ summary 两个计数正确；
+④ `--min-step` 过滤；⑤ `--max-frames` 截断；⑥ 输出合法 JSON 且带 `note`；⑦ 工具退出码 0。
+已接入 `tests/run_all.py`（`--only verify_frame_map` PASS）。
+
+**踩到的坑（记录）**：门禁最初用 `tempfile.mkdtemp()` 写系统临时目录，被沙箱拒绝
+（`PermissionError` + `[sandbox: file access denied under workspace-write mode]`）。
+改为在工作区 `out/framemap-test/` 下建临时目录即可 —— 后续写这类测试都按此办理。

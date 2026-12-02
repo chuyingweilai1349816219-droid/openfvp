@@ -33,8 +33,8 @@ BASELINE = os.path.join(HERE, 'render-hash-baseline.json')
 LOG1 = os.path.join(OUT, 'render-hash-1.txt')
 LOG2 = os.path.join(OUT, 'render-hash-2.txt')
 
-STEPS = '3000000'
-RENDER_EVERY = '50000'
+STEPS = '12000000'      # 覆盖到角色 CG 场景（约 12M 步）
+RENDER_EVERY = '200000'  # 12M/200k = 60 帧，跑得动
 MIN_FRAMES = 40
 LINE_RE = re.compile(r'^step=\d+ fnv=[0-9a-f]{16}$')
 

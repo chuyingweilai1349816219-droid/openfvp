@@ -4,6 +4,23 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-03（五百零三续）：确定性基线覆盖 12M + 帧对照表 `frame-map.py`
+
+第 368 轮（实现阶段第 31 轮）：
+
+- **确定性基线加深**：`tests/verify_render_determinism.py` 采样从 3M/50k 改为
+  **12M 步 / `--render-every 200000`**（仍 61 帧，但覆盖到**角色 CG 场景**），基线重写为
+  `{"steps":"12000000","render_every":"200000","frames":61,"sha256":"ec191a7b…"}`；两次跑仍逐字节一致（6 项）。
+- **新工具 `scripts/frame-map.py`**：把 `--frame-hash-log`（每帧画布指纹）与 `--dump-text-prims`
+  （每帧文本图元几何）按 `step=` 合并成**帧对照表**。产物 `tests/frame-map.json`：
+  61 帧（step 2000 → 12,000,000），其中 **13 帧有可见文本**；每帧含 `fnv` 与
+  `prim/tw/abs/draw/alpha/lines/size` —— **只有几何/计数与 8 字节指纹，不含画面**。
+- **新门禁 `tests/verify_frame_map.py`**（**7 项全过**）：合成 sidecar 钉住 step 交集、fnv/几何来源、
+  summary 计数、`--min-step`、`--max-frames`、JSON+note、退出码；已接入 `tests/run_all.py`。
+- **踩坑记录**：门禁最初用 `tempfile.mkdtemp()` 写系统临时目录被沙箱拒绝
+  （`[sandbox: file access denied under workspace-write mode]`），改为工作区 `out/framemap-test/` 后通过。
+- **回归**：`tests/compare.py` 仍 **PASS**；`verify_render_determinism` 6/6。
+
 ## [未发布] — 2026-12-03（五百零二续）：人名板结案（本作不显示）+ 渲染确定性基线
 
 第 367 轮（实现阶段第 30 轮）：

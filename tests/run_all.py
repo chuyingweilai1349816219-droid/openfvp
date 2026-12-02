@@ -335,6 +335,12 @@ def build_steps(args):
                                'draw==0 skips; alpha==0 frame equals the '
                                'no-text frame byte for byte'))
 
+    # 4h10. frame-map.py tool gate (merge hash log + text-prim dump)
+    vfm = os.path.join(HERE, 'verify_frame_map.py')
+    steps.append(Step('verify_frame_map.py', [PY, '-X', 'utf8', vfm], 120,
+                      note='step intersection, fnv/geometry mapping, summary '
+                           'counts, --min-step / --max-frames'))
+
     # 4h9. render determinism (per-frame canvas fingerprints, needs game data)
     vrd = os.path.join(HERE, 'verify_render_determinism.py')
     steps.append(Step('verify_render_determinism.py', [PY, '-X', 'utf8', vrd],

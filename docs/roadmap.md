@@ -736,3 +736,13 @@ MISSING              0
 - 新门禁 `tests/verify_render_determinism.py`（**6 项全过**，帧数 61、两次跑逐字节一致、
   序列 sha256 与 `tests/render-hash-baseline.json` 一致）；已接入 `run_all`。
 
+
+### 第 368 轮：确定性基线覆盖 12M + 帧对照表
+
+- `verify_render_determinism.py` 采样改为 **12M 步 / render-every 200000**（61 帧，覆盖角色 CG 场景），
+  基线 `sha256=ec191a7b…`，6 项全过。
+- 新工具 `scripts/frame-map.py`：把 `--frame-hash-log` 与 `--dump-text-prims` 按 step 合并成帧对照表；
+  产物 `tests/frame-map.json`（61 帧、13 帧有可见文本，只有几何/计数/指纹）。
+- 新门禁 `verify_frame_map.py`（**7 项**，合成 sidecar；已接 run_all）。
+- 坑：测试不能用系统 temp（沙箱只允许写工作区），改用 `out/framemap-test/`。
+
