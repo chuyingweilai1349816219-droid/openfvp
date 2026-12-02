@@ -2679,10 +2679,10 @@
    "next": "具体作用的图元/界面未定：下一步读调用者 0x23827, 0x3F436 与函数体"
   },
   "0x5DDD0": {
-   "purpose": "位移 S2 测试（等待）（MotionMoveS2Test×4；164 条指令）",
-   "evidence": "syscall 统计：MotionMoveS2Test×4；1 个调用点；写全局 （无）",
-   "confidence": "G",
-   "next": "具体作用的图元/界面未定：下一步读调用者 0x23827, 0x3F53E 与函数体"
+   "purpose": "**两段位移动画 + 轮询等待（7 参，164 条）**：`arg7`（时长）缺省 **225**，再按 `g1587`/`g245`/`g1574` 修正（`g1587==1 && g245==false` → `÷3×2`；`g1587==0 && g245==false` → 1；`g1574==false` → 1）→ `arg2` 选位移量 **-400 / -400 / +400 / 0**（取 0 / -1 / 2 / 其它）→ **第一段**：对 `arg1` 与 `arg1+1` 各发一次 `0x3F53E(arg1, false, 850+d, false, 850+d, 时长, 3, false, false, false)`（MotionMoveS2 执行器）→ **轮询** `MotionMoveS2Test(arg1)` 与 `MotionMoveS2Test(arg1+1)`，任一为真则 `0x23827()`（ThreadNext）后回到轮询（**等两段都停**）→ **第二段**：同样两次 `0x3F53E(... 1000+d ...)` 但模式码 **2**，再同样轮询等待 → `ret`。",
+   "evidence": "initstack[7,2]（args 槽 248..254 = arg1..arg7）；函数体 0x5DDD0..0x5DF28（164 条）；时长缺省：0x5DDD3 `arg7 != false` → `local1 = arg7`，否则 0x5DDE5 `pushint16 225` → `copystack 1`；修正一：0x5DDEA..0x5DDF6 `g1587 == 1 && g245 == false` → 0x5DDFB..0x5DE03 `local1 = local1 / 3 * 2`；修正二：0x5DE05..0x5DE11 `g1587 == 0 && g245 == false` → 0x5DE16 `local1 = 1`；修正三：0x5DE1A..0x5DE1F `g1574 == false` → 0x5DE24 `local1 = 1`；位移量：0x5DE28 `arg2 == 0` → 0x5DE32 `-400`；0x5DE3D `arg2 == -1` → 0x5DE48 `-400`；0x5DE53 `arg2 == 2` → 0x5DE5D `+400`；否则 0x5DE67 `0`；第一段：0x5DE6B..0x5DE81 压 `arg1, false, 850+d, false, 850+d, local1, 3, false×3` → 0x5DE82 `call 0x3F53E`；0x5DE87..0x5DEA0 同形但 prim = `arg1 + 1` → 0x5DEA1 `call 0x3F53E`；轮询：0x5DEA8 `MotionMoveS2Test(arg1)`、0x5DEB3 `MotionMoveS2Test(arg1+1)` → `logor` → 0x5DEBA `jmpcond`；为真（还在动）→ 0x5DEBF `call 0x23827`（ThreadNext）→ 0x5DEC4 `jmp` 回 0x5DEA6（循环）；第二段：0x5DEC9..0x5DEDF 同形但基值 `1000+d`、模式码 **2** → 0x5DEE0 `call 0x3F53E`；0x5DEE5..0x5DEFE prim = arg1+1；再 0x5DF06/0x5DF11 `MotionMoveS2Test` 轮询 → 0x5DF1D `call 0x23827`；`ret`。",
+   "confidence": "A",
+   "next": "`arg1`/`arg3..arg6` 的名字未定（arg1 = prim，arg3..arg6 本函数完全没读）；`local0` 的 850 / 1000 基值与 ±400 位移量的语义（屏幕坐标？）未与引擎换算核对；`g1587`/`g245`/`g1574` 只证是时长修正门控，语义未定"
   },
   "0x5DF29": {
    "purpose": "位移 S2 测试（等待）（MotionMoveS2Test×8；260 条指令）",

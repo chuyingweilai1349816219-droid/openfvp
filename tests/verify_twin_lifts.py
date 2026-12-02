@@ -15,7 +15,7 @@
   1. `ref/script-twin-lifts.json` 与 `scripts/diff-twin-lifts.py` 重算一致（3 条）；
   2. 每条都写出活孪生地址 + 差异条数 + 差异清单（至少 1 条差异必须出现在证据里）；
   3. 差异只允许 `pushint8/pushint16/pushint32/pushstring`（`diffs == 0` 表示完全相同的重复函数）；
-  4. 28 条里 11 条属零调用桶、17 条属主索引，两边都是 confidence=A；
+  4. 30 条里 11 条属零调用桶、19 条属主索引，两边都是 confidence=A；
   5. 未被收的仍在 JSON 的 `no_twin` / `twin_not_a` 里被点名（不静默丢弃）。
 
 缺 iroseka.hcb 时打印 SKIP 并返回 0。
@@ -36,7 +36,7 @@ EXTRACT = os.path.join(ROOT, 'scripts', 'diff-twin-lifts.py')
 HCB = os.path.join(r'C:\Users\Mechrevo\Downloads', '五彩斑斓的世界HD',
                    'iroseka.hcb')
 
-WANT = 28
+WANT = 30
 IMM = {'pushint8', 'pushint16', 'pushint32', 'pushstring'}
 CASES = {'0x10B70': '0x10102', '0x10CF2': '0x10102', '0x1105E': '0x10102'}
 
@@ -85,17 +85,17 @@ def main():
          json.load(io.open(FUNCS, encoding='utf-8'))['functions']}
     bad2 = [k for k in P
             if (Z.get(k) or F.get(k) or {}).get('purpose_confidence') != 'A']
-    check(not bad2, '28 条（零调用桶 + 主索引）都是 A（异常 %r）' % (bad2[:3],))
+    check(not bad2, '30 条（零调用桶 + 主索引）都是 A（异常 %r）' % (bad2[:3],))
     nz = sum(1 for k in P if k in Z)
-    check(nz == 11 and len(P) - nz == 17,
-          '28 条 = 11 零调用桶 + 17 主索引（实得 %d + %d）' % (nz, len(P) - nz))
+    check(nz == 11 and len(P) - nz == 19,
+          '30 条 = 11 零调用桶 + 19 主索引（实得 %d + %d）' % (nz, len(P) - nz))
 
     if os.path.isfile(HCB) and os.path.isfile(EXTRACT):
         r = subprocess.run([sys.executable, EXTRACT, '--check'],
                            capture_output=True, text=True)
         print('   diff-twin-lifts --check rc=%d %s'
               % (r.returncode, (r.stdout or '').strip()[:90]))
-        check(r.returncode == 0, '28 条与 HCB 重算一致')
+        check(r.returncode == 0, '30 条与 HCB 重算一致')
     else:
         print('SKIP: 缺 HCB 或 extract 脚本 -> 重算跳过')
 
@@ -104,7 +104,7 @@ def main():
         for f in fails:
             print('  -', f)
         return 1
-    print('OK: 活孪生骨架 28 条（11 零调用桶 + 17 主索引，差异仅立即数）抬 A；'
+    print('OK: 活孪生骨架 30 条（11 零调用桶 + 19 主索引，差异仅立即数）抬 A；'
           '剩余零调用桶 G 在 no_twin / twin_not_a 里点名')
     return 0
 

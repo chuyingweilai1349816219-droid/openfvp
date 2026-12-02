@@ -51022,10 +51022,10 @@
    "immediates_n": 8,
    "strings": [],
    "sig": "MotionMoveS2Test",
-   "purpose": "位移 S2 测试（等待）（MotionMoveS2Test×4；164 条指令）",
-   "purpose_evidence": "syscall 统计：MotionMoveS2Test×4；1 个调用点；写全局 （无）",
-   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x23827, 0x3F53E 与函数体",
-   "purpose_confidence": "G"
+   "purpose": "**两段位移动画 + 轮询等待（7 参，164 条）**：`arg7`（时长）缺省 **225**，再按 `g1587`/`g245`/`g1574` 修正（`g1587==1 && g245==false` → `÷3×2`；`g1587==0 && g245==false` → 1；`g1574==false` → 1）→ `arg2` 选位移量 **-400 / -400 / +400 / 0**（取 0 / -1 / 2 / 其它）→ **第一段**：对 `arg1` 与 `arg1+1` 各发一次 `0x3F53E(arg1, false, 850+d, false, 850+d, 时长, 3, false, false, false)`（MotionMoveS2 执行器）→ **轮询** `MotionMoveS2Test(arg1)` 与 `MotionMoveS2Test(arg1+1)`，任一为真则 `0x23827()`（ThreadNext）后回到轮询（**等两段都停**）→ **第二段**：同样两次 `0x3F53E(... 1000+d ...)` 但模式码 **2**，再同样轮询等待 → `ret`。",
+   "purpose_evidence": "initstack[7,2]（args 槽 248..254 = arg1..arg7）；函数体 0x5DDD0..0x5DF28（164 条）；时长缺省：0x5DDD3 `arg7 != false` → `local1 = arg7`，否则 0x5DDE5 `pushint16 225` → `copystack 1`；修正一：0x5DDEA..0x5DDF6 `g1587 == 1 && g245 == false` → 0x5DDFB..0x5DE03 `local1 = local1 / 3 * 2`；修正二：0x5DE05..0x5DE11 `g1587 == 0 && g245 == false` → 0x5DE16 `local1 = 1`；修正三：0x5DE1A..0x5DE1F `g1574 == false` → 0x5DE24 `local1 = 1`；位移量：0x5DE28 `arg2 == 0` → 0x5DE32 `-400`；0x5DE3D `arg2 == -1` → 0x5DE48 `-400`；0x5DE53 `arg2 == 2` → 0x5DE5D `+400`；否则 0x5DE67 `0`；第一段：0x5DE6B..0x5DE81 压 `arg1, false, 850+d, false, 850+d, local1, 3, false×3` → 0x5DE82 `call 0x3F53E`；0x5DE87..0x5DEA0 同形但 prim = `arg1 + 1` → 0x5DEA1 `call 0x3F53E`；轮询：0x5DEA8 `MotionMoveS2Test(arg1)`、0x5DEB3 `MotionMoveS2Test(arg1+1)` → `logor` → 0x5DEBA `jmpcond`；为真（还在动）→ 0x5DEBF `call 0x23827`（ThreadNext）→ 0x5DEC4 `jmp` 回 0x5DEA6（循环）；第二段：0x5DEC9..0x5DEDF 同形但基值 `1000+d`、模式码 **2** → 0x5DEE0 `call 0x3F53E`；0x5DEE5..0x5DEFE prim = arg1+1；再 0x5DF06/0x5DF11 `MotionMoveS2Test` 轮询 → 0x5DF1D `call 0x23827`；`ret`。",
+   "purpose_next": "`arg1`/`arg3..arg6` 的名字未定（arg1 = prim，arg3..arg6 本函数完全没读）；`local0` 的 850 / 1000 基值与 ±400 位移量的语义（屏幕坐标？）未与引擎换算核对；`g1587`/`g245`/`g1574` 只证是时长修正门控，语义未定",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x5DF29",
@@ -51122,10 +51122,10 @@
    "immediates_n": 8,
    "strings": [],
    "sig": "MotionMoveS2Test",
-   "purpose": "位移 S2 测试（等待）（MotionMoveS2Test×4；164 条指令）",
-   "purpose_evidence": "syscall 统计：MotionMoveS2Test×4；1 个调用点；写全局 （无）",
-   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x23827, 0x3F53E 与函数体",
-   "purpose_confidence": "G"
+   "purpose": "**活孪生骨架的另一条语句（A：逐条比对）**：与活函数 `0x5DDD0` 的指令骨架逐条同一（opcode 序列 / `call` 目标 / 全局号 / 槽号 / `syscall` 号全同，164 条指令一一对应），**只有 9 处立即数不同**。⇒ 同一句型的另一条语句，语义随活孪生 `0x5DDD0`：**两段位移动画 + 轮询等待（7 参，164 条）**：`arg7`（时长）缺省 **225**，再按 `g1587`",
+   "purpose_evidence": "活孪生 `0x5DDD0`（164 条指令，confidence=A）；本条 `0x5E547`（164 条）。骨架键一致（pushint*/pushstring 立即数抹平后逐条相等）。逐条差异 9 处：0x5E55C[pushint16] `pushint16 [145]` → 活侧 `[225]`；0x5E5E5[pushint16] `pushint16 [1500]` → 活侧 `[850]`；0x5E5EC[pushint16] `pushint16 [1500]` → 活侧 `[850]`；0x5E5F4[pushint8] `pushint8 [2]` → 活侧 `[3]`；0x5E604[pushint16] `pushint16 [1500]` → 活侧 `[850]`；0x5E60B[pushint16] `pushint16 [1500]` → 活侧 `[850]`；0x5E613[pushint8] `pushint8 [2]` → 活侧 `[3]`；0x5E652[pushint8] `pushint8 [3]` → 活侧 `[2]`；…共 9 处。",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x5E6A0",
@@ -51147,10 +51147,10 @@
    "immediates_n": 8,
    "strings": [],
    "sig": "MotionMoveS2Test",
-   "purpose": "位移 S2 测试（等待）（MotionMoveS2Test×4；164 条指令）",
-   "purpose_evidence": "syscall 统计：MotionMoveS2Test×4；1 个调用点；写全局 （无）",
-   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x23827, 0x3F53E 与函数体",
-   "purpose_confidence": "G"
+   "purpose": "**活孪生骨架的另一条语句（A：逐条比对）**：与活函数 `0x5DDD0` 的指令骨架逐条同一（opcode 序列 / `call` 目标 / 全局号 / 槽号 / `syscall` 号全同，164 条指令一一对应），**只有 5 处立即数不同**。⇒ 同一句型的另一条语句，语义随活孪生 `0x5DDD0`：**两段位移动画 + 轮询等待（7 参，164 条）**：`arg7`（时长）缺省 **225**，再按 `g1587`",
+   "purpose_evidence": "活孪生 `0x5DDD0`（164 条指令，confidence=A）；本条 `0x5E6A0`（164 条）。骨架键一致（pushint*/pushstring 立即数抹平后逐条相等）。逐条差异 5 处：0x5E6B5[pushint16] `pushint16 [200]` → 活侧 `[225]`；0x5E73E[pushint16] `pushint16 [1150]` → 活侧 `[850]`；0x5E745[pushint16] `pushint16 [1150]` → 活侧 `[850]`；0x5E75D[pushint16] `pushint16 [1150]` → 活侧 `[850]`；0x5E764[pushint16] `pushint16 [1150]` → 活侧 `[850]`。",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x5E7F9",

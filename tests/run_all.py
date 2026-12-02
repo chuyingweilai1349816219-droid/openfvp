@@ -783,7 +783,7 @@ def build_steps(args):
     steps.append(Step('verify_evidence_addresses.py',
                       [PY, '-X', 'utf8', vea], 600,
                       skip_reason=None,
-                      note='evidence-address gate: 11,791 address+mnemonic claims across 8 '
+                      note='evidence-address gate: 11,799 address+mnemonic claims across 8 '
                            'purpose sources are resolved against HCB instruction starts with '
                            'matching opcodes; 0 mismatches (852 were fixed this round)'))
 
@@ -792,7 +792,7 @@ def build_steps(args):
     steps.append(Step('verify_twin_lifts.py',
                       [PY, '-X', 'utf8', vtl], 600,
                       skip_reason=None,
-                      note='twin-of-live gate: 28 functions (11 zero-call + 17 main index) lifted '
+                      note='twin-of-live gate: 30 functions (11 zero-call + 19 main index) lifted '
                            'to A via skeleton identity against hand-read representatives '
                            '(0x10102 / 0x0E827 / 0x10280 / 0x14BC3; jump targets compared by '
                            'in-body index); zero bucket now A 1,189 / G 0'))

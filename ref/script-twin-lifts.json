@@ -2,7 +2,7 @@
  "schema": "fvp-script-twin-lifts/1",
  "source": "iroseka.hcb + ref/script-functions.json（活孪生必须 confidence=A）",
  "rule": "a zero-call G function lifts when: skeleton (opcode/call-target/global/slot/syscall, with pushint*/pushstring immediates blanked) equals exactly one live main-index function whose confidence is A, and every differing instruction is a pushint*/pushstring immediate",
- "count": 28,
+ "count": 30,
  "no_twin": [],
  "twin_not_a": [],
  "purposes": {
@@ -2334,6 +2334,182 @@
      ],
      "live": [
       "BGS001"
+     ]
+    }
+   ]
+  },
+  "0x5E547": {
+   "purpose": "**活孪生骨架的另一条语句（A：逐条比对）**：与活函数 `0x5DDD0` 的指令骨架逐条同一（opcode 序列 / `call` 目标 / 全局号 / 槽号 / `syscall` 号全同，164 条指令一一对应），**只有 9 处立即数不同**。⇒ 同一句型的另一条语句，语义随活孪生 `0x5DDD0`：**两段位移动画 + 轮询等待（7 参，164 条）**：`arg7`（时长）缺省 **225**，再按 `g1587`",
+   "evidence": "活孪生 `0x5DDD0`（164 条指令，confidence=A）；本条 `0x5E547`（164 条）。骨架键一致（pushint*/pushstring 立即数抹平后逐条相等）。逐条差异 9 处：0x5E55C[pushint16] `pushint16 [145]` → 活侧 `[225]`；0x5E5E5[pushint16] `pushint16 [1500]` → 活侧 `[850]`；0x5E5EC[pushint16] `pushint16 [1500]` → 活侧 `[850]`；0x5E5F4[pushint8] `pushint8 [2]` → 活侧 `[3]`；0x5E604[pushint16] `pushint16 [1500]` → 活侧 `[850]`；0x5E60B[pushint16] `pushint16 [1500]` → 活侧 `[850]`；0x5E613[pushint8] `pushint8 [2]` → 活侧 `[3]`；0x5E652[pushint8] `pushint8 [3]` → 活侧 `[2]`；…共 9 处。",
+   "purpose_evidence": "活孪生 `0x5DDD0`（164 条指令，confidence=A）；本条 `0x5E547`（164 条）。骨架键一致（pushint*/pushstring 立即数抹平后逐条相等）。逐条差异 9 处：0x5E55C[pushint16] `pushint16 [145]` → 活侧 `[225]`；0x5E5E5[pushint16] `pushint16 [1500]` → 活侧 `[850]`；0x5E5EC[pushint16] `pushint16 [1500]` → 活侧 `[850]`；0x5E5F4[pushint8] `pushint8 [2]` → 活侧 `[3]`；0x5E604[pushint16] `pushint16 [1500]` → 活侧 `[850]`；0x5E60B[pushint16] `pushint16 [1500]` → 活侧 `[850]`；0x5E613[pushint8] `pushint8 [2]` → 活侧 `[3]`；0x5E652[pushint8] `pushint8 [3]` → 活侧 `[2]`；…共 9 处。",
+   "confidence": "A",
+   "purpose_confidence": "A",
+   "next": null,
+   "twin": "0x5DDD0",
+   "diffs": [
+    {
+     "pc_dead": "0x5E55C",
+     "pc_live": "0x5DDE5",
+     "op": "pushint16",
+     "dead": [
+      145
+     ],
+     "live": [
+      225
+     ]
+    },
+    {
+     "pc_dead": "0x5E5E5",
+     "pc_live": "0x5DE6E",
+     "op": "pushint16",
+     "dead": [
+      1500
+     ],
+     "live": [
+      850
+     ]
+    },
+    {
+     "pc_dead": "0x5E5EC",
+     "pc_live": "0x5DE75",
+     "op": "pushint16",
+     "dead": [
+      1500
+     ],
+     "live": [
+      850
+     ]
+    },
+    {
+     "pc_dead": "0x5E5F4",
+     "pc_live": "0x5DE7D",
+     "op": "pushint8",
+     "dead": [
+      2
+     ],
+     "live": [
+      3
+     ]
+    },
+    {
+     "pc_dead": "0x5E604",
+     "pc_live": "0x5DE8D",
+     "op": "pushint16",
+     "dead": [
+      1500
+     ],
+     "live": [
+      850
+     ]
+    },
+    {
+     "pc_dead": "0x5E60B",
+     "pc_live": "0x5DE94",
+     "op": "pushint16",
+     "dead": [
+      1500
+     ],
+     "live": [
+      850
+     ]
+    },
+    {
+     "pc_dead": "0x5E613",
+     "pc_live": "0x5DE9C",
+     "op": "pushint8",
+     "dead": [
+      2
+     ],
+     "live": [
+      3
+     ]
+    },
+    {
+     "pc_dead": "0x5E652",
+     "pc_live": "0x5DEDB",
+     "op": "pushint8",
+     "dead": [
+      3
+     ],
+     "live": [
+      2
+     ]
+    },
+    {
+     "pc_dead": "0x5E671",
+     "pc_live": "0x5DEFA",
+     "op": "pushint8",
+     "dead": [
+      3
+     ],
+     "live": [
+      2
+     ]
+    }
+   ]
+  },
+  "0x5E6A0": {
+   "purpose": "**活孪生骨架的另一条语句（A：逐条比对）**：与活函数 `0x5DDD0` 的指令骨架逐条同一（opcode 序列 / `call` 目标 / 全局号 / 槽号 / `syscall` 号全同，164 条指令一一对应），**只有 5 处立即数不同**。⇒ 同一句型的另一条语句，语义随活孪生 `0x5DDD0`：**两段位移动画 + 轮询等待（7 参，164 条）**：`arg7`（时长）缺省 **225**，再按 `g1587`",
+   "evidence": "活孪生 `0x5DDD0`（164 条指令，confidence=A）；本条 `0x5E6A0`（164 条）。骨架键一致（pushint*/pushstring 立即数抹平后逐条相等）。逐条差异 5 处：0x5E6B5[pushint16] `pushint16 [200]` → 活侧 `[225]`；0x5E73E[pushint16] `pushint16 [1150]` → 活侧 `[850]`；0x5E745[pushint16] `pushint16 [1150]` → 活侧 `[850]`；0x5E75D[pushint16] `pushint16 [1150]` → 活侧 `[850]`；0x5E764[pushint16] `pushint16 [1150]` → 活侧 `[850]`。",
+   "purpose_evidence": "活孪生 `0x5DDD0`（164 条指令，confidence=A）；本条 `0x5E6A0`（164 条）。骨架键一致（pushint*/pushstring 立即数抹平后逐条相等）。逐条差异 5 处：0x5E6B5[pushint16] `pushint16 [200]` → 活侧 `[225]`；0x5E73E[pushint16] `pushint16 [1150]` → 活侧 `[850]`；0x5E745[pushint16] `pushint16 [1150]` → 活侧 `[850]`；0x5E75D[pushint16] `pushint16 [1150]` → 活侧 `[850]`；0x5E764[pushint16] `pushint16 [1150]` → 活侧 `[850]`。",
+   "confidence": "A",
+   "purpose_confidence": "A",
+   "next": null,
+   "twin": "0x5DDD0",
+   "diffs": [
+    {
+     "pc_dead": "0x5E6B5",
+     "pc_live": "0x5DDE5",
+     "op": "pushint16",
+     "dead": [
+      200
+     ],
+     "live": [
+      225
+     ]
+    },
+    {
+     "pc_dead": "0x5E73E",
+     "pc_live": "0x5DE6E",
+     "op": "pushint16",
+     "dead": [
+      1150
+     ],
+     "live": [
+      850
+     ]
+    },
+    {
+     "pc_dead": "0x5E745",
+     "pc_live": "0x5DE75",
+     "op": "pushint16",
+     "dead": [
+      1150
+     ],
+     "live": [
+      850
+     ]
+    },
+    {
+     "pc_dead": "0x5E75D",
+     "pc_live": "0x5DE8D",
+     "op": "pushint16",
+     "dead": [
+      1150
+     ],
+     "live": [
+      850
+     ]
+    },
+    {
+     "pc_dead": "0x5E764",
+     "pc_live": "0x5DE94",
+     "op": "pushint16",
+     "dead": [
+      1150
+     ],
+     "live": [
+      850
      ]
     }
    ]
