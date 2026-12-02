@@ -1409,3 +1409,41 @@ ret
 
 **仍 ?**：这 26 个早退是**原版就有**，还是发行前被临时禁用？下一步对比 `Hoshimemo_HD.hcb`
 同代码段 —— 若两作都有早退 ⇒ 原版即如此（不是汉化补丁/localization 改动）。
+
+### 11.8 第 226 轮：零调用桶 **1,147 / 1,189 = 96.5%**（新增两个严格形状类）
+
+本轮新增两个**可完全校验**的形状类，直接把桶推到 96.5%：
+
+| 类 | 个数 | 判据（严格指令序列） | 置信度 |
+|---|---:|---|---|
+| **`diff_wrapper`** | **215** | 恰好 20 条固定骨架：`initstack[6,0]; pushtrue; popglobal g; call 0x0E4ED; pushstring 'ASSET'; pushstack 249; pushint8 1; pushfalse; pushstack 250..253; pushfalse; (pushfalse\|pushint8 1); call 0x3E64F; pushfalse; pushfalse; pushstack 254; call 0x0E514; ret` | **A** |
+| **`pure_init`** | **6** | body 恰为 `initstack` + 若干组 `pushconst → popglobal g` + `ret`（无 syscall、无调用、无分支） | **A** |
+| `twin_of_live` | 891 | 骨架与某个活函数逐条一致（立即数抹平） | **G** |
+| `empty` | 10 | body = `initstack; ret`（= 入口即返回） | **A** |
+| **`other`** | **67** | 以上都不匹配 ⇒ **仍待人工** | ? |
+
+**`diff_wrapper` 是什么**：立绘差分显示语句包装。每个成员**置一个专属全局为 true**，
+然后走 `0x0E4ED`（清场）→ `0x3E64F`（差分装载器，参数含资产名与包码）→ `0x0E514`（显示）。
+三个 callee 与 §4.3 的「立绘差分包装族（732 个）」完全一致，差别只在于：
+**这 215 个是零调用成员**（脚本里没有任何 `call` 指向它们）。
+
+- 资产名分布：`SHINKU_e…`（真紅）、`KANA_…`（加奈）、`SD_…`、`ETC_…`；
+- 包码实参两态：`pushfalse`（129 个）与 `pushint8 1`（86 个）；
+- 全局号范围 `g1675..g2614`（**不连续** ⇒ 不是简单递增编号，每个资产一张独立标志位）。
+
+**`pure_init` 是什么**：只做常量赋值的块，语义可以逐条列完，例如
+`0x23963`（5 条）= `g245 = false`。这 6 个里有两个正是 §4.27/§4.30 讨论过的
+`g245` 写者（`0x2395A` / `0x23963`）—— 它们是**零调用**，这就是「`g245` 是死门」的最终证据：
+写它的函数谁都不调用。
+
+**剩余 42 个**（`other` 67 里已有 25 个在前几轮人工写过，剩 42）按指令数排：
+
+| 地址 | 指令 | 概要 |
+|---|---:|---|
+| `0x7D514` / `0x7C878` / `0x7D1DB` | 667 / 519 / 327 | `mag_ef310_01` / `mag_ef200_1` / `mag_ef300_01` 特效线程体（`MotionAnim`×大量 + `PrimSetAlpha`） |
+| `0x6EB88` | 609 | `Debmess`（串 `SLF_Target Lost. NowTarg…`） |
+| `0x6C6A6` | 450 | 写 `g2631/g2637/g2643…`（10 个）的纯状态块，无 syscall |
+| `0x150EF` | 190 | `BGS_EFFECT01_A/B`、`BGS_EFFECT10_A/B` 背景特效 |
+| `0x1191C` | 149 | 9 参、写 `g62`+`g862`、地点名串（「加奈の教室」） |
+| `0x7A141` 等 11 个 | 49..145 | `PrimSetAlpha` 家族（`cut_e206_10` 等） |
+| `0x3E50B` / `0x3DD61` / `0x3DFF0` / `0x7BE8F` / `0x43DA4` / `0x43CD4` / `0x4F3B8` | 72..127 | `ColorSet`/`Motion*Stop`/`Motion*Test`/`PrimSetRS2` 等 |

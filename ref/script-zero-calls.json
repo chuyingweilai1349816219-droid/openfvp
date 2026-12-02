@@ -1820,9 +1820,9 @@
    "strings": [
     "SHINKU_e03a1"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g1675 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `SHINKU_e03a1`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x01B6E `initstack[6,0]`；0x01B71 `pushtrue`；0x01B74 `popglobal 1675`；0x01B75 `call 0x0E4ED`（清场）；`pushstring 'SHINKU_e03a1'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x01B98 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x01BA1 `call 0x0E514`（显示）；0x01BA6 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -1852,9 +1852,9 @@
    "strings": [
     "SHINKU_e03b1"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g1676 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `SHINKU_e03b1`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x01BA7 `initstack[6,0]`；0x01BAA `pushtrue`；0x01BAD `popglobal 1676`；0x01BAE `call 0x0E4ED`（清场）；`pushstring 'SHINKU_e03b1'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x01BD1 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x01BDA `call 0x0E514`（显示）；0x01BDF `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -1884,9 +1884,9 @@
    "strings": [
     "SHINKU_e03e1"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g1679 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `SHINKU_e03e1`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x01C52 `initstack[6,0]`；0x01C55 `pushtrue`；0x01C58 `popglobal 1679`；0x01C59 `call 0x0E4ED`（清场）；`pushstring 'SHINKU_e03e1'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x01C7C `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x01C85 `call 0x0E514`（显示）；0x01C8A `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -1916,9 +1916,9 @@
    "strings": [
     "SHINKU_e03g1"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g1681 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `SHINKU_e03g1`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x01CC4 `initstack[6,0]`；0x01CC7 `pushtrue`；0x01CCA `popglobal 1681`；0x01CCB `call 0x0E4ED`（清场）；`pushstring 'SHINKU_e03g1'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x01CEE `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x01CF7 `call 0x0E514`（显示）；0x01CFC `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -1948,9 +1948,9 @@
    "strings": [
     "SHINKU_e04f2"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g1700 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `SHINKU_e04f2`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x020FF `initstack[6,0]`；0x02102 `pushtrue`；0x02105 `popglobal 1700`；0x02106 `call 0x0E4ED`（清场）；`pushstring 'SHINKU_e04f2'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x02129 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x02132 `call 0x0E514`（显示）；0x02137 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -1980,9 +1980,9 @@
    "strings": [
     "SHINKU_e04b3"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g1702 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `SHINKU_e04b3`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x02171 `initstack[6,0]`；0x02174 `pushtrue`；0x02177 `popglobal 1702`；0x02178 `call 0x0E4ED`（清场）；`pushstring 'SHINKU_e04b3'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x0219B `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x021A4 `call 0x0E514`（显示）；0x021A9 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -2012,9 +2012,9 @@
    "strings": [
     "SHINKU_e04c3"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g1703 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `SHINKU_e04c3`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x021AA `initstack[6,0]`；0x021AD `pushtrue`；0x021B0 `popglobal 1703`；0x021B1 `call 0x0E4ED`（清场）；`pushstring 'SHINKU_e04c3'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x021D4 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x021DD `call 0x0E514`（显示）；0x021E2 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -2044,9 +2044,9 @@
    "strings": [
     "SHINKU_e04d3"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g1704 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `SHINKU_e04d3`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x021E3 `initstack[6,0]`；0x021E6 `pushtrue`；0x021E9 `popglobal 1704`；0x021EA `call 0x0E4ED`（清场）；`pushstring 'SHINKU_e04d3'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x0220D `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x02216 `call 0x0E514`（显示）；0x0221B `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -2076,9 +2076,9 @@
    "strings": [
     "SHINKU_e04e3"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g1705 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `SHINKU_e04e3`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0221C `initstack[6,0]`；0x0221F `pushtrue`；0x02222 `popglobal 1705`；0x02223 `call 0x0E4ED`（清场）；`pushstring 'SHINKU_e04e3'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x02246 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0224F `call 0x0E514`（显示）；0x02254 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -2108,9 +2108,9 @@
    "strings": [
     "SHINKU_e04f3"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g1706 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `SHINKU_e04f3`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x02255 `initstack[6,0]`；0x02258 `pushtrue`；0x0225B `popglobal 1706`；0x0225C `call 0x0E4ED`（清场）；`pushstring 'SHINKU_e04f3'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x0227F `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x02288 `call 0x0E514`（显示）；0x0228D `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -2140,9 +2140,9 @@
    "strings": [
     "SHINKU_e09e3"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g1733 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `SHINKU_e09e3`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0284C `initstack[6,0]`；0x0284F `pushtrue`；0x02852 `popglobal 1733`；0x02853 `call 0x0E4ED`（清场）；`pushstring 'SHINKU_e09e3'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x02876 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0287F `call 0x0E514`（显示）；0x02884 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -2172,9 +2172,9 @@
    "strings": [
     "SHINKU_e10c"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g1736 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `SHINKU_e10c`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x028F5 `initstack[6,0]`；0x028F8 `pushtrue`；0x028FB `popglobal 1736`；0x028FC `call 0x0E4ED`（清场）；`pushstring 'SHINKU_e10c'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x0291E `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x02927 `call 0x0E514`（显示）；0x0292C `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -2204,9 +2204,9 @@
    "strings": [
     "SHINKU_e11c1"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g1740 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `SHINKU_e11c1`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x029D7 `initstack[6,0]`；0x029DA `pushtrue`；0x029DD `popglobal 1740`；0x029DE `call 0x0E4ED`（清场）；`pushstring 'SHINKU_e11c1'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x02A01 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x02A0A `call 0x0E514`（显示）；0x02A0F `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -2236,9 +2236,9 @@
    "strings": [
     "SHINKU_e11b2"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g1742 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `SHINKU_e11b2`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x02A49 `initstack[6,0]`；0x02A4C `pushtrue`；0x02A4F `popglobal 1742`；0x02A50 `call 0x0E4ED`（清场）；`pushstring 'SHINKU_e11b2'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x02A73 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x02A7C `call 0x0E514`（显示）；0x02A81 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -2268,9 +2268,9 @@
    "strings": [
     "SHINKU_e11c2"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g1743 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `SHINKU_e11c2`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x02A82 `initstack[6,0]`；0x02A85 `pushtrue`；0x02A88 `popglobal 1743`；0x02A89 `call 0x0E4ED`（清场）；`pushstring 'SHINKU_e11c2'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x02AAC `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x02AB5 `call 0x0E514`（显示）；0x02ABA `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -2300,9 +2300,9 @@
    "strings": [
     "SHINKU_e11a3"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g1744 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `SHINKU_e11a3`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x02ABB `initstack[6,0]`；0x02ABE `pushtrue`；0x02AC1 `popglobal 1744`；0x02AC2 `call 0x0E4ED`（清场）；`pushstring 'SHINKU_e11a3'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x02AE5 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x02AEE `call 0x0E514`（显示）；0x02AF3 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -2332,9 +2332,9 @@
    "strings": [
     "SHINKU_e11b3"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g1745 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `SHINKU_e11b3`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x02AF4 `initstack[6,0]`；0x02AF7 `pushtrue`；0x02AFA `popglobal 1745`；0x02AFB `call 0x0E4ED`（清场）；`pushstring 'SHINKU_e11b3'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x02B1E `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x02B27 `call 0x0E514`（显示）；0x02B2C `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -2364,9 +2364,9 @@
    "strings": [
     "SHINKU_e11c3"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g1746 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `SHINKU_e11c3`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x02B2D `initstack[6,0]`；0x02B30 `pushtrue`；0x02B33 `popglobal 1746`；0x02B34 `call 0x0E4ED`（清场）；`pushstring 'SHINKU_e11c3'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x02B57 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x02B60 `call 0x0E514`（显示）；0x02B65 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -2396,9 +2396,9 @@
    "strings": [
     "SHINKU_e11a4"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g1747 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `SHINKU_e11a4`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x02B66 `initstack[6,0]`；0x02B69 `pushtrue`；0x02B6C `popglobal 1747`；0x02B6D `call 0x0E4ED`（清场）；`pushstring 'SHINKU_e11a4'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x02B90 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x02B99 `call 0x0E514`（显示）；0x02B9E `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -2428,9 +2428,9 @@
    "strings": [
     "SHINKU_e11b4"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g1748 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `SHINKU_e11b4`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x02B9F `initstack[6,0]`；0x02BA2 `pushtrue`；0x02BA5 `popglobal 1748`；0x02BA6 `call 0x0E4ED`（清场）；`pushstring 'SHINKU_e11b4'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x02BC9 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x02BD2 `call 0x0E514`（显示）；0x02BD7 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -2460,9 +2460,9 @@
    "strings": [
     "SHINKU_e11a5"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g1750 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `SHINKU_e11a5`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x02C11 `initstack[6,0]`；0x02C14 `pushtrue`；0x02C17 `popglobal 1750`；0x02C18 `call 0x0E4ED`（清场）；`pushstring 'SHINKU_e11a5'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x02C3B `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x02C44 `call 0x0E514`（显示）；0x02C49 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -2492,9 +2492,9 @@
    "strings": [
     "SHINKU_e11b5"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g1751 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `SHINKU_e11b5`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x02C4A `initstack[6,0]`；0x02C4D `pushtrue`；0x02C50 `popglobal 1751`；0x02C51 `call 0x0E4ED`（清场）；`pushstring 'SHINKU_e11b5'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x02C74 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x02C7D `call 0x0E514`（显示）；0x02C82 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -2524,9 +2524,9 @@
    "strings": [
     "SHINKU_e11c5"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g1752 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `SHINKU_e11c5`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x02C83 `initstack[6,0]`；0x02C86 `pushtrue`；0x02C89 `popglobal 1752`；0x02C8A `call 0x0E4ED`（清场）；`pushstring 'SHINKU_e11c5'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x02CAD `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x02CB6 `call 0x0E514`（显示）；0x02CBB `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -2556,9 +2556,9 @@
    "strings": [
     "SHINKU_e11b6"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g1754 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `SHINKU_e11b6`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x02CF5 `initstack[6,0]`；0x02CF8 `pushtrue`；0x02CFB `popglobal 1754`；0x02CFC `call 0x0E4ED`（清场）；`pushstring 'SHINKU_e11b6'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x02D1F `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x02D28 `call 0x0E514`（显示）；0x02D2D `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -2588,9 +2588,9 @@
    "strings": [
     "SHINKU_e11c6"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g1755 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `SHINKU_e11c6`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x02D2E `initstack[6,0]`；0x02D31 `pushtrue`；0x02D34 `popglobal 1755`；0x02D35 `call 0x0E4ED`（清场）；`pushstring 'SHINKU_e11c6'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x02D58 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x02D61 `call 0x0E514`（显示）；0x02D66 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -2620,9 +2620,9 @@
    "strings": [
     "SHINKU_e11c7"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g1758 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `SHINKU_e11c7`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x02DD9 `initstack[6,0]`；0x02DDC `pushtrue`；0x02DDF `popglobal 1758`；0x02DE0 `call 0x0E4ED`（清场）；`pushstring 'SHINKU_e11c7'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x02E03 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x02E0C `call 0x0E514`（显示）；0x02E11 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -2652,9 +2652,9 @@
    "strings": [
     "SHINKU_e11b8"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g1760 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `SHINKU_e11b8`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x02E4B `initstack[6,0]`；0x02E4E `pushtrue`；0x02E51 `popglobal 1760`；0x02E52 `call 0x0E4ED`（清场）；`pushstring 'SHINKU_e11b8'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x02E75 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x02E7E `call 0x0E514`（显示）；0x02E83 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -2684,9 +2684,9 @@
    "strings": [
     "SHINKU_e11c8"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g1761 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `SHINKU_e11c8`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x02E84 `initstack[6,0]`；0x02E87 `pushtrue`；0x02E8A `popglobal 1761`；0x02E8B `call 0x0E4ED`（清场）；`pushstring 'SHINKU_e11c8'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x02EAE `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x02EB7 `call 0x0E514`（显示）；0x02EBC `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -2716,9 +2716,9 @@
    "strings": [
     "SHINKU_e11a9"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g1762 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `SHINKU_e11a9`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x02EBD `initstack[6,0]`；0x02EC0 `pushtrue`；0x02EC3 `popglobal 1762`；0x02EC4 `call 0x0E4ED`（清场）；`pushstring 'SHINKU_e11a9'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x02EE7 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x02EF0 `call 0x0E514`（显示）；0x02EF5 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -2748,9 +2748,9 @@
    "strings": [
     "SHINKU_e11b9"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g1763 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `SHINKU_e11b9`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x02EF6 `initstack[6,0]`；0x02EF9 `pushtrue`；0x02EFC `popglobal 1763`；0x02EFD `call 0x0E4ED`（清场）；`pushstring 'SHINKU_e11b9'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x02F20 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x02F29 `call 0x0E514`（显示）；0x02F2E `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -2780,9 +2780,9 @@
    "strings": [
     "SHINKU_e13a"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g1768 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `SHINKU_e13a`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x03010 `initstack[6,0]`；0x03013 `pushtrue`；0x03016 `popglobal 1768`；0x03017 `call 0x0E4ED`（清场）；`pushstring 'SHINKU_e13a'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x03039 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x03042 `call 0x0E514`（显示）；0x03047 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -2812,9 +2812,9 @@
    "strings": [
     "SHINKU_e14d"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g1772 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `SHINKU_e14d`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x030F0 `initstack[6,0]`；0x030F3 `pushtrue`；0x030F6 `popglobal 1772`；0x030F7 `call 0x0E4ED`（清场）；`pushstring 'SHINKU_e14d'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x03119 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x03122 `call 0x0E514`（显示）；0x03127 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -2844,9 +2844,9 @@
    "strings": [
     "SHINKU_e16g"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g1786 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `SHINKU_e16g`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x03400 `initstack[6,0]`；0x03403 `pushtrue`；0x03406 `popglobal 1786`；0x03407 `call 0x0E4ED`（清场）；`pushstring 'SHINKU_e16g'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x03429 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x03432 `call 0x0E514`（显示）；0x03437 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -2876,9 +2876,9 @@
    "strings": [
     "SHINKU_e16i"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g1788 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `SHINKU_e16i`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x03470 `initstack[6,0]`；0x03473 `pushtrue`；0x03476 `popglobal 1788`；0x03477 `call 0x0E4ED`（清场）；`pushstring 'SHINKU_e16i'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x03499 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x034A2 `call 0x0E514`（显示）；0x034A7 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -2908,9 +2908,9 @@
    "strings": [
     "SHINKU_e16j"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g1789 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `SHINKU_e16j`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x034A8 `initstack[6,0]`；0x034AB `pushtrue`；0x034AE `popglobal 1789`；0x034AF `call 0x0E4ED`（清场）；`pushstring 'SHINKU_e16j'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x034D1 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x034DA `call 0x0E514`（显示）；0x034DF `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -2940,9 +2940,9 @@
    "strings": [
     "SHINKU_e18d1"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g1793 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `SHINKU_e18d1`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0358B `initstack[6,0]`；0x0358E `pushtrue`；0x03591 `popglobal 1793`；0x03592 `call 0x0E4ED`（清场）；`pushstring 'SHINKU_e18d1'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x035B5 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x035BE `call 0x0E514`（显示）；0x035C3 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -2972,9 +2972,9 @@
    "strings": [
     "SHINKU_h01d"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g1805 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `SHINKU_h01d`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x03830 `initstack[6,0]`；0x03833 `pushtrue`；0x03836 `popglobal 1805`；0x03837 `call 0x0E4ED`（清场）；`pushstring 'SHINKU_h01d'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x03859 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x03862 `call 0x0E514`（显示）；0x03867 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -3004,9 +3004,9 @@
    "strings": [
     "SHINKU_h01j"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g1811 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `SHINKU_h01j`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x03980 `initstack[6,0]`；0x03983 `pushtrue`；0x03986 `popglobal 1811`；0x03987 `call 0x0E4ED`（清场）；`pushstring 'SHINKU_h01j'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x039A9 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x039B2 `call 0x0E514`（显示）；0x039B7 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -3036,9 +3036,9 @@
    "strings": [
     "SHINKU_h02d"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g1821 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `SHINKU_h02d`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x03BB0 `initstack[6,0]`；0x03BB3 `pushtrue`；0x03BB6 `popglobal 1821`；0x03BB7 `call 0x0E4ED`（清场）；`pushstring 'SHINKU_h02d'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x03BD9 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x03BE2 `call 0x0E514`（显示）；0x03BE7 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -3068,9 +3068,9 @@
    "strings": [
     "SHINKU_h02h"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g1825 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `SHINKU_h02h`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x03C90 `initstack[6,0]`；0x03C93 `pushtrue`；0x03C96 `popglobal 1825`；0x03C97 `call 0x0E4ED`（清场）；`pushstring 'SHINKU_h02h'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x03CB9 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x03CC2 `call 0x0E514`（显示）；0x03CC7 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -3100,9 +3100,9 @@
    "strings": [
     "SHINKU_h02j"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g1827 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `SHINKU_h02j`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x03D00 `initstack[6,0]`；0x03D03 `pushtrue`；0x03D06 `popglobal 1827`；0x03D07 `call 0x0E4ED`（清场）；`pushstring 'SHINKU_h02j'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x03D29 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x03D32 `call 0x0E514`（显示）；0x03D37 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -3132,9 +3132,9 @@
    "strings": [
     "KANA_e06a2"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g1871 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `KANA_e06a2`、包码 `1`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x04686 `initstack[6,0]`；0x04689 `pushtrue`；0x0468C `popglobal 1871`；0x0468D `call 0x0E4ED`（清场）；`pushstring 'KANA_e06a2'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushint8 1`；0x046AF `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x046B8 `call 0x0E514`（显示）；0x046BD `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -3164,9 +3164,9 @@
    "strings": [
     "KANA_e06c2"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g1873 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `KANA_e06c2`、包码 `1`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x046F6 `initstack[6,0]`；0x046F9 `pushtrue`；0x046FC `popglobal 1873`；0x046FD `call 0x0E4ED`（清场）；`pushstring 'KANA_e06c2'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushint8 1`；0x0471F `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x04728 `call 0x0E514`（显示）；0x0472D `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -3196,9 +3196,9 @@
    "strings": [
     "KANA_e06d2"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g1874 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `KANA_e06d2`、包码 `1`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0472E `initstack[6,0]`；0x04731 `pushtrue`；0x04734 `popglobal 1874`；0x04735 `call 0x0E4ED`（清场）；`pushstring 'KANA_e06d2'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushint8 1`；0x04757 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x04760 `call 0x0E514`（显示）；0x04765 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -3228,9 +3228,9 @@
    "strings": [
     "KANA_e06e2"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g1875 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `KANA_e06e2`、包码 `1`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x04766 `initstack[6,0]`；0x04769 `pushtrue`；0x0476C `popglobal 1875`；0x0476D `call 0x0E4ED`（清场）；`pushstring 'KANA_e06e2'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushint8 1`；0x0478F `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x04798 `call 0x0E514`（显示）；0x0479D `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -3260,9 +3260,9 @@
    "strings": [
     "KANA_e06a3"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g1876 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `KANA_e06a3`、包码 `1`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0479E `initstack[6,0]`；0x047A1 `pushtrue`；0x047A4 `popglobal 1876`；0x047A5 `call 0x0E4ED`（清场）；`pushstring 'KANA_e06a3'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushint8 1`；0x047C7 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x047D0 `call 0x0E514`（显示）；0x047D5 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -3292,9 +3292,9 @@
    "strings": [
     "KANA_e06c3"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g1878 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `KANA_e06c3`、包码 `1`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0480E `initstack[6,0]`；0x04811 `pushtrue`；0x04814 `popglobal 1878`；0x04815 `call 0x0E4ED`（清场）；`pushstring 'KANA_e06c3'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushint8 1`；0x04837 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x04840 `call 0x0E514`（显示）；0x04845 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -3324,9 +3324,9 @@
    "strings": [
     "KANA_e06d3"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g1879 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `KANA_e06d3`、包码 `1`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x04846 `initstack[6,0]`；0x04849 `pushtrue`；0x0484C `popglobal 1879`；0x0484D `call 0x0E4ED`（清场）；`pushstring 'KANA_e06d3'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushint8 1`；0x0486F `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x04878 `call 0x0E514`（显示）；0x0487D `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -3356,9 +3356,9 @@
    "strings": [
     "KANA_e06e3"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g1880 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `KANA_e06e3`、包码 `1`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0487E `initstack[6,0]`；0x04881 `pushtrue`；0x04884 `popglobal 1880`；0x04885 `call 0x0E4ED`（清场）；`pushstring 'KANA_e06e3'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushint8 1`；0x048A7 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x048B0 `call 0x0E514`（显示）；0x048B5 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -3388,9 +3388,9 @@
    "strings": [
     "KANA_e13b2"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g1908 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `KANA_e13b2`、包码 `1`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x04E88 `initstack[6,0]`；0x04E8B `pushtrue`；0x04E8E `popglobal 1908`；0x04E8F `call 0x0E4ED`（清场）；`pushstring 'KANA_e13b2'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushint8 1`；0x04EB1 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x04EBA `call 0x0E514`（显示）；0x04EBF `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -3420,9 +3420,9 @@
    "strings": [
     "KANA_e15f"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g1916 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `KANA_e15f`、包码 `1`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x05043 `initstack[6,0]`；0x05046 `pushtrue`；0x05049 `popglobal 1916`；0x0504A `call 0x0E4ED`（清场）；`pushstring 'KANA_e15f'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushint8 1`；0x0506B `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x05074 `call 0x0E514`（显示）；0x05079 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -3452,9 +3452,9 @@
    "strings": [
     "KANA_e16c1"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g1919 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `KANA_e16c1`、包码 `1`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x050EA `initstack[6,0]`；0x050ED `pushtrue`；0x050F0 `popglobal 1919`；0x050F1 `call 0x0E4ED`（清场）；`pushstring 'KANA_e16c1'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushint8 1`；0x05113 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0511C `call 0x0E514`（显示）；0x05121 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -3484,9 +3484,9 @@
    "strings": [
     "KANA_e16d1"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g1920 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `KANA_e16d1`、包码 `1`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x05122 `initstack[6,0]`；0x05125 `pushtrue`；0x05128 `popglobal 1920`；0x05129 `call 0x0E4ED`（清场）；`pushstring 'KANA_e16d1'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushint8 1`；0x0514B `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x05154 `call 0x0E514`（显示）；0x05159 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -3516,9 +3516,9 @@
    "strings": [
     "KANA_e16a3"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g1925 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `KANA_e16a3`、包码 `1`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0523A `initstack[6,0]`；0x0523D `pushtrue`；0x05240 `popglobal 1925`；0x05241 `call 0x0E4ED`（清场）；`pushstring 'KANA_e16a3'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushint8 1`；0x05263 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0526C `call 0x0E514`（显示）；0x05271 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -3548,9 +3548,9 @@
    "strings": [
     "KANA_e16b3"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g1926 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `KANA_e16b3`、包码 `1`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x05272 `initstack[6,0]`；0x05275 `pushtrue`；0x05278 `popglobal 1926`；0x05279 `call 0x0E4ED`（清场）；`pushstring 'KANA_e16b3'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushint8 1`；0x0529B `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x052A4 `call 0x0E514`（显示）；0x052A9 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -3580,9 +3580,9 @@
    "strings": [
     "KANA_e16c3"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g1927 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `KANA_e16c3`、包码 `1`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x052AA `initstack[6,0]`；0x052AD `pushtrue`；0x052B0 `popglobal 1927`；0x052B1 `call 0x0E4ED`（清场）；`pushstring 'KANA_e16c3'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushint8 1`；0x052D3 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x052DC `call 0x0E514`（显示）；0x052E1 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -3612,9 +3612,9 @@
    "strings": [
     "KANA_e16d3"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g1928 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `KANA_e16d3`、包码 `1`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x052E2 `initstack[6,0]`；0x052E5 `pushtrue`；0x052E8 `popglobal 1928`；0x052E9 `call 0x0E4ED`（清场）；`pushstring 'KANA_e16d3'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushint8 1`；0x0530B `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x05314 `call 0x0E514`（显示）；0x05319 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -3644,9 +3644,9 @@
    "strings": [
     "KANA_h01h"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g1953 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `KANA_h01h`、包码 `1`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x05846 `initstack[6,0]`；0x05849 `pushtrue`；0x0584C `popglobal 1953`；0x0584D `call 0x0E4ED`（清场）；`pushstring 'KANA_h01h'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushint8 1`；0x0586E `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x05877 `call 0x0E514`（显示）；0x0587C `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -3676,9 +3676,9 @@
    "strings": [
     "KANA_h04m"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g1991 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `KANA_h04m`、包码 `1`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x06070 `initstack[6,0]`；0x06073 `pushtrue`；0x06076 `popglobal 1991`；0x06077 `call 0x0E4ED`（清场）；`pushstring 'KANA_h04m'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushint8 1`；0x06098 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x060A1 `call 0x0E514`（显示）；0x060A6 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -3708,9 +3708,9 @@
    "strings": [
     "KANA_h05d"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g1995 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `KANA_h05d`、包码 `1`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0614C `initstack[6,0]`；0x0614F `pushtrue`；0x06152 `popglobal 1995`；0x06153 `call 0x0E4ED`（清场）；`pushstring 'KANA_h05d'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushint8 1`；0x06174 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0617D `call 0x0E514`（显示）；0x06182 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -3740,9 +3740,9 @@
    "strings": [
     "KANA_h05e"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g1996 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `KANA_h05e`、包码 `1`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x06183 `initstack[6,0]`；0x06186 `pushtrue`；0x06189 `popglobal 1996`；0x0618A `call 0x0E4ED`（清场）；`pushstring 'KANA_h05e'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushint8 1`；0x061AB `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x061B4 `call 0x0E514`（显示）；0x061B9 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -3772,9 +3772,9 @@
    "strings": [
     "MIO_e02b2"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2018 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `MIO_e02b2`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x06639 `initstack[6,0]`；0x0663C `pushtrue`；0x0663F `popglobal 2018`；0x06640 `call 0x0E4ED`（清场）；`pushstring 'MIO_e02b2'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x06661 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0666A `call 0x0E514`（显示）；0x0666F `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -3804,9 +3804,9 @@
    "strings": [
     "MIO_e02d2"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2020 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `MIO_e02d2`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x066A7 `initstack[6,0]`；0x066AA `pushtrue`；0x066AD `popglobal 2020`；0x066AE `call 0x0E4ED`（清场）；`pushstring 'MIO_e02d2'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x066CF `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x066D8 `call 0x0E514`（显示）；0x066DD `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -3836,9 +3836,9 @@
    "strings": [
     "MIO_e02e2"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2021 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `MIO_e02e2`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x066DE `initstack[6,0]`；0x066E1 `pushtrue`；0x066E4 `popglobal 2021`；0x066E5 `call 0x0E4ED`（清场）；`pushstring 'MIO_e02e2'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x06706 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0670F `call 0x0E514`（显示）；0x06714 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -3868,9 +3868,9 @@
    "strings": [
     "MIO_e04f"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2034 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `MIO_e04f`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0699D `initstack[6,0]`；0x069A0 `pushtrue`；0x069A3 `popglobal 2034`；0x069A4 `call 0x0E4ED`（清场）；`pushstring 'MIO_e04f'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x069C4 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x069CD `call 0x0E514`（显示）；0x069D2 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -3900,9 +3900,9 @@
    "strings": [
     "MIO_e07m"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2055 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `MIO_e07m`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x06E0B `initstack[6,0]`；0x06E0E `pushtrue`；0x06E11 `popglobal 2055`；0x06E12 `call 0x0E4ED`（清场）；`pushstring 'MIO_e07m'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x06E32 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x06E3B `call 0x0E514`（显示）；0x06E40 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -3932,9 +3932,9 @@
    "strings": [
     "MIO_e07n"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2056 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `MIO_e07n`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x06E41 `initstack[6,0]`；0x06E44 `pushtrue`；0x06E47 `popglobal 2056`；0x06E48 `call 0x0E4ED`（清场）；`pushstring 'MIO_e07n'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x06E68 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x06E71 `call 0x0E514`（显示）；0x06E76 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -3964,9 +3964,9 @@
    "strings": [
     "MIO_e07o"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2057 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `MIO_e07o`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x06E77 `initstack[6,0]`；0x06E7A `pushtrue`；0x06E7D `popglobal 2057`；0x06E7E `call 0x0E4ED`（清场）；`pushstring 'MIO_e07o'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x06E9E `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x06EA7 `call 0x0E514`（显示）；0x06EAC `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -3996,9 +3996,9 @@
    "strings": [
     "MIO_e07p"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2058 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `MIO_e07p`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x06EAD `initstack[6,0]`；0x06EB0 `pushtrue`；0x06EB3 `popglobal 2058`；0x06EB4 `call 0x0E4ED`（清场）；`pushstring 'MIO_e07p'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x06ED4 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x06EDD `call 0x0E514`（显示）；0x06EE2 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -4028,9 +4028,9 @@
    "strings": [
     "MIO_e07r"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2060 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `MIO_e07r`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x06F19 `initstack[6,0]`；0x06F1C `pushtrue`；0x06F1F `popglobal 2060`；0x06F20 `call 0x0E4ED`（清场）；`pushstring 'MIO_e07r'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x06F40 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x06F49 `call 0x0E514`（显示）；0x06F4E `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -4060,9 +4060,9 @@
    "strings": [
     "MIO_e15e"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2091 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `MIO_e15e`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x075A3 `initstack[6,0]`；0x075A6 `pushtrue`；0x075A9 `popglobal 2091`；0x075AA `call 0x0E4ED`（清场）；`pushstring 'MIO_e15e'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x075CA `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x075D3 `call 0x0E514`（显示）；0x075D8 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -4092,9 +4092,9 @@
    "strings": [
     "MIO_e16c"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2095 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `MIO_e16c`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0767B `initstack[6,0]`；0x0767E `pushtrue`；0x07681 `popglobal 2095`；0x07682 `call 0x0E4ED`（清场）；`pushstring 'MIO_e16c'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x076A2 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x076AB `call 0x0E514`（显示）；0x076B0 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -4124,9 +4124,9 @@
    "strings": [
     "MIO_h01d"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2102 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `MIO_h01d`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x077F5 `initstack[6,0]`；0x077F8 `pushtrue`；0x077FB `popglobal 2102`；0x077FC `call 0x0E4ED`（清场）；`pushstring 'MIO_h01d'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x0781C `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x07825 `call 0x0E514`（显示）；0x0782A `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -4156,9 +4156,9 @@
    "strings": [
     "MIO_h01e"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2103 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `MIO_h01e`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0782B `initstack[6,0]`；0x0782E `pushtrue`；0x07831 `popglobal 2103`；0x07832 `call 0x0E4ED`（清场）；`pushstring 'MIO_h01e'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x07852 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0785B `call 0x0E514`（显示）；0x07860 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -4188,9 +4188,9 @@
    "strings": [
     "MIO_h01f"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2104 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `MIO_h01f`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x07861 `initstack[6,0]`；0x07864 `pushtrue`；0x07867 `popglobal 2104`；0x07868 `call 0x0E4ED`（清场）；`pushstring 'MIO_h01f'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x07888 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x07891 `call 0x0E514`（显示）；0x07896 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -4220,9 +4220,9 @@
    "strings": [
     "MIO_h01g"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2105 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `MIO_h01g`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x07897 `initstack[6,0]`；0x0789A `pushtrue`；0x0789D `popglobal 2105`；0x0789E `call 0x0E4ED`（清场）；`pushstring 'MIO_h01g'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x078BE `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x078C7 `call 0x0E514`（显示）；0x078CC `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -4252,9 +4252,9 @@
    "strings": [
     "MIO_h01h"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2106 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `MIO_h01h`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x078CD `initstack[6,0]`；0x078D0 `pushtrue`；0x078D3 `popglobal 2106`；0x078D4 `call 0x0E4ED`（清场）；`pushstring 'MIO_h01h'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x078F4 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x078FD `call 0x0E514`（显示）；0x07902 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -4284,9 +4284,9 @@
    "strings": [
     "MIO_h02c"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2117 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `MIO_h02c`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x07B1F `initstack[6,0]`；0x07B22 `pushtrue`；0x07B25 `popglobal 2117`；0x07B26 `call 0x0E4ED`（清场）；`pushstring 'MIO_h02c'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x07B46 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x07B4F `call 0x0E514`（显示）；0x07B54 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -4316,9 +4316,9 @@
    "strings": [
     "MIO_h02d"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2118 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `MIO_h02d`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x07B55 `initstack[6,0]`；0x07B58 `pushtrue`；0x07B5B `popglobal 2118`；0x07B5C `call 0x0E4ED`（清场）；`pushstring 'MIO_h02d'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x07B7C `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x07B85 `call 0x0E514`（显示）；0x07B8A `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -4348,9 +4348,9 @@
    "strings": [
     "MIO_h02k"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2125 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `MIO_h02k`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x07CCF `initstack[6,0]`；0x07CD2 `pushtrue`；0x07CD5 `popglobal 2125`；0x07CD6 `call 0x0E4ED`（清场）；`pushstring 'MIO_h02k'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x07CF6 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x07CFF `call 0x0E514`（显示）；0x07D04 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -4380,9 +4380,9 @@
    "strings": [
     "MIO_h02l"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2126 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `MIO_h02l`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x07D05 `initstack[6,0]`；0x07D08 `pushtrue`；0x07D0B `popglobal 2126`；0x07D0C `call 0x0E4ED`（清场）；`pushstring 'MIO_h02l'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x07D2C `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x07D35 `call 0x0E514`（显示）；0x07D3A `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -4412,9 +4412,9 @@
    "strings": [
     "MIO_h02p"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2130 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `MIO_h02p`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x07DDD `initstack[6,0]`；0x07DE0 `pushtrue`；0x07DE3 `popglobal 2130`；0x07DE4 `call 0x0E4ED`（清场）；`pushstring 'MIO_h02p'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x07E04 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x07E0D `call 0x0E514`（显示）；0x07E12 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -4444,9 +4444,9 @@
    "strings": [
     "MIO_h03d"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2134 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `MIO_h03d`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x07EB5 `initstack[6,0]`；0x07EB8 `pushtrue`；0x07EBB `popglobal 2134`；0x07EBC `call 0x0E4ED`（清场）；`pushstring 'MIO_h03d'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x07EDC `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x07EE5 `call 0x0E514`（显示）；0x07EEA `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -4476,9 +4476,9 @@
    "strings": [
     "MIO_h03j"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2140 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `MIO_h03j`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x07FF9 `initstack[6,0]`；0x07FFC `pushtrue`；0x07FFF `popglobal 2140`；0x08000 `call 0x0E4ED`（清场）；`pushstring 'MIO_h03j'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x08020 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x08029 `call 0x0E514`（显示）；0x0802E `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -4508,9 +4508,9 @@
    "strings": [
     "MIO_h04d"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2147 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `MIO_h04d`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x08173 `initstack[6,0]`；0x08176 `pushtrue`；0x08179 `popglobal 2147`；0x0817A `call 0x0E4ED`（清场）；`pushstring 'MIO_h04d'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x0819A `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x081A3 `call 0x0E514`（显示）；0x081A8 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -4540,9 +4540,9 @@
    "strings": [
     "MIO_h04j"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2153 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `MIO_h04j`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x082B7 `initstack[6,0]`；0x082BA `pushtrue`；0x082BD `popglobal 2153`；0x082BE `call 0x0E4ED`（清场）；`pushstring 'MIO_h04j'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x082DE `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x082E7 `call 0x0E514`（显示）；0x082EC `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -4572,9 +4572,9 @@
    "strings": [
     "MIO_h05m"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2169 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `MIO_h05m`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x08617 `initstack[6,0]`；0x0861A `pushtrue`；0x0861D `popglobal 2169`；0x0861E `call 0x0E4ED`（清场）；`pushstring 'MIO_h05m'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x0863E `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x08647 `call 0x0E514`（显示）；0x0864C `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -4604,9 +4604,9 @@
    "strings": [
     "MIO_h05n"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2170 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `MIO_h05n`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0864D `initstack[6,0]`；0x08650 `pushtrue`；0x08653 `popglobal 2170`；0x08654 `call 0x0E4ED`（清场）；`pushstring 'MIO_h05n'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x08674 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0867D `call 0x0E514`（显示）；0x08682 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -4636,9 +4636,9 @@
    "strings": [
     "MIO_h06e"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2175 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `MIO_h06e`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0875B `initstack[6,0]`；0x0875E `pushtrue`；0x08761 `popglobal 2175`；0x08762 `call 0x0E4ED`（清场）；`pushstring 'MIO_h06e'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x08782 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0878B `call 0x0E514`（显示）；0x08790 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -4668,9 +4668,9 @@
    "strings": [
     "MIO_h06l"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2182 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `MIO_h06l`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x088D5 `initstack[6,0]`；0x088D8 `pushtrue`；0x088DB `popglobal 2182`；0x088DC `call 0x0E4ED`（清场）；`pushstring 'MIO_h06l'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x088FC `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x08905 `call 0x0E514`（显示）；0x0890A `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -4700,9 +4700,9 @@
    "strings": [
     "KYO_e06c"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2218 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `KYO_e06c`、包码 `1`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x09077 `initstack[6,0]`；0x0907A `pushtrue`；0x0907D `popglobal 2218`；0x0907E `call 0x0E4ED`（清场）；`pushstring 'KYO_e06c'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushint8 1`；0x0909E `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x090A7 `call 0x0E514`（显示）；0x090AC `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -4732,9 +4732,9 @@
    "strings": [
     "KYO_e06d"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2219 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `KYO_e06d`、包码 `1`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x090AD `initstack[6,0]`；0x090B0 `pushtrue`；0x090B3 `popglobal 2219`；0x090B4 `call 0x0E4ED`（清场）；`pushstring 'KYO_e06d'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushint8 1`；0x090D4 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x090DD `call 0x0E514`（显示）；0x090E2 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -4764,9 +4764,9 @@
    "strings": [
     "KYO_e07d2"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2235 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `KYO_e07d2`、包码 `1`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x09415 `initstack[6,0]`；0x09418 `pushtrue`；0x0941B `popglobal 2235`；0x0941C `call 0x0E4ED`（清场）；`pushstring 'KYO_e07d2'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushint8 1`；0x0943D `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x09446 `call 0x0E514`（显示）；0x0944B `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -4796,9 +4796,9 @@
    "strings": [
     "KYO_e07e2"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2236 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `KYO_e07e2`、包码 `1`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0944C `initstack[6,0]`；0x0944F `pushtrue`；0x09452 `popglobal 2236`；0x09453 `call 0x0E4ED`（清场）；`pushstring 'KYO_e07e2'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushint8 1`；0x09474 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0947D `call 0x0E514`（显示）；0x09482 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -4828,9 +4828,9 @@
    "strings": [
     "KYO_e07a3"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2237 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `KYO_e07a3`、包码 `1`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x09483 `initstack[6,0]`；0x09486 `pushtrue`；0x09489 `popglobal 2237`；0x0948A `call 0x0E4ED`（清场）；`pushstring 'KYO_e07a3'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushint8 1`；0x094AB `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x094B4 `call 0x0E514`（显示）；0x094B9 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -4860,9 +4860,9 @@
    "strings": [
     "KYO_e07b3"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2238 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `KYO_e07b3`、包码 `1`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x094BA `initstack[6,0]`；0x094BD `pushtrue`；0x094C0 `popglobal 2238`；0x094C1 `call 0x0E4ED`（清场）；`pushstring 'KYO_e07b3'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushint8 1`；0x094E2 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x094EB `call 0x0E514`（显示）；0x094F0 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -4892,9 +4892,9 @@
    "strings": [
     "KYO_e07c3"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2239 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `KYO_e07c3`、包码 `1`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x094F1 `initstack[6,0]`；0x094F4 `pushtrue`；0x094F7 `popglobal 2239`；0x094F8 `call 0x0E4ED`（清场）；`pushstring 'KYO_e07c3'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushint8 1`；0x09519 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x09522 `call 0x0E514`（显示）；0x09527 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -4924,9 +4924,9 @@
    "strings": [
     "KYO_h01c"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2247 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `KYO_h01c`、包码 `1`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x096A4 `initstack[6,0]`；0x096A7 `pushtrue`；0x096AA `popglobal 2247`；0x096AB `call 0x0E4ED`（清场）；`pushstring 'KYO_h01c'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushint8 1`；0x096CB `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x096D4 `call 0x0E514`（显示）；0x096D9 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -4956,9 +4956,9 @@
    "strings": [
     "KYO_h01d"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2248 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `KYO_h01d`、包码 `1`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x096DA `initstack[6,0]`；0x096DD `pushtrue`；0x096E0 `popglobal 2248`；0x096E1 `call 0x0E4ED`（清场）；`pushstring 'KYO_h01d'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushint8 1`；0x09701 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0970A `call 0x0E514`（显示）；0x0970F `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -4988,9 +4988,9 @@
    "strings": [
     "KYO_h01f"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2250 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `KYO_h01f`、包码 `1`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x09746 `initstack[6,0]`；0x09749 `pushtrue`；0x0974C `popglobal 2250`；0x0974D `call 0x0E4ED`（清场）；`pushstring 'KYO_h01f'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushint8 1`；0x0976D `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x09776 `call 0x0E514`（显示）；0x0977B `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -5020,9 +5020,9 @@
    "strings": [
     "KYO_h02f"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2266 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `KYO_h02f`、包码 `1`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x09AA6 `initstack[6,0]`；0x09AA9 `pushtrue`；0x09AAC `popglobal 2266`；0x09AAD `call 0x0E4ED`（清场）；`pushstring 'KYO_h02f'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushint8 1`；0x09ACD `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x09AD6 `call 0x0E514`（显示）；0x09ADB `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -5052,9 +5052,9 @@
    "strings": [
     "KYO_h03d"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2275 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `KYO_h03d`、包码 `1`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x09C8C `initstack[6,0]`；0x09C8F `pushtrue`；0x09C92 `popglobal 2275`；0x09C93 `call 0x0E4ED`（清场）；`pushstring 'KYO_h03d'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushint8 1`；0x09CB3 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x09CBC `call 0x0E514`（显示）；0x09CC1 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -5084,9 +5084,9 @@
    "strings": [
     "KYO_h03e"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2276 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `KYO_h03e`、包码 `1`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x09CC2 `initstack[6,0]`；0x09CC5 `pushtrue`；0x09CC8 `popglobal 2276`；0x09CC9 `call 0x0E4ED`（清场）；`pushstring 'KYO_h03e'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushint8 1`；0x09CE9 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x09CF2 `call 0x0E514`（显示）；0x09CF7 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -5116,9 +5116,9 @@
    "strings": [
     "KYO_h03k"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2282 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `KYO_h03k`、包码 `1`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x09E06 `initstack[6,0]`；0x09E09 `pushtrue`；0x09E0C `popglobal 2282`；0x09E0D `call 0x0E4ED`（清场）；`pushstring 'KYO_h03k'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushint8 1`；0x09E2D `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x09E36 `call 0x0E514`（显示）；0x09E3B `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -5148,9 +5148,9 @@
    "strings": [
     "KYO_h04j"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2293 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `KYO_h04j`、包码 `1`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0A058 `initstack[6,0]`；0x0A05B `pushtrue`；0x0A05E `popglobal 2293`；0x0A05F `call 0x0E4ED`（清场）；`pushstring 'KYO_h04j'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushint8 1`；0x0A07F `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0A088 `call 0x0E514`（显示）；0x0A08D `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -5180,9 +5180,9 @@
    "strings": [
     "KYO_h04k"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2294 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `KYO_h04k`、包码 `1`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0A08E `initstack[6,0]`；0x0A091 `pushtrue`；0x0A094 `popglobal 2294`；0x0A095 `call 0x0E4ED`（清场）；`pushstring 'KYO_h04k'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushint8 1`；0x0A0B5 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0A0BE `call 0x0E514`（显示）；0x0A0C3 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -5212,9 +5212,9 @@
    "strings": [
     "KYO_h04l"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2295 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `KYO_h04l`、包码 `1`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0A0C4 `initstack[6,0]`；0x0A0C7 `pushtrue`；0x0A0CA `popglobal 2295`；0x0A0CB `call 0x0E4ED`（清场）；`pushstring 'KYO_h04l'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushint8 1`；0x0A0EB `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0A0F4 `call 0x0E514`（显示）；0x0A0F9 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -5244,9 +5244,9 @@
    "strings": [
     "KYO_h04m"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2296 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `KYO_h04m`、包码 `1`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0A0FA `initstack[6,0]`；0x0A0FD `pushtrue`；0x0A100 `popglobal 2296`；0x0A101 `call 0x0E4ED`（清场）；`pushstring 'KYO_h04m'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushint8 1`；0x0A121 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0A12A `call 0x0E514`（显示）；0x0A12F `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -5276,9 +5276,9 @@
    "strings": [
     "KYO_h04n"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2297 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `KYO_h04n`、包码 `1`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0A130 `initstack[6,0]`；0x0A133 `pushtrue`；0x0A136 `popglobal 2297`；0x0A137 `call 0x0E4ED`（清场）；`pushstring 'KYO_h04n'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushint8 1`；0x0A157 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0A160 `call 0x0E514`（显示）；0x0A165 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -5308,9 +5308,9 @@
    "strings": [
     "KYO_h05c"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2303 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `KYO_h05c`、包码 `1`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0A274 `initstack[6,0]`；0x0A277 `pushtrue`；0x0A27A `popglobal 2303`；0x0A27B `call 0x0E4ED`（清场）；`pushstring 'KYO_h05c'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushint8 1`；0x0A29B `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0A2A4 `call 0x0E514`（显示）；0x0A2A9 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -5340,9 +5340,9 @@
    "strings": [
     "KYO_h05d"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2304 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `KYO_h05d`、包码 `1`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0A2AA `initstack[6,0]`；0x0A2AD `pushtrue`；0x0A2B0 `popglobal 2304`；0x0A2B1 `call 0x0E4ED`（清场）；`pushstring 'KYO_h05d'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushint8 1`；0x0A2D1 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0A2DA `call 0x0E514`（显示）；0x0A2DF `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -5372,9 +5372,9 @@
    "strings": [
     "KYO_h05f"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2306 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `KYO_h05f`、包码 `1`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0A316 `initstack[6,0]`；0x0A319 `pushtrue`；0x0A31C `popglobal 2306`；0x0A31D `call 0x0E4ED`（清场）；`pushstring 'KYO_h05f'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushint8 1`；0x0A33D `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0A346 `call 0x0E514`（显示）；0x0A34B `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -5404,9 +5404,9 @@
    "strings": [
     "KYO_h05m"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2313 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `KYO_h05m`、包码 `1`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0A490 `initstack[6,0]`；0x0A493 `pushtrue`；0x0A496 `popglobal 2313`；0x0A497 `call 0x0E4ED`（清场）；`pushstring 'KYO_h05m'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushint8 1`；0x0A4B7 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0A4C0 `call 0x0E514`（显示）；0x0A4C5 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -5436,9 +5436,9 @@
    "strings": [
     "KYO_h05t"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2316 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `KYO_h05t`、包码 `1`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0A532 `initstack[6,0]`；0x0A535 `pushtrue`；0x0A538 `popglobal 2316`；0x0A539 `call 0x0E4ED`（清场）；`pushstring 'KYO_h05t'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushint8 1`；0x0A559 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0A562 `call 0x0E514`（显示）；0x0A567 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -5468,9 +5468,9 @@
    "strings": [
     "KYO_h05u"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2317 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `KYO_h05u`、包码 `1`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0A568 `initstack[6,0]`；0x0A56B `pushtrue`；0x0A56E `popglobal 2317`；0x0A56F `call 0x0E4ED`（清场）；`pushstring 'KYO_h05u'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushint8 1`；0x0A58F `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0A598 `call 0x0E514`（显示）；0x0A59D `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -5500,9 +5500,9 @@
    "strings": [
     "TSUKASA_e04h"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2337 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `TSUKASA_e04h`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0A9E4 `initstack[6,0]`；0x0A9E7 `pushtrue`；0x0A9EA `popglobal 2337`；0x0A9EB `call 0x0E4ED`（清场）；`pushstring 'TSUKASA_e04h'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x0AA0F `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0AA18 `call 0x0E514`（显示）；0x0AA1D `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -5532,9 +5532,9 @@
    "strings": [
     "TSUKASA_e04i"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2338 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `TSUKASA_e04i`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0AA1E `initstack[6,0]`；0x0AA21 `pushtrue`；0x0AA24 `popglobal 2338`；0x0AA25 `call 0x0E4ED`（清场）；`pushstring 'TSUKASA_e04i'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x0AA49 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0AA52 `call 0x0E514`（显示）；0x0AA57 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -5564,9 +5564,9 @@
    "strings": [
     "TSUKASA_h01t"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2380 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `TSUKASA_h01t`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0B3A2 `initstack[6,0]`；0x0B3A5 `pushtrue`；0x0B3A8 `popglobal 2380`；0x0B3A9 `call 0x0E4ED`（清场）；`pushstring 'TSUKASA_h01t'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x0B3CD `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0B3D6 `call 0x0E514`（显示）；0x0B3DB `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -5596,9 +5596,9 @@
    "strings": [
     "TSUKASA_h01u"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2381 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `TSUKASA_h01u`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0B3DC `initstack[6,0]`；0x0B3DF `pushtrue`；0x0B3E2 `popglobal 2381`；0x0B3E3 `call 0x0E4ED`（清场）；`pushstring 'TSUKASA_h01u'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x0B407 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0B410 `call 0x0E514`（显示）；0x0B415 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -5628,9 +5628,9 @@
    "strings": [
     "TSUKASA_h01v"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2382 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `TSUKASA_h01v`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0B416 `initstack[6,0]`；0x0B419 `pushtrue`；0x0B41C `popglobal 2382`；0x0B41D `call 0x0E4ED`（清场）；`pushstring 'TSUKASA_h01v'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x0B441 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0B44A `call 0x0E514`（显示）；0x0B44F `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -5660,9 +5660,9 @@
    "strings": [
     "TSUKASA_h01w"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2383 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `TSUKASA_h01w`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0B450 `initstack[6,0]`；0x0B453 `pushtrue`；0x0B456 `popglobal 2383`；0x0B457 `call 0x0E4ED`（清场）；`pushstring 'TSUKASA_h01w'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x0B47B `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0B484 `call 0x0E514`（显示）；0x0B489 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -5692,9 +5692,9 @@
    "strings": [
     "TSUKASA_h01y"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2385 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `TSUKASA_h01y`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0B4C4 `initstack[6,0]`；0x0B4C7 `pushtrue`；0x0B4CA `popglobal 2385`；0x0B4CB `call 0x0E4ED`（清场）；`pushstring 'TSUKASA_h01y'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x0B4EF `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0B4F8 `call 0x0E514`（显示）；0x0B4FD `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -5724,9 +5724,9 @@
    "strings": [
     "TSUKASA_h02i"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2394 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `TSUKASA_h02i`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0B6CE `initstack[6,0]`；0x0B6D1 `pushtrue`；0x0B6D4 `popglobal 2394`；0x0B6D5 `call 0x0E4ED`（清场）；`pushstring 'TSUKASA_h02i'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x0B6F9 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0B702 `call 0x0E514`（显示）；0x0B707 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -5756,9 +5756,9 @@
    "strings": [
     "TSUKASA_h03h"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2402 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `TSUKASA_h03h`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0B89E `initstack[6,0]`；0x0B8A1 `pushtrue`；0x0B8A4 `popglobal 2402`；0x0B8A5 `call 0x0E4ED`（清场）；`pushstring 'TSUKASA_h03h'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x0B8C9 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0B8D2 `call 0x0E514`（显示）；0x0B8D7 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -5788,9 +5788,9 @@
    "strings": [
     "TSUKASA_h03j"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2404 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `TSUKASA_h03j`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0B912 `initstack[6,0]`；0x0B915 `pushtrue`；0x0B918 `popglobal 2404`；0x0B919 `call 0x0E4ED`（清场）；`pushstring 'TSUKASA_h03j'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x0B93D `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0B946 `call 0x0E514`（显示）；0x0B94B `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -5820,9 +5820,9 @@
    "strings": [
     "TSUKASA_h04c"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2410 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `TSUKASA_h04c`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0BA6E `initstack[6,0]`；0x0BA71 `pushtrue`；0x0BA74 `popglobal 2410`；0x0BA75 `call 0x0E4ED`（清场）；`pushstring 'TSUKASA_h04c'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x0BA99 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0BAA2 `call 0x0E514`（显示）；0x0BAA7 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -5852,9 +5852,9 @@
    "strings": [
     "TSUKASA_h04d"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2411 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `TSUKASA_h04d`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0BAA8 `initstack[6,0]`；0x0BAAB `pushtrue`；0x0BAAE `popglobal 2411`；0x0BAAF `call 0x0E4ED`（清场）；`pushstring 'TSUKASA_h04d'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x0BAD3 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0BADC `call 0x0E514`（显示）；0x0BAE1 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -5884,9 +5884,9 @@
    "strings": [
     "ETC_e01b"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2422 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `ETC_e01b`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0BD21 `initstack[6,0]`；0x0BD24 `pushtrue`；0x0BD27 `popglobal 2422`；0x0BD28 `call 0x0E4ED`（清场）；`pushstring 'ETC_e01b'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x0BD47 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0BD50 `call 0x0E514`（显示）；0x0BD55 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -5916,9 +5916,9 @@
    "strings": [
     "ETC_e01c"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2423 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `ETC_e01c`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0BD56 `initstack[6,0]`；0x0BD59 `pushtrue`；0x0BD5C `popglobal 2423`；0x0BD5D `call 0x0E4ED`（清场）；`pushstring 'ETC_e01c'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x0BD7C `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0BD85 `call 0x0E514`（显示）；0x0BD8A `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -5948,9 +5948,9 @@
    "strings": [
     "ETC_e01d"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2424 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `ETC_e01d`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0BD8B `initstack[6,0]`；0x0BD8E `pushtrue`；0x0BD91 `popglobal 2424`；0x0BD92 `call 0x0E4ED`（清场）；`pushstring 'ETC_e01d'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x0BDB1 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0BDBA `call 0x0E514`（显示）；0x0BDBF `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -5980,9 +5980,9 @@
    "strings": [
     "ETC_e01f"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2426 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `ETC_e01f`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0BDF5 `initstack[6,0]`；0x0BDF8 `pushtrue`；0x0BDFB `popglobal 2426`；0x0BDFC `call 0x0E4ED`（清场）；`pushstring 'ETC_e01f'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x0BE1B `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0BE24 `call 0x0E514`（显示）；0x0BE29 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -6012,9 +6012,9 @@
    "strings": [
     "ETC_e04a1"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2441 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `ETC_e04a1`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0C110 `initstack[6,0]`；0x0C113 `pushtrue`；0x0C116 `popglobal 2441`；0x0C117 `call 0x0E4ED`（清场）；`pushstring 'ETC_e04a1'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x0C137 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0C140 `call 0x0E514`（显示）；0x0C145 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -6044,9 +6044,9 @@
    "strings": [
     "ETC_e04b1"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2442 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `ETC_e04b1`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0C146 `initstack[6,0]`；0x0C149 `pushtrue`；0x0C14C `popglobal 2442`；0x0C14D `call 0x0E4ED`（清场）；`pushstring 'ETC_e04b1'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x0C16D `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0C176 `call 0x0E514`（显示）；0x0C17B `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -6076,9 +6076,9 @@
    "strings": [
     "ETC_e05a"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2445 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `ETC_e05a`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0C1E8 `initstack[6,0]`；0x0C1EB `pushtrue`；0x0C1EE `popglobal 2445`；0x0C1EF `call 0x0E4ED`（清场）；`pushstring 'ETC_e05a'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x0C20E `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0C217 `call 0x0E514`（显示）；0x0C21C `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -6108,9 +6108,9 @@
    "strings": [
     "ETC_e05c"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2447 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `ETC_e05c`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0C252 `initstack[6,0]`；0x0C255 `pushtrue`；0x0C258 `popglobal 2447`；0x0C259 `call 0x0E4ED`（清场）；`pushstring 'ETC_e05c'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x0C278 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0C281 `call 0x0E514`（显示）；0x0C286 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -6140,9 +6140,9 @@
    "strings": [
     "ETC_e11d"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2455 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `ETC_e11d`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0C3FA `initstack[6,0]`；0x0C3FD `pushtrue`；0x0C400 `popglobal 2455`；0x0C401 `call 0x0E4ED`（清场）；`pushstring 'ETC_e11d'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x0C420 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0C429 `call 0x0E514`（显示）；0x0C42E `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -6172,9 +6172,9 @@
    "strings": [
     "ETC_e11e"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2456 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `ETC_e11e`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0C42F `initstack[6,0]`；0x0C432 `pushtrue`；0x0C435 `popglobal 2456`；0x0C436 `call 0x0E4ED`（清场）；`pushstring 'ETC_e11e'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x0C455 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0C45E `call 0x0E514`（显示）；0x0C463 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -6204,9 +6204,9 @@
    "strings": [
     "ETC_e11f"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2457 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `ETC_e11f`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0C464 `initstack[6,0]`；0x0C467 `pushtrue`；0x0C46A `popglobal 2457`；0x0C46B `call 0x0E4ED`（清场）；`pushstring 'ETC_e11f'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x0C48A `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0C493 `call 0x0E514`（显示）；0x0C498 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -6236,9 +6236,9 @@
    "strings": [
     "ETC_e11l"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2463 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `ETC_e11l`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0C5A2 `initstack[6,0]`；0x0C5A5 `pushtrue`；0x0C5A8 `popglobal 2463`；0x0C5A9 `call 0x0E4ED`（清场）；`pushstring 'ETC_e11l'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x0C5C8 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0C5D1 `call 0x0E514`（显示）；0x0C5D6 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -6268,9 +6268,9 @@
    "strings": [
     "ETC_e11m"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2464 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `ETC_e11m`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0C5D7 `initstack[6,0]`；0x0C5DA `pushtrue`；0x0C5DD `popglobal 2464`；0x0C5DE `call 0x0E4ED`（清场）；`pushstring 'ETC_e11m'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x0C5FD `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0C606 `call 0x0E514`（显示）；0x0C60B `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -6300,9 +6300,9 @@
    "strings": [
     "ETC_e11n"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2465 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `ETC_e11n`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0C60C `initstack[6,0]`；0x0C60F `pushtrue`；0x0C612 `popglobal 2465`；0x0C613 `call 0x0E4ED`（清场）；`pushstring 'ETC_e11n'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x0C632 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0C63B `call 0x0E514`（显示）；0x0C640 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -6332,9 +6332,9 @@
    "strings": [
     "ETC_e11o"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2466 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `ETC_e11o`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0C641 `initstack[6,0]`；0x0C644 `pushtrue`；0x0C647 `popglobal 2466`；0x0C648 `call 0x0E4ED`（清场）；`pushstring 'ETC_e11o'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x0C667 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0C670 `call 0x0E514`（显示）；0x0C675 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -6364,9 +6364,9 @@
    "strings": [
     "ETC_e11p"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2467 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `ETC_e11p`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0C676 `initstack[6,0]`；0x0C679 `pushtrue`；0x0C67C `popglobal 2467`；0x0C67D `call 0x0E4ED`（清场）；`pushstring 'ETC_e11p'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x0C69C `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0C6A5 `call 0x0E514`（显示）；0x0C6AA `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -6396,9 +6396,9 @@
    "strings": [
     "ETC_e11q"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2468 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `ETC_e11q`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0C6AB `initstack[6,0]`；0x0C6AE `pushtrue`；0x0C6B1 `popglobal 2468`；0x0C6B2 `call 0x0E4ED`（清场）；`pushstring 'ETC_e11q'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x0C6D1 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0C6DA `call 0x0E514`（显示）；0x0C6DF `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -6428,9 +6428,9 @@
    "strings": [
     "ETC_e11r"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2469 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `ETC_e11r`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0C6E0 `initstack[6,0]`；0x0C6E3 `pushtrue`；0x0C6E6 `popglobal 2469`；0x0C6E7 `call 0x0E4ED`（清场）；`pushstring 'ETC_e11r'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x0C706 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0C70F `call 0x0E514`（显示）；0x0C714 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -6460,9 +6460,9 @@
    "strings": [
     "ETC_e11s"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2470 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `ETC_e11s`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0C715 `initstack[6,0]`；0x0C718 `pushtrue`；0x0C71B `popglobal 2470`；0x0C71C `call 0x0E4ED`（清场）；`pushstring 'ETC_e11s'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x0C73B `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0C744 `call 0x0E514`（显示）；0x0C749 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -6492,9 +6492,9 @@
    "strings": [
     "ETC_e11t"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2471 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `ETC_e11t`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0C74A `initstack[6,0]`；0x0C74D `pushtrue`；0x0C750 `popglobal 2471`；0x0C751 `call 0x0E4ED`（清场）；`pushstring 'ETC_e11t'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x0C770 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0C779 `call 0x0E514`（显示）；0x0C77E `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -6524,9 +6524,9 @@
    "strings": [
     "ETC_e11u"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2472 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `ETC_e11u`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0C77F `initstack[6,0]`；0x0C782 `pushtrue`；0x0C785 `popglobal 2472`；0x0C786 `call 0x0E4ED`（清场）；`pushstring 'ETC_e11u'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x0C7A5 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0C7AE `call 0x0E514`（显示）；0x0C7B3 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -6556,9 +6556,9 @@
    "strings": [
     "ETC_e16e"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2483 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `ETC_e16e`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0C991 `initstack[6,0]`；0x0C994 `pushtrue`；0x0C997 `popglobal 2483`；0x0C998 `call 0x0E4ED`（清场）；`pushstring 'ETC_e16e'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x0C9B7 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0C9C0 `call 0x0E514`（显示）；0x0C9C5 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -6588,9 +6588,9 @@
    "strings": [
     "ETC_e17d"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2488 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `ETC_e17d`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0CACF `initstack[6,0]`；0x0CAD2 `pushtrue`；0x0CAD5 `popglobal 2488`；0x0CAD6 `call 0x0E4ED`（清场）；`pushstring 'ETC_e17d'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x0CAF5 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0CAFE `call 0x0E514`（显示）；0x0CB03 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -6620,9 +6620,9 @@
    "strings": [
     "ETC_e17e"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2489 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `ETC_e17e`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0CB04 `initstack[6,0]`；0x0CB07 `pushtrue`；0x0CB0A `popglobal 2489`；0x0CB0B `call 0x0E4ED`（清场）；`pushstring 'ETC_e17e'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x0CB2A `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0CB33 `call 0x0E514`（显示）；0x0CB38 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -6652,9 +6652,9 @@
    "strings": [
     "ETC_e17f"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2490 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `ETC_e17f`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0CB39 `initstack[6,0]`；0x0CB3C `pushtrue`；0x0CB3F `popglobal 2490`；0x0CB40 `call 0x0E4ED`（清场）；`pushstring 'ETC_e17f'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x0CB5F `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0CB68 `call 0x0E514`（显示）；0x0CB6D `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -6684,9 +6684,9 @@
    "strings": [
     "ETC_e17k"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2495 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `ETC_e17k`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0CC42 `initstack[6,0]`；0x0CC45 `pushtrue`；0x0CC48 `popglobal 2495`；0x0CC49 `call 0x0E4ED`（清场）；`pushstring 'ETC_e17k'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x0CC68 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0CC71 `call 0x0E514`（显示）；0x0CC76 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -6716,9 +6716,9 @@
    "strings": [
     "ETC_e17l"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2496 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `ETC_e17l`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0CC77 `initstack[6,0]`；0x0CC7A `pushtrue`；0x0CC7D `popglobal 2496`；0x0CC7E `call 0x0E4ED`（清场）；`pushstring 'ETC_e17l'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x0CC9D `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0CCA6 `call 0x0E514`（显示）；0x0CCAB `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -6748,9 +6748,9 @@
    "strings": [
     "ETC_e17m"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2497 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `ETC_e17m`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0CCAC `initstack[6,0]`；0x0CCAF `pushtrue`；0x0CCB2 `popglobal 2497`；0x0CCB3 `call 0x0E4ED`（清场）；`pushstring 'ETC_e17m'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x0CCD2 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0CCDB `call 0x0E514`（显示）；0x0CCE0 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -6780,9 +6780,9 @@
    "strings": [
     "ETC_e17n"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2498 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `ETC_e17n`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0CCE1 `initstack[6,0]`；0x0CCE4 `pushtrue`；0x0CCE7 `popglobal 2498`；0x0CCE8 `call 0x0E4ED`（清场）；`pushstring 'ETC_e17n'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x0CD07 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0CD10 `call 0x0E514`（显示）；0x0CD15 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -6812,9 +6812,9 @@
    "strings": [
     "ETC_e17o"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2499 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `ETC_e17o`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0CD16 `initstack[6,0]`；0x0CD19 `pushtrue`；0x0CD1C `popglobal 2499`；0x0CD1D `call 0x0E4ED`（清场）；`pushstring 'ETC_e17o'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x0CD3C `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0CD45 `call 0x0E514`（显示）；0x0CD4A `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -6844,9 +6844,9 @@
    "strings": [
     "ETC_e20d"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2506 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `ETC_e20d`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0CE89 `initstack[6,0]`；0x0CE8C `pushtrue`；0x0CE8F `popglobal 2506`；0x0CE90 `call 0x0E4ED`（清场）；`pushstring 'ETC_e20d'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x0CEAF `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0CEB8 `call 0x0E514`（显示）；0x0CEBD `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -6876,9 +6876,9 @@
    "strings": [
     "ETC_e30b"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2526 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `ETC_e30b`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0D2AD `initstack[6,0]`；0x0D2B0 `pushtrue`；0x0D2B3 `popglobal 2526`；0x0D2B4 `call 0x0E4ED`（清场）；`pushstring 'ETC_e30b'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x0D2D3 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0D2DC `call 0x0E514`（显示）；0x0D2E1 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -6908,9 +6908,9 @@
    "strings": [
     "ETC_e56a"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2551 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `ETC_e56a`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0D7DA `initstack[6,0]`；0x0D7DD `pushtrue`；0x0D7E0 `popglobal 2551`；0x0D7E1 `call 0x0E4ED`（清场）；`pushstring 'ETC_e56a'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x0D800 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0D809 `call 0x0E514`（显示）；0x0D80E `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -6940,9 +6940,9 @@
    "strings": [
     "ETC_e58a"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2553 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `ETC_e58a`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0D844 `initstack[6,0]`；0x0D847 `pushtrue`；0x0D84A `popglobal 2553`；0x0D84B `call 0x0E4ED`（清场）；`pushstring 'ETC_e58a'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x0D86A `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0D873 `call 0x0E514`（显示）；0x0D878 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -6972,9 +6972,9 @@
    "strings": [
     "ETC_e59a"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2554 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `ETC_e59a`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0D879 `initstack[6,0]`；0x0D87C `pushtrue`；0x0D87F `popglobal 2554`；0x0D880 `call 0x0E4ED`（清场）；`pushstring 'ETC_e59a'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x0D89F `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0D8A8 `call 0x0E514`（显示）；0x0D8AD `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -7004,9 +7004,9 @@
    "strings": [
     "ETC_e61a"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2556 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `ETC_e61a`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0D8E3 `initstack[6,0]`；0x0D8E6 `pushtrue`；0x0D8E9 `popglobal 2556`；0x0D8EA `call 0x0E4ED`（清场）；`pushstring 'ETC_e61a'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x0D909 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0D912 `call 0x0E514`（显示）；0x0D917 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -7036,9 +7036,9 @@
    "strings": [
     "ETC_e63a"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2558 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `ETC_e63a`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0D94D `initstack[6,0]`；0x0D950 `pushtrue`；0x0D953 `popglobal 2558`；0x0D954 `call 0x0E4ED`（清场）；`pushstring 'ETC_e63a'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x0D973 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0D97C `call 0x0E514`（显示）；0x0D981 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -7068,9 +7068,9 @@
    "strings": [
     "ETC_e65a"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2560 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `ETC_e65a`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0D9B7 `initstack[6,0]`；0x0D9BA `pushtrue`；0x0D9BD `popglobal 2560`；0x0D9BE `call 0x0E4ED`（清场）；`pushstring 'ETC_e65a'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x0D9DD `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0D9E6 `call 0x0E514`（显示）；0x0D9EB `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -7100,9 +7100,9 @@
    "strings": [
     "ETC_e65b"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2561 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `ETC_e65b`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0D9EC `initstack[6,0]`；0x0D9EF `pushtrue`；0x0D9F2 `popglobal 2561`；0x0D9F3 `call 0x0E4ED`（清场）；`pushstring 'ETC_e65b'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x0DA12 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0DA1B `call 0x0E514`（显示）；0x0DA20 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -7132,9 +7132,9 @@
    "strings": [
     "ETC_e66a"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2562 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `ETC_e66a`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0DA21 `initstack[6,0]`；0x0DA24 `pushtrue`；0x0DA27 `popglobal 2562`；0x0DA28 `call 0x0E4ED`（清场）；`pushstring 'ETC_e66a'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x0DA47 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0DA50 `call 0x0E514`（显示）；0x0DA55 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -7164,9 +7164,9 @@
    "strings": [
     "ETC_e66b"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2563 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `ETC_e66b`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0DA56 `initstack[6,0]`；0x0DA59 `pushtrue`；0x0DA5C `popglobal 2563`；0x0DA5D `call 0x0E4ED`（清场）；`pushstring 'ETC_e66b'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x0DA7C `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0DA85 `call 0x0E514`（显示）；0x0DA8A `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -7196,9 +7196,9 @@
    "strings": [
     "ETC_e69b"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2567 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `ETC_e69b`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0DB2A `initstack[6,0]`；0x0DB2D `pushtrue`；0x0DB30 `popglobal 2567`；0x0DB31 `call 0x0E4ED`（清场）；`pushstring 'ETC_e69b'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x0DB50 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0DB59 `call 0x0E514`（显示）；0x0DB5E `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -7228,9 +7228,9 @@
    "strings": [
     "ETC_e70a"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2568 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `ETC_e70a`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0DB5F `initstack[6,0]`；0x0DB62 `pushtrue`；0x0DB65 `popglobal 2568`；0x0DB66 `call 0x0E4ED`（清场）；`pushstring 'ETC_e70a'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x0DB85 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0DB8E `call 0x0E514`（显示）；0x0DB93 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -7260,9 +7260,9 @@
    "strings": [
     "SD_012a"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2570 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `SD_012a`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0DBC9 `initstack[6,0]`；0x0DBCC `pushtrue`；0x0DBCF `popglobal 2570`；0x0DBD0 `call 0x0E4ED`（清场）；`pushstring 'SD_012a'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x0DBEE `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0DBF7 `call 0x0E514`（显示）；0x0DBFC `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -7292,9 +7292,9 @@
    "strings": [
     "SD_012b"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2571 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `SD_012b`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0DBFD `initstack[6,0]`；0x0DC00 `pushtrue`；0x0DC03 `popglobal 2571`；0x0DC04 `call 0x0E4ED`（清场）；`pushstring 'SD_012b'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x0DC22 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0DC2B `call 0x0E514`（显示）；0x0DC30 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -7324,9 +7324,9 @@
    "strings": [
     "SD_012c"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2572 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `SD_012c`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0DC31 `initstack[6,0]`；0x0DC34 `pushtrue`；0x0DC37 `popglobal 2572`；0x0DC38 `call 0x0E4ED`（清场）；`pushstring 'SD_012c'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x0DC56 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0DC5F `call 0x0E514`（显示）；0x0DC64 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -7356,9 +7356,9 @@
    "strings": [
     "SD_013a"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2573 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `SD_013a`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0DC65 `initstack[6,0]`；0x0DC68 `pushtrue`；0x0DC6B `popglobal 2573`；0x0DC6C `call 0x0E4ED`（清场）；`pushstring 'SD_013a'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x0DC8A `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0DC93 `call 0x0E514`（显示）；0x0DC98 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -7388,9 +7388,9 @@
    "strings": [
     "SD_013b"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2574 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `SD_013b`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0DC99 `initstack[6,0]`；0x0DC9C `pushtrue`；0x0DC9F `popglobal 2574`；0x0DCA0 `call 0x0E4ED`（清场）；`pushstring 'SD_013b'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x0DCBE `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0DCC7 `call 0x0E514`（显示）；0x0DCCC `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -7420,9 +7420,9 @@
    "strings": [
     "SD_013c"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2575 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `SD_013c`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0DCCD `initstack[6,0]`；0x0DCD0 `pushtrue`；0x0DCD3 `popglobal 2575`；0x0DCD4 `call 0x0E4ED`（清场）；`pushstring 'SD_013c'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x0DCF2 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0DCFB `call 0x0E514`（显示）；0x0DD00 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -7452,9 +7452,9 @@
    "strings": [
     "SD_021a"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2576 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `SD_021a`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0DD01 `initstack[6,0]`；0x0DD04 `pushtrue`；0x0DD07 `popglobal 2576`；0x0DD08 `call 0x0E4ED`（清场）；`pushstring 'SD_021a'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x0DD26 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0DD2F `call 0x0E514`（显示）；0x0DD34 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -7484,9 +7484,9 @@
    "strings": [
     "SD_021b"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2577 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `SD_021b`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0DD35 `initstack[6,0]`；0x0DD38 `pushtrue`；0x0DD3B `popglobal 2577`；0x0DD3C `call 0x0E4ED`（清场）；`pushstring 'SD_021b'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x0DD5A `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0DD63 `call 0x0E514`（显示）；0x0DD68 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -7516,9 +7516,9 @@
    "strings": [
     "SD_021c"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2578 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `SD_021c`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0DD69 `initstack[6,0]`；0x0DD6C `pushtrue`；0x0DD6F `popglobal 2578`；0x0DD70 `call 0x0E4ED`（清场）；`pushstring 'SD_021c'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x0DD8E `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0DD97 `call 0x0E514`（显示）；0x0DD9C `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -7548,9 +7548,9 @@
    "strings": [
     "SD_032a"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2579 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `SD_032a`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0DD9D `initstack[6,0]`；0x0DDA0 `pushtrue`；0x0DDA3 `popglobal 2579`；0x0DDA4 `call 0x0E4ED`（清场）；`pushstring 'SD_032a'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x0DDC2 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0DDCB `call 0x0E514`（显示）；0x0DDD0 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -7580,9 +7580,9 @@
    "strings": [
     "SD_032b"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2580 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `SD_032b`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0DDD1 `initstack[6,0]`；0x0DDD4 `pushtrue`；0x0DDD7 `popglobal 2580`；0x0DDD8 `call 0x0E4ED`（清场）；`pushstring 'SD_032b'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x0DDF6 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0DDFF `call 0x0E514`（显示）；0x0DE04 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -7612,9 +7612,9 @@
    "strings": [
     "SD_051a"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2581 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `SD_051a`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0DE05 `initstack[6,0]`；0x0DE08 `pushtrue`；0x0DE0B `popglobal 2581`；0x0DE0C `call 0x0E4ED`（清场）；`pushstring 'SD_051a'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x0DE2A `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0DE33 `call 0x0E514`（显示）；0x0DE38 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -7644,9 +7644,9 @@
    "strings": [
     "SD_052a"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2582 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `SD_052a`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0DE39 `initstack[6,0]`；0x0DE3C `pushtrue`；0x0DE3F `popglobal 2582`；0x0DE40 `call 0x0E4ED`（清场）；`pushstring 'SD_052a'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x0DE5E `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0DE67 `call 0x0E514`（显示）；0x0DE6C `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -7676,9 +7676,9 @@
    "strings": [
     "SD_052b"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2583 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `SD_052b`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0DE6D `initstack[6,0]`；0x0DE70 `pushtrue`；0x0DE73 `popglobal 2583`；0x0DE74 `call 0x0E4ED`（清场）；`pushstring 'SD_052b'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x0DE92 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0DE9B `call 0x0E514`（显示）；0x0DEA0 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -7708,9 +7708,9 @@
    "strings": [
     "SD_052c"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2584 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `SD_052c`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0DEA1 `initstack[6,0]`；0x0DEA4 `pushtrue`；0x0DEA7 `popglobal 2584`；0x0DEA8 `call 0x0E4ED`（清场）；`pushstring 'SD_052c'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x0DEC6 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0DECF `call 0x0E514`（显示）；0x0DED4 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -7740,9 +7740,9 @@
    "strings": [
     "SD_061a"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2585 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `SD_061a`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0DED5 `initstack[6,0]`；0x0DED8 `pushtrue`；0x0DEDB `popglobal 2585`；0x0DEDC `call 0x0E4ED`（清场）；`pushstring 'SD_061a'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x0DEFA `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0DF03 `call 0x0E514`（显示）；0x0DF08 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -7772,9 +7772,9 @@
    "strings": [
     "SD_061b"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2586 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `SD_061b`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0DF09 `initstack[6,0]`；0x0DF0C `pushtrue`；0x0DF0F `popglobal 2586`；0x0DF10 `call 0x0E4ED`（清场）；`pushstring 'SD_061b'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x0DF2E `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0DF37 `call 0x0E514`（显示）；0x0DF3C `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -7804,9 +7804,9 @@
    "strings": [
     "SD_071a"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2587 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `SD_071a`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0DF3D `initstack[6,0]`；0x0DF40 `pushtrue`；0x0DF43 `popglobal 2587`；0x0DF44 `call 0x0E4ED`（清场）；`pushstring 'SD_071a'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x0DF62 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0DF6B `call 0x0E514`（显示）；0x0DF70 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -7836,9 +7836,9 @@
    "strings": [
     "SD_071b"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2588 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `SD_071b`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0DF71 `initstack[6,0]`；0x0DF74 `pushtrue`；0x0DF77 `popglobal 2588`；0x0DF78 `call 0x0E4ED`（清场）；`pushstring 'SD_071b'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x0DF96 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0DF9F `call 0x0E514`（显示）；0x0DFA4 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -7868,9 +7868,9 @@
    "strings": [
     "SD_071c"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2589 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `SD_071c`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0DFA5 `initstack[6,0]`；0x0DFA8 `pushtrue`；0x0DFAB `popglobal 2589`；0x0DFAC `call 0x0E4ED`（清场）；`pushstring 'SD_071c'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x0DFCA `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0DFD3 `call 0x0E514`（显示）；0x0DFD8 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -7900,9 +7900,9 @@
    "strings": [
     "SD_071d"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2590 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `SD_071d`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0DFD9 `initstack[6,0]`；0x0DFDC `pushtrue`；0x0DFDF `popglobal 2590`；0x0DFE0 `call 0x0E4ED`（清场）；`pushstring 'SD_071d'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x0DFFE `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0E007 `call 0x0E514`（显示）；0x0E00C `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -7932,9 +7932,9 @@
    "strings": [
     "SD_091a"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2591 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `SD_091a`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0E00D `initstack[6,0]`；0x0E010 `pushtrue`；0x0E013 `popglobal 2591`；0x0E014 `call 0x0E4ED`（清场）；`pushstring 'SD_091a'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x0E032 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0E03B `call 0x0E514`（显示）；0x0E040 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -7964,9 +7964,9 @@
    "strings": [
     "SD_091b"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2592 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `SD_091b`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0E041 `initstack[6,0]`；0x0E044 `pushtrue`；0x0E047 `popglobal 2592`；0x0E048 `call 0x0E4ED`（清场）；`pushstring 'SD_091b'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x0E066 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0E06F `call 0x0E514`（显示）；0x0E074 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -7996,9 +7996,9 @@
    "strings": [
     "SD_202a"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2593 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `SD_202a`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0E075 `initstack[6,0]`；0x0E078 `pushtrue`；0x0E07B `popglobal 2593`；0x0E07C `call 0x0E4ED`（清场）；`pushstring 'SD_202a'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x0E09A `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0E0A3 `call 0x0E514`（显示）；0x0E0A8 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -8028,9 +8028,9 @@
    "strings": [
     "SD_202b"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2594 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `SD_202b`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0E0A9 `initstack[6,0]`；0x0E0AC `pushtrue`；0x0E0AF `popglobal 2594`；0x0E0B0 `call 0x0E4ED`（清场）；`pushstring 'SD_202b'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x0E0CE `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0E0D7 `call 0x0E514`（显示）；0x0E0DC `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -8060,9 +8060,9 @@
    "strings": [
     "SD_202c"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2595 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `SD_202c`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0E0DD `initstack[6,0]`；0x0E0E0 `pushtrue`；0x0E0E3 `popglobal 2595`；0x0E0E4 `call 0x0E4ED`（清场）；`pushstring 'SD_202c'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x0E102 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0E10B `call 0x0E514`（显示）；0x0E110 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -8092,9 +8092,9 @@
    "strings": [
     "SD_202d"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2596 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `SD_202d`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0E111 `initstack[6,0]`；0x0E114 `pushtrue`；0x0E117 `popglobal 2596`；0x0E118 `call 0x0E4ED`（清场）；`pushstring 'SD_202d'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x0E136 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0E13F `call 0x0E514`（显示）；0x0E144 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -8124,9 +8124,9 @@
    "strings": [
     "SD_203a"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2597 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `SD_203a`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0E145 `initstack[6,0]`；0x0E148 `pushtrue`；0x0E14B `popglobal 2597`；0x0E14C `call 0x0E4ED`（清场）；`pushstring 'SD_203a'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x0E16A `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0E173 `call 0x0E514`（显示）；0x0E178 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -8156,9 +8156,9 @@
    "strings": [
     "SD_203b"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2598 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `SD_203b`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0E179 `initstack[6,0]`；0x0E17C `pushtrue`；0x0E17F `popglobal 2598`；0x0E180 `call 0x0E4ED`（清场）；`pushstring 'SD_203b'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x0E19E `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0E1A7 `call 0x0E514`（显示）；0x0E1AC `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -8188,9 +8188,9 @@
    "strings": [
     "SD_203c"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2599 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `SD_203c`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0E1AD `initstack[6,0]`；0x0E1B0 `pushtrue`；0x0E1B3 `popglobal 2599`；0x0E1B4 `call 0x0E4ED`（清场）；`pushstring 'SD_203c'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x0E1D2 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0E1DB `call 0x0E514`（显示）；0x0E1E0 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -8220,9 +8220,9 @@
    "strings": [
     "SD_203d"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2600 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `SD_203d`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0E1E1 `initstack[6,0]`；0x0E1E4 `pushtrue`；0x0E1E7 `popglobal 2600`；0x0E1E8 `call 0x0E4ED`（清场）；`pushstring 'SD_203d'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x0E206 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0E20F `call 0x0E514`（显示）；0x0E214 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -8252,9 +8252,9 @@
    "strings": [
     "SD_301a"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2601 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `SD_301a`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0E215 `initstack[6,0]`；0x0E218 `pushtrue`；0x0E21B `popglobal 2601`；0x0E21C `call 0x0E4ED`（清场）；`pushstring 'SD_301a'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x0E23A `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0E243 `call 0x0E514`（显示）；0x0E248 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -8284,9 +8284,9 @@
    "strings": [
     "SD_401a"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2602 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `SD_401a`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0E249 `initstack[6,0]`；0x0E24C `pushtrue`；0x0E24F `popglobal 2602`；0x0E250 `call 0x0E4ED`（清场）；`pushstring 'SD_401a'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x0E26E `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0E277 `call 0x0E514`（显示）；0x0E27C `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -8316,9 +8316,9 @@
    "strings": [
     "SD_401b"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2603 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `SD_401b`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0E27D `initstack[6,0]`；0x0E280 `pushtrue`；0x0E283 `popglobal 2603`；0x0E284 `call 0x0E4ED`（清场）；`pushstring 'SD_401b'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x0E2A2 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0E2AB `call 0x0E514`（显示）；0x0E2B0 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -8348,9 +8348,9 @@
    "strings": [
     "SD_401c"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2604 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `SD_401c`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0E2B1 `initstack[6,0]`；0x0E2B4 `pushtrue`；0x0E2B7 `popglobal 2604`；0x0E2B8 `call 0x0E4ED`（清场）；`pushstring 'SD_401c'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x0E2D6 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0E2DF `call 0x0E514`（显示）；0x0E2E4 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -8380,9 +8380,9 @@
    "strings": [
     "SD_401d"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2605 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `SD_401d`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0E2E5 `initstack[6,0]`；0x0E2E8 `pushtrue`；0x0E2EB `popglobal 2605`；0x0E2EC `call 0x0E4ED`（清场）；`pushstring 'SD_401d'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x0E30A `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0E313 `call 0x0E514`（显示）；0x0E318 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -8412,9 +8412,9 @@
    "strings": [
     "SD_401e"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2606 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `SD_401e`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0E319 `initstack[6,0]`；0x0E31C `pushtrue`；0x0E31F `popglobal 2606`；0x0E320 `call 0x0E4ED`（清场）；`pushstring 'SD_401e'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x0E33E `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0E347 `call 0x0E514`（显示）；0x0E34C `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -8444,9 +8444,9 @@
    "strings": [
     "SD_401f"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2607 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `SD_401f`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0E34D `initstack[6,0]`；0x0E350 `pushtrue`；0x0E353 `popglobal 2607`；0x0E354 `call 0x0E4ED`（清场）；`pushstring 'SD_401f'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x0E372 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0E37B `call 0x0E514`（显示）；0x0E380 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -8476,9 +8476,9 @@
    "strings": [
     "SD_402a"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2608 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `SD_402a`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0E381 `initstack[6,0]`；0x0E384 `pushtrue`；0x0E387 `popglobal 2608`；0x0E388 `call 0x0E4ED`（清场）；`pushstring 'SD_402a'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x0E3A6 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0E3AF `call 0x0E514`（显示）；0x0E3B4 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -8508,9 +8508,9 @@
    "strings": [
     "SD_402b"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2609 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `SD_402b`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0E3B5 `initstack[6,0]`；0x0E3B8 `pushtrue`；0x0E3BB `popglobal 2609`；0x0E3BC `call 0x0E4ED`（清场）；`pushstring 'SD_402b'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x0E3DA `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0E3E3 `call 0x0E514`（显示）；0x0E3E8 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -8540,9 +8540,9 @@
    "strings": [
     "SD_402c"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2610 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `SD_402c`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0E3E9 `initstack[6,0]`；0x0E3EC `pushtrue`；0x0E3EF `popglobal 2610`；0x0E3F0 `call 0x0E4ED`（清场）；`pushstring 'SD_402c'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x0E40E `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0E417 `call 0x0E514`（显示）；0x0E41C `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -8572,9 +8572,9 @@
    "strings": [
     "SD_501a"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2611 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `SD_501a`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0E41D `initstack[6,0]`；0x0E420 `pushtrue`；0x0E423 `popglobal 2611`；0x0E424 `call 0x0E4ED`（清场）；`pushstring 'SD_501a'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x0E442 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0E44B `call 0x0E514`（显示）；0x0E450 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -8604,9 +8604,9 @@
    "strings": [
     "SD_501b"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2612 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `SD_501b`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0E451 `initstack[6,0]`；0x0E454 `pushtrue`；0x0E457 `popglobal 2612`；0x0E458 `call 0x0E4ED`（清场）；`pushstring 'SD_501b'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x0E476 `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0E47F `call 0x0E514`（显示）；0x0E484 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -8636,9 +8636,9 @@
    "strings": [
     "SD_501c"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2613 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `SD_501c`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0E485 `initstack[6,0]`；0x0E488 `pushtrue`；0x0E48B `popglobal 2613`；0x0E48C `call 0x0E4ED`（清场）；`pushstring 'SD_501c'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x0E4AA `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0E4B3 `call 0x0E514`（显示）；0x0E4B8 `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -8668,9 +8668,9 @@
    "strings": [
     "SD_501d"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g2614 = true` → `0x0E4ED`（清场）→ `0x3E64F`（差分装载器 `0x3E64F`，资产 `SD_501d`、包码 `false`）→ `0x0E514`（显示）。**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。",
+   "purpose_evidence": "0x0E4B9 `initstack[6,0]`；0x0E4BC `pushtrue`；0x0E4BF `popglobal 2614`；0x0E4C0 `call 0x0E4ED`（清场）；`pushstring 'SD_501d'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x0E4DE `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x0E4E7 `call 0x0E514`（显示）；0x0E4EC `ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -33749,9 +33749,9 @@
    "globals_read_n": 0,
    "garr": [],
    "strings": [],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**纯常量赋值块**（无 syscall、无调用、无分支）：`g245 = true`。",
+   "purpose_evidence": "0x2395A `initstack`；随后 1 组 `pushconst → popglobal` 逐条如下——`g245 = true`（`pushtrue`）；0x23962 `ret`。body 里没有任何其它指令 ⇒ 只做这些赋值。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -33768,9 +33768,9 @@
    "globals_read_n": 0,
    "garr": [],
    "strings": [],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**纯常量赋值块**（无 syscall、无调用、无分支）：`g245 = false`。",
+   "purpose_evidence": "0x23963 `initstack`；随后 1 组 `pushconst → popglobal` 逐条如下——`g245 = false`（`pushfalse`）；0x2396B `ret`。body 里没有任何其它指令 ⇒ 只做这些赋值。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -33787,9 +33787,9 @@
    "globals_read_n": 0,
    "garr": [],
    "strings": [],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**纯常量赋值块**（无 syscall、无调用、无分支）：`g159 = true`。",
+   "purpose_evidence": "0x3A764 `initstack`；随后 1 组 `pushconst → popglobal` 逐条如下——`g159 = true`（`pushtrue`）；0x3A76C `ret`。body 里没有任何其它指令 ⇒ 只做这些赋值。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -33806,9 +33806,9 @@
    "globals_read_n": 0,
    "garr": [],
    "strings": [],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**纯常量赋值块**（无 syscall、无调用、无分支）：`g247 = true`。",
+   "purpose_evidence": "0x3FA39 `initstack`；随后 1 组 `pushconst → popglobal` 逐条如下——`g247 = true`（`pushtrue`）；0x3FA41 `ret`。body 里没有任何其它指令 ⇒ 只做这些赋值。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -33825,9 +33825,9 @@
    "globals_read_n": 0,
    "garr": [],
    "strings": [],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**纯常量赋值块**（无 syscall、无调用、无分支）：`g268 = true`。",
+   "purpose_evidence": "0x41C12 `initstack`；随后 1 组 `pushconst → popglobal` 逐条如下——`g268 = true`（`pushtrue`）；0x41C1A `ret`。body 里没有任何其它指令 ⇒ 只做这些赋值。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -33903,9 +33903,9 @@
    "globals_read_n": 0,
    "garr": [],
    "strings": [],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
+   "purpose": "**纯常量赋值块**（无 syscall、无调用、无分支）：`g1453 = true`。",
+   "purpose_evidence": "0x74BFB `initstack`；随后 1 组 `pushconst → popglobal` 逐条如下——`g1453 = true`（`pushtrue`）；0x74C03 `ret`。body 里没有任何其它指令 ⇒ 只做这些赋值。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {

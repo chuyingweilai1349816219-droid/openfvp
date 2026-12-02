@@ -4,6 +4,32 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-02（三百六十五续）：零调用桶 **1,147/1,189 = 96.5%**（新增 `diff_wrapper` 215 + `pure_init` 6）
+
+第 226 轮。
+
+- **新增两个严格形状类（都是 A 级，可完全校验）**：
+  ① **`diff_wrapper` 215 个**：恰好 20 条固定骨架 —— `initstack[6,0]; pushtrue; popglobal g;
+     call 0x0E4ED; pushstring '<资产>'; pushstack 249; pushint8 1; pushfalse; pushstack 250..253;
+     pushfalse; (pushfalse | pushint8 1); call 0x3E64F; pushfalse×2; pushstack 254;
+     call 0x0E514; ret`。即**立绘差分显示语句包装**：置专属全局 `g` 为 true → 清场 →
+     差分装载（资产名 + 包码）→ 显示。三个 callee 与 §4.3 的 732 个活包装完全一致，
+     差别是**这 215 个零调用**。资产前缀 `SHINKU_`/`KANA_`/`SD_`/`ETC_`；包码两态
+     `pushfalse`(129) / `pushint8 1`(86)；全局号 `g1675..g2614` 不连续（每个资产一张独立标志位）。
+  ② **`pure_init` 6 个**：body 恰为 `initstack` + 若干 `pushconst → popglobal g` + `ret`
+     （无 syscall、无调用、无分支）⇒ 语义可逐条列完，如 `0x23963` = `g245 = false`。
+     其中 `0x2395A`/`0x23963` 正是 `g245` 的**唯一两个写者**且都零调用 ⇒ 这就是
+     §4.27「`g245` 是死门」的最终证据。
+- 桶进度 **926 → 1,147 / 1,189 = 96.5%**（指令 16,561 → 20,891 / 25,630 = **81.5%**），
+  A **37 → 258** / G 889，**仍待做 42**。
+- 剩 42 个的构成已列进 `docs/script-map.md` §11.8：`mag_ef*` 三个特效体（667/519/327）、
+  `0x6EB88`(609)、`0x6C6A6`(450)、`0x150EF`(190)、`0x1191C`(149) 等。
+- 门禁同步：`tests/verify_script_zero_calls.py` 校验 1,147 / A 258 / 形状分布
+  `{diff_wrapper:215, empty:10, other:67, pure_init:6, twin_of_live:891}`；
+  `classify-zero-shapes.py --check` 每次按 HCB 重算。
+
+覆盖 2,249/2,249（A 118 / G 2,131 / ? 0）；`check-docs` PASS。
+
 ## [未发布] — 2026-12-02（三百六十四续）：OP/ED 链路记账（handler `0x43B120` → `0x422430`/`0x4221c0`）；`.mpg` 回退不可达
 
 第 225 轮。

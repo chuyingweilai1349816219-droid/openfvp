@@ -26,8 +26,8 @@ REF = os.path.join(ROOT, 'ref', 'script-zero-calls.json')
 HCB = os.path.join(r'C:\Users\Mechrevo\Downloads', '五彩斑斓的世界HD',
                    'iroseka.hcb')
 
-WANT_PURPOSES = 926
-WANT_A = 37
+WANT_PURPOSES = 1147
+WANT_A = 258
 WANT_G = 889
 WANT_SHAPES = 901
 WANT_HUMAN = 27
@@ -162,10 +162,14 @@ def shapes_gate():
                          % (sum(got.values()), WANT_COUNT))
         if got.get('twin_of_live', 0) != 891:
             fails.append('twin_of_live %d != 891' % got.get('twin_of_live', 0))
+        if got.get('diff_wrapper', 0) != 215:
+            fails.append('diff_wrapper %d != 215' % got.get('diff_wrapper', 0))
+        if got.get('pure_init', 0) != 6:
+            fails.append('pure_init %d != 6' % got.get('pure_init', 0))
         if got.get('empty', 0) != 10:
             fails.append('empty %d != 10' % got.get('empty', 0))
-        if got.get('other', 0) != 288:
-            fails.append('other %d != 288' % got.get('other', 0))
+        if got.get('other', 0) != 67:
+            fails.append('other %d != 67' % got.get('other', 0))
     return fails
 
 

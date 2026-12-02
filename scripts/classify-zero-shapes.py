@@ -87,6 +87,26 @@ TEMPLATES = {
                     '0x%(call)05X `call 0x%(callee)05X`；0x%(ret)05X `ret`。',
         'confidence': 'A',
     },
+    'diff_wrapper': {
+        'purpose': '**立绘差分显示语句包装**（20 条固定骨架）：置 `g%(g)d = true` → '
+                   '`0x%(clear_t)05X`（清场）→ `0x%(loader_t)05X`（差分装载器 `0x3E64F`，'
+                   '资产 `%(asset)s`、包码 `%(pkg_s)s`）→ `0x%(show_t)05X`（显示）。'
+                   '**零调用**：本语句没有调用点（同族活包装见 `docs/script-map.md` §4.3）。',
+        'evidence': '0x%(fn)05X `initstack[6,0]`；0x%(fnp3)05X `pushtrue`；0x%(fnp4)05X '
+                    '`popglobal %(g)d`；0x%(clear)05X `call 0x%(clear_t)05X`（清场）；'
+                    '`pushstring \'%(asset)s\'` + `pushstack 249` + `pushint8 1` + '
+                    '`pushfalse` + `pushstack 250..253` + `pushfalse` + `%(pkg_op)s`；'
+                    '0x%(loader)05X `call 0x%(loader_t)05X`（0x3E64F 差分装载）；'
+                    '`pushfalse`×2 + `pushstack 254`；0x%(show)05X `call 0x%(show_t)05X`（显示）；'
+                    '0x%(ret)05X `ret`。',
+        'confidence': 'A',
+    },
+    'pure_init': {
+        'purpose': '**纯常量赋值块**（无 syscall、无调用、无分支）：%(assigns)s。',
+        'evidence': '0x%(fn)05X `initstack`；随后 %(n)d 组 `pushconst → popglobal` 逐条如下——'
+                    '%(assign_ev)s；0x%(ret)05X `ret`。body 里没有任何其它指令 ⇒ 只做这些赋值。',
+        'confidence': 'A',
+    },
     'twin_of_live': {
         'purpose': '**活函数同骨架族的未引用成员**：指令骨架与 `%(live)s` 逐条一致'
                    '（opcode 序列 + call 目标 + 全局号 + 栈槽全同，**只有立即数不同**'
@@ -102,6 +122,38 @@ TEMPLATES = {
         'confidence': '?',
     },
 }
+
+
+DIFF_SHAPE = ['initstack', 'pushtrue', 'popglobal', 'call', 'pushstring',
+              'pushstack', 'pushint8', 'pushfalse', 'pushstack', 'pushstack',
+              'pushstack', 'pushstack', 'pushfalse', None, 'call',
+              'pushfalse', 'pushfalse', 'pushstack', 'call', 'ret']
+
+
+def _is_diff_wrapper(names):
+    """20 条固定骨架的立绘差分显示包装；第 14 条是 `pushfalse` 或 `pushint8`。"""
+    if len(names) != len(DIFF_SHAPE):
+        return False
+    for i, want in enumerate(DIFF_SHAPE):
+        if want is None:
+            if names[i] not in ('pushfalse', 'pushint8'):
+                return False
+        elif names[i] != want:
+            return False
+    return True
+
+
+def _is_pure_init(names):
+    """body 恰为 (pushconst, popglobal)* 后跟 ret(s) ⇒ 只做常量赋值。"""
+    if names[0] != 'initstack':
+        return False
+    body = list(names[1:])
+    while body and body[-1] == 'ret':
+        body.pop()
+    if not body or len(body) % 2:
+        return False
+    return all(body[i] in PUSH_CONST and body[i + 1] == 'popglobal'
+               for i in range(0, len(body), 2))
 
 
 def skeleton(ps, ins):
@@ -185,6 +237,34 @@ def main():
             cls = 'fwd_thunk'
             info.update(ret=ret_pc, call=ps[-2], callee=ins[ps[-2]][2][0],
                         n_push=len(names) - 3)
+        elif _is_diff_wrapper(names):
+            # 立绘差分显示语句包装（第 225 轮新增）：20 条固定骨架，
+            # 第 14 条要么 `pushfalse` 要么 `pushint8 1`（= 0x3E64F 的包码实参）
+            cls = 'diff_wrapper'
+            info.update(ret=ret_pc,
+                        g=ins[ps[2]][2][0],
+                        asset=ins[ps[4]][2][0],
+                        pkg=(ins[ps[13]][2][0] if names[13] == 'pushint8'
+                             else False),
+                        clear=ps[3], loader=ps[14], show=ps[18],
+                        clear_t=ins[ps[3]][2][0],
+                        loader_t=ins[ps[14]][2][0],
+                        show_t=ins[ps[18]][2][0])
+        elif _is_pure_init(names):
+            # 纯「常量 → 全局」赋值块：body 恰为 (pushconst, popglobal)*
+            cls = 'pure_init'
+            pairs = []
+            body = list(names[1:])
+            while body and body[-1] == 'ret':
+                body.pop()
+            for i in range(0, len(body), 2):
+                op = body[i]
+                val = (ins[ps[1 + i]][2][0] if ins[ps[1 + i]][2] else None)
+                shown = ('true' if op == 'pushtrue' else
+                         'false' if op == 'pushfalse' else repr(val))
+                pairs.append({'g': ins[ps[1 + i + 1]][2][0], 'op': op,
+                              'value': val, 'shown': shown})
+            info.update(ret=ret_pc, pairs=pairs, n=len(pairs))
         else:
             skel = skeleton(ps, ins)
             live = live_by_skel.get(skel)
@@ -197,6 +277,20 @@ def main():
         classes[cls].append(f)
         details['0x%05X' % f] = {'class': cls,
                                  **{k: v for k, v in info.items() if k != 'fn'}}
+
+    # 给 diff_wrapper / pure_init 生成模板需要的字段
+    for k, v in details.items():
+        if v['class'] == 'diff_wrapper':
+            v['fnp3'] = int(k, 16) + 3
+            v['fnp4'] = int(k, 16) + 6
+            v['pkg_op'] = ('pushint8 1' if v['pkg'] == 1 else 'pushfalse')
+            v['pkg_s'] = ('1' if v['pkg'] == 1 else 'false')
+        elif v['class'] == 'pure_init':
+            v['assigns'] = '；'.join(
+                '`g%d = %s`' % (p['g'], p['shown']) for p in v['pairs'])
+            v['assign_ev'] = '、'.join(
+                '`g%d = %s`（`%s`）' % (p['g'], p['shown'], p['op'])
+                for p in v['pairs'])
 
     # 给 twin_of_live 填上活孪生的用途（继承，G 类）
     for k, v in details.items():
@@ -236,7 +330,7 @@ def main():
     tot = sum(res['counts'].values())
     print('zero-call functions classified: %d' % tot)
     for k in ('empty', 'const_return', 'global_getter', 'global_setter',
-              'fwd_thunk', 'twin_of_live', 'other'):
+              'fwd_thunk', 'diff_wrapper', 'pure_init', 'twin_of_live', 'other'):
         n = res['counts'].get(k, 0)
         print('  %-14s %4d  (%.1f%%)' % (k, n, 100.0 * n / tot))
     print('wrote', OUT)
