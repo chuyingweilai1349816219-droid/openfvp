@@ -231,10 +231,10 @@
    "next": "4 个实参与 3 个全局（通道/音量/句柄）的对应，下一步读 0x41690..0x41960"
   },
   "0x419B9": {
-   "purpose": "环境音 SE 播放：`se_env/` + IntToText 拼编号 → SoundLoad/SoundPlay（通道 g264/g265/g266）",
-   "evidence": "0x419B9 initstack[4,4]；字符串 se_env/；syscall IntToText/SoundLoad/SoundPlay/SoundStop/SoundTypeVol；写 global[264]/[265]/[266]；227 个调用点",
-   "confidence": "G",
-   "next": "与 0x4166E 的差异（通道/音量分组）下一步读 0x41BC7..0x41E00"
+   "purpose": "**环境音（SE）播放器 / 停止器（5 参，227 调用点）**：`arg1` = SE 编号（拼成 `'se_env/' + IntToText(arg1, 3)`，即三位补零文件名）、`arg2` = 通道基准（夹到 0..3 后 **+4** ⇒ 实际通道 4..7）、`arg4` = 模式（**≤1 / false ⇒ 停止支**，≥2 ⇒ 播放支）、`arg5` = 音量（缺省 **80**）；`g268 == true` 时直接返回（全局 SE 关闭闸，其写点就是 `0x41C1B` 的 `g268 = false` 反面）。**播放支**：按通道查重表 `g264..g267`（同一 SE 已在播则**直接返回不重播**）→ `SoundStop(ch,0)` → `SoundType(ch,3)` → `SoundLoad(ch, 'se_env/NNN')` → `SoundVol(ch, arg5, false)` → `SoundPlay(ch, arg3, false)`。**停止支**：把 `g264..g267` 里对应通道置 false → `SoundStop(ch, arg3)`（`arg3` 缺省 1）。",
+   "evidence": "initstack[5,3]（args 槽 250..254 = arg1..arg5）；函数体 0x419B9..0x41B7E（187 条）；路径拼接：0x419BC `arg1 != false` → 0x419C5..0x419E0 `'se_env/' + IntToText(arg1, 3)`（0x419D5 `syscall 24`）；音量缺省：0x419E2..0x419ED `arg5 == false` → `arg5 = 80`；通道换算：0x419EF..0x41A05 `arg2 < 0 || arg2 > 3` → `arg2 = 0`；0x41A07 `arg2 += 4`（→ 通道 4..7）；分支门：0x41A0E..0x41A1D `(arg1 == false || arg4 == 0)` → 停止支；0x41A22..0x41A31 `(arg4 == false || arg4 == 1)` → 停止支；全局闸：0x41A31..0x41A3B `g268 == true` → 直接 `ret`；查重表：`arg2 == 4` → `g264`（0x41A40..0x41A65）、`== 5` → `g265`（0x41A6A..0x41A8F）、`== 6` → `g266`（0x41A94..0x41AB9）、`== 7` → `g267`（0x41ABE..0x41AE3）；同号在播则 `local2 = true`；`local2 == true` → 0x41AF4 `jmpcond` 到 `ret`（不重播）；**播放支**：0x41AFD `SoundStop(ch,0)`、0x41B04 `SoundType(ch,3)`、0x41B0B `SoundLoad(ch, local0)`、0x41B13 `SoundVol(ch, arg5, false)`、0x41B1B `SoundPlay(ch, arg3, false)` → `ret`；**停止支**：0x41B23 `arg3 == false → arg3 = 1`；0x41B30..0x41B74 按 `arg2` 把 `g264..g267` 对应项置 false；0x41B7B `SoundStop(ch, arg3)`；`ret`。",
+   "confidence": "A",
+   "next": "`arg4` 的完整取值语义（0/1/false 都进停止支，≥2 进播放支；2 与 3 的区别未读——`arg3` 只在 `SoundPlay`/`SoundStop` 第三实参出现，疑为「是否循环」）；`SoundType(ch, 3)` 的 3 是「SE 类别」还是「声道」未证；`g264..g267` 四个通道槽的其它读写点未查"
   },
   "0x6E1BA": {
    "purpose": "表行追加：把 global[1358..1362] 的 5 个值 + 10 个实参写入 garr[1368..1372]，并递增 global[1366]/[1367]",
@@ -4269,16 +4269,16 @@
    "next": "`arg1`/`arg3` 只被写进 `g280`/`g281`，语义未定；`0x6BCCD(1)` 的返回存 `g282`，含义（当前对话者 id？）未证；同族另外 21 个「名前包装」有各自的字符串对，可用本条的模板逐个展开"
   },
   "0x0ECB7": {
-   "purpose": "**背景装载（`廊下`，K6 骨架：比 K2 多一次 `0x419B9` 预处理）**：`0x3AAEF('廊下')` 设地点名 → `g862 = 1` → `0x15486(false,false)` 清场 → **arg4 缺省 = 1280/2 = 640** → 按 `arg8`/`arg7`/`arg9`/`g859`/`g860` 选背景素材写 **`g62`**（本房间素材：`BG004_000` / `BG004_010` / `BG004_020` / `BG004_030`），**每个变体分支先调一次 `0x419B9(<24|28|32>, 0, false, false, false)`**（K2 没有这一步）→ `0x3DB1F(g62, false, 50, arg1..arg5, false)` 载入 → `g62 += 'b'` → `0x3DC4A(g62, false, 50, arg1..arg5, false)` 载第二层。",
+   "purpose": "**背景装载（`廊下`，K6 骨架：比 K2 多一次 `0x419B9` 预处理）**：`0x3AAEF('廊下')` 设地点名 → `g862 = 1` → `0x15486(false,false)` 清场 → **arg4 缺省 = 1280/2 = 640** → 按 `arg8`/`arg7`/`arg9`/`g859`/`g860` 选背景素材写 **`g62`**（本房间素材：`BG004_000` / `BG004_010` / `BG004_020` / `BG004_030`），**每个变体分支先调一次 `0x419B9(<24|28|32>, 0, false, false, false)` = 停止环境音通道 4**（`arg4 = false` ⇒ 走 `0x419B9` 的停止支，`arg1` 在该支被忽略；K2 没有这一步）→ `0x3DB1F(g62, false, 50, arg1..arg5, false)` 载入 → `g62 += 'b'` → `0x3DC4A(g62, false, 50, arg1..arg5, false)` 载第二层。",
    "evidence": "initstack[9,0]（args 槽 246..254）；函数体 0x0ECB7..0x0EE58（143 条）；0x0ECBA `pushstring 廊下` → 0x0ECC1 `call 0x3AAEF`；0x0ECC8 `g862 = 1`；0x0ECCD `call 0x15486`；0x0ECD2..0x0ECE1 `arg4` 缺省 640（1280/2）；0x0ECE3 `arg8 == -1` → 0x0ECEE `g62 = BG004_000`；`arg7 == 1` → 0x0ED7A..0x0ED81 `0x419B9(24, 0, false×3)` → 0x0ED86 `g62 = BG004_000`；`arg7 == 2` → 0x0EDA5..0x0EDAC `0x419B9(28, 0, false×3)` → 0x0EDB1 `g62 = BG004_010` + 0x0EDC7 `call 0x4F0B9(1, -1, 253, false, false)`；`arg7 == 3` → 0x0EDDC..0x0EDE3 `0x419B9(32, 0, false×3)` → 0x0EDE8 `arg9 == 1` ? `g62 = BG004_030` : `g62 = BG004_020` + 0x0EE1C `call 0x4F0B9(1, -1, 252, …)`；其它/false → 0x0ED42 起的 `(g860 == 254) || (g860 == 253 && g859 >= 1)` 链 → `BG004_000`；**尾部**：0x0EE32 `0x3DB1F(g62, false, 50, arg1..arg5, false)` → 0x0EE3F `g62 += b` → 0x0EE53 `0x3DC4A(g62, …)` → `ret`。",
    "confidence": "A",
-   "next": "K6 相比 K2 多出的 `0x419B9(<24|28|32>, 0, false×3)` 的语义未读（24/28/32 三个码对应三种界面层？）；`0x419B9` 仍是 G"
+   "next": "`0x419B9` 的停止支只用到 `arg2`（通道）与 `arg3`，本函数传的编号 24/28/32 在停止支里**不参与运算**（已读 `0x419B9`，见其记录）；`0x4F0B9` 与 `0x3AAEF` 的形参语义未逐项读"
   },
   "0x0FF39": {
-   "purpose": "**背景装载（`寮門前`，K7 骨架：每个变体两支 `0x419B9`）**：`0x3AAEF('寮門前')` 设地点名 → `g862 = 0` → `0x15486(false,false)` 清场 → **arg4 缺省 = 1280/2 = 640** → 按 `arg8`/`arg7`/`arg9`/`g859`/`g860` 选背景素材写 **`g62`**（本房间素材：`BG015_000` / `BG015_010` / `BG015_020` / `BG015_030`），**每个变体分支先发两对 `0x419B9`**（`(21,0)`+`(2,1)` / `(25,0)`+`(5,1)` / `(29,0)`+`(7,1)`）→ `0x3DB1F(g62, false, 50, arg1..arg5, false)` 载入 → `g62 += 'b'` → `0x3DC4A(...)` 载第二层。K7 与 K6（`0x0ECB7`）的差别：K6 每支一次 `0x419B9(<码>, 0, …)`，K7 每支**两次**（第二支的 arg2 = 1，码为 2/5/7）。",
+   "purpose": "**背景装载（`寮門前`，K7 骨架：每个变体两支 `0x419B9`）**：`0x3AAEF('寮門前')` 设地点名 → `g862 = 0` → `0x15486(false,false)` 清场 → **arg4 缺省 = 1280/2 = 640** → 按 `arg8`/`arg7`/`arg9`/`g859`/`g860` 选背景素材写 **`g62`**（本房间素材：`BG015_000` / `BG015_010` / `BG015_020` / `BG015_030`），**每个变体分支先发两对 `0x419B9` = 停止环境音通道 4 与 5**（`arg4` 均 false ⇒ 走停止支；`arg1` 在该支被忽略）→ `0x3DB1F(g62, false, 50, arg1..arg5, false)` 载入 → `g62 += 'b'` → `0x3DC4A(...)` 载第二层。K7 与 K6（`0x0ECB7`）的差别：K6 每支一次 `0x419B9(<码>, 0, …)`，K7 每支**两次**（第二支的 arg2 = 1，码为 2/5/7）。",
    "evidence": "initstack[9,0]（args 槽 246..254 = arg1..arg9）；函数体 0x0FF39..0x10115（161 条）；0x0FF3C `pushstring 寮門前` → 0x0FF45 `call 0x3AAEF`；0x0FF4C `g862 = 0`；0x0FF51 `call 0x15486`；0x0FF56..0x0FF65 `arg4` 缺省 640（1280/2）；0x0FF67 `arg8 == -1` → 0x0FF72 `g62 = BG015_000`；`arg7 == 1` → 0x0FFFE `0x419B9(21, 0, false×3)` → 0x1000A `0x419B9(2, 1, false×3)`；`arg7 == 2` → 0x10035 `(25,0)` → 0x10041 `(5,1)` + 0x1004D `g62 = BG015_010` + 0x10063 `call 0x4F0B9(1,-1,253,…)`；`arg7 == 3` → 0x10078 `(29,0)` → 0x10084 `(7,1)`；`arg7 == 3` 内再按 `arg9 == 1` 取 `BG015_030`（0x1009A），否则 `BG015_020`（0x100AE）+ 0x100C4 `call 0x4F0B9(1,-1,252,…)`；其它/false → 0x0FFC6 起的 `(g860 == 254) || (g860 == 253 && g859 >= 1)` 链（0x1002A 为 `g860 == 253` 支：`(25,0)`+`(5,1)` → `BG015_010`；0x1006D 为 `g860 == 252` 支：`(29,0)`+`(7,1)`）；**尾部**：0x100DA `0x3DB1F(g62, false, 50, arg1..arg5, false)` → 0x100E2 `pushstring b` + `add` → 0x100E7 `popglobal 62` → 0x100FB `0x3DC4A(g62, …)` → `ret`。",
    "confidence": "A",
-   "next": "`0x419B9` 的码对（21+2 / 25+5 / 29+7）语义未读 —— 它们像是「界面层 + 子层」两段设置；`0x419B9` 本身仍是 G；K7 与 K6 的码值差异（K6 用 24/28/32，K7 用 21/25/29）原因未明"
+   "next": "`0x419B9` 已读（停止支只用 `arg2`/`arg3`，编号 21/25/29 与 2/5/7 在停止支不参与运算）；`0x4F0B9` 与 `0x3AAEF` 的形参语义未逐项读"
   }
  }
 }
