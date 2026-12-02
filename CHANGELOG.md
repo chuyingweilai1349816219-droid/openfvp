@@ -4,6 +4,25 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-03（五百一十三续）：菜单键 = InputGetDown 位 9（纠正上一轮），但门控仍不开
+
+第 378 轮（实现阶段第 41 轮）：
+
+- **纠正第 377 轮**：菜单键是 **`InputGetDown` 的位 9**，不是 state。证据（`0x3AB0D`，677 条）：
+  `0x3ADE2 syscall 31`（InputGetDown）→ `0x3ADE6 copystack 0`（全函数**唯一**的写局部 0）→
+  `0x3AF57` 判 `g124`、`0x3AF61` 判 `g34`、`0x3AF6B test(位 9, slot0)`、`0x3AF70 InputGetWheel()>0`、
+  `0x3AF81 call 0x3CD9C`。与第 374 轮"桌面壳发 `0x200` 的 Down 就打开了回想"一致。
+- **headless 仍然打不开**（实测三种注入方式）：每 20 周期点一次 `0x200` → `0x3ADE2`=590、
+  `0x3AF6B`=438、`0x3AF81`=**0**；把位 9 **连续写进 Down 满 2M 步**（`--input-script` 的
+  `hold=2000` 满周期，掩码 `0x20D/0x20B/0x20F/0x304`）→ `0x3AF6B`=701、`0x3AF81`=**0**。
+  `g124`/`g34` 结束时为 null（不拦）⇒ 还有**第三个条件**，或 slot0 在 `0x3AF6B` 处已被覆盖
+  （静态只有一处 `copystack 0`，存疑）。
+- **新改动**：`--input-script` 条目支持 `hold=` 覆盖该周期的按下宽度（`hold=2000` = 整周期），
+  这是本轮"把位 9 连续喂进 Down"的前提。
+- **诚实负面**：本轮尝试在 `fvp_vm_run` 里按 pc 打印局部槽 0 的调试钩子**编译失败**
+  （`FvpThread` 没有 `locals` 字段，局部在 `FvpFrame`/栈上），已**回滚**，没留半成品代码。
+- **回归**：`tests/compare.py` 仍 **PASS**；`test_clickmenu` 26 项全过。
+
 ## [未发布] — 2026-12-03（五百一十二续）：合成输入脚本化（`--input-script`）+ 按住时长硬约束
 
 第 377 轮（实现阶段第 40 轮）：

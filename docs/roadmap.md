@@ -841,3 +841,15 @@ MISSING              0
 - `?` 仍未解决：把 bit 9 同时写进 Down 与 State 后菜单仍不开（`0x3CD9C`/`0x68D79` = 0）；
   下一步读门控 `0x3AF5C`/`0x3AF6B` 在那个等待态里读的是哪个 slot0。
 
+
+### 第 378 轮：菜单键 = `InputGetDown` 位 9（`0x3ADE2`）；门控仍不开
+
+- 读 `0x3AB0D`：`0x3ADE2 syscall 31; 0x3ADE6 copystack 0`（全函数唯一）⇒ slot0 = `InputGetDown`；
+  门控 `0x3AF57 g124`、`0x3AF61 g34`、`0x3AF6B test 位 9`、`0x3AF70 wheel>0` → `0x3AF81 call 0x3CD9C`。
+  **纠正第 377 轮"state 位 9"的猜测**：是 **Down** 位 9（与第 374 轮桌面壳实验一致）。
+- headless 仍打不开：位 9 满周期连续 2M 步写进 Down、`g124/g34` 为 null，`0x3AF6B` 执行 701 次而
+  `0x3AF81` 仍 0 次 ⇒ 还有第三个条件 / slot0 在中间被覆盖（静态只见一处 copystack 0，存疑）。
+- 新改动：`--input-script` 条目支持 `hold=` 覆盖该周期按下宽度（`hold=2000` = 整周期）。
+- `?` 下一步：做一个能打印**局部槽 0 运行值**的定点诊断（需按 FvpFrame/栈基址取，`FvpThread` 没有
+  locals 字段）；本轮那次尝试已回滚，未留半成品。
+

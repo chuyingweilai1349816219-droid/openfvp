@@ -3269,3 +3269,41 @@ step=3000000  mask=0x200 key=0x200   # 该周期：Down 带 bit9，且 InputGetS
 菜单仍然没打开（`0x3CD9C` / `0x68D79` 均 0 次）。下一步该读**门控本身**：
 `0x3AF5C`（`g124 != true`）与 `0x3AF6B`（`test 位 9, slot0 || wheel>0`）在对话等待态里到底用哪个 slot0
 （`0x5AB20` 的 `InputGetState` 是**另一个线程**的 slot0）。
+
+### 44 第 378 轮：菜单键到底走 Down 还是 State —— 答案在 `0x3ADE2`；但门控还有别的条件
+
+上一轮我猜「菜单键是 **state 位 9**」，本轮读门控代码把它**纠正**了：
+
+```
+0x3ADE2  syscall 31        ; InputGetDown()
+0x3ADE6  copystack 0       ; slot0 = 返回值        ← 全函数唯一的 copystack 0
+...
+0x3AF57  pushglobal 124 ; pushtrue ; neq ; jmpcond 0x3AF8F   ; g124 == true 则跳过
+0x3AF61  pushglobal  34 ; pushtrue ; neq ; jmpcond 0x3AF8F   ; g34  == true 则跳过
+0x3AF6B  pushstack 0 ; pushint8 9 ; test                      ; test(位 9, slot0)
+0x3AF70  syscall 36 ; pushtemp ; pushint8 0 ; gt              ; InputGetWheel() > 0
+0x3AF77  logor ; jmpcond 0x3AF8F
+0x3AF81  call 0x3CD9C                                         ; 打开菜单
+```
+
+⇒ **菜单键 = `InputGetDown` 的位 9**（不是 state）。这解释了第 374 轮为什么"发 `0x200` 的 Down 掩码"
+能在**桌面壳**打开回想 —— 那条路走的是 Down。
+
+**可是 headless 里仍然打不开**（本轮实测）：
+
+| 实验（`--input-script`，3M 步之后注入） | `0x3ADE2` 执行 | `0x3AF6B` 执行 | `0x3AF81` 菜单打开 |
+|---|---:|---:|---:|
+| 每 20 周期点一次 `0x200` | 590 | 438 | **0** |
+| 3.0–3.4M 每周期 `0x200`（Down 位 9 常驻） | — | — | **0** |
+| 3M 之后**整段** Down 掩码都带位 9（`0x20D/0x20B/0x20F/0x304`，且 `hold=2000` 满周期） | 701 | 701 | **0** |
+
+⇒ 位 9 已确认写进 Down（满周期、连续 2M 步），`g124`/`g34` 结束时也是 null（不拦），可门就是不开。
+说明**还有第三个条件**没满足，或者 slot0 在 `0x3AF6B` 处已不是 `0x3ADE2` 的那个值
+（`0x3ADE2` 与 `0x3AF6B` 之间还有 400 多条指令，可能被再次覆盖 —— 但静态扫 `copystack 0` 只有一处）。
+
+`?` 下一步：做一个**能打印局部槽 0 的定点诊断**（按 `FvpFrame`/栈基址取 `pushstack 0` 的运行值）。
+本轮尝试在 `fvp_vm_run` 里按 pc 打印 `t->locals[0]` 失败（`FvpThread` 没有 `locals` 字段，
+局部在 `FvpFrame`/栈上），已回滚，未留半成品代码。
+
+**本轮留下的可用改动**：`--input-script` 的条目现在支持 `hold=` 覆盖该周期的按下宽度
+（`hold=2000` = 整周期生效），这是本轮能"把位 9 连续喂进 Down"的前提。

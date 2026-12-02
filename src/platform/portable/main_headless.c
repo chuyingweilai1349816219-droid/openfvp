@@ -704,7 +704,7 @@ int main(int argc, char **argv)
                 while (fgets(line, (int)sizeof line, cf) != NULL && in_n < 64) {
                     unsigned long long st = 0;
                     unsigned mk = 0;
-                    unsigned hd = 400;
+                    unsigned hd = 0;
 
                     unsigned kk = 0;
                     int have_key = 0;
@@ -722,7 +722,7 @@ int main(int argc, char **argv)
                                &st, &mk, &kk) >= 2) {
                         in_entries[in_n].step = (uint64_t)st;
                         in_entries[in_n].mask = (int)mk;
-                        in_entries[in_n].hold = (int)(hd > 0 ? hd : 400);
+                        in_entries[in_n].hold = (int)hd; /* 0 = 不覆盖 click_hold */
                         in_entries[in_n].key = have_key ? (int)kk : -1;
                         in_n += 1;
                     }
@@ -771,6 +771,11 @@ int main(int argc, char **argv)
                      * **state 位 9**，只发 Down 打不开菜单）。 */
                     if (in_entries[hit].key >= 0) {
                         vm.key_mask = in_entries[hit].key;
+                    }
+                    /* 条目里的 hold 覆盖该周期的"按下宽度"：
+                     * 有些判定（如菜单门控）只在按下窗口里看得到，需要整周期生效。 */
+                    if (in_entries[hit].hold > 0) {
+                        vm.click_hold = in_entries[hit].hold;
                     }
                 } else {
                     int k;

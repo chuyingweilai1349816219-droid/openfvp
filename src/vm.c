@@ -1282,6 +1282,11 @@ void fvp_vm_init(FvpVM *vm, FvpHcb *hcb, int quiet)
     vm->script_mask = -1;
     vm->script_until = 0;
     vm->script_period_n = 0;
+    {
+        const char *dp = getenv("FVP_DBG_PC");
+
+        vm->dbg_pc = (dp != NULL) ? (unsigned)strtoul(dp, NULL, 0) : 0u;
+    }
     vm->pause_len = 0;
     vm->menu_every = 0;
     vm->typed_bool = 0;

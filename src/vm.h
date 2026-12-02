@@ -354,6 +354,7 @@ typedef struct FvpVM {
      * click_hold/释放边沿逻辑（直接铺窗口会丢掉 InputGetUp 的边沿）。 */
     int script_period_mask[4096];
     int script_period_n;
+    unsigned dbg_pc; /* FVP_DBG_PC=0xADDR：命中该 pc 时打印局部槽（诊断用，默认 0） */
     int pause_every;
     int pause_len;
     int click_masks[16];
