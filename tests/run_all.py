@@ -699,6 +699,16 @@ def build_steps(args):
                            '242 global-only / 7 pure compute / 893 tiny; main entry '
                            '0x22F48 and title loop 0x5A779 are inside it'))
 
+    # 6.4794 栈帧布局 / 形参槽位公式（第 221 轮：4 个 handler + 34,427 个 pushstack 全扫）
+    vfl = os.path.join(HERE, 'verify_exe_frame_layout.py')
+    steps.append(Step('verify_exe_frame_layout.py',
+                      [PY, '-X', 'utf8', vfl], 900,
+                      skip_reason=None,
+                      note='frame entry = 8 B, header byte0 = argc, 0x820 = top, '
+                           '0x824 = frame base; args slots = 255-argc .. 254; '
+                           'slot(i) = 254 + i - argc (arg1 = first pushed); all 34,427 '
+                           'pushstack sites land in locals/args with zero violations'))
+
     # 6.48 标题画面场景的脚本侧事实（素材/槽位/菜单项图元号；缺 HCB 时自己 SKIP）
     vts = os.path.join(HERE, 'verify_title_scene.py')
     steps.append(Step('verify_title_scene.py', [PY, '-X', 'utf8', vts], 900,

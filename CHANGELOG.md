@@ -4,6 +4,27 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-02（三百五十九续）：栈帧布局与形参槽位公式定死（arg1 = 最先压栈）
+
+第 221 轮。
+
+- 从 exe 的 4 个 handler 逐指令读出运行时栈帧：`0x445890`(initstack)、`0x4458c0`(call)、
+  `0x445c20`(pushstack)、`0x444580`(帧初始化)。帧条目 **8 字节**，帧头 `byte0 = argc`、
+  `+0xa = 返回地址`；`0x820` = 栈顶条目、`0x824` = 帧基准（第一个 local）；
+  `initstack[argc, locals]` 两个操作数就是 argc / locals。
+- **公式**：args 区槽位 = `255−argc .. 254`，`slot(i) = 254 + i − argc`，**arg1 = 最先压栈**（引擎 args[0]）。
+- **强验证**：全脚本 **34,427 个 `pushstack` 的槽位 100% 落在 locals ∪ args 区，零越界**；
+  四例对照 `0x235C9`(1 参→254)、`0x23804`(2 参→253/254)、`0x3B220`(8 参→247..253，arg5/arg8 不被读)、
+  `0x3E64F`(10 参→245..254)。
+- **口径统一**：`docs/` 旧表用 `argN = 255 − slot`（arg1 = 最后压栈），与引擎口径方向相反。
+  已在本页 §2.1、`docs/vm-commands.md` §1.1.1 与三处旧表（§4.15、§4.23、§6）加「编号方向」横幅，
+  换算 `i_new = argc + 1 − i_old`：`0x474AD` 的「arg13 = 角色 id（槽 242）」= 引擎 arg1；
+  `0x3E64F` 的「arg1 = 资源包码（槽 254）」= 引擎 arg10。**旧表不改写**，只标方向，避免大范围重编号。
+- 新增 `ref/exe-frame-layout.json` + `scripts/extract-exe-frame-layout.py`（可复跑 / `--check`）
+  和门禁 `tests/verify_exe_frame_layout.py`（挂 `run_all.py` 6.4794）。
+
+覆盖 2,249/2,249（A 117 / G 2,132 / ? 0）；`check-docs` PASS。
+
 ## [未发布] — 2026-12-02（三百五十八续）：零调用桶盘点（1,189 个，收尾阶段施工清单）
 
 第 220 轮。

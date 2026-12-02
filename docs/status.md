@@ -218,6 +218,17 @@
 **已办（第 219 轮）**：`ref/script-callgraph.json` 已按 `ThreadStart` 口径重冻结
 （线程入口 22→**19**、`never_only` 1,186→**1,189**），证据见 `docs/script-map.md` §10。
 
+### 第 221 轮小结（栈帧布局与形参槽位公式）
+
+- exe 4 个 handler（`0x445890` initstack / `0x4458c0` call / `0x445c20` pushstack /
+  `0x444580` 帧初始化）逐指令读出：帧条目 8 B、帧头 byte0 = argc、`0x820` = 栈顶、
+  `0x824` = 帧基准；**args 槽位 = 255−argc .. 254、slot(i) = 254+i−argc、arg1 = 最先压栈**。
+- 强验证：全脚本 **34,427 个 `pushstack` 零越界**（100% 落在 locals ∪ args 区）。
+- 口径订正：旧表（`0x474AD` 13 参、`0x3E64F` 10 参）用的是反向编号 `argN = 255 − slot`；
+  已在 §2.1 与三处旧表加「编号方向」横幅 + 换算 `i_new = argc + 1 − i_old`（旧表不改写）。
+- 产物：`ref/exe-frame-layout.json` + `scripts/extract-exe-frame-layout.py` +
+  `tests/verify_exe_frame_layout.py`（`run_all.py` 6.4794）。
+
 ### 第 220 轮小结（零调用桶盘点：收尾阶段的施工清单）
 
 - 产物 `ref/script-zero-calls.json`（1,189 条）+ `scripts/scan-script-zero-calls.py`：
