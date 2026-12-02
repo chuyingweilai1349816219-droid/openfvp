@@ -1,0 +1,262 @@
+{
+ "schema": "fvp-script-purposes-assetdispatch/1",
+ "source": "iroseka.hcb（0x78E5A.. 一带的两分支「素材显示/隐藏」包装）",
+ "rule": "initstack[1,0] + 2x(pushstack 254/pushint8 k/eq/jmpcond) with keys {1,0}, exactly 1 pushstring, show block ends with jmp END, both blocks are pure literal call/syscall sequences (add/sub/mul/div folded on literals)",
+ "count": 28,
+ "assets": [
+  "cut_e06_10",
+  "cut_e08_10",
+  "cut_e100_10",
+  "cut_e101_10",
+  "cut_e102_10",
+  "cut_e104_10",
+  "cut_e105_10",
+  "cut_e10_10",
+  "cut_e12_10",
+  "cut_e13_10",
+  "cut_e14_10",
+  "cut_e16_10",
+  "cut_e201_10",
+  "cut_e203_10",
+  "cut_e204_10",
+  "cut_e205_10",
+  "cut_e209_10",
+  "cut_e20_10",
+  "cut_e211_10",
+  "cut_e212_10",
+  "cut_e215_10",
+  "cut_e23_10",
+  "cut_e302_10",
+  "cut_e402_10",
+  "cut_e403_10",
+  "cut_e405_10",
+  "cut_e501_10",
+  "cut_e502_10"
+ ],
+ "purposes": {
+  "0x78A6C": {
+   "purpose": "**素材 `cut_e06_10` 的显示 / 隐藏包装**（`arg1` 是开关，prim 480）：`arg1 == 1` → `0x2354B(480, 'cut_e06_10', 5, false)`、`PrimSetAlpha(480, 0)`、`0x35AB7(480, 512, 300, false)`、`0x3F389(480, 0, 255, 400, false, false, false, false)`、`0x3F436(480, false, 50, false, 0, 400, 3, false, 1, false)`；`arg1 == 0` → `0x37913(false, false, false, false)`、`0x3F389(480, 255, 0, 400, false, false, false, false)`、`0x3F436(480, false, false, false, 100, 400, 3, false, 1, false)`。",
+   "evidence": "0x78A6C `initstack[1,0]`；0x78A6F `pushstack 254`+`pushint8 1`+`eq`+`jmpcond 0x78ADB`（arg1 != 1 时跳到收块）；**显示块**：0x78A8C `0x2354B(480, 'cut_e06_10', 5, false)`；0x78A96 `PrimSetAlpha(480, 0)`；0x78AA6 `0x35AB7(480, 512, 300, false)`；0x78ABA `0x3F389(480, 0, 255, 400, false, false, false, false)`；0x78AD1 `0x3F436(480, false, 50, false, 0, 400, 3, false, 1, false)`；0x78AD6 `jmp 0x78B18`；**收块**（0x78ADB 起，`arg1 == 0` 才执行）：0x78AE9 `0x37913(false, false, false, false)`；0x78AFD `0x3F389(480, 255, 0, 400, false, false, false, false)`；0x78B13 `0x3F436(480, false, false, false, 100, 400, 3, false, 1, false)`；`ret`。",
+   "confidence": "A",
+   "next": null,
+   "asset": "cut_e06_10",
+   "prim": 480
+  },
+  "0x78CE0": {
+   "purpose": "**素材 `cut_e08_10` 的显示 / 隐藏包装**（`arg1` 是开关，prim 480）：`arg1 == 1` → `0x2354B(480, 'cut_e08_10', 5, false)`、`PrimSetAlpha(480, 0)`、`0x35AB7(480, 512, 300, false)`、`0x3F389(480, 0, 255, 700, false, false, false, false)`、`0x3F436(480, false, 50, false, 0, 700, 3, false, 1, false)`；`arg1 == 0` → `0x37913(false, false, false, false)`、`0x3F389(480, 255, 0, 700, false, false, false, false)`、`0x3F436(480, false, false, false, 100, 700, 3, false, 1, false)`、`0x4F710(false)`。",
+   "evidence": "0x78CE0 `initstack[1,0]`；0x78CE3 `pushstack 254`+`pushint8 1`+`eq`+`jmpcond 0x78D4F`（arg1 != 1 时跳到收块）；**显示块**：0x78D00 `0x2354B(480, 'cut_e08_10', 5, false)`；0x78D0A `PrimSetAlpha(480, 0)`；0x78D1A `0x35AB7(480, 512, 300, false)`；0x78D2E `0x3F389(480, 0, 255, 700, false, false, false, false)`；0x78D45 `0x3F436(480, false, 50, false, 0, 700, 3, false, 1, false)`；0x78D4A `jmp 0x78D92`；**收块**（0x78D4F 起，`arg1 == 0` 才执行）：0x78D5D `0x37913(false, false, false, false)`；0x78D71 `0x3F389(480, 255, 0, 700, false, false, false, false)`；0x78D87 `0x3F436(480, false, false, false, 100, 700, 3, false, 1, false)`；0x78D8D `0x4F710(false)`；`ret`。",
+   "confidence": "A",
+   "next": null,
+   "asset": "cut_e08_10",
+   "prim": 480
+  },
+  "0x78E5A": {
+   "purpose": "**素材 `cut_e10_10` 的显示 / 隐藏包装**（`arg1` 是开关，prim 480）：`arg1 == 1` → `0x2354B(480, 'cut_e10_10', 5, false)`、`PrimSetAlpha(480, 0)`、`0x35AB7(480, 512, 300, false)`、`0x3F389(480, 0, 255, 700, false, false, false, false)`、`0x3F436(480, false, 50, false, 0, 700, 3, false, 1, false)`；`arg1 == 0` → `0x37913(false, false, false, false)`、`0x3F389(480, 255, 0, 400, false, false, false, false)`。",
+   "evidence": "0x78E5A `initstack[1,0]`；0x78E5D `pushstack 254`+`pushint8 1`+`eq`+`jmpcond 0x78EC9`（arg1 != 1 时跳到收块）；**显示块**：0x78E7A `0x2354B(480, 'cut_e10_10', 5, false)`；0x78E84 `PrimSetAlpha(480, 0)`；0x78E94 `0x35AB7(480, 512, 300, false)`；0x78EA8 `0x3F389(480, 0, 255, 700, false, false, false, false)`；0x78EBF `0x3F436(480, false, 50, false, 0, 700, 3, false, 1, false)`；0x78EC4 `jmp 0x78EF0`；**收块**（0x78EC9 起，`arg1 == 0` 才执行）：0x78ED7 `0x37913(false, false, false, false)`；0x78EEB `0x3F389(480, 255, 0, 400, false, false, false, false)`；`ret`。",
+   "confidence": "A",
+   "next": null,
+   "asset": "cut_e10_10",
+   "prim": 480
+  },
+  "0x78F78": {
+   "purpose": "**素材 `cut_e12_10` 的显示 / 隐藏包装**（`arg1` 是开关，prim 480）：`arg1 == 1` → `0x2354B(480, 'cut_e12_10', 5, false)`、`PrimSetAlpha(480, 0)`、`0x35AB7(480, 512, 300, false)`、`0x3F389(480, 0, 255, 800, false, false, false, false)`、`0x3F436(480, false, 50, false, 0, 800, 3, false, 1, false)`；`arg1 == 0` → `0x37913(false, false, false, false)`、`0x3F389(480, 255, 0, 600, 1, false, false, false)`。",
+   "evidence": "0x78F78 `initstack[1,0]`；0x78F7B `pushstack 254`+`pushint8 1`+`eq`+`jmpcond 0x78FE7`（arg1 != 1 时跳到收块）；**显示块**：0x78F98 `0x2354B(480, 'cut_e12_10', 5, false)`；0x78FA2 `PrimSetAlpha(480, 0)`；0x78FB2 `0x35AB7(480, 512, 300, false)`；0x78FC6 `0x3F389(480, 0, 255, 800, false, false, false, false)`；0x78FDD `0x3F436(480, false, 50, false, 0, 800, 3, false, 1, false)`；0x78FE2 `jmp 0x7900F`；**收块**（0x78FE7 起，`arg1 == 0` 才执行）：0x78FF5 `0x37913(false, false, false, false)`；0x7900A `0x3F389(480, 255, 0, 600, 1, false, false, false)`；`ret`。",
+   "confidence": "A",
+   "next": null,
+   "asset": "cut_e12_10",
+   "prim": 480
+  },
+  "0x79011": {
+   "purpose": "**素材 `cut_e13_10` 的显示 / 隐藏包装**（`arg1` 是开关，prim 480）：`arg1 == 1` → `0x2354B(480, 'cut_e13_10', 5, false)`、`PrimSetAlpha(480, 0)`、`0x35AB7(480, 512, 300, false)`、`0x3F389(480, 0, 255, 900, false, false, false, false)`、`0x3F436(480, false, 50, false, 0, 900, 3, false, 1, false)`；`arg1 == 0` → `0x37913(false, false, false, false)`、`0x3F389(480, 255, 0, 600, false, false, false, false)`。",
+   "evidence": "0x79011 `initstack[1,0]`；0x79014 `pushstack 254`+`pushint8 1`+`eq`+`jmpcond 0x79080`（arg1 != 1 时跳到收块）；**显示块**：0x79031 `0x2354B(480, 'cut_e13_10', 5, false)`；0x7903B `PrimSetAlpha(480, 0)`；0x7904B `0x35AB7(480, 512, 300, false)`；0x7905F `0x3F389(480, 0, 255, 900, false, false, false, false)`；0x79076 `0x3F436(480, false, 50, false, 0, 900, 3, false, 1, false)`；0x7907B `jmp 0x790A7`；**收块**（0x79080 起，`arg1 == 0` 才执行）：0x7908E `0x37913(false, false, false, false)`；0x790A2 `0x3F389(480, 255, 0, 600, false, false, false, false)`；`ret`。",
+   "confidence": "A",
+   "next": null,
+   "asset": "cut_e13_10",
+   "prim": 480
+  },
+  "0x790A9": {
+   "purpose": "**素材 `cut_e14_10` 的显示 / 隐藏包装**（`arg1` 是开关，prim 480）：`arg1 == 1` → `0x2354B(480, 'cut_e14_10', 5, false)`、`PrimSetAlpha(480, 0)`、`0x35AB7(480, 512, 300, false)`、`0x3F389(480, 0, 255, 900, false, false, false, false)`、`0x3F436(480, false, 50, false, 0, 900, 3, false, 1, false)`；`arg1 == 0` → `0x37913(false, false, false, false)`、`0x3F389(480, 255, 0, 600, 1, false, false, false)`。",
+   "evidence": "0x790A9 `initstack[1,0]`；0x790AC `pushstack 254`+`pushint8 1`+`eq`+`jmpcond 0x79118`（arg1 != 1 时跳到收块）；**显示块**：0x790C9 `0x2354B(480, 'cut_e14_10', 5, false)`；0x790D3 `PrimSetAlpha(480, 0)`；0x790E3 `0x35AB7(480, 512, 300, false)`；0x790F7 `0x3F389(480, 0, 255, 900, false, false, false, false)`；0x7910E `0x3F436(480, false, 50, false, 0, 900, 3, false, 1, false)`；0x79113 `jmp 0x79140`；**收块**（0x79118 起，`arg1 == 0` 才执行）：0x79126 `0x37913(false, false, false, false)`；0x7913B `0x3F389(480, 255, 0, 600, 1, false, false, false)`；`ret`。",
+   "confidence": "A",
+   "next": null,
+   "asset": "cut_e14_10",
+   "prim": 480
+  },
+  "0x791D7": {
+   "purpose": "**素材 `cut_e16_10` 的显示 / 隐藏包装**（`arg1` 是开关，prim 480）：`arg1 == 1` → `0x2354B(480, 'cut_e16_10', 5, false)`、`PrimSetAlpha(480, 0)`、`0x35AB7(480, 512, 300, false)`、`0x3F389(480, 0, 255, 900, false, false, false, false)`、`0x3F436(480, false, 50, false, 0, 900, 3, false, 1, false)`；`arg1 == 0` → `0x37913(false, false, false, false)`、`0x3F389(480, 255, 0, 600, false, false, false, false)`。",
+   "evidence": "0x791D7 `initstack[1,0]`；0x791DA `pushstack 254`+`pushint8 1`+`eq`+`jmpcond 0x79246`（arg1 != 1 时跳到收块）；**显示块**：0x791F7 `0x2354B(480, 'cut_e16_10', 5, false)`；0x79201 `PrimSetAlpha(480, 0)`；0x79211 `0x35AB7(480, 512, 300, false)`；0x79225 `0x3F389(480, 0, 255, 900, false, false, false, false)`；0x7923C `0x3F436(480, false, 50, false, 0, 900, 3, false, 1, false)`；0x79241 `jmp 0x7926D`；**收块**（0x79246 起，`arg1 == 0` 才执行）：0x79254 `0x37913(false, false, false, false)`；0x79268 `0x3F389(480, 255, 0, 600, false, false, false, false)`；`ret`。",
+   "confidence": "A",
+   "next": null,
+   "asset": "cut_e16_10",
+   "prim": 480
+  },
+  "0x795B3": {
+   "purpose": "**素材 `cut_e20_10` 的显示 / 隐藏包装**（`arg1` 是开关，prim 480）：`arg1 == 1` → `0x2354B(480, 'cut_e20_10', 5, false)`、`PrimSetAlpha(480, 0)`、`0x35AB7(480, 512, 300, false)`、`0x3F389(480, 0, 255, 1000, false, false, false, false)`、`0x3F436(480, false, 50, false, 0, 1000, 3, false, 1, false)`；`arg1 == 0` → `0x37913(false, false, false, false)`、`0x3F389(480, 255, 0, 700, 1, false, false, false)`。",
+   "evidence": "0x795B3 `initstack[1,0]`；0x795B6 `pushstack 254`+`pushint8 1`+`eq`+`jmpcond 0x79622`（arg1 != 1 时跳到收块）；**显示块**：0x795D3 `0x2354B(480, 'cut_e20_10', 5, false)`；0x795DD `PrimSetAlpha(480, 0)`；0x795ED `0x35AB7(480, 512, 300, false)`；0x79601 `0x3F389(480, 0, 255, 1000, false, false, false, false)`；0x79618 `0x3F436(480, false, 50, false, 0, 1000, 3, false, 1, false)`；0x7961D `jmp 0x7964A`；**收块**（0x79622 起，`arg1 == 0` 才执行）：0x79630 `0x37913(false, false, false, false)`；0x79645 `0x3F389(480, 255, 0, 700, 1, false, false, false)`；`ret`。",
+   "confidence": "A",
+   "next": null,
+   "asset": "cut_e20_10",
+   "prim": 480
+  },
+  "0x797EB": {
+   "purpose": "**素材 `cut_e23_10` 的显示 / 隐藏包装**（`arg1` 是开关，prim 480）：`arg1 == 1` → `0x2354B(480, 'cut_e23_10', 5, false)`、`PrimSetAlpha(480, 0)`、`0x35AB7(480, 512, 300, false)`、`0x3F389(480, 0, 255, 1100, 1, false, false, false)`；`arg1 == 0` → `0x37913(false, false, false, false)`、`0x3F389(480, 255, 0, 1000, 1, false, false, false)`。",
+   "evidence": "0x797EB `initstack[1,0]`；0x797EE `pushstack 254`+`pushint8 1`+`eq`+`jmpcond 0x79844`（arg1 != 1 时跳到收块）；**显示块**：0x7980B `0x2354B(480, 'cut_e23_10', 5, false)`；0x79815 `PrimSetAlpha(480, 0)`；0x79825 `0x35AB7(480, 512, 300, false)`；0x7983A `0x3F389(480, 0, 255, 1100, 1, false, false, false)`；0x7983F `jmp 0x7986C`；**收块**（0x79844 起，`arg1 == 0` 才执行）：0x79852 `0x37913(false, false, false, false)`；0x79867 `0x3F389(480, 255, 0, 1000, 1, false, false, false)`；`ret`。",
+   "confidence": "A",
+   "next": null,
+   "asset": "cut_e23_10",
+   "prim": 480
+  },
+  "0x79A48": {
+   "purpose": "**素材 `cut_e100_10` 的显示 / 隐藏包装**（`arg1` 是开关，prim 480）：`arg1 == 1` → `0x2354B(480, 'cut_e100_10', 5, false)`、`PrimSetAlpha(480, 0)`、`0x35AB7(480, 512, 300, false)`、`0x3F389(480, 0, 255, 700, false, false, false, false)`、`0x3F436(480, false, 50, false, 0, 700, 3, false, false, false)`；`arg1 == 0` → `0x3F389(480, 255, 0, 300, false, false, false, false)`。",
+   "evidence": "0x79A48 `initstack[1,0]`；0x79A4B `pushstack 254`+`pushint8 1`+`eq`+`jmpcond 0x79AB7`（arg1 != 1 时跳到收块）；**显示块**：0x79A69 `0x2354B(480, 'cut_e100_10', 5, false)`；0x79A73 `PrimSetAlpha(480, 0)`；0x79A83 `0x35AB7(480, 512, 300, false)`；0x79A97 `0x3F389(480, 0, 255, 700, false, false, false, false)`；0x79AAD `0x3F436(480, false, 50, false, 0, 700, 3, false, false, false)`；0x79AB2 `jmp 0x79AD5`；**收块**（0x79AB7 起，`arg1 == 0` 才执行）：0x79AD0 `0x3F389(480, 255, 0, 300, false, false, false, false)`；`ret`。",
+   "confidence": "A",
+   "next": null,
+   "asset": "cut_e100_10",
+   "prim": 480
+  },
+  "0x79AD7": {
+   "purpose": "**素材 `cut_e101_10` 的显示 / 隐藏包装**（`arg1` 是开关，prim 480）：`arg1 == 1` → `0x2354B(480, 'cut_e101_10', 5, false)`、`PrimSetAlpha(480, 0)`、`0x35AB7(480, 512, 300, false)`、`0x3F389(480, 0, 255, 700, false, false, false, false)`、`0x3F436(480, false, 50, false, 0, 700, 3, false, 1, false)`；`arg1 == 0` → `0x37913(false, false, false, false)`、`0x3F389(480, 255, 0, 400, 1, false, false, false)`。",
+   "evidence": "0x79AD7 `initstack[1,0]`；0x79ADA `pushstack 254`+`pushint8 1`+`eq`+`jmpcond 0x79B47`（arg1 != 1 时跳到收块）；**显示块**：0x79AF8 `0x2354B(480, 'cut_e101_10', 5, false)`；0x79B02 `PrimSetAlpha(480, 0)`；0x79B12 `0x35AB7(480, 512, 300, false)`；0x79B26 `0x3F389(480, 0, 255, 700, false, false, false, false)`；0x79B3D `0x3F436(480, false, 50, false, 0, 700, 3, false, 1, false)`；0x79B42 `jmp 0x79B6F`；**收块**（0x79B47 起，`arg1 == 0` 才执行）：0x79B55 `0x37913(false, false, false, false)`；0x79B6A `0x3F389(480, 255, 0, 400, 1, false, false, false)`；`ret`。",
+   "confidence": "A",
+   "next": null,
+   "asset": "cut_e101_10",
+   "prim": 480
+  },
+  "0x79B71": {
+   "purpose": "**素材 `cut_e102_10` 的显示 / 隐藏包装**（`arg1` 是开关，prim 480）：`arg1 == 1` → `0x2354B(480, 'cut_e102_10', 5, false)`、`PrimSetAlpha(480, 0)`、`0x35AB7(480, 512, 300, false)`、`0x3F389(480, 0, 255, 700, false, false, false, false)`、`0x3F436(480, false, 50, false, 0, 700, 3, false, 1, false)`；`arg1 == 0` → `0x37913(false, false, false, false)`、`0x3F389(480, 255, 0, 400, false, false, false, false)`。",
+   "evidence": "0x79B71 `initstack[1,0]`；0x79B74 `pushstack 254`+`pushint8 1`+`eq`+`jmpcond 0x79BE1`（arg1 != 1 时跳到收块）；**显示块**：0x79B92 `0x2354B(480, 'cut_e102_10', 5, false)`；0x79B9C `PrimSetAlpha(480, 0)`；0x79BAC `0x35AB7(480, 512, 300, false)`；0x79BC0 `0x3F389(480, 0, 255, 700, false, false, false, false)`；0x79BD7 `0x3F436(480, false, 50, false, 0, 700, 3, false, 1, false)`；0x79BDC `jmp 0x79C08`；**收块**（0x79BE1 起，`arg1 == 0` 才执行）：0x79BEF `0x37913(false, false, false, false)`；0x79C03 `0x3F389(480, 255, 0, 400, false, false, false, false)`；`ret`。",
+   "confidence": "A",
+   "next": null,
+   "asset": "cut_e102_10",
+   "prim": 480
+  },
+  "0x79CFB": {
+   "purpose": "**素材 `cut_e104_10` 的显示 / 隐藏包装**（`arg1` 是开关，prim 480）：`arg1 == 1` → `0x2354B(480, 'cut_e104_10', 5, false)`、`PrimSetAlpha(480, 0)`、`0x35AB7(480, 512, 300, false)`、`0x3F389(480, 0, 255, 700, false, false, false, false)`、`0x3F436(480, false, 50, false, 0, 700, 3, false, 1, false)`；`arg1 == 0` → `0x37913(false, false, false, false)`、`0x3F389(480, 255, 0, 400, false, false, false, false)`。",
+   "evidence": "0x79CFB `initstack[1,0]`；0x79CFE `pushstack 254`+`pushint8 1`+`eq`+`jmpcond 0x79D6B`（arg1 != 1 时跳到收块）；**显示块**：0x79D1C `0x2354B(480, 'cut_e104_10', 5, false)`；0x79D26 `PrimSetAlpha(480, 0)`；0x79D36 `0x35AB7(480, 512, 300, false)`；0x79D4A `0x3F389(480, 0, 255, 700, false, false, false, false)`；0x79D61 `0x3F436(480, false, 50, false, 0, 700, 3, false, 1, false)`；0x79D66 `jmp 0x79D92`；**收块**（0x79D6B 起，`arg1 == 0` 才执行）：0x79D79 `0x37913(false, false, false, false)`；0x79D8D `0x3F389(480, 255, 0, 400, false, false, false, false)`；`ret`。",
+   "confidence": "A",
+   "next": null,
+   "asset": "cut_e104_10",
+   "prim": 480
+  },
+  "0x79D94": {
+   "purpose": "**素材 `cut_e105_10` 的显示 / 隐藏包装**（`arg1` 是开关，prim 480）：`arg1 == 1` → `0x2354B(480, 'cut_e105_10', 5, false)`、`PrimSetAlpha(480, 0)`、`0x35AB7(480, 512, 300, false)`、`0x3F389(480, 0, 255, 900, false, false, false, false)`、`0x3F436(480, false, 50, false, 0, 900, 3, false, 1, false)`；`arg1 == 0` → `0x37913(false, false, false, false)`、`0x3F389(480, 255, 0, 700, false, false, false, false)`。",
+   "evidence": "0x79D94 `initstack[1,0]`；0x79D97 `pushstack 254`+`pushint8 1`+`eq`+`jmpcond 0x79E04`（arg1 != 1 时跳到收块）；**显示块**：0x79DB5 `0x2354B(480, 'cut_e105_10', 5, false)`；0x79DBF `PrimSetAlpha(480, 0)`；0x79DCF `0x35AB7(480, 512, 300, false)`；0x79DE3 `0x3F389(480, 0, 255, 900, false, false, false, false)`；0x79DFA `0x3F436(480, false, 50, false, 0, 900, 3, false, 1, false)`；0x79DFF `jmp 0x79E2B`；**收块**（0x79E04 起，`arg1 == 0` 才执行）：0x79E12 `0x37913(false, false, false, false)`；0x79E26 `0x3F389(480, 255, 0, 700, false, false, false, false)`；`ret`。",
+   "confidence": "A",
+   "next": null,
+   "asset": "cut_e105_10",
+   "prim": 480
+  },
+  "0x79E2D": {
+   "purpose": "**素材 `cut_e201_10` 的显示 / 隐藏包装**（`arg1` 是开关，prim 480）：`arg1 == 1` → `0x2354B(480, 'cut_e201_10', 5, false)`、`PrimSetAlpha(480, 0)`、`0x35AB7(480, 512, 300, false)`、`0x3F389(480, 0, 255, 700, false, false, false, false)`、`0x3F436(480, false, 50, false, 0, 700, 3, false, 1, false)`；`arg1 == 0` → `0x37913(false, false, false, false)`、`0x3F389(480, 255, 0, 400, false, false, false, false)`。",
+   "evidence": "0x79E2D `initstack[1,0]`；0x79E30 `pushstack 254`+`pushint8 1`+`eq`+`jmpcond 0x79E9D`（arg1 != 1 时跳到收块）；**显示块**：0x79E4E `0x2354B(480, 'cut_e201_10', 5, false)`；0x79E58 `PrimSetAlpha(480, 0)`；0x79E68 `0x35AB7(480, 512, 300, false)`；0x79E7C `0x3F389(480, 0, 255, 700, false, false, false, false)`；0x79E93 `0x3F436(480, false, 50, false, 0, 700, 3, false, 1, false)`；0x79E98 `jmp 0x79EC4`；**收块**（0x79E9D 起，`arg1 == 0` 才执行）：0x79EAB `0x37913(false, false, false, false)`；0x79EBF `0x3F389(480, 255, 0, 400, false, false, false, false)`；`ret`。",
+   "confidence": "A",
+   "next": null,
+   "asset": "cut_e201_10",
+   "prim": 480
+  },
+  "0x79F5F": {
+   "purpose": "**素材 `cut_e203_10` 的显示 / 隐藏包装**（`arg1` 是开关，prim 480）：`arg1 == 1` → `0x2354B(480, 'cut_e203_10', 5, false)`、`PrimSetAlpha(480, 0)`、`0x35AB7(480, 512, 300, false)`、`0x3F389(480, 0, 255, 1100, false, false, false, false)`、`0x3F436(480, false, 50, false, 0, 1100, 3, false, 1, false)`；`arg1 == 0` → `0x37913(false, false, false, false)`、`0x3F389(480, 255, 0, 700, false, false, false, false)`、`0x3F436(480, false, false, false, 50, 700, 3, false, 1, false)`。",
+   "evidence": "0x79F5F `initstack[1,0]`；0x79F62 `pushstack 254`+`pushint8 1`+`eq`+`jmpcond 0x79FCF`（arg1 != 1 时跳到收块）；**显示块**：0x79F80 `0x2354B(480, 'cut_e203_10', 5, false)`；0x79F8A `PrimSetAlpha(480, 0)`；0x79F9A `0x35AB7(480, 512, 300, false)`；0x79FAE `0x3F389(480, 0, 255, 1100, false, false, false, false)`；0x79FC5 `0x3F436(480, false, 50, false, 0, 1100, 3, false, 1, false)`；0x79FCA `jmp 0x7A00C`；**收块**（0x79FCF 起，`arg1 == 0` 才执行）：0x79FDD `0x37913(false, false, false, false)`；0x79FF1 `0x3F389(480, 255, 0, 700, false, false, false, false)`；0x7A007 `0x3F436(480, false, false, false, 50, 700, 3, false, 1, false)`；`ret`。",
+   "confidence": "A",
+   "next": null,
+   "asset": "cut_e203_10",
+   "prim": 480
+  },
+  "0x7A00E": {
+   "purpose": "**素材 `cut_e204_10` 的显示 / 隐藏包装**（`arg1` 是开关，prim 480）：`arg1 == 1` → `0x2354B(480, 'cut_e204_10', 5, false)`、`PrimSetAlpha(480, 0)`、`0x35AB7(480, 512, 300, false)`、`0x3F389(480, 0, 255, 700, false, false, false, false)`、`0x3F436(480, false, 50, false, 0, 700, 3, false, 1, false)`；`arg1 == 0` → `0x37913(false, false, false, false)`、`0x3F389(480, 255, 0, 400, 1, false, false, false)`。",
+   "evidence": "0x7A00E `initstack[1,0]`；0x7A011 `pushstack 254`+`pushint8 1`+`eq`+`jmpcond 0x7A07E`（arg1 != 1 时跳到收块）；**显示块**：0x7A02F `0x2354B(480, 'cut_e204_10', 5, false)`；0x7A039 `PrimSetAlpha(480, 0)`；0x7A049 `0x35AB7(480, 512, 300, false)`；0x7A05D `0x3F389(480, 0, 255, 700, false, false, false, false)`；0x7A074 `0x3F436(480, false, 50, false, 0, 700, 3, false, 1, false)`；0x7A079 `jmp 0x7A0A6`；**收块**（0x7A07E 起，`arg1 == 0` 才执行）：0x7A08C `0x37913(false, false, false, false)`；0x7A0A1 `0x3F389(480, 255, 0, 400, 1, false, false, false)`；`ret`。",
+   "confidence": "A",
+   "next": null,
+   "asset": "cut_e204_10",
+   "prim": 480
+  },
+  "0x7A0A8": {
+   "purpose": "**素材 `cut_e205_10` 的显示 / 隐藏包装**（`arg1` 是开关，prim 480）：`arg1 == 1` → `0x2354B(480, 'cut_e205_10', 5, false)`、`PrimSetAlpha(480, 0)`、`0x35AB7(480, 512, 300, false)`、`0x3F389(480, 0, 255, 700, false, false, false, false)`、`0x3F436(480, false, 50, false, 0, 700, 3, false, 1, false)`；`arg1 == 0` → `0x37913(false, false, false, false)`、`0x3F389(480, 255, 0, 400, false, false, false, false)`。",
+   "evidence": "0x7A0A8 `initstack[1,0]`；0x7A0AB `pushstack 254`+`pushint8 1`+`eq`+`jmpcond 0x7A118`（arg1 != 1 时跳到收块）；**显示块**：0x7A0C9 `0x2354B(480, 'cut_e205_10', 5, false)`；0x7A0D3 `PrimSetAlpha(480, 0)`；0x7A0E3 `0x35AB7(480, 512, 300, false)`；0x7A0F7 `0x3F389(480, 0, 255, 700, false, false, false, false)`；0x7A10E `0x3F436(480, false, 50, false, 0, 700, 3, false, 1, false)`；0x7A113 `jmp 0x7A13F`；**收块**（0x7A118 起，`arg1 == 0` 才执行）：0x7A126 `0x37913(false, false, false, false)`；0x7A13A `0x3F389(480, 255, 0, 400, false, false, false, false)`；`ret`。",
+   "confidence": "A",
+   "next": null,
+   "asset": "cut_e205_10",
+   "prim": 480
+  },
+  "0x7A520": {
+   "purpose": "**素材 `cut_e209_10` 的显示 / 隐藏包装**（`arg1` 是开关，prim 480）：`arg1 == 1` → `0x2354B(480, 'cut_e209_10', 5, false)`、`PrimSetAlpha(480, 0)`、`0x35AB7(480, 512, 300, false)`、`0x3F389(480, 0, 255, 900, false, false, false, false)`、`0x3F436(480, false, 50, false, 0, 900, 3, false, 1, false)`；`arg1 == 0` → `0x37913(false, false, false, false)`、`0x3F389(480, 255, 0, 600, 1, false, false, false)`。",
+   "evidence": "0x7A520 `initstack[1,0]`；0x7A523 `pushstack 254`+`pushint8 1`+`eq`+`jmpcond 0x7A590`（arg1 != 1 时跳到收块）；**显示块**：0x7A541 `0x2354B(480, 'cut_e209_10', 5, false)`；0x7A54B `PrimSetAlpha(480, 0)`；0x7A55B `0x35AB7(480, 512, 300, false)`；0x7A56F `0x3F389(480, 0, 255, 900, false, false, false, false)`；0x7A586 `0x3F436(480, false, 50, false, 0, 900, 3, false, 1, false)`；0x7A58B `jmp 0x7A5B8`；**收块**（0x7A590 起，`arg1 == 0` 才执行）：0x7A59E `0x37913(false, false, false, false)`；0x7A5B3 `0x3F389(480, 255, 0, 600, 1, false, false, false)`；`ret`。",
+   "confidence": "A",
+   "next": null,
+   "asset": "cut_e209_10",
+   "prim": 480
+  },
+  "0x7A6E5": {
+   "purpose": "**素材 `cut_e211_10` 的显示 / 隐藏包装**（`arg1` 是开关，prim 480）：`arg1 == 1` → `0x2354B(480, 'cut_e211_10', 5, false)`、`PrimSetAlpha(480, 0)`、`0x35AB7(480, 512, 300, false)`、`0x3F389(480, 0, 255, 900, false, false, false, false)`、`0x3F436(480, false, 50, false, 0, 900, 3, false, 1, false)`；`arg1 == 0` → `0x37913(false, false, false, false)`、`0x3F389(480, 255, 0, 700, 1, false, false, false)`。",
+   "evidence": "0x7A6E5 `initstack[1,0]`；0x7A6E8 `pushstack 254`+`pushint8 1`+`eq`+`jmpcond 0x7A755`（arg1 != 1 时跳到收块）；**显示块**：0x7A706 `0x2354B(480, 'cut_e211_10', 5, false)`；0x7A710 `PrimSetAlpha(480, 0)`；0x7A720 `0x35AB7(480, 512, 300, false)`；0x7A734 `0x3F389(480, 0, 255, 900, false, false, false, false)`；0x7A74B `0x3F436(480, false, 50, false, 0, 900, 3, false, 1, false)`；0x7A750 `jmp 0x7A77D`；**收块**（0x7A755 起，`arg1 == 0` 才执行）：0x7A763 `0x37913(false, false, false, false)`；0x7A778 `0x3F389(480, 255, 0, 700, 1, false, false, false)`；`ret`。",
+   "confidence": "A",
+   "next": null,
+   "asset": "cut_e211_10",
+   "prim": 480
+  },
+  "0x7A77F": {
+   "purpose": "**素材 `cut_e212_10` 的显示 / 隐藏包装**（`arg1` 是开关，prim 480）：`arg1 == 1` → `0x2354B(480, 'cut_e212_10', 5, false)`、`PrimSetAlpha(480, 0)`、`0x35AB7(480, 512, 300, false)`、`0x3F389(480, 0, 255, 600, false, false, false, false)`、`0x3F436(480, false, 50, false, 0, 600, 3, false, 1, false)`；`arg1 == 0` → `0x37913(false, false, false, false)`、`0x3F389(480, 255, 0, 600, 1, false, false, false)`。",
+   "evidence": "0x7A77F `initstack[1,0]`；0x7A782 `pushstack 254`+`pushint8 1`+`eq`+`jmpcond 0x7A7EF`（arg1 != 1 时跳到收块）；**显示块**：0x7A7A0 `0x2354B(480, 'cut_e212_10', 5, false)`；0x7A7AA `PrimSetAlpha(480, 0)`；0x7A7BA `0x35AB7(480, 512, 300, false)`；0x7A7CE `0x3F389(480, 0, 255, 600, false, false, false, false)`；0x7A7E5 `0x3F436(480, false, 50, false, 0, 600, 3, false, 1, false)`；0x7A7EA `jmp 0x7A817`；**收块**（0x7A7EF 起，`arg1 == 0` 才执行）：0x7A7FD `0x37913(false, false, false, false)`；0x7A812 `0x3F389(480, 255, 0, 600, 1, false, false, false)`；`ret`。",
+   "confidence": "A",
+   "next": null,
+   "asset": "cut_e212_10",
+   "prim": 480
+  },
+  "0x7A9BA": {
+   "purpose": "**素材 `cut_e215_10` 的显示 / 隐藏包装**（`arg1` 是开关，prim 480）：`arg1 == 1` → `0x2354B(480, 'cut_e215_10', 5, false)`、`PrimSetAlpha(480, 0)`、`0x35AB7(480, 512, 300, false)`、`0x3F389(480, 0, 255, 1200, false, false, false, false)`、`0x3F436(480, false, 50, false, 0, 1200, 3, false, 1, false)`；`arg1 == 0` → `0x37913(false, false, false, false)`、`0x3F389(480, 255, 0, 800, false, false, false, false)`。",
+   "evidence": "0x7A9BA `initstack[1,0]`；0x7A9BD `pushstack 254`+`pushint8 1`+`eq`+`jmpcond 0x7AA2A`（arg1 != 1 时跳到收块）；**显示块**：0x7A9DB `0x2354B(480, 'cut_e215_10', 5, false)`；0x7A9E5 `PrimSetAlpha(480, 0)`；0x7A9F5 `0x35AB7(480, 512, 300, false)`；0x7AA09 `0x3F389(480, 0, 255, 1200, false, false, false, false)`；0x7AA20 `0x3F436(480, false, 50, false, 0, 1200, 3, false, 1, false)`；0x7AA25 `jmp 0x7AA51`；**收块**（0x7AA2A 起，`arg1 == 0` 才执行）：0x7AA38 `0x37913(false, false, false, false)`；0x7AA4C `0x3F389(480, 255, 0, 800, false, false, false, false)`；`ret`。",
+   "confidence": "A",
+   "next": null,
+   "asset": "cut_e215_10",
+   "prim": 480
+  },
+  "0x7AD4D": {
+   "purpose": "**素材 `cut_e302_10` 的显示 / 隐藏包装**（`arg1` 是开关，prim 480）：`arg1 == 1` → `0x2354B(480, 'cut_e302_10', 5, false)`、`PrimSetAlpha(480, 0)`、`0x35AB7(480, 512, 300, false)`、`0x3F389(480, 0, 255, 1000, false, false, false, false)`、`0x3F436(480, false, 50, false, 0, 1000, 3, false, 1, false)`；`arg1 == 0` → `0x37913(false, false, false, false)`、`0x3F389(480, 255, 0, 700, 1, false, false, false)`。",
+   "evidence": "0x7AD4D `initstack[1,0]`；0x7AD50 `pushstack 254`+`pushint8 1`+`eq`+`jmpcond 0x7ADBD`（arg1 != 1 时跳到收块）；**显示块**：0x7AD6E `0x2354B(480, 'cut_e302_10', 5, false)`；0x7AD78 `PrimSetAlpha(480, 0)`；0x7AD88 `0x35AB7(480, 512, 300, false)`；0x7AD9C `0x3F389(480, 0, 255, 1000, false, false, false, false)`；0x7ADB3 `0x3F436(480, false, 50, false, 0, 1000, 3, false, 1, false)`；0x7ADB8 `jmp 0x7ADE5`；**收块**（0x7ADBD 起，`arg1 == 0` 才执行）：0x7ADCB `0x37913(false, false, false, false)`；0x7ADE0 `0x3F389(480, 255, 0, 700, 1, false, false, false)`；`ret`。",
+   "confidence": "A",
+   "next": null,
+   "asset": "cut_e302_10",
+   "prim": 480
+  },
+  "0x7B32D": {
+   "purpose": "**素材 `cut_e402_10` 的显示 / 隐藏包装**（`arg1` 是开关，prim 480）：`arg1 == 1` → `0x2354B(480, 'cut_e402_10', 5, false)`、`PrimSetAlpha(480, 0)`、`0x35AB7(480, 512, 300, false)`、`0x3F389(480, 0, 255, 700, false, false, false, false)`、`0x3F436(480, false, 50, false, 0, 700, 3, false, 1, false)`；`arg1 == 0` → `0x37913(false, false, false, false)`、`0x3F389(480, 255, 0, 400, 1, false, false, false)`、`0x4F710(false)`。",
+   "evidence": "0x7B32D `initstack[1,0]`；0x7B330 `pushstack 254`+`pushint8 1`+`eq`+`jmpcond 0x7B39D`（arg1 != 1 时跳到收块）；**显示块**：0x7B34E `0x2354B(480, 'cut_e402_10', 5, false)`；0x7B358 `PrimSetAlpha(480, 0)`；0x7B368 `0x35AB7(480, 512, 300, false)`；0x7B37C `0x3F389(480, 0, 255, 700, false, false, false, false)`；0x7B393 `0x3F436(480, false, 50, false, 0, 700, 3, false, 1, false)`；0x7B398 `jmp 0x7B3CB`；**收块**（0x7B39D 起，`arg1 == 0` 才执行）：0x7B3AB `0x37913(false, false, false, false)`；0x7B3C0 `0x3F389(480, 255, 0, 400, 1, false, false, false)`；0x7B3C6 `0x4F710(false)`；`ret`。",
+   "confidence": "A",
+   "next": null,
+   "asset": "cut_e402_10",
+   "prim": 480
+  },
+  "0x7B3CD": {
+   "purpose": "**素材 `cut_e403_10` 的显示 / 隐藏包装**（`arg1` 是开关，prim 480）：`arg1 == 1` → `0x2354B(480, 'cut_e403_10', 5, false)`、`PrimSetAlpha(480, 0)`、`0x35AB7(480, 512, 300, false)`、`0x3F389(480, 0, 255, 800, false, false, false, false)`、`0x3F436(480, false, 50, false, 0, 800, 3, false, 1, false)`；`arg1 == 0` → `0x37913(false, false, false, false)`、`0x3F389(480, 255, 0, 600, 1, false, false, false)`、`0x4F710(false)`。",
+   "evidence": "0x7B3CD `initstack[1,0]`；0x7B3D0 `pushstack 254`+`pushint8 1`+`eq`+`jmpcond 0x7B43D`（arg1 != 1 时跳到收块）；**显示块**：0x7B3EE `0x2354B(480, 'cut_e403_10', 5, false)`；0x7B3F8 `PrimSetAlpha(480, 0)`；0x7B408 `0x35AB7(480, 512, 300, false)`；0x7B41C `0x3F389(480, 0, 255, 800, false, false, false, false)`；0x7B433 `0x3F436(480, false, 50, false, 0, 800, 3, false, 1, false)`；0x7B438 `jmp 0x7B46B`；**收块**（0x7B43D 起，`arg1 == 0` 才执行）：0x7B44B `0x37913(false, false, false, false)`；0x7B460 `0x3F389(480, 255, 0, 600, 1, false, false, false)`；0x7B466 `0x4F710(false)`；`ret`。",
+   "confidence": "A",
+   "next": null,
+   "asset": "cut_e403_10",
+   "prim": 480
+  },
+  "0x7B55D": {
+   "purpose": "**素材 `cut_e405_10` 的显示 / 隐藏包装**（`arg1` 是开关，prim 480）：`arg1 == 1` → `0x2354B(480, 'cut_e405_10', 5, false)`、`PrimSetAlpha(480, 0)`、`0x35AB7(480, 512, 300, false)`、`0x3F389(480, 0, 255, 900, false, false, false, false)`、`0x3F436(480, false, 50, false, 0, 900, 3, false, 1, false)`；`arg1 == 0` → `0x37913(false, false, false, false)`、`0x3F389(480, 255, 0, 600, 1, false, false, false)`、`0x4F710(false)`。",
+   "evidence": "0x7B55D `initstack[1,0]`；0x7B560 `pushstack 254`+`pushint8 1`+`eq`+`jmpcond 0x7B5CD`（arg1 != 1 时跳到收块）；**显示块**：0x7B57E `0x2354B(480, 'cut_e405_10', 5, false)`；0x7B588 `PrimSetAlpha(480, 0)`；0x7B598 `0x35AB7(480, 512, 300, false)`；0x7B5AC `0x3F389(480, 0, 255, 900, false, false, false, false)`；0x7B5C3 `0x3F436(480, false, 50, false, 0, 900, 3, false, 1, false)`；0x7B5C8 `jmp 0x7B5FB`；**收块**（0x7B5CD 起，`arg1 == 0` 才执行）：0x7B5DB `0x37913(false, false, false, false)`；0x7B5F0 `0x3F389(480, 255, 0, 600, 1, false, false, false)`；0x7B5F6 `0x4F710(false)`；`ret`。",
+   "confidence": "A",
+   "next": null,
+   "asset": "cut_e405_10",
+   "prim": 480
+  },
+  "0x7B68D": {
+   "purpose": "**素材 `cut_e501_10` 的显示 / 隐藏包装**（`arg1` 是开关，prim 480）：`arg1 == 1` → `0x2354B(480, 'cut_e501_10', 5, false)`、`PrimSetAlpha(480, 0)`、`0x35AB7(480, 512, 300, false)`、`0x3F389(480, 0, 255, 500, false, false, false, false)`、`0x3F436(480, false, 50, false, 0, 500, 3, false, 1, false)`；`arg1 == 0` → `0x37913(false, false, false, false)`、`0x3F389(480, 255, 0, 500, 1, false, false, false)`、`0x4F710(false)`。",
+   "evidence": "0x7B68D `initstack[1,0]`；0x7B690 `pushstack 254`+`pushint8 1`+`eq`+`jmpcond 0x7B6FD`（arg1 != 1 时跳到收块）；**显示块**：0x7B6AE `0x2354B(480, 'cut_e501_10', 5, false)`；0x7B6B8 `PrimSetAlpha(480, 0)`；0x7B6C8 `0x35AB7(480, 512, 300, false)`；0x7B6DC `0x3F389(480, 0, 255, 500, false, false, false, false)`；0x7B6F3 `0x3F436(480, false, 50, false, 0, 500, 3, false, 1, false)`；0x7B6F8 `jmp 0x7B72B`；**收块**（0x7B6FD 起，`arg1 == 0` 才执行）：0x7B70B `0x37913(false, false, false, false)`；0x7B720 `0x3F389(480, 255, 0, 500, 1, false, false, false)`；0x7B726 `0x4F710(false)`；`ret`。",
+   "confidence": "A",
+   "next": null,
+   "asset": "cut_e501_10",
+   "prim": 480
+  },
+  "0x7B72D": {
+   "purpose": "**素材 `cut_e502_10` 的显示 / 隐藏包装**（`arg1` 是开关，prim 480）：`arg1 == 1` → `0x2354B(480, 'cut_e502_10', 5, false)`、`PrimSetAlpha(480, 0)`、`0x35AB7(480, 512, 300, false)`、`0x3F389(480, 0, 255, 700, false, false, false, false)`、`0x3F436(480, false, 50, false, 0, 700, 3, false, 1, false)`；`arg1 == 0` → `0x37913(false, false, false, false)`、`0x3F389(480, 255, 0, 500, false, false, false, false)`。",
+   "evidence": "0x7B72D `initstack[1,0]`；0x7B730 `pushstack 254`+`pushint8 1`+`eq`+`jmpcond 0x7B79D`（arg1 != 1 时跳到收块）；**显示块**：0x7B74E `0x2354B(480, 'cut_e502_10', 5, false)`；0x7B758 `PrimSetAlpha(480, 0)`；0x7B768 `0x35AB7(480, 512, 300, false)`；0x7B77C `0x3F389(480, 0, 255, 700, false, false, false, false)`；0x7B793 `0x3F436(480, false, 50, false, 0, 700, 3, false, 1, false)`；0x7B798 `jmp 0x7B7C4`；**收块**（0x7B79D 起，`arg1 == 0` 才执行）：0x7B7AB `0x37913(false, false, false, false)`；0x7B7BF `0x3F389(480, 255, 0, 500, false, false, false, false)`；`ret`。",
+   "confidence": "A",
+   "next": null,
+   "asset": "cut_e502_10",
+   "prim": 480
+  }
+ }
+}

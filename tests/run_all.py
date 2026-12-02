@@ -759,6 +759,16 @@ def build_steps(args):
                            'wrappers (global/asset/pkg); three hand-read 0x474AD cases agree '
                            'exactly; main index A 1,524 / G 725'))
 
+    # 6.47994 素材显示/隐藏族（第 239 轮：28 条 cut_* 素材包装按双分支模板抬 A）
+    vad = os.path.join(HERE, 'verify_asset_dispatch_family.py')
+    steps.append(Step('verify_asset_dispatch_family.py',
+                      [PY, '-X', 'utf8', vad], 600,
+                      skip_reason=None,
+                      note='asset show/hide family gate: 28 wrappers (prim 480, 28 distinct '
+                           'cut_* assets) lifted to A from the two-branch template; show '
+                           'block = 0x2354B(prim, asset, 5, false) + PrimSetAlpha + 0x35AB7 '
+                           '+ 0x3F389 + 0x3F436; main index A 1,624 / G 625'))
+
     # 6.47993 文本窗口族（第 238 轮：6 窗口 × 显示/隐藏 = 12 条按模板抬 A）
     vtw = os.path.join(HERE, 'verify_text_window_family.py')
     steps.append(Step('verify_text_window_family.py',

@@ -4,6 +4,23 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-02（三百七十八续）：`cut_*` 素材显示/隐藏 28 条抬 A（全局 A 81.4%）
+
+第 239 轮。
+
+- **`0x78A6C..` 一带 28 条「素材显示 / 隐藏」包装 G → A**：`arg1` 是开关，
+  显示块 = `0x2354B(480, '<素材>', 5, false)`（装载 + `PrimGroupIn(480,5)`）→
+  `PrimSetAlpha(480,0)` → `0x35AB7(480, 512, 300, false)`（512 = 1024/2 字面量折叠）→
+  `0x3F389(...)`（MotionAlpha 执行器）→ `0x3F436(...)`（MotionMove 执行器）；
+  收块 27 条以 `0x37913(false×4)` 开头，`0x79A48` 为例外（只调 `0x3F389`）。
+- **产出 28 个互不相同的 `cut_*` 素材名**、prim 全部 480 —— 主要实现价值在素材清单。
+- 新增 `scripts/extract-asset-dispatch-family.py` → `ref/script-purposes-assetdispatch.json`；
+  判据 = 两分支（k = 1/0）+ 恰好 1 个 `pushstring` + 两块都是纯字面量 call/syscall 序列
+  （`add/sub/mul/div/neg` 只在字面量上折叠；块内再有分支就整条不收）。
+- **全局 A/G：主索引 A 1,596 → 1,624（G 653 → 625）+ 零调用桶 1,176/13 = A 2,800 / G 638 = 81.4%**。
+- 门禁新增 `tests/verify_asset_dispatch_family.py` 并入 `run_all`（步骤 6.47994）。
+- 过程台账：`work/REVERSE-NOTES.md` **§106**。
+
 ## [未发布] — 2026-12-02（三百七十七续）：文本窗口族 12 条抬 A（全局 A 80.6%）
 
 第 238 轮。

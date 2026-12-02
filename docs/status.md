@@ -218,6 +218,17 @@
 **已办（第 219 轮）**：`ref/script-callgraph.json` 已按 `ThreadStart` 口径重冻结
 （线程入口 22→**19**、`never_only` 1,186→**1,189**），证据见 `docs/script-map.md` §10。
 
+### 第 239 轮小结（`cut_*` 素材显示/隐藏 28 条抬 A；全局 A 81.4%）
+
+- **28 条「素材显示 / 隐藏」包装**（`0x78A6C..`）抬 A：`arg1 == 1` → 装载素材到 prim 480
+  （`0x2354B(480, '<素材>', 5, false)` = 装载 + `PrimGroupIn(480,5)`）+ `PrimSetAlpha(480,0)` +
+  `0x35AB7(480,512,300,false)` + `0x3F389`（MotionAlpha）+ `0x3F436`（MotionMove）；
+  `arg1 == 0` → 27 条以 `0x37913(false×4)` 开头复位、`0x79A48` 例外（只调 `0x3F389`）。
+- **产出 28 个互不相同的 `cut_*` 素材名**（实现可直用），prim 全部 480。
+- 生成器 `scripts/extract-asset-dispatch-family.py`（判据：两分支 k=1/0 + 恰好 1 个 pushstring +
+  两块都是纯字面量 call/syscall 序列）；门禁 `verify_asset_dispatch_family.py`。
+- **全局 A/G：主索引 A 1,596 → 1,624（G 653 → 625）+ 零调用桶 1,176/13 = A 2,800 / G 638 = 81.4%**。
+
 ### 第 238 轮小结（文本窗口族 12 条抬 A；全局 A 80.6%）
 
 - **`0x52F3B..0x53368` 的文本窗口族 12 条**（6 窗口 × 显示/隐藏）抬 A：骨架 =

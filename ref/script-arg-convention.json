@@ -8,7 +8,8 @@
   "script-purposes-wrappers.json",
   "script-purposes-lifted.json",
   "script-purposes-tables.json",
-  "script-purposes-textwindow.json"
+  "script-purposes-textwindow.json",
+  "script-purposes-assetdispatch.json"
  ],
  "counts": {
   "engine": 93,

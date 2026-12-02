@@ -1891,3 +1891,46 @@ ret / ret
   = A 2,772 / G 666 = A 占 80.6%**。
 - 门禁 `tests/verify_text_window_family.py`（12 条 + 窗口 1..6 × 2 + 图元四元组 + draw 极性 +
   文字色 + 守卫 + 状态写回 + 索引 A）。
+### 4.39 第 239 轮：`cut_*` 素材的「显示 / 隐藏」28 条包装（A 类）
+
+`0x78A6C..` 一带 28 条，形状是**两分支开关**（`arg1` = 0/1）：
+
+```
+initstack[1,0]
+pushstack 254 / pushint8 1 / eq / jmpcond <ELSE>     ; arg1 == 1 ⇒ 显示块
+  0x2354B(480, '<素材>', 5, false)                    ; 装载素材 + PrimGroupIn(480, 5)
+  PrimSetAlpha(480, 0)
+  0x35AB7(480, 512, 300, false)                       ; 512 = 1024/2（字面量折叠）
+  0x3F389(480, 0, 255, 700, false, false, false, false)   ; MotionAlpha 执行器（8 参）
+  0x3F436(480, false, 50, false, 0, 700, 3, false, 1, false) ; MotionMove 执行器（10 参）
+jmp <END>
+ELSE: pushstack 254 / pushint8 0 / eq / jmpcond <END> ; arg1 == 0 ⇒ 收块
+  0x37913(false, false, false, false)                 ; 输入/motion 推进包装（27 条如此）
+  0x3F389(480, 255, 0, <z>, false, false, false, false)   ; alpha 归 255
+END: ret / ret
+```
+
+| 事实 | 值 | 证据 |
+|---|---|---|
+| 条数 | **28** | `ref/script-purposes-assetdispatch.json`（`count`） |
+| prim | **全部 480** | 每条 `pushint16 480` 在 `pushstring` 之前 |
+| 素材名 | 28 个互不相同：`cut_e06_10`、`cut_e08_10`、`cut_e10_10`、`cut_e12_10`、`cut_e13_10`、`cut_e14_10`、`cut_e16_10`、`cut_e20_10`、`cut_e23_10`、`cut_e100_10`、`cut_e101_10`、`cut_e102_10`、`cut_e104_10`、`cut_e105_10`、`cut_e201_10`、`cut_e203_10`、`cut_e204_10`、`cut_e205_10`、`cut_e209_10`、`cut_e211_10`、`cut_e212_10`、`cut_e215_10`、`cut_e302_10`、`cut_e402_10`、`cut_e403_10`、`cut_e405_10`、`cut_e501_10`、`cut_e502_10` | 各自 `pushstring` |
+| 收块例外 | **`0x79A48`** 没有 `0x37913`，只调 `0x3F389(480,255,0,300,…)` | `0x79AD0` |
+| 素材长度差异 | 28 条里 19 条是 61 条指令的标准骨架，其余 9 条 50–74 条（收块/装载细节不同） | 逐条字节 |
+
+判据（不匹配就不收）：`initstack[1,0]` + 两个 `pushstack 254/pushint8 k/eq/jmpcond`（k = 1 与 0）+
+**恰好 1 个 `pushstring`** + 显示块以「跳到 END 的 `jmp`」结束 + 两块都是**纯字面量 call/syscall 序列**
+（`add/sub/mul/div/neg` 只在字面量上精确折叠，块内再出现分支就整条不收）。
+生成器 `scripts/extract-asset-dispatch-family.py`；门禁 `tests/verify_asset_dispatch_family.py`。
+
+### 11.19 第 239 轮：**`cut_*` 素材显示/隐藏 28 条抬 A**（主索引 A 1,596 → 1,624）
+
+- `0x78A6C..` 一带 **28 条**双分支素材包装抬 A（判据与实参表见 §4.39）：
+  显示块统一是 `0x2354B(480, '<素材>', 5, false)`（装载 + `PrimGroupIn(480,5)`）→
+  `PrimSetAlpha(480,0)` → `0x35AB7(480, 512, 300, false)` → `0x3F389(...)`（MotionAlpha）→
+  `0x3F436(...)`（MotionMove）；收块 27 条以 `0x37913(false×4)` 开头、`0x79A48` 例外。
+- **素材名清单**（28 个 `cut_*`）是这一族的主要产出，直接可给实现的素材表用。
+- 新增 `scripts/extract-asset-dispatch-family.py`、`ref/script-purposes-assetdispatch.json`、
+  `tests/verify_asset_dispatch_family.py`；作为第五个机检 A 源接入合并链。
+- **全局 A/G：主索引 A 1,596 → 1,624（G 653 → 625）+ 零调用桶 A 1,176 / G 13
+  = A 2,800 / G 638 = A 占 81.4%**。
