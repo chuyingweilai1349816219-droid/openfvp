@@ -60,7 +60,12 @@ FVP 脚本是**多线程/协程**驱动的。本文记录已经确认的事实�
 实现内容（`work/fvm_time.py`）：
 
 - **虚拟时钟**：16 ms / 帧，`now_ms` 单调递增
-- **16 个定时器**：`TimerSet(id, ms)` 记录起点，`TimerGet(id, default)` 在计时中返回已过毫秒、否则返回 default（语义来自 handler 静态分析）
+- **16 个定时器**：`TimerSet(id, ms)` 记录起点（ms ∈ 1..100000），`TimerGet(id, k)` 返回**进度**：
+  计时器在跑时 = `已过毫秒 × k / 目标毫秒`（整数除），没在跑时 = `k`。**（第 301 轮修正：旧稿写成
+  「返回已过毫秒」，是错的；证据为 exe handler：`TimerGet` `0x43CEC0` 的 `0x43CF39` `imul eax,edx` +
+  `0x43CF3D` `idiv DWORD PTR [ecx+0x8]`，未跑分支 `0x43CF1E` 直接返回第 2 实参；`TimerSet` `0x43CF90`
+  写 `[timer]=1`、`[timer+4]=0`、`[timer+8]=ms`。）** 所以 `TimerGet(0,100) >= 100` 的脚本读法是
+  「计时器走满超时」，不是「过了 100 毫秒」。
 - **32 线程槽**：`ThreadStart/Next/Exit/Wait/Sleep` 按上面表格实现
 - **抢占**：每个线程单帧最多执行 N 条指令，超出就切走（真实引擎里由线程自己 `ThreadNext` 让出，但有循环不让出，必须抢占）
 
