@@ -1,0 +1,49 @@
+{
+ "schema": "fvp-script-duplicates/1",
+ "source": "iroseka.hcb",
+ "rule": "function body = every instruction in [fn, next initstack); groups are exact byte-equal instruction streams; a zero-call member of a group that also has a live member is a dead copy",
+ "groups_with_live_twin": 3,
+ "dead_copies": 7,
+ "dead_copy_instr": 21,
+ "dead_only_groups": 1,
+ "groups": [
+  {
+   "hash": "12c35bd1eff9b013",
+   "instr": 3,
+   "live": [
+    "0x2A3A0",
+    "0x2A3AA"
+   ],
+   "dead": [
+    "0x29C1A",
+    "0x2A39B",
+    "0x2A3A5",
+    "0x3DA29"
+   ]
+  },
+  {
+   "hash": "cbc4aa3c280df245",
+   "instr": 3,
+   "live": [
+    "0x5F59B",
+    "0x64789",
+    "0x7619B"
+   ],
+   "dead": [
+    "0x237FF",
+    "0x5379C"
+   ]
+  },
+  {
+   "hash": "a522d8699cf2d2da",
+   "instr": 3,
+   "live": [
+    "0x36959",
+    "0x43804"
+   ],
+   "dead": [
+    "0x4F92A"
+   ]
+  }
+ ]
+}

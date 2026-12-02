@@ -4,6 +4,33 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-02（三百六十一续）：零调用桶 905/1,189（76.1%）；发现 3 条命令是 exe 空实现
+
+第 222 轮。
+
+- **零调用桶从 1 条冲到 905 条（76.1% 函数 / 62.6% 指令）**，两层来源：
+  人工逐条读 **6 条（A）** + 机器严格形状分类 **899 条（G）**；仍待做 **284**。
+- 新增 `scripts/classify-zero-shapes.py` → `ref/script-zero-shapes.json`（两级规则）：
+  ① 严格形状（A）：`empty` 10 个（body 恰为 `initstack; ret` ⇒ **证明无副作用**）、
+  常量返回 / 全局 getter / 全局 setter / 转发 thunk；
+  ② **活孪生骨架（G）891 个**：骨架 = opcode + call 目标 + 全局号 + 栈槽（立即数抹平），
+  与某个活函数完全相同 ⇒ 判为「同骨架族的未引用成员」，语义继承并把活孪生地址写进证据。
+  典型：876 个 16 条指令的立绘显示语句包装（活孪生 `0x157FA`）、存档写入族（`0x239BC`）。
+- 人工新增 5 条 A 级结论：`0x5A779`（标题/体験版终了过场序列）、`0x23AAF`（三条 `SaveCreate` +
+  `ThreadNext` 轮询 + 与活函数 `0x23CB6` 几乎逐条相同的收尾块）、`0x23A16`/`0x23C36`/`0x23C75`
+  （存档写入→回读三变体，槽 900/906，交叉验证了机器分类的孪生判定）。
+- **新发现（A 类，`ref/cmd-stubs.json` + `scripts/extract-cmd-stubs.py`）**：命令表里只有 **1 个**
+  handler 是空实现 —— `0x437950` 的全部指令就是 `ret $0x4`，却挂着 **3 条命令**：
+  `MenuMessSkip`(41, argc=1)、`SysAtSkipName`(108, argc=2)、**`TitleMenu`(141, argc=1)**。
+  ⇒ `TitleMenu` 在本作里是**死命令**（全脚本 6 处调用 `0x5A794`/`0x5A858`/`0x5F5BB`/`0x6133D`/
+  `0x61367`/`0x64073` 实参全是 `false`），实现成 no-op 即与原版等价；`MenuMessSkip`/`SysAtSkipName`
+  也不参与跳过行为（真开关仍是 `g1551`）。注意 `SysAtSkipName` argc=2 但 handler 只弹 4 字节
+  ⇒ **调用方多压的参数留在栈上**，实现必须照抄。
+- 新增门禁 `tests/verify_cmd_stubs.py`（挂 `run_all.py` 6.4795）；`tests/verify_script_zero_calls.py`
+  扩到校验 905/A16/G889 + 形状分类重算一致。
+
+覆盖 2,249/2,249（A 117 / G 2,132 / ? 0）；`check-docs` PASS。
+
 ## [未发布] — 2026-12-02（三百六十续）：零调用桶开工，第 1 条落地 = `0x22F48` 脚本主入口
 
 第 221 轮续。

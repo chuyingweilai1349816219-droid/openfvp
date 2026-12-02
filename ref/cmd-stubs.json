@@ -1,0 +1,34 @@
+{
+ "schema": "fvp-cmd-stubs/1",
+ "source": [
+  "work/vm_id_handler.json",
+  "work/iroseka_HD.asm"
+ ],
+ "rule": "a command is a stub when its handler's instruction at that exact address is `ret $0x4` (the argc=1 no-op return)",
+ "stub_handlers": 1,
+ "stub_commands": 3,
+ "stubs": [
+  {
+   "handler": "0x437950",
+   "handler_instr": "ret    $0x4",
+   "next_instr_at_+3": "int3",
+   "ids": [
+    {
+     "id": 41,
+     "name": "MenuMessSkip",
+     "argc": 1
+    },
+    {
+     "id": 108,
+     "name": "SysAtSkipName",
+     "argc": 2
+    },
+    {
+     "id": 141,
+     "name": "TitleMenu",
+     "argc": 1
+    }
+   ]
+  }
+ ]
+}

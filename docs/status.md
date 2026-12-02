@@ -218,6 +218,21 @@
 **已办（第 219 轮）**：`ref/script-callgraph.json` 已按 `ThreadStart` 口径重冻结
 （线程入口 22→**19**、`never_only` 1,186→**1,189**），证据见 `docs/script-map.md` §10。
 
+### 第 222 轮小结（零调用桶 905/1,189；3 条命令是 exe 空实现）
+
+- **零调用桶：1 → 905 / 1,189（76.1% 函数 / 62.6% 指令）**，仍待做 **284**。
+  来源：人工逐条读 **6（A）** + 机器严格形状分类 **899（G）**。
+  新增 `scripts/classify-zero-shapes.py` / `ref/script-zero-shapes.json`：
+  严格形状类（`empty` 10 个 body 恰为 `initstack; ret` ⇒ 证明无副作用）+ **活孪生骨架 891 个**
+  （骨架 = opcode + call 目标 + 全局号 + 栈槽，立即数抹平；与活函数完全相同 ⇒ 同族未引用成员）。
+- **新发现（A）**：全命令表只有 **1 个** handler 是空实现 `0x437950`（`ret $0x4`），却挂着
+  **3 条命令**：`MenuMessSkip`(41)、`SysAtSkipName`(108)、**`TitleMenu`(141)**。
+  ⇒ `TitleMenu` 是死命令（6 处调用实参全 `false`），实现成 no-op 即等价；`SysAtSkipName` argc=2
+  但 handler 只弹 4 字节 ⇒ 多压的参数留在栈上，**必须照抄**。
+  产物 `ref/cmd-stubs.json` + `scripts/extract-cmd-stubs.py` + 门禁 `tests/verify_cmd_stubs.py`。
+- 人工新增 A 级结论：`0x5A779`（标题/体験版终了过场）、`0x23AAF`（3×`SaveCreate` + 轮询 +
+  与活函数 `0x23CB6` 几乎逐条相同的收尾块）、`0x23A16`/`0x23C36`/`0x23C75`（存档写入→回读三变体）。
+
 ### 第 221 轮小结（栈帧布局与形参槽位公式；零调用桶开工）
 
 - **零调用桶开工**：新增 `ref/script-zero-purposes.json` + `scripts/apply-zero-purposes.py`；

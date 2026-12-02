@@ -22,8 +22,41 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 INDEX = os.path.join(ROOT, 'ref', 'script-zero-calls.json')
 PURP = os.path.join(ROOT, 'ref', 'script-zero-purposes.json')
+SHAPES = os.path.join(ROOT, 'ref', 'script-zero-shapes.json')
 
 KEYS = ('purpose', 'purpose_evidence', 'purpose_confidence', 'purpose_next')
+
+
+def shape_entries():
+    """从 ref/script-zero-shapes.json（机器分类源，G/A）生成用途条目。
+
+    只有严格形状类（empty/const_return/global_getter/global_setter/fwd_thunk）
+    与「活孪生骨架」类会生成用途；other 类不生成（留空待人工）。
+    """
+    if not os.path.isfile(SHAPES):
+        return {}, 0
+    d = json.load(io.open(SHAPES, encoding='utf-8'))
+    tpl = d.get('templates') or {}
+    out = {}
+    for fn, info in (d.get('functions') or {}).items():
+        cls = info.get('class')
+        t = tpl.get(cls)
+        if not t or not t.get('purpose'):
+            continue
+        fmt = dict(info)
+        fmt.setdefault('live', info.get('live_first') or '')
+        fmt.setdefault('live_purpose', info.get('live_purpose') or '')
+        fmt.setdefault('live_list', info.get('live_list') or '')
+        fmt.setdefault('fn', int(fn, 16))
+        try:
+            purpose = t['purpose'] % fmt
+            evidence = (t.get('evidence') or '') % fmt
+        except (KeyError, TypeError, ValueError):
+            continue
+        out[fn] = {'purpose': purpose, 'purpose_evidence': evidence,
+                   'purpose_confidence': t.get('confidence') or 'G',
+                   'purpose_next': None}
+    return out, len(out)
 
 
 def main():
@@ -43,9 +76,18 @@ def main():
         print('ERROR: purposes 提到不在桶里的函数：%s' % ', '.join(unknown))
         return 2
 
+    # 机器分类源先铺底，人工结论覆盖
+    shaped, n_shaped = shape_entries()
+    table = {}
+    for k, v in shaped.items():
+        if k in recs:
+            table[k] = v
+    for k, v in purp.items():
+        table[k] = v
+
     filled = 0
     instr = 0
-    for fn, p in purp.items():
+    for fn, p in table.items():
         if not p.get('purpose'):
             continue
         r = recs[fn]
@@ -61,11 +103,11 @@ def main():
         'instructions': '%d / %d (%.1f%%)'
                         % (instr, total_instr, 100.0 * instr / total_instr),
         'confidence': {},
-        'next_to_do': (total - 3) - filled,   # 3 个 preseen 不在桶里，见 docs §10/§11
+        'next_to_do': total - filled,
     }
     conf = {}
-    for fn in purp:
-        c = (purp[fn].get('purpose_confidence') or '?')
+    for fn in table:
+        c = (table[fn].get('purpose_confidence') or '?')
         conf[c] = conf.get(c, 0) + 1
     stats['confidence'] = dict(sorted(conf.items()))
     missing_evidence = [fn for fn, p in purp.items()
@@ -75,7 +117,8 @@ def main():
         return 2
 
     print('zero-call purposes: %(functions)s  instructions: %(instructions)s' % stats)
-    print('confidence: %(confidence)r  next_to_do: %(next_to_do)d' % stats)
+    print('confidence: %r  next_to_do: %d  (machine shapes: %d)'
+          % (stats['confidence'], stats['next_to_do'], n_shaped))
 
     if a.check:
         return 0

@@ -709,6 +709,15 @@ def build_steps(args):
                            'slot(i) = 254 + i - argc (arg1 = first pushed); all 34,427 '
                            'pushstack sites land in locals/args with zero violations'))
 
+    # 6.4795 空实现命令（第 222 轮：handler 0x437950 只有 ret $0x4，挂 3 条命令）
+    vcs = os.path.join(HERE, 'verify_cmd_stubs.py')
+    steps.append(Step('verify_cmd_stubs.py',
+                      [PY, '-X', 'utf8', vcs], 900,
+                      skip_reason=None,
+                      note='one stub handler 0x437950 (`ret $0x4`) backs 3 commands: '
+                           '41 MenuMessSkip / 108 SysAtSkipName / 141 TitleMenu; all 6 '
+                           'TitleMenu call sites pass pushfalse, so a no-op is exact'))
+
     # 6.48 标题画面场景的脚本侧事实（素材/槽位/菜单项图元号；缺 HCB 时自己 SKIP）
     vts = os.path.join(HERE, 'verify_title_scene.py')
     steps.append(Step('verify_title_scene.py', [PY, '-X', 'utf8', vts], 900,

@@ -26,7 +26,11 @@ REF = os.path.join(ROOT, 'ref', 'script-zero-calls.json')
 HCB = os.path.join(r'C:\Users\Mechrevo\Downloads', '五彩斑斓的世界HD',
                    'iroseka.hcb')
 
-WANT_PURPOSES = 1
+WANT_PURPOSES = 905
+WANT_A = 16
+WANT_G = 889
+WANT_SHAPES = 901
+WANT_HUMAN = 6
 WANT_COUNT = 1189
 WANT_INSTR = 25630
 WANT_PROFILE = {'有 syscall': 47, '无 syscall 但写全局': 242,
@@ -56,6 +60,16 @@ def check_frozen(d):
     filled = [r for r in d.get('functions') or [] if r.get('purpose')]
     if len(filled) != WANT_PURPOSES:
         fails.append('已写用途的函数 %d != %d' % (len(filled), WANT_PURPOSES))
+    # 置信度分布：A 只能来自人工源，G 来自机器形状分类
+    conf = Counter(r.get('purpose_confidence') for r in filled)
+    if conf.get('A', 0) != WANT_A:
+        fails.append('A 级条目 %d != %d' % (conf.get('A', 0), WANT_A))
+    if conf.get('G', 0) != WANT_G:
+        fails.append('G 级条目 %d != %d' % (conf.get('G', 0), WANT_G))
+    for r in filled:
+        if not r.get('purpose_evidence'):
+            fails.append('%s 有 purpose 但缺 purpose_evidence' % r['fn'])
+            break
     main = [r for r in d.get('functions') or [] if r['fn'] == '0x22F48']
     if main:
         r = main[0]
@@ -120,9 +134,38 @@ def purposes_gate():
     src = os.path.join(ROOT, 'ref', 'script-zero-purposes.json')
     if os.path.isfile(src):
         n = len(json.load(io.open(src, encoding='utf-8'))['purposes'])
-        if n != WANT_PURPOSES:
+        if n != WANT_HUMAN:
             fails.append('script-zero-purposes.json 条目 %d != %d'
-                         % (n, WANT_PURPOSES))
+                         % (n, WANT_HUMAN))
+    return fails
+
+
+def shapes_gate():
+    """形状分类源必须与 HCB 重算一致（scripts/classify-zero-shapes.py --check）。"""
+    fails = []
+    cp = os.path.join(ROOT, 'scripts', 'classify-zero-shapes.py')
+    if not os.path.isfile(cp):
+        fails.append('缺 scripts/classify-zero-shapes.py')
+        return fails
+    r = subprocess.run([sys.executable, cp, '--check'],
+                       capture_output=True, text=True)
+    print('   classify-zero-shapes --check rc=%d %s'
+          % (r.returncode, (r.stdout or '').strip().splitlines()[:1]))
+    if r.returncode != 0:
+        fails.append('零调用桶形状分类与 HCB 重算不一致')
+    sp = os.path.join(ROOT, 'ref', 'script-zero-shapes.json')
+    if os.path.isfile(sp):
+        sh = json.load(io.open(sp, encoding='utf-8'))
+        got = (sh.get('counts') or {})
+        if sum(got.values()) != WANT_COUNT:
+            fails.append('形状分类总数 %d != %d'
+                         % (sum(got.values()), WANT_COUNT))
+        if got.get('twin_of_live', 0) != 891:
+            fails.append('twin_of_live %d != 891' % got.get('twin_of_live', 0))
+        if got.get('empty', 0) != 10:
+            fails.append('empty %d != 10' % got.get('empty', 0))
+        if got.get('other', 0) != 288:
+            fails.append('other %d != 288' % got.get('other', 0))
     return fails
 
 
@@ -133,6 +176,7 @@ def main():
     d = json.load(io.open(REF, encoding='utf-8'))
     fails = check_frozen(d)
     fails += purposes_gate()
+    fails += shapes_gate()
     if os.path.isfile(HCB):
         fails += check_hcb(d)
     else:
