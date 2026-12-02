@@ -3028,3 +3028,28 @@ exit           run-seconds            steps=4478048
 | 日志无 FATAL/FAIL | ✅ |
 
 已接入 `tests/run_all.py`（慢门禁，约 45 s；无游戏数据/未构建时 SKIP）。
+
+### 36 第 370 轮：桌面壳补上 `--click-mask` / `--click-masks`（此前它只会发"位 0"）
+
+**发现的缺口**：桌面壳 `bin/fvp.exe` 的合成点击从来不设 `vm.click_mask`（全文件只有
+`vm.frame_click_mask = vm.click_mask > 0 ? vm.click_mask : 1`），所以它**永远只发位 0**。
+而标题"开始游戏"要 `InputGetDown` 位 2（`0x59C5A`）、正文推进要位 1 —— 于是：
+
+| 桌面运行方式 | 40–50 s 结果 |
+|---|---|
+| 默认语义（legacy 数值真值） | 4.48M 步 → **天台 CG + 人名板「真紅」+ 对话**，`history count=54` |
+| `--bool-type --cmp-matrix`（忠实语义） | 11.3M 步 → **仍停在 FAVORITE splash**，`history count=1` |
+| 忠实语义 + `--timeline` | 5.8M 步 → 仍然 `history count=1` |
+| 忠实语义 + 新 `--click-masks 0x0D,0x0B,0x0F,0x104` + `--click-xy 1600,530` | 6.9M 步 → 仍然 `history count=1` |
+
+⇒ 忠实语义在桌面**跑不出标题**，原因就是"没有位 2"。**本轮补上**：
+
+- `--click-mask N`：固定点击掩码（默认 0 = 旧行为：只有位 0）；
+- `--click-masks A,B,C`：每次**点击轮换**掩码（第 k 次用 `masks[k % n]`），模拟"玩家换键"。
+
+两者都写进 `bin/fvp-help.txt` 的选项表。默认模型下用轮换掩码 + 光标压 New Game：`history` 从
+**54 → 60**（推进更多），仍是 40 s 内 3.05M 步。
+
+**注意（诚实）**：忠实语义那一栏仍然没跑出标题 —— 说明"位 2"只是必要条件之一，桌面路径还缺别的
+（`?` 下一步：对比 headless 能跑到标题的完整参数组合，包括 `--key-mask`/`--cursor-jitter`/
+`--click-hold` 这些桌面壳还没有的模型参数）。

@@ -759,3 +759,14 @@ MISSING              0
   （候选：场景不同 / 桌面路径重建了人名图元）。
 - 新门禁 `tests/verify_win32_shell.py`（**9 项全过**，约 45 s，需游戏数据）已接 `run_all`。
 
+
+### 第 370 轮：桌面壳补 `--click-mask` / `--click-masks`
+
+- 缺口：桌面壳从不设 `vm.click_mask` ⇒ 永远只发位 0；标题开始要位 2（`0x59C5A`）、正文推进要位 1。
+- 新增 `--click-mask N` 与 `--click-masks A,B,C`（每次点击轮换），并写进 `fvp-help.txt`。
+- 实测对照：默认语义 4.48M 步到"天台 CG + 人名板"，`history=54`；忠实语义（`--bool-type --cmp-matrix`）
+  11.3M 步仍停在 splash、`history=1`；加 `--timeline` 或新掩码选项都仍未跑出标题。
+- 默认模型 + 轮换掩码 + `--click-xy 1600,530`：`history` 54 → **60**。
+- `?` 忠实语义在桌面仍卡在 splash：位 2 只是必要条件之一，桌面壳还缺 headless 的
+  `--key-mask`/`--cursor-jitter`/`--click-hold` 这类输入模型参数。
+

@@ -201,6 +201,15 @@ typedef struct Options {
     /* --auto-click MS：每 MS 毫秒注入一次合成点击（与 --no-input 一起用，
      * 让"推进对话"这件事可确定性复现）。 */
     int auto_click_ms;
+    /* 合成点击的位掩码：默认 0（= 只用位 0）。脚本侧的路由需要**不同位**：
+     * 标题"开始游戏"要 `InputGetDown` 位 2（0x59C5A），正文推进要位 1。
+     * `--click-masks A,B,C` 让每次点击轮换掩码，模拟"玩家换键"。
+     * 2026-12-03：此前桌面壳根本没有这两个选项，frame_click_mask 恒为 1，
+     * 于是忠实语义下永远过不了标题门控（一直停在厂商 splash）。 */
+    int click_mask;
+    int click_masks[8];
+    int click_mask_n;
+    int click_mask_idx;
     /* --key-mask N：把 InputGetState(34) 的位掩码固定成 N（诊断用）。
      * 原版引擎把输入子系统采到的键位掩码交给脚本；脚本用它判断"右键/菜单键
      * 有没有按下"（系统菜单打开点在 0x5B596：`InputGetState` 与 `InputGetDown`
@@ -546,6 +555,8 @@ static const wchar_t *usage_text(void)
            L"  --title-bg-static   强制关掉标题背景动画（诊断/逐帧对比用）\n"
            L"  --title-bg-div N    背景动画的内部分辨率除数（1 默认 = 全分辨率最清晰，2/4/8 更快）\n"
            L"  --auto-click MS     每 MS 毫秒注入一次合成点击（配 --no-input 可确定性推进对话）\n"
+                  L"  --click-mask N      合成点击的位掩码（默认 0 = 只有位 0）\n"
+                  L"  --click-masks A,B,C 每次点击轮换掩码（模拟玩家换键；标题要位 2）\n"
            L"  --key-mask N        把 InputGetState(34) 的键位掩码固定成 N（诊断；0 = 不按键）\n"
            L"  --skip-to-story MS  前 MS 毫秒照常播；之后若还没有正文就注入点击加速脚本开场（默认 9000，仅调试用）\n"
            L"  --dump-text-prims   每 500 ms 把文本图元 id/层号/位置/父链绝对位置写进日志\n"
@@ -755,6 +766,9 @@ static void defaults(Options *o)
     o->title_bg_static = 0;
     o->title_bg_div = 1;
     o->auto_click_ms = 0;
+    o->click_mask = 0;
+    o->click_mask_n = 0;
+    o->click_mask_idx = 0;
     o->key_mask = 0;
     o->skip_to_story = 0;
     o->click_xy_set = 0;
@@ -1059,6 +1073,27 @@ static int parse_args(int argc, wchar_t **argv, Options *o)
             int ms = _wtoi(argv[++i]);
 
             o->auto_click_ms = ms < 50 ? 50 : (ms > 60000 ? 60000 : ms);
+        } else if (wcscmp(a, L"--click-mask") == 0 && i + 1 < argc) {
+            wchar_t *end = NULL;
+
+            o->click_mask = (int)wcstoul(argv[++i], &end, 0);
+        } else if (wcscmp(a, L"--click-masks") == 0 && i + 1 < argc) {
+            const wchar_t *p = argv[++i];
+
+            o->click_mask_n = 0;
+            while (*p != 0 && o->click_mask_n < 8) {
+                wchar_t *end = NULL;
+                unsigned long v = wcstoul(p, &end, 0);
+
+                if (end == p) {
+                    break;
+                }
+                o->click_masks[o->click_mask_n++] = (int)v;
+                p = end;
+                if (*p == L',') {
+                    ++p;
+                }
+            }
         } else if (wcscmp(a, L"--key-mask") == 0 && i + 1 < argc) {
             wchar_t *end = NULL;
             unsigned long v = wcstoul(argv[++i], &end, 0);
@@ -5406,6 +5441,14 @@ int WINAPI WinMain(HINSTANCE inst, HINSTANCE prev, LPSTR cmdline, int show)
              * 的 InputGetDown"看到按下，脚本"先推进对话、再分发 fc_* 快捷
              * 命令条"的顺序使后面的分发永远读不到点击。 */
             if (click_armed) {
+                if (opts.click_mask_n > 0) {
+                    vm.click_mask =
+                        opts.click_masks[opts.click_mask_idx % opts.click_mask_n];
+                    opts.click_mask_idx = (opts.click_mask_idx + 1) %
+                                          opts.click_mask_n;
+                } else if (opts.click_mask > 0) {
+                    vm.click_mask = opts.click_mask;
+                }
                 vm.frame_click_mask = vm.click_mask > 0 ? vm.click_mask : 1;
             }
             while (vm.steps < target && vm.nthreads > 0 && !win.quit) {

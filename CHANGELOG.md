@@ -4,6 +4,27 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-03（五百零五续）：桌面壳补 `--click-mask` / `--click-masks`
+
+第 370 轮（实现阶段第 33 轮）：
+
+- **发现的缺口**：桌面壳 `bin/fvp.exe` 从不设置 `vm.click_mask`（全文件只有
+  `frame_click_mask = click_mask > 0 ? click_mask : 1`），因此**永远只发位 0**。而标题"开始游戏"要
+  `InputGetDown` 位 2（`0x59C5A`）、正文推进要位 1 —— 这解释了为什么忠实语义在桌面跑不出标题。
+- **新增选项**：`--click-mask N`（固定掩码）与 `--click-masks A,B,C`（每次点击轮换，第 k 次用
+  `masks[k % n]`），并写进 `fvp-help.txt`。
+- **实测对照（桌面壳，`--run-seconds 40–50 --auto-click 400 --no-audio`）**：
+  | 方式 | 步数 | history | 画面 |
+  |---|---:|---:|---|
+  | 默认语义 | 4.48M | 54 | 天台 CG + 人名板「真紅」+ 对话 |
+  | `--bool-type --cmp-matrix`（忠实） | 11.3M | 1 | 停在 FAVORITE splash |
+  | 忠实 + `--timeline` | 5.8M | 1 | 同上 |
+  | 忠实 + 新掩码选项 + `--click-xy 1600,530` | 6.9M | 1 | 同上 |
+  | 默认 + 新掩码选项 + `--click-xy` | 3.05M | **60** | 推进更多 |
+- **诚实负面**：忠实语义在桌面**仍未跑出标题** —— "位 2"只是必要条件之一；桌面壳还缺 headless 的
+  `--key-mask` / `--cursor-jitter` / `--click-hold` 等输入模型参数（`?` 下一轮对齐）。
+- **回归**：`tests/compare.py` 仍 **PASS**；`verify_win32_shell` 9 项全过。
+
 ## [未发布] — 2026-12-03（五百零四续）：桌面外壳跑出带人名板的对话（并更正上一轮结案）
 
 第 369 轮（实现阶段第 32 轮，**里程碑**）：
