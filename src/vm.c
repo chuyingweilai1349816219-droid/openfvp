@@ -1060,9 +1060,22 @@ static void fvp_step(FvpVM *vm, FvpThread *t)
         }
         /* 诊断（FVP_DBG_SLOT=251）：把这次读的槽位、base、sp 和内容打出来。
          * 用来回答"正文模板的 pushstack 251 到底读到了哪一格"。 */
-        if (slot_dbg != NULL &&
-            (atoi(slot_dbg) == (int)ins->a ||
-             atoi(slot_dbg) == (int)(int8_t)ins->a)) {
+        {
+            /* 诊断 FVP_DBG_PC=<pc>：在**指定 pc** 的 pushstack 处打印读到的槽值。
+             * 用途：脚本门控（如 0x3AF6B `pushstack 0; pushint8 9; test`）到底读到
+             * 哪个值，光看汇编猜不出。与 FVP_DBG_SLOT（按槽号）互补。 */
+            const char *pc_dbg = getenv("FVP_DBG_PC");
+            int hit_pc = (pc_dbg != NULL &&
+                          ins->pc == (uint32_t)strtoul(pc_dbg, NULL, 0));
+
+            if (!hit_pc && slot_dbg != NULL &&
+                (atoi(slot_dbg) == (int)ins->a ||
+                 atoi(slot_dbg) == (int)(int8_t)ins->a)) {
+                hit_pc = 1;
+            }
+            if (!hit_pc) {
+                t->pc += 0u; /* 不改变控制流，仅跳过打印 */
+            } else {
             const FvpValue *v = &t->stack[t->sp - 1];
 
             fprintf(stderr,
@@ -1095,6 +1108,7 @@ static void fvp_step(FvpVM *vm, FvpThread *t)
                 }
             }
             fputc('\n', stderr);
+            }
         }
         t->pc += 2u;
         break;

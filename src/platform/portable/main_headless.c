@@ -280,7 +280,7 @@ int main(int argc, char **argv)
     /* --input-script FILE：按 VM 步号下发掩码，格式每行 `step=N mask=0xM [hold=K]`
      * （hold 默认 400 步）。用于让"先跑剧情、再按菜单键"完全可复现。 */
     const char *input_script = NULL;
-    struct { uint64_t step; int mask; int hold; int key; } in_entries[64];
+    struct { uint64_t step; int mask; int hold; int key; } in_entries[16384];
     int cli_masks[16];
     int cli_mask_n = 0;
     int in_n = 0;
@@ -701,7 +701,7 @@ int main(int argc, char **argv)
             if (cf != NULL) {
                 char line[256];
 
-                while (fgets(line, (int)sizeof line, cf) != NULL && in_n < 64) {
+                while (fgets(line, (int)sizeof line, cf) != NULL && in_n < 16384) {
                     unsigned long long st = 0;
                     unsigned mk = 0;
                     unsigned hd = 0;
