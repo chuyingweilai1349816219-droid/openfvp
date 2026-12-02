@@ -447,10 +447,10 @@
    "next": null
   },
   "0x3A0A0": {
-   "purpose": "名前/台词窗口的文本设置：`global[228]=arg2`、`global[229]=arg1`（arg1 为 false 时沿用 g228），随后刷新窗口",
-   "evidence": "0x3A0B2 pushstack 253 → popglobal 228；0x3A0B7 若 arg1==false 则 g229=g228，否则 0x3A0CB g229=arg1；0x3A0AD call 0x3F33C；0x3A0D3 起 call 0x4B189/0x41493；被全部 19 个名前函数调用",
-   "confidence": "G",
-   "next": "g228/g229 哪一个是「显示名」哪一个是「待换名」未定，下一步读 0x3A0D0..0x3A180"
+   "purpose": "**设置当前消息文本（2 参，48 条）**：若 **`g242 == true`**：`0x3F33C()` → **`g228 = arg1`**；`arg2 == false` ⇒ `g229 = g228`，否则 ⇒ `g229 = arg2`；然后 `0x4B189(F,F,F)`（画面槽重载）→ `0x41493()` → 若 `g283 == 0` 则 `0x4EC2C(false)` → `0x3F94E(-1)`；最后若 `g228 != false`：**`g230 = g228`** → `TextClear(8)` → 若 `g1452 != true` 则 **`TextPrint(8, g228)`**。",
+   "evidence": "initstack[2,0]（args 槽 253/254 = arg1/arg2）；函数体 0x3A0A0..0x3A11D（48 条）；0x3A0A3 `g242 == true` -> 0x3A0A8 `jmpcond 0x3A11E`（假则 ret）；0x3A0AD `call 0x3F33C`；0x3A0B2 `arg1` -> 0x3A0B4 `popglobal 228`；0x3A0B7 `arg2 == false` -> 0x3A0BB `jmpcond 0x3A0CB`；真 0x3A0C0 `g228` -> `popglobal 229`；假 0x3A0CB `arg2` -> `popglobal 229`；0x3A0D3 `call 0x4B189`(F,F,F)；0x3A0D8 `call 0x41493`；0x3A0DD `g283 == 0` -> 0x3A0E3 `jmpcond 0x3A0E8`；真 0x3A0E9 `call 0x4EC2C`(false)；0x3A0F1 `call 0x3F94E`(-1)；0x3A0F6 `g228 != false` -> 0x3A0FB `jmpcond 0x3A106`；真 0x3A100 `g228` -> `popglobal 230`；0x3A108 `syscall 111`（TextClear 8）；0x3A10B `g1452 != true` -> 0x3A110 `jmpcond 0x3A11D`；真 0x3A117 `TextPrint(8, g228)`；`ret`。",
+   "confidence": "A",
+   "next": "**`g242` 是总开关**（假则整函数不执行）；`g228`/`g229`/`g230` 是「当前文本/备用文本/已显示文本」；文本图元固定 **8**；`g1452` 是「不打印」标志"
   },
   "0x3F2FE": {
    "purpose": "12 参调用包装：arg12 先经 0x3639B（FloatToInt）换算，再连同 arg11..arg1 调 0x3EC6C，结果写 global[166]",
@@ -747,10 +747,10 @@
    "next": "8 个实参的语义未定，下一步读 0x3E0E5..0x3E180"
   },
   "0x75633": {
-   "purpose": "区域进/出标记：按 arg2 ∈ {405,406} 写 `global[287]`/`global[288]`，并按 arg1 是字符串 `In` 判方向",
-   "evidence": "0x75636 若 arg2==405 → g287=arg1；0x75648 若 arg2==406 → g288=arg1；0x75658 pushstring 'In' 比较；sig 含 MotionMove；12 调用点",
-   "confidence": "G",
-   "next": "g287/g288 的读者未定，下一步 find pushglobal 287"
+   "purpose": "**窗口滑动 + 淡变（3 参，48 条）**：`arg2 == 405` ⇒ **`g287 = arg1`**；`arg2 == 406` ⇒ **`g288 = arg1`**；然后 `arg1 == 'In'` ⇒ `MotionMove(arg2, 64966, 630, 65016, 630, arg3, 1, false)`；否则 ⇒ `MotionMove(arg2, 65016, 630, 64966+10, 630, arg3, 1, false)`；两条路都再调 **`0x756AF(arg1, arg2, arg3)`**（alpha 淡变）。",
+   "evidence": "initstack[3,0]（args 槽 252..254 = arg1..arg3）；函数体 0x75633..0x756AD（48 条）；0x75638 `arg2 == 405` -> 0x7563C `jmpcond 0x75646`；真 0x75643 `arg1` -> `popglobal 287`；0x75648 `arg2 == 406` -> 0x7564C `jmpcond 0x75656`；真 0x75653 `arg1` -> `popglobal 288`；0x75658 `arg1 == 'In'` -> 0x7565E `jmpcond 0x75689`；'In' 支：0x75663..0x75676 压 `arg2, 64966, 630, 65016, 630, arg3, 1, false` -> 0x75676 `syscall 48`（MotionMove）-> 0x7567F `call 0x756AF` -> `ret`；否则 0x75689..0x7569F 压 `arg2, 65016, 630, 64966+10, 630, arg3, 1, false` -> 0x7569F `syscall 48` -> 0x756A8 `call 0x756AF`。",
+   "confidence": "A",
+   "next": "**坐标常数对**：`64966` / `65016` / `630` 与 `64966+10` —— 64966 = 0xFDC6（有符号 −570），65016 = 0xFDF8（−520）⇒ 实际是 **−570 → −520** 的滑动（相对屏外到屏内）；`g287`/`g288` 是两窗口的当前方向状态（与 §4.96 `0x7C1B5` 的 405/406 图元对应）"
   },
   "0x76467": {
    "purpose": "转场模板 -2：先调 `0x37913`（输入+motion 推进），再 `0x42E14(600, -2, …)`",
@@ -1437,10 +1437,10 @@
    "next": null
   },
   "0x78064": {
-   "purpose": "线程入口：立绘差分附带的动画线程（49 条指令，无 syscall）",
-   "evidence": "被 `0x77B26（sd_e401 包装）` 在 0x7804A 作为线程入口压栈（initstack 入口，无任何 call 指向）；49 条指令",
-   "confidence": "G",
-   "next": null
+   "purpose": "**双图元交替闪烁循环（0 参，49 条）**：`ThreadNext()` → `0x3F389(486, F, 0, 1, F, F, true, F)`（486 淡出）→ `0x3F389(487, F, 255, 1, 1, F, true, F)`（487 淡入）→ **`0x2383C(500, false)`（等 500）** → `0x3F389(486, F, 255, 1, F, F, true, F)`（486 淡入）→ `0x3F389(487, F, 0, 1, 1, F, true, F)`（487 淡出）→ `0x2383C(500, false)` → **无条件跳回循环头**。",
+   "evidence": "initstack[0,0]；函数体 0x78064..0x780D2（49 条）；0x78067 `pushint8 0` -> 0x78069 `jmpcond 0x780D2`（int 0 永不跳）；0x7806E `call 0x23827`（ThreadNext）；0x7807F `call 0x3F389`（486, F, 0, 1, F, F, true, F）；0x78092 `call 0x3F389`（487, F, 255, 1, 1, F, true, F）；0x7809B `call 0x2383C`（500, false）；0x780AD `call 0x3F389`（486, F, 255, 1, F, F, true, F）；0x780BF `call 0x3F389`（487, F, 0, 1, 1, F, true, F）；0x780C8 `call 0x2383C`（500, false）；0x780CD `jmp 0x7806E`（回循环）。",
+   "confidence": "A",
+   "next": "**`0x2383C`（§4.85 已读）在本函数里当「等 500」用**：它的第二实参传 `false` ⇒ 归一成 0 ⇒ 走「g1566 短路 + InputGetState 检测 + ThreadWait(500)」的路径 —— 即「等 500 帧/毫秒，但按键可跳过」；486/487 是交替的一对图元"
   },
   "0x1533A": {
    "purpose": "线程入口：**纯计算空线程**（43 条指令，体内**零全局访问、零 syscall**，只有算术与一个 ret）——由 `ThreadStart(10, 入口)` 在 `PrimSetZ`/`PrimSetRS` 之后启动，跑完即退出，对游戏状态无影响（占位/死线程）",
@@ -3765,10 +3765,10 @@
    "next": "**第三套路径约定**：`'graph/'` 与 `'graph_bg/'`（前有 `'etc/'`/`'graph/'`（§4.83 `0x706CB`）与 §4.46 的无前缀）——三套并存，实现要分开；组号 12 与 §4.46 的组表未对"
   },
   "0x3E429": {
-   "purpose": "选项切分：按 arg1 ∈ {false,1,2} 选组（prim 186/187，8 或 12 项）后 `PrimGroupIn`；并处理 arg1==-1 时的线程退出 `0x47385`",
-   "evidence": "0x3E429 50 条：`s254 F eq`/`s254 1 eq` 分支 → `186 8 c0x2361E` / `186 12 c0x2361E`；`187 8` / `187 12`；`1 neg c0x47385`",
-   "confidence": "G",
-   "next": "8 与 12 的含义（选项数？）未定"
+   "purpose": "**背景组切换 A（186/187，组 8/12，1 参，50 条）**：`arg1 ∈ {false, 1} ⇒ 1`，其它 ⇒ 2；`arg1 == 1` ⇒ `g239 == true` ? `0x2361E(186, 8)` : `0x2361E(186, 12)`；`arg1 == 2` ⇒ 对 **187** 同样两支 → 最后 `0x47385(-1)`。",
+   "evidence": "initstack[1,0]（args 槽 254 = arg1）；函数体 0x3E429..0x3E4AF（50 条）；0x3E42C `arg1 == false` 或 0x3E432 `arg1 == 1` -> 0x3E435 `logor` -> 0x3E436 `jmpcond 0x3E444`；真 0x3E43B `1` -> `copystack 254`；否则 0x3E444 `2` -> `copystack 254`；0x3E448 `arg1 == 1` -> 0x3E44D `jmpcond 0x3E47A`；真：0x3E452 `g239 == true` -> 0x3E457 `jmpcond 0x3E46B`；真 0x3E461 `0x2361E(186, 8)`；假 0x3E470 `0x2361E(186, 12)`；0x3E47A `arg1 == 2` -> 0x3E47F `jmpcond 0x3E4A7`；真：0x3E488 `g239 == true` -> 0x3E489 `jmpcond 0x3E49D`；真 `0x2361E(187, 8)`；假 `0x2361E(187, 12)`；0x3E4A7 `pushint8 1` + `neg` -> 0x3E4AA `call 0x47385`。",
+   "confidence": "A",
+   "next": "`g239` 把「186/187 挂进组 8 还是组 12」二选一 —— 与 §4.92 `0x3E22D`（同样 186/187，组 12）呼应；`0x47385(-1)` 的用途未读"
   },
   "0x3EB50": {
    "purpose": "**按 arg1 选 prim 190/191 并装素材（3 参，41 条）**：`arg1 ∈ {false, 1}` ⇒ `arg1 = 1`；其它（含 2）⇒ `arg1 = 2`。然后 `arg1 == 1` ⇒ `0x234A3(190, arg2, arg3)` + `0x234E5(190, 22, false)`；`arg1 == 2` ⇒ `0x234A3(191, arg2, arg3)` + `0x234E5(191, 22, false)`。",
@@ -3777,10 +3777,10 @@
    "next": "`0x234A3`（图形装载）/`0x234E5`（组加入）已在 §4.46 抬 A，本函数是它们的一层包装；`22` 是组号（与 §4.46 的 22 组一致）；为什么 `arg1` 只有 1/2 两态未证"
   },
   "0x3EBB8": {
-   "purpose": "两组图元（190/191）分组：按 arg1 选组后 `PrimGroupIn(190/191, 8 或 22)`，arg==-1 时线程退出",
-   "evidence": "`s254 F eq`/`s254 1 eq` → 1/2；`190 8 c0x2361E` / `190 22 c0x2361E`；`191 …`；`1 neg c0x47385`",
-   "confidence": "G",
-   "next": null
+   "purpose": "**背景组切换 B（190/191，组 8/22，1 参，50 条）**：与 `0x3E429` 逐条同形，只把图元换成 **190/191**、第二组号从 12 换成 **22**：`arg1 ∈ {F,1} ⇒ 1`，否则 2；1 ⇒ `g239 == true` ? `0x2361E(190, 8)` : `0x2361E(190, 22)`；2 ⇒ 对 **191** 同样 → `0x47385(-1)`。",
+   "evidence": "initstack[1,0]；函数体 0x3EBB8..0x3EC3E（50 条）；0x3EBBB `arg1 == false` 或 0x3EBC1 `arg1 == 1` -> 0x3EBC4 `logor` -> 0x3EBC5 `jmpcond 0x3EBD3`；真 1 / 否则 2（0x3EBD3 `2`）；0x3EBD7 `arg1 == 1` -> 0x3EBDC `jmpcond 0x3EC09`；真：0x3EBE1 `g239 == true` -> 0x3EBE6 `jmpcond 0x3EBFA`；真 0x3EBF0 `0x2361E(190, 8)`；假 0x3EBFF `0x2361E(190, 22)`；0x3EC09 `arg1 == 2` -> 0x3EC0E `jmpcond 0x3EC36`；真：0x3EC16 `g239 == true` -> 0x3EC18 `jmpcond 0x3EC2C`；真 `0x2361E(191, 8)`；假 `0x2361E(191, 22)`；0x3EC36 `-1` -> 0x3EC39 `call 0x47385`。",
+   "confidence": "A",
+   "next": "与 `0x3E429` 是一对（186/187 组 8/12 与 190/191 组 8/22）——**组号 12 与 22 的差别**未证（可能是「背景层」与「立绘层」的不同组）；`0x47385` 未读"
   },
   "0x3F33C": {
    "purpose": "转发包装：0 个实参 → `0x3F25A`（位移测试（等待） + 位移 Z 测试（等待）（M…）",
