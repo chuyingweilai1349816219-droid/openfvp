@@ -4,6 +4,23 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-03（五百零一续）：`--dump-prims` 全图元落盘 + 人名板排除假设
+
+第 366 轮（实现阶段第 29 轮）：
+
+- **新诊断**：`bin/fvp-headless.exe --dump-prims FILE` —— 每个渲染帧写出**所有**图元的状态
+  （`id/type/graph/tw/parent/xy/draw/alpha/z/wh`，**只有字段、不含素材内容**）。动机：人名板问题只剩
+  "它由哪个图元显示"，而 `--dump-text-prims` 只看 type-5，看不到脚本 `GraphLoad` 的人名板/对话框图元。
+- **20M 步实测**（`--render-every 100000`）：202 帧；末帧 101 个图元、**可见 62**（type=1 组 6 + type=4 精灵 50+）；
+  type-5 仍只有 **551(tw=0)/552(tw=8)/553(tw=9)**；正文层可见 **171/201** 帧；
+  **人名层与章节层 alpha>0 帧 = 0**。
+- ⇒ **排除**"人名板是另一个 type-5 文本图元"这个假设（全场景没有第二个 tw=8 绑定）。剩两种可能：
+  ①对话段不显示独立人名板（名字只进 tw=8 缓冲供回想用）；②人名板 = type=4 图片 + 别处置位的 alpha。
+- **记录原版参考截图（不入库）**：`out/orig-ng2/ng-005.png` = 原版 **OPTION/基本設定** 整屏；
+  `out/orig-story/frame-00X.png` = 原版**退出确认框**；`out/orig/orig-iroseka-f009.png` = 原版开场天空。
+- **诚实负面**：本轮仍没解决人名板；只新增了一个能继续推进的诊断。
+- **回归**：`tests/compare.py` 仍 **PASS**；`check-docs`/`verify_no_terms` 通过。
+
 ## [未发布] — 2026-12-03（五百续）：20M 步进入真实对话 + 角色 CG 场景渲染成功
 
 第 365 轮（实现阶段第 28 轮，**里程碑**）：

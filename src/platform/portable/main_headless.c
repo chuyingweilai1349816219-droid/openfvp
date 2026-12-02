@@ -51,6 +51,8 @@ static void usage(FILE *f, const char *argv0)
     fprintf(f, "  --click N         synthetic click every N steps\n");
     fprintf(f, "  --seed-global N=V  set script global N to V before running "
                "(debug aid, repeatable)\n");
+    fprintf(f, "  --dump-prims FILE  per rendered frame, dump every prim "
+               "state (no asset content)\n");
     fprintf(f, "  --dump-text-prims FILE  per rendered frame, dump the "
                "type-5 text prim geometry (no asset content)\n");
     fprintf(f, "  --pause-every N   start a no-input window every N steps\n");
@@ -266,7 +268,9 @@ int main(int argc, char **argv)
     long pause_len = 0;         /* --pause-len N：窗口长度（步） */
     const char *shot_text_dir = NULL; /* --screenshot-text-dir DIR */
     const char *dump_text_prims = NULL; /* --dump-text-prims FILE */
+    const char *dump_prims = NULL; /* --dump-prims FILE（全图元） */
     FILE *tp_f = NULL;                  /* --dump-text-prims 打开的文件 */
+    FILE *pr_f = NULL;                  /* --dump-prims 打开的文件 */
     int shot_text_max = 12;
     int shot_text_n = 0;
     const char *font_paths[8]; /* --font FILE（可重复）：GFXF 位图字体图集 */
@@ -345,6 +349,8 @@ int main(int argc, char **argv)
                 fprintf(stderr, "fvp-headless: bad --seed-global %s\n",
                         argv[i]);
             }
+        } else if (strcmp(a, "--dump-prims") == 0 && i + 1 < argc) {
+            dump_prims = argv[++i];
         } else if (strcmp(a, "--dump-text-prims") == 0 && i + 1 < argc) {
             dump_text_prims = argv[++i];
         } else if (strcmp(a, "--pause-every") == 0 && i + 1 < argc) {
@@ -666,6 +672,9 @@ int main(int argc, char **argv)
         if (dump_text_prims != NULL) {
             tp_f = fopen(dump_text_prims, "wb");
         }
+        if (dump_prims != NULL) {
+            pr_f = fopen(dump_prims, "wb");
+        }
 
         while (vm.steps < steps) {
             target += 2000u;
@@ -701,6 +710,11 @@ int main(int argc, char **argv)
                         fprintf(tp_f, "step=%llu\n",
                                 (unsigned long long)vm.steps);
                         (void)gfx_dump_text_prims(gfx, tp_f);
+                    }
+                    if (pr_f != NULL) {
+                        fprintf(pr_f, "step=%llu\n",
+                                (unsigned long long)vm.steps);
+                        (void)gfx_dump_prims(gfx, pr_f);
                     }
                     if (shot_text_dir != NULL && shot_text_n < shot_text_max) {
                         unsigned long long fr2 = 0, tx2 = 0, tp2 = 0;
@@ -755,6 +769,10 @@ int main(int argc, char **argv)
     if (tp_f != NULL) {
         fclose(tp_f);
         tp_f = NULL;
+    }
+    if (pr_f != NULL) {
+        fclose(pr_f);
+        pr_f = NULL;
     }
     gfx_render(gfx);
     if (dump_scene != NULL) {

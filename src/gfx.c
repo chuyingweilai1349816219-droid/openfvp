@@ -3404,6 +3404,36 @@ int gfx_stats_snapshot(unsigned long long *frames, unsigned long long *texts,
  * 输出格式（稳定、可 diff，不含任何游戏素材内容，只有几何与计数）：
  *   prim=<id> tw=<tw> abs=<x>,<y> draw=<d> alpha=<a> lines=<n> size=<w>x<h>
  * 返回写入的行数。 */
+/* 把**所有**图元写成一行一行（供 headless --dump-prims 落盘）。
+ * 格式：id=<id> type=<t> graph=<slot> tw=<tw> parent=<p> xy=<x>,<y> draw=<d>
+ *       alpha=<a> z=<z> wh=<w>x<h>
+ * 只有状态，不含素材内容。用途：回答"某个界面到底由哪些图元组成"
+ * （例如人名板是不是 tw=8 之外的某个图元）。 */
+int gfx_dump_prims(const Gfx *g, FILE *f)
+{
+    int i;
+    int n = 0;
+
+    if (g == NULL || f == NULL) {
+        return 0;
+    }
+    for (i = 0; i < GFX_PRIM_MAX; i++) {
+        const GfxPrim *p = &g->prim[i];
+
+        if (p->type == 0 && p->graph < 0 && p->tw < 0) {
+            continue; /* 从未用过的图元 */
+        }
+        fprintf(f,
+                "id=%d type=%u graph=%d tw=%d parent=%d xy=%d,%d draw=%d "
+                "alpha=%d z=%u wh=%ux%u\n",
+                i, (unsigned)p->type, p->graph, p->tw, p->parent, p->x, p->y,
+                p->draw, p->alpha, (unsigned)p->z, (unsigned)p->w,
+                (unsigned)p->h);
+        n += 1;
+    }
+    return n;
+}
+
 int gfx_dump_text_prims(const Gfx *g, FILE *f)
 {
     int i;

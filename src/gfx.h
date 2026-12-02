@@ -571,6 +571,8 @@ int gfx_draw_count(const Gfx *g);
  * 单帧 stats 在末尾帧常是 0，不能用来判断"文本画过没有"。 */
 /* 当前帧所有 type-5 文本图元的几何/计数（不含素材内容），返回行数。 */
 int gfx_dump_text_prims(const Gfx *g, FILE *f);
+/* 所有图元的状态（id/type/graph/tw/parent/xy/draw/alpha/z/wh），不含素材内容。 */
+int gfx_dump_prims(const Gfx *g, FILE *f);
 int gfx_stats_snapshot(unsigned long long *frames,
                        unsigned long long *texts,
                        unsigned long long *text_prims);
