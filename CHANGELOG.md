@@ -4,6 +4,24 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-02（四百一十四续）：7 条短函数一次抬 A（全局 A 87.9%）
+
+第 275 轮。
+
+- 剩余 G 里最细的 **7 条（12~14 条指令）一次抬 A**：
+  - 存档相关 4 条：`0x23977`（`SaveData(1,902,false)` → `Load(902)`）、`0x23BCE`（`g1580 == true` →
+    `SaveData(2,903,false)` + `g1580 = false`）、`0x23C56`（`SaveWrite(905)` → `ThreadNext` →
+    返回 true 才 `call 0x23CB6`）、`0x23A4C`（`SaveData(1,906,false)` → `Load(906)` → ThreadNext）；
+  - `0x4263B`（`g280 == false` → `AudioLoad(g212/g213, false)`）；
+  - `0x7303E`（`arg1 != false` → prim 2506：`PrimGroupOut` → `PrimSetNull` → `PrimSetDraw(…,0)`）；
+  - `0x72FD7`（旁白线程：`TextPrint(g1429, 'それは例えば…')` → `ThreadNext` → `TextClear(g1429)`）。
+- 观察：存档子系统在脚本里是「**按槽写一小段**」的形态（902/903/905/906 各一条）。
+- 门禁抓到 3 处「**地址区间 + 助记符列表**」的写法错误（机器把它当成单条断言）—— 已改成逐条地址列表。
+  教训：证据里不要用「区间 + 助记符」简写。
+- 主索引 **A 1,825 → 1,832 / G 424 → 417**；零调用桶 A 1,189 / G 0；
+  合计 **A 3,021 / G 417 = 87.9%**。
+- 过程台账：`work/REVERSE-NOTES.md` **§142**。
+
 ## [未发布] — 2026-12-02（四百一十三续）：背景族 2 条抬 A（全局 A 87.7%）
 
 第 274 轮。

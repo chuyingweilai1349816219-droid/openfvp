@@ -1515,10 +1515,10 @@
    "next": null
   },
   "0x72FD7": {
-   "purpose": "线程入口：旁白文本线程：TextClear/TextPrint 打印一句长旁白（『それは例えば…』），ThreadNext 让出",
-   "evidence": "被 `0x70F4A` 在 0x71035 作为线程入口压栈（initstack 入口，无任何 call 指向）；12 条指令",
-   "confidence": "G",
-   "next": "线程体内部逻辑未逐条读"
+   "purpose": "**旁白文本线程（0 参，12 条）**：`pushint8 1 + jmpcond`（**永不跳**，同 §4.53 的编译产物）→ `TextPrint(g1429, それは例えば、今にも真冬の雪のように真っ白な羽根が、降ってきそうな―)`（syscall 123）→ `ThreadNext()`（syscall 133）→ `TextClear(g1429)`（syscall 111）；`ret`。⇒ 一句长旁白：打印 → 让出 → 清空。",
+   "evidence": "initstack[0,0]；函数体 0x72FD7..0x7303C（12 条）；0x72FDA `pushint8 1` → 0x72FDC `jmpcond`（int 1 不是 false ⇒ 永不跳）；0x72FE4 `g1429` + 长字符串 → 0x7302B `syscall 123`（TextPrint）；0x7302E `syscall 133`（ThreadNext）；0x73031 `g1429` → 0x73034 `syscall 111`（TextClear）；`ret`。",
+   "confidence": "A",
+   "next": "`g1429` 是文本窗口/图元号，未与文本窗口族对上；该线程由谁启动（哪个 ThreadStart 压了它的地址）未查"
   },
   "0x00308": {
    "purpose": "**3 参转发 thunk → `0x117`**（`initstack[3,0]`；不是线程入口，见第 183 轮订正）：`pushstack 252/253/254`（arg3/arg2/arg1 逆序压入）→ `0x00311 call 0x117` → `ret`，即实参原样转发。目标 `0x117` 目前**无用途落点**（属零调用集，收尾阶段处理）。",
@@ -1917,10 +1917,10 @@
    "next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体"
   },
   "0x23977": {
-   "purpose": "存档写入 + 读档（SaveData×1、Load×1；13 条指令）",
-   "evidence": "syscall 统计：SaveData×1、Load×1；1 个调用点；写全局 （无）",
-   "confidence": "G",
-   "next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体"
+   "purpose": "**存档写入 → 回读（槽 902，0 参，13 条）**：`SaveData(1, 902, false)`（syscall 95）→ 结果为 `true` 时 `Load(902)`（syscall 40）；否则直接 `ret`。",
+   "evidence": "initstack[0,1]；函数体 0x23977..0x23991（13 条）；0x2397A `pushint8 1` + 0x2397C `pushint16 902` + 0x2397F `pushfalse` → 0x23980 `syscall 95`（SaveData）；0x23983 `pushtemp` + 0x23984 `pushtrue` + 0x23985 `eq` -> 0x23986 `jmpcond`（成功才继续）；0x2398B `pushint16 902` → 0x2398E `syscall 40`（Load）；`ret`。",
+   "confidence": "A",
+   "next": "存档槽 902 的用途（哪个存档位/哪个数据段）未与存档结构表对上"
   },
   "0x23993": {
    "purpose": "存档创建 + 线程让出（SaveCreate×1、ThreadNext×1；19 条指令）",
@@ -1941,10 +1941,10 @@
    "next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体"
   },
   "0x23A4C": {
-   "purpose": "存档写入 + 读档（SaveData×1、Load×1；14 条指令）",
-   "evidence": "syscall 统计：SaveData×1、Load×1；1 个调用点；写全局 （无）",
-   "confidence": "G",
-   "next": "具体作用的图元/界面未定：下一步读调用者 0x23827 与函数体"
+   "purpose": "**存档写入 → 回读 + 让出（槽 906，0 参，14 条）**：`SaveData(1, 906, false)`（syscall 95）→ 成功时 `Load(906)`（syscall 40）→ `0x23827()`（ThreadNext）；否则 `ret`。",
+   "evidence": "initstack[0,0]；函数体 0x23A4C..0x23A6B（14 条）；0x23A4F `pushint8 1` + 0x23A51 `pushint16 906` + 0x23A54 `pushfalse` → 0x23A55 `syscall 95`；0x23A5B `jmpcond`（成功才继续）→ 0x23A60 `pushint16 906` → 0x23A63 `syscall 40`（Load）；0x23A66 `call 0x23827`（ThreadNext）；`ret`。",
+   "confidence": "A",
+   "next": "与 0x23977（槽 902）成对：906 与 902 的存档位关系未对上"
   },
   "0x23A6D": {
    "purpose": "存档创建 + 线程让出（SaveCreate×1、ThreadNext×1；24 条指令）",
@@ -1965,10 +1965,10 @@
    "next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体"
   },
   "0x23BCE": {
-   "purpose": "存档写入（SaveData×1；13 条指令）",
-   "evidence": "syscall 统计：SaveData×1；1 个调用点；写全局 g1580",
-   "confidence": "G",
-   "next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体"
+   "purpose": "**条件存档写入（槽 903，0 参，13 条）**：`g1580 == true` 时 `SaveData(2, 903, false)`（syscall 95）并把 **`g1580 = false`**；否则什么都不做。",
+   "evidence": "initstack[0,0]；函数体 0x23BCE..0x23BE8（13 条）；0x23BD1 `pushglobal 1580` + 0x23BD4 `pushtrue` + 0x23BD5 `eq` -> 0x23BD6 `jmpcond`；0x23BDB `pushint8 2` + 0x23BDD `pushint16 903` + 0x23BE0 `pushfalse` → 0x23BE1 `syscall 95`（SaveData）；0x23BE4 `pushfalse` → 0x23BE5 `popglobal 1580`；`ret`。",
+   "confidence": "A",
+   "next": "`g1580` 的语义未定（本函数只证它是\"是否要写 903 槽\"的门）；`SaveData` 首参 2 与 0x23977 的 1 有何区别未读"
   },
   "0x23BEA": {
    "purpose": "存档创建（SaveCreate×2；13 条指令）",
@@ -1983,10 +1983,10 @@
    "next": "具体作用的图元/界面未定：下一步读调用者 0x23804, 0x23BEA 与函数体"
   },
   "0x23C56": {
-   "purpose": "线程让出（SaveWrite×1、ThreadNext×1；13 条指令）",
-   "evidence": "syscall 统计：SaveWrite×1、ThreadNext×1；3 个调用点；写全局 （无）",
-   "confidence": "G",
-   "next": "具体作用的图元/界面未定：下一步读调用者 0x23CB6 与函数体"
+   "purpose": "**存档写入 + 让出（槽 905，0 参，13 条）**：`SaveWrite(905)`（syscall 96）→ `ThreadNext()`（syscall 133）→ 返回值存 `local0`；`local0 == true` 时 `call 0x23CB6`；否则 `ret`。",
+   "evidence": "initstack[0,1]；函数体 0x23C56..0x23C73（13 条）；0x23C59 `pushint16 905` → 0x23C5C `syscall 96`（SaveWrite）；0x23C5F `syscall 133`（ThreadNext）→ 0x23C62 `pushtemp` + 0x23C63 `copystack 0`；0x23C68 `local0 == true` → 0x23C6E `call 0x23CB6`；`ret`。",
+   "confidence": "A",
+   "next": "`0x23CB6` 的用途未读（只在 ThreadNext 返回 true 时调）；存档槽 905 的用途未对上"
   },
   "0x23C91": {
    "purpose": "存档写入（SaveData×1；7 条指令）",
@@ -2391,10 +2391,10 @@
    "next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体"
   },
   "0x4263B": {
-   "purpose": "音频装载（AudioLoad×2；13 条指令）",
-   "evidence": "syscall 统计：AudioLoad×2；1 个调用点；写全局 （无）",
-   "confidence": "G",
-   "next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体"
+   "purpose": "**条件音频装载（0 参，13 条）**：`g280 == false` 时 `AudioLoad(g212, false)` 与 `AudioLoad(g213, false)`（syscall 0）；否则什么都不做。",
+   "evidence": "initstack[0,0]；函数体 0x4263B..0x42656（13 条）；0x4263E `pushglobal 280` + 0x42641 `pushfalse` + 0x42642 `eq` -> 0x42643 `jmpcond`；0x42648 `g212` → 0x4264C `syscall 0`（AudioLoad）；0x4264F `g213` → 0x42653 `syscall 0`（AudioLoad）。",
+   "confidence": "A",
+   "next": "`g280` 门控语义未定；`g212`/`g213` 是音频资源名还是编号未与 BGM 表对上"
   },
   "0x4267D": {
    "purpose": "音频停止（AudioStop×2；9 条指令）",
@@ -3243,10 +3243,10 @@
    "next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体"
   },
   "0x7303E": {
-   "purpose": "图元移出父组 + 图元清空（PrimGroupOut×1、PrimSetNull×1、PrimSetDraw×1；14 条指令）",
-   "evidence": "syscall 统计：PrimGroupOut×1、PrimSetNull×1、PrimSetDraw×1；3 个调用点；写全局 （无）",
-   "confidence": "G",
-   "next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体"
+   "purpose": "**图元脱离父组 + 清空 + 隐藏（1 参，14 条）**：`arg1 != false` 时对 **prim 2506** 依次 `PrimGroupOut(2506)`（syscall 75）→ `PrimSetNull(2506)`（syscall 80）→ `PrimSetDraw(2506, 0)`（syscall 79）；否则 `ret`。",
+   "evidence": "initstack[1,0]；函数体 0x7303E..0x7305E（14 条）；0x73041 `arg1 == false` → 0x73045 `jmpcond`（跳过）；0x7304D `PrimGroupOut(2506)`；0x73053 `PrimSetNull(2506)`；0x7305B `PrimSetDraw(2506, 0)`；`ret`。",
+   "confidence": "A",
+   "next": "`arg1` 只是开关（非 false 才执行），语义未定；prim 2506 属于哪层未查"
   },
   "0x73060": {
    "purpose": "图元 sprite 配置 + 图元加入父组（PrimSetSprt×1、PrimGroupIn×1、PrimSetDraw×1、PrimSetXY×1；64 条指令）",
