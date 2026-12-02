@@ -34,7 +34,7 @@ EXTRACT = os.path.join(ROOT, 'scripts', 'extract-asset-dispatch-family.py')
 HCB = os.path.join(r'C:\Users\Mechrevo\Downloads', '五彩斑斓的世界HD',
                    'iroseka.hcb')
 
-WANT = 28
+WANT = 31
 WANT_PRIM = 480
 
 fails = []
@@ -56,7 +56,7 @@ def main():
     check(T.get('count') == WANT, '族条目数 %r == %d' % (T.get('count'), WANT))
     P = T['purposes']
     check(len({v['asset'] for v in P.values()}) == WANT,
-          '28 个互不相同的素材名')
+          '31 个互不相同的素材名')
     check(all(v['prim'] == WANT_PRIM for v in P.values()),
           'prim 全是 %d' % WANT_PRIM)
     bad = []
@@ -68,23 +68,29 @@ def main():
         miss = [n for n in need if (n not in txt and n not in ev)]
         if miss:
             bad.append((k, miss))
-    check(not bad, '28 条都写出双分支 + 装载调用 + 收块（异常 %r）' % (bad[:3],))
+    check(not bad, '31 条都写出双分支 + 装载调用 + 收块（异常 %r）' % (bad[:3],))
     # 收块有两种：27 条以 `0x37913(false×4)`（输入/motion 推进）开头，
     # `0x79A48` 例外（没有 0x37913，直接 0x3F389 把 alpha 归 255）
     with_reset = [k for k, v in P.items()
                   if '`arg1 == 0` → `0x37913(' in v['purpose']]
-    check(len(with_reset) == 27,
-          '收块以 0x37913 开头的 27 条（例外 %r）'
+    check(len(with_reset) == 29,
+          '收块以 0x37913 开头的 29 条（例外 %r）'
           % (sorted(set(P) - set(with_reset)),))
-    check(set(P) - set(with_reset) == {'0x79A48'},
-          '唯一例外是 0x79A48（收块只调 0x3F389）')
+    check(set(P) - set(with_reset) == {'0x79A48', '0x7986E'},
+          '例外就这 2 条：0x79A48 / 0x7986E（收块不调 0x37913）')
     check(T.get('assets') == sorted({v['asset'] for v in P.values()}),
           'assets 清单与条目一致')
 
     F = {r['fn']: r for r in
          json.load(io.open(FUNCS, encoding='utf-8'))['functions']}
-    bad2 = [k for k in P if (F.get(k) or {}).get('purpose_confidence') != 'A']
-    check(not bad2, '28 条在索引里都是 A（异常 %r）' % (bad2[:5],))
+    ZERO = os.path.join(ROOT, 'ref', 'script-zero-calls.json')
+    Z = {r['fn']: r for r in
+         json.load(io.open(ZERO, encoding='utf-8'))['functions']}
+    bad2 = [k for k in P
+            if (F.get(k) or Z.get(k) or {}).get('purpose_confidence') != 'A']
+    check(not bad2, '31 条（主索引 + 零调用桶）都是 A（异常 %r）' % (bad2[:5],))
+    check(sum(1 for k in P if k in F) == 28,
+          '其中 28 条属主索引、3 条属零调用桶')
 
     if os.path.isfile(HCB) and os.path.isfile(EXTRACT):
         r = subprocess.run([sys.executable, EXTRACT, '--check'],
@@ -100,7 +106,7 @@ def main():
         for f in fails:
             print('  -', f)
         return 1
-    print('OK: 素材显示/隐藏 28 条（prim 480，28 个 cut_* 资产）按双分支模板解出；全部 A 级')
+    print('OK: 素材显示/隐藏 31 条（28 主索引 + 3 零调用桶）（prim 480，28 个 cut_* 资产）按双分支模板解出；全部 A 级')
     return 0
 
 

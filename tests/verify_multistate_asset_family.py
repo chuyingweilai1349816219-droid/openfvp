@@ -38,8 +38,8 @@ EXTRACT = os.path.join(ROOT, 'scripts', 'extract-asset-multistate-family.py')
 HCB = os.path.join(r'C:\Users\Mechrevo\Downloads', '五彩斑斓的世界HD',
                    'iroseka.hcb')
 
-WANT = 49
-WANT_ASSETS = 67
+WANT = 56
+WANT_ASSETS = 79
 CASES = {
     '0x7852A': ([1, 2, 3, -1], ['cut_e01_10', 'cut_e01_20', 'cut_e01_30']),
     '0x78675': ([1, 2, 3, 4, -1],
@@ -90,19 +90,23 @@ def main():
 
     F = {r['fn']: r for r in
          json.load(io.open(FUNCS, encoding='utf-8'))['functions']}
-    bad3 = [k for k in P if (F.get(k) or {}).get('purpose_confidence') != 'A']
-    check(not bad3, '49 条在索引里都是 A（异常 %r）' % (bad3[:5],))
+    ZERO = os.path.join(ROOT, 'ref', 'script-zero-calls.json')
+    Z = {r['fn']: r for r in
+         json.load(io.open(ZERO, encoding='utf-8'))['functions']}
+    bad3 = [k for k in P
+            if (F.get(k) or Z.get(k) or {}).get('purpose_confidence') != 'A']
+    check(not bad3, '56 条（主索引 + 零调用桶）都是 A（异常 %r）' % (bad3[:5],))
     if os.path.isfile(AD):
         ad = json.load(io.open(AD, encoding='utf-8'))
         check(all(k in P for k in ad['purposes']),
-              '第 239 轮的 28 条都在多态族里（%d 条）' % len(ad['purposes']))
+              '第 239 轮的 31 条都在多态族里（%d 条）' % len(ad['purposes']))
 
     if os.path.isfile(HCB) and os.path.isfile(EXTRACT):
         r = subprocess.run([sys.executable, EXTRACT, '--check'],
                            capture_output=True, text=True)
         print('   extract-asset-multistate-family --check rc=%d %s'
               % (r.returncode, (r.stdout or '').strip()[:90]))
-        check(r.returncode == 0, '49 条与 HCB 重算一致')
+        check(r.returncode == 0, '56 条与 HCB 重算一致')
     else:
         print('SKIP: 缺 HCB 或 extract 脚本 -> 重算跳过')
 
@@ -111,7 +115,7 @@ def main():
         for f in fails:
             print('  -', f)
         return 1
-    print('OK: 素材切换包装 49 条 / 67 个 cut_* 素材按 N 路分派模板解出；全部 A 级')
+    print('OK: 素材切换包装 56 条 / 79 个 cut_* 素材按 N 路分派模板解出；全部 A 级')
     return 0
 
 

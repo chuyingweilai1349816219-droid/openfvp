@@ -2,7 +2,7 @@
  "schema": "fvp-script-purposes-multistate/1",
  "source": "iroseka.hcb（0x7852A.. 一带的「素材 N 态切换」包装）",
  "rule": "initstack[1,0] + >=2 dispatch guards (pushstack 254/pushint8 k[/neg]/eq/jmpcond) with distinct keys in {-1..5}; each block ends with jmp END and is a pure literal call/syscall sequence; last block = default; <=400 instrs; <=1 string per block",
- "count": 49,
+ "count": 56,
  "assets": [
   "cut_e01_10",
   "cut_e01_20",
@@ -34,12 +34,20 @@
   "cut_e16_10",
   "cut_e17_10",
   "cut_e17_20",
+  "cut_e18_10",
+  "cut_e18_20",
   "cut_e19_10",
   "cut_e19_20",
   "cut_e201_10",
+  "cut_e202_10",
   "cut_e203_10",
   "cut_e204_10",
   "cut_e205_10",
+  "cut_e206_10",
+  "cut_e206_20",
+  "cut_e206_30",
+  "cut_e207_10",
+  "cut_e207_20",
   "cut_e209_10",
   "cut_e20_10",
   "cut_e210_10",
@@ -47,6 +55,7 @@
   "cut_e212_10",
   "cut_e213_10",
   "cut_e213_20",
+  "cut_e214_10",
   "cut_e215_10",
   "cut_e22_10",
   "cut_e22_20",
@@ -54,8 +63,11 @@
   "cut_e250_10",
   "cut_e250_20",
   "cut_e251_10",
+  "cut_e25_10",
   "cut_e26_10",
   "cut_e26_20",
+  "cut_e301_10",
+  "cut_e301_20",
   "cut_e302_10",
   "cut_e303_10",
   "cut_e304_10",
@@ -765,6 +777,107 @@
    "assets": [
     "cut_e505_10",
     "cut_e505_10"
+   ]
+  },
+  "0x7A141": {
+   "purpose": "**素材 `cut_e206_10` 的切换包装**（`arg1` = 状态码，5 个分支）：`arg1 == 1` → `0x2354B(480, 'cut_e206_10', 5, false)`、`PrimSetAlpha(480, 0)`、`0x35AB7(480, 512, 300, false)`、`0x3F389(480, 0, 255, 900, false, false, false, false)`、`0x3F436(480, false, 50, false, 0, 900, 3, false, 1, false)`；`arg1 == 2` → `0x2354B(481, 'cut_e206_20', 5, false)`、`PrimSetAlpha(481, 0)`、`0x35AB7(481, 512, 300, false)`、`0x3F389(481, 0, 255, 700, 1, false, false, false)`、`0x23804(480, 0)`；`arg1 == 3` → `0x2354B(481, 'cut_e206_30', 5, false)`、`PrimSetAlpha(481, 0)`、`0x35AB7(481, 512, 300, false)`、`0x3F389(481, 0, 255, 700, 1, false, false, false)`、`0x23804(480, 0)`；`arg1 == 0` → `0x37913(false, false, false, false)`、`0x3F389(481, 255, 0, 900, 1, false, false, false)`；`arg1 == -1` → `0x37913(false, false, false, false)`、`0x3F389(481, 255, 0, 700, 1, false, false, false)`。",
+   "evidence": "0x7A141 `initstack[1,0]`；分支 `arg1 == 1`：0x7A162 `0x2354B(480, 'cut_e206_10', 5, false)`；0x7A16C `PrimSetAlpha(480, 0)`；0x7A17C `0x35AB7(480, 512, 300, false)`；0x7A190 `0x3F389(480, 0, 255, 900, false, false, false, false)`；0x7A1A7 `0x3F436(480, false, 50, false, 0, 900, 3, false, 1, false)`；分支 `arg1 == 2`：0x7A1CF `0x2354B(481, 'cut_e206_20', 5, false)`；0x7A1D9 `PrimSetAlpha(481, 0)`；0x7A1E9 `0x35AB7(481, 512, 300, false)`；0x7A1FE `0x3F389(481, 0, 255, 700, 1, false, false, false)`；0x7A208 `0x23804(480, 0)`；分支 `arg1 == 3`：0x7A230 `0x2354B(481, 'cut_e206_30', 5, false)`；0x7A23A `PrimSetAlpha(481, 0)`；0x7A24A `0x35AB7(481, 512, 300, false)`；0x7A25F `0x3F389(481, 0, 255, 700, 1, false, false, false)`；0x7A269 `0x23804(480, 0)`；分支 `arg1 == 0`：0x7A281 `0x37913(false, false, false, false)`；0x7A296 `0x3F389(481, 255, 0, 900, 1, false, false, false)`；分支 `arg1 == -1`：0x7A2AF `0x37913(false, false, false, false)`；0x7A2C4 `0x3F389(481, 255, 0, 700, 1, false, false, false)`；END 0x7A2C9 `ret`。",
+   "confidence": "A",
+   "next": null,
+   "keys": [
+    1,
+    2,
+    3,
+    0,
+    -1
+   ],
+   "assets": [
+    "cut_e206_10",
+    "cut_e206_20",
+    "cut_e206_30"
+   ]
+  },
+  "0x7AC24": {
+   "purpose": "**素材 `cut_e301_10` 的切换包装**（`arg1` = 状态码，4 个分支）：`arg1 == 1` → `0x2354B(480, 'cut_e301_10', 5, false)`、`PrimSetAlpha(480, 0)`、`0x35AB7(480, 512, 300, false)`、`0x3F389(480, 0, 255, 1100, false, false, false, false)`、`0x3F436(480, false, 50, false, 0, 1100, 3, false, 1, false)`；`arg1 == 2` → `0x2354B(481, 'cut_e301_20', 5, false)`、`PrimSetAlpha(481, 0)`、`0x35AB7(481, 512, 300, false)`、`0x3F389(481, 0, 255, 700, 1, false, false, false)`、`0x23804(480, 0)`；`arg1 == 0` → `0x37913(false, false, false, false)`、`0x3F389(480, 255, 0, 800, 1, false, false, false)`；`arg1 == -1` → `0x37913(false, false, false, false)`、`0x3F389(481, 255, 0, 700, 1, false, false, false)`。",
+   "evidence": "0x7AC24 `initstack[1,0]`；分支 `arg1 == 1`：0x7AC45 `0x2354B(480, 'cut_e301_10', 5, false)`；0x7AC4F `PrimSetAlpha(480, 0)`；0x7AC5F `0x35AB7(480, 512, 300, false)`；0x7AC73 `0x3F389(480, 0, 255, 1100, false, false, false, false)`；0x7AC8A `0x3F436(480, false, 50, false, 0, 1100, 3, false, 1, false)`；分支 `arg1 == 2`：0x7ACB2 `0x2354B(481, 'cut_e301_20', 5, false)`；0x7ACBC `PrimSetAlpha(481, 0)`；0x7ACCC `0x35AB7(481, 512, 300, false)`；0x7ACE1 `0x3F389(481, 0, 255, 700, 1, false, false, false)`；0x7ACEB `0x23804(480, 0)`；分支 `arg1 == 0`：0x7AD03 `0x37913(false, false, false, false)`；0x7AD18 `0x3F389(480, 255, 0, 800, 1, false, false, false)`；分支 `arg1 == -1`：0x7AD31 `0x37913(false, false, false, false)`；0x7AD46 `0x3F389(481, 255, 0, 700, 1, false, false, false)`；END 0x7AD4B `ret`。",
+   "confidence": "A",
+   "next": null,
+   "keys": [
+    1,
+    2,
+    0,
+    -1
+   ],
+   "assets": [
+    "cut_e301_10",
+    "cut_e301_20"
+   ]
+  },
+  "0x79374": {
+   "purpose": "**素材 `cut_e18_10` 的切换包装**（`arg1` = 状态码，2 个分支）：`arg1 == 1` → `0x2354B(480, 'cut_e18_10', 5, false)`、`PrimSetAlpha(480, 0)`、`0x35AB7(480, 512, 300, false)`、`0x3F389(480, 0, 255, 700, false, false, false, false)`、`0x3F436(480, false, 50, false, 0, 700, 3, false, 1, false)`；`arg1 == 2` → `0x2354B(481, 'cut_e18_20', 5, false)`、`PrimSetAlpha(481, 0)`、`0x35AB7(481, 512, 300, false)`、`0x3F389(481, 0, 255, 700, 1, false, false, false)`、`0x23804(480, 0)`；其它 → `0x3F389(481, 255, 0, 700, 1, false, false, false)`。",
+   "evidence": "0x79374 `initstack[1,0]`；分支 `arg1 == 1`：0x79394 `0x2354B(480, 'cut_e18_10', 5, false)`；0x7939E `PrimSetAlpha(480, 0)`；0x793AE `0x35AB7(480, 512, 300, false)`；0x793C2 `0x3F389(480, 0, 255, 700, false, false, false, false)`；0x793D9 `0x3F436(480, false, 50, false, 0, 700, 3, false, 1, false)`；分支 `arg1 == 2`：0x79400 `0x2354B(481, 'cut_e18_20', 5, false)`；0x7940A `PrimSetAlpha(481, 0)`；0x7941A `0x35AB7(481, 512, 300, false)`；0x7942F `0x3F389(481, 0, 255, 700, 1, false, false, false)`；0x79439 `0x23804(480, 0)`；默认块（其余 arg1）：0x79453 `0x3F389(481, 255, 0, 700, 1, false, false, false)`；END 0x79458 `ret`。",
+   "confidence": "A",
+   "next": null,
+   "keys": [
+    1,
+    2
+   ],
+   "assets": [
+    "cut_e18_10",
+    "cut_e18_20"
+   ]
+  },
+  "0x7A2CB": {
+   "purpose": "**素材 `cut_e207_10` 的切换包装**（`arg1` = 状态码，2 个分支）：`arg1 == 1` → `0x2354B(480, 'cut_e207_10', 5, false)`、`PrimSetAlpha(480, 0)`、`0x35AB7(480, 512, 300, false)`、`0x3F389(480, 0, 255, 1000, false, false, false, false)`、`0x3F436(480, false, 50, false, 0, 1000, 3, false, 1, false)`；`arg1 == 2` → `0x2354B(481, 'cut_e207_20', 5, false)`、`PrimSetAlpha(481, 0)`、`0x35AB7(481, 512, 300, false)`、`0x3F389(481, 0, 255, 700, 1, false, false, false)`、`0x23804(480, 0)`；其它 → `0x37913(false, false, false, false)`、`0x4F710(false)`。",
+   "evidence": "0x7A2CB `initstack[1,0]`；分支 `arg1 == 1`：0x7A2EC `0x2354B(480, 'cut_e207_10', 5, false)`；0x7A2F6 `PrimSetAlpha(480, 0)`；0x7A306 `0x35AB7(480, 512, 300, false)`；0x7A31A `0x3F389(480, 0, 255, 1000, false, false, false, false)`；0x7A331 `0x3F436(480, false, 50, false, 0, 1000, 3, false, 1, false)`；分支 `arg1 == 2`：0x7A359 `0x2354B(481, 'cut_e207_20', 5, false)`；0x7A363 `PrimSetAlpha(481, 0)`；0x7A373 `0x35AB7(481, 512, 300, false)`；0x7A388 `0x3F389(481, 0, 255, 700, 1, false, false, false)`；0x7A392 `0x23804(480, 0)`；默认块（其余 arg1）：0x7A3A0 `0x37913(false, false, false, false)`；0x7A3A6 `0x4F710(false)`；END 0x7A3AB `ret`。",
+   "confidence": "A",
+   "next": null,
+   "keys": [
+    1,
+    2
+   ],
+   "assets": [
+    "cut_e207_10",
+    "cut_e207_20"
+   ]
+  },
+  "0x79EC6": {
+   "purpose": "**素材 `cut_e202_10` 的切换包装**（`arg1` = 状态码，2 个分支）：`arg1 == 1` → `0x2354B(480, 'cut_e202_10', 5, false)`、`PrimSetAlpha(480, 0)`、`0x35AB7(480, 512, 300, false)`、`0x3F389(480, 0, 255, 700, false, false, false, false)`、`0x3F436(480, false, 50, false, 0, 700, 3, false, 1, false)`；`arg1 == 0` → `0x37913(false, false, false, false)`、`0x3F389(480, 255, 0, 400, false, false, false, false)`。",
+   "evidence": "0x79EC6 `initstack[1,0]`；分支 `arg1 == 1`：0x79EE7 `0x2354B(480, 'cut_e202_10', 5, false)`；0x79EF1 `PrimSetAlpha(480, 0)`；0x79F01 `0x35AB7(480, 512, 300, false)`；0x79F15 `0x3F389(480, 0, 255, 700, false, false, false, false)`；0x79F2C `0x3F436(480, false, 50, false, 0, 700, 3, false, 1, false)`；分支 `arg1 == 0`：0x79F44 `0x37913(false, false, false, false)`；0x79F58 `0x3F389(480, 255, 0, 400, false, false, false, false)`；END 0x79F5D `ret`。",
+   "confidence": "A",
+   "next": null,
+   "keys": [
+    1,
+    0
+   ],
+   "assets": [
+    "cut_e202_10"
+   ]
+  },
+  "0x7A920": {
+   "purpose": "**素材 `cut_e214_10` 的切换包装**（`arg1` = 状态码，2 个分支）：`arg1 == 1` → `0x2354B(480, 'cut_e214_10', 5, false)`、`PrimSetAlpha(480, 0)`、`0x35AB7(480, 512, 300, false)`、`0x3F389(480, 0, 255, 1000, false, false, false, false)`、`0x3F436(480, false, 50, false, 0, 1000, 3, false, 1, false)`；`arg1 == 0` → `0x37913(false, false, false, false)`、`0x3F389(480, 255, 0, 900, 1, false, false, false)`。",
+   "evidence": "0x7A920 `initstack[1,0]`；分支 `arg1 == 1`：0x7A941 `0x2354B(480, 'cut_e214_10', 5, false)`；0x7A94B `PrimSetAlpha(480, 0)`；0x7A95B `0x35AB7(480, 512, 300, false)`；0x7A96F `0x3F389(480, 0, 255, 1000, false, false, false, false)`；0x7A986 `0x3F436(480, false, 50, false, 0, 1000, 3, false, 1, false)`；分支 `arg1 == 0`：0x7A99E `0x37913(false, false, false, false)`；0x7A9B3 `0x3F389(480, 255, 0, 900, 1, false, false, false)`；END 0x7A9B8 `ret`。",
+   "confidence": "A",
+   "next": null,
+   "keys": [
+    1,
+    0
+   ],
+   "assets": [
+    "cut_e214_10"
+   ]
+  },
+  "0x7986E": {
+   "purpose": "**素材 `cut_e25_10` 的切换包装**（`arg1` = 状态码，2 个分支）：`arg1 == 1` → `0x2354B(480, 'cut_e25_10', 5, false)`、`PrimSetAlpha(480, 0)`、`0x35AB7(480, 512, 300, false)`、`0x3F389(480, 0, 255, 1000, false, false, false, false)`、`0x3F436(480, false, 50, false, 0, 1000, 3, false, 1, false)`；`arg1 == 0` → `0x4F710(false)`。",
+   "evidence": "0x7986E `initstack[1,0]`；分支 `arg1 == 1`：0x7988E `0x2354B(480, 'cut_e25_10', 5, false)`；0x79898 `PrimSetAlpha(480, 0)`；0x798A8 `0x35AB7(480, 512, 300, false)`；0x798BC `0x3F389(480, 0, 255, 1000, false, false, false, false)`；0x798D3 `0x3F436(480, false, 50, false, 0, 1000, 3, false, 1, false)`；分支 `arg1 == 0`：0x798E8 `0x4F710(false)`；END 0x798ED `ret`。",
+   "confidence": "A",
+   "next": null,
+   "keys": [
+    1,
+    0
+   ],
+   "assets": [
+    "cut_e25_10"
    ]
   }
  }

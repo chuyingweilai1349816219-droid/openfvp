@@ -51,6 +51,7 @@ SOURCES = [
     'script-purposes-textwindow.json',
     'script-purposes-assetdispatch.json',
     'script-purposes-multistate.json',
+    'script-twin-lifts.json',
 ]
 
 # slot↔arg 配对：slot 在前，或 arg 在前（两种书写顺序都收）

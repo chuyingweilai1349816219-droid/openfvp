@@ -759,6 +759,16 @@ def build_steps(args):
                            'wrappers (global/asset/pkg); three hand-read 0x474AD cases agree '
                            'exactly; main index A 1,524 / G 725'))
 
+    # 6.47996 活孪生骨架（第 241 轮：零调用桶 3 条按活孪生 0x10102 逐条差异抬 A）
+    vtl = os.path.join(HERE, 'verify_twin_lifts.py')
+    steps.append(Step('verify_twin_lifts.py',
+                      [PY, '-X', 'utf8', vtl], 600,
+                      skip_reason=None,
+                      note='twin-of-live gate: 3 zero-call functions lifted to A because their '
+                           'skeleton matches the hand-read 0x10102 exactly (jump targets compared '
+                           'by in-body index; diffs are pushint*/pushstring only); zero bucket '
+                           'now A 1,181 / G 8'))
+
     # 6.47995 素材 N 态切换族（第 240 轮：49 条 cut_* 切换包装按 N 路分派模板抬 A）
     vms = os.path.join(HERE, 'verify_multistate_asset_family.py')
     steps.append(Step('verify_multistate_asset_family.py',

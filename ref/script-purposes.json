@@ -4231,6 +4231,12 @@
    "evidence": "0x7DFB9 33 条：`250 F c0x2383C`；c0x0E75B；`1 2 neg F F F F F c0x42B98`；`T G1616`、`1 G2625`；`1 1 c0x426A7`；再 `1 2 neg … c0x42B98`、c0x0E75B；被第 1 章体 0x8B1B1 调用",
    "confidence": "A",
    "next": null
+  },
+  "0x10102": {
+   "purpose": "**背景装载（`異界１`，K1 骨架）**：`0x3AA57('異界１')` 设地点名 → `g862 = 0`（场景类别）→ `0x15466(false,false)` 清场 → **arg4 缺省 = 1280/2 = 640** → 按 `arg8`/`arg7`/`g859`/`g860` 选背景素材写入 **`g62`（当前背景名）** → `0x3DB1F(g62, false, 50, arg1..arg5, false)` 载入背景 → `g62 += 'b'` → `0x3DC4A(g62, false, 50, arg1..arg5, false)` 再载入一层（`b` 后缀）。本条所有分支都写同一个素材 `BG017_000`（異界１ 只有一张）。",
+   "evidence": "initstack[9,0]（args 槽 246..254）；函数体 0x10102..0x1027E（130 条）。0x10105 `pushstring '異界１'` → 0x1010E `call 0x3AA57`（地点名设置）；0x10113 `pushint8 0` → 0x10115 `popglobal 862`；0x1011A `call 0x15466`（清场）；0x1011F `pushstack 249`(arg4)+`pushfalse`+`eq` → 0x10123 `jmpcond 0x10130`；0x10128 `pushint16 1280`+`pushint8 2`+`div` → 0x1012E `copystack 249`（arg4 缺省 640）。**素材分派**：0x10130 `pushstack 253`(arg8) == −1（`pushint8 1`+`neg`）→ 0x1013B `g62 = 'BG017_000'` → jmp 尾部；否则 0x1014F `arg7 != false` 才进：arg7 == 1 → 0x101C7、== 2 → 0x101F3、== 3 → 0x1022B、其它/ false → 0x1018F。0x1018F 的条件：`(g860 == 254) || (g860 == 253 && g859 >= 1)` 为真 → 0x101E8；否则 `g859 >= 1` → 0x101C7；再否则 `g62 = 'BG017_000'`（0x101B3）→ 尾部。0x101C7/0x101F3/0x1022B 三支都先 `0x41999(510, 0, false, false, false)`（0x101CF/0x101FB/0x10233）再写 `g62 = 'BG017_000'`；0x101F3 支另调 `0x4F0B9(1, -1, 253, false, false)`（0x10216）；0x101E8 支以 `g860 == 253` 为门、0x10220 支以 `g860 == 252` 为门。**尾部（0x10247..0x10279）**：`0x3DB1F(g62, false, 50, arg1..arg5, false)`（0x10258）→ `g62 = g62 + 'b'`（0x10260 `pushstring 'b'`+`add`+`popglobal 62`）→ `0x3DC4A(g62, false, 50, arg1..arg5, false)`（0x10279）→ `ret`。",
+   "confidence": "A",
+   "next": "`0x3DB1F`/`0x3DC4A`（背景载入双层，最后两个 call）与 `0x41999(510,...)` 的形参语义未读；`g859`/`g860` 的语义未定（本轮只证明它们是素材分派的条件）；同类 K2/K3 骨架（125/112 条）的成员有多个素材变体，需按本条同样的读法逐个确认。"
   }
  }
 }

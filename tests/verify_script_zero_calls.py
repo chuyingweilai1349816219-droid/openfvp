@@ -27,8 +27,8 @@ HCB = os.path.join(r'C:\Users\Mechrevo\Downloads', '五彩斑斓的世界HD',
                    'iroseka.hcb')
 
 WANT_PURPOSES = 1189
-WANT_A = 1176
-WANT_G = 13
+WANT_A = 1181
+WANT_G = 8
 WANT_SHAPES = 901
 WANT_HUMAN = 69
 WANT_COUNT = 1189

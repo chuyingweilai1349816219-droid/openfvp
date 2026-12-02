@@ -372,9 +372,9 @@
     "BG029_000",
     "BG029_000"
    ],
-   "purpose": "**活函数同骨架族的未引用成员**：指令骨架与 `[65794]` 逐条一致（opcode 序列 + call 目标 + 全局号 + 栈槽全同，**只有立即数不同**⇒ 同一形状族的另一条语句，参数不同）。族内语义：背景装载：異界１（默认素材 `BG017_000`）",
-   "purpose_evidence": "骨架与活函数 `[65794]` 完全一致（骨架 = opcode + call 目标 + 全局号 + 栈槽，立即数抹平；本函数 130 条指令）；活孪生地址：0x10102。",
-   "purpose_confidence": "G",
+   "purpose": "**活孪生骨架的另一条语句（A：逐条比对）**：与活函数 `0x10102` 的指令骨架逐条同一（opcode 序列 / `call` 目标 / 全局号 / 槽号 / `syscall` 号全同，130 条指令一一对应），**只有 10 处立即数不同**（字符串 `旅先の旅籠`、`BG029_000`、`BG029_000`、`BG029_000`、`BG029_000`、`BG029_000`）。⇒ 同一句型的另一条语句，语义随活孪生 `0x10102`：**背景装载（`異界１`，K1 骨架）**：`0x3AA57('異界１')` 设地点名 → `g862 = 0`（场景类",
+   "purpose_evidence": "活孪生 `0x10102`（130 条指令，confidence=A）；本条 `0x10B70`（130 条）。骨架键一致（pushint*/pushstring 立即数抹平后逐条相等）。逐条差异 10 处：0x10B73[pushstring] `pushstring ['旅先の旅籠']` → 活侧 `['異界１']`；0x10B85[pushint8] `pushint8 [1]` → 活侧 `[0]`；0x10BAD[pushstring] `pushstring ['BG029_000']` → 活侧 `['BG017_000']`；0x10C25[pushstring] `pushstring ['BG029_000']` → 活侧 `['BG017_000']`；0x10C39[pushint16] `pushint16 [610]` → 活侧 `[510]`；0x10C46[pushstring] `pushstring ['BG029_000']` → 活侧 `['BG017_000']`；0x10C65[pushint16] `pushint16 [610]` → 活侧 `[510]`；0x10C72[pushstring] `pushstring ['BG029_000']` → 活侧 `['BG017_000']`；…共 10 处。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -410,9 +410,9 @@
     "BG030_000",
     "BG030_000"
    ],
-   "purpose": "**活函数同骨架族的未引用成员**：指令骨架与 `[65794]` 逐条一致（opcode 序列 + call 目标 + 全局号 + 栈槽全同，**只有立即数不同**⇒ 同一形状族的另一条语句，参数不同）。族内语义：背景装载：異界１（默认素材 `BG017_000`）",
-   "purpose_evidence": "骨架与活函数 `[65794]` 完全一致（骨架 = opcode + call 目标 + 全局号 + 栈槽，立即数抹平；本函数 130 条指令）；活孪生地址：0x10102。",
-   "purpose_confidence": "G",
+   "purpose": "**活孪生骨架的另一条语句（A：逐条比对）**：与活函数 `0x10102` 的指令骨架逐条同一（opcode 序列 / `call` 目标 / 全局号 / 槽号 / `syscall` 号全同，130 条指令一一对应），**只有 9 处立即数不同**（字符串 `朝霧の街`、`BG030_000`、`BG030_000`、`BG030_000`、`BG030_000`、`BG030_000`）。⇒ 同一句型的另一条语句，语义随活孪生 `0x10102`：**背景装载（`異界１`，K1 骨架）**：`0x3AA57('異界１')` 设地点名 → `g862 = 0`（场景类",
+   "purpose_evidence": "活孪生 `0x10102`（130 条指令，confidence=A）；本条 `0x10CF2`（130 条）。骨架键一致（pushint*/pushstring 立即数抹平后逐条相等）。逐条差异 9 处：0x10CF5[pushstring] `pushstring ['朝霧の街']` → 活侧 `['異界１']`；0x10D2D[pushstring] `pushstring ['BG030_000']` → 活侧 `['BG017_000']`；0x10DA5[pushstring] `pushstring ['BG030_000']` → 活侧 `['BG017_000']`；0x10DB9[pushint16] `pushint16 [620]` → 活侧 `[510]`；0x10DC6[pushstring] `pushstring ['BG030_000']` → 活侧 `['BG017_000']`；0x10DE5[pushint16] `pushint16 [620]` → 活侧 `[510]`；0x10DF2[pushstring] `pushstring ['BG030_000']` → 活侧 `['BG017_000']`；0x10E1D[pushint16] `pushint16 [620]` → 活侧 `[510]`；…共 9 处。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -448,9 +448,9 @@
     "BG032_000",
     "BG032_000"
    ],
-   "purpose": "**活函数同骨架族的未引用成员**：指令骨架与 `[65794]` 逐条一致（opcode 序列 + call 目标 + 全局号 + 栈槽全同，**只有立即数不同**⇒ 同一形状族的另一条语句，参数不同）。族内语义：背景装载：異界１（默认素材 `BG017_000`）",
-   "purpose_evidence": "骨架与活函数 `[65794]` 完全一致（骨架 = opcode + call 目标 + 全局号 + 栈槽，立即数抹平；本函数 130 条指令）；活孪生地址：0x10102。",
-   "purpose_confidence": "G",
+   "purpose": "**活孪生骨架的另一条语句（A：逐条比对）**：与活函数 `0x10102` 的指令骨架逐条同一（opcode 序列 / `call` 目标 / 全局号 / 槽号 / `syscall` 号全同，130 条指令一一对应），**只有 10 处立即数不同**（字符串 `とある名もないふたりの話・遊郭「いざなぎ」・建物の中`、`BG032_000`、`BG032_000`、`BG032_000`、`BG032_000`、`BG032_000`）。⇒ 同一句型的另一条语句，语义随活孪生 `0x10102`：**背景装载（`異界１`，K1 骨架）**：`0x3AA57('異界１')` 设地点名 → `g862 = 0`（场景类",
+   "purpose_evidence": "活孪生 `0x10102`（130 条指令，confidence=A）；本条 `0x1105E`（130 条）。骨架键一致（pushint*/pushstring 立即数抹平后逐条相等）。逐条差异 10 处：0x11061[pushstring] `pushstring ['とある名もないふたりの話・遊郭「いざなぎ」・建物の中']` → 活侧 `['異界１']`；0x1109D[pushint8] `pushint8 [1]` → 活侧 `[0]`；0x110C5[pushstring] `pushstring ['BG032_000']` → 活侧 `['BG017_000']`；0x1113D[pushstring] `pushstring ['BG032_000']` → 活侧 `['BG017_000']`；0x11151[pushint16] `pushint16 [640]` → 活侧 `[510]`；0x1115E[pushstring] `pushstring ['BG032_000']` → 活侧 `['BG017_000']`；0x1117D[pushint16] `pushint16 [640]` → 活侧 `[510]`；0x1118A[pushstring] `pushstring ['BG032_000']` → 活侧 `['BG017_000']`；…共 10 处。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -1205,9 +1205,9 @@
    "strings": [
     "cut_e202_10"
    ],
-   "purpose": "**活函数同骨架族的未引用成员**：指令骨架与 `[495194, 495633, 496087, 498545, 498939, 499092, 499245, 499880, 502202, 505645]` 逐条一致（opcode 序列 + call 目标 + 全局号 + 栈槽全同，**只有立即数不同**⇒ 同一形状族的另一条语句，参数不同）。族内语义：素材包装（显示/播放）：`cut_e10_10`（61 条指令）",
-   "purpose_evidence": "骨架与活函数 `[495194, 495633, 496087, 498545, 498939, 499092, 499245, 499880, 502202, 505645]` 完全一致（骨架 = opcode + call 目标 + 全局号 + 栈槽，立即数抹平；本函数 61 条指令）；活孪生地址：0x78E5A、0x79011、0x791D7、0x79B71。",
-   "purpose_confidence": "G",
+   "purpose": "**素材 `cut_e202_10` 的显示 / 隐藏包装**（`arg1` 是开关，prim 480）：`arg1 == 1` → `0x2354B(480, 'cut_e202_10', 5, false)`、`PrimSetAlpha(480, 0)`、`0x35AB7(480, 512, 300, false)`、`0x3F389(480, 0, 255, 700, false, false, false, false)`、`0x3F436(480, false, 50, false, 0, 700, 3, false, 1, false)`；`arg1 == 0` → `0x37913(false, false, false, false)`、`0x3F389(480, 255, 0, 400, false, false, false, false)`。",
+   "purpose_evidence": "0x79EC6 `initstack[1,0]`；0x79EC9 `pushstack 254`+`pushint8 1`+`eq`+`jmpcond 0x79F36`（arg1 != 1 时跳到收块）；**显示块**：0x79EE7 `0x2354B(480, 'cut_e202_10', 5, false)`；0x79EF1 `PrimSetAlpha(480, 0)`；0x79F01 `0x35AB7(480, 512, 300, false)`；0x79F15 `0x3F389(480, 0, 255, 700, false, false, false, false)`；0x79F2C `0x3F436(480, false, 50, false, 0, 700, 3, false, 1, false)`；0x79F31 `jmp 0x79F5D`；**收块**（0x79F36 起，`arg1 == 0` 才执行）：0x79F44 `0x37913(false, false, false, false)`；0x79F58 `0x3F389(480, 255, 0, 400, false, false, false, false)`；`ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
@@ -1234,9 +1234,9 @@
    "strings": [
     "cut_e214_10"
    ],
-   "purpose": "**活函数同骨架族的未引用成员**：指令骨架与 `[495480, 495785, 497075, 498391, 499726, 501024, 501477, 501631, 503117]` 逐条一致（opcode 序列 + call 目标 + 全局号 + 栈槽全同，**只有立即数不同**⇒ 同一形状族的另一条语句，参数不同）。族内语义：素材包装（显示/播放）：`cut_e12_10`（61 条指令）",
-   "purpose_evidence": "骨架与活函数 `[495480, 495785, 497075, 498391, 499726, 501024, 501477, 501631, 503117]` 完全一致（骨架 = opcode + call 目标 + 全局号 + 栈槽，立即数抹平；本函数 61 条指令）；活孪生地址：0x78F78、0x790A9、0x795B3、0x79AD7。",
-   "purpose_confidence": "G",
+   "purpose": "**素材 `cut_e214_10` 的显示 / 隐藏包装**（`arg1` 是开关，prim 480）：`arg1 == 1` → `0x2354B(480, 'cut_e214_10', 5, false)`、`PrimSetAlpha(480, 0)`、`0x35AB7(480, 512, 300, false)`、`0x3F389(480, 0, 255, 1000, false, false, false, false)`、`0x3F436(480, false, 50, false, 0, 1000, 3, false, 1, false)`；`arg1 == 0` → `0x37913(false, false, false, false)`、`0x3F389(480, 255, 0, 900, 1, false, false, false)`。",
+   "purpose_evidence": "0x7A920 `initstack[1,0]`；0x7A923 `pushstack 254`+`pushint8 1`+`eq`+`jmpcond 0x7A990`（arg1 != 1 时跳到收块）；**显示块**：0x7A941 `0x2354B(480, 'cut_e214_10', 5, false)`；0x7A94B `PrimSetAlpha(480, 0)`；0x7A95B `0x35AB7(480, 512, 300, false)`；0x7A96F `0x3F389(480, 0, 255, 1000, false, false, false, false)`；0x7A986 `0x3F436(480, false, 50, false, 0, 1000, 3, false, 1, false)`；0x7A98B `jmp 0x7A9B8`；**收块**（0x7A990 起，`arg1 == 0` 才执行）：0x7A99E `0x37913(false, false, false, false)`；0x7A9B3 `0x3F389(480, 255, 0, 900, 1, false, false, false)`；`ret`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {

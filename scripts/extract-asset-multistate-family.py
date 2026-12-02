@@ -50,6 +50,7 @@ import fvm_ref  # noqa: E402
 HCB = os.path.join(r'C:\Users\Mechrevo\Downloads', '五彩斑斓的世界HD',
                    'iroseka.hcb')
 FUNCS = os.path.join(ROOT, 'ref', 'script-functions.json')
+ZERO = os.path.join(ROOT, 'ref', 'script-zero-calls.json')
 CMDS = os.path.join(ROOT, 'ref', 'cmd_table.json')
 PURPOSES = os.path.join(ROOT, 'ref', 'script-purposes.json')
 OUT = os.path.join(ROOT, 'ref', 'script-purposes-multistate.json')
@@ -165,6 +166,10 @@ def main():
             json.load(io.open(CMDS, encoding='utf-8'))}
     funcs = json.load(io.open(FUNCS, encoding='utf-8'))['functions']
     known = {r['fn']: r for r in funcs}
+    # 零调用桶里也有同族成员（如 cut_* 包装的未被引用语句），一并纳入
+    if os.path.isfile(ZERO):
+        for r in json.load(io.open(ZERO, encoding='utf-8'))['functions']:
+            known.setdefault(r['fn'], r)
     human_a = {k for k, v in json.load(
         io.open(PURPOSES, encoding='utf-8'))['purposes'].items()
         if v.get('confidence') == 'A'}

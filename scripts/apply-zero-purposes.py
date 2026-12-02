@@ -23,6 +23,9 @@ ROOT = os.path.dirname(HERE)
 INDEX = os.path.join(ROOT, 'ref', 'script-zero-calls.json')
 PURP = os.path.join(ROOT, 'ref', 'script-zero-purposes.json')
 SHAPES = os.path.join(ROOT, 'ref', 'script-zero-shapes.json')
+A_SOURCES = [os.path.join(ROOT, 'ref', n) for n in (
+    'script-purposes-lifted.json', 'script-purposes-multistate.json',
+    'script-purposes-assetdispatch.json', 'script-twin-lifts.json')]
 
 KEYS = ('purpose', 'purpose_evidence', 'purpose_confidence', 'purpose_next')
 
@@ -82,17 +85,18 @@ def main():
     for k, v in shaped.items():
         if k in recs:
             table[k] = v
-    lifted = os.path.join(ROOT, 'ref', 'script-purposes-lifted.json')
     n_lifted = 0
-    if os.path.isfile(lifted):
-        d = json.load(io.open(lifted, encoding='utf-8'))
+    for src in A_SOURCES:
+        if not os.path.isfile(src):
+            continue
+        d = json.load(io.open(src, encoding='utf-8'))
         for k, v in (d.get('purposes') or {}).items():
             if k not in recs:
                 continue
             table[k] = {'purpose': v.get('purpose'),
-                        'purpose_evidence': v.get('evidence'),
-                        'purpose_confidence': v.get('confidence') or 'A',
-                        'purpose_next': v.get('next')}
+                        'purpose_evidence': v.get('evidence') or v.get('purpose_evidence'),
+                        'purpose_confidence': v.get('confidence') or v.get('purpose_confidence') or 'A',
+                        'purpose_next': v.get('next') or v.get('purpose_next')}
             n_lifted += 1
     for k, v in purp.items():
         table[k] = v
