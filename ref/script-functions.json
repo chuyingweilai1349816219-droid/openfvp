@@ -50698,10 +50698,10 @@
    "immediates_n": 7,
    "strings": [],
    "sig": "MotionMoveTest|V3DMotionTest",
-   "purpose": "位移测试（等待） + 3D 动画测试（等待）（MotionMoveTest×4、V3DMotionTest×1；134 条指令）",
-   "purpose_evidence": "syscall 统计：MotionMoveTest×4、V3DMotionTest×1；1 个调用点；写全局 （无）",
-   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x23827, 0x3F436 与函数体",
-   "purpose_confidence": "G"
+   "purpose": "两段位移动画 + 逐段等待，**另含一次 V3D 动画测试**（7 参）：常量 **250** 与默认时长 **225**；第一段前先 `syscall 145`（V3DMotionTest）等 3D 动画结束，再做两段 `0x3F436` 位移与两次 `MotionMoveTest` 等待",
+   "purpose_evidence": "initstack[7,1]；0x5CDBE `pushint16 250`、0x5CDC8 `pushint16 225`（默认时长）；0x5CDB3 `syscall 145`（V3DMotionTest）→ 第一段 0x5CE1C/0x5CE35 `call 0x3F436` → 0x5CE3C/0x5CE47 `syscall 50` + 0x5CE53 `call 0x23827`；第二段 0x5CE6B/0x5CE81 `call 0x3F436` → 0x5CE88/0x5CE93 `syscall 50` + 0x5CE9F `call 0x23827`；0x5CEA4 附近 `ret`",
+   "purpose_next": "① `syscall 145`（V3DMotionTest）的参数（哪个 3D 运动 id）未记录，需读该行前两条指令；② 常量 250 的用途（另一种时长？）未证；③ 逐段等待的轮询是否也包含 V3D，未读",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x5CEAB",
@@ -50753,10 +50753,10 @@
    "immediates_n": 8,
    "strings": [],
    "sig": "MotionMoveTest|V3DMotionTest",
-   "purpose": "位移测试（等待） + 3D 动画测试（等待）（MotionMoveTest×4、V3DMotionTest×1；138 条指令）",
-   "purpose_evidence": "syscall 统计：MotionMoveTest×4、V3DMotionTest×1；1 个调用点；写全局 （无）",
-   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x23827, 0x3F436 与函数体",
-   "purpose_confidence": "G"
+   "purpose": "两段位移动画 + 逐段等待，含 **V3DMotionTest**（7 参）：常量 **250/150/225/150**（250 与 150 出现在两段偏移位、225 是默认时长）；第一段前 `syscall 145` 等 3D 动画，随后两段 `0x3F436` + 两次 `MotionMoveTest`",
+   "purpose_evidence": "initstack[7,1]；0x5D061 `pushint16 250`、0x5D064 `pushint16 150`、0x5D06F `pushint16 225`（默认时长）、0x5D072 `pushint16 150`；0x5D056 `syscall 145`（V3DMotionTest）→ 第一段 0x5D0C7/0x5D0E0 `call 0x3F436` → 0x5D0E7/0x5D0F2 `syscall 50` + 0x5D0FE `call 0x23827`；第二段 0x5D116/0x5D12C `call 0x3F436` → 0x5D133/0x5D13E `syscall 50` + 0x5D14A `call 0x23827`；0x5D14F 附近 `ret`",
+   "purpose_next": "① 250/150 的组合（与 `0x5D5B9` 的 150/150 不同）说明本条第一段用了两个不同常量，分别对应 x/y 或两段偏移，未逐条区分；② `syscall 145` 的参数未记录；③ 其余待定同 `0x5D5B9`",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x5D156",
@@ -50781,10 +50781,10 @@
    "immediates_n": 7,
    "strings": [],
    "sig": "MotionMoveTest|V3DMotionTest",
-   "purpose": "位移测试（等待） + 3D 动画测试（等待）（MotionMoveTest×4、V3DMotionTest×1；138 条指令）",
-   "purpose_evidence": "syscall 统计：MotionMoveTest×4、V3DMotionTest×1；1 个调用点；写全局 （无）",
-   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x23827, 0x3F436 与函数体",
-   "purpose_confidence": "G"
+   "purpose": "两段位移动画 + 逐段等待，含 **V3DMotionTest**（7 参）：常量 **250**（分段参数）与默认时长 **225**；第一段前 `syscall 145`，随后两段 `0x3F436` + 两次 `MotionMoveTest`",
+   "purpose_evidence": "initstack[7,1]；0x5D176 `pushint16 250`、0x5D183 `pushint16 225`（默认时长）；0x5D16B `syscall 145`（V3DMotionTest）→ 第一段 0x5D1DA/0x5D1F3 `call 0x3F436` → 0x5D1FA/0x5D205 `syscall 50` + 0x5D211 `call 0x23827`；第二段 0x5D229/0x5D23F `call 0x3F436` → 0x5D246/0x5D251 `syscall 50` + 0x5D25D `call 0x23827`；0x5D262 附近 `ret`",
+   "purpose_next": "① 与 `0x5CD9E` 的区别只是常量组合（250/225 vs 250/225 + 225?），需并排读两段确认；② `syscall 145` 参数未记录；③ 其余待定同 `0x5D5B9`",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x5D269",
@@ -50808,10 +50808,10 @@
    "immediates_n": 7,
    "strings": [],
    "sig": "MotionMoveTest",
-   "purpose": "位移测试（等待）（MotionMoveTest×6；174 条指令）",
-   "purpose_evidence": "syscall 统计：MotionMoveTest×6；1 个调用点；写全局 （无）",
-   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x23827, 0x3F436 与函数体",
-   "purpose_confidence": "G"
+   "purpose": "**三段**位移动画 + 逐段等待（7 参）：默认时长 **175**；每段对 `arg1`/`arg1+1` 两个图元发 `0x3F436` 位移动画，再用 `MotionMoveTest` 轮询两图元（logor）并 `ThreadNext`，共 3 段（6 次 `0x3F436` + 3 次等待循环）",
+   "purpose_evidence": "initstack[7,1]；0x5D27E `pushint16 175`（默认时长）；段 1：0x5D2D2/0x5D2EB `call 0x3F436` → 0x5D2F2/0x5D2FD `syscall 50` + 0x5D309 `call 0x23827`；段 2：0x5D327/0x5D343 `call 0x3F436` → 0x5D34A/0x5D355 `syscall 50` + 0x5D361 `call 0x23827`；段 3：0x5D379/0x5D38F `call 0x3F436` → 0x5D396/0x5D3A1 `syscall 50` + 0x5D3AD `call 0x23827`；0x5D3B2 附近 `ret`",
+   "purpose_next": "① 三段各自的目标 y 由实参组合决定，未逐段抄出（需读 3 组 `0x3F436` 的实参）；② 本条是本族唯一三段版，说明「段数」按演出需要可变；③ 其余待定同 `0x5D5B9`",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x5D3B9",
@@ -50862,10 +50862,10 @@
    "immediates_n": 6,
    "strings": [],
    "sig": "MotionMoveTest",
-   "purpose": "位移测试（等待）（MotionMoveTest×4；126 条指令）",
-   "purpose_evidence": "syscall 统计：MotionMoveTest×4；1 个调用点；写全局 （无）",
-   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x23827, 0x3F436 与函数体",
-   "purpose_confidence": "G"
+   "purpose": "两段位移动画 + 逐段等待（7 参）：`arg1` = 图元号（第二个用 `arg1+1`）、`arg5` = 基准 y、`arg7` = 时长（false ⇒ 默认 **225**；`g1587==1 && g245==false` ⇒ ÷3×2；`g1587==0 && g245==false` 或 `g1574 == false` ⇒ 压到 1ms）；第一段把两图元移到 `y = arg5 + 150`、第二段移到 `y = arg5`，每段都用 `MotionMoveTest` 轮询两图元（结果 logor）并 `ThreadNext` 等到结束",
+   "purpose_evidence": "initstack[7,1]；时长归一：0x5D5BF `neq`（arg7 != false）+ 0x5D5C0 `jmpcond 0x5D5CE` → 0x5D5C7 `copystack 0`（=arg7）否则 0x5D5CE `pushint16 225` + 0x5D5D1 `copystack 0`；0x5D5D8 `eq`（g1587==1）+ 0x5D5DD `eq`（g245==false）+ 0x5D5DE `logand` + 0x5D5DF `jmpcond 0x5D5EE` → 0x5D5E8 `div` + 0x5D5EB `mul`（÷3×2）；0x5D5F3 `eq`（g1587==0）+ 0x5D5F8 `eq`（g245==false）+ 0x5D5F9 `logand` → 0x5D601 `copystack 0`（1）；0x5D607 `eq`（g1574==false）→ 0x5D60F `copystack 0`（1）。第一段：0x5D623 `call 0x3F436`（arg1, …, arg5+150, 时长, 3, false…）与 0x5D63D `call 0x3F436`（arg1+1, 同参）→ 0x5D642/0x5D64F `syscall 50`（MotionMoveTest 两图元）+ 0x5D656 `jmpcond 0x5D665` → 0x5D65B `call 0x23827`（ThreadNext）+ 0x5D660 `jmp 0x5D642`。第二段：0x5D673/0x5D689 `call 0x3F436`（y = arg5）→ 0x5D690/0x5D69B `syscall 50` + 0x5D6A2 `jmpcond 0x5D6B1` → 0x5D6A7 `call 0x23827` + 0x5D6AC `jmp 0x5D68E`；0x5D6B1 `ret`",
+   "purpose_next": "① `arg2..arg4`、`arg6` 在本函数中只随调用透传，语义未定；② `arg5 + 150` 的 150 是「入场位移高度」，但单位（像素还是 ×1.875 后）需与 `0x3F436` 的实参位核对；③ 与同族 7 条（本轮一起抬的 6 条 + `0x5D269` 三段版）结构一致，参数差异见族表",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x5D6B3",
@@ -50916,10 +50916,10 @@
    "immediates_n": 6,
    "strings": [],
    "sig": "MotionMoveTest",
-   "purpose": "位移测试（等待）（MotionMoveTest×4；126 条指令）",
-   "purpose_evidence": "syscall 统计：MotionMoveTest×4；1 个调用点；写全局 （无）",
-   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x23827, 0x3F436 与函数体",
-   "purpose_confidence": "G"
+   "purpose": "两段位移动画 + 逐段等待（7 参，与 `0x5D5B9` **逐条同构**）：默认时长 **225**、第一段 y 偏移 **+150**、第二段 y = arg5；时长同样受 `g1587`/`g245`/`g1574` 三重归一",
+   "purpose_evidence": "initstack[7,1]；0x5D8C7 `pushint16 225`（默认时长）→ 0x5D910 `pushint16 150`（第一段偏移）、0x5D92A `pushint16 150`（第二段同偏移）；第一段 0x5D91C/0x5D936 `call 0x3F436` → 0x5D93D/0x5D948 `syscall 50` + 0x5D954 `call 0x23827`；第二段 0x5D96C/0x5D982 `call 0x3F436` → 0x5D989/0x5D994 `syscall 50` + 0x5D9A0 `call 0x23827`；0x5D9AB 附近 `ret`",
+   "purpose_next": "① 与 `0x5D5B9` 的常量完全相同（225/150/150）、指令数也同为 126 —— 二者可能是**孪生函数**（不同调用点、同一动画）；下一步对比两条的调用点即可确认，若确是孪生应记录在 §孪生清单；② 其余待定同 `0x5D5B9`",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x5D9AC",
@@ -50943,10 +50943,10 @@
    "immediates_n": 6,
    "strings": [],
    "sig": "MotionMoveTest",
-   "purpose": "位移测试（等待）（MotionMoveTest×4；126 条指令）",
-   "purpose_evidence": "syscall 统计：MotionMoveTest×4；1 个调用点；写全局 （无）",
-   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x23827, 0x3F436 与函数体",
-   "purpose_confidence": "G"
+   "purpose": "两段位移动画 + 逐段等待（7 参）：默认时长 **145**；与 `0x5D5B9` 的差别是**没有 150 的 y 偏移常量**（两段的 y 都直接取实参），时长归一规则相同",
+   "purpose_evidence": "initstack[7,1]；0x5D9C1 `pushint16 145`（默认时长）；第一段 0x5DA15/0x5DA2E `call 0x3F436` → 0x5DA35/0x5DA40 `syscall 50` + 0x5DA4C `call 0x23827`；第二段 0x5DA64/0x5DA7A `call 0x3F436` → 0x5DA81/0x5DA8C `syscall 50` + 0x5DA98 `call 0x23827`；0x5DA9D 附近 `ret`",
+   "purpose_next": "① 「没有 150 偏移」说明这两段是「原地换位/淡入」而不是「滑入」，具体 y 值全部来自调用侧实参，需读 1 个调用点确认；② 其余待定同 `0x5D5B9`",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x5DAA4",
@@ -51278,10 +51278,10 @@
    "immediates_n": 6,
    "strings": [],
    "sig": "MotionMoveTest",
-   "purpose": "位移测试（等待）（MotionMoveTest×4；126 条指令）",
-   "purpose_evidence": "syscall 统计：MotionMoveTest×4；1 个调用点；写全局 （无）",
-   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x23827, 0x3F436 与函数体",
-   "purpose_confidence": "G"
+   "purpose": "两段位移动画 + 逐段等待（7 参）：默认时长 **225**、y 偏移 **+200**（`0x5D5B9` 是 +150）、第二段 y = arg5；时长归一规则相同",
+   "purpose_evidence": "initstack[7,1]；0x5EEBA `pushint16 225`（默认时长）、0x5EF04 `pushint16 200`、0x5EF1E `pushint16 200`（两段偏移）；第一段 0x5EF0F/0x5EF29 `call 0x3F436` → 0x5EF30/0x5EF3B `syscall 50` + 0x5EF47 `call 0x23827`；第二段 0x5EF5F/0x5EF75 `call 0x3F436` → 0x5EF7C/0x5EF87 `syscall 50` + 0x5EF93 `call 0x23827`；0x5EF98 附近 `ret`",
+   "purpose_next": "① 偏移 200 与 `0x5D5B9` 的 150 差 50：说明「入场高度」按场景调参，不是固定常量；② 其余待定同 `0x5D5B9`",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x5EF9F",

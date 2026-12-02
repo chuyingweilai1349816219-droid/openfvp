@@ -1,8 +1,8 @@
 {
  "schema": "fvp-remaining-g-types-v1",
  "note": "由 scripts/classify-remaining-g.py 生成：对 purpose_confidence == \"G\" 的函数按 opcode 画像机器分类，口径见脚本 docstring，可用 --check 复算校验。",
- "total_functions": 171,
- "total_instr": 109949,
+ "total_functions": 163,
+ "total_instr": 108861,
  "types": [
   {
    "key": "A",
@@ -254,10 +254,113 @@
    ]
   },
   {
+   "key": "H",
+   "name": "输入驱动菜单/模态 UI",
+   "count": 19,
+   "instr": 7434,
+   "entries": [
+    {
+     "fn": "0x59087",
+     "instr": 1537,
+     "callers": 1
+    },
+    {
+     "fn": "0x3B220",
+     "instr": 871,
+     "callers": 3
+    },
+    {
+     "fn": "0x34FB5",
+     "instr": 848,
+     "callers": 1
+    },
+    {
+     "fn": "0x3BBC2",
+     "instr": 785,
+     "callers": 1
+    },
+    {
+     "fn": "0x3A300",
+     "instr": 420,
+     "callers": 3
+    },
+    {
+     "fn": "0x58096",
+     "instr": 420,
+     "callers": 1
+    },
+    {
+     "fn": "0x692E3",
+     "instr": 405,
+     "callers": 2
+    },
+    {
+     "fn": "0x67542",
+     "instr": 293,
+     "callers": 1
+    },
+    {
+     "fn": "0x73B3C",
+     "instr": 293,
+     "callers": 1
+    },
+    {
+     "fn": "0x5BE4F",
+     "instr": 217,
+     "callers": 1
+    },
+    {
+     "fn": "0x2A1ED",
+     "instr": 182,
+     "callers": 1
+    },
+    {
+     "fn": "0x3D788",
+     "instr": 179,
+     "callers": 8
+    },
+    {
+     "fn": "0x3A76D",
+     "instr": 168,
+     "callers": 1
+    },
+    {
+     "fn": "0x7421D",
+     "instr": 163,
+     "callers": 1
+    },
+    {
+     "fn": "0x6799F",
+     "instr": 156,
+     "callers": 1
+    },
+    {
+     "fn": "0x69CDC",
+     "instr": 147,
+     "callers": 10
+    },
+    {
+     "fn": "0x71A91",
+     "instr": 145,
+     "callers": 1
+    },
+    {
+     "fn": "0x74090",
+     "instr": 111,
+     "callers": 9
+    },
+    {
+     "fn": "0x73651",
+     "instr": 94,
+     "callers": 2
+    }
+   ]
+  },
+  {
    "key": "J",
    "name": "位移动画执行器",
-   "count": 35,
-   "instr": 8347,
+   "count": 27,
+   "instr": 7259,
    "entries": [
     {
      "fn": "0x3EC8C",
@@ -375,49 +478,9 @@
      "callers": 4
     },
     {
-     "fn": "0x5D269",
-     "instr": 174,
-     "callers": 1
-    },
-    {
      "fn": "0x39D8E",
      "instr": 160,
      "callers": 8
-    },
-    {
-     "fn": "0x5D041",
-     "instr": 138,
-     "callers": 1
-    },
-    {
-     "fn": "0x5D156",
-     "instr": 138,
-     "callers": 1
-    },
-    {
-     "fn": "0x5CD9E",
-     "instr": 134,
-     "callers": 1
-    },
-    {
-     "fn": "0x5D5B9",
-     "instr": 126,
-     "callers": 1
-    },
-    {
-     "fn": "0x5D8B2",
-     "instr": 126,
-     "callers": 1
-    },
-    {
-     "fn": "0x5D9AC",
-     "instr": 126,
-     "callers": 1
-    },
-    {
-     "fn": "0x5EEA5",
-     "instr": 126,
-     "callers": 1
     },
     {
      "fn": "0x36B56",
@@ -432,109 +495,6 @@
     {
      "fn": "0x4F5E3",
      "instr": 118,
-     "callers": 2
-    }
-   ]
-  },
-  {
-   "key": "H",
-   "name": "输入驱动菜单/模态 UI",
-   "count": 19,
-   "instr": 7434,
-   "entries": [
-    {
-     "fn": "0x59087",
-     "instr": 1537,
-     "callers": 1
-    },
-    {
-     "fn": "0x3B220",
-     "instr": 871,
-     "callers": 3
-    },
-    {
-     "fn": "0x34FB5",
-     "instr": 848,
-     "callers": 1
-    },
-    {
-     "fn": "0x3BBC2",
-     "instr": 785,
-     "callers": 1
-    },
-    {
-     "fn": "0x3A300",
-     "instr": 420,
-     "callers": 3
-    },
-    {
-     "fn": "0x58096",
-     "instr": 420,
-     "callers": 1
-    },
-    {
-     "fn": "0x692E3",
-     "instr": 405,
-     "callers": 2
-    },
-    {
-     "fn": "0x67542",
-     "instr": 293,
-     "callers": 1
-    },
-    {
-     "fn": "0x73B3C",
-     "instr": 293,
-     "callers": 1
-    },
-    {
-     "fn": "0x5BE4F",
-     "instr": 217,
-     "callers": 1
-    },
-    {
-     "fn": "0x2A1ED",
-     "instr": 182,
-     "callers": 1
-    },
-    {
-     "fn": "0x3D788",
-     "instr": 179,
-     "callers": 8
-    },
-    {
-     "fn": "0x3A76D",
-     "instr": 168,
-     "callers": 1
-    },
-    {
-     "fn": "0x7421D",
-     "instr": 163,
-     "callers": 1
-    },
-    {
-     "fn": "0x6799F",
-     "instr": 156,
-     "callers": 1
-    },
-    {
-     "fn": "0x69CDC",
-     "instr": 147,
-     "callers": 10
-    },
-    {
-     "fn": "0x71A91",
-     "instr": 145,
-     "callers": 1
-    },
-    {
-     "fn": "0x74090",
-     "instr": 111,
-     "callers": 9
-    },
-    {
-     "fn": "0x73651",
-     "instr": 94,
      "callers": 2
     }
    ]
