@@ -323,6 +323,12 @@ def build_steps(args):
                       note='typed-bool + click-mask 0x0D starts the story '
                            '(g10/g74 cleared); 0x0B does not'))
 
+    # 4h7. text-prim geometry determinism (needs the game data + font atlas)
+    vtp = os.path.join(HERE, 'verify_text_prims.py')
+    steps.append(Step('verify_text_prims.py', [PY, '-X', 'utf8', vtp], 1800,
+                      note='dump-text-prims is byte-identical across runs; '
+                           'tw/abs/size in range; sha256 matches the baseline'))
+
     # 4i. animation tween core (Motion* timeline math, not wired to gfx yet)
     test_motion = tools['test_motion']
     if not os.path.isfile(test_motion):

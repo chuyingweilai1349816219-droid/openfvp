@@ -2658,3 +2658,39 @@ frames=282 texts_total=51 text_prims_total=51          # 上一轮是 texts_tota
 外壳少给一个字号就落到内置 8×16 兜底字体上（豆腐）。这条对"用画面验收"很关键。
 
 **门禁**：`tests/verify_title_start.py` 扩到 **13 项**，新增「开阅读停顿后 `texts_total ≥ 10`」。
+
+### 25 第 358 轮：文本图元几何落盘 + 确定性基线（`--dump-text-prims`）
+
+**新设施**：`bin/fvp-headless.exe --dump-text-prims FILE` —— 每个渲染帧把所有 type-5 文本图元写成
+
+```
+step=<步数>
+prim=551 tw=0 abs=431,906 draw=1 alpha=0 lines=0 size=64x32
+prim=552 tw=8 abs=375,877 draw=1 alpha=0 lines=1 size=64x32
+prim=553 tw=9 abs=165,590 draw=1 alpha=0 lines=1 size=64x32
+```
+
+只有**几何与计数**（prim / tw / 绝对坐标 / draw / alpha / 行数 / 字号单元），**不含任何素材内容** ——
+所以它可以进仓库当基线，同时把「文本按图元绝对坐标绘制」这条渲染要求变成机检断言。
+
+**新门禁** `tests/verify_text_prims.py`（**9 项全过**）：
+
+| 检查 | 值 |
+|---|---|
+| 两次跑 dump 逐字节相同（确定性） | ✅ |
+| 帧数 ≥ 40 | 实际 **181** |
+| 画了文本的帧数 ≥ 5 | 实际 **158** |
+| 所有 `tw` ∈ 0..31 | ✅ |
+| 所有 `abs` ∈ 1920×1080 | ✅ |
+| `size` 为正 / 图元数 > 0 | ✅ |
+| 与 `tests/text-prims-baseline.json` 的 sha256 一致 | ✅ |
+
+固定参数：`--typed-bool --click 2000 --click-hold 800 --click-masks 0x0D,0x0B,0x0F,0x104 --key-mask 2
+--cursor-jitter --pause-every 10000 --pause-len 6000 --render-every 5000` + 五个字号图集全载。
+基线里的数字：`frames=181 text_frames=158 prims=371`。
+
+**意义**：从这一轮起，"文本位置/可见性"有了可复算的客观判据 —— 以后任何改动只要让几何漂移，
+`verify_text_prims.py` 会立刻红；要改基线必须显式 `--write-baseline`（等于承认"这次是有意改的"）。
+
+**注意到的事实**（不是结论，先记录）：所有文本图元的 `size` 都是 `64x32`；`tw=0` 的正文图元
+常常 `lines=0`，而 `tw=8/9` 有内容 —— 与第 354 轮的观察一致，仍需查"正文层何时被填充"。

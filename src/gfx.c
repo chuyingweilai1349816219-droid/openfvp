@@ -3400,6 +3400,36 @@ int gfx_stats_snapshot(unsigned long long *frames, unsigned long long *texts,
     return 1;
 }
 
+/* 把当前帧所有 type-5 文本图元写成一行一行（供 headless --dump-text-prims 落盘）。
+ * 输出格式（稳定、可 diff，不含任何游戏素材内容，只有几何与计数）：
+ *   prim=<id> tw=<tw> abs=<x>,<y> draw=<d> alpha=<a> lines=<n> size=<w>x<h>
+ * 返回写入的行数。 */
+int gfx_dump_text_prims(const Gfx *g, FILE *f)
+{
+    int i;
+    int n = 0;
+
+    if (g == NULL || f == NULL) {
+        return 0;
+    }
+    for (i = 1; i < GFX_PRIM_MAX; i++) {
+        const GfxPrim *p = &g->prim[i];
+        int ax = 0;
+        int ay = 0;
+
+        if (p->type != 5 || p->tw < 0 || p->tw >= GFX_TEXT_MAX) {
+            continue;
+        }
+        prim_abs_xy(g, i, &ax, &ay);
+        fprintf(f, "prim=%d tw=%d abs=%d,%d draw=%d alpha=%d lines=%d "
+                   "size=%dx%d\n",
+                i, p->tw, ax, ay, p->draw, p->alpha, g->tw[p->tw].nlines,
+                g->tw[p->tw].size[0], g->tw[p->tw].size[1]);
+        n += 1;
+    }
+    return n;
+}
+
 int gfx_draw_count(const Gfx *g)
 {
     return g != NULL ? g->ndraw : 0;

@@ -626,3 +626,14 @@ MISSING              0
   `TextFont(113)` 选不同字号槽，少给一个就落到内置字体。
 - 门禁 `verify_title_start.py` 扩到 **13 项**（新增 texts_total ≥ 10）。
 
+
+### 第 358 轮：文本图元几何落盘 + 确定性基线
+
+- 新增 `--dump-text-prims FILE`：每个渲染帧写出所有 type-5 文本图元的
+  `prim/tw/abs/draw/alpha/lines/size`（几何与计数，**不含素材内容**）。
+- 新增门禁 `tests/verify_text_prims.py`（**9 项**）：两次跑逐字节相同（确定性）、帧数 ≥40（实际 181）、
+  文本帧 ≥5（实际 158）、`tw` ∈ 0..31、`abs` ∈ 1920×1080、`size` 为正、与
+  `tests/text-prims-baseline.json` 的 sha256 一致（基线 `frames=181 text_frames=158 prims=371`）。
+- 已接入 `tests/run_all.py`；无游戏数据/字体时自动 SKIP。
+- 记录待查：所有文本图元 `size=64x32`；`tw=0`（正文）常 `lines=0`，`tw=8/9` 有内容 —— 正文层何时填充仍未解。
+

@@ -4,6 +4,25 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-03（四百九十三续）：文本图元几何落盘 + 确定性基线
+
+第 358 轮（实现阶段第 21 轮）：
+
+- **新设施**：`bin/fvp-headless.exe --dump-text-prims FILE` —— 每个渲染帧写出所有 type-5 文本图元的
+  `prim / tw / abs(x,y) / draw / alpha / lines / size`。**只有几何与计数，不含任何素材内容**，
+  因此可进仓库当基线，并把「文本按图元绝对坐标绘制」这条渲染要求变成机检断言。
+- **新门禁** `tests/verify_text_prims.py`（**9 项全过**）：① 两次跑 dump 逐字节相同（确定性）；
+  ② 帧数 ≥40（实际 **181**）；③ 画了文本的帧 ≥5（实际 **158**）；④ `tw` ∈ 0..31；
+  ⑤ `abs` ∈ 1920×1080；⑥ `size` 为正且图元数 > 0；⑦ 与 `tests/text-prims-baseline.json` 的 sha256 一致；
+  ⑧⑨ 基线里的帧数/文本帧数与本次一致。基线数字：`frames=181 text_frames=158 prims=371`。
+- **固定参数**（写进门禁，可复算）：`--typed-bool --click 2000 --click-hold 800
+  --click-masks 0x0D,0x0B,0x0F,0x104 --key-mask 2 --cursor-jitter --pause-every 10000 --pause-len 6000
+  --render-every 5000` + 五个字号图集全载。
+- 已接入 `tests/run_all.py`；无游戏数据或字体图集时自动 SKIP（退出码 0）。
+- **记录（非结论）**：所有文本图元 `size=64x32`；`tw=0`（正文）常 `lines=0`，`tw=8/9` 有内容
+  —— 与第 354 轮一致，"正文层何时被填充"仍未解。
+- **回归**：`tests/compare.py` 仍 **PASS**（默认路径未动）。
+
 ## [未发布] — 2026-12-03（四百九十二续）：阅读停顿 + 连续文本帧（texts_total 4 → 51）
 
 第 357 轮（实现阶段第 20 轮）：

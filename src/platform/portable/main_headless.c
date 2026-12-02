@@ -51,6 +51,8 @@ static void usage(FILE *f, const char *argv0)
     fprintf(f, "  --click N         synthetic click every N steps\n");
     fprintf(f, "  --seed-global N=V  set script global N to V before running "
                "(debug aid, repeatable)\n");
+    fprintf(f, "  --dump-text-prims FILE  per rendered frame, dump the "
+               "type-5 text prim geometry (no asset content)\n");
     fprintf(f, "  --pause-every N   start a no-input window every N steps\n");
     fprintf(f, "  --pause-len N     length of that window in steps "
                "(reading pause shell model)\n");
@@ -263,6 +265,8 @@ int main(int argc, char **argv)
     long pause_every = 0;       /* --pause-every N：每 N 步一个无输入窗口 */
     long pause_len = 0;         /* --pause-len N：窗口长度（步） */
     const char *shot_text_dir = NULL; /* --screenshot-text-dir DIR */
+    const char *dump_text_prims = NULL; /* --dump-text-prims FILE */
+    FILE *tp_f = NULL;                  /* --dump-text-prims 打开的文件 */
     int shot_text_max = 12;
     int shot_text_n = 0;
     const char *font_paths[8]; /* --font FILE（可重复）：GFXF 位图字体图集 */
@@ -341,6 +345,8 @@ int main(int argc, char **argv)
                 fprintf(stderr, "fvp-headless: bad --seed-global %s\n",
                         argv[i]);
             }
+        } else if (strcmp(a, "--dump-text-prims") == 0 && i + 1 < argc) {
+            dump_text_prims = argv[++i];
         } else if (strcmp(a, "--pause-every") == 0 && i + 1 < argc) {
             pause_every = strtol(argv[++i], NULL, 0);
         } else if (strcmp(a, "--pause-len") == 0 && i + 1 < argc) {
@@ -657,6 +663,10 @@ int main(int argc, char **argv)
 
         uint64_t last_render_bucket = (uint64_t)-1;
 
+        if (dump_text_prims != NULL) {
+            tp_f = fopen(dump_text_prims, "wb");
+        }
+
         while (vm.steps < steps) {
             target += 2000u;
             if (target > steps) {
@@ -687,6 +697,11 @@ int main(int argc, char **argv)
                 if (bucket != last_render_bucket) {
                     last_render_bucket = bucket;
                     gfx_render(gfx);
+                    if (tp_f != NULL) {
+                        fprintf(tp_f, "step=%llu\n",
+                                (unsigned long long)vm.steps);
+                        (void)gfx_dump_text_prims(gfx, tp_f);
+                    }
                     if (shot_text_dir != NULL && shot_text_n < shot_text_max) {
                         unsigned long long fr2 = 0, tx2 = 0, tp2 = 0;
 
@@ -736,6 +751,10 @@ int main(int argc, char **argv)
             }
         }
         done = vm.steps;
+    }
+    if (tp_f != NULL) {
+        fclose(tp_f);
+        tp_f = NULL;
     }
     gfx_render(gfx);
     if (dump_scene != NULL) {
