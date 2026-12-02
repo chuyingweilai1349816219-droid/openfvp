@@ -1,8 +1,8 @@
 {
  "schema": "fvp-remaining-g-types-v1",
  "note": "由 scripts/classify-remaining-g.py 生成：对 purpose_confidence == \"G\" 的函数按 opcode 画像机器分类，口径见脚本 docstring，可用 --check 复算校验。",
- "total_functions": 147,
- "total_instr": 106881,
+ "total_functions": 139,
+ "total_instr": 105933,
  "types": [
   {
    "key": "A",
@@ -93,8 +93,8 @@
   {
    "key": "L",
    "name": "图元装载/演出包装",
-   "count": 24,
-   "instr": 8550,
+   "count": 21,
+   "instr": 8295,
    "entries": [
     {
      "fn": "0x6478E",
@@ -200,29 +200,14 @@
      "fn": "0x6F4A7",
      "instr": 89,
      "callers": 4
-    },
-    {
-     "fn": "0x23380",
-     "instr": 86,
-     "callers": 1
-    },
-    {
-     "fn": "0x67350",
-     "instr": 85,
-     "callers": 1
-    },
-    {
-     "fn": "0x68C92",
-     "instr": 84,
-     "callers": 1
     }
    ]
   },
   {
    "key": "H",
    "name": "输入驱动菜单/模态 UI",
-   "count": 17,
-   "instr": 7176,
+   "count": 16,
+   "instr": 7082,
    "entries": [
     {
      "fn": "0x59087",
@@ -303,11 +288,6 @@
      "fn": "0x71A91",
      "instr": 145,
      "callers": 1
-    },
-    {
-     "fn": "0x73651",
-     "instr": 94,
-     "callers": 2
     }
    ]
   },
@@ -495,8 +475,8 @@
   {
    "key": "I",
    "name": "输入轮询/光标包装",
-   "count": 16,
-   "instr": 5374,
+   "count": 15,
+   "instr": 5075,
    "entries": [
     {
      "fn": "0x3FBDC",
@@ -521,11 +501,6 @@
     {
      "fn": "0x410D1",
      "instr": 405,
-     "callers": 1
-    },
-    {
-     "fn": "0x68EA3",
-     "instr": 299,
      "callers": 1
     },
     {
@@ -583,8 +558,8 @@
   {
    "key": "Q",
    "name": "纯脚本逻辑(无 syscall)",
-   "count": 14,
-   "instr": 4732,
+   "count": 12,
+   "instr": 4526,
    "entries": [
     {
      "fn": "0x28312",
@@ -645,24 +620,14 @@
      "fn": "0x3A900",
      "instr": 108,
      "callers": 3
-    },
-    {
-     "fn": "0x3D253",
-     "instr": 107,
-     "callers": 1
-    },
-    {
-     "fn": "0x3CFE0",
-     "instr": 99,
-     "callers": 3
     }
    ]
   },
   {
    "key": "O",
    "name": "其它引擎 syscall",
-   "count": 10,
-   "instr": 2502,
+   "count": 9,
+   "instr": 2408,
    "entries": [
     {
      "fn": "0x6B4CC",
@@ -708,11 +673,6 @@
      "fn": "0x3D382",
      "instr": 104,
      "callers": 1
-    },
-    {
-     "fn": "0x2A61F",
-     "instr": 94,
-     "callers": 4
     }
    ]
   },
