@@ -1617,10 +1617,10 @@
    "next": null
   },
   "0x7894F": {
-   "purpose": "素材包装（显示/播放）：`cut_e04_10`（57 条指令）",
-   "evidence": "体内 pushstring：0x7895F 'cut_e04_10'；syscall：PrimSetAlpha×1；4 个调用点",
-   "confidence": "G",
-   "next": null
+   "purpose": "素材包装 `cut_e04_10` 的出现/退场（1 参）：`arg1 == 1` ⇒ 把素材装到 prim 480（组 5）、alpha 从 0 起、位置 (512,300)，并发 700ms 的淡入（0→255）与 700ms 的位移；否则先推进一帧（`0x37913`）再把 alpha 从 255 淡到 0（700ms）",
+   "evidence": "initstack[1,0]；0x78956 `eq` + 0x78957 `jmpcond 0x789BE`（出现/退场分派）。出现支：0x7896F `call 0x2354B`(480,'cut_e04_10',5,false) → 0x78979 `syscall 77`（PrimSetAlpha 480,0）→ 0x7897C `pushint16 1024` + 0x78984 `div`（512）+ 0x78985 `pushint16 300` → 0x78989 `call 0x35AB7`(480,512,300,false) → 0x7899D `call 0x3F389`(480,0,255,700,…)（MotionAlpha 淡入）→ 0x789B4 `call 0x3F436`(480,false,50,false,0,700,3,false,1,false)（MotionMove 700ms、带轮询）→ 0x789B9 `jmp 0x789DC`。退场支：0x789C2 `call 0x37913`(false×4) → 0x789D7 `call 0x3F389`(480,255,0,700,…)（淡出）；0x789DC `ret`",
+   "confidence": "A",
+   "next": "① 位移实参 (false,50,false,0) 在 `0x3F436`→`0x35A37` 里被换成 1.875/1.6875 缩放的两组坐标，具体是「从 y≈84 滑到 0」还是反向未与前一条 `0x7964C` 对齐确认；② `cut_e04_10` 属于哪段剧情/哪张 CG 未查；③ 首帧 `syscall 77` 传 0 后立即被 MotionAlpha 覆盖，是否冗余未证"
   },
   "0x789DE": {
    "purpose": "**过场图 `cut_e05_10` 淡入淡出（1 参，57 条）**：`arg1 == 1` ⇒ `0x2354B(480, 'cut_e05_10', 5, false)` → `PrimSetAlpha(480, 0)` → `0x35AB7(480, 1024/2, 300, false)`（居中，Y=300）→ `0x3F389(480, 0, 255, 400, F, F, F, F)`（alpha 0→255，400ms）→ `0x3F436(480, false, 50, false, 0, 400, 3, false, 1, false)`（位移）；否则 ⇒ `0x37913(F×4)` + `0x3F389(480, 255, 0, 400, F, F, F, F)`（淡出）。",
@@ -1701,10 +1701,10 @@
    "next": null
   },
   "0x7964C": {
-   "purpose": "素材包装（显示/播放）：`cut_e21_10`（80 条指令）",
-   "evidence": "体内 pushstring：0x7965C 'cut_e21_10'；syscall：PrimSetAlpha×1；4 个调用点",
-   "confidence": "G",
-   "next": null
+   "purpose": "素材包装 `cut_e21_10` 三态（1 参）：`arg1 == 1` ⇒ 装 prim 480（组 5）到 (512,300)、alpha 0→255（1000ms）并叠一次 1000ms 位移；`arg1 == 0` ⇒ 什么都不做；其它值 ⇒ 先推进一帧（`0x37913`）再 alpha 255→0（800ms）淡出。**其中 500ms 的淡出支是死代码**",
+   "evidence": "initstack[1,0]；0x79653 `eq 1` + 0x79654 `jmpcond 0x796BB`（出现/其它分派）。出现支：0x7966C `call 0x2354B`(480,'cut_e21_10',5,false) → 0x79676 `syscall 77`（PrimSetAlpha 480,0）→ 0x7967C `pushint16 1024` + 0x79681 `div` + 0x79682 `pushint16 300` → 0x79686 `call 0x35AB7`(480,512,300,false) → 0x7969A `call 0x3F389`(480,0,255,1000,…) → 0x796B1 `call 0x3F436`(480,false,50,false,0,1000,3,false,1,false) → 0x796B6 `jmp 0x79710`。0x796BB `pushstack 254` + 0x796BF `eq`（==0）+ 0x796C0 `jmpcond 0x79710`（==0 直接 ret）。0x796C9 `neq`（arg1 != 1）+ 0x796CA `jmpcond 0x796F2` → 0x796D3 `call 0x37913`(false×4) + 0x796E8 `call 0x3F389`(480,255,0,800,…,1,…)（800ms 淡出）→ 0x796ED `jmp 0x79710`；0x796F2 支为 500ms 淡出（`0x7970B` 起 `call 0x3F389`(480,255,0,500,…,1,…)），但只有 `arg1 == 1` 才会跳到这里，而 1 已在入口被截获 ⇒ **不可达**；0x79710 `ret`",
+   "confidence": "A",
+   "next": "① `0x796F2` 的 500ms 支判为死代码（条件与入口 `eq 1` 互斥），若要 100% 确认需在调用侧找不到 `arg1 == 1` 的其它入口；② 与 `0x7894F`（`cut_e04_10`）同模板，两条的时长 700 vs 800/1000 的差异是否对应「章节不同」未查；③ 位移实参语义同 `0x7894F` 的待定项"
   },
   "0x79712": {
    "purpose": "素材包装（显示/播放）：`cut_e22_10`（79 条指令）",
@@ -2427,10 +2427,10 @@
    "next": "具体作用的图元/界面未定：下一步读调用者 0x235C9 与函数体"
   },
   "0x47385": {
-   "purpose": "线程退出（ThreadExit×1；71 条指令）",
-   "evidence": "syscall 统计：ThreadExit×1；4 个调用点；写全局 （无）",
-   "confidence": "G",
-   "next": "具体作用的图元/界面未定：下一步读调用者 0x235C9, 0x3F389 与函数体"
+   "purpose": "线程 11 的收尾（1 参）：`g843 == 1` 或 `arg1 != -1` 时直接释放 prim 505/506/507/508/509；只有「`g843 != 1` 且 `arg1 == -1`」才走淡出支 —— 对 505..509 发 alpha→0（200ms）后 `ThreadExit(11)`",
+   "evidence": "initstack[1,0]；0x4738D `eq`（g843==1）+ 0x4738E `jmpcond 0x47398` → 为真时 0x47393 `jmp 0x47407`（释放支）。0x47398 `pushstack 254` + 0x4739D `neq`（arg1 != -1）+ 0x4739E `jmpcond 0x47407`（arg1 != −1 → 释放支）。淡出支：0x473A3/0x473A7/0x473A9 起连续 5 次 `call 0x3F389`（505/506/507/508/509，alpha→0，200ms：0x473B0、0x473C2、0x473D4、0x473E6、0x473F8）→ 0x473FD `pushint8 11` + 0x473FF `syscall 132`（ThreadExit 11）→ 0x47402 `jmp 0x4742F`。释放支：0x47407/0x4740F/0x47417/0x4741F/0x47427 五次 `call 0x235C9`（505..509）；0x4742F `ret`",
+   "confidence": "A",
+   "next": "① `g843` 是「线程 11 已被外部中止」的标志，写入端未扫；② `arg1 == -1` 的调用约定（谁传 −1）未查；③ prim 505..509 这组 5 个图元属于哪个演出（与 0x473xx 段其它函数的关系）未归组"
   },
   "0x4743D": {
    "purpose": "**显示 prim 505~509 五个图元（0 参，22 条）**：若 **`g843 == 1`** 则对 prim 505/506/507/508/509 依次 `PrimSetDraw(prim, 1)`（syscall 79，1 = 显示）。",
@@ -2589,10 +2589,10 @@
    "next": "三兄弟（`0x5A862`/`0x5A8E4`/`0x5A966`）的 prim 基址 1500/1507/1514 相差 7，子图元编号也各差 7 —— **三段结构完全一致**；这是「同族三份」的又一例（可考虑加进 REPS，但骨架键含立即数，孪生机检会判不同）"
   },
   "0x5BD98": {
-   "purpose": "按键按下读取（WindowMode×3、InputGetDown×1；70 条指令）",
-   "evidence": "syscall 统计：WindowMode×3、InputGetDown×1；4 个调用点；写全局 g63,g1305",
-   "confidence": "G",
-   "next": "具体作用的图元/界面未定：下一步读调用者 0x23804, 0x7088D 与函数体"
+   "purpose": "每帧的窗口模式/全屏键处理 + prim 187 显隐（无参）：`g1305` 为真时按 `WindowMode(2)` 与 `g2626` 的对照决定是否调 `0x7088D(1)` 把窗口模式恢复回去；随后清 `g1305`；`InputGetDown` 的 **bit 16** 按下时调 `0x7088D(false)` 切换全屏；`g242 != true` 时按 `g1575` 决定 prim 187 的显隐（写 `g63` 记住状态）",
+   "evidence": "initstack[0,0]；0x5BD9F `neq`（g1305 != true）+ 0x5BDA0 `jmpcond 0x5BDEA`（非真跳过）→ 0x5BDAA `syscall 147`（WindowMode 2）+ 0x5BDAE `neq`（!= g2626）+ 0x5BDAF `jmpcond 0x5BDEA` → 0x5BDB6 `syscall 147`（WindowMode 2）+ 0x5BDBC `eq 1` + 0x5BDC3 `logand`（g2626==0）→ 0x5BDCB `call 0x7088D`(1) / 否则 0x5BDD7 `syscall 147` + 0x5BDDD `eq` + 0x5BDDE `jmpcond` → 0x5BDE5 `call 0x7088D`(1)。0x5BDEB `popglobal 1305`（false）。全屏键：0x5BDEE `syscall 31`（InputGetDown）+ 0x5BDF4 `test`（bit 16）+ 0x5BDF5 `jmpcond 0x5BE00` → 0x5BDFB `call 0x7088D`(false)。prim 187：0x5BE04 `neq`（g242 != true）+ 0x5BE05 `jmpcond 0x5BE4D` → 0x5BE0E `neq`（g1575 != true）+ 0x5BE0F `jmpcond 0x5BE33`：g1575!=true 时 0x5BE19 `neq`（g63 != 1）+ 0x5BE1A `jmpcond 0x5BE2E` → 0x5BE24 `call 0x23804`(187,0) + 0x5BE2B `popglobal 63`（=1）；g1575==true 时 0x5BE38 `neq`（g63 != 0）→ 0x5BE43 `call 0x23804`(187,1) + 0x5BE4A `popglobal 63`（=0）；0x5BE4D `ret`",
+   "confidence": "A",
+   "next": "① `g1305`（窗口模式需恢复标志）、`g2626`（目标窗口模式）、`g1575`（prim 187 的显隐开关）语义只到用法层；② bit 16 对应哪个物理键（Alt+Enter 还是 F 键）未与输入表核对；③ `0x7088D`（68 条，G）是窗口模式切换器本体，未读"
   },
   "0x5BE4F": {
    "purpose": "prim 命中测试 + 输入状态读取（PrimHit×11、InputGetState×1；217 条指令）",
@@ -2601,10 +2601,10 @@
    "next": "具体作用的图元/界面未定：下一步读调用者 0x23804, 0x35A37 与函数体"
   },
   "0x5C001": {
-   "purpose": "计时器读取 + 光标 X 读取（CursorShow×4、TimerGet×3、InputGetCursX×1、InputGetCursY×1、TimerSet×1；57 条指令）",
-   "evidence": "syscall 统计：CursorShow×4、TimerGet×3、InputGetCursX×1、InputGetCursY×1、TimerSet×1；5 个调用点；写全局 （无）",
-   "confidence": "G",
-   "next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体"
+   "purpose": "鼠标光标的空闲自动隐藏（无参，每帧调）：按档位 `g2627`（1/2/3）比对 20 秒计时器 ⑤ 的进度阈值（25%/50%/100%），到阈值就 `CursorShow(false)` 隐藏光标；一旦鼠标坐标（与 `g183`/`g184` 比较）发生变化，就 `CursorShow(true)` 显示并把计时器 ⑤ 重置为 20000ms",
+   "evidence": "initstack[0,0]；三档判定同构：0x5C009 `eq`（g2627==3）+ 0x5C00E `syscall 138`（TimerGet 5,100）+ 0x5C014 `ge`（>=100）+ 0x5C015 `logand` + 0x5C016 `jmpcond 0x5C01F` → 0x5C01C `syscall 12`（CursorShow false）；0x5C024 `eq`（==2）+ 0x5C02F `ge`（>=50）→ 0x5C037 CursorShow(false)；0x5C03F `eq`（==1）+ 0x5C04A `ge`（>=25）→ 0x5C052 CursorShow(false)。移动检测：0x5C055 `syscall 29`（InputGetCursX）+ 0x5C05C `neq`（!= g183）+ 0x5C05D `syscall 30`（InputGetCursY）+ 0x5C064 `neq`（!= g184）+ 0x5C065 `logor` + 0x5C066 `jmpcond 0x5C077` → 0x5C06C `syscall 12`（CursorShow true）+ 0x5C071 `pushint16 20000` + 0x5C074 `syscall 139`（TimerSet 5,20000）；0x5C077 `ret`",
+   "confidence": "A",
+   "next": "① `g2627` 的三档由谁设置（选项里的「鼠标隐藏时间」？）未查；② 计时器 ⑤ 的 20000ms 与阈值 25%/50%/100% 合起来是 5s/10s/20s，但三档语义（短/中/长还是关/中/长）未证；③ `g183`/`g184` 是上一帧鼠标坐标缓存，写入端未扫"
   },
   "0x5CD9E": {
    "purpose": "位移测试（等待） + 3D 动画测试（等待）（MotionMoveTest×4、V3DMotionTest×1；134 条指令）",
@@ -3099,10 +3099,10 @@
    "next": "`g3016` 是环形槽游标（481..492 共 12 槽）；`SaveCreate(3, g3016)` 返回值语义（true = 该槽可用？）未与引擎侧核对；首实参 3 与 0x239F2 的 (3,906) 同类"
   },
   "0x7076A": {
-   "purpose": "调试输出 + 图元 alpha/淡入淡出设置（Debmess×1、PrimSetAlpha×1；59 条指令）",
-   "evidence": "syscall 统计：Debmess×1、PrimSetAlpha×1；3 个调用点；写全局 g1411",
-   "confidence": "G",
-   "next": "具体作用的图元/界面未定：下一步读调用者 0x42E9C, 0x667BF 与函数体"
+   "purpose": "OPTION 里「主音量/声音」项的应用 + 转场刷新（1 参）：`arg1` 是操作码 —— 1 → `0x71277()`（图形/音量面板装载）、2 → `0x6E46B(2)`、3 → `0x6E46B(1)`、其它 → `Debmess('[OPTION_MASTER] error code.', code)`；操作码 **65535 表示「还有下一项」**（循环再取），否则退出循环；随后 `0x70834(g1575)` 设置 `global[1398]`、`0x667BF()` 刷天气图标、`g1312 == true` 时把 prim 36 的 alpha 设成 `g1557`，最后用 `0x42E9C(0,250,…)` 走一次转场",
+   "evidence": "initstack[1,1]；0x7076F `popglobal 1411`（g1411 = arg1）→ 0x70775 `copystack 0`（local0 = g1575）。循环头 0x70779 `jmpcond 0x70802`（进入即判）。分派：0x70783 `eq`（==1）+ 0x70784 `jmpcond 0x70793` → 0x70789 `call 0x71277`；0x70798 `eq`（==2）→ 0x707A0 `call 0x6E46B`(2)；0x707AF `eq`（==3）→ 0x707B7 `call 0x6E46B`(1)；否则 0x707C1 `pushstring '[OPTION_MASTER] error code.'` + 0x707E2 `syscall 13`（Debmess）+ 0x707E5 `jmp 0x70802`。续项判定：0x707ED `pushint32 65535` + 0x707F2 `eq` + 0x707F3 `jmpcond 0x707FD` → 0x707F8 `jmp 0x70802`（退出）；否则 0x707FD `jmp 0x70777`（回到循环头）。收尾：0x70804 `call 0x70834`（global[1398]=0/1/2）→ 0x70809 `call 0x667BF`（天气图标）→ 0x70812 `eq`（g1312==true）+ 0x70813 `jmpcond 0x70820` → 0x7081A `pushglobal 1557` + 0x7081D `syscall 77`（PrimSetAlpha 36,g1557）→ 0x7082D `call 0x42E9C`(0,250,false×4,1,true,false)；0x70832 `ret`",
+   "confidence": "A",
+   "next": "① `0x71277`（376 条，G）是声音面板装载器、`0x6E46B`（129 条，G）是音量步进器 —— 两条未读，导致 1/2/3 三个操作码的具体效果只到「调了谁」；② `g1411` 的 65535 续项机制说明 0x7076A 在一个事件里会被连调多次，调用点未统计；③ `g1312`/`g1557` 与 prim 36 的关系未证；④ `0x42E9C(0,250,…)` 是标准转场，但第 2 实参 250 的含义（时长？）需回查 §过场文档"
   },
   "0x7088D": {
    "purpose": "引擎命令组合（WindowMode×6；68 条指令）",

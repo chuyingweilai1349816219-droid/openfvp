@@ -1,8 +1,8 @@
 {
  "schema": "fvp-remaining-g-types-v1",
  "note": "由 scripts/classify-remaining-g.py 生成：对 purpose_confidence == \"G\" 的函数按 opcode 画像机器分类，口径见脚本 docstring，可用 --check 复算校验。",
- "total_functions": 236,
- "total_instr": 121883,
+ "total_functions": 230,
+ "total_instr": 121489,
  "types": [
   {
    "key": "A",
@@ -75,8 +75,8 @@
   {
    "key": "L",
    "name": "图元装载/演出包装",
-   "count": 60,
-   "instr": 15155,
+   "count": 57,
+   "instr": 14959,
    "entries": [
     {
      "fn": "0x6478E",
@@ -329,11 +329,6 @@
      "callers": 1
     },
     {
-     "fn": "0x7964C",
-     "instr": 80,
-     "callers": 4
-    },
-    {
      "fn": "0x66870",
      "instr": 77,
      "callers": 2
@@ -354,19 +349,9 @@
      "callers": 3
     },
     {
-     "fn": "0x7076A",
-     "instr": 59,
-     "callers": 3
-    },
-    {
      "fn": "0x79142",
      "instr": 59,
      "callers": 2
-    },
-    {
-     "fn": "0x7894F",
-     "instr": 57,
-     "callers": 4
     },
     {
      "fn": "0x70A9B",
@@ -383,8 +368,8 @@
   {
    "key": "H",
    "name": "输入驱动菜单/模态 UI",
-   "count": 22,
-   "instr": 10370,
+   "count": 21,
+   "instr": 10300,
    "entries": [
     {
      "fn": "0x54C68",
@@ -490,11 +475,6 @@
      "fn": "0x73651",
      "instr": 94,
      "callers": 2
-    },
-    {
-     "fn": "0x5BD98",
-     "instr": 70,
-     "callers": 4
     }
    ]
   },
@@ -725,10 +705,58 @@
    ]
   },
   {
+   "key": "E",
+   "name": "OPTION 选项定义表/调试",
+   "count": 8,
+   "instr": 5971,
+   "entries": [
+    {
+     "fn": "0x242D7",
+     "instr": 1992,
+     "callers": 1
+    },
+    {
+     "fn": "0x2AA0F",
+     "instr": 816,
+     "callers": 2
+    },
+    {
+     "fn": "0x2578C",
+     "instr": 787,
+     "callers": 2
+    },
+    {
+     "fn": "0x2BAB7",
+     "instr": 747,
+     "callers": 1
+    },
+    {
+     "fn": "0x2B0AC",
+     "instr": 529,
+     "callers": 1
+    },
+    {
+     "fn": "0x2B4FA",
+     "instr": 457,
+     "callers": 11
+    },
+    {
+     "fn": "0x71277",
+     "instr": 376,
+     "callers": 1
+    },
+    {
+     "fn": "0x2B89C",
+     "instr": 267,
+     "callers": 1
+    }
+   ]
+  },
+  {
    "key": "I",
    "name": "输入轮询/光标包装",
-   "count": 22,
-   "instr": 6006,
+   "count": 21,
+   "instr": 5949,
    "entries": [
     {
      "fn": "0x3FBDC",
@@ -834,59 +862,6 @@
      "fn": "0x3CD9C",
      "instr": 66,
      "callers": 3
-    },
-    {
-     "fn": "0x5C001",
-     "instr": 57,
-     "callers": 5
-    }
-   ]
-  },
-  {
-   "key": "E",
-   "name": "OPTION 选项定义表/调试",
-   "count": 8,
-   "instr": 5971,
-   "entries": [
-    {
-     "fn": "0x242D7",
-     "instr": 1992,
-     "callers": 1
-    },
-    {
-     "fn": "0x2AA0F",
-     "instr": 816,
-     "callers": 2
-    },
-    {
-     "fn": "0x2578C",
-     "instr": 787,
-     "callers": 2
-    },
-    {
-     "fn": "0x2BAB7",
-     "instr": 747,
-     "callers": 1
-    },
-    {
-     "fn": "0x2B0AC",
-     "instr": 529,
-     "callers": 1
-    },
-    {
-     "fn": "0x2B4FA",
-     "instr": 457,
-     "callers": 11
-    },
-    {
-     "fn": "0x71277",
-     "instr": 376,
-     "callers": 1
-    },
-    {
-     "fn": "0x2B89C",
-     "instr": 267,
-     "callers": 1
     }
    ]
   },
@@ -1016,8 +991,8 @@
   {
    "key": "O",
    "name": "其它引擎 syscall",
-   "count": 14,
-   "instr": 2933,
+   "count": 13,
+   "instr": 2862,
    "entries": [
     {
      "fn": "0x6B4CC",
@@ -1078,11 +1053,6 @@
      "fn": "0x3D17D",
      "instr": 74,
      "callers": 1
-    },
-    {
-     "fn": "0x47385",
-     "instr": 71,
-     "callers": 4
     },
     {
      "fn": "0x7088D",
