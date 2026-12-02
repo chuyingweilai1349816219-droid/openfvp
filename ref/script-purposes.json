@@ -2001,10 +2001,10 @@
    "next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体"
   },
   "0x23CB6": {
-   "purpose": "控制脉冲（ControlPulse×1；46 条指令）",
-   "evidence": "syscall 统计：ControlPulse×1；5 个调用点；写全局 g83,g84,g85,g86",
-   "confidence": "G",
-   "next": "具体作用的图元/界面未定：下一步读调用者 0x235C9, 0x23827 与函数体"
+   "purpose": "**大清理（0 参，46 条）**：`ControlPulse()`（syscall 9）→ `0x3C277()` → `0x3C415()` → `0x23FD1(false)` → `0x374E8(F,F,F)` → 对 `0x235C9` 逐个释放 **93..98、796、795** 八个图元 → `0x56903()` → **`g83/g84/g85/g86 = 1`**、**`g200 = false`** → 若 `g206 == true` 则 `0x39D8E(0)` → `0x23827()`（ThreadNext）。",
+   "evidence": "initstack[0,0]；函数体 0x23CB6..0x23D41（46 条）；0x23CB9 `syscall 9`（ControlPulse）；0x23CBC `call 0x3C277`；0x23CC1 `call 0x3C415`；0x23CC7 `call 0x23FD1(false)`；0x23CCF `call 0x374E8(F,F,F)`；释放八连：0x23CD6（93）、0x23CDD（94）、0x23CE4（95）、0x23CEB（96）、0x23CF2（97）、0x23CF9（98）、0x23D01（796）、0x23D09（795）均 `call 0x235C9`；0x23D0E `call 0x56903`；0x23D13/0x23D18/0x23D1D/0x23D22 四个 `pushint8 1` -> `popglobal 83/84/85/86`；0x23D27 `pushfalse` -> 0x23D28 `popglobal 200`；0x23D2B `g206 == true` -> 0x23D30 `jmpcond 0x23D41`；真 0x23D37 `call 0x39D8E(0)` -> 0x23D3C `call 0x23827`；`ret`。",
+   "confidence": "A",
+   "next": "`g83..g86` 四个「置 1」标志的语义未定；`0x3C277`/`0x3C415`/`0x23FD1`/`0x56903`/`0x39D8E` 未读；八个被释放图元（93..98 + 795/796）的界面归属未查"
   },
   "0x23D43": {
    "purpose": "图元 alpha/淡入淡出设置 + 图元混合模式设置（PrimSetAlpha×2、PrimSetBlend×1、PrimExitGroup×1、Rand×1、ThreadExit×1；236 条指令）",
@@ -2025,10 +2025,10 @@
    "next": "`g1422` 语义未定；`0x242D7`/`0x2560A`/`0x2578C` 三个实现未读；`'[DB_CODE] not Found.'` 是本作脚本里少见的**调试输出**，可作为「分派表有空洞」的证据"
   },
   "0x269EF": {
-   "purpose": "图元可见性设置（PrimSetDraw×2；48 条指令）",
-   "evidence": "syscall 统计：PrimSetDraw×2；1 个调用点；写全局 （无）",
-   "confidence": "G",
-   "next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体"
+   "purpose": "**遍历行按条件显示/隐藏（0 参，48 条）**：扫 `local0 = 0 .. g1314 − 1`：若 **类型 `garr[1336][local0] == 3` 且 `garr[1352][local0] == g1408` 且键 `garr[1353][local0] == 33`** ⇒ 当 **`g1380 == 0`** 时 `PrimSetDraw(garr[1337][local0]+1, 1)`（显示），`g1380 != 0` 时**什么都不做**；否则（三条件任一不满足）⇒ `PrimSetDraw(garr[1337][local0]+1, 0)`（隐藏）。",
+   "evidence": "initstack[0,1]；函数体 0x269EF..0x26A61（48 条）；0x269F2 `pushint8 0` -> 0x269F4 `copystack 0`；0x269F6 `local0 < g1314` -> 0x269FC `jmpcond 0x26A61`（结束）；三条件：0x26A03 `garr_read 1336 == 3`、0x26A0B `garr_read 1352 == g1408`、0x26A15 `garr_read 1353 == 33` -> 0x26A12/0x26A1B 两次 `logand` -> 0x26A1C `jmpcond 0x26A55`（不满足 -> 进位）… 实际 0x26A1C `jmpcond 0x26A55` 跳到进位；命中后 0x26A21 `g1380 == 0` -> 0x26A27 `jmpcond 0x26A43`；真：0x26A36 `syscall 79`（PrimSetDraw, 1）-> 0x26A39 `jmp 0x26A61`（**直接结束**）；假：0x26A3E `jmp 0x26A55`（进位）；未命中：0x26A4D `syscall 79`（PrimSetDraw, 0）-> 0x26A50 `jmp 0x26A61`（结束）。",
+   "confidence": "A",
+   "next": "命中且 `g1380 != 0` 时**跳到进位继续扫**、其它两路都直接结束 —— 控制流不对称，按指令直译；`g1380`/`g1408` 语义未定；键 33 与类型 3 的组合含义未证"
   },
   "0x291EB": {
    "purpose": "图元 UV 设置（PrimSetUV×1；449 条指令）",
@@ -3003,10 +3003,10 @@
    "next": "具体作用的图元/界面未定：下一步读调用者 0x706CB 与函数体"
   },
   "0x6E37B": {
-   "purpose": "文本清空 + 图元移出父组（TextClear×1、PrimGroupOut×1、PrimSetNull×1、GraphLoad×1；45 条指令）",
-   "evidence": "syscall 统计：TextClear×1、PrimGroupOut×1、PrimSetNull×1、GraphLoad×1；1 个调用点；写全局 （无）",
-   "confidence": "G",
-   "next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体"
+   "purpose": "**三段批量清理（0 参，45 条）**：① `i = 12..31` 逐个 `TextClear(i)`（syscall 111）；② `i = 2500..3499` 逐个 `PrimGroupOut(i)` + `PrimSetNull(i)`；③ `i = 2500..3499` 逐个 `GraphLoad(i, false)`。",
+   "evidence": "initstack[0,1]；函数体 0x6E37B..0x6E3E5（45 条）；0x6E37E `pushint8 12` -> 0x6E380 `copystack 0`；第一段：0x6E384 `local0 <= 31` -> 0x6E387 `jmpcond 0x6E39D`；循环体 0x6E38E `syscall 111`（TextClear）+ 0x6E395 `local0 + 1` -> 0x6E398 `jmp 0x6E382`；第二段：0x6E39D `pushint16 2500` -> 0x6E3A0 `copystack 0`；0x6E3A4 `local0 <= 3499` -> 0x6E3A8 `jmpcond 0x6E3C3`；循环体 0x6E3AF `syscall 75`（PrimGroupOut）+ 0x6E3B4 `syscall 80`（PrimSetNull）+ 进位 -> 0x6E3BE `jmp 0x6E3A2`；第三段：0x6E3C3 `2500` -> 0x6E3C6 `copystack 0`；0x6E3CA `local0 <= 3499` -> 0x6E3CE `jmpcond 0x6E3E5`；循环体 0x6E3D5 `pushfalse` -> 0x6E3D6 `syscall 22`（GraphLoad）+ 进位 -> 0x6E3E0 `jmp 0x6E3C8`。",
+   "confidence": "A",
+   "next": "文本图元段 **12..31**（20 个）与 UI 图元段 **2500..3499**（1000 个）在这里同时被清 —— 这是「全清」函数；2500..3499 被清两遍（先 null 再 GraphLoad(false)）的原因未证"
   },
   "0x6E46B": {
    "purpose": "引擎命令组合（InputGetRepeat×1；129 条指令）",
@@ -3159,10 +3159,10 @@
    "next": "具体作用的图元/界面未定：下一步读调用者 0x70707 与函数体"
   },
   "0x7120B": {
-   "purpose": "图元可见性设置（PrimSetDraw×2；45 条指令）",
-   "evidence": "syscall 统计：PrimSetDraw×2；1 个调用点；写全局 （无）",
-   "confidence": "G",
-   "next": "具体作用的图元/界面未定：下一步读调用者 0x6BCCD, 0x70707 与函数体"
+   "purpose": "**创建/更新某行的复合图元（1 参，45 条）**：`0x70707(garr[1337][arg1]+1, 2501, 425, 788, 70, 70, garr[1339][arg1], garr[1340][arg1], 2503)`（9 实参）→ 若 **`0x6BCCD(garr[1352][arg1]) == 0` 且 `!= false`** ⇒ `PrimSetDraw(garr[1337][arg1]+1, 1)`（显示），否则 ⇒ `PrimSetDraw(…, 0)`（隐藏）。",
+   "evidence": "initstack[1,0]（args 槽 254 = arg1）；函数体 0x7120B..0x71275（45 条）；0x7120E `garr[1337][arg1] + 1` + 0x71216 `2501` + 0x71219 `425` + 0x7121C `788` + 0x7121F `70` + 0x71221 `70` + 0x71223 `garr[1339][arg1]` + 0x71228 `garr[1340][arg1]` + 0x7122D `2503` -> 0x71230 `call 0x70707`；判据：0x71237 `garr[1352][arg1]` -> 0x7123A `call 0x6BCCD` -> 0x71240 `pushint8 0` + 0x71242 `eq`；0x71245 `garr[1352][arg1]` -> 0x71248 `call 0x6BCCD` -> 0x7124E `pushfalse` + 0x7124F `neq` -> 0x71250 `logand` -> 0x71251 `jmpcond 0x71268`；真：0x7125E `pushint8 1` -> 0x71260 `syscall 79`（PrimSetDraw）；假：0x71270 `pushint8 0` -> 0x71272 `syscall 79`。",
+   "confidence": "A",
+   "next": "`0x70707`（9 实参）未读；`425/788/70/70/2503` 五个立即数的语义未定（尺寸/层/组？）；判据「== 0 且 != false」的写法又是「冗余双判」"
   },
   "0x71277": {
    "purpose": "图形装载 + 图元加入父组（GraphLoad×20、PrimGroupIn×5、ThreadNext×1、InputGetRepeat×1、ThreadExit×1、TextClear×1；376 条指令）",
@@ -3465,10 +3465,10 @@
    "next": "所属章节/子场景未定：下一步沿调用者往上找（本章体或子场景体）"
   },
   "0x26965": {
-   "purpose": "OPTION 表初始化：g1587/g1588/g1589/g1574 与 g3012 比较，然后 `0x709B4`+`0x71821` 写行（键 200）",
-   "evidence": "0x26965 47 条：连续 `g1589/g1587/g1588/g1574 neq g3012` → T；再 `200 g3012` → c0x709B4、c0x71821",
-   "confidence": "G",
-   "next": "g1587..1589 与 g3012 的语义（页/项？）未定"
+   "purpose": "**同步 `g3012`（0 参，47 条）**：`local0 = false`；若 `g3012` 与 `g1589`、`g1587`、`g1588`、`g1574` **四个全局都不相等** ⇒ `local0 = true`；`local0 == true` ⇒ **`g3012 = -1`** 并 `0x709B4(200, g3012)` + `0x71821()`；否则 ⇒ **`g3012 = g1589`** 并同样 `0x709B4(200, g3012)` + `0x71821()`。",
+   "evidence": "initstack[0,1]；函数体 0x26965..0x269E1（47 条）；0x26968 `pushfalse` -> 0x26969 `copystack 0`；四段不等判断：0x2696E `g1589 != g3012` -> 0x26972 `jmpcond 0x2697A`；为真 0x26977 `pushtrue` -> 0x26978 `copystack 0`；0x2697D `g1587 !=` -> 0x26981 `jmpcond 0x26989`；真 0x26986 -> `copystack 0`；0x2698C `g1588 !=` -> 0x26990 `jmpcond 0x26996`；真 0x26995 -> `copystack 0`；0x2699B `g1574 !=` -> 0x2699F `jmpcond 0x269A7`；真 0x269A4 -> `copystack 0`；0x269A7 `local0 == true` -> 0x269AB `jmpcond 0x269CB`；真：0x269B0 `pushint8 1` + 0x269B2 `neg` -> 0x269B3 `popglobal 3012`；0x269B6 `200` + `g3012` -> 0x269BC `call 0x709B4`；0x269C1 `call 0x71821` -> 0x269C6 `jmp 0x269E1`；否则 0x269CB `g1589` -> 0x269CE `popglobal 3012`；0x269D1 同样 `0x709B4(200, g3012)`、0x269DC `0x71821`。",
+   "confidence": "A",
+   "next": "`g3012` 与 `g1589/g1587/g1588/g1574` 五个全局的语义未定（`g1589` 在 §4.82/§4.87 出现过，控制淡入淡出时长）；`0x71821` 未读；「四个都不相等 → -1」的意图未证"
   },
   "0x269E3": {
    "purpose": "转发包装：1 个实参 → `0x73060`（图元 sprite 配置 + 图元加入父组（Pr…）",
