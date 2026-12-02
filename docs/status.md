@@ -218,7 +218,12 @@
 **已办（第 219 轮）**：`ref/script-callgraph.json` 已按 `ThreadStart` 口径重冻结
 （线程入口 22→**19**、`never_only` 1,186→**1,189**），证据见 `docs/script-map.md` §10。
 
-### 第 221 轮小结（栈帧布局与形参槽位公式）
+### 第 221 轮小结（栈帧布局与形参槽位公式；零调用桶开工）
+
+- **零调用桶开工**：新增 `ref/script-zero-purposes.json` + `scripts/apply-zero-purposes.py`；
+  第 1 条落地 = **`0x22F48` 脚本主入口 + 主循环**（394 条，A 类，详见 `docs/script-map.md` §11.5）。
+  进度 **1 / 1,189（指令 1.5%）**，仍待做 **1,185**。顺带定位 `g74 = 3` 写者 `0x59087`
+  的调用点 = 主循环里的 `0x23320`。
 
 - exe 4 个 handler（`0x445890` initstack / `0x4458c0` call / `0x445c20` pushstack /
   `0x444580` 帧初始化）逐指令读出：帧条目 8 B、帧头 byte0 = argc、`0x820` = 栈顶、

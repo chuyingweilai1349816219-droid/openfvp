@@ -14,6 +14,7 @@
 import io
 import json
 import os
+import subprocess
 import sys
 from collections import Counter
 
@@ -25,6 +26,7 @@ REF = os.path.join(ROOT, 'ref', 'script-zero-calls.json')
 HCB = os.path.join(r'C:\Users\Mechrevo\Downloads', '五彩斑斓的世界HD',
                    'iroseka.hcb')
 
+WANT_PURPOSES = 1
 WANT_COUNT = 1189
 WANT_INSTR = 25630
 WANT_PROFILE = {'有 syscall': 47, '无 syscall 但写全局': 242,
@@ -51,10 +53,18 @@ def check_frozen(d):
     for a in WANT_PRESENT:
         if '0x%05X' % a not in fns:
             fails.append('0x%05X 不在桶里' % a)
-    for r in d.get('functions') or []:
-        if r.get('purpose') is not None:
-            fails.append('%s 不应已有 purpose（本轮只盘点）' % r['fn'])
-            break
+    filled = [r for r in d.get('functions') or [] if r.get('purpose')]
+    if len(filled) != WANT_PURPOSES:
+        fails.append('已写用途的函数 %d != %d' % (len(filled), WANT_PURPOSES))
+    main = [r for r in d.get('functions') or [] if r['fn'] == '0x22F48']
+    if main:
+        r = main[0]
+        if not (r.get('purpose') and r.get('purpose_evidence')):
+            fails.append('0x22F48 缺 purpose/purpose_evidence')
+        if r.get('purpose_confidence') != 'A':
+            fails.append('0x22F48 confidence = %r != A' % r.get('purpose_confidence'))
+    else:
+        fails.append('0x22F48 不在桶里')
     return fails
 
 
@@ -94,12 +104,35 @@ def check_hcb(d):
     return fails
 
 
+def purposes_gate():
+    """零调用桶的人工结论源必须与索引一致（purpose 字段由 apply 脚本写入）。"""
+    fails = []
+    ap = os.path.join(ROOT, 'scripts', 'apply-zero-purposes.py')
+    if not os.path.isfile(ap):
+        fails.append('缺 scripts/apply-zero-purposes.py')
+        return fails
+    r = subprocess.run([sys.executable, ap, '--check'],
+                       capture_output=True, text=True)
+    print('   apply-zero-purposes --check rc=%d %s'
+          % (r.returncode, (r.stdout or '').strip().splitlines()[:1]))
+    if r.returncode != 0:
+        fails.append('零调用桶用途源与索引不一致（apply-zero-purposes --check）')
+    src = os.path.join(ROOT, 'ref', 'script-zero-purposes.json')
+    if os.path.isfile(src):
+        n = len(json.load(io.open(src, encoding='utf-8'))['purposes'])
+        if n != WANT_PURPOSES:
+            fails.append('script-zero-purposes.json 条目 %d != %d'
+                         % (n, WANT_PURPOSES))
+    return fails
+
+
 def main():
     if not os.path.isfile(REF):
         print('verify_script_zero_calls: FAIL missing %s' % REF)
         return 1
     d = json.load(io.open(REF, encoding='utf-8'))
     fails = check_frozen(d)
+    fails += purposes_gate()
     if os.path.isfile(HCB):
         fails += check_hcb(d)
     else:

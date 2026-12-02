@@ -1,0 +1,12 @@
+{
+ "schema": "fvp-script-zero-purposes/1",
+ "note": "零调用桶（ref/script-zero-calls.json，1,189 个）的人工结论源。每条必须有「用途一句话 + 地址 + 证据」；未定的写 purpose_next。由 scripts/apply-zero-purposes.py 合并进 ref/script-zero-calls.json。",
+ "purposes": {
+  "0x22F48": {
+   "purpose": "**脚本主入口**（`initstack[0,0]`，394 条）：初始化全局与选项默认值 → 设置音频路径/光标/退出模式 → 进入**无限主循环**（`0x23311`）：`ThreadNext` 让出一帧 → 若 `g0 == true` 走 `0x2336A`（只调 `0x23380` 复位调色板/tile）→ 否则 `0x23320 call 0x59087`（按键/控制脉冲）→ 清 `g106` 后按 `g1667` 决定是否 `0x42AC6` 转场 + `0x74185` 取章节 → `g106 != 0` 时 `0x23A4C` 存档→读档 → `0x23376` 转发到 `0x7DC5F` 章节调度器 → `0x23FDB(0)` 关跳过模式 → `0x239BC` → `jmp 0x23311`。",
+   "purpose_evidence": "0x22F4B..0x22F92 初始化 `g0/g2=false、g6=1、g7=0`、由 `g0/g2` 置 `g4`；0x22F95 `SysProjFolder('')`；0x22FE2..0x23009 四条音频路径串（`voice/01001530`、`se/201`、`se_sys/001`、`se_env/001`）；0x22FB1/0x22FC4/0x22FD1/0x23016 = 四个 OPTION 出厂默认值 setter（`0x6CBE6`/`0x6CC4F`/`0x6CC77`/`0x6CC18`）；0x2301B `call 0x017EF`（调色板）；0x2302C..0x2318C **16 次** `call 0x69E2B`；0x23195 `call 0x6CCE0`；0x231A6/0x232BC/0x232E9 `CursorChange`；0x232DA `ExitMode(2)`；**主循环**：0x23311 `call 0x23827`(ThreadNext) → 0x23316 `g0 == true` 判断（`0x2331B jmpcond 0x2336A`）→ 0x23320 `call 0x59087` → 0x23326 `g106=0`、0x2332F `g1667==1` 判断 → 0x23337 `call 0x42AC6(1,false)`、0x2333C `call 0x74185` → 0x23342 `g106 = pushtemp` → 0x23349 `g106==false` 判断 → 0x2334F `call 0x23A4C` → 0x23354 `call 0x23376`（其 body 只有 `call 0x7DC5F`）= 章节调度器 → 0x2335B `call 0x23FDB(0)` → 0x23360 `call 0x239BC` → 0x2336F `jmp 0x23311`；`g106` 全脚本唯二写点在 0x23326/0x23342（都在本函数）。",
+   "purpose_confidence": "A",
+   "purpose_next": "① `g0` 全脚本**唯一**写点是 0x22F4C 置 false ⇒ 0x23316/0x232BF 的 `g0 == true` 分支在纯脚本意义下不可达，**疑似引擎写入**，下一步查 exe 侧脚本全局数组 `global[0]` 的写点；② `0x2336A` 分支为何只调 `0x23380` 就回循环；③ 主循环里 `0x74185` 的返回值（`pushtemp`）为何就是章节号。"
+  }
+ }
+}
