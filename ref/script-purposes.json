@@ -627,10 +627,10 @@
    "next": null
   },
   "0x35F1A": {
-   "purpose": "文本输出尺寸换算：`FloatToInt` 后调 `TextOutSize`（43 条指令）",
-   "evidence": "0x35F1A 43 条指令；syscall FloatToInt、TextOutSize；26 调用点",
-   "confidence": "G",
-   "next": "换算系数未定"
+   "purpose": "**`TextOutSize` 文本尺寸设置（3 参，带 ×1.4 缩放与 64/32 上限）**：`x = FloatToInt(arg2 × 1.4)`（`>= 64` 截成 64）、`y = FloatToInt(arg3 × 1.4)`（`>= 32` 截成 32）→ `TextOutSize(arg1, x, y)`（syscall 120）。",
+   "evidence": "initstack[3,2]（args 槽 252..254 = arg1..arg3）；函数体 0x35F1A..0x35F76（43 条）；0x35F23 `arg2 != false` -> 0x35F27 `jmpcond 0x35F3A`；为真 0x35F2C `arg2 × 1.4`（`pushfloat 1068708659` = **1.4**）-> 0x35F34 `syscall 20`（FloatToInt）-> 0x35F38 `copystack 0`；0x35F3A `local0 >= 64` -> 0x35F3F `jmpcond 0x35F48`；为真 0x35F44 `pushint8 64` -> 0x35F46 `copystack 0`；0x35F48 `arg3 != false` -> 0x35F4C `jmpcond 0x35F6D`；为真 0x35F51 `arg3 × 1.4` -> 0x35F59 `syscall 20` -> 0x35F5D `copystack 1`；0x35F5F `local1 >= 32` -> 0x35F64 `jmpcond 0x35F6D`；为真 0x35F69 `pushint8 32` -> 0x35F6B `copystack 1`；0x35F6D `arg1, local0, local1` -> 0x35F73 `syscall 120`（TextOutSize）；`ret`。",
+   "confidence": "A",
+   "next": "**第四个缩放常数 `1.4`**（此前 1.875/1.6875/1.24）；上限 64/32 是什么单位（半角字符数？）未证；与 `0x35FA0` 只差 syscall（120 vs 126）"
   },
   "0x6BCCD": {
    "purpose": "表项 getter（名前函数共用）：arg → `global[2631+6n]`（2631/2637/2643/2649/2655/2661/2667/2673/2679…）",
@@ -663,10 +663,10 @@
    "next": "与 0x4166E（1,491 调用）的差异未定"
   },
   "0x35FA0": {
-   "purpose": "文本字号设置包装：`FloatToInt` 后调 `TextSize`（43 条指令）",
-   "evidence": "0x35FA0 43 条指令；syscall FloatToInt、TextSize；21 调用点",
-   "confidence": "G",
-   "next": null
+   "purpose": "**`TextSize` 文本尺寸设置（3 参，与 `0x35F1A` 逐条同形，只把 syscall 120 换成 126）**：`x = FloatToInt(arg2 × 1.4)`（`>= 64` 截 64）、`y = FloatToInt(arg3 × 1.4)`（`>= 32` 截 32）→ `TextSize(arg1, x, y)`（syscall 126）。",
+   "evidence": "initstack[3,2]；函数体 0x35FA0..0x35FFC（43 条）；0x35FA9 `arg2 != false` -> 0x35FAD `jmpcond 0x35FC0`；为真 0x35FB4 `arg2 × 1.4`（`pushfloat 1068708659`）-> 0x35FBA `syscall 20` -> 0x35FBE `copystack 0`；0x35FC2 `local0 >= 64` -> 0x35FC5 `jmpcond 0x35FCE`；截断 0x35FCA `64`；0x35FD0 `arg3 != false` -> 0x35FD2 `jmpcond 0x35FF3`；为真 0x35FD9 `arg3 × 1.4` -> 0x35FDF `syscall 20` -> 0x35FE3 `copystack 1`；0x35FE7 `local1 >= 32` -> 0x35FEA `jmpcond 0x35FF3`；截断 0x35FEF `32`；0x35FF3 `arg1, local0, local1` -> 0x35FF9 `syscall 126`（TextSize）；`ret`。",
+   "confidence": "A",
+   "next": "`TextOutSize`(120) 与 `TextSize`(126) 的区别未从引擎侧确认（一个可能是「输出尺寸」另一个是「排版尺寸」）；其余同 `0x35F1A`"
   },
   "0x531AB": {
    "purpose": "文本窗口图元显隐组合 A：用 `PrimSetDraw` 组合切换窗口图元 301/302/305/306 的显隐（判 global[107] 状态）",
@@ -1455,10 +1455,10 @@
    "next": null
   },
   "0x76DE1": {
-   "purpose": "线程入口：立绘差分附带的动画线程（42 条指令）",
-   "evidence": "被 `0x76BBF` 在 0x76C37 作为线程入口压栈（initstack 入口，无任何 call 指向）；42 条指令",
-   "confidence": "G",
-   "next": null
+   "purpose": "**闪烁动画死循环线程（0 参，42 条）**：`pushint8 0 + jmpcond`（永不跳，编译产物）→ `0x23827()`（ThreadNext）→ **四段 `0x3F389`（MotionAlpha 执行器，各 400ms）**：`(487, false, 255, 400, 0, false, true, false)`、`(488, false, 0, 400, 1, false, true, false)`、`(487, false, 0, 400, 0, false, true, false)`、`(488, false, 255, 400, 1, false, true, false)` → **无条件跳回开头**（无限循环）。",
+   "evidence": "initstack[0,0]；函数体 0x76DE1..0x76E43（42 条）；0x76DE4 `pushint8 0` -> 0x76DE6 `jmpcond 0x76E43`（int 0 不是 bool ⇒ 永不跳）；0x76DEB `call 0x23827`（ThreadNext）；四段 MotionAlpha：0x76DFF（prim 487, 255→0, 400ms, 模式 0）、0x76E12（prim 488, 0→255, 400ms, 模式 1）、0x76E25（prim 487, 0, 400ms, 模式 0）、0x76E39（prim 488, 255, 400ms, 模式 1）；0x76E3E `jmp 0x76DE4`（回循环）；0x76E43 `ret`（**不可达**）。",
+   "confidence": "A",
+   "next": "这段是「两个图元交替淡入淡出」的循环动画，但**跳回用的是 0x76DE4（跳过 ThreadNext）** —— 只有第一轮让出线程，之后不再让出；是否为原版笔误未证；prim 487/488 属哪层未查"
   },
   "0x7C1B5": {
    "purpose": "线程入口：特效 `EF_syouki` 的 MotionMoveTest 等待线程",
@@ -2013,10 +2013,10 @@
    "next": "具体作用的图元/界面未定：下一步读调用者 0x2354B, 0x2361E 与函数体"
   },
   "0x24001": {
-   "purpose": "图元 alpha/淡入淡出设置 + 图元清空（PrimSetAlpha×1、PrimSetNull×1；43 条指令）",
-   "evidence": "syscall 统计：PrimSetAlpha×1、PrimSetNull×1；1 个调用点；写全局 g283",
-   "confidence": "G",
-   "next": "具体作用的图元/界面未定：下一步读调用者 0x234E5, 0x2361E 与函数体"
+   "purpose": "**启动/清理动画图元 291（2 参，43 条）**：`arg1 != 1` ⇒ `PrimSetNull(291)`（syscall 80）后 `ret`；`arg1 == 1` ⇒ （编译器冗余的 `arg1 == false` 检查）→ `arg2 == false` ⇒ `arg2 = 0` → **`g283 = (arg2 == 0 ? 0 : 1)`** → `0x23827()`（ThreadNext）→ `0x234E5(291, false, −1)` → `0x2361E(291, 5)`（入组 5）→ `PrimSetAlpha(291, 200)`。",
+   "evidence": "initstack[2,0]（args 槽 253/254 = arg1/arg2）；函数体 0x24001..0x24070（43 条）；0x24004 `arg1 == 1` -> 0x24009 `jmpcond 0x2406A`（不等 1 -> PrimSetNull 支）；0x2400E `arg1 == false`（`arg1` 已 == 1，此判恒假）-> 0x24012 `jmpcond 0x2401B`；0x24017 `0` -> 0x24019 `copystack 253`（**不可达**）；0x2401B `arg2 == false` -> 0x2401F `jmpcond 0x24028`；真 0x24024 `0` -> 0x24026 `copystack 254`；0x24028 `arg2 == 0` -> 0x2402D `jmpcond 0x2403C`；真 0x24032 `0` -> 0x24034 `popglobal 283`；否则 0x2403C `1` -> 0x2403E `popglobal 283`；0x24041 `call 0x23827`；0x24046 `291, false, -1` -> 0x2404D `call 0x234E5`；0x24052 `291, 5` -> 0x24057 `call 0x2361E`；0x2405C `291, 200` -> 0x24062 `syscall 77`（PrimSetAlpha）；`ret`；0x2406A `291` -> 0x2406D `syscall 80`（PrimSetNull）。",
+   "confidence": "A",
+   "next": "`g283` 语义未定；`0x234E5(291, false, -1)` 的第三实参 -1（位置？层？）未证；组号 5 与 §4.46 组表未对"
   },
   "0x2426A": {
    "purpose": "**按编号分派到三个实现（1 参，34 条）**：`arg1 ∈ {1, 0, false}` ⇒ `g1422 = 1` + `0x242D7()`；`arg1 == 2` ⇒ `0x2560A()`；`arg1 == 3` ⇒ `0x2578C()`；其它 ⇒ `Debmess('[DB_CODE] not Found.', arg1)`（syscall 13）。",
@@ -3897,10 +3897,10 @@
    "next": "这几列属于哪张表（OPTION 1336..1357 / CG 1368..1374 / 其它）未逐列定，下一步按列号对照"
   },
   "0x67DB0": {
-   "purpose": "garr 表操作：读 garr[1336,1350,1351,1352]",
-   "evidence": "0x67DB0..0x67E14：garr_read=[1336, 1350, 1351, 1352]，garr_write=[]，call=[]",
-   "confidence": "G",
-   "next": "这几列属于哪张表（OPTION 1336..1357 / CG 1368..1374 / 其它）未逐列定，下一步按列号对照"
+   "purpose": "**某一行的「可用」判定（0 参，44 条）**：类型 `garr[1336][g1406]` 为 **10 或 11** ⇒ `false`；`garr[1350][g1406] == false` ⇒ `false`；否则若 `garr[1350] == true && garr[1351] == garr[1352]` 且类型 **!= 3** ⇒ `false`；其余情况返回 `true`。",
+   "evidence": "initstack[0,0]；函数体 0x67DB0..0x67E13（44 条）；0x67DB3 `garr[1336][g1406] == 10` 或 0x67DBC `== 11` -> 0x67DC5 `logor` -> 0x67DC6 `jmpcond 0x67DD2`；为真 0x67DCB `pushfalse` -> 0x67DCC `ret2`；0x67DD2 `garr[1350] == false` -> 0x67DDA `jmpcond 0x67DE6`；为真 0x67DDF `pushfalse` -> 0x67DE0 `ret2`；0x67DE6 `garr[1350] == true` 与 0x67DF1 `garr[1351] == garr[1352]` -> 0x67DFB `logand` -> 0x67DFC `jmpcond 0x67E11`；为假则 0x67E11 `pushtrue` -> 0x67E12 `ret2`（**返回 true**）；为真时 0x67E01 `garr[1336] != 3` -> 0x67E0A `jmpcond 0x67E11`；类型 != 3 时 0x67E0F `pushfalse` -> 0x67E10 `ret2`；类型 == 3 时 0x67E11 `pushtrue` -> `ret2`。",
+   "confidence": "A",
+   "next": "本函数的条件链**有冗余与反直觉处**（`garr[1350] == false` 与 `== true` 两段互斥判断后仍能走到 true 分支），已按指令直译；列 1350/1351/1352 的语义未定 —— 需结合 `0x71141`（§4.81）看"
   },
   "0x67FEA": {
    "purpose": "**带哨兵的处理分发（2 参，20 条）**：`arg2 == -1` ⇒ 直接 `ret`（哨兵值，不处理）；否则 **`arg3 == true`** ⇒ `0x68073(arg2, 128)`，否则 `0x68073(arg2, false)`。",
