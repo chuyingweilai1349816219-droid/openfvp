@@ -37,7 +37,7 @@ HEADLESS = os.path.join(ROOT, 'bin', 'fvp-headless.exe')
 BASELINE = os.path.join(HERE, 'text-prims-baseline.json')
 DUMP = os.path.join(OUT, 'verify-text-prims.txt')
 
-MIN_FRAMES = 40
+MIN_FRAMES = 150
 MIN_TEXT_FRAMES = 5
 
 fails = []
@@ -66,7 +66,7 @@ def run_once(hcb, fonts, dump_path):
         os.unlink(dump_path)
     env = dict(os.environ)
     env['FVP_CURSOR'] = '1600,530'
-    cmd = [HEADLESS, hcb, '--steps', '900000', '--typed-bool',
+    cmd = [HEADLESS, hcb, '--steps', '1400000', '--typed-bool',
            '--click', '2000', '--click-hold', '800',
            '--click-masks', '0x0D,0x0B,0x0F,0x104', '--key-mask', '2',
            '--cursor-jitter', '--pause-every', '10000', '--pause-len', '6000',
@@ -78,6 +78,29 @@ def run_once(hcb, fonts, dump_path):
     if not os.path.exists(dump_path):
         return None, (p.stdout or '') + (p.stderr or '')
     return io.open(dump_path, 'rb').read(), (p.stdout or '') + (p.stderr or '')
+
+
+def parse_layers(data):
+    """按帧统计每个 tw 的最大行数与是否可见（alpha>0）。返回 frames[step][tw] =
+    (max_lines, max_alpha)。"""
+    frames = {}
+    cur = None
+    for line in data.decode('utf-8', 'replace').splitlines():
+        line = line.strip()
+        if line.startswith('step='):
+            cur = int(line.split('=')[1])
+            frames[cur] = {}
+            continue
+        m = re.match(r'prim=(\d+) tw=(-?\d+) abs=(-?\d+),(-?\d+) draw=(\d+) '
+                     r'alpha=(\d+) lines=(\d+)', line)
+        if not m or cur is None:
+            continue
+        tw = int(m.group(2))
+        alpha = int(m.group(6))
+        lines = int(m.group(7))
+        prev = frames[cur].get(tw, (0, 0))
+        frames[cur][tw] = (max(prev[0], lines), max(prev[1], alpha))
+    return frames
 
 
 def parse(data):
@@ -147,10 +170,26 @@ def main(argv=None):
     check(all(p[7] > 0 and p[8] > 0 for p in prims), '所有 size 应为正')
     check(len(prims) > 0, '至少应有一个文本图元')
 
+    # 第 359 轮：正文层（tw=0）必须真的"可见"地渲染。上一轮只看了末尾帧就以为
+    # 正文没画，实际 99/113 个采样帧的 body alpha 是 153 或 255。
+    layers = parse_layers(d1)
+    body_visible = sum(1 for d in layers.values()
+                       if d.get(0, (0, 0))[0] > 0 and d.get(0, (0, 0))[1] > 0)
+    check(body_visible >= 20,
+          '正文层(tw=0)应有 ≥20 个可见帧（实际 %d）' % body_visible)
+    body_alpha = sorted({d[0][1] for d in layers.values() if 0 in d})
+    check(any(a > 0 for a in body_alpha),
+          '正文层应出现过 alpha>0（实测 alpha 取值 %r）' % body_alpha)
+
     sha = hashlib.sha256(d1).hexdigest()
     if '--write-baseline' in argv:
+        name_visible = sum(1 for d in layers.values()
+                           if d.get(8, (0, 0))[0] > 0 and
+                           d.get(8, (0, 0))[1] > 0)
         data = {'game': os.path.basename(hcb), 'frames': frames,
                 'text_frames': text_frames, 'prims': len(prims),
+                'body_visible_frames': body_visible,
+                'name_visible_frames': name_visible,
                 'sha256': sha}
         io.open(BASELINE, 'w', encoding='utf-8', newline='\n').write(
             json.dumps(data, indent=2, ensure_ascii=False) + '\n')

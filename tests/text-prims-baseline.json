@@ -1,7 +1,9 @@
 {
   "game": "iroseka.hcb",
-  "frames": 181,
-  "text_frames": 158,
-  "prims": 371,
-  "sha256": "74a19c7e7ac16716de2982aacc188d625dd5bfd72318dabe1c22c3972a664316"
+  "frames": 281,
+  "text_frames": 258,
+  "prims": 671,
+  "body_visible_frames": 51,
+  "name_visible_frames": 0,
+  "sha256": "87fd49663d5c8493251556e3b16dcc11cc1b929bbbbbada91f822b329e7d3cfa"
 }

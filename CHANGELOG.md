@@ -4,6 +4,23 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-03（四百九十四续）：更正上轮两条判断 —— 正文层确实渲染，人名层确实不可见
+
+第 359 轮（实现阶段第 22 轮）：
+
+- **更正 1（上轮误判）**：「正文层 `tw=0` 常 `lines=0`」——错。逐帧 dump 统计（1.4M 步、281 帧）显示
+  **正文层确实渲染**：`body_visible_frames = 51`，alpha 出现 **0 / 153 / 255**（153 即淡入中间态）。
+  误判原因：上一轮用 900k 步采样，而**正文要到 ~906k 步才开始**，正好卡在边界上。
+- **更正 2**：人名层 `tw=8` 有文本行（8 帧 `lines>0`），但 **alpha 在全部 281 帧恒为 0**
+  ⇒ `name_visible_frames = 0`，人名板从未可见。`?` 待查：是旁白本来无说话人（最可能），
+  还是 `MotionAlpha` 补间没被推进（`motion_active=0`，`FVP_DBG_MOTION` 日志里没出现 prim 552）。
+- **门禁升级**：`tests/verify_text_prims.py` 采样 900k → **1.4M**、`MIN_FRAMES` 40 → **150**；
+  新增「正文层可见帧 ≥ 20（实际 51）」与「正文层出现过 alpha>0」（**11 项全过**）。
+  基线 `tests/text-prims-baseline.json` 记录
+  `frames=281 text_frames=258 prims=671 body_visible_frames=51 name_visible_frames=0`。
+- **诚实负面**：仍未解决人名板不可见的根因；也没有对话（带说话人）的画面可验收。
+- **回归**：`tests/compare.py` 仍 **PASS**（默认路径未动）。
+
 ## [未发布] — 2026-12-03（四百九十三续）：文本图元几何落盘 + 确定性基线
 
 第 358 轮（实现阶段第 21 轮）：
