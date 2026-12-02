@@ -2031,10 +2031,11 @@ static void render_sprite(Gfx *g, GfxPrim *p, const GfxXf *xf)
             fprintf(stderr,
                     "sprite step=%llu name=%s img_xy=%d,%d prim_xy=%d,%d "
                     "img_wh=%dx%d scale=%.4f,%.4f rw,rh=%d,%d "
-                    "gx,gy=%.1f,%.1f anchor=%d\n",
+                    "gx,gy=%.1f,%.1f anchor=%d alpha=%d z=%d\n",
                     (unsigned long long)g_dbg_steps, s->name,
                     s->tex->img.x, s->tex->img.y, p->x, p->y, cw, ch, scx,
-                    scy, rw, rh, gx, gy, g->sprite_anchor);
+                    scy, rw, rh, gx, gy, g->sprite_anchor,
+                    (int)p->alpha, (int)p->z);
         }
         if (g->sprite_anchor == 1) {
             /* exe 语义：dest = 图头 + prim + 父链累加（无锚点，仅裁剪）。 */

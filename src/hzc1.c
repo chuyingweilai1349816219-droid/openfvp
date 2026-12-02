@@ -1,5 +1,8 @@
 /* FVP VM in C -- hzc1 / NVSG image decoder.  See hzc1.h and
  * fvp/docs/hzc1-format.md. */
+#include <stdio.h>
+#include <stdlib.h>
+
 #include "hzc1.h"
 
 #include <stdlib.h>
@@ -124,6 +127,23 @@ int hzc1_parse(const uint8_t *buf, size_t len, Hzc1Info *info)
     }
     if ((uint32_t)raw_len != info->uncompressed_size) {
         return HZC1_ERR_SIZE;
+    }
+    /* 诊断 FVP_DBG_HZC1=1：打印 44 字节头的关键字段 + 0x10..0x2B 原始字节。
+     * 用途：确认头里除了 w/h/x/y 之外还有没有"锚点/基线"字段（第 382–383 轮的立绘
+     * 落点分歧：两张图分别要"图头=中心"与"图头=脚"，怀疑头里有第三个坐标）。 */
+    if (getenv("FVP_DBG_HZC1") != NULL) {
+        unsigned k;
+
+        fprintf(stderr,
+                "hzc1 w=%u h=%u x=%u y=%u unk10=0x%04X fmt=%u frames=%u bytes:",
+                (unsigned)info->width, (unsigned)info->height,
+                (unsigned)info->x, (unsigned)info->y,
+                (unsigned)info->unknown_0x10, (unsigned)info->fmt,
+                (unsigned)info->frames);
+        for (k = 0x10; k < 0x2Cu && k < len; ++k) {
+            fprintf(stderr, " %02X", (unsigned)buf[k]);
+        }
+        fputc(0x0A, stderr);
     }
     info->raw_len = (size_t)raw_len;
     info->payload = buf + FVP_HZC1_HEADER_SIZE;
