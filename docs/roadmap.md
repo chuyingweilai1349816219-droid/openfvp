@@ -726,3 +726,13 @@ MISSING              0
 - 记录原版参考截图：`out/orig-ng2/ng-005.png`（OPTION 整屏）、`out/orig-story/*`（退出确认框）、
   `out/orig/orig-iroseka-f009.png`（开场天空）—— 均不入库。
 
+
+### 第 367 轮：人名板结案（本作不显示）+ 渲染确定性基线
+
+- 同帧双 dump（12M 步、121 帧）：`tw=8` 有文本的帧 111/121，但 alpha 全 0，且人名板位置附近
+  **没有可见 type=4 图片** ⇒ 结合 A 类证据（alpha==0 不画），结论是**脚本不显示人名板**，我们如实不画。
+  该条从"待修"改为"本作行为"。
+- 新设施 `--frame-hash-log FILE`：每帧画布 FNV-1a 指纹（8 字节，不含画面），可机检渲染确定性。
+- 新门禁 `tests/verify_render_determinism.py`（**6 项全过**，帧数 61、两次跑逐字节一致、
+  序列 sha256 与 `tests/render-hash-baseline.json` 一致）；已接入 `run_all`。
+

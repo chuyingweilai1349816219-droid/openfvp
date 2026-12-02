@@ -335,6 +335,12 @@ def build_steps(args):
                                'draw==0 skips; alpha==0 frame equals the '
                                'no-text frame byte for byte'))
 
+    # 4h9. render determinism (per-frame canvas fingerprints, needs game data)
+    vrd = os.path.join(HERE, 'verify_render_determinism.py')
+    steps.append(Step('verify_render_determinism.py', [PY, '-X', 'utf8', vrd],
+                      1800, note='two runs must produce identical per-frame '
+                                 'canvas fingerprints; sha256 matches baseline'))
+
     # 4h7. text-prim geometry determinism (needs the game data + font atlas)
     vtp = os.path.join(HERE, 'verify_text_prims.py')
     steps.append(Step('verify_text_prims.py', [PY, '-X', 'utf8', vtp], 1800,
