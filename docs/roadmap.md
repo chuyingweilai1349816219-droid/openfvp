@@ -396,3 +396,13 @@ MISSING              0
 - **下一步（实现主线）**：把 `jmpcond` 与比较/逻辑 opcode 一起改成原版类型语义，
   重跑 `ref/ref-900k.txt` 并逐段解释差异；之后菜单/回想/字体三个脚本侧界面才能真开起来。
 
+
+### 第 339 轮：`--typed-bool`（比较结果表示 + jmpcond 判假）
+
+- 新增 `FvpVM.typed_bool`、`fvp_vm_make_bool()`、`fvp_vm_cond_false()`，CLI/headless 加 `--typed-bool`
+  （默认关；`tests/compare.py --run` 仍 PASS，冻结基线未动）。
+- 单测：`tests/test_typedbool.c`（20 项）+ `tests/test_clickmenu.c`（21 项），均已接入 `make` 与 `run_all`。
+- **结论被证伪一条**：`0x25/0x27` 的"exe 极性"（`>=`/`<=`）与脚本 `0x38AA3` 的
+  `for (i = 52; i <= 88; i++)` 矛盾（循环永不终止）⇒ 默认极性才是原版行为；本轮只改值表示与 `jmpcond`。
+- 未完成：`--typed-bool` 下脚本仍卡在 `0x235C9` 循环、900k 步 0 行文本 → 下一轮定位该循环条件。
+

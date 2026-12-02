@@ -43,6 +43,9 @@ static void fvp_usage(FILE *f, const char *prog)
 "  --save-history FILE  restore the dialogue history ring from a save slot\n"
             "  --pc N           start at an explicit pc (research hook)\n"
             "  --timeline       use the virtual clock (ThreadSleep/ThreadWait wake by ms)\n"
+            "  --typed-bool     comparisons push FVP_BOOL and jmpcond judges by\n"
+            "                   type only (exe 0x445A30: jump iff type byte == 0;\n"
+            "                   int 0 counts as true)\n"
             "  --bool-type      jmpcond 只认 type==0 为假、比较类把真假写进类型（原版语义，\n"
             "                   会改变输出；默认关，见 docs/roadmap.md 第二步）\n"
             "  --no-threads     disable coroutine slots 0..31 (A/B against the old stub)\n"
@@ -569,6 +572,7 @@ int main(int argc, char **argv)
     int quiet = 0;
     int timeline = 0;
     int bool_type = 0;
+    int typed_bool = 0;
     int faithful_ops = 0;
     int cmp_matrix = 0;
     int legacy_frames = 1; /* 回归跑分口径：复现 ref/fvm_ref.py（见 --exe-frames） */
@@ -676,6 +680,8 @@ int main(int argc, char **argv)
             legacy_frames = 0;
         } else if (strcmp(a, "--timeline") == 0) {
             timeline = 1;
+        } else if (strcmp(a, "--typed-bool") == 0) {
+            typed_bool = 1;
         } else if (strcmp(a, "--bool-type") == 0) {
             bool_type = 1;
         } else if (strcmp(a, "--cmp-matrix") == 0) {
@@ -775,6 +781,7 @@ int main(int argc, char **argv)
     fvp_vm_init(&vm, &hcb, quiet);
     vm.timeline_on = timeline;
     vm.bool_type = bool_type;
+    vm.typed_bool = typed_bool;
     vm.faithful_ops = faithful_ops;
     vm.cmp_matrix = cmp_matrix;
     vm.legacy_frames = legacy_frames;

@@ -39,6 +39,9 @@ static void usage(FILE *f, const char *argv0)
     fprintf(f, "  --dump-scene FILE export the FVPS v4 scene "
                "(input for bin/fvp.exe --scene)\n");
     fprintf(f, "  --quiet           do not echo text\n");
+    fprintf(f, "  --typed-bool      comparisons push FVP_BOOL, jmpcond judges "
+"
+               "                    by type only (exe 0x445A30; int 0 is true)\n");
     fprintf(f, "  --bool-type       faithful bool semantics "
                "(comparisons push FVP_NULL for false; changes output)\n");
     fprintf(f, "  --faithful-ops    execute op 0x08/0x09, pushtemp and the "
@@ -197,7 +200,8 @@ int main(int argc, char **argv)
     int quiet = 0;
     int text_fixed = 0;
     int primhit_all = 0;
-    int bool_type = 0; /* --bool-type：原版的“类型即真假”语义（默认关，影响冻结基线） */ /* --primhit-all：诊断用，PrimHit 一律命中 */
+    int bool_type = 0;
+    int typed_bool = 0;   /* --typed-bool：比较压 FVP_BOOL，jmpcond 只看类型 */ /* --bool-type：原版的“类型即真假”语义（默认关，影响冻结基线） */ /* --primhit-all：诊断用，PrimHit 一律命中 */
     int cmp_matrix = 0; /* --cmp-matrix：只换 0x22..0x27 的类型对矩阵 */
     int faithful_ops = 0; /* --faithful-ops：按 exe 字节执行 0x08/0x09 等（见 ref/exe-vm-ops.json） */
     int exe_frames = 0;  /* --exe-frames：单一栈帧模型（exe 0x44473D） */
@@ -250,6 +254,8 @@ int main(int argc, char **argv)
             text_fixed = 1;
         } else if (strcmp(a, "--primhit-all") == 0) {
             primhit_all = 1;
+        } else if (strcmp(a, "--typed-bool") == 0) {
+            typed_bool = 1;
         } else if (strcmp(a, "--bool-type") == 0) {
             bool_type = 1;
         } else if (strcmp(a, "--cmp-matrix") == 0) {
@@ -411,6 +417,7 @@ int main(int argc, char **argv)
         gfx_set_prim_hit_all(gfx, 1);
     }
     vm.bool_type = bool_type;
+    vm.typed_bool = typed_bool;
     vm.faithful_ops = faithful_ops;
     vm.cmp_matrix = cmp_matrix;
     vm.legacy_frames = legacy_frames;

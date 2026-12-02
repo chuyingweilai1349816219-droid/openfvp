@@ -289,6 +289,17 @@ def build_steps(args):
                                'values; menu_every>0 injects bit 9 on the '
                                '0/N/2N-th click (down and up edges)'))
 
+    # 4h3. typed_bool: comparison representation + jmpcond false test
+    test_typedbool = tools.get('test_typedbool')
+    if not test_typedbool or not os.path.isfile(test_typedbool):
+        steps.append(Step('test_typedbool', None, 0,
+                          skip_reason='bin/test_typedbool.exe missing '
+                                      '(run: make test_typedbool)'))
+    else:
+        steps.append(Step('test_typedbool', [test_typedbool], 120,
+                          note='comparisons push FVP_BOOL; jmpcond judges by '
+                               'type only (int 0 is true, 0x3AD0F artifact)'))
+
     # 4i. animation tween core (Motion* timeline math, not wired to gfx yet)
     test_motion = tools['test_motion']
     if not os.path.isfile(test_motion):

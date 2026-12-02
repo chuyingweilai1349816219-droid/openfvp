@@ -4,6 +4,24 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-02（四百七十四续）：`--typed-bool`（比较值表示 + jmpcond 判假）+ 一条极性结论被证伪
+
+第 339 轮（实现阶段第 2 轮）：
+
+- **新能力**：`FvpVM.typed_bool` + CLI/headless `--typed-bool`（默认关）。成对做两件事 ——
+  ① 比较/逻辑/位测试的结果表示成真正 `FVP_BOOL`（`fvp_vm_make_bool()`）；
+  ② `jmpcond` 判假改成原版规则（`fvp_vm_cond_false()`：只认 `FVP_NULL` / `FVP_BOOL(0)`，
+  **int 0 算真**）。两个函数单独暴露便于单测。
+- **门禁**：新增 `tests/test_typedbool.c`（20 项：默认模式逐值不变、typed 下 int 0 / float 0.0 /
+  字符串算真、NULL 与 `BOOL(0)` 算假、NULL vm 安全），已接 `make test_typedbool` 与 `run_all`；
+  `tests/compare.py --run` 仍 **PASS**（冻结基线字节前缀不变，默认路径零回归）。
+- **重要更正（脚本自身证伪）**：旧文档按 "表 A/B + setcc" 推 `0x25 = a>=b`、`0x27 = a<=b`；
+  但脚本 `0x38AA3` 用 `0x25` 写 `for (i = 52; i <= 88; i++)` —— 若 0x25 是 `>=` 该循环永不终止。
+  ⇒ **默认极性（0x25 = le、0x27 = ge）才是原版行为**，setcc 方向需重判（可能是比较器返回 `b-a`）。
+  本轮据此只改值表示与 `jmpcond`，不动比较极性。
+- **实测负面**：`--typed-bool` 下脚本能走过 `0x3AD0F`，但 900k 步仍 **0 行文本**，卡在 `0x235C9`
+  （释放三连）循环；菜单门控 `0x3AF57` 是否因此被走到，下一轮用 `--pctrace` 复核。
+
 ## [未发布] — 2026-12-02（四百七十三续）：实现阶段开工 —— 合成输入掩码统一出口 + 菜单键位模型
 
 第 338 轮，主题切换：用户指示「暂停逐函数分析，按已定死的结论改引擎」。本轮是**实现阶段第一轮**。

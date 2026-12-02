@@ -432,12 +432,40 @@ static FvpValue fvp_op_mod(FvpVM *vm, const FvpValue *a, const FvpValue *b)
 /* 布尔结果该怎么表示。默认（bool_type == 0）= int 1/0 + 数值真假，这是冻结基准
  * 用的模型；bool_type == 1 = 原版的"类型即真假"：假 → FVP_NULL(type 0)，
  * 真 → int 1（type != 0）。见 vm.h 里 bool_type 的说明与 docs/roadmap.md。 */
-static FvpValue fvp_make_bool(FvpVM *vm, int b)
+FvpValue fvp_vm_make_bool(FvpVM *vm, int b)
 {
+    if (vm != NULL && vm->typed_bool) {
+        /* 类型布尔模式：结果是一个真正的 FVP_BOOL（原版 type 1），
+         * 假值用 FVP_BOOL(i = 0) 表示，这样 jmpcond 能把它和 int 0 区分开。 */
+        FvpValue v = fvp_value_bool();
+
+        v.i = b ? 1 : 0;
+        v.f = b ? 1.0 : 0.0;
+        return v;
+    }
     if (b) {
         return fvp_make_int(1);
     }
     return (vm != NULL && vm->bool_type) ? fvp_make_null() : fvp_make_int(0);
+}
+
+/* 内部别名：保持既有调用点不变。 */
+static FvpValue fvp_make_bool(FvpVM *vm, int b)
+{
+    return fvp_vm_make_bool(vm, b);
+}
+
+/* jmpcond 的判假：默认/ bool_type 沿用旧口径，typed_bool 走原版"类型字节"规则。 */
+int fvp_vm_cond_false(FvpVM *vm, const FvpValue *v)
+{
+    if (vm != NULL && vm->typed_bool) {
+        return v->type == (uint8_t)FVP_NULL ||
+               (v->type == (uint8_t)FVP_BOOL && v->i == 0);
+    }
+    if (vm != NULL && vm->bool_type) {
+        return v->type == (uint8_t)FVP_NULL;
+    }
+    return !fvp_value_truth(v);
 }
 
 /* 把本站的 FvpType 折算成**原版**的类型号（栈槽 +0 的那个字节）。
@@ -920,7 +948,12 @@ static void fvp_step(FvpVM *vm, FvpThread *t)
         /* 默认（bool_type == 0）：数值真假 —— int 0 算假。
          * bool_type == 1：照原版 handler 0x445a30 的 `cmpb $0x0,(%edx)`，
          * 只认"类型字节 == 0"（也就是 FVP_NULL）为假；int 0 是 type 2 → 不算假。 */
-        int cond = vm->bool_type ? (c.type == (uint8_t)FVP_NULL) : !fvp_value_truth(&c);
+        /* 判假集中在 fvp_vm_cond_false()（见 vm.h 的说明）：
+         *   typed_bool  -> 只认 FVP_NULL / FVP_BOOL(0) 为假（原版 0x445A30
+         *                  `cmpb $0x0,(%edx)` 的等价物），`pushint8 0; jmpcond`
+         *                  因此**不跳** —— 0x3AD0F 那条编译器产物要的行为。
+         *   其它模式    -> 旧口径（数值真假 / bool_type）。 */
+        int cond = fvp_vm_cond_false(vm, &c);
         if (getenv("FVP_DBG_EQALL") != NULL &&
             (t->pc == 0x37C61u || t->pc == 0x592E8u)) {
             fprintf(stderr, "jmpcond@0x%x c.type=%u c.i=%lld cond=%d\n",
@@ -1236,6 +1269,7 @@ void fvp_vm_init(FvpVM *vm, FvpHcb *hcb, int quiet)
      * （见 src/vm.h 的字段注释与 docs/ingame-menu.md）。 */
     vm->menu_mask = 0x200;
     vm->menu_every = 0;
+    vm->typed_bool = 0;
     fvp_arena_init(&vm->arena);
     fvp_map_init(&vm->garr);
     fvp_map_init(&vm->larr);

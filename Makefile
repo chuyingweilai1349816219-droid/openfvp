@@ -698,6 +698,22 @@ clean-clickmenu:
 .PHONY: test_clickmenu clean-clickmenu
 
 # ---------------------------------------------------------------------------
+# typed_bool：比较结果表示 + jmpcond 判假（原版 0x445A30 的等价物）
+#   make test_typedbool
+# ---------------------------------------------------------------------------
+TYPEDBOOL_TEST = bin/test_typedbool$(EXE)
+
+test_typedbool: $(TYPEDBOOL_TEST)
+
+$(TYPEDBOOL_TEST): tests/test_typedbool.c src/vm.c src/vm.h $(OBJ) | bin
+	$(CC) $(CFLAGS) -Isrc -o $@ tests/test_typedbool.c $(filter-out src/main.o,$(OBJ)) $(LDFLAGS) -lm
+
+clean-typedbool:
+	-rm -f $(TYPEDBOOL_TEST)
+
+.PHONY: test_typedbool clean-typedbool
+
+# ---------------------------------------------------------------------------
 # 标题菜单布局/命中（引擎侧 UI，几何来自原版实测）
 #   make test_titlemenu
 # ---------------------------------------------------------------------------

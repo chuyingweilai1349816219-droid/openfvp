@@ -335,6 +335,27 @@ typedef struct FvpVM {
      * 「值模型的第二步」）。打开后：比较/逻辑/位测试类 opcode 为假时压
      * FVP_NULL（type 0）、为真时压 int 1；jmpcond 只在 type == FVP_NULL 时跳。 */
     int bool_type;
+    /* 「类型布尔」模式（默认 0）：把**比较/逻辑/位测试**的结果表示成真正的
+     * FVP_BOOL，并让 jmpcond 按原版规则判假 —— 这两件事必须一起做：
+     *
+     *   - 原版 jmpcond（handler 0x445A30: `cmpb $0x0,(%edx)`）只在**类型字节 == 0**
+     *     时跳；而比较类 opcode 把真假写进**类型字节**（0 = 假）。
+     *   - 本 VM 的 FVP_NULL(3) 对应原版 type 0，FVP_BOOL(4) 对应原版 type 1。
+     *     所以"假" = FVP_NULL 或 FVP_BOOL(i == 0)；int/float/string 一律算真。
+     *
+     * 为什么不能只改 jmpcond：我们的比较在默认模式下压 int 0/1，如果 jmpcond 把
+     * int 当"真"，所有 `eq/le; jmpcond` 条件都会永远成立（实测 900k 文本 0 行）。
+     * 反过来只改比较（照 bool_type 压 FVP_NULL）会把 0x25/0x27 的**极性**也翻掉，
+     * 脚本 `for (i=52; i<=88; i++)`（0x38AA3 `le`）会永不退出（实测 9721 次空转）。
+     *
+     * 结论：脚本自身控制流证明 `0x25/0x27` 在**默认极性**下才是 `le/ge`
+     * （`for i<=88` 必须终止），所以本模式**只改值表示 + jmpcond**，
+     * 不动比较极性。证据：0x3AD0F 的 `pushint8 0; jmpcond` 在原版不跳（int 不是
+     * type 0），我们的默认 VM 却跳了，于是整段输入处理（0x3ADE2 InputGetDown、
+     * 0x3AF57 菜单门控）被跳过。见 docs/ingame-menu.md 附五。
+     *
+     * legacy_frames / 冻结基线路径默认关闭本模式。 */
+    int typed_bool;
     /* 指令级忠实开关（默认 0 = 历史行为，保住冻结文本基线）。
      *
      * 2026-11-27 的 exe 字节证据（ref/exe-vm-ops.json）：
@@ -826,6 +847,13 @@ int fvp_vm_wheel_take(FvpVM *vm);
  * menu_every > 0 时，第 0 / menu_every / 2×… 次点击改用 menu_mask。
  * 该函数只决定「外壳按了哪个位」，不改变脚本或引擎语义。 */
 int fvp_vm_synth_click_mask(FvpVM *vm, int release);
+
+/* 布尔表示与 jmpcond 判假的**唯一实现**（vm.c），单独暴露便于单测覆盖
+ * typed_bool 模式（tests/test_typedbool.c）：
+ *   fvp_vm_make_bool(vm, b)  -> 比较/逻辑/位测试的结果值
+ *   fvp_vm_cond_false(vm, v) -> 1 = jmpcond 该跳（原版"类型字节 == 0"） */
+FvpValue fvp_vm_make_bool(FvpVM *vm, int b);
+int fvp_vm_cond_false(FvpVM *vm, const FvpValue *v);
 
 /* Attach (or detach, gfx == NULL) a rendering context.  Only the syscall
  * layer uses it; the VM's own semantics (steps, stacks, temp values, text
