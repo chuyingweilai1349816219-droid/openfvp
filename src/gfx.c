@@ -2025,6 +2025,11 @@ static void render_sprite(Gfx *g, GfxPrim *p, const GfxXf *xf)
         double gx = xf->tx + (double)s->tex->img.x + (double)p->x;
         double gy = xf->ty + (double)s->tex->img.y + (double)p->y;
 
+        /* 诊断 FVP_SPR_NOHDR_Y=1：去掉图头 y 的贡献（检验"图头 y 不是落点偏移"假设）。 */
+        if (getenv("FVP_SPR_NOHDR_Y") != NULL) {
+            gy = xf->ty + (double)p->y;
+        }
+
         rw = py_round((double)cw * scx);
         rh = py_round((double)ch * scy);
         if (getenv("FVP_DBG_SPRITE") != NULL) {
