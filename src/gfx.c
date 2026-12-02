@@ -2040,6 +2040,20 @@ static void render_sprite(Gfx *g, GfxPrim *p, const GfxXf *xf)
             /* exe 语义：dest = 图头 + prim + 父链累加（无锚点，仅裁剪）。 */
             x = (int)floor(gx);
             y = (int)floor(gy);
+        } else if (getenv("FVP_SPR_ALT") != NULL) {
+            /* 诊断（第 383 轮）：尝试"prim 偏移是否该参与"。1 = 忽略 prim、底边锚；
+             * 2 = 忽略 prim、中心锚。用来解开"澪对、真紅不对"的分歧。 */
+            int alt = atoi(getenv("FVP_SPR_ALT"));
+            double hx = xf->tx + (double)s->tex->img.x;
+            double hy = xf->ty + (double)s->tex->img.y;
+
+            x = (int)floor(hx) - py_floordiv(rw, 2);
+            y = (alt == 2) ? (int)floor(hy) - py_floordiv(rh, 2)
+                           : (int)floor(hy) - rh;
+        } else if (g->sprite_anchor == 2) {
+            /* 假设 H1（第 382 轮提出）：图头 (x,y) 是**中心**而不是左上角。 */
+            x = (int)floor(gx) - py_floordiv(rw, 2);
+            y = (int)floor(gy) - py_floordiv(rh, 2);
         } else {
             x = (int)floor(gx) - py_floordiv(rw, 2);
             y = (int)floor(gy) - rh;
@@ -3842,7 +3856,7 @@ int gfx_exe_leaf(const Gfx *g)
 void gfx_set_sprite_anchor(Gfx *g, int mode)
 {
     if (g != NULL) {
-        g->sprite_anchor = (mode == 1) ? 1 : 0;
+        g->sprite_anchor = (mode < 0 || mode > 2) ? 0 : mode;
     }
 }
 

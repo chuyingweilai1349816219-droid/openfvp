@@ -66,7 +66,7 @@ static void usage(FILE *f, const char *argv0)
                "actually drew text\n");
     fprintf(f, "  --screenshot-text-max N  cap those BMPs (default 12)\n");
     fprintf(f, "  --sprite-anchor M  standing sprite placement: centre "
-               "(legacy) | exe (1:1, faithful candidate)\n");
+               "(legacy) | exe (1:1) | head (header is the centre)\n");
     fprintf(f, "  --font FILE       load a GFXF bitmap font atlas "
                "(bin/gfx-font-NN.bin; repeatable)\n");
     fprintf(f, "  --render-every N  render one frame every N steps "
@@ -385,7 +385,13 @@ int main(int argc, char **argv)
         } else if (strcmp(a, "--sprite-anchor") == 0 && i + 1 < argc) {
             const char *m = argv[++i];
 
-            sprite_anchor = (strcmp(m, "exe") == 0) ? 1 : 0;
+            if (strcmp(m, "exe") == 0) {
+                sprite_anchor = 1;
+            } else if (strcmp(m, "head") == 0) {
+                sprite_anchor = 2;
+            } else {
+                sprite_anchor = 0;
+            }
         } else if (strcmp(a, "--font") == 0 && i + 1 < argc) {
             if (font_n < 8) {
                 font_paths[font_n++] = argv[++i];
