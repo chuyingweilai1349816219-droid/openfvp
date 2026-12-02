@@ -759,10 +759,10 @@
    "next": "-2 与 0x0E75B 的 -2 是否同一含义，下一步读 0x42E14 的 arg2 用法"
   },
   "0x7C296": {
-   "purpose": "转场两步：arg==1 时先 `0x42E14(600, -2, …)` 再 `0x42E14(600, false, …)`",
-   "evidence": "0x7C299 若 arg1==1 → 0x7C2A3 pushint16 600 + (-2) + 五 false → call 0x42E14；随后 0x7C2B3 再调一次；20 调用点",
-   "confidence": "G",
-   "next": null
+   "purpose": "**过场触发（1 参，19 条）**：`arg1 == 1` 时 → `0x42E14(600, -2, false, false, false, false, false)`（过场执行一步）→ `0x42AC6(600, false)`（alpha 动画包装）；`arg1 != 1` 时**什么都不做**（直接 `ret`）。",
+   "evidence": "initstack[1,0]；函数体 0x7C296..0x7C2BC（19 条）；0x7C299 `arg1 == 1` → 0x7C29E `jmpcond 0x7C2BC`（不等则直接 ret）；真支：0x7C2A3 `pushint16 600` + 0x7C2A6 `pushint8 2` + 0x7C2A8 `neg` + 0x7C2A9..0x7C2AD `pushfalse`×5 → 0x7C2AE `call 0x42E14`；0x7C2B3 `600` + 0x7C2B6 `pushfalse` → 0x7C2B7 `call 0x42AC6`；`ret`。",
+   "confidence": "A",
+   "next": "`600` 这个时长/编号在两处相同但语义未定；`0x42C92`/`0x42AC6` 的形参未逐项读"
   },
   "0x35D76": {
    "purpose": "文本位置换算：y×1.875、x×1.6875 → `FloatToInt`，再按 1024 边界处理后进 `TextBuff`",
@@ -783,10 +783,10 @@
    "next": "0x3F53E（10 参 MotionMoveS2 执行器）的实参语义未定：下一步读 0x3F53E..0x3F5A0"
   },
   "0x3746B": {
-   "purpose": "「已读/已看」标记推进：维护 `global[145]`/`global[146]` 两个状态位",
-   "evidence": "0x3746E pushfalse + call 0x37404；0x37474 读 g145/g146 后 0x37485 g146=false、0x37489 g145=true；13 调用点",
-   "confidence": "G",
-   "next": "g145/g146 的语义（当前/上一状态？）未定，下一步找读者"
+   "purpose": "**「首次进入」标记（0 参，19 条）**：`0x37404(false)` → 若 **`g145 == false && g146 == true`** 则 `g146 = false`、**`g145 = true`**、**`g128 = true`**（三连置位）；否则跳过。",
+   "evidence": "initstack[0,0]；函数体 0x3746B..0x37490（19 条）；0x3746E `pushfalse` → 0x3746F `call 0x37404`；0x37474 `g145` + 0x37477 `pushfalse` + 0x37478 `eq`、0x37479 `g146` + 0x3747C `pushtrue` + 0x3747D `eq` → 0x3747E `logand` → 0x3747F `jmpcond`；为真时 0x37484 `g146 = false`、0x37488 `g145 = true`、0x3748C `g128 = true`。",
+   "confidence": "A",
+   "next": "`g145`/`g146`/`g128` 三个标志的语义未定（形态上像「是否显示过 / 是否已触发」）；`0x37404(false)` 的用途未读"
   },
   "0x37492": {
    "purpose": "`global[145]`/`[146]`/`[128]` 状态设置（37 条指令，与 0x3746B 同组）",
@@ -1191,10 +1191,10 @@
    "next": null
   },
   "0x2A787": {
-   "purpose": "图元可见性包装：`PrimSetDraw`（18 条指令）",
-   "evidence": "syscall PrimSetDraw；8 调用点",
-   "confidence": "G",
-   "next": null
+   "purpose": "**按 `arg1` 选「隐藏 prim 2707」或「配置 + 显示」（1 参，18 条）**：`arg1 == false` ⇒ `PrimSetDraw(2707, 0)`；否则 `0x706CB(2501, arg1, false)` → `PrimSetDraw(2707, 1)`。",
+   "evidence": "initstack[1,0]；函数体 0x2A787..0x2A7B3（18 条）；0x2A78A `arg1 == false` → 0x2A78E `jmpcond`；真支（arg1 == false）：0x2A793 `pushint16 2707` + 0x2A796 `pushint8 0` → 0x2A798 `syscall 79`；假支：0x2A7A0 `2501` + 0x2A7A3 `arg1` + 0x2A7A5 `pushfalse` → 0x2A7A6 `call 0x706CB`；0x2A7AB `2707, 1` → 0x2A7B0 `syscall 79`。",
+   "confidence": "A",
+   "next": "`0x706CB(2501, arg1, false)` 的用途未读；prim 2707/2501 属于哪层未查"
   },
   "0x670B3": {
    "purpose": "图元可见性包装：`PrimSetDraw`（24 条指令）",
@@ -1929,10 +1929,10 @@
    "next": "`g236`/`g237` 语义未定；与 0x239F2（只置 g237）的差别（为什么槽 901 要置两个）未证"
   },
   "0x239BC": {
-   "purpose": "存档写入 + 读档（SaveData×1、Load×1；20 条指令）",
-   "evidence": "syscall 统计：SaveData×1、Load×1；2 个调用点；写全局 （无）",
-   "confidence": "G",
-   "next": "具体作用的图元/界面未定：下一步读调用者 0x23827, 0x23C56 与函数体"
+   "purpose": "**存档写入 → 条件再写 → 回读（槽 901，0 参，20 条）**：`SaveData(1, 901, false)` → 成功时：若 **`g833 != 1`** 先 `0x23C56()`（写 905 槽 + 让出）再 `0x23827()`；然后 `Load(901)` → `0x23827()`；`ret`。",
+   "evidence": "initstack[0,0]；函数体 0x239BC..0x239F0（20 条）；0x239BF `pushint8 1` + 0x239C1 `pushint16 901` + 0x239C4 `pushfalse` → 0x239C5 `syscall 95`（SaveData）；0x239CB `jmpcond 0x239F0`；0x239D0 `g833` + 0x239D3 `pushint8 1` + 0x239D5 `neq` → 0x239D6 `jmpcond 0x239E5`；不等 1 时 0x239DB `call 0x23C56` → 0x239E0 `call 0x23827`；汇合 0x239E5 `901` → 0x239E8 `syscall 40`（Load）→ 0x239EB `call 0x23827`；`ret`。",
+   "confidence": "A",
+   "next": "`g833` 语义未定（只证「不等于 1 时才写 905 槽」）；与 0x23977（槽 902）成组"
   },
   "0x239F2": {
    "purpose": "**存档创建 + 让出 → 成功置 `g237`（槽 906，17 条）**：`SaveCreate(3, 906)`（syscall 93）→ 返回值存 `local0` → `ThreadNext()`（syscall 133）→ 返回值再存 `local0` → `local0 == true` 时 **`g237 = 1`**；`ret`。",
@@ -1977,10 +1977,10 @@
    "next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体"
   },
   "0x23C05": {
-   "purpose": "存档创建 + 线程让出（SaveCreate×1、ThreadNext×1；20 条指令）",
-   "evidence": "syscall 统计：SaveCreate×1、ThreadNext×1；2 个调用点；写全局 （无）",
-   "confidence": "G",
-   "next": "具体作用的图元/界面未定：下一步读调用者 0x23804, 0x23BEA 与函数体"
+   "purpose": "**隐藏 prim 246 → 存档创建（0 参，20 条）**：`0x23804(246, 0)`（隐藏图元 246）→ `0x23BEA()` → `SaveCreate(3, false)` → 返回值存 `local0` → `ThreadNext()` → 返回值再存 `local0` → `local0 == true` 时 `0x23CB6()`；`ret`。",
+   "evidence": "initstack[0,1]；函数体 0x23C05..0x23C34（20 条）；0x23C08 `246, 0` → 0x23C0D `call 0x23804`；0x23C12 `call 0x23BEA`；0x23C17 `pushint8 3` + 0x23C19 `pushfalse` → 0x23C1A `syscall 93`（SaveCreate）；0x23C1D `pushtemp` + 0x23C1E `copystack 0`；0x23C20 `syscall 133`（ThreadNext）；0x23C26..0x23C2A 判 `local0 == true` → 0x23C2F `call 0x23CB6`；`ret`。",
+   "confidence": "A",
+   "next": "`SaveCreate(3, false)` 的**第二实参是 false**（不是槽号，与 0x239F2 的 `(3, 906)` 不同）—— 两种形态的差别未证；`0x23BEA` / `0x23CB6` 的用途未读"
   },
   "0x23C56": {
    "purpose": "**存档写入 + 让出（槽 905，0 参，13 条）**：`SaveWrite(905)`（syscall 96）→ `ThreadNext()`（syscall 133）→ 返回值存 `local0`；`local0 == true` 时 `call 0x23CB6`；否则 `ret`。",
@@ -2037,10 +2037,10 @@
    "next": "具体作用的图元/界面未定：下一步读调用者 0x69A3E 与函数体"
   },
   "0x29FE3": {
-   "purpose": "图元加入父组 + 图元可见性设置（PrimGroupIn×2、PrimSetDraw×1；17 条指令）",
-   "evidence": "syscall 统计：PrimGroupIn×2、PrimSetDraw×1；5 个调用点；写全局 （无）",
-   "confidence": "G",
-   "next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体"
+   "purpose": "**按 `g915` 选「隐藏某图元」或「挂两个组」（0 参，17 条）**：`g915 == true` ⇒ `PrimSetDraw(769, 0)`（隐藏 prim 769）；否则 `PrimGroupIn(2505, 768)` 与 `PrimGroupIn(2500, 21)`。",
+   "evidence": "initstack[0,0]；函数体 0x29FE3..0x2A00E（17 条）；0x29FE6 `pushglobal 915` + 0x29FE9 `pushtrue` + 0x29FEA `eq` → 0x29FEB `jmpcond 0x29FFD`；真支：0x29FF0 `pushint16 769` + 0x29FF3 `pushint8 0` → 0x29FF5 `syscall 79`（PrimSetDraw）；假支：0x29FFD `PrimGroupIn(2505, 768)`、0x2A006 `PrimGroupIn(2500, 21)`。",
+   "confidence": "A",
+   "next": "`g915` 语义（模式开关？）未定；prim 769 / 组 2505/2500 属于哪层未查"
   },
   "0x2A1ED": {
    "purpose": "按键按下读取 + 图元可见性设置（InputGetDown×5、PrimSetDraw×2、InputGetState×1、InputGetCursX×1、InputGetCursY×1；182 条指令）",
@@ -2955,10 +2955,10 @@
    "next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体"
   },
   "0x6996F": {
-   "purpose": "按键抬起读取 + 线程让出（InputGetUp×1、ThreadNext×1；16 条指令）",
-   "evidence": "syscall 统计：InputGetUp×1、ThreadNext×1；1 个调用点；写全局 （无）",
-   "confidence": "G",
-   "next": "具体作用的图元/界面未定：下一步读调用者 0x6977B, 0x69CDC 与函数体"
+   "purpose": "**等待输入循环（0 参，16 条）**：循环体 `0x69CDC(0)` → `0x6977B()` → `InputGetUp()`，测试 `& 4`：**未按下时** `ThreadNext()` 让出并回到循环；**按下后** `ret`。（开头的 `pushint8 1 + jmpcond` 永不跳，是编译产物。）",
+   "evidence": "initstack[0,0]；函数体 0x6996F..0x6999E（16 条）；0x69972 `pushint8 1` → 0x69974 `jmpcond`（int 1 不是 false ⇒ 永不跳）；0x69979 `pushint8 0` → 0x6997B `call 0x69CDC`；0x69980 `call 0x6977B`；0x69985 `syscall 35`（InputGetUp）→ 0x69988 `pushtemp` + 0x69989 `pushint8 4` + 0x6998B `test` → 0x6998C `jmpcond 0x69996`；未按下 → 0x69996 `syscall 133`（ThreadNext）→ 0x69999 `jmp 0x69972`（回循环）；按下 → 0x69991 `jmp 0x6999E`（`ret`）。",
+   "confidence": "A",
+   "next": "`InputGetUp() & 4` 对应哪个键（掩码 4）未与输入表对上；`0x69CDC` / `0x6977B` 的用途未读"
   },
   "0x699A0": {
    "purpose": "图元文本设置 + 文本字体（PrimSetText×1、TextFont×1、TextColor×1、TextSpeed×1、TextSuspendChr×1、TextFunction×1；58 条指令）",
@@ -3327,10 +3327,10 @@
    "next": "具体作用的图元/界面未定：下一步读调用者 0x415AE, 0x73E10 与函数体"
   },
   "0x73F6D": {
-   "purpose": "按键抬起读取 + 线程让出（InputGetUp×1、ThreadNext×1；16 条指令）",
-   "evidence": "syscall 统计：InputGetUp×1、ThreadNext×1；1 个调用点；写全局 （无）",
-   "confidence": "G",
-   "next": "具体作用的图元/界面未定：下一步读调用者 0x73E10, 0x74090 与函数体"
+   "purpose": "**等待输入循环（0 参，16 条）**：与 `0x6996F` 逐条同形，只是循环体换成 `0x74090(0)` 与 `0x73E10()`；同样在 `InputGetUp() & 4` **未按下**时 `ThreadNext()` 并循环，**按下**后 `ret`。",
+   "evidence": "initstack[0,0]；函数体 0x73F6D..0x73F9C（16 条）；0x73F70 `pushint8 1` → 0x73F72 `jmpcond`（永不跳）；0x73F77 `pushint8 0` → 0x73F79 `call 0x74090`；0x73F7E `call 0x73E10`；0x73F83 `syscall 35`（InputGetUp）+ 0x73F87 `pushint8 4` + 0x73F89 `test` → 0x73F8A `jmpcond`；未按下 → 0x73F94 `syscall 133` → 0x73F97 `jmp 0x73F70`；按下 → 0x73F8F `jmp 0x73F9C`（ret）。",
+   "confidence": "A",
+   "next": "与 0x6996F 是「同形不同调用」的一对；掩码 4 的键位未对上；0x74090/0x73E10 未读"
   },
   "0x73F9E": {
    "purpose": "文本清空（TextClear×1；18 条指令）",
@@ -3795,10 +3795,10 @@
    "next": null
   },
   "0x41493": {
-   "purpose": "等待/推进组合：按 `267402==1` 与 `global[20]==1` 决定调 `0x23827`（线程让出）或置 `global[21]=0`",
-   "evidence": "0x41493 15 条：`267402 1 eq`（常量比较）→ `g20 1 eq` → c0x23827；否则 `0 G21`",
-   "confidence": "G",
-   "next": "常量 267402 的含义未定"
+   "purpose": "**实质空操作（条件恒假，15 条）**：函数体先算 `pushint32 267402`（= `0x4148A`，一个函数地址常量）`== 1` —— **恒假**，于是 `jmpcond` 直接跳到 `ret`；后面的 `g20 == 1 → 0x23827()` 与 `g21 = 0` **永不执行**。⇒ 调用它没有任何效果（脚本里的死代码）。",
+   "evidence": "initstack[0,0]；函数体 0x41493..0x414BD（15 条）；0x41496 `pushint32 267402`（=0x4148A）+ 0x4149B `pushint8 1` + 0x4149D `eq` → 0x4149E `jmpcond 0x414BD`（恒跳，因为 267402 != 1）；0x414A3..0x414B3（`g20 == 1` → `call 0x23827`）与 0x414B8（`g21 = 0`）都是**不可达**的。",
+   "confidence": "A",
+   "next": "为什么脚本生成器会写出「函数地址常量 == 1」这种恒假比较，未证"
   },
   "0x4228F": {
    "purpose": "转发包装：1 个实参 → `0x42255`（音乐淡出停止：两个通道 global[207]/…）",
@@ -3903,10 +3903,10 @@
    "next": "这几列属于哪张表（OPTION 1336..1357 / CG 1368..1374 / 其它）未逐列定，下一步按列号对照"
   },
   "0x67FEA": {
-   "purpose": "条件回调包装：arg2==-1 直接返回；否则 `0x68073(arg2, arg1==true ? 128 : arg1)`",
-   "evidence": "0x67FEA 20 条：`s253 1 neg eq` ret；`s254 T eq` → `s253 128 c0x68073` / `s253 F c0x68073`",
-   "confidence": "G",
-   "next": "0x68073 的语义未定"
+   "purpose": "**带哨兵的处理分发（2 参，20 条）**：`arg2 == -1` ⇒ 直接 `ret`（哨兵值，不处理）；否则 **`arg3 == true`** ⇒ `0x68073(arg2, 128)`，否则 `0x68073(arg2, false)`。",
+   "evidence": "initstack[2,0]；函数体 0x67FEA..0x68019（20 条）；0x67FED `arg2` + 0x67FEF `pushint8 1` + 0x67FF1 `neg` + 0x67FF2 `eq` → 0x67FF3 `jmpcond 0x67FF8`（等于 -1 则 ret）；0x67FF9 `arg3` + 0x67FFB `pushtrue` + 0x67FFC `eq` → 0x67FFD `jmpcond 0x68011`；真支：0x68002 `arg2` + 0x68004 `pushint16 128` → 0x68007 `call 0x68073`；假支：0x68011 `arg2` + 0x68013 `pushfalse` → 0x68014 `call 0x68073`；`ret`。",
+   "confidence": "A",
+   "next": "`128` 的语义（通道/大小？）未定；`0x68073` 的用途未读；为什么 `arg2 == -1` 要跳过未证"
   },
   "0x685E4": {
    "purpose": "garr 表操作：读 garr[—]，写 garr[924,925,926,927,928,929]",
@@ -4179,10 +4179,10 @@
    "next": "这几列属于哪张表（OPTION 1336..1357 / CG 1368..1374 / 其它）未逐列定，下一步按列号对照"
   },
   "0x7473E": {
-   "purpose": "garr 表操作：读 garr[1350]",
-   "evidence": "0x7473E..0x7475A：garr_read=[1350]，garr_write=[]，call=[]",
-   "confidence": "G",
-   "next": "这几列属于哪张表（OPTION 1336..1357 / CG 1368..1374 / 其它）未逐列定，下一步按列号对照"
+   "purpose": "**表项检查（0 参，15 条）**：读 `garr[1350][g1406]` —— **不等于 0** 时返回 `true`；**等于 0** 时把 **`g1406 = -1`** 并返回 `false`。",
+   "evidence": "initstack[0,0]；函数体 0x7473E..0x74759（15 条）；0x74741 `pushglobal 1406` + 0x74744 `garr_read 1350` + 0x74747 `pushint8 0` + 0x74749 `eq` → 0x7474A `jmpcond 0x74757`；不等 0 的路径：0x74757 `pushtrue` → 0x74758 `ret2`；等于 0 的路径：0x7474F `pushint8 1` + 0x74751 `neg` → 0x74752 `popglobal 1406` → 0x74755 `pushfalse` → 0x74756 `ret2`。",
+   "confidence": "A",
+   "next": "`garr[1350]` 表的语义与 `g1406`（游标？）未与 OPTION/菜单相关表对上"
   },
   "0x74B23": {
    "purpose": "状态变化判定：`global[1406]` 与 `global[1407]` 不同则返回/继续",
