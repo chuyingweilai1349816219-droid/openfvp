@@ -668,6 +668,17 @@ def build_steps(args):
                            'vector g[459+4k..462+4k] = x/y/z/angle, frame map 6..10 / '
                            '23..27 / 28..32, only 10 roles have a branch'))
 
+    # 6.4791 线程入口口径 + g74 四值（第 219 轮订正：ThreadStart 口径 39 站点/24 入口/
+    # 19 个零调用入口；3 个 prim id 数值巧合归入零调用桶；g74 = -1/0/1/3）
+    vte = os.path.join(HERE, 'verify_script_thread_entries.py')
+    steps.append(Step('verify_script_thread_entries.py',
+                      [PY, '-X', 'utf8', vte], 900,
+                      skip_reason=None,
+                      note='thread entries are only the literals pushed right before '
+                           'syscall 136 ThreadStart: 39 sites / 24 entries / 19 with '
+                           'callers==0; 0x00308<-776, 0x01C52<-7250, 0x1A214<-107028 are '
+                           'prim-id coincidences; g74 writes {-1,0,1,3} (9 writes/18 reads)'))
+
     # 6.48 标题画面场景的脚本侧事实（素材/槽位/菜单项图元号；缺 HCB 时自己 SKIP）
     vts = os.path.join(HERE, 'verify_title_scene.py')
     steps.append(Step('verify_title_scene.py', [PY, '-X', 'utf8', vts], 900,

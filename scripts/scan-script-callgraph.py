@@ -7,7 +7,8 @@
 口径：
   * 函数 = 以 `initstack` 指令为入口，区间到下一个入口为止
   * 调用边 = `call` 指令的立即数目标（不处理间接调用；实测 100% 目标落在入口上）
-  * 「线程入口」= 函数地址被 `pushint16/32` 当常量压栈（FVP 启动线程的常见写法）
+  * 「线程入口」= 被 `ThreadStart`（syscall 136）当常量压栈的函数地址，即
+    `pushint8 <id>; pushint32 <addr>; syscall 136` 里的 addr（39/39 实测）
 
 用法：
   python scripts/scan-script-callgraph.py            # 打印摘要
@@ -53,11 +54,29 @@ def main():
     calls = [(pc, ins[pc][2][0]) for pc in pcs if ins[pc][1] == 'call']
     targets = Counter(t for _, t in calls)
     entry_targets = {t for t in targets if t in funcset}
+
+    # 「线程入口」口径（第 219 轮订正）：
+    # 旧口径 = 任意 pushint16/32 的立即数恰好等于某函数入口。这会误判数值巧合，
+    #   例如 `pushint16 776` 的 776 == 0x308 被当成入口 0x00308（实为
+    #   `initstack[3,0]` thunk → 0x117，见 docs/script-map.md §10）。
+    # 新口径 = 只认 `ThreadStart`（syscall 136，argc=2）的前一条指令：
+    #   `call` 约定 arg1 = 最后压栈，所以地址就是紧邻的那条 pushint16/32。
+    #   实测 39 处 ThreadStart 全部是 `pushint8 <id>; pushint32 <addr>; syscall 136`。
+    pos = {pc: i for i, pc in enumerate(pcs)}
     pushed = set()
+    thread_start_sites = 0
     for pc in pcs:
         e = ins[pc]
-        if e[1] in ('pushint16', 'pushint32') and e[2] and e[2][0] in funcset:
-            pushed.add(e[2][0])
+        if e[1] != 'syscall' or not e[2] or e[2][0] != 136:
+            continue
+        j = pos[pc] - 1
+        if j < 0:
+            continue
+        prev = ins[pcs[j]]
+        if prev[1] in ('pushint16', 'pushint32') and prev[2]:
+            thread_start_sites += 1
+            if prev[2][0] in funcset:
+                pushed.add(prev[2][0])
 
     called = [f for f in inits if targets.get(f, 0) > 0]
     never = [f for f in inits if targets.get(f, 0) == 0]
@@ -80,6 +99,8 @@ def main():
         'instr_called': sum(fsize(f) for f in called),
         'instr_never_called': sum(fsize(f) for f in never),
         'never_called': len(never),
+        'thread_start_sites': thread_start_sites,
+        'thread_entries': len(pushed),
         'never_but_pushed': len(never) - len(never_only),
         'never_only': len(never_only),
         'instr_never_only': sum(fsize(f) for f in never_only),

@@ -2,7 +2,8 @@
 # -*- coding: utf-8 -*-
 """scan-script-functions.py —— 为「被调用函数」建机器索引（ref/script-functions.json）。
 
-目标（用户 2026-12-02 指令）：先逆 2,227 个被调用函数 + 22 个线程入口，共 2,249 个。
+目标（用户 2026-12-02 指令）：先逆 2,227 个被调用函数 + 19 个线程入口（第 219 轮 ThreadStart
+口径订正，旧记 22），共 2,246 个；零调用桶里已有的 3 条结论作为 preseen 一起留在索引里。
 本脚本只做**可自动化的部分**：抽取每个函数的特征（调用者/被调者/syscall/全局/prim/
 字符串/garr），并按特征签名分簇；**「用途一句话」由人工逐簇补**，本脚本不猜。
 
@@ -76,15 +77,42 @@ def main():
 
     calls = [(pc, ins[pc][2][0]) for pc in pcs if ins[pc][1] == 'call']
     targets = Counter(t for _, t in calls)
+    # 线程入口口径（第 219 轮订正，与 scan-script-callgraph.py 一致）：
+    # 只认 `ThreadStart`（syscall 136）前一条 pushint16/32 的立即数。
+    # 旧口径「任意 pushint 立即数 == 某入口」会把数值巧合算成入口：
+    #   0x00308（pushint16 776）、0x01C52（pushint16 7250）、
+    #   0x1A214（pushint32 107028）三例都是 prim id / 参数值。
+    pos = {pc: i for i, pc in enumerate(pcs)}
     pushed = set()
     for pc in pcs:
         e = ins[pc]
-        if e[1] in ('pushint16', 'pushint32') and e[2] and e[2][0] in funcset:
-            pushed.add(e[2][0])
+        if e[1] != 'syscall' or not e[2] or e[2][0] != 136:
+            continue
+        j = pos[pc] - 1
+        if j < 0:
+            continue
+        prev = ins[pcs[j]]
+        if prev[1] in ('pushint16', 'pushint32') and prev[2]:
+            pushed.add(prev[2][0])
 
     called = [f for f in inits if targets.get(f, 0) > 0]
     threads = [f for f in inits if targets.get(f, 0) == 0 and f in pushed]
-    todo = sorted(called + threads)
+
+    # 「预覆盖的零调用函数」（第 219 轮新增）：有些零调用函数已经有人类结论
+    # （多半是早期被误判成线程入口的三例：0x00308 = pushint16 776、
+    # 0x01C52 = pushint16 7250、0x1A214 = pushint32 107028）。它们按口径
+    # 属于零调用收尾桶，但结论已经写好，所以仍留在索引里（kind=never_called），
+    # 以免丢证据；数量数据驱动，随收尾进度自然增长。
+    never = [f for f in inits if targets.get(f, 0) == 0]
+    known_purposes = set()
+    for name in ('script-purposes.json', 'script-purposes-generated.json',
+                 'script-purposes-wrappers.json'):
+        p = os.path.join(ROOT, 'ref', name)
+        if os.path.isfile(p):
+            known_purposes |= set(json.load(io.open(p, encoding='utf-8'))['purposes'])
+    known_addr = {int(k, 16) for k in known_purposes}
+    preseen = [f for f in never if f in known_addr and f not in pushed]
+    todo = sorted(called + threads + preseen)
 
     def owner_of(pc):
         i = bisect.bisect_right(inits, pc) - 1
@@ -125,7 +153,9 @@ def main():
             'fn': '0x%05X' % f,
             'instr': len(body),
             'callers': targets.get(f, 0),
-            'kind': 'thread' if f in threads else 'called',
+            'kind': ('thread' if f in threads else
+                     'never_called' if f in preseen else 'called'),
+            'preseen': f in preseen,
             'callees': ['0x%05X' % x for x in sorted(callees.get(f, ()))][:12],
             'syscalls': dict(names),
             'tags': kind_of(set(names)),
@@ -142,7 +172,8 @@ def main():
     for r in records:
         buckets[r['sig']].append(r)
     summary = sorted(((sig, len(v)) for sig, v in buckets.items()), key=lambda x: -x[1])
-    print('todo functions: %d (called %d + thread %d)' % (len(records), len(called), len(threads)))
+    print('todo functions: %d (called %d + thread %d + preseen %d)' % (
+        len(records), len(called), len(threads), len(preseen)))
     print('distinct syscall signatures: %d' % len(summary))
     for sig, n in summary[:a.top]:
         instr = sum(r['instr'] for r in buckets[sig])
@@ -154,6 +185,7 @@ def main():
             json.dumps({'schema': 'fvp-script-functions/1',
                         'todo': len(records),
                         'called': len(called), 'thread': len(threads),
+                        'preseen': len(preseen),
                         'clusters': [{'sig': s, 'n': n} for s, n in summary],
                         'functions': records},
                        ensure_ascii=False, indent=1))

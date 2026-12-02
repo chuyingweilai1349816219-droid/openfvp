@@ -4,6 +4,34 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-02（三百五十六续）：线程入口口径订正 22→**19**、基线重冻结；`g74` 实为**四值**
+
+第 219 轮。
+
+- **口径订正（A）**：旧的「线程入口」= 任意 `pushint16/32` 立即数恰好等于某 `initstack` 入口，
+  会把 prim id 的数值巧合算成入口。新口径 = **只认 `syscall 136 ThreadStart` 前一条压栈的字面量**
+  （`pushint8 <槽>; pushint32 <地址>; syscall 136`，39/39 都是字面量）。
+- **重扫结果**：39 处站点 → **24 个不同入口** → 其中 **19 个 `callers == 0`**（第一阶段口径），
+  另 5 个同时被 `call`（`0x3FBDC`/`0x403BD`/`0x40A53`/`0x410D1` 各 1 次、`0x5C52C` 11 次）。
+- **三例误判（全部是 prim id 巧合）**：`0x00308` ← `pushint16 776`（0x23679）、
+  `0x01C52` ← `pushint16 7250`（0x16B464）、`0x1A214` ← `pushint32 107028`（0x21B924）；
+  后两例的立即数都作为第一实参喂给名前面板 `0x00004`（`0x16B469`/`0x21B92B`），确证是 prim id。
+- **`ref/script-callgraph.json` 重冻结**：`thread_start_sites = 39`、`thread_entries = 24`、
+  `never_but_pushed = 22 → 19`、`never_only = 1,186 → 1,189`、`instr_never_only = 25,630`。
+  生成器 `scan-script-callgraph.py` / `scan-script-functions.py` 同步改为新口径；
+  索引里 3 例改判 `kind = never_called` + `preseen = true`（用途结论保留）⇒ 记录数仍 2,249。
+- **零调用桶**：1,208 − 19 = **1,189**；其中 3 个已预覆盖 ⇒ 仍待做 **1,186**（与用户指令数字一致）。
+- **`g74` 四值（A，订正「三态」）**：写点 9 / 读点 18 全扫。`-1` ← `0x3E866`，触发式是
+  **`g1552 ∈ {0,1,2,3}`**（`0x3E843` 的 `g1552 == 0` 补上了第 214 轮漏掉的 0）；
+  `1` ← `0x3E12F`/`0x3EADC`（都由 `-1` 转换）；`0` ← `0x3E139`/`0x3EAE6`/`0x363F6`/`0x59082`；
+  **`3` ← `0x590BC`/`0x590D3`**（新值）。唯一 `== 3` 读者 `0x57EB4` 在系统菜单确认框执行器
+  `0x577C8` 里，用它决定**跳过** `0x57EBF pushint8 0 / pushfalse / call 0x24093`
+  （动画暂停包装）。详见 `docs/script-map.md` §4.32。
+- 新增门禁 `tests/verify_script_thread_entries.py`（39 站点/24 入口/19 零调用入口/3 例巧合/g74 四值），
+  已挂进 `tests/run_all.py` 6.4791 步。
+
+覆盖 2,249/2,249（A 117 / G 2,132 / ? 0）；`check-docs` PASS。
+
 ## [未发布] — 2026-12-02（三百五十五续）：`g74 = -1` 由 `g1552`（OPTION 键 3）∈ {1,2,3} 触发
 
 第 214 轮。
