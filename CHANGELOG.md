@@ -4,6 +4,23 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-03（五百零六续）：忠实语义在桌面壳跑到 OPTION 设定界面
+
+第 371 轮（实现阶段第 34 轮，**里程碑**）：
+
+- **改动**：桌面壳 `bin/fvp.exe` 新增 **`--typed-bool`**（与 headless 同一套语义：比较压原版类型值、
+  `jmpcond` 按类型判假、**不改**比较器极性）。此前桌面壳只有 `--bool-type`（还会改比较矩阵/极性），
+  这是"headless 能跑出标题/正文、桌面壳跑不出"的关键差异。
+- **实测**（`--run-seconds 50 --auto-click 400 --typed-bool --click-masks 0x0D,0x0B,0x0F,0x104
+  --click-xy 1600,530 --key-mask 2`）：`text prims 2 drawn, 5 bound`；层 0/8/9 与 **12..19** 都收到文本；
+  2,353,786 步、`exit code=0`。截图为**完整 OPTION/基本設定 界面**（左侧竖排 OPTION、四个分区、
+  设置行、HELP、顶部提示框）。
+- ⇒ **忠实语义第一次在桌面壳走到脚本侧 UI**（此前一直停在 FAVORITE splash）。
+- **两个待查（`?`）**：① 右侧标题菜单未收起，叠在 OPTION 界面上；② 选项值大量空白
+  （层 12..19 收到文本，但 `2 drawn / 5 bound`，多数绑定图元未被画出）。
+- **诚实负面**：这两个问题都可能让界面"看起来不对"，目前还不能判断是脚本行为还是渲染缺口。
+- **回归**：`tests/compare.py` 仍 **PASS**；`verify_win32_shell` 9 项全过。
+
 ## [未发布] — 2026-12-03（五百零五续）：桌面壳补 `--click-mask` / `--click-masks`
 
 第 370 轮（实现阶段第 33 轮）：

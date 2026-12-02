@@ -198,6 +198,11 @@ typedef struct Options {
     int null_unset;
     int cmp_matrix;   /* --cmp-matrix：eq/neq 走 exe 的 7x7 类型对矩阵 */
     int bool_type;    /* --bool-type：jmpcond 只认 type0 为假（原版语义） */
+    /* --typed-bool：比较压原版类型值（假 = type0、真 = type1）+ jmpcond 按类型判假，
+     * 但**不改**比较器极性 —— 与 headless 的 `--typed-bool` 同一套语义。
+     * 2026-12-03 之前桌面壳只有 --bool-type（那个还会改比较矩阵/极性），
+     * 所以 headless 能跑出的标题/正文，桌面壳复现不了。 */
+    int typed_bool;
     /* --auto-click MS：每 MS 毫秒注入一次合成点击（与 --no-input 一起用，
      * 让"推进对话"这件事可确定性复现）。 */
     int auto_click_ms;
@@ -766,6 +771,7 @@ static void defaults(Options *o)
     o->title_bg_static = 0;
     o->title_bg_div = 1;
     o->auto_click_ms = 0;
+    o->typed_bool = 0;
     o->click_mask = 0;
     o->click_mask_n = 0;
     o->click_mask_idx = 0;
@@ -1114,6 +1120,8 @@ static int parse_args(int argc, wchar_t **argv, Options *o)
         o->null_unset = 1;
     } else if (wcscmp(a, L"--cmp-matrix") == 0) {
         o->cmp_matrix = 1;
+    } else if (wcscmp(a, L"--typed-bool") == 0) {
+        o->typed_bool = 1;
     } else if (wcscmp(a, L"--bool-type") == 0) {
         o->bool_type = 1;
     } else if (wcscmp(a, L"--dump-scene") == 0 && i + 1 < argc) {
@@ -4274,6 +4282,7 @@ int WINAPI WinMain(HINSTANCE inst, HINSTANCE prev, LPSTR cmdline, int show)
      * 于是 ① 的 Motion*Test 等待环在窗口里永远出不来。 */
     vm.faithful_ops = opts.faithful_ops;
     vm.cmp_matrix = opts.cmp_matrix;
+    vm.typed_bool = opts.typed_bool;
     vm.bool_type = opts.bool_type;
     /* 窗口默认按 exe 字节的帧/栈模型（0x44473D：sp = 标记槽 - A）。
      * --legacy-frames 切回 Python 参考实现口径，用来和 fvm 的冻结基线对齐。 */

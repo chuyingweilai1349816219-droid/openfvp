@@ -3053,3 +3053,33 @@ exit           run-seconds            steps=4478048
 **注意（诚实）**：忠实语义那一栏仍然没跑出标题 —— 说明"位 2"只是必要条件之一，桌面路径还缺别的
 （`?` 下一步：对比 headless 能跑到标题的完整参数组合，包括 `--key-mask`/`--cursor-jitter`/
 `--click-hold` 这些桌面壳还没有的模型参数）。
+
+### 37 第 371 轮（里程碑）：忠实语义在桌面壳跑到 **OPTION 设定界面**
+
+**改动**：桌面壳 `bin/fvp.exe` 新增 `--typed-bool`（与 headless 同一套：比较压原版类型值 +
+`jmpcond` 按类型判假、**不改**比较器极性）。此前桌面壳只有 `--bool-type`（那个还会改比较矩阵），
+所以 headless 能跑出的标题/正文，桌面壳复现不了。
+
+**实测**（`--run-seconds 50 --auto-click 400 --typed-bool --click-masks 0x0D,0x0B,0x0F,0x104
+--click-xy 1600,530 --key-mask 2`）：
+
+```
+text prims     2 drawn, 5 bound (PrimSetText 86; mode prim-driven)
+text out       layer 0/8/9 → a=5 b=4/4/16
+text out       layer 12..19 → a=3 b=16
+exit           code=0 steps=2353786
+```
+
+截图（`out/win371.bmp`，不入库）是**完整 OPTION/基本設定 界面**：左侧竖排 `OPTION`、四个分区标题
+（システム設定 / 演出設定 / サウンド設定 / メッセージ設定）、设置行、`HELP` 按钮、顶部提示框
+（「確認ダイアログを表示」「Ctrlキーのスキップ動作」…）。
+
+⇒ 这是**忠实语义第一次在桌面壳里走到脚本侧 UI**（此前忠实语义一直停在 FAVORITE splash）。
+
+**同时看到两个问题（`?` 下一轮）**：
+
+1. **右侧标题菜单没有收起**：New Game / Continue / Album / Option / Exit 仍然叠在 OPTION 界面上。
+   按脚本逻辑打开 OPTION 时应把标题菜单淡出（`PrimSetDraw`/`PrimSetAlpha`）—— 需要看是谁没执行。
+2. **选项值大量空白**：日志显示层 12..19 都收到了文本（`a=3 b=16`），但
+   `text prims 2 drawn, 5 bound` —— 这些文本窗口绑定的图元只有 2 个被画出来。
+   可能是这些值本来就由脚本用图片/滑条绘制（文本只是辅助），也可能是它们的图元 draw/alpha 还是 0。

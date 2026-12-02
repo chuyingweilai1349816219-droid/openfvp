@@ -770,3 +770,12 @@ MISSING              0
 - `?` 忠实语义在桌面仍卡在 splash：位 2 只是必要条件之一，桌面壳还缺 headless 的
   `--key-mask`/`--cursor-jitter`/`--click-hold` 这类输入模型参数。
 
+
+### 第 371 轮（里程碑）：忠实语义在桌面壳跑到 OPTION 界面
+
+- 桌面壳新增 `--typed-bool`（与 headless 同语义，不改比较器极性）。
+- 实测（50 s / 2.35M 步，`--click-masks 0x0D,0x0B,0x0F,0x104 --click-xy 1600,530 --key-mask 2`）：
+  截图 = **完整 OPTION/基本設定 界面**；日志 `text prims 2 drawn, 5 bound`、层 0/8/9 与 12..19 都有文本、
+  `exit code=0`。
+- 两个待查：①右侧标题菜单未收起（叠在 OPTION 上）；②选项值大量空白（文本进窗口但绑定图元只画了 2 个）。
+
