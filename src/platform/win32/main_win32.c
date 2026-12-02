@@ -5982,9 +5982,16 @@ int WINAPI WinMain(HINSTANCE inst, HINSTANCE prev, LPSTR cmdline, int show)
             double p0 = now_sec();
         /* --shot-at N：跑到 N 毫秒时存一张（开场序列/淡入的中间态截图用） */
         /* --shot-on-text：数"正文出现的帧"，到第 N 次就截并退出。 */
-        if (opts.shot_on_text > 0 && vm.ntext > 0 && vm.ntext != last_ntext) {
-            shot_text_count += 1;
-            last_ntext = vm.ntext;
+        /* 判据用 **gfx 本帧实际画的文本窗口数**，不是 vm.ntext：
+         * 桌面壳 opts.feed_text = 0，文本走 gfx 桥（不经过 VM 的文本喂入），
+         * 所以 vm.ntext 可能一直是 0（第 398 轮 --shot-on-text 没触发的真正原因）。 */
+        if (opts.shot_on_text > 0) {
+            unsigned long long g_frames = 0, g_texts = 0, g_prims = 0;
+
+            if (gfx_stats_snapshot(&g_frames, &g_texts, &g_prims) &&
+                g_texts > 0) {
+                shot_text_count = opts.shot_on_text; /* 达到即锁存 */
+            }
         }
         if (!shot_taken && canvas != NULL && opts.screenshot[0] != L'\0' &&
             ((opts.shot_on_text > 0 && shot_text_count >= opts.shot_on_text) ||
