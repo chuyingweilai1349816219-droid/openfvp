@@ -4,6 +4,22 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-03（五百二十六续）：`chain` 扩到三帧 + 门禁 14 项（bottom 与 chain 双基线）
+
+第 391 轮（实现阶段第 54 轮）：
+
+- **淡入帧验证**：1,860,000（真紅，`prim.y=464`、alpha=225）用 `--sprite-anchor chain`：
+  全身可见、头在上半、人物在左侧、脚被画布切 ⇒ `chain` 在**有 prim 偏移的帧**上也不会崩。
+- **门禁升级**：`tests/verify_sprite_anchor.py` 从 10 项扩到 **14 项** —— 每帧渲染 `chain` 与 `bottom`，
+  两个模型的 BMP sha256 都冻结进 `tests/sprite-anchor-baseline.json`，并要求
+  `centre ≠ bottom`、`chain ≠ bottom`（证明模型确实生效）。`--only verify_sprite_anchor` **14/14 PASS**。
+- **默认仍 `centre`**：`chain` 现有 ①反汇编依据（`0x4289F0` 写 `+0x510/+0x512` 仅用于 clip、
+  像素写点只加实参）②三帧构图合理 ③回归基线，但仍缺「原版同场景帧」这一外部证据
+  （尤其真紅帧图底露 49 px 是否符合原版）。
+- `?` 下一轮：量化"把默认切成 `chain`"会改动哪些冻结基线（`render-hash`、`frame-map`、像素基线），
+  逐项判断哪些属于"被新证据证错的旧基线"。
+- **回归**：`tests/compare.py` 仍 **PASS**。
+
 ## [未发布] — 2026-12-03（五百二十五续）：记录重设函数 `0x4289F0` + 候选 4「chain」（图头不参与落点）
 
 第 390 轮（实现阶段第 53 轮）：

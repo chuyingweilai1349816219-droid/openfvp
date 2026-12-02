@@ -100,6 +100,7 @@ def main(argv=None):
 
     results = {}
     for tag, steps, desc in FRAMES:
+        sha_ch, _ = render(hcb, steps, 'chain', tag)
         sha_b, size = render(hcb, steps, 'bottom', tag)
         check(sha_b is not None and size in BMP_SIZES,
               '%s: --sprite-anchor bottom 应产出 %r 之一的 BMP（实际 %r）'
@@ -109,7 +110,10 @@ def main(argv=None):
         sha_c, _ = render(hcb, steps, 'centre', tag)
         check(sha_c is not None and sha_c != sha_b,
               '%s: centre 与 bottom 的输出应不同（开关生效）' % tag)
-        results[tag] = {'sha256': sha_b, 'bytes': size, 'desc': desc}
+        results[tag] = {'sha256': sha_b, 'bytes': size, 'desc': desc,
+                        'chain_sha256': sha_ch}
+        check(sha_ch is not None and sha_ch != sha_b,
+              '%s: chain 与 bottom 的输出应不同（两个模型都在跑）' % tag)
 
     if base is not None:
         if '--write-baseline' in argv:
@@ -127,6 +131,9 @@ def main(argv=None):
                           '%s: sha256 应与基线一致（落点被改动？）' % tag)
                     check(want['bytes'] == got['bytes'],
                           '%s: 字节数应与基线一致' % tag)
+                    check(want.get('chain_sha256') == got.get('chain_sha256'),
+                          '%s: chain 模型的 sha256 应与基线一致'
+                          '（图头不参与落点，第 390 轮结论）' % tag)
     else:
         print('SKIP: no %s yet (run with --write-baseline)' % BASELINE)
 

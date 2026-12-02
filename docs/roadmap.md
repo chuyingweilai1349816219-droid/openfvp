@@ -985,3 +985,13 @@ MISSING              0
   **且首次有反汇编依据**（`bottom` 只是图像拟合）。
 - `?` 待定：①真紅帧图底露出的 49 px 原版是否有；②`+0x510/+0x512 ≠ 0`（有裁剪）时的构图。
 
+
+### 第 391 轮：`chain` 扩到三帧 + 门禁 14 项（bottom 与 chain 双基线）
+
+- 淡入帧（1,860,000，真紅，prim.y=464、alpha=225）用 `chain`：全身可见、头在上半、脚被画布切
+  ⇒ `chain` 在有 prim 偏移的帧上也不崩。
+- `tests/verify_sprite_anchor.py` 10 → **14 项**：每帧渲染 `chain` 与 `bottom`，两个模型的 sha256 都进基线，
+  并要求 `centre ≠ bottom`、`chain ≠ bottom`；`--only verify_sprite_anchor` PASS。
+- 默认仍 `centre`（缺原版同场景帧这一外部证据）。
+- `?` 下一轮：量化"切默认成 chain"会改哪些冻结基线（render-hash / frame-map / 像素基线），逐项判断。
+
