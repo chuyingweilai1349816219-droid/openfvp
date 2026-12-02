@@ -387,10 +387,10 @@
    "next": "9 个形参的\"名字\"仍未定（只有缺省值与用法：arg4→PrimSetZ、arg5/arg6→PrimSetRS、arg7/arg8→坐标→0x35D14、arg3→+90、arg2→PrimSetXY 第二参）；`0x3E0E5`（场景切换/装图 9 参）与 `0x36C84` 的形参未读；`syscall 49/58/43` 三个 stop 的返回值被丢弃这点没深究"
   },
   "0x42AE0": {
-   "purpose": "alpha 动画包装：调 `PrimSetAlpha` 并写 global[116]（立绘可见性状态）",
-   "evidence": "0x42AE0 81 条指令；syscall PrimSetAlpha；写 global[116]；148 个调用点",
-   "confidence": "G",
-   "next": "实参（prim/alpha/时间）顺序未定"
+   "purpose": "**alpha 动画包装（2 参）**：`g116 = true` → `arg1`（时长）缺省 **650**；若 `g6 >= 1 且 arg1 >= 41` 则 `arg1 -= 40`；若 `(g1588 == 1 && g245 == false)` 则 `arg1 = arg1 / 3 * 2`；`arg1 <= 0` 时置 1；`arg2 != 1` 时若 `(g1551 == 0 && g245 == false)` 或 `(g1588 == 0 && g245 == false)` 也把 `arg1` 置 1 → `PrimSetAlpha(190, 255)` 与 `PrimSetAlpha(191, 255)`（两个图元先拉到不透明）→ `0x35955(arg1, false×6)`（浮点/过场包装，7 参）。",
+   "evidence": "initstack[2,0]（args 槽 253/254 = arg1/arg2）；函数体 0x42AE0..0x42B8D（81 条）；0x42AE4 `g116 = true`；0x42AF0 `arg1 == false → 650`；0x42AF5..0x42B05 `g6 >= 1 且 arg1 >= 41` → 0x42B0F `arg1 -= 40`；0x42B11..0x42B1D `(g1588 == 1 && g245 == false)` → 0x42B22..0x42B2A `arg1 = arg1/3*2`；0x42B2C `arg1 <= 0` → 0x42B36 `arg1 = 1`；0x42B3A `arg2 != 1` → 0x42B44 `(g1551==0 && g245==false)` → 0x42B55 `arg1 = 1`；0x42B59 `(g1588==0 && g245==false)` → 0x42B6A `arg1 = 1`；0x42B6E `PrimSetAlpha(190,255)`、0x42B77 `PrimSetAlpha(191,255)`（syscall 77）；0x42B80..0x42B88 压 `arg1, false×6` → 0x42B88 `call 0x35955`；`ret`。",
+   "confidence": "A",
+   "next": "时长换算的三处门控（`g6`/`g1588`/`g1551`/`g245`）只证是\"时长修正条件\"，语义未定；`0x35955`（浮点转整数 + Dissolve，92 条）的 7 个形参未逐项读；prim 190/191 属于哪层未查"
   },
   "0x234A3": {
    "purpose": "**图形装载包装（3 参）**：按 `arg3`（模式）决定资源名前缀 —— `arg3 == 1 或 2` 时**不加前缀**（`local0 = arg2`），否则 `local0 = 'graph/' + arg2` → `PrimSetNull(arg1)` → `GraphLoad(arg1, false)`（先复位）→ `GraphLoad(arg1, local0)`（真装载）。",
@@ -459,10 +459,10 @@
    "next": "0x3EC6C 不在 2,249 索引内（只被此处调用），下一步读 0x3EC6C"
   },
   "0x7BC0B": {
-   "purpose": "立绘特效 EF_e08：按 arg1 ∈ {1,2,…} 选素材 `EF_e08_B`/`EF_e08_C`，调 0x37D2B(prim 493, 素材, false, false)",
-   "evidence": "0x7BC0E/0x7BC18 两级 arg 判定；0x7BC22 pushint16 493 + pushstring 'EF_e08_B' + 2×false → 0x7BC32 call 0x2354B 系列外层的 0x2354B? 实为 0x2354B 同区 0x2354B…；字符串 EF_e08_B/EF_e08_C；365 调用点",
-   "confidence": "G",
-   "next": "被调函数（0x2354B 区）与 EF 粒子参数未定，下一步读 0x37D2B/0x2354B"
+   "purpose": "**立绘特效 `EF_e08` 播放（3 参）**：`arg1 == 1` 时按 `arg3` 选素材装到 prim 493 —— `arg3 == 1` → `'EF_e08_B'`、`arg3 == 2` → `'EF_e08_C'`、其它 → `'EF_e08'`（都经 `0x2354B(493, 素材, false, false)`）→ `0x35AB7(493, 1024/2 = 512, 640/2 = 320, false)`（居中对齐）→ `0x235E8(493, 777, 5)`（`PrimGroupIn` 三参版）→ `PrimSetDraw(493, 1)`（syscall 78）→ `arg2` 缺省 1；`arg2 == 1` 时 `ThreadCreate(12, 0x7BCF0)`（起动画线程）→ 若 `arg3 != 2` 则 `ThreadWait(12)`（syscall 132），`arg3 == 2` 时改为 `0x3F389(493, 0, 150, 500, false×4)`（MotionAlpha 执行器）→ `0x235C9(493)`（释放三连）。",
+   "evidence": "initstack[3,0]（args 槽 252..254 = arg1..arg3）；函数体 0x7BC0B..0x7BCEE（79 条）；0x7BC0E `arg1 == 1`（否则跳到释放/收尾）；素材三支：0x7BC1D `arg3 == 1` → 0x7BC32 `0x2354B(493, 'EF_e08_B', false, false)`；0x7BC41 `arg3 == 2` → 0x7BC56 `0x2354B(493, 'EF_e08_C', …)`；其它 0x7BC6E `0x2354B(493, 'EF_e08', …)`；居中对齐：0x7BC73..0x7BC83 `0x35AB7(493, 1024/2, 640/2, false)`；挂组：0x7BC90 `0x235E8(493, 777, 5)`（PrimGroupIn 三参版）；显示：0x7BC9A `PrimSetDraw(493, 1)`（syscall 78）；线程：0x7BC9D `arg2 == false → 1`；0x7BCAF `arg2 == 1` → 0x7BCBB `ThreadCreate(12, 0x7BCF0)`（syscall 136）；第二段：0x7BCC2 `arg3 == 2` → 0x7BCD7 `0x3F389(493, 0, 150, 500, false, false, false, false)`；否则 0x7BCE3 `ThreadWait(12)`（syscall 132）；收尾：0x7BCE9 `0x235C9(493)`（释放三连）；`ret`。",
+   "confidence": "A",
+   "next": "`0x235E8` 的第 3 实参 5 含义（组号？层号？）未定；`0x7BCF0` 动画线程本体（29 条）未读；`0x3F389` 的 8 个实参里 150/500 按执行器表应是「目标 alpha / 时长」，但本记录只按位置记；`arg1 != 1` 时的行为（直接跳到释放）未单独描述"
   },
   "0x7C04A": {
    "purpose": "**立绘特效 `EF_e17` 开关（2 参）**：`arg2 == 1` ⇒ **显示** —— `arg1 != -1` 时 `0x2354B(495, 'EF_e17_1', false, false)`（把素材装到 prim 495）→ `0x2361E(495, 15)`（挂进组 15）；随后 `0x4F8BB(1)`。`arg2 != 1` ⇒ **关闭** —— `arg1 != -1` 时 `0x235C9(495)`（图元释放三连）；随后 `0x4F8BB(0)`。`arg1 == -1` 时**跳过** prim 操作，只发 `0x4F8BB(0|1)`。",
