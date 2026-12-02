@@ -165,6 +165,168 @@
    "purpose_evidence": "以 `0x4034D` 为例：0x40350..0x4037F 十组 `pushstack 245..254` → `popglobal` （g807/g800/g801/g802/g808/g809/g810/g811/g812/g806）；0x40382..0x40388 `g22 == 1` 判断（`jmpcond 0x4039C`）；0x4038D `pushint8 5` + 0x4038F `pushint32 263101`(=0x403BD) → 0x40394 `syscall 136 ThreadStart`；否则 0x4039C `call 0x403BD`；0x403A1..0x403A7 `g20 == 1` 时 0x403AC `call 0x23827`(ThreadNext) 并 `jmp 0x403A1` 回圈；0x403B6 `g22 = 1`；0x403BB `ret`。`0x409FC`（0x409FF..0x40A15 五个实参 → g813/g800/g801/g802/g806；0x40A25 `pushint32 264787`=0x40A53；其余同形）与 `0x4107A`（0x4107D..0x41093 五个实参 → g800/g801/g802/g803/g806；0x410A3 `pushint32 266449`=0x410D1；其余同形）**逐条同模板**，只有实参个数/全局/被启动地址不同。三个被启动者 `0x403BD`/`0x40A53`/`0x410D1` 都在「19 个零调用线程入口」名单里。",
    "purpose_confidence": "A",
    "purpose_next": "`g22`（同步标志）与 `g20`（运行中标志）的写者与语义：下一步扫 `popglobal 22` / `popglobal 20` 的全部写点，确认这两者是「已在内层 ⇒ 直接调用」与「子线程结束」的标志。"
+  },
+  "0x4AFBC": {
+   "purpose": "单参转发 thunk：把 `arg1` 原样转给 `0x4AFC8`（写 `global[289]` 的状态设置，194 条）。",
+   "purpose_evidence": "0x4AFBC `initstack[1,0]`；0x4AFBF `pushstack 254`（arg1）；0x4AFC1 `call 0x4AFC8`；0x4AFC6 `ret`。目标 `0x4AFC8` 与 `0x4AC89`（退场切换器）同区、写 `global[289]`。",
+   "purpose_confidence": "A",
+   "purpose_next": null
+  },
+  "0x36343": {
+   "purpose": "取值转发 thunk（带返回值）：`return 0x3631F(arg1)` —— 目标按尺寸表 A 换算（`1024 × arg / 表`）。",
+   "purpose_evidence": "0x36343 `initstack[1,0]`；0x36346 `pushstack 254`；0x36348 `call 0x3631F`；0x3634D `pushtemp`；0x3634E `ret2`（带返回值返回）⇒ 就是 `0x3631F` 的实参转发。",
+   "purpose_confidence": "A",
+   "purpose_next": null
+  },
+  "0x36350": {
+   "purpose": "取值转发 thunk（带返回值）：`return 0x36331(arg1)` —— 目标按尺寸表 B 换算（`640 × arg / 表`）。",
+   "purpose_evidence": "0x36350 `initstack[1,0]`；0x36353 `pushstack 254`；0x36355 `call 0x36331`；0x3635A `pushtemp`；0x3635B `ret2`。与 `0x36343` 同模板，只是换成表 B。",
+   "purpose_confidence": "A",
+   "purpose_next": null
+  },
+  "0x3AB00": {
+   "purpose": "调一个**空函数**的包装：`0x43804(arg1, false)`，而目标 `0x43804` 的 body 只有 `initstack; ret` ⇒ 本函数**无任何副作用**（不是「未知」，是目标本身什么都不做）。",
+   "purpose_evidence": "0x3AB00 `initstack[1,0]`；0x3AB03 `pushstack 254`；0x3AB05 `pushfalse`；0x3AB06 `call 0x43804`；0x3AB0B `ret`。目标 `0x43804` 在索引里的用途是「空函数占位（no-op）：只有 initstack + ret」。",
+   "purpose_confidence": "A",
+   "purpose_next": null
+  },
+  "0x00308": {
+   "purpose": "**3 参转发 thunk → `0x117`**（`initstack[3,0]`；不是线程入口，见第 183/219 轮订正）：`pushstack 252/253/254`（arg1/arg2/arg3）→ `call 0x117` → `ret`，实参原样转发。目标 `0x117` = 说话者「id 2」的名前面板函数。",
+   "purpose_evidence": "0x00308 `initstack[3,0]`；0x0030B `pushstack 252`；0x0030D `pushstack 253`；0x0030F `pushstack 254`；0x00311 `call 0x117`；0x00316 `ret`。`0x117`：`0x0011A g222 = 2`（说话者 id 2）→ `0x00122 call 0x1476`（TextColor）→ 按 `g1603 ∈ {0,2,4,6}` 分支（`0x00127..0x00141`），否则 `g1603 += 1`。",
+   "purpose_confidence": "A",
+   "purpose_next": null
+  },
+  "0x22BC1": {
+   "purpose": "**BGM 播放包装（槽 1）**：置 `g1616 = true` 后调 `0x41C24(1, false, 0, arg1, false)`（BGM 装载/播放：按曲目号拼 `BGM/`、`BGM2/` 资源并 `AudioLoad`/`AudioPlay`）。",
+   "purpose_evidence": "0x22BC4 `pushtrue`→0x22BC5 `popglobal 1616`；0x22BC8 `pushint8 1`、0x22BCA `pushfalse`、0x22BCB `pushint8 0`、0x22BCD `pushstack 254`（arg1）、0x22BCF `pushfalse` → 0x22BD0 `call 0x41C24`；0x22BD5 `ret`（argc=1）。",
+   "purpose_confidence": "A",
+   "purpose_next": null
+  },
+  "0x22F1E": {
+   "purpose": "**BGM 播放包装（槽 50）**：置 `g1659 = true` 后调 `0x41C24(50, false, 0, arg1, false)`。",
+   "purpose_evidence": "0x22F21 `pushtrue`→0x22F22 `popglobal 1659`；0x22F25 `pushint8 50`、0x22F27 `pushfalse`、0x22F28 `pushint8 0`、0x22F2A `pushstack 254`（arg1）、0x22F2C `pushfalse` → 0x22F2D `call 0x41C24`；0x22F32 `ret`。与 `0x22BC1` 同模板，只差槽位 1 → 50、标志 g1616 → g1659。",
+   "purpose_confidence": "A",
+   "purpose_next": null
+  },
+  "0x22F33": {
+   "purpose": "**BGM 播放包装（槽 51）**：置 `g1660 = true` 后调 `0x41C24(51, false, 0, arg1, false)`。",
+   "purpose_evidence": "0x22F36 `pushtrue`→0x22F37 `popglobal 1660`；0x22F3A `pushint8 51`、0x22F3C `pushfalse`、0x22F3D `pushint8 0`、0x22F3F `pushstack 254`（arg1）、0x22F41 `pushfalse` → 0x22F42 `call 0x41C24`；0x22F47 `ret`。",
+   "purpose_confidence": "A",
+   "purpose_next": null
+  },
+  "0x017CE": {
+   "purpose": "**带条件的两连赋值**：`arg1 != false` 时 `g280 = arg1`；`arg2 != false` 时 `g281 = 1`（两个赋值互相独立，各自有 `!= false` 的门）。",
+   "purpose_evidence": "0x017D1 `pushstack 253`（arg1）+`pushfalse`+`neq`→0x017D5 `jmpcond 0x017ED`（为假则跳过）；0x017DA `pushstack 253`→0x017DC `popglobal 280`；0x017DF `pushstack 254`（arg2）+`pushfalse`+`neq`→0x017E3 `jmpcond 0x017ED`；0x017E8 `pushint8 1`→0x017EA `popglobal 281`；0x017ED `ret`。",
+   "purpose_confidence": "A",
+   "purpose_next": null
+  },
+  "0x6F7C3": {
+   "purpose": "**OPTION 项类型 5 的默认值同步**：取当前项号 `g1406`，查 OPTION 定义表 `garr(1336)` 的类型列；若 `== 5` 则把默认值列 `garr(1349)` 同步到 `g1403`（值不同才写），否则 `g1403 = -1`。",
+   "purpose_evidence": "0x6F7C6 `pushglobal 1406`+0x6F7C9 `garr_read 1336`+`pushint8 5`+`eq`→0x6F7CF `jmpcond 0x6F7F1`（类型 != 5 时跳到 -1 分支）；0x6F7D4 `pushglobal 1406`+0x6F7D7 `garr_read 1349`+0x6F7DA `pushglobal 1403`+`neq`→0x6F7DE `jmpcond 0x6F7EC`（相等则不写）；0x6F7E3 `pushglobal 1406`+0x6F7E6 `garr_read 1349`→0x6F7E9 `popglobal 1403`；0x6F7F1 `pushint8 1`/`neg`/0x6F7F4 `popglobal 1403`（= -1）；0x6F7F7 `ret`。",
+   "purpose_confidence": "A",
+   "purpose_next": null
+  },
+  "0x7C0A9": {
+   "purpose": "**特效 `EF_e18_1` 的开关**：`arg1 == 1` → 装 prim **494** 素材 `EF_e18_1`（`0x2354B`）→ 加入**组 15**（`0x2361E(494,15)`）；否则 `0x235C9(494)` 释放该图元。",
+   "purpose_evidence": "0x7C0AC `pushstack 254`+`pushint8 1`+`eq`→0x7C0B1 `jmpcond 0x7C0DA`（开）；0x7C0B6 `pushint16 494`+0x7C0B9 `pushstring 'EF_e18_1'`+`pushfalse`+`pushfalse`→0x7C0C6 `call 0x2354B`；0x7C0CB `pushint16 494`+`pushint8 15`→0x7C0D0 `call 0x2361E`；关：0x7C0DA `pushint16 494`→0x7C0DD `call 0x235C9`；0x7C0E2 `ret`。",
+   "purpose_confidence": "A",
+   "purpose_next": null
+  },
+  "0x7C3F2": {
+   "purpose": "**特效组收尾**：`arg1 == 1` → `0x4F710(0)`（动画停止组）→ `0x4166E(77, false, false, false)` → `0x7C425(1)`；否则只 `0x4F710(0)`。",
+   "purpose_evidence": "0x7C3F5 `pushstack 253`+`pushint8 1`+`eq`→0x7C3FA `jmpcond 0x7C41C`（关）；开：0x7C3FF `pushint8 0`→0x7C401 `call 0x4F710`；0x7C406..0x7C40B `pushint8 77`+`pushfalse`×3→0x7C40B `call 0x4166E`；0x7C410 `pushint8 1`→0x7C412 `call 0x7C425`；关：0x7C41C `pushint8 0`→0x7C41E `call 0x4F710`；0x7C423 `ret`。",
+   "purpose_confidence": "A",
+   "purpose_next": null
+  },
+  "0x6677D": {
+   "purpose": "**两枚图元的 alpha 动画**：对 prim **1592/1593** 各调一次 `0x3F389`（MotionAlpha 执行器），参数 `(prim, false, arg1, arg2, false×4)`；`arg1` 缺省 0（目标 alpha）、`arg2` 缺省 1000（时长 ms）。",
+   "purpose_evidence": "0x66780..0x6678B `arg1 == false` → 0；0x6678D..0x66799 `arg2 == false` → 1000；0x6679B `pushint16 1592`+`pushfalse`+`pushstack 253`+`pushstack 254`+4×`pushfalse`→0x667A7 `call 0x3F389`；0x667AC 对 prim 1593 重复；0x667BD `ret`。",
+   "purpose_confidence": "A",
+   "purpose_next": null
+  },
+  "0x3E4B1": {
+   "purpose": "**开关两枚图元并配置尺寸**：`arg2`（缺省 0）先归一；`arg1 == 1` → `g609 = arg2`、`g608 = 1`；否则 `g608 = 0`、`g609 = false`，并对 prim **186/187** 各调 `0x35A57(prim,false,false,0,50,25,3,true)`（图元尺寸/动画参数）。",
+   "purpose_evidence": "0x3E4B4..0x3E4BF `arg2 == false` → 0；0x3E4C1 `pushstack 253`（arg1）`== 1`→0x3E4C6 `jmpcond 0x3E4DA`；开：0x3E4CB `pushstack 254`→0x3E4CD `popglobal 609`；0x3E4D0 `pushint8 1`→0x3E4D2 `popglobal 608`；关：0x3E4DA `pushint8 0`→`popglobal 608`；0x3E4DF `pushfalse`→`popglobal 609`；0x3E4E3/0x3E4F6 对 186/187 各压 8 个实参 → 0x3E4F1/0x3E504 `call 0x35A57`；0x3E509 `ret`。",
+   "purpose_confidence": "A",
+   "purpose_next": null
+  },
+  "0x42585": {
+   "purpose": "**语音通道 `g213` 的播放/停止**：`arg1 == false` ⇒ `AudioStop(g213, arg2)` 后返回；否则若 `g1558 == 0`：先 `AudioStop(g213, 0)` → 拼 `voice2/` + `IntToText(arg1, 8)` → `AudioVol(g213, 100, false)` → `AudioLoad(g213, <路径>)`。",
+   "purpose_evidence": "0x4258B `pushstack 253`（arg1）`== false`→0x4258F `jmpcond 0x4259D`；若为 false：0x42594 `pushglobal 213`+0x42597 `pushstack 254`（arg2）→0x42599 `syscall 4 AudioStop`；0x4259C `ret`；否则 0x425A0 `g1558 != 0` → `jmpcond 0x425DD` 跳过整段；0x425AB `AudioStop(g213,0)`；0x425B3 `pushstring 'voice2/'`；0x425C3 `pushint8 8`→0x425C5 `syscall 24 IntToText`→`add`；0x425CC `AudioVol(g213,100,false)`（syscall 6）；0x425D5 `AudioLoad(g213, <路径>)`（syscall 0）；0x425DD `ret`。",
+   "purpose_confidence": "A",
+   "purpose_next": null
+  },
+  "0x2A177": {
+   "purpose": "**CG/回想表的查找函数**：`arg1` 为 false 或 0 时用 `g894` 当键；随后在 `g1358` 上限内遍历 `garr(1368)`，与候选键 `garr(1371)` 比较，返回匹配项索引（`initstack[1,4]`，54 条）。",
+   "purpose_evidence": "0x2A17A..0x2A189：`(arg1 == false) || (arg1 == 0)` → 0x2A18E `pushglobal 894`→`copystack 0`（local0 = 键），否则 local0 = arg1；0x2A19C..0x2A1A7 local1/2/3 = 0/1000/0；0x2A1A9 `local1 < g1358` 循环；0x2A1B4 `garr_read 1368[local1]` 与 `local0` 比较（0x2A1BB `eq`）；0x2A1C1 `garr_read 1371[local1] != local2`。",
+   "purpose_confidence": "A",
+   "purpose_next": "循环后半段（0x2A1C8..0x2A176）的比较/计数细节未逐条读；下一步读 0x2A1C8..0x2A176。"
+  },
+  "0x7BADC": {
+   "purpose": "**特效 `EF_e01` 的淡入/淡出开关**（prim **493**，组 **11**）：`arg1 == 1` → 装 `EF_e01`（`0x2354B(493,EF_e01,false,false)`）→ 加入组 11（`0x2361E(493,777,11)`）→ `0x3F389(493, 0, 255, 500)`（MotionAlpha 0→255 / 500ms 淡入）；否则 `0x3F389(493, 255, 0, 500, 1)`（淡出）→ `0x235C9(493)` 释放。",
+   "purpose_evidence": "0x7BADF `pushstack 254`+`pushint8 1`+`eq`→0x7BAE4 `jmpcond 0x7BB22`；开：0x7BAE9 `pushint16 493`+0x7BAEC `pushstring \\'EF_e01\\'`+`pushfalse`×2→0x7BAF7 `call 0x2354B`；0x7BAFC `493`+0x7BAFF `777`+0x7BB02 `11`→0x7BB04 `call 0x2361E`；0x7BB09 `493`+`0`+`255`+`500`→0x7BB18 `call 0x3F389`；关：0x7BB22 `493`+`255`+`0`+`500`+`1`→0x7BB32 `call 0x3F389`；0x7BB37 `493`→0x7BB3A `call 0x235C9`；0x7BB3F `ret`。",
+   "purpose_confidence": "A",
+   "purpose_next": null
+  },
+  "0x7BB41": {
+   "purpose": "**特效 `EF_e05` 的淡入/淡出开关**（prim 493，组 11）：与 `0x7BADC` **逐条同模板**，只把资产名换成 `EF_e05`。",
+   "purpose_evidence": "0x7BB44..0x7BB49 `arg1 == 1` 判断；开：0x7BB4E `493`+0x7BB51 `pushstring \\'EF_e05\\'`+`pushfalse`×2→0x7BB5C `call 0x2354B`；0x7BB61 `493`+`777`+`11`→0x7BB69 `call 0x2361E`；0x7BB6E `493`+`0`+`255`+`500`→0x7BB7D `call 0x3F389`；关：0x7BB87 `493`+`255`+`0`+`500`+`1`→0x7BB97 `call 0x3F389`；0x7BB9C `493`→`0x235C9`；0x7BBA4 `ret`。",
+   "purpose_confidence": "A",
+   "purpose_next": null
+  },
+  "0x7BBA6": {
+   "purpose": "**特效 `EF_e06` 的淡入/淡出开关**（prim 493，组 11）：与 `0x7BADC` **逐条同模板**，资产名 `EF_e06`。",
+   "purpose_evidence": "0x7BBA9..0x7BBAE `arg1 == 1` 判断；开：0x7BBB3 `493`+0x7BBB6 `pushstring \\'EF_e06\\'`+`pushfalse`×2→0x7BBC1 `call 0x2354B`；0x7BBC6 `493`+`777`+`11`→0x7BBCE `call 0x2361E`；0x7BBD3 `493`+`0`+`255`+`500`→0x7BBE2 `call 0x3F389`；关：0x7BBEC `493`+`255`+`0`+`500`+`1`→0x7BBFC `call 0x3F389`；0x7BC01 `493`→`0x235C9`；0x7BC09 `ret`。",
+   "purpose_confidence": "A",
+   "purpose_next": null
+  },
+  "0x7BE27": {
+   "purpose": "**特效 `EF_e09_1` 的淡入/淡出开关**（prim 493，组 11）：与 `0x7BADC` 同模板，资产名 `EF_e09_1`；**淡入调用多一个尾实参 `pushint8 1`**（`0x3F389(493,0,255,500,1)`）。",
+   "purpose_evidence": "0x7BE2A..0x7BE2F `arg1 == 1` 判断；开：0x7BE34 `493`+0x7BE37 `pushstring \\'EF_e09_1\\'`+`pushfalse`×2→0x7BE44 `call 0x2354B`；0x7BE49 `493`+`777`+`11`→0x7BE51 `call 0x2361E`；0x7BE56 `493`+`0`+`255`+`500`+**`1`**→0x7BE66 `call 0x3F389`；关：0x7BE70 `493`+`255`+`0`+`500`+`1`→0x7BE80 `call 0x3F389`；0x7BE85 `493`→`0x235C9`；0x7BE8D `ret`。",
+   "purpose_confidence": "A",
+   "purpose_next": null
+  },
+  "0x7BFC1": {
+   "purpose": "**特效 `EF_e12_1` 的开关（两参版）**：`arg1 == 1` → 装 `EF_e12_1`（prim 493）→ 加入**组 5**（`0x2361E(493,777,5)`）→ 再按 `arg2` 决定是否淡入；否则淡出并释放。",
+   "purpose_evidence": "0x7BFC4 `pushstack 253`+`pushint8 1`+`jmpcond 0x7C014`；开：0x7BFCE `493`+0x7BFD1 `pushstring \\'EF_e12_1\\'`+`pushfalse`×2→0x7BFDE `call 0x2354B`；0x7BFE3 `493`+`777`+`5`→0x7BFEB `call 0x2361E`；0x7BFF0 `pushstack 254`（arg2）+`pushint8 1`+`jmpcond 0x7C00F`；0x7BFFA `493`+`0`+…（淡入参数）。",
+   "purpose_confidence": "A",
+   "purpose_next": null
+  },
+  "0x7986E": {
+   "purpose": "**演出素材 `cut_e25_10` 的开关（1 参）**：`arg1 == 1` 时装 prim 480 的素材 `cut_e25_10` 并起动画（`MotionAlpha(0x3F389)`、`MotionMove(0x3F436)`）；否则停动画（`0x4F710`）并释放图元。",
+   "purpose_evidence": "0x7986E `initstack[1, 0]`；前半是 `pushstack 254` + `pushint8 1` + `eq` + `jmpcond` 的开/关二分；素材串 `cut_e25_10`；涉及 prim 480；调用序列（去重、含地址）：0x7988E→`0x2354B`（图元装载+分组：`0x234A3(arg1,ar）；0x798A8→`0x35AB7`（立绘坐标调试输出 + 换算：`Debmess('）；0x798BC→`0x3F389`（**MotionAlpha 执行器**（8 参））；0x798D3→`0x3F436`（**MotionMove 执行器**（10 参））；0x798E8→`0x4F710`（动画停止组：`MotionMoveRStop`/）；syscall：PrimSetAlpha。",
+   "purpose_confidence": "A",
+   "purpose_next": "本函数的**每个动画调用的具体实参**（时长/缓动/坐标）未逐条读；下一步读 0x7986E 中 `0x3F389`/`0x3F436` 之前的压栈序列。"
+  },
+  "0x7A2CB": {
+   "purpose": "**演出素材 `cut_e207_10` 的开关（1 参）**：`arg1 == 1` 时装 prim 480/481 的素材 `cut_e207_10`、`cut_e207_20` 并起动画（`MotionAlpha(0x3F389)`、`MotionMove(0x3F436)`）；否则停动画（`0x4F710`）并释放图元。",
+   "purpose_evidence": "0x7A2CB `initstack[1, 0]`；前半是 `pushstack 254` + `pushint8 1` + `eq` + `jmpcond` 的开/关二分；素材串 `cut_e207_10`、`cut_e207_20`；涉及 prim 480/481；调用序列（去重、含地址）：0x7A2EC→`0x2354B`（图元装载+分组：`0x234A3(arg1,ar）；0x7A306→`0x35AB7`（立绘坐标调试输出 + 换算：`Debmess('）；0x7A31A→`0x3F389`（**MotionAlpha 执行器**（8 参））；0x7A331→`0x3F436`（**MotionMove 执行器**（10 参））；0x7A392→`0x23804`（**PrimSetDraw 包装**（2 参）：）；0x7A3A0→`0x37913`（输入 + motion 推进包装：先调 0x3F）；0x7A3A6→`0x4F710`（动画停止组：`MotionMoveRStop`/）；syscall：PrimSetAlpha。",
+   "purpose_confidence": "A",
+   "purpose_next": "本函数的**每个动画调用的具体实参**（时长/缓动/坐标）未逐条读；下一步读 0x7A2CB 中 `0x3F389`/`0x3F436` 之前的压栈序列。"
+  },
+  "0x79374": {
+   "purpose": "**演出素材 `cut_e18_10` 的开关（1 参）**：`arg1 == 1` 时装 prim 480/481 的素材 `cut_e18_10`、`cut_e18_20` 并起动画（`MotionAlpha(0x3F389)`、`MotionMove(0x3F436)`）；否则停动画（?）并释放图元。",
+   "purpose_evidence": "0x79374 `initstack[1, 0]`；前半是 `pushstack 254` + `pushint8 1` + `eq` + `jmpcond` 的开/关二分；素材串 `cut_e18_10`、`cut_e18_20`；涉及 prim 480/481；调用序列（去重、含地址）：0x79394→`0x2354B`（图元装载+分组：`0x234A3(arg1,ar）；0x793AE→`0x35AB7`（立绘坐标调试输出 + 换算：`Debmess('）；0x793C2→`0x3F389`（**MotionAlpha 执行器**（8 参））；0x793D9→`0x3F436`（**MotionMove 执行器**（10 参））；0x79439→`0x23804`（**PrimSetDraw 包装**（2 参）：）；syscall：PrimSetAlpha。",
+   "purpose_confidence": "A",
+   "purpose_next": "本函数的**每个动画调用的具体实参**（时长/缓动/坐标）未逐条读；下一步读 0x79374 中 `0x3F389`/`0x3F436` 之前的压栈序列。"
+  },
+  "0x7BD38": {
+   "purpose": "**特效 `EF_e09` 的双图元开关（1 参）**：`arg1 == 1` → 装 prim **488/493/500/600** 的素材 `EF_e09_1`、`EF_e09_2`（`0x2354B`）→ 用 `0x235E8`（3 实参版入组）加入组 → 起动画 `0x3F389`（MotionAlpha）+ `0x3F436`（MotionMove）；否则走关断分支收尾（本函数内没有 `0x4F710`，停/释放由 `0x235E8`/图元释放路径完成）。",
+   "purpose_evidence": "0x7BD38 `initstack[1, 0]`；前半是 `pushstack 254` + `pushint8 1` + `eq` + `jmpcond` 的开/关二分；素材串 `EF_e09_1`、`EF_e09_2`；涉及 prim 488/493/500/600；调用序列（去重、含地址）：0x7BD55→`0x2354B`（图元装载+分组：`0x234A3(arg1,ar）；0x7BD62→`0x235E8`（图元组加入包装（3 实参版）：`PrimGrou）；0x7BDA0→`0x3F389`（**MotionAlpha 执行器**（8 参））；0x7BDCC→`0x3F436`（**MotionMove 执行器**（10 参））；0x7BE18→`0x235C9`（图元释放三连：`GraphLoad(prim, ）；syscall：PrimSetAlpha。",
+   "purpose_confidence": "A",
+   "purpose_next": "本函数的**每个动画调用的具体实参**（时长/缓动/坐标）未逐条读；下一步读 0x7BD38 中 `0x3F389`/`0x3F436` 之前的压栈序列。"
+  },
+  "0x7AC24": {
+   "purpose": "**演出素材 `cut_e301_10` 的开关（1 参）**：`arg1 == 1` 时装 prim 480/481 的素材 `cut_e301_10`、`cut_e301_20` 并起动画（`MotionAlpha(0x3F389)`、`MotionMove(0x3F436)`）；否则停动画（?）并释放图元。",
+   "purpose_evidence": "0x7AC24 `initstack[1, 0]`；前半是 `pushstack 254` + `pushint8 1` + `eq` + `jmpcond` 的开/关二分；素材串 `cut_e301_10`、`cut_e301_20`；涉及 prim 480/481；调用序列（去重、含地址）：0x7AC45→`0x2354B`（图元装载+分组：`0x234A3(arg1,ar）；0x7AC5F→`0x35AB7`（立绘坐标调试输出 + 换算：`Debmess('）；0x7AC73→`0x3F389`（**MotionAlpha 执行器**（8 参））；0x7AC8A→`0x3F436`（**MotionMove 执行器**（10 参））；0x7ACEB→`0x23804`（**PrimSetDraw 包装**（2 参）：）；0x7AD03→`0x37913`（输入 + motion 推进包装：先调 0x3F）；syscall：PrimSetAlpha。",
+   "purpose_confidence": "A",
+   "purpose_next": "本函数的**每个动画调用的具体实参**（时长/缓动/坐标）未逐条读；下一步读 0x7AC24 中 `0x3F389`/`0x3F436` 之前的压栈序列。"
+  },
+  "0x7A141": {
+   "purpose": "**演出素材 `cut_e206_10` 的开关（1 参）**：`arg1 == 1` 时装 prim 480/481 的素材 `cut_e206_10`、`cut_e206_20`、`cut_e206_30` 并起动画（`MotionAlpha(0x3F389)`、`MotionMove(0x3F436)`）；否则停动画（?）并释放图元。",
+   "purpose_evidence": "0x7A141 `initstack[1, 0]`；前半是 `pushstack 254` + `pushint8 1` + `eq` + `jmpcond` 的开/关二分；素材串 `cut_e206_10`、`cut_e206_20`、`cut_e206_30`；涉及 prim 480/481；调用序列（去重、含地址）：0x7A162→`0x2354B`（图元装载+分组：`0x234A3(arg1,ar）；0x7A17C→`0x35AB7`（立绘坐标调试输出 + 换算：`Debmess('）；0x7A190→`0x3F389`（**MotionAlpha 执行器**（8 参））；0x7A1A7→`0x3F436`（**MotionMove 执行器**（10 参））；0x7A208→`0x23804`（**PrimSetDraw 包装**（2 参）：）；0x7A281→`0x37913`（输入 + motion 推进包装：先调 0x3F）；syscall：PrimSetAlpha。",
+   "purpose_confidence": "A",
+   "purpose_next": "本函数的**每个动画调用的具体实参**（时长/缓动/坐标）未逐条读；下一步读 0x7A141 中 `0x3F389`/`0x3F436` 之前的压栈序列。"
   }
  }
 }
