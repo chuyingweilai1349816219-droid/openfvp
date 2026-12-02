@@ -51,6 +51,8 @@ static void usage(FILE *f, const char *argv0)
     fprintf(f, "  --click N         synthetic click every N steps\n");
     fprintf(f, "  --seed-global N=V  set script global N to V before running "
                "(debug aid, repeatable)\n");
+    fprintf(f, "  --click-mask-alt N  alternate click bitmask every other "
+               "click (-1 = off)\n");
     fprintf(f, "  --click-hold N    hold the synthetic click for N steps "
                "(a real frame is one mask; default 1)\n");
     fprintf(f, "  --click-mask N    synthetic click bitmask (default 0x0B)\n");
@@ -239,6 +241,7 @@ int main(int argc, char **argv)
     int cursor_jitter = 0; /* --cursor-jitter：每块 VM 后把光标 ±1px，模拟鼠标移动 */
     int jitter_x = 0;      /* 光标基准 x（jitter 用；在 FVP_CURSOR 解析后赋值） */
     int click_hold = 1;    /* --click-hold N：合成点击持续 N 步（模拟一帧宽度） */
+    int click_mask_alt = -1; /* --click-mask-alt N：交替掩码（-1 = 关闭） */
     /* --seed-global N=V（可重复）：在跑脚本之前给脚本全局赋值。
      * 纯调试用（与 --primhit-all / --skip-to-story 同类）：例如把标题的
      * "标题还在"标志清掉（第 348/349 轮已证交棒标志是 g10/g74），就能在
@@ -310,6 +313,8 @@ int main(int argc, char **argv)
                 fprintf(stderr, "fvp-headless: bad --seed-global %s\n",
                         argv[i]);
             }
+        } else if (strcmp(a, "--click-mask-alt") == 0 && i + 1 < argc) {
+            click_mask_alt = (int)strtol(argv[++i], NULL, 0);
         } else if (strcmp(a, "--click-hold") == 0 && i + 1 < argc) {
             click_hold = (int)strtol(argv[++i], NULL, 0);
         } else if (strcmp(a, "--cursor-jitter") == 0) {
@@ -498,6 +503,7 @@ int main(int argc, char **argv)
     }
     vm.key_mask = key_mask;
     vm.click_hold = click_hold > 0 ? click_hold : 1;
+    vm.click_mask_alt = click_mask_alt;
     vm.faithful_ops = faithful_ops;
     vm.cmp_matrix = cmp_matrix;
     vm.legacy_frames = legacy_frames;

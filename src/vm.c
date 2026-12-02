@@ -1273,6 +1273,7 @@ void fvp_vm_init(FvpVM *vm, FvpHcb *hcb, int quiet)
      * （见 src/vm.h 的字段注释与 docs/ingame-menu.md）。 */
     vm->menu_mask = 0x200;
     vm->click_hold = 1;
+    vm->click_mask_alt = -1;
     vm->menu_every = 0;
     vm->typed_bool = 0;
     fvp_arena_init(&vm->arena);
@@ -2575,7 +2576,14 @@ int fvp_vm_synth_click_mask(FvpVM *vm, int release)
         if (vm->click_period > 0 &&
             (vm->steps % (uint64_t)vm->click_period) <
                 (uint64_t)(vm->click_hold > 0 ? vm->click_hold : 1)) {
-            mask = vm->click_mask > 0 ? vm->click_mask : 1;
+            unsigned long long idx =
+                vm->steps / (unsigned long long)vm->click_period;
+
+            if (vm->click_mask_alt >= 0 && (idx & 1ull) != 0ull) {
+                mask = vm->click_mask_alt > 0 ? vm->click_mask_alt : 1;
+            } else {
+                mask = vm->click_mask > 0 ? vm->click_mask : 1;
+            }
         } else {
             return 0;
         }

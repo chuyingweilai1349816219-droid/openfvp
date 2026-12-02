@@ -325,6 +325,12 @@ typedef struct FvpVM {
      * click_hold > 1 时把"按下"铺开成 `(steps % click_period) < click_hold`，
      * 模拟一帧的宽度；默认 1 = 旧行为（冻结基线不受影响）。 */
     int click_hold;
+    /* 交替点击掩码（-1 = 关闭）。原版玩家在不同阶段按不同键：标题的"开始游戏"
+     * 要 `InputGetDown` 位 2（0x59C5A）、而正文推进要位 1（0x5BD52）；单一掩码
+     * 二者不可兼得（位 1 出现在标题反而像"取消"，实测 0x0F 出 0 行）。这里允许
+     * 配第二个掩码：第 2k 次点击用 click_mask、第 2k+1 次用 click_mask_alt，
+     * 模拟"玩家换了个键"。属**外壳输入模型**，默认关闭（-1）。 */
+    int click_mask_alt;
     int menu_every;
     /* ThreadNext(133) 的调用次数。一次 ThreadNext = 所有线程让出一次 = 原版的一帧；
      * 没有逐帧循环的外壳（headless）用它推算动画时钟该走多少毫秒。 */
