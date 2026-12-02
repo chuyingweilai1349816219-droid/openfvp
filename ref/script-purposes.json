@@ -399,10 +399,10 @@
    "next": "`arg3`（模式码）为什么 1/2 表示\"名字已含路径\"未深究；`GraphLoad` 两次调用里第一次传 false 的作用（复位上一次装载）未在引擎侧确认"
   },
   "0x706CB": {
-   "purpose": "图形装载包装：`GraphLoad`，资源前缀 `etc/`、`graph/`",
-   "evidence": "0x706CB 22 条指令；syscall GraphLoad；字符串 etc/、graph/；78 个调用点",
-   "confidence": "G",
-   "next": null
+   "purpose": "**按前缀装载素材（3 参，22 条）**：`arg3 == 1` ⇒ 前缀 `'etc/'`，否则 `'graph/'`；路径 = 前缀 + `arg2` → `GraphLoad(arg1, false)`（先复位）→ `GraphLoad(arg1, 路径)`。",
+   "evidence": "initstack[3,1]（args 槽 252..254 = arg1..arg3）；函数体 0x706CB..0x70705（22 条）；0x706CE `arg3 == 1` -> 0x706D3 `jmpcond 0x706E6`；为真：0x706D8 `'etc/'` -> 0x706DF `copystack 0`；否则 0x706E6 `'graph/'` -> 0x706EF `copystack 0`；0x706F1 `local0 + arg2` -> 0x706F6 `copystack 0`；0x706F8 `arg1` + 0x706FA `pushfalse` -> 0x706FB `syscall 22`（GraphLoad）；0x706FE `arg1` + 0x70700 `local0` -> 0x70702 `syscall 22`（GraphLoad）；`ret`。",
+   "confidence": "A",
+   "next": "与 `0x234A3`（§4.46）同类但判据不同（这里 `arg3 == 1` 选 'etc/'，那里是模式 1/2 不加前缀）—— 两处的「前缀约定」为何两套未证"
   },
   "0x2361E": {
    "purpose": "**图元组加入包装（2 参）**：`PrimGroupIn(arg1, arg2)`（syscall 73）→ 紧接着 `0x2363E(arg1, arg2)`（组加入后的后续处理，参数原样转发）。",
@@ -3033,10 +3033,10 @@
    "next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体"
   },
   "0x6F10C": {
-   "purpose": "按键按下读取（InputGetDown×1；22 条指令）",
-   "evidence": "syscall 统计：InputGetDown×1；1 个调用点；写全局 （无）",
-   "confidence": "G",
-   "next": "具体作用的图元/界面未定：下一步读调用者 0x6F220, 0x6F4A7 与函数体"
+   "purpose": "**输入驱动（掩码 2）+ 按行类型分派（0 参，22 条）**：若 `InputGetDown() & 2` 为真 ⇒ `0x6F581()`；否则看 `garr[1336][g1406] == 5`：是 ⇒ `0x6F4A7(g1406, 1)`，否则 ⇒ `0x6F220(g1406, true)`。",
+   "evidence": "initstack[0,1]；函数体 0x6F10C..0x6F14B（22 条）；0x6F10F `syscall 31`（InputGetDown）-> 0x6F113 `pushint8 2` + 0x6F115 `test` -> 0x6F116 `jmpcond 0x6F125`；按下：0x6F11B `call 0x6F581` -> 0x6F120 `jmp 0x6F14B`（ret）；0x6F125 `g1406` + 0x6F128 `garr_read 1336` + 0x6F12B `pushint8 5` + 0x6F12D `eq` -> 0x6F12E `jmpcond 0x6F142`；为真：0x6F133 `g1406` + 0x6F136 `pushint8 1` -> 0x6F138 `call 0x6F4A7` -> 0x6F13D `jmp 0x6F14B`；否则 0x6F142 `g1406` + 0x6F145 `pushtrue` -> 0x6F146 `call 0x6F220`。",
+   "confidence": "A",
+   "next": "`0x6F581`/`0x6F4A7`/`0x6F220` 三个被调函数未读；`garr[1336]` 类型码 5 含义见 §4.80；`g1406` 语义未定"
   },
   "0x6F416": {
    "purpose": "**按类型找第一行并清空其图元（0 参，30 条）**：从 `local0 = 0` 扫到 `g1314 − 1`：当 `garr[1336][local0] == 5` **且** `garr[1349][local0] == g3017` 时，调 `PrimSetNull(garr[1337][local0] + 21)`（syscall 80）并**立即退出**；两条件任一不满足就 `local0 += 1` 继续。",
@@ -3075,10 +3075,10 @@
    "next": "具体作用的图元/界面未定：下一步读调用者 0x23CB6, 0x415AE 与函数体"
   },
   "0x6FB72": {
-   "purpose": "存档写入 + 读档（SaveData×1、Load×1；22 条指令）",
-   "evidence": "syscall 统计：SaveData×1、Load×1；1 个调用点；写全局 （无）",
-   "confidence": "G",
-   "next": "具体作用的图元/界面未定：下一步读调用者 0x415AE 与函数体"
+   "purpose": "**存档写入 → 关/开音频 → 回读（1 参，22 条）**：`SaveData(1, arg1, false)`（syscall 95）成功 ⇒ `0x415AE(3, false, false)`（音频控制）→ `Load(arg1)`（syscall 40）；失败 ⇒ `0x415AE(5, false, false)`。",
+   "evidence": "initstack[1,0]（args 槽 254 = arg1）；函数体 0x6FB72..0x6FBA1（22 条）；0x6FB75 `pushint8 1` + 0x6FB77 `arg1` + 0x6FB79 `pushfalse` -> 0x6FB7A `syscall 95`（SaveData）-> 0x6FB80 `jmpcond 0x6FB98`；成功：0x6FB85 `pushint8 3` + 0x6FB87/0x6FB88 `pushfalse`×2 -> 0x6FB89 `call 0x415AE`；0x6FB8E `arg1` -> 0x6FB90 `syscall 40`（Load）-> 0x6FB93 `jmp 0x6FBA1`（ret）；失败：0x6FB98 `pushint8 5` + 0x6FB9A/0x6FB9B `pushfalse`×2 -> 0x6FB9C `call 0x415AE`；`ret`。",
+   "confidence": "A",
+   "next": "`0x415AE` 的首实参 3 与 5 的含义（§4.66 里是「通道基准」）——这里传 3/5 作为成功/失败分支的值，语义未定；`arg1` 是存档槽号"
   },
   "0x6FBA3": {
    "purpose": "图元加入父组 + 图元坐标设置（PrimGroupIn×25、PrimSetXY×25、SaveData×9、PrimSetSprt×5、PrimSetUV×4、PrimSetWH×4；1269 条指令）",
@@ -3093,10 +3093,10 @@
    "next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体"
   },
   "0x70698": {
-   "purpose": "存档创建（SaveCreate×1；22 条指令）",
-   "evidence": "syscall 统计：SaveCreate×1；1 个调用点；写全局 g3016",
-   "confidence": "G",
-   "next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体"
+   "purpose": "**环形槽号分配（0 参，22 条）**：若 `SaveCreate(3, g3016)` 的返回值 **不等于 true** ⇒ `ret`（不分配）；否则 **`g3016 += 1`**，若 **`g3016 >= 481 + 12 = 493`** 则 **`g3016 = 481`**（环形，481..492 共 12 个槽）。",
+   "evidence": "initstack[0,0]；函数体 0x70698..0x706C9（22 条）；0x7069B `pushtrue` + 0x7069C `pushint8 3` + 0x7069E `g3016` -> 0x706A1 `syscall 93`（SaveCreate）-> 0x706A4 `pushtemp` + 0x706A5 `neq` -> 0x706A6 `jmpcond 0x706C9`（ret）；0x706AB `g3016 + 1` -> 0x706B1 `popglobal 3016`；0x706B4 `g3016` + 0x706B7 `pushint16 481` + 0x706BA `pushint8 12` + 0x706BC `add` + 0x706BD `ge` -> 0x706BE `jmpcond 0x706C9`；为真时 0x706C3 `pushint16 481` -> 0x706C6 `popglobal 3016`；`ret`。",
+   "confidence": "A",
+   "next": "`g3016` 是环形槽游标（481..492 共 12 槽）；`SaveCreate(3, g3016)` 返回值语义（true = 该槽可用？）未与引擎侧核对；首实参 3 与 0x239F2 的 (3,906) 同类"
   },
   "0x7076A": {
    "purpose": "调试输出 + 图元 alpha/淡入淡出设置（Debmess×1、PrimSetAlpha×1；59 条指令）",
@@ -3267,10 +3267,10 @@
    "next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体"
   },
   "0x731B5": {
-   "purpose": "图元 UV 设置（PrimSetUV×2；22 条指令）",
-   "evidence": "syscall 统计：PrimSetUV×2；2 个调用点；写全局 （无）",
-   "confidence": "G",
-   "next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体"
+   "purpose": "**按 `arg2` 选 UV 表并设纹理坐标（2 参，22 条）**：`arg2 == 128` ⇒ `PrimSetUV(garr[1337][arg1], garr[1343][arg1], garr[1342][arg1])`（syscall 88）；否则 ⇒ `PrimSetUV(garr[1337][arg1], garr[1341][arg1], garr[1342][arg1])` —— 只有第二实参换列（1343 ↔ 1341）。",
+   "evidence": "initstack[2,0]（args 槽 253/254 = arg1/arg2）；函数体 0x731B5..0x731EC（22 条）；0x731B8 `arg2 == 128` -> 0x731BE `jmpcond 0x731DA`；真：0x731C3 `garr[1337][arg1]` + 0x731CA `garr[1343][arg1]` + 0x731CF `garr[1342][arg1]` -> 0x731D2 `syscall 88`（PrimSetUV）-> 0x731D5 `jmp 0x731EC`（ret）；否：0x731DA `garr[1337][arg1]` + 0x731E1 `garr[1341][arg1]` + 0x731E6 `garr[1342][arg1]` -> 0x731E9 `syscall 88`；`ret`。",
+   "confidence": "A",
+   "next": "为什么 128 要换 UV 列（1343 vs 1341）未证；`garr[1337]`（prim 列）与 1341/1342/1343 三列的语义未整理"
   },
   "0x731EE": {
    "purpose": "文本字体 + 文本清空（TextFontGet×3、TextFont×2、TextClear×2、TextFontName×1、TextPrint×1、ThreadExit×1；34 条指令）",
@@ -4059,10 +4059,10 @@
    "next": null
   },
   "0x709E8": {
-   "purpose": "garr 表操作：读 garr[1353]，写 garr[1336]",
-   "evidence": "0x709E8..0x70A1B：garr_read=[1353]，garr_write=[1336]，call=[]",
-   "confidence": "G",
-   "next": "这几列属于哪张表（OPTION 1336..1357 / CG 1368..1374 / 其它）未逐列定，下一步按列号对照"
+   "purpose": "**按键批量写类型列（2 参，22 条）**：扫 `local0 = 0 .. g1314 − 1`，对所有 `garr[1353][local0] == arg1` 的行执行 **`garr[1336][local0] = arg2`**（把类型列改成 arg2）。",
+   "evidence": "initstack[2,1]（args 槽 253/254 = arg1/arg2）；函数体 0x709E8..0x70A1A（22 条）；0x709EB `pushint8 0` -> 0x709ED `copystack 0`；0x709EF `local0 < g1314` -> 0x709F5 `jmpcond 0x70A1A`（结束 ret）；0x709FA `local0` + 0x709FC `garr_read 1353` + 0x709FF `arg1` + 0x70A01 `eq` -> 0x70A02 `jmpcond 0x70A0E`（继续）；命中：0x70A07 `local0` + 0x70A09 `arg2` -> 0x70A0B `garr_write 1336`（索引 local0、值 arg2）；继续：0x70A0E `local0 + 1` -> 0x70A13 `copystack 0` -> 0x70A15 `jmp 0x709EF`。",
+   "confidence": "A",
+   "next": "`garr[1336]`（类型列）与 `garr[1353]`（键列）的语义见 §4.80/§ingame-menu；arg2 的取值集合（类型码）未整理"
   },
   "0x70A66": {
    "purpose": "转发包装：9 个实参 → `0x70707`（图元初始化：`PrimSetSprt`/`Pri…）",
