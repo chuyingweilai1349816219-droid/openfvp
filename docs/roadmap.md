@@ -426,3 +426,17 @@ MISSING              0
 - 新增 `bin/fvm.exe` / headless 的 `--key-mask N`（`InputGetState(34)` 固定掩码），与 `bin/fvp.exe` 对齐。
 - 回归：`tests/compare.py` 仍 PASS（冻结基线未动）；`test_windowmode` 23、`test_typedbool` 20、`test_clickmenu` 21 全过。
 
+
+### 第 342 轮：`typed_bool` 假值表示修复 + 游戏路径口径更正
+
+- **修 bug**：`--typed-bool` 的"假"从 `FVP_BOOL(0)` 改为 **`FVP_NULL`（原版 type 0）**。旧表示与
+  `fvp_value_truth()`（BOOL 恒真）和 faithful eq 矩阵（BOOL ↔ 原版 type 1）冲突 ⇒ 假值被当真，
+  症状是 `0x5C120` 反复弹确认框（300k 步 125 次）；修后降到 1 次。
+- **方法论更正**：`bin/fvm.exe` 默认 `legacy_frames = 1`，`Motion*Test` 返回 int 1（"还在跑"），
+  淡出等待环永不退出 —— 第 339–341 轮用 `fvm.exe --typed-bool` 得出的"停在 0x5973B 等 g81"是**误判**
+  （那是每帧块，209 次进入、回边 0 次）；真正的等待环在 `0x579A1` 的 `MotionAlphaTest(97)`。
+  以后判游戏路径行为一律加 `--exe-frames` 或用 headless 外壳。
+- 复核：`--exe-frames` 900k 步 250 行正文；`tests/compare.py` 仍 PASS；`test_typedbool` 23 项全过。
+- 现状：`--exe-frames --typed-bool` 仍 0 行，热点在 `0x23804`（PrimSetDraw 包装）/ `0x5C0D2`（跳过门控）/
+  `0x5BD98`（窗口模式）⇒ 脚本停在 UI 区。下一轮读 `0x5C158..0x5C1E0` 的分支链。
+

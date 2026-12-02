@@ -64,17 +64,21 @@ int main(void)
     /* ---------------- typed_bool 模式 ---------------- */
     vm.typed_bool = 1;
 
+    /* 第 342 轮修正：假值必须用**原版 type 0**（本站 FVP_NULL）表示。
+     * 用 FVP_BOOL(i=0) 会和 fvp_value_truth()（BOOL 恒真）以及 faithful eq
+     * 矩阵（本站 BOOL ↔ 原版 type 1 = true）冲突，实测表现为 125 次重复确认框。 */
     v = fvp_vm_make_bool(&vm, 0);
-    CHECK(v.type == (uint8_t)FVP_BOOL && v.i == 0,
-          "typed false is FVP_BOOL(0)");
+    CHECK(v.type == (uint8_t)FVP_NULL, "typed false is FVP_NULL (exe type 0)");
     CHECK(fvp_vm_cond_false(&vm, &v) == 1,
-          "typed: BOOL(0) makes jmpcond jump");
+          "typed: NULL makes jmpcond jump");
+    CHECK(fvp_value_truth(&v) == 0, "typed: truth(NULL) == 0");
 
     v = fvp_vm_make_bool(&vm, 1);
-    CHECK(v.type == (uint8_t)FVP_BOOL && v.i == 1,
-          "typed true is FVP_BOOL(1)");
+    CHECK(v.type == (uint8_t)FVP_INT && v.i == 1,
+          "typed true is int 1 (exe type 1)");
     CHECK(fvp_vm_cond_false(&vm, &v) == 0,
-          "typed: BOOL(1) does not jump");
+          "typed: true does not jump");
+    CHECK(fvp_value_truth(&v) == 1, "typed: truth(true) == 1");
 
     /* 关键：int 0 在原版里类型是 int(2)，不是 type 0 ⇒ **不算假**。
      * 这正是 0x3AD0F `pushint8 0; jmpcond` 不跳的原因。 */
@@ -96,11 +100,14 @@ int main(void)
     v = fvp_make_str(NULL);
     CHECK(fvp_vm_cond_false(&vm, &v) == 0, "typed: string is true");
 
-    /* ---------------- 与 bool_type 的差异：两者不能混用 ---------------- */
+    /* ---------------- 与 bool_type 的关系：值表示相同，判假规则一致 -------- */
     vm.typed_bool = 0;
     vm.bool_type = 1;
     v = fvp_vm_make_bool(&vm, 0);
-    CHECK(v.type == (uint8_t)FVP_NULL, "bool_type false is NULL");
+    CHECK(v.type == (uint8_t)FVP_NULL, "bool_type false is NULL too");
+    vm.bool_type = 1;
+    v = fvp_vm_make_bool(&vm, 1);
+    CHECK(v.type == (uint8_t)FVP_INT && v.i == 1, "bool_type true is int 1 too");
     v = fvp_make_int(0);
     CHECK(fvp_vm_cond_false(&vm, &v) == 0,
           "bool_type: int 0 is also true (same jmpcond rule)");

@@ -435,13 +435,17 @@ static FvpValue fvp_op_mod(FvpVM *vm, const FvpValue *a, const FvpValue *b)
 FvpValue fvp_vm_make_bool(FvpVM *vm, int b)
 {
     if (vm != NULL && vm->typed_bool) {
-        /* 类型布尔模式：结果是一个真正的 FVP_BOOL（原版 type 1），
-         * 假值用 FVP_BOOL(i = 0) 表示，这样 jmpcond 能把它和 int 0 区分开。 */
-        FvpValue v = fvp_value_bool();
-
-        v.i = b ? 1 : 0;
-        v.f = b ? 1.0 : 0.0;
-        return v;
+        /* 类型布尔模式：值的**表示**照原版 Variant：假 = 类型 0（本站 FVP_NULL），
+         * 真 = 类型 1（本站 FVP_BOOL / int 1）。
+         *
+         * 第 342 轮更正：以前这里用 `FVP_BOOL(i = 0)` 表示假，结果和
+         * `fvp_value_truth()`（FVP_BOOL 恒为真）以及 faithful eq 矩阵
+         * （本站 BOOL ↔ 原版 type 1 = true）全部冲突 —— 假值会被当成真，
+         * 于是 `logand`/`logor` 之后的门控整片放行（实测 0x5C079 每帧弹
+         * 确认框 125 次）。用"假 = NULL"就没有这层歧义：
+         *   truth(NULL) = 0、truth(int 1) = 1、eq 矩阵里 (0,*) 未覆盖 = 假。
+         * 注意：这里只改**值表示**，比较/逻辑仍走默认极性（见 vm.h 说明）。 */
+        return b ? fvp_make_int(1) : fvp_make_null();
     }
     if (b) {
         return fvp_make_int(1);
