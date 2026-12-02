@@ -465,16 +465,16 @@
    "next": "被调函数（0x2354B 区）与 EF 粒子参数未定，下一步读 0x37D2B/0x2354B"
   },
   "0x7C04A": {
-   "purpose": "立绘特效 EF_e17：arg2==1 且 arg1 != -1 时调 0x37D2B(prim 495, `EF_e17_1`) 并 `PrimGroupIn(495, 15)`",
-   "evidence": "0x7C04D/0x7C057 两级判定；0x7C062 pushint16 495 + pushstring 'EF_e17_1' → call；0x7C077 pushint16 495 + pushint8 15 → 0x7C07C call 0x2361E（PrimGroupIn）；345 调用点",
-   "confidence": "G",
-   "next": null
+   "purpose": "**立绘特效 `EF_e17` 开关（2 参）**：`arg2 == 1` ⇒ **显示** —— `arg1 != -1` 时 `0x2354B(495, 'EF_e17_1', false, false)`（把素材装到 prim 495）→ `0x2361E(495, 15)`（挂进组 15）；随后 `0x4F8BB(1)`。`arg2 != 1` ⇒ **关闭** —— `arg1 != -1` 时 `0x235C9(495)`（图元释放三连）；随后 `0x4F8BB(0)`。`arg1 == -1` 时**跳过** prim 操作，只发 `0x4F8BB(0|1)`。",
+   "evidence": "initstack[2,0]（args 槽 253/254 = arg1/arg2）；函数体 0x7C04A..0x7C0A7（32 条）；0x7C04D `arg2 == 1` → 否则跳 0x7C08D（关闭支）；显示支：0x7C057 `arg1 != -1` 为假（arg1 == -1）→ 0x7C081 `0x4F8BB(1)`；否则 0x7C062..0x7C072 `0x2354B(495, 'EF_e17_1', false, false)` → 0x7C07C `0x2361E(495, 15)` → 0x7C083 `0x4F8BB(1)`；关闭支：0x7C08D `arg1 != -1` 为假 → 0x7C0A0 `0x4F8BB(0)`；否则 0x7C098 `0x235C9(495)` → 0x7C0A2 `0x4F8BB(0)`。",
+   "confidence": "A",
+   "next": "`0x4F8BB(0|1)` 的语义未读（它只收一个布尔/整数）；`arg1` 的作用（`-1` 时跳过 prim 操作）含义未定 —— 可能是「只更新特效状态、不动图元」的模式"
   },
   "0x38441": {
-   "purpose": "5 参状态 setter：arg3 先做 0..13 范围校验，再写 `global[854]`（值不合法时置 0）",
-   "evidence": "0x38444 arg3>=0、0x3844B arg3<=13 取 logor；不满足 → 0x38454 arg3=0；0x38462 popglobal 854；随后再按 arg2/arg1 写 g31/g32（0x38465 起）；302 调用点",
-   "confidence": "G",
-   "next": "g31/g32/g855 的语义与 0..13 的含义（章？场景？）未定，下一步读 0x38468..0x38500"
+   "purpose": "**5 参状态设置器（`g854`/`g855`/`g856`/`g857` + `g31`/`g32` 标志）**：`arg3` 先做 **1..12 范围校验**（越界则置 `false`）→ `arg3 != false` ⇒ `g854 = arg3`；`arg2 != false` ⇒ `g855 = arg2`；`arg4 != false` ⇒ `g856 = arg4`，否则按 `g855` 推（`g855 == 1` → `g856 = 1`、`g855 == 2` → `g856 = 2`）；最后 `arg1 != false` 时：`arg5 == -1` ⇒ `g31 = false` 且 `g857 = arg1`（不算变化），否则 `g31 = true`、**`g32 = 旧 g857`**、`g857 = arg1`（记下旧值）。",
+   "evidence": "initstack[5,2]（args 槽 250..254 = arg1..arg5）；函数体 0x38441..0x384DC（65 条）；范围校验：0x38444 `arg3 <= 0` + 0x38449 `arg3 >= 13` → 0x3844E `logor` → 0x3844F `jmpcond`；越界时 0x38454 `arg3 = false`；0x38457 `arg3 != false` → 0x38462 `g854 = arg3`；0x38465 `arg2 != false` → 0x38470 `g855 = arg2`；0x38473 `arg4 != false` → 0x3847E `g856 = arg4`；否则 0x38486 `g855 == 1` → 0x38493 `g856 = 1`、0x3849B `g855 == 2` → 0x384A8 `g856 = 2`；0x384AB `arg1 != false` → 0x384B4 `arg5 == -1` ⇒ 0x384C0 `g31 = false` + 0x384C3 `g857 = arg1`；否则 0x384CD `g31 = true`、0x384D1 `g32 = g857`、0x384D7 `g857 = arg1`。",
+   "confidence": "A",
+   "next": "`g854`/`g855`/`g856`/`g857` 四个全局的语义未定（只证是\"被设置的状态\"）；`g31`/`g32` 这组「是否变化 + 旧值」的消费端未读；范围 1..12 为什么是这个区间未证"
   },
   "0x35AB7": {
    "purpose": "立绘坐标调试输出 + 换算：`Debmess('o', FloatToInt(arg3×1.875))`、`Debmess('p', FloatToInt(arg2×1.6875))`，并按 arg1 调 `PrimSetOP`",
