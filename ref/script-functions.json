@@ -1696,10 +1696,10 @@
    "immediates_n": 32,
    "strings": [],
    "sig": "TextColor",
-   "purpose": "说话者文本配色：按角色 id 逐值分支，调 TextColor 设一组颜色（29 条分支）",
-   "purpose_evidence": "0x01479 pushstack[254] 起对 arg 逐值 eq 分支，每支 pushint8 若干 + syscall 112（TextColor，argc=4，例：0x0148D 分支 (0,10,11,100)）；共 29 条 TextColor",
-   "purpose_next": null,
-   "purpose_confidence": "G"
+   "purpose": "按说话者 id 设置台词文字配色：id 0 = 旁白（只改文本窗口 0 的颜色，条目 11）；id 1..5 与 7..12 = 用同号配色方案写调色板条目 (id+51)，再把窗口 8 与窗口 0 的颜色都设成该条目；id 99 = 方案 0 / 条目 51；id 30..39 与 id>=40 分别用方案 22/23、条目 90/91，并同时把 g222 写成 22/23；id 6 与 13..29 不改直接返回",
+   "purpose_evidence": "initstack[1,1]（arg1=槽254）；id==0：0x0147E `jmpcond 0x0149D` 不跳，0x01483 `pushint8 0` + 0x01485 `pushint8 4` + 0x01487 `pushfalse` → 0x01488 `call 0x35F1A`(0,4,false)，0x01495 `syscall 112`（TextColor）参数 (0,10,11,100)；id==99：0x014A9 `pushint8 51` + 0x014AB `call 0x6B4CC`(0,51)、0x014B8 TextColor(8,10,51,100)、0x014C0 0x35F1A(0,4,false)、0x014CD TextColor(0,10,51,100)；id 1..12 各支同构：0x6B4CC(id, id+51) → TextColor(8,10,id+51,100) → 0x35F1A(0,4,false) → TextColor(0,10,id+51,100)，各支入口实测为 0x014E3(1)、0x0151B(2)、0x01553(3)、0x0158B(4)、0x015C3(5)、0x015FB(7)、0x01633(8)、0x0166B(9)、0x016A3(10)、0x016DB(11)、0x01713(12)，逐值比较链确实跳过 6 与 13..21；id>=30：0x01741 `ge` + 0x01742 `jmpcond 0x017B2`（不足 30 直接返回），0x0174B `le 39` + 0x0174C `jmpcond 0x01784`；30..39 → 0x01755 0x6B4CC(22,90) + 0x01762 TextColor(8,10,90,100) + 0x0176A 0x35F1A + 0x01777 TextColor(0,10,90,100) + 0x0177C `popglobal 222`(22)；>=40 → 0x01788 0x6B4CC(23,91) + 0x01795/0x017AA 两处 TextColor + 0x0179D 0x35F1A + 0x017AF `popglobal 222`(23)；0x017B2 `ret`",
+   "purpose_next": "0x6B4CC 的方案→RGB 来自全局（方案 0 用 g2628..g2630、方案 1 用 g2634..g2636，步长 6），经 0x6B4E7 `syscall 7`(ColorSet) 直接写入调色板条目；TextColor 的 (8,10,条目,100) 四个值在引擎侧经 0x6a491c 表转换，各通道含义仍标 ?，下一步读 0x424800 / 0x424830 / 0x424890 三个处理函数与 0x6a491c 表的初始化",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x017EF",
@@ -48556,10 +48556,10 @@
    "immediates_n": 7,
    "strings": [],
    "sig": "MotionMoveRTest|MotionMoveS2Test|MotionMoveTest|MotionMoveZTest",
-   "purpose": "motion 测试组（120 条指令）：`MotionMoveRTest`/`MotionMoveS2Test`/`MotionAlphaTest` 组合判定",
-   "purpose_evidence": "0x4EC2C 120 条指令；syscall MotionMoveRTest/MotionMoveS2Test/Motion*Test；46 调用点",
-   "purpose_next": null,
-   "purpose_confidence": "G"
+   "purpose": "等待图元 100..131 的四类位移动画全部播完（MotionMoveTest / MotionMoveZTest / MotionMoveRTest / MotionMoveS2Test 各自轮询，未完成时 ThreadNext 让帧）；arg1==1 时无条件等全部，否则 100/101 可由 g604、102/103 可由 g603 短路跳过；g830 != true 时整个函数直接返回",
+   "purpose_evidence": "0x4EC2F `pushglobal 830` + 0x4EC34 `jmpcond 0x4ED5B` + 0x4EC39 `jmp 0x4ED5B`（非 true 即返回）；0x4EC3E `pushstack 254` + 0x4EC40 `pushfalse` + 0x4EC41 `eq` 为假（arg1 非 false）时 0x4EC47 `pushint8 0` + 0x4EC49 `copystack 254`（归一为 0）；0x4EC4B 起 i=100..131（0x4EC51 `pushint16 131`）；0x4EC5E `neq` 判 arg1!=1，为假（arg1==1）时 0x4EC5F `jmpcond 0x4ECA2` 直接进等待；否则 0x4EC68/0x4EC6D 判 i∈{100,101}、0x4EC78 判 g604==true → 0x4EC7E `jmp 0x4ECB9` 跳过；0x4EC85/0x4EC8A 判 i∈{102,103}、0x4EC98 判 g603==true → 0x4EC9D `jmp 0x4ECB9` 跳过；等待循环 0x4ECA4 `syscall 50`（MotionMoveTest）+ `pushtemp` + `pushtrue` + `eq`，仍为 true 则 0x4ECAF `call 0x23827`（ThreadNext）回跳；其后三段同构、均无短路条件：0x4ECD6 `syscall 59`（MotionMoveZTest）、0x4ED08 `syscall 53`（MotionMoveRTest）、0x4ED3A `syscall 56`（MotionMoveS2Test）；0x4ED5B `ret`",
+   "purpose_next": "g830 与 g603 在整个 hcb 里 0 个 popglobal 写者（逐条扫过 948,219 条指令），说明由引擎侧或存档写入 → 下一步读 Load(40) 的 256 项对象表或引擎侧全局写端；g604 的写者已定位：0x4B189 内 0x4DD82、主循环 0x5C079 内 0x5C1D5 与 0x5C224（语义未定）—— 这三者就是『动画等待可被短路』的实际开关",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x4ED5D",
@@ -48752,10 +48752,10 @@
    "immediates_n": 5,
    "strings": [],
    "sig": "MotionMoveRStop|MotionMoveS2Stop|MotionMoveStop|MotionMoveZStop",
-   "purpose": "动画停止组：`MotionMoveRStop`/`MotionMoveS2Stop`/`Motion*Stop` 一组停止（144 条指令）",
-   "purpose_evidence": "0x4F710 144 条指令；syscall MotionMoveRStop/MotionMoveS2Stop/MotionMoveStop/MotionAlphaStop；42 调用点",
-   "purpose_next": null,
-   "purpose_confidence": "G"
+   "purpose": "批量停止 + 释放图元 480..492（arg1 显式为 0 时只做 480..488）的 4 类位移动画：5 趟扫描依次 MotionMoveStop、MotionMoveZStop、MotionMoveRStop、MotionMoveS2Stop，最后一趟调图元释放三连",
+   "purpose_evidence": "initstack[1,1]（arg1=槽254）；0x4F713 `pushstack 254` + `pushfalse` + `eq`：为假（arg1 是 false）时不跳，经 0x4F71C `pushint8 1` + 0x4F71E `copystack 254` 归一为 1；0x4F720 判 arg1==0，0x4F725 `jmpcond 0x4F7D6`：arg1==0 → 0x4F7D6 段（上限 0x4F7ED 处 488），否则 → 0x4F72A 段（0x4F731 `pushint16 492`）；两段同构：i 从 480 起 5 趟循环 —— 第 1 趟 0x4F73C `syscall 49`（MotionMoveStop）/0x4F7E8 同，第 2 趟 0x4F75D `syscall 58`（MotionMoveZStop）/0x4F809，第 3 趟 0x4F77E `syscall 52`（MotionMoveRStop）/0x4F82A，第 4 趟 0x4F79F `syscall 55`（MotionMoveS2Stop）/0x4F84B，第 5 趟 0x4F7C0 `call 0x235C9`（图元释放三连）/0x4F86C；两段汇于 0x4F87D `ret`",
+   "purpose_next": "42 个调用点都用在『整屏清理』时机（换场景/结束时）；arg1 传 false 与 true 等效（都归一为 1），只有显式传 0 才缩到 480..488 —— 哪些调用者显式传 0 未查",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x4F87F",
@@ -49478,10 +49478,10 @@
    "immediates_n": 14,
    "strings": [],
    "sig": "CursorMove",
-   "purpose": "光标控制（216 条指令）：多次 `CursorMove` 维护光标位置/可见性",
-   "purpose_evidence": "0x537A6 216 条指令；syscall CursorMove；24 调用点",
-   "purpose_next": "与 0x35933 的分工未定，下一步读 0x537A6..0x537F0",
-   "purpose_confidence": "G"
+   "purpose": "按菜单项数 g94（0..6）生成光标纵向位置表（末项固定 y=440、每项递减 60），再把鼠标光标移到当前项 g101 的 y 位置（g101==0 时取首项 440），x 固定 760",
+   "purpose_evidence": "0x537A9 `pushint8 0` + 0x537AB `pushint8 0` + 0x537AD `larr_write 0`（清表）；0x537AF `pushglobal 94` 逐值 0..6 分派：0/1 → 0x537BC 280 + 0x537BF 180 − 20 = 440 写 larr[1]（0x537C6 `larr_write 0`）；2 → 0x537F8 280+120−20=380 与 440；3 → 320/380/440；4 → 0x5385B 280+0−20=260 / 320 / 380 / 440；5 → 0x538A0 280−60−20=200 … 440；6 → 0x538F2 280−120−20=140 … 440；0x5393F `pushglobal 101` + 0x53944 `eq 0` + 0x53945 `jmpcond 0x53963`：g101==0 → x=0x5394C 670+0x5394A 90=760、y=0x53953 180+20 → 440，0x5395B `syscall 11`（CursorMove）；否则 0x5396C `larr_read 0` 取 larr[g101] 作 y，0x5396F `syscall 11`；0x53972 `ret`",
+   "purpose_next": "g94 的 5 个写者已定位（0x363AC、0x4F92F、0x5004D、0x50B96、0x5004D 的 0x50065/0x50B91），配合 112 个读者判为『菜单项数』但未逐条核；CursorMove 第三参传 false（类型字节 0）在鼠标设备不可用时会被跳过，是否要求强制移动未定",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x53974",
@@ -49748,10 +49748,10 @@
    "immediates_n": 23,
    "strings": [],
    "sig": "(none)",
-   "purpose": "写 `global[154]` 的状态设置函数（157 条指令，50 个调用点）",
-   "purpose_evidence": "globals_written = g154；0x5713A 157 条指令；50 调用点",
-   "purpose_next": "g154 的读者与语义未定，下一步 find pushglobal 154",
-   "purpose_confidence": "G"
+   "purpose": "菜单 8 项的光标定位：g153 变化时（先与 g154 比较去重）按 1..8 号项查预设坐标，经 0x35933 做 HD 换算后移动鼠标光标；每支都先调 0x415AE(7,false,false) 触发一次 SE 通道 21 的动作",
+   "purpose_evidence": "initstack[1,1]；0x5713D `pushglobal 154` + 0x57140 `pushglobal 153` + `eq` + 0x57144 `jmpcond 0x5714A` + 0x57149 `ret`（与上次相同则直接返回）；0x5714A `pushglobal 153` + 0x5714D `popglobal 154`（记录本次选中项）；0x57150 `pushglobal 153` + 0x57153 `copystack 0`；8 支逐值比较坐标：1→0x57171 `pushint16 1000` / 0x57174 `pushint16 160`；2→0x5719E 872 / 0x571A1 168+4；3→0x571CE 752 / 0x571D1 216；4→0x571FB 664 / 0x571FE 272+6；5→0x5722B 592 / 0x5722E 352+3；6→0x5725B 544 / 0x5725E 440+3；7→0x5728B 528 / 0x5728E 528；8→0x572B8 512 / 0x572BB 608+5；每支先 0x57163 `call 0x415AE`(7,false,false)，arg1==true 时再 0x57178 `call 0x35933`(x,y,false) 移动；0x572C7 `ret`",
+   "purpose_next": "0x415AE 内 arg2=false 会被归一为 1、走 SoundPlay(21, arg3=false, false)，『播放 id 0』是静音还是停止未证；8 组坐标是 HD 基准（0x35933 再施加 x×1.6875、y×1.875）",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x572C9",

@@ -1,0 +1,1414 @@
+{
+ "schema": "fvp-remaining-g-types-v1",
+ "note": "由 scripts/classify-remaining-g.py 生成：对 purpose_confidence == \"G\" 的函数按 opcode 画像机器分类，口径见脚本 docstring，可用 --check 复算校验。",
+ "total_functions": 252,
+ "total_instr": 130763,
+ "types": [
+  {
+   "key": "A",
+   "name": "剧情对白事件流",
+   "count": 10,
+   "instr": 46913,
+   "entries": [
+    {
+     "fn": "0x3D5033",
+     "instr": 7465,
+     "callers": 3,
+     "dialogue_lines": 674
+    },
+    {
+     "fn": "0x4068C4",
+     "instr": 5897,
+     "callers": 3,
+     "dialogue_lines": 524
+    },
+    {
+     "fn": "0x3DEFB5",
+     "instr": 5723,
+     "callers": 3,
+     "dialogue_lines": 474
+    },
+    {
+     "fn": "0x3EB61A",
+     "instr": 4686,
+     "callers": 3,
+     "dialogue_lines": 417
+    },
+    {
+     "fn": "0x3FBB12",
+     "instr": 4219,
+     "callers": 3,
+     "dialogue_lines": 366
+    },
+    {
+     "fn": "0x401314",
+     "instr": 4119,
+     "callers": 3,
+     "dialogue_lines": 335
+    },
+    {
+     "fn": "0x3F14E5",
+     "instr": 4057,
+     "callers": 3,
+     "dialogue_lines": 354
+    },
+    {
+     "fn": "0x40E37E",
+     "instr": 3821,
+     "callers": 3,
+     "dialogue_lines": 284
+    },
+    {
+     "fn": "0x3E689A",
+     "instr": 3775,
+     "callers": 3,
+     "dialogue_lines": 301
+    },
+    {
+     "fn": "0x3F709C",
+     "instr": 3151,
+     "callers": 3,
+     "dialogue_lines": 262
+    }
+   ]
+  },
+  {
+   "key": "L",
+   "name": "图元装载/演出包装",
+   "count": 63,
+   "instr": 16108,
+   "entries": [
+    {
+     "fn": "0x6478E",
+     "instr": 2671,
+     "callers": 1
+    },
+    {
+     "fn": "0x6FBA3",
+     "instr": 1269,
+     "callers": 1
+    },
+    {
+     "fn": "0x53974",
+     "instr": 1182,
+     "callers": 5
+    },
+    {
+     "fn": "0x37F8B",
+     "instr": 536,
+     "callers": 12
+    },
+    {
+     "fn": "0x54520",
+     "instr": 481,
+     "callers": 1
+    },
+    {
+     "fn": "0x77B26",
+     "instr": 471,
+     "callers": 8
+    },
+    {
+     "fn": "0x291EB",
+     "instr": 449,
+     "callers": 1
+    },
+    {
+     "fn": "0x374E8",
+     "instr": 444,
+     "callers": 13
+    },
+    {
+     "fn": "0x38526",
+     "instr": 402,
+     "callers": 1
+    },
+    {
+     "fn": "0x34356",
+     "instr": 383,
+     "callers": 6
+    },
+    {
+     "fn": "0x686C0",
+     "instr": 377,
+     "callers": 1
+    },
+    {
+     "fn": "0x59F13",
+     "instr": 366,
+     "callers": 53
+    },
+    {
+     "fn": "0x7480A",
+     "instr": 296,
+     "callers": 3
+    },
+    {
+     "fn": "0x774A1",
+     "instr": 296,
+     "callers": 14
+    },
+    {
+     "fn": "0x76E44",
+     "instr": 290,
+     "callers": 6
+    },
+    {
+     "fn": "0x78212",
+     "instr": 279,
+     "callers": 5
+    },
+    {
+     "fn": "0x761A0",
+     "instr": 240,
+     "callers": 5
+    },
+    {
+     "fn": "0x23D43",
+     "instr": 236,
+     "callers": 3
+    },
+    {
+     "fn": "0x7781E",
+     "instr": 227,
+     "callers": 5
+    },
+    {
+     "fn": "0x33BC0",
+     "instr": 217,
+     "callers": 1
+    },
+    {
+     "fn": "0x7268A",
+     "instr": 213,
+     "callers": 3
+    },
+    {
+     "fn": "0x76BBF",
+     "instr": 196,
+     "callers": 4
+    },
+    {
+     "fn": "0x7B128",
+     "instr": 183,
+     "callers": 11
+    },
+    {
+     "fn": "0x7534B",
+     "instr": 181,
+     "callers": 3
+    },
+    {
+     "fn": "0x7663F",
+     "instr": 181,
+     "callers": 4
+    },
+    {
+     "fn": "0x70BA0",
+     "instr": 175,
+     "callers": 2
+    },
+    {
+     "fn": "0x7711E",
+     "instr": 172,
+     "callers": 10
+    },
+    {
+     "fn": "0x33E17",
+     "instr": 165,
+     "callers": 1
+    },
+    {
+     "fn": "0x76492",
+     "instr": 164,
+     "callers": 8
+    },
+    {
+     "fn": "0x2363E",
+     "instr": 160,
+     "callers": 3
+    },
+    {
+     "fn": "0x69158",
+     "instr": 160,
+     "callers": 1
+    },
+    {
+     "fn": "0x72C82",
+     "instr": 158,
+     "callers": 4
+    },
+    {
+     "fn": "0x76944",
+     "instr": 139,
+     "callers": 3
+    },
+    {
+     "fn": "0x73459",
+     "instr": 137,
+     "callers": 1
+    },
+    {
+     "fn": "0x739ED",
+     "instr": 135,
+     "callers": 1
+    },
+    {
+     "fn": "0x7A3AD",
+     "instr": 135,
+     "callers": 1
+    },
+    {
+     "fn": "0x772F3",
+     "instr": 128,
+     "callers": 3
+    },
+    {
+     "fn": "0x3E0E5",
+     "instr": 126,
+     "callers": 14
+    },
+    {
+     "fn": "0x780D4",
+     "instr": 118,
+     "callers": 8
+    },
+    {
+     "fn": "0x7327D",
+     "instr": 114,
+     "callers": 1
+    },
+    {
+     "fn": "0x68471",
+     "instr": 112,
+     "callers": 1
+    },
+    {
+     "fn": "0x7103F",
+     "instr": 105,
+     "callers": 1
+    },
+    {
+     "fn": "0x70F4A",
+     "instr": 102,
+     "callers": 1
+    },
+    {
+     "fn": "0x68BA7",
+     "instr": 98,
+     "callers": 1
+    },
+    {
+     "fn": "0x7683D",
+     "instr": 97,
+     "callers": 4
+    },
+    {
+     "fn": "0x76AD4",
+     "instr": 96,
+     "callers": 2
+    },
+    {
+     "fn": "0x66F8D",
+     "instr": 95,
+     "callers": 1
+    },
+    {
+     "fn": "0x72E04",
+     "instr": 95,
+     "callers": 4
+    },
+    {
+     "fn": "0x6F4A7",
+     "instr": 89,
+     "callers": 4
+    },
+    {
+     "fn": "0x23380",
+     "instr": 86,
+     "callers": 1
+    },
+    {
+     "fn": "0x67350",
+     "instr": 85,
+     "callers": 1
+    },
+    {
+     "fn": "0x68C92",
+     "instr": 84,
+     "callers": 1
+    },
+    {
+     "fn": "0x7964C",
+     "instr": 80,
+     "callers": 4
+    },
+    {
+     "fn": "0x66870",
+     "instr": 77,
+     "callers": 2
+    },
+    {
+     "fn": "0x69C2E",
+     "instr": 77,
+     "callers": 1
+    },
+    {
+     "fn": "0x3EA97",
+     "instr": 73,
+     "callers": 1
+    },
+    {
+     "fn": "0x7291D",
+     "instr": 71,
+     "callers": 3
+    },
+    {
+     "fn": "0x7076A",
+     "instr": 59,
+     "callers": 3
+    },
+    {
+     "fn": "0x79142",
+     "instr": 59,
+     "callers": 2
+    },
+    {
+     "fn": "0x7894F",
+     "instr": 57,
+     "callers": 4
+    },
+    {
+     "fn": "0x70A9B",
+     "instr": 56,
+     "callers": 2
+    },
+    {
+     "fn": "0x78EF2",
+     "instr": 52,
+     "callers": 2
+    },
+    {
+     "fn": "0x70545",
+     "instr": 51,
+     "callers": 18
+    }
+   ]
+  },
+  {
+   "key": "H",
+   "name": "输入驱动菜单/模态 UI",
+   "count": 24,
+   "instr": 14878,
+   "entries": [
+    {
+     "fn": "0x50B96",
+     "instr": 3780,
+     "callers": 11
+    },
+    {
+     "fn": "0x54C68",
+     "instr": 2757,
+     "callers": 5
+    },
+    {
+     "fn": "0x59087",
+     "instr": 1537,
+     "callers": 1
+    },
+    {
+     "fn": "0x3B220",
+     "instr": 871,
+     "callers": 3
+    },
+    {
+     "fn": "0x34FB5",
+     "instr": 848,
+     "callers": 1
+    },
+    {
+     "fn": "0x3BBC2",
+     "instr": 785,
+     "callers": 1
+    },
+    {
+     "fn": "0x3C415",
+     "instr": 728,
+     "callers": 16
+    },
+    {
+     "fn": "0x3A300",
+     "instr": 420,
+     "callers": 3
+    },
+    {
+     "fn": "0x58096",
+     "instr": 420,
+     "callers": 1
+    },
+    {
+     "fn": "0x692E3",
+     "instr": 405,
+     "callers": 2
+    },
+    {
+     "fn": "0x67542",
+     "instr": 293,
+     "callers": 1
+    },
+    {
+     "fn": "0x73B3C",
+     "instr": 293,
+     "callers": 1
+    },
+    {
+     "fn": "0x5BE4F",
+     "instr": 217,
+     "callers": 1
+    },
+    {
+     "fn": "0x2A1ED",
+     "instr": 182,
+     "callers": 1
+    },
+    {
+     "fn": "0x3D788",
+     "instr": 179,
+     "callers": 8
+    },
+    {
+     "fn": "0x3A76D",
+     "instr": 168,
+     "callers": 1
+    },
+    {
+     "fn": "0x7421D",
+     "instr": 163,
+     "callers": 1
+    },
+    {
+     "fn": "0x6799F",
+     "instr": 156,
+     "callers": 1
+    },
+    {
+     "fn": "0x69CDC",
+     "instr": 147,
+     "callers": 10
+    },
+    {
+     "fn": "0x71A91",
+     "instr": 145,
+     "callers": 1
+    },
+    {
+     "fn": "0x74090",
+     "instr": 111,
+     "callers": 9
+    },
+    {
+     "fn": "0x6E5DB",
+     "instr": 109,
+     "callers": 1
+    },
+    {
+     "fn": "0x73651",
+     "instr": 94,
+     "callers": 2
+    },
+    {
+     "fn": "0x5BD98",
+     "instr": 70,
+     "callers": 4
+    }
+   ]
+  },
+  {
+   "key": "J",
+   "name": "位移动画执行器",
+   "count": 44,
+   "instr": 9923,
+   "entries": [
+    {
+     "fn": "0x4E555",
+     "instr": 689,
+     "callers": 59
+    },
+    {
+     "fn": "0x3EC8C",
+     "instr": 641,
+     "callers": 7
+    },
+    {
+     "fn": "0x533C1",
+     "instr": 486,
+     "callers": 0
+    },
+    {
+     "fn": "0x43809",
+     "instr": 483,
+     "callers": 18
+    },
+    {
+     "fn": "0x7C425",
+     "instr": 413,
+     "callers": 1
+    },
+    {
+     "fn": "0x7CD88",
+     "instr": 413,
+     "callers": 1
+    },
+    {
+     "fn": "0x3793D",
+     "instr": 403,
+     "callers": 11
+    },
+    {
+     "fn": "0x365AC",
+     "instr": 395,
+     "callers": 69
+    },
+    {
+     "fn": "0x68073",
+     "instr": 342,
+     "callers": 4
+    },
+    {
+     "fn": "0x5D3B9",
+     "instr": 270,
+     "callers": 1
+    },
+    {
+     "fn": "0x5D6B3",
+     "instr": 270,
+     "callers": 1
+    },
+    {
+     "fn": "0x5DF29",
+     "instr": 260,
+     "callers": 1
+    },
+    {
+     "fn": "0x5E332",
+     "instr": 260,
+     "callers": 1
+    },
+    {
+     "fn": "0x5E13D",
+     "instr": 244,
+     "callers": 1
+    },
+    {
+     "fn": "0x5CEAB",
+     "instr": 210,
+     "callers": 1
+    },
+    {
+     "fn": "0x5DAA4",
+     "instr": 210,
+     "callers": 1
+    },
+    {
+     "fn": "0x5DC3A",
+     "instr": 210,
+     "callers": 1
+    },
+    {
+     "fn": "0x5E7F9",
+     "instr": 208,
+     "callers": 1
+    },
+    {
+     "fn": "0x5E9A4",
+     "instr": 208,
+     "callers": 1
+    },
+    {
+     "fn": "0x5EB4F",
+     "instr": 208,
+     "callers": 1
+    },
+    {
+     "fn": "0x5ECFA",
+     "instr": 208,
+     "callers": 1
+    },
+    {
+     "fn": "0x5EF9F",
+     "instr": 206,
+     "callers": 1
+    },
+    {
+     "fn": "0x5F144",
+     "instr": 204,
+     "callers": 1
+    },
+    {
+     "fn": "0x670F1",
+     "instr": 200,
+     "callers": 1
+    },
+    {
+     "fn": "0x3574C",
+     "instr": 181,
+     "callers": 4
+    },
+    {
+     "fn": "0x5D269",
+     "instr": 174,
+     "callers": 1
+    },
+    {
+     "fn": "0x39D8E",
+     "instr": 160,
+     "callers": 8
+    },
+    {
+     "fn": "0x5D041",
+     "instr": 138,
+     "callers": 1
+    },
+    {
+     "fn": "0x5D156",
+     "instr": 138,
+     "callers": 1
+    },
+    {
+     "fn": "0x5CD9E",
+     "instr": 134,
+     "callers": 1
+    },
+    {
+     "fn": "0x5D5B9",
+     "instr": 126,
+     "callers": 1
+    },
+    {
+     "fn": "0x5D8B2",
+     "instr": 126,
+     "callers": 1
+    },
+    {
+     "fn": "0x5D9AC",
+     "instr": 126,
+     "callers": 1
+    },
+    {
+     "fn": "0x5EEA5",
+     "instr": 126,
+     "callers": 1
+    },
+    {
+     "fn": "0x36B56",
+     "instr": 125,
+     "callers": 3
+    },
+    {
+     "fn": "0x7C2BE",
+     "instr": 121,
+     "callers": 2
+    },
+    {
+     "fn": "0x4F4B6",
+     "instr": 118,
+     "callers": 3
+    },
+    {
+     "fn": "0x4F5E3",
+     "instr": 118,
+     "callers": 2
+    },
+    {
+     "fn": "0x74B40",
+     "instr": 72,
+     "callers": 1
+    },
+    {
+     "fn": "0x36FCD",
+     "instr": 70,
+     "callers": 2
+    },
+    {
+     "fn": "0x7C0E4",
+     "instr": 70,
+     "callers": 10
+    },
+    {
+     "fn": "0x3F25A",
+     "instr": 57,
+     "callers": 1
+    },
+    {
+     "fn": "0x5A9E8",
+     "instr": 51,
+     "callers": 6
+    },
+    {
+     "fn": "0x5AA6A",
+     "instr": 51,
+     "callers": 6
+    }
+   ]
+  },
+  {
+   "key": "B",
+   "name": "スタッフロール",
+   "count": 2,
+   "instr": 8852,
+   "entries": [
+    {
+     "fn": "0x6134C",
+     "instr": 5474,
+     "callers": 1
+    },
+    {
+     "fn": "0x5F5A0",
+     "instr": 3378,
+     "callers": 4
+    }
+   ]
+  },
+  {
+   "key": "I",
+   "name": "输入轮询/光标包装",
+   "count": 22,
+   "instr": 6006,
+   "entries": [
+    {
+     "fn": "0x3FBDC",
+     "instr": 867,
+     "callers": 1
+    },
+    {
+     "fn": "0x403BD",
+     "instr": 751,
+     "callers": 1
+    },
+    {
+     "fn": "0x40A53",
+     "instr": 696,
+     "callers": 1
+    },
+    {
+     "fn": "0x71BDE",
+     "instr": 679,
+     "callers": 1
+    },
+    {
+     "fn": "0x410D1",
+     "instr": 405,
+     "callers": 1
+    },
+    {
+     "fn": "0x68EA3",
+     "instr": 299,
+     "callers": 1
+    },
+    {
+     "fn": "0x64082",
+     "instr": 273,
+     "callers": 1
+    },
+    {
+     "fn": "0x73750",
+     "instr": 271,
+     "callers": 1
+    },
+    {
+     "fn": "0x67B21",
+     "instr": 253,
+     "callers": 1
+    },
+    {
+     "fn": "0x6E6EB",
+     "instr": 194,
+     "callers": 1
+    },
+    {
+     "fn": "0x74545",
+     "instr": 192,
+     "callers": 1
+    },
+    {
+     "fn": "0x67E15",
+     "instr": 163,
+     "callers": 1
+    },
+    {
+     "fn": "0x6E46B",
+     "instr": 129,
+     "callers": 2
+    },
+    {
+     "fn": "0x68D79",
+     "instr": 118,
+     "callers": 1
+    },
+    {
+     "fn": "0x729C4",
+     "instr": 112,
+     "callers": 1
+    },
+    {
+     "fn": "0x4247A",
+     "instr": 110,
+     "callers": 3
+    },
+    {
+     "fn": "0x3C2E0",
+     "instr": 102,
+     "callers": 1
+    },
+    {
+     "fn": "0x705B7",
+     "instr": 101,
+     "callers": 2
+    },
+    {
+     "fn": "0x72578",
+     "instr": 100,
+     "callers": 1
+    },
+    {
+     "fn": "0x7475B",
+     "instr": 68,
+     "callers": 1
+    },
+    {
+     "fn": "0x3CD9C",
+     "instr": 66,
+     "callers": 3
+    },
+    {
+     "fn": "0x5C001",
+     "instr": 57,
+     "callers": 5
+    }
+   ]
+  },
+  {
+   "key": "E",
+   "name": "OPTION 选项定义表/调试",
+   "count": 8,
+   "instr": 5971,
+   "entries": [
+    {
+     "fn": "0x242D7",
+     "instr": 1992,
+     "callers": 1
+    },
+    {
+     "fn": "0x2AA0F",
+     "instr": 816,
+     "callers": 2
+    },
+    {
+     "fn": "0x2578C",
+     "instr": 787,
+     "callers": 2
+    },
+    {
+     "fn": "0x2BAB7",
+     "instr": 747,
+     "callers": 1
+    },
+    {
+     "fn": "0x2B0AC",
+     "instr": 529,
+     "callers": 1
+    },
+    {
+     "fn": "0x2B4FA",
+     "instr": 457,
+     "callers": 11
+    },
+    {
+     "fn": "0x71277",
+     "instr": 376,
+     "callers": 1
+    },
+    {
+     "fn": "0x2B89C",
+     "instr": 267,
+     "callers": 1
+    }
+   ]
+  },
+  {
+   "key": "Q",
+   "name": "纯脚本逻辑(无 syscall)",
+   "count": 24,
+   "instr": 5618,
+   "entries": [
+    {
+     "fn": "0x28312",
+     "instr": 1549,
+     "callers": 2
+    },
+    {
+     "fn": "0x34721",
+     "instr": 841,
+     "callers": 1
+    },
+    {
+     "fn": "0x5C94F",
+     "instr": 402,
+     "callers": 13
+    },
+    {
+     "fn": "0x569FF",
+     "instr": 284,
+     "callers": 1
+    },
+    {
+     "fn": "0x37CF3",
+     "instr": 281,
+     "callers": 2
+    },
+    {
+     "fn": "0x5A303",
+     "instr": 234,
+     "callers": 6
+    },
+    {
+     "fn": "0x3D55C",
+     "instr": 200,
+     "callers": 2
+    },
+    {
+     "fn": "0x6F581",
+     "instr": 199,
+     "callers": 1
+    },
+    {
+     "fn": "0x4AFC8",
+     "instr": 194,
+     "callers": 12
+    },
+    {
+     "fn": "0x6977B",
+     "instr": 164,
+     "callers": 10
+    },
+    {
+     "fn": "0x73E10",
+     "instr": 139,
+     "callers": 9
+    },
+    {
+     "fn": "0x71821",
+     "instr": 121,
+     "callers": 8
+    },
+    {
+     "fn": "0x2A4A9",
+     "instr": 113,
+     "callers": 1
+    },
+    {
+     "fn": "0x3A900",
+     "instr": 108,
+     "callers": 3
+    },
+    {
+     "fn": "0x3D253",
+     "instr": 107,
+     "callers": 1
+    },
+    {
+     "fn": "0x3CFE0",
+     "instr": 99,
+     "callers": 3
+    },
+    {
+     "fn": "0x71985",
+     "instr": 97,
+     "callers": 11
+    },
+    {
+     "fn": "0x2A3AF",
+     "instr": 80,
+     "callers": 1
+    },
+    {
+     "fn": "0x72ADB",
+     "instr": 78,
+     "callers": 1
+    },
+    {
+     "fn": "0x678BC",
+     "instr": 77,
+     "callers": 20
+    },
+    {
+     "fn": "0x6F14D",
+     "instr": 74,
+     "callers": 2
+    },
+    {
+     "fn": "0x3D4A4",
+     "instr": 66,
+     "callers": 1
+    },
+    {
+     "fn": "0x3CC87",
+     "instr": 59,
+     "callers": 2
+    },
+    {
+     "fn": "0x33B33",
+     "instr": 52,
+     "callers": 1
+    }
+   ]
+  },
+  {
+   "key": "O",
+   "name": "其它引擎 syscall",
+   "count": 14,
+   "instr": 2933,
+   "entries": [
+    {
+     "fn": "0x6B4CC",
+     "instr": 707,
+     "callers": 14
+    },
+    {
+     "fn": "0x5C52C",
+     "instr": 424,
+     "callers": 11
+    },
+    {
+     "fn": "0x33FC4",
+     "instr": 325,
+     "callers": 1
+    },
+    {
+     "fn": "0x5F2E7",
+     "instr": 237,
+     "callers": 1
+    },
+    {
+     "fn": "0x6E8FE",
+     "instr": 218,
+     "callers": 4
+    },
+    {
+     "fn": "0x3A11F",
+     "instr": 170,
+     "callers": 1
+    },
+    {
+     "fn": "0x42C92",
+     "instr": 169,
+     "callers": 2
+    },
+    {
+     "fn": "0x3E2C7",
+     "instr": 156,
+     "callers": 1
+    },
+    {
+     "fn": "0x74C04",
+     "instr": 116,
+     "callers": 1
+    },
+    {
+     "fn": "0x3D382",
+     "instr": 104,
+     "callers": 1
+    },
+    {
+     "fn": "0x2A61F",
+     "instr": 94,
+     "callers": 4
+    },
+    {
+     "fn": "0x3D17D",
+     "instr": 74,
+     "callers": 1
+    },
+    {
+     "fn": "0x47385",
+     "instr": 71,
+     "callers": 4
+    },
+    {
+     "fn": "0x7088D",
+     "instr": 68,
+     "callers": 3
+    }
+   ]
+  },
+  {
+   "key": "P",
+   "name": "数据表(字符串为主)",
+   "count": 14,
+   "instr": 2606,
+   "entries": [
+    {
+     "fn": "0x75A96",
+     "instr": 459,
+     "callers": 1
+    },
+    {
+     "fn": "0x2977D",
+     "instr": 266,
+     "callers": 2
+    },
+    {
+     "fn": "0x74E9C",
+     "instr": 238,
+     "callers": 5
+    },
+    {
+     "fn": "0x11AD1",
+     "instr": 220,
+     "callers": 8
+    },
+    {
+     "fn": "0x2560A",
+     "instr": 182,
+     "callers": 1
+    },
+    {
+     "fn": "0x144A4",
+     "instr": 154,
+     "callers": 5
+    },
+    {
+     "fn": "0x1464D",
+     "instr": 154,
+     "callers": 3
+    },
+    {
+     "fn": "0x12FB3",
+     "instr": 149,
+     "callers": 3
+    },
+    {
+     "fn": "0x66A34",
+     "instr": 149,
+     "callers": 3
+    },
+    {
+     "fn": "0x10E72",
+     "instr": 145,
+     "callers": 2
+    },
+    {
+     "fn": "0x0F343",
+     "instr": 139,
+     "callers": 17
+    },
+    {
+     "fn": "0x13BB2",
+     "instr": 125,
+     "callers": 5
+    },
+    {
+     "fn": "0x0EB4C",
+     "instr": 122,
+     "callers": 14
+    },
+    {
+     "fn": "0x66CB3",
+     "instr": 104,
+     "callers": 2
+    }
+   ]
+  },
+  {
+   "key": "K",
+   "name": "音频设置/播放控制",
+   "count": 4,
+   "instr": 2346,
+   "entries": [
+    {
+     "fn": "0x26A63",
+     "instr": 2054,
+     "callers": 9
+    },
+    {
+     "fn": "0x6CCE0",
+     "instr": 159,
+     "callers": 1
+    },
+    {
+     "fn": "0x423D1",
+     "instr": 72,
+     "callers": 9
+    },
+    {
+     "fn": "0x3B180",
+     "instr": 61,
+     "callers": 1
+    }
+   ]
+  },
+  {
+   "key": "G",
+   "name": "纯状态机/标志计算",
+   "count": 8,
+   "instr": 2219,
+   "entries": [
+    {
+     "fn": "0x69E2B",
+     "instr": 1105,
+     "callers": 16
+    },
+    {
+     "fn": "0x6D830",
+     "instr": 531,
+     "callers": 14
+    },
+    {
+     "fn": "0x72334",
+     "instr": 166,
+     "callers": 1
+    },
+    {
+     "fn": "0x3FA4B",
+     "instr": 103,
+     "callers": 7
+    },
+    {
+     "fn": "0x685E4",
+     "instr": 99,
+     "callers": 2
+    },
+    {
+     "fn": "0x733A6",
+     "instr": 81,
+     "callers": 1
+    },
+    {
+     "fn": "0x2A0E6",
+     "instr": 68,
+     "callers": 9
+    },
+    {
+     "fn": "0x724E6",
+     "instr": 66,
+     "callers": 1
+    }
+   ]
+  },
+  {
+   "key": "C",
+   "name": "标题/开场画面",
+   "count": 4,
+   "instr": 2161,
+   "entries": [
+    {
+     "fn": "0x584D8",
+     "instr": 727,
+     "callers": 4
+    },
+    {
+     "fn": "0x39254",
+     "instr": 585,
+     "callers": 33
+    },
+    {
+     "fn": "0x38B22",
+     "instr": 504,
+     "callers": 167
+    },
+    {
+     "fn": "0x57383",
+     "instr": 345,
+     "callers": 1
+    }
+   ]
+  },
+  {
+   "key": "F",
+   "name": "背景帧序列数据表",
+   "count": 1,
+   "instr": 1893,
+   "entries": [
+    {
+     "fn": "0x328E5",
+     "instr": 1893,
+     "callers": 3
+    }
+   ]
+  },
+  {
+   "key": "D",
+   "name": "选择肢/角色选择画面",
+   "count": 2,
+   "instr": 1360,
+   "entries": [
+    {
+     "fn": "0x5004D",
+     "instr": 753,
+     "callers": 46
+    },
+    {
+     "fn": "0x4F92F",
+     "instr": 607,
+     "callers": 3
+    }
+   ]
+  },
+  {
+   "key": "N",
+   "name": "文本排版/显示控制",
+   "count": 4,
+   "instr": 593,
+   "entries": [
+    {
+     "fn": "0x64408",
+     "instr": 222,
+     "callers": 1
+    },
+    {
+     "fn": "0x35DC0",
+     "instr": 155,
+     "callers": 3
+    },
+    {
+     "fn": "0x39F27",
+     "instr": 155,
+     "callers": 6
+    },
+    {
+     "fn": "0x35FFE",
+     "instr": 61,
+     "callers": 1
+    }
+   ]
+  },
+  {
+   "key": "M",
+   "name": "存档界面/读写",
+   "count": 4,
+   "instr": 383,
+   "entries": [
+    {
+     "fn": "0x6F911",
+     "instr": 129,
+     "callers": 1
+    },
+    {
+     "fn": "0x6F7F9",
+     "instr": 113,
+     "callers": 1
+    },
+    {
+     "fn": "0x6FA47",
+     "instr": 74,
+     "callers": 1
+    },
+    {
+     "fn": "0x3CBD5",
+     "instr": 67,
+     "callers": 2
+    }
+   ]
+  }
+ ]
+}
