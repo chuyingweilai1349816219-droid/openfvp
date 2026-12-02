@@ -591,3 +591,15 @@ MISSING              0
 - `?` 下一轮：① 读 `PrimSetText` handler `0x43BDC0` 的 alpha 初值；② 查正文层 `TextPrint` 的触发条件
   （`TextClear(111)` 目前是空实现）。
 
+
+### 第 355 轮：渲染管线验证通过（序章天空 + 文本图元），字形豆腐是外壳字体限制
+
+- 新增诊断：`--render-every N`（周期渲染）、`--screenshot-on-text FILE`（首个有文本的帧存图）、
+  `GfxStats.frames_total/texts_total/text_prims_total` + `gfx_stats_snapshot()`（**跨帧累计**）。
+- 实测（800k 步，`--render-every 20000`）：**first text frame at step 700000**（texts=1）、
+  `frames=42 texts_total=2`；该帧是序章**天空/云背景 + 文本行 + SKIP + 快捷栏** ⇒ 端到端渲染通。
+- 文本是**豆腐块**：headless 用内置 8×16 位图字体（`src/gfx.c:133`，由 msgothic 生成、无日文覆盖）；
+  Win32 外壳用系统字体。属外壳限制。
+- `PrimSetText` 行为已核：`alpha_after=255 draw_after=1`（对上 `0x43BDF5`）；末尾 alpha=0 是脚本自己写的。
+- `?` 下一步：① headless 加日文字体加载；② 输入模型在"推进/停住"间交替，让文本帧稳定可观察。
+

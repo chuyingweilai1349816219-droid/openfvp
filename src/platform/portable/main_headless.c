@@ -51,6 +51,10 @@ static void usage(FILE *f, const char *argv0)
     fprintf(f, "  --click N         synthetic click every N steps\n");
     fprintf(f, "  --seed-global N=V  set script global N to V before running "
                "(debug aid, repeatable)\n");
+    fprintf(f, "  --render-every N  render one frame every N steps "
+               "(text drawing diagnostics)\n");
+    fprintf(f, "  --screenshot-on-text FILE  write a BMP at the first "
+               "frame that actually drew text\n");
     fprintf(f, "  --click-masks A,B,C  rotate the click bitmask over clicks\n");
     fprintf(f, "  --key-follow-click  InputGetState follows the synthetic "
                "click (gives press/release edges)\n");
@@ -246,6 +250,9 @@ int main(int argc, char **argv)
     int click_hold = 1;    /* --click-hold N：合成点击持续 N 步（模拟一帧宽度） */
     int click_mask_alt = -1; /* --click-mask-alt N：交替掩码（-1 = 关闭） */
     int key_follow_click = 0; /* --key-follow-click：InputGetState 跟随合成点击 */
+    long render_every = 0;   /* --render-every N：每 N 步渲染一帧（诊断文本绘制） */
+    const char *shot_on_text = NULL; /* --screenshot-on-text FILE */
+    int shot_on_text_done = 0;
     int click_masks[16];
     int click_mask_n = 0; /* --click-masks a,b,c：按点击轮播的掩码表 */
     /* --seed-global N=V（可重复）：在跑脚本之前给脚本全局赋值。
@@ -319,6 +326,10 @@ int main(int argc, char **argv)
                 fprintf(stderr, "fvp-headless: bad --seed-global %s\n",
                         argv[i]);
             }
+        } else if (strcmp(a, "--render-every") == 0 && i + 1 < argc) {
+            render_every = strtol(argv[++i], NULL, 0);
+        } else if (strcmp(a, "--screenshot-on-text") == 0 && i + 1 < argc) {
+            shot_on_text = argv[++i];
         } else if (strcmp(a, "--click-masks") == 0 && i + 1 < argc) {
             const char *list = argv[++i];
             const char *p = list;
@@ -591,6 +602,8 @@ int main(int argc, char **argv)
         uint64_t target = 0;
         uint64_t prev_next = vm.thread_next_calls;
 
+        uint64_t last_render_bucket = (uint64_t)-1;
+
         while (vm.steps < steps) {
             target += 2000u;
             if (target > steps) {
@@ -615,6 +628,35 @@ int main(int argc, char **argv)
                 }
                 gfx_motion_advance(gfx, (int)(d * (uint64_t)frame_ms));
             }
+            if (render_every > 0) {
+                uint64_t bucket = vm.steps / (uint64_t)render_every;
+
+                if (bucket != last_render_bucket) {
+                    last_render_bucket = bucket;
+                    gfx_render(gfx);
+                    if (shot_on_text != NULL && !shot_on_text_done) {
+                        unsigned long long fr = 0, tx = 0, tp = 0;
+
+                        if (gfx_stats_snapshot(&fr, &tx, &tp) && tx > 0) {
+                            int cw2 = 0;
+                            int ch2 = 0;
+                            const uint32_t *px2 = gfx_canvas(gfx, &cw2, &ch2);
+
+                            if (px2 != NULL) {
+                                (void)write_bmp(shot_on_text,
+                                                (const unsigned char *)px2,
+                                                cw2, ch2);
+                            }
+                            fprintf(stderr,
+                                    "fvp-headless: first text frame at step "
+                                    "%llu (texts=%llu text_prims=%llu) -> %s\n",
+                                    (unsigned long long)vm.steps, tx, tp,
+                                    shot_on_text);
+                            shot_on_text_done = 1;
+                        }
+                    }
+                }
+            }
             if (vm.steps < target) {
                 break; /* 线程都退出了 */
             }
@@ -637,6 +679,14 @@ int main(int argc, char **argv)
            (unsigned long long)vm.thread_next_calls, gfx_motion_active(gfx),
            (unsigned long long)done,
            (fvp_plat_now_sec() - t0) * 1000.0);
+    {
+        unsigned long long fr = 0, tx = 0, tp = 0;
+
+        if (gfx_stats_snapshot(&fr, &tx, &tp)) {
+            printf("headless: frames=%llu texts_total=%llu "
+                   "text_prims_total=%llu\n", fr, tx, tp);
+        }
+    }
 
     if (shot != NULL) {
         int cw = 0;

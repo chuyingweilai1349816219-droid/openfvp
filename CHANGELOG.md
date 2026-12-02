@@ -4,6 +4,26 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-03（四百九十续）：周期渲染/首个文本帧诊断 —— 渲染管线通了，字形是豆腐
+
+第 355 轮（实现阶段第 18 轮）：
+
+- **上一轮结论更正**：`texts=0` 是**测量方法错了** —— headless 全程只渲染末尾一帧（`frames=1`），
+  而末尾帧恰好没有文本。本轮补了跨帧统计才看清真相。
+- **新增诊断设施**（`bin/fvp-headless.exe`）：
+  `--render-every N`（每 N 步渲染一帧）、`--screenshot-on-text FILE`（第一次画出文本的帧立刻存 BMP）、
+  `GfxStats.frames_total / texts_total / text_prims_total` + `gfx_stats_snapshot()`（跨帧累计）。
+- **实测**（800k 步，`--render-every 20000`）：`first text frame at step 700000 (texts=1 text_prims=1)`、
+  `frames=42 texts_total=2`。该帧画面是**序章天空/云背景 + 文本行 + 底部 SKIP + 右侧快捷栏**（截图不入库）
+  ⇒ **渲染管线端到端是通的**。
+- **豆腐块**：headless 用内置 8×16 位图字体（`src/gfx.c:133`，由 msgothic 生成、无日文覆盖），
+  Win32 外壳用系统字体 ⇒ 属**外壳限制**，不是 VM/渲染语义错误。
+- **`PrimSetText` 已核**：`alpha_after=255 draw_after=1`，与 handler `0x43BDF5` 的 `movb $0xff,0x7(%eax)` 一致；
+  末尾帧的 `alpha=0/draw=0` 是脚本之后自己写的（prim 552 全程 4 次 alpha 写、9 次 draw 写）。
+- **回归**：`tests/compare.py` 仍 **PASS**（`--render-every` 默认 0，默认路径无额外渲染）。
+- `?` 下一步：① headless 加日文字体加载（否则截图不可读，无法继续用画面验收）；② `texts_total=2` 太少，
+  脚本多数时间在"跳过/快速推进"，需要输入模型在"推进/停住"之间交替。
+
 ## [未发布] — 2026-12-03（四百八十九续）：黑屏定位到文本图元（alpha=0 / lines=0）
 
 第 354 轮（实现阶段第 17 轮）：

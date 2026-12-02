@@ -3298,6 +3298,8 @@ static int prim_in_root_chain(const Gfx *g, int id)
     return p == 0;
 }
 
+static Gfx *g_stats_last; /* 最近一次渲染的 Gfx（跨帧统计快照用） */
+
 void gfx_render(Gfx *g)
 {
     unsigned char *seen;
@@ -3324,6 +3326,7 @@ void gfx_render(Gfx *g)
     g->stats.fallback_glyphs = 0;
     g->stats.tofu_glyphs = 0;
     g->stats.text_prims = 0;
+    g->stats.frames_total += 1u;
     memset(g->text_bound, 0, sizeof g->text_bound);
     xf_identity(&xf);
     /* 场景回放（scene_strict）：孤儿精灵在原版里是按 id 升序、且**排在图元树
@@ -3364,6 +3367,9 @@ void gfx_render(Gfx *g)
         free(seen);
     }
     draw_text_all(g);
+    g_stats_last = g;
+    g->stats.texts_total += g->stats.texts;
+    g->stats.text_prims_total += g->stats.text_prims;
     if (getenv("FVP_DBG_RENDER") != NULL) {
         fprintf(stderr,
                 "render done: ndraw=%d sprites=%lu texts=%lu textprims=%lu "
@@ -3373,6 +3379,25 @@ void gfx_render(Gfx *g)
                 (unsigned long)g->stats.text_prims, (int)g->canvas[0],
                 (int)g->canvas[1], (int)g->canvas[2], (int)g->canvas[3]);
     }
+}
+
+/* 跨帧累计统计的快照（headless 末尾打印用）：只在最后一次渲染里有意义，
+ * 但 frames_total / texts_total / text_prims_total 是跨帧累加的，
+ * 所以"文本到底画过没有"可以直接看 texts_total 是否 > 0 —— 单帧统计
+ * （stats.texts）在末尾帧常常是 0，容易误判成"引擎没画文本"。 */
+int gfx_stats_snapshot(unsigned long long *frames, unsigned long long *texts,
+                       unsigned long long *text_prims);
+int gfx_stats_snapshot(unsigned long long *frames, unsigned long long *texts,
+                       unsigned long long *text_prims)
+{
+    if (g_stats_last == NULL || frames == NULL || texts == NULL ||
+        text_prims == NULL) {
+        return 0;
+    }
+    *frames = g_stats_last->stats.frames_total;
+    *texts = g_stats_last->stats.texts_total;
+    *text_prims = g_stats_last->stats.text_prims_total;
+    return 1;
 }
 
 int gfx_draw_count(const Gfx *g)
@@ -3534,7 +3559,8 @@ int gfx_set_prim(Gfx *g, int id, int field, int v)
         (field == GFX_F_X || field == GFX_F_Y || field == GFX_F_GRAPH ||
          field == GFX_F_SCALE_X || field == GFX_F_SCALE_Y ||
          field == GFX_F_PARENT || field == GFX_F_TYPE ||
-         field == GFX_F_DRAW || field == GFX_F_OP1 || field == GFX_F_OP2)) {
+         field == GFX_F_DRAW || field == GFX_F_OP1 || field == GFX_F_OP2 ||
+         field == GFX_F_ALPHA || field == GFX_F_TW)) {
         fprintf(stderr, "set prim=%d field=%d v=%d pc=0x%x\n", id, field, v,
                 g_dbg_cur_pc);
     }

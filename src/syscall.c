@@ -766,6 +766,15 @@ static int fvp_sys_gfx(FvpVM *vm, FvpThread *t, const FvpValue *a,
         }
         /* 原版 0x43BDF5：`movb $0xff,0x7(%eax)` —— 建文本图元时 alpha 直接置 255。 */
         (void)gfx_set_prim(g, id, GFX_F_ALPHA, 255);
+        if (getenv("FVP_DEBUG_TEXT") != NULL) {
+            int va = -1;
+            int vd = -1;
+
+            (void)gfx_get_prim(g, id, GFX_F_ALPHA, &va);
+            (void)gfx_get_prim(g, id, GFX_F_DRAW, &vd);
+            fprintf(stderr, "PrimSetText prim=%d alpha_after=%d draw_after=%d\n",
+                    id, va, vd);
+        }
         if (argc > 2 && fvp_gfx_is_int(&a[2])) {
             (void)gfx_set_prim(g, id, GFX_F_X, fvp_gfx_int(&a[2]));
         }

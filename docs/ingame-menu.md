@@ -2563,3 +2563,37 @@ text prim 553: tw=9  draw=1 alpha=0   visible=1 lines=1 parent=0   xy=165,590 pa
 
 **工具说明**：`FVP_DEBUG_TEXT=1` 打印每个 type-5 图元的 tw/draw/alpha/visible/lines/parent/xy/panel，
 本轮定位全靠它；已写进本文档供后续复用。
+
+### 22 第 355 轮：引擎**确实在画**（序章天空 + 文本图元 + SKIP），字形是豆腐
+
+上一轮「`texts=0`」是**测量方法错了**：headless 只在末尾渲染一帧（`frames=1`），末尾帧恰好什么都没画。
+本轮补了三个诊断设施后重新测量：
+
+| 设施 | 作用 |
+|---|---|
+| `--render-every N` | 每 N 步渲染一帧（原来全程只渲染末尾一帧） |
+| `--screenshot-on-text FILE` | 第一次"这一帧真的画了文本"时立刻存 BMP |
+| `GfxStats.frames_total / texts_total / text_prims_total` | **跨帧累计**统计（`gfx_stats_snapshot()`），回答"文本到底画过没有" |
+
+**实测**（`--typed-bool` + 掩码轮播 + `--render-every 20000`，800k 步）：
+
+```
+fvp-headless: first text frame at step 700000 (texts=1 text_prims=1) -> out/firsttext355.bmp
+headless: frames=42 texts_total=2 text_prims_total=2
+```
+
+**第 700000 步的帧**（截图 `out/firsttext355.bmp`，不入库）：序章的**天空/云背景**正常、底部有
+`SKIP` 提示、右侧快捷栏图标、左右六边形装饰 —— **渲染管线端到端是通的**。
+唯一内容是画面中部一条**豆腐块（□）**：文字画出来了，但**字形缺失**。
+
+原因已定位：headless 外壳用的是**内置 8×16 位图字体**（`src/gfx.c:133` 注释：由 msgothic 生成），
+它没有日文覆盖；Win32 外壳走的是系统字体，所以桌面版才有日文。⇒ 这是**外壳限制**，不是 VM/渲染语义错。
+
+**`PrimSetText` 行为已核**：`FVP_DEBUG_TEXT` 里 `PrimSetText prim=552 alpha_after=255 draw_after=1`
+—— 与 handler `0x43BDF5` 的 `movb $0xff,0x7(%eax)` 一致；末尾帧看到 `alpha=0/draw=0` 是因为
+脚本后来**自己**又写了 alpha（prim 552 全程 4 次 alpha 写、9 次 draw 写）。
+
+`?` 下一步：
+1. 给 headless 加**日文字体加载**（TTF/TTC 或游戏自带字体），让截图可读 —— 这样才能继续用画面验收；
+2. `texts_total=2` 太少：脚本多数时间在"跳过/快速推进"状态（`g80` 由 state 位 1 恒真驱动），
+   需要让输入模型在"推进"与"停住阅读"之间交替，才能观察到稳定的文本帧。

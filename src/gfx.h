@@ -141,6 +141,10 @@ typedef struct GfxStats {
     uint32_t tofu_cp[8];
     int ntofu_cp;
     int text_prims;   /* 本帧按"文本图元位置"画了几个文本窗口（--text-prims） */
+    /* 跨帧累计：headless 只在末尾渲染一次，单帧统计看不出"文本到底有没有画过"。 */
+    unsigned long long frames_total;
+    unsigned long long texts_total;      /* 跨帧累计的文本绘制条数 */
+    unsigned long long text_prims_total; /* 跨帧累计的文本图元窗口数 */
     long long pixels; /* destination pixels touched by the last render   */
     unsigned long glyph_fb_runs; /* 缺字回退被使用的次数 */
 } GfxStats;
@@ -563,6 +567,11 @@ void gfx_set_group_transform(Gfx *g, int enabled);
 
 const GfxStats *gfx_stats(const Gfx *g);
 int gfx_draw_count(const Gfx *g);
+/* 跨帧累计统计快照（frames / texts_total / text_prims_total）。
+ * 单帧 stats 在末尾帧常是 0，不能用来判断"文本画过没有"。 */
+int gfx_stats_snapshot(unsigned long long *frames,
+                       unsigned long long *texts,
+                       unsigned long long *text_prims);
 const GfxDrawItem *gfx_draw_item(const Gfx *g, int index);
 const char *gfx_last_error(const Gfx *g);
 
