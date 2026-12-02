@@ -22636,10 +22636,10 @@
     "BG005_500"
    ],
    "sig": "(none)",
-   "purpose": "背景装载：加奈の部屋（默认素材 `BG005_000`，变体 BG005_000/BG005_010/BG005_020/BG005_030/BG005_500）",
-   "purpose_evidence": "0x0F1A3 pushstring '加奈の部屋' → call 0x3AAEF；默认背景写 global[62]；体内 BG 串 BG005_000/BG005_010/BG005_020/BG005_030/BG005_500",
-   "purpose_next": null,
-   "purpose_confidence": "G"
+   "purpose": "**背景装载（`加奈の部屋`，K4 骨架：多变体 + `arg9` 特例）**：`0x3AA57('加奈の部屋')` 设地点名 → `g862 = 1`（场景类别）→ `0x15466(false,false)` 清场 → **arg4 缺省 = 1280/2 = 640** → 按 `arg8`/`arg7`/`arg9`/`g859`/`g860` 选背景素材写 **`g62`**（本房间素材：`BG005_000` / `BG005_010` / `BG005_020` / `BG005_030` / **`BG005_500`**）→ `0x3DB1F(g62, false, 50, arg1..arg5, false)` 载入 → `g62 += 'b'` → `0x3DC4A(g62, false, 50, arg1..arg5, false)` 载第二层。K4 与 K2（`0x0E827`）的区别就是多了一条 **`arg9 == 1 ⇒ BG005_500`** 的快路。",
+   "purpose_evidence": "initstack[9,0]（args 槽 246..254）；函数体 0x0F1A0..0x0F341（132 条）。0x0F1A3 `pushstring '加奈の部屋'` → 0x0F1B0 `call 0x3AA57`；0x0F1B5 `pushint8 1` → 0x0F1B7 `popglobal 862`；0x0F1BC `call 0x15466`；0x0F1C1..0x0F1D0 `arg4` 缺省 640。**素材分派事实（逐支地址）**：① 0x0F1D2 `arg8 == −1`（`pushint8 1`+`neg`）→ 0x0F1DD `g62='BG005_000'`（0x0F1E9）→ jmp END；② 0x0F269 `arg9 == 1` → 0x0F273 `g62='BG005_500'`（0x0F27F）→ jmp END（K4 特有）；③ 0x0F287 `g62='BG005_000'`（0x0F293）→ jmp END（默认/`g859 >= 1` 侧）；④ 0x0F29B `g860 == 253` → 0x0F2A6 `g62='BG005_010'` + 0x0F2BC `call 0x4F0B9(1, -1, 253, false, false)` → END；⑤ 0x0F2C6 `g860 == 252` → 0x0F2D1 `arg9 == 1` ? `g62='BG005_030'`（0x0F2DB）: `g62='BG005_020'`（0x0F2EF）+ 0x0F305 `call 0x4F0B9(1, -1, 252, false, false)` → END；分派入口 0x0F1F1 起是 `arg7`（==1/==2/==3/其它）与 0x0F231 起的 `(g860 == 254) || (g860 == 253 && g859 >= 1)` 链。**尾部**：0x0F31B `call 0x3DB1F(g62,false,50,arg1..arg5,false)` → 0x0F328 `g62 += 'b'` → 0x0F33C `call 0x3DC4A(g62,…)` → `ret`。",
+   "purpose_next": "`0x3DB1F`/`0x3DC4A`/`0x4F0B9`/`0x3AA57` 的形参语义未读；`g859`/`g860` 语义未定；`arg7 == 2/3` 两支的完整跳转链未逐条列（其余分支已按地址写清）",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x0F343",
@@ -22704,10 +22704,10 @@
     "BG007_500"
    ],
    "sig": "(none)",
-   "purpose": "背景装载：鏡の部屋（默认素材 `BG007_000`，变体 BG007_000/BG007_500）",
-   "purpose_evidence": "0x0F505 pushstring '鏡の部屋' → call 0x3AAEF；默认背景写 global[62]；体内 BG 串 BG007_000/BG007_500",
+   "purpose": "**活孪生骨架的另一条语句（A：逐条比对）**：与活函数 `0x0F1A0` 的指令骨架逐条同一（opcode 序列 / `call` 目标 / 全局号 / 槽号 / `syscall` 号全同，132 条指令一一对应），**只有 8 处立即数不同**（字符串 `鏡の部屋`、`BG007_000`、`BG007_000`、`BG007_500`、`BG007_000`、`BG007_000`、`BG007_000`、`BG007_000`）。⇒ 同一句型的另一条语句，语义随活孪生 `0x0F1A0`：**背景装载（`加奈の部屋`，K4 骨架：多变体 + `arg9` 特例）**：`0x3AA57('加奈の部屋')` 设",
+   "purpose_evidence": "活孪生 `0x0F1A0`（132 条指令，confidence=A）；本条 `0x0F502`（132 条）。骨架键一致（pushint*/pushstring 立即数抹平后逐条相等）。逐条差异 8 处：0x0F505[pushstring] `pushstring ['鏡の部屋']` → 活侧 `['加奈の部屋']`；0x0F53D[pushstring] `pushstring ['BG007_000']` → 活侧 `['BG005_000']`；0x0F5B5[pushstring] `pushstring ['BG007_000']` → 活侧 `['BG005_000']`；0x0F5D3[pushstring] `pushstring ['BG007_500']` → 活侧 `['BG005_500']`；0x0F5E7[pushstring] `pushstring ['BG007_000']` → 活侧 `['BG005_000']`；0x0F606[pushstring] `pushstring ['BG007_000']` → 活侧 `['BG005_010']`；0x0F63B[pushstring] `pushstring ['BG007_000']` → 活侧 `['BG005_030']`；0x0F64F[pushstring] `pushstring ['BG007_000']` → 活侧 `['BG005_020']`。",
    "purpose_next": null,
-   "purpose_confidence": "G"
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x0F6A3",
@@ -22738,10 +22738,10 @@
     "BG008_500"
    ],
    "sig": "(none)",
-   "purpose": "背景装载：つかさの部屋（默认素材 `BG008_000`，变体 BG008_000/BG008_010/BG008_020/BG008_030/BG008_500）",
-   "purpose_evidence": "0x0F6A6 pushstring 'つかさの部屋' → call 0x3AAEF；默认背景写 global[62]；体内 BG 串 BG008_000/BG008_010/BG008_020/BG008_030/BG008_500",
+   "purpose": "**活孪生骨架的另一条语句（A：逐条比对）**：与活函数 `0x0F1A0` 的指令骨架逐条同一（opcode 序列 / `call` 目标 / 全局号 / 槽号 / `syscall` 号全同，132 条指令一一对应），**只有 8 处立即数不同**（字符串 `つかさの部屋`、`BG008_000`、`BG008_000`、`BG008_500`、`BG008_000`、`BG008_010`、`BG008_030`、`BG008_020`）。⇒ 同一句型的另一条语句，语义随活孪生 `0x0F1A0`：**背景装载（`加奈の部屋`，K4 骨架：多变体 + `arg9` 特例）**：`0x3AA57('加奈の部屋')` 设",
+   "purpose_evidence": "活孪生 `0x0F1A0`（132 条指令，confidence=A）；本条 `0x0F6A3`（132 条）。骨架键一致（pushint*/pushstring 立即数抹平后逐条相等）。逐条差异 8 处：0x0F6A6[pushstring] `pushstring ['つかさの部屋']` → 活侧 `['加奈の部屋']`；0x0F6E2[pushstring] `pushstring ['BG008_000']` → 活侧 `['BG005_000']`；0x0F75A[pushstring] `pushstring ['BG008_000']` → 活侧 `['BG005_000']`；0x0F778[pushstring] `pushstring ['BG008_500']` → 活侧 `['BG005_500']`；0x0F78C[pushstring] `pushstring ['BG008_000']` → 活侧 `['BG005_000']`；0x0F7AB[pushstring] `pushstring ['BG008_010']` → 活侧 `['BG005_010']`；0x0F7E0[pushstring] `pushstring ['BG008_030']` → 活侧 `['BG005_030']`；0x0F7F4[pushstring] `pushstring ['BG008_020']` → 活侧 `['BG005_020']`。",
    "purpose_next": null,
-   "purpose_confidence": "G"
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x0F848",
@@ -22806,10 +22806,10 @@
     "BG011_500"
    ],
    "sig": "(none)",
-   "purpose": "背景装载：あゆむの部屋（默认素材 `BG011_000`，变体 BG011_000/BG011_010/BG011_020/BG011_030/BG011_500）",
-   "purpose_evidence": "0x0F9CE pushstring 'あゆむの部屋' → call 0x3AAEF；默认背景写 global[62]；体内 BG 串 BG011_000/BG011_010/BG011_020/BG011_030/BG011_500",
+   "purpose": "**活孪生骨架的另一条语句（A：逐条比对）**：与活函数 `0x0F1A0` 的指令骨架逐条同一（opcode 序列 / `call` 目标 / 全局号 / 槽号 / `syscall` 号全同，132 条指令一一对应），**只有 8 处立即数不同**（字符串 `あゆむの部屋`、`BG011_000`、`BG011_000`、`BG011_500`、`BG011_000`、`BG011_010`、`BG011_030`、`BG011_020`）。⇒ 同一句型的另一条语句，语义随活孪生 `0x0F1A0`：**背景装载（`加奈の部屋`，K4 骨架：多变体 + `arg9` 特例）**：`0x3AA57('加奈の部屋')` 设",
+   "purpose_evidence": "活孪生 `0x0F1A0`（132 条指令，confidence=A）；本条 `0x0F9CB`（132 条）。骨架键一致（pushint*/pushstring 立即数抹平后逐条相等）。逐条差异 8 处：0x0F9CE[pushstring] `pushstring ['あゆむの部屋']` → 活侧 `['加奈の部屋']`；0x0FA0A[pushstring] `pushstring ['BG011_000']` → 活侧 `['BG005_000']`；0x0FA82[pushstring] `pushstring ['BG011_000']` → 活侧 `['BG005_000']`；0x0FAA0[pushstring] `pushstring ['BG011_500']` → 活侧 `['BG005_500']`；0x0FAB4[pushstring] `pushstring ['BG011_000']` → 活侧 `['BG005_000']`；0x0FAD3[pushstring] `pushstring ['BG011_010']` → 活侧 `['BG005_010']`；0x0FB08[pushstring] `pushstring ['BG011_030']` → 活侧 `['BG005_030']`；0x0FB1C[pushstring] `pushstring ['BG011_020']` → 活侧 `['BG005_020']`。",
    "purpose_next": null,
-   "purpose_confidence": "G"
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x0FB70",
@@ -23525,10 +23525,10 @@
     "BG044_600"
    ],
    "sig": "(none)",
-   "purpose": "背景装载：学校・階段（默认素材 `BG044_000`，变体 BG044_000/BG044_010/BG044_020/BG044_030/BG044_600）",
-   "purpose_evidence": "0x1221B pushstring '学校・階段' → call 0x3AAEF；默认背景写 global[62]；体内 BG 串 BG044_000/BG044_010/BG044_020/BG044_030/BG044_600",
+   "purpose": "**活孪生骨架的另一条语句（A：逐条比对）**：与活函数 `0x0F1A0` 的指令骨架逐条同一（opcode 序列 / `call` 目标 / 全局号 / 槽号 / `syscall` 号全同，132 条指令一一对应），**只有 9 处立即数不同**（字符串 `学校・階段`、`BG044_000`、`BG044_000`、`BG044_600`、`BG044_000`、`BG044_010`、`BG044_030`、`BG044_020`）。⇒ 同一句型的另一条语句，语义随活孪生 `0x0F1A0`：**背景装载（`加奈の部屋`，K4 骨架：多变体 + `arg9` 特例）**：`0x3AA57('加奈の部屋')` 设",
+   "purpose_evidence": "活孪生 `0x0F1A0`（132 条指令，confidence=A）；本条 `0x12218`（132 条）。骨架键一致（pushint*/pushstring 立即数抹平后逐条相等）。逐条差异 9 处：0x1221B[pushstring] `pushstring ['学校・階段']` → 活侧 `['加奈の部屋']`；0x12255[pushstring] `pushstring ['BG044_000']` → 活侧 `['BG005_000']`；0x122CD[pushstring] `pushstring ['BG044_000']` → 活侧 `['BG005_000']`；0x122E3[pushint8] `pushint8 [100]` → 活侧 `[1]`；0x122EB[pushstring] `pushstring ['BG044_600']` → 活侧 `['BG005_500']`；0x122FF[pushstring] `pushstring ['BG044_000']` → 活侧 `['BG005_000']`；0x1231E[pushstring] `pushstring ['BG044_010']` → 活侧 `['BG005_010']`；0x12353[pushstring] `pushstring ['BG044_030']` → 活侧 `['BG005_030']`；…共 9 处。",
    "purpose_next": null,
-   "purpose_confidence": "G"
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x12542",
@@ -23837,10 +23837,10 @@
     "BG062_600"
    ],
    "sig": "(none)",
-   "purpose": "背景装载：空（默认素材 `BG063_000`，变体 BG062_600/BG063_000/BG063_010/BG063_020/BG063_030）",
-   "purpose_evidence": "0x13A1A pushstring '空' → call 0x3AAEF；默认背景写 global[62]；体内 BG 串 BG062_600/BG063_000/BG063_010/BG063_020/BG063_030",
+   "purpose": "**活孪生骨架的另一条语句（A：逐条比对）**：与活函数 `0x0F1A0` 的指令骨架逐条同一（opcode 序列 / `call` 目标 / 全局号 / 槽号 / `syscall` 号全同，132 条指令一一对应），**只有 10 处立即数不同**（字符串 `空`、`BG063_000`、`BG063_000`、`BG062_600`、`BG063_000`、`BG063_010`、`BG063_030`、`BG063_020`）。⇒ 同一句型的另一条语句，语义随活孪生 `0x0F1A0`：**背景装载（`加奈の部屋`，K4 骨架：多变体 + `arg9` 特例）**：`0x3AA57('加奈の部屋')` 设",
+   "purpose_evidence": "活孪生 `0x0F1A0`（132 条指令，confidence=A）；本条 `0x13A17`（132 条）。骨架键一致（pushint*/pushstring 立即数抹平后逐条相等）。逐条差异 10 处：0x13A1A[pushstring] `pushstring ['空']` → 活侧 `['加奈の部屋']`；0x13A24[pushint8] `pushint8 [0]` → 活侧 `[1]`；0x13A4C[pushstring] `pushstring ['BG063_000']` → 活侧 `['BG005_000']`；0x13AC4[pushstring] `pushstring ['BG063_000']` → 活侧 `['BG005_000']`；0x13ADA[pushint8] `pushint8 [100]` → 活侧 `[1]`；0x13AE2[pushstring] `pushstring ['BG062_600']` → 活侧 `['BG005_500']`；0x13AF6[pushstring] `pushstring ['BG063_000']` → 活侧 `['BG005_000']`；0x13B15[pushstring] `pushstring ['BG063_010']` → 活侧 `['BG005_010']`；…共 10 处。",
    "purpose_next": null,
-   "purpose_confidence": "G"
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x13BB2",
@@ -24374,10 +24374,10 @@
     "BGS001"
    ],
    "sig": "(none)",
-   "purpose": "素材包装（素材包装）：`BGS001`（27 条指令）",
-   "purpose_evidence": "体内 pushstring：0x1505A 'BGS001'；syscall：（无）；2 个调用点",
-   "purpose_next": "只有素材串、没有 syscall：实际演出由被调者做，下一步读其 callees",
-   "purpose_confidence": "G"
+   "purpose": "**BGS 系背景载入包装（`BGS001`，3 参）**：`g862 = 0` → `0x15466(false,false)` 清场 → `0x3DB1F('BGS001', false, false, 2000, arg2, arg3, 512, 320, false)`（**512 = 1024/2**、**320 = 640/2** ⇒ 屏幕中心；`2000` 是这一支的时长/淡入量，两条 `false` 是它的开关位；`arg2`/`arg3` 原样转发）→ `0x3F6A0(0, 0, 0, false)`。",
+   "purpose_evidence": "initstack[3,0]（args 槽 252..254 = arg1..arg3）；函数体 0x1504B..0x1508A（27 条）。0x1504E `pushint8 0` → 0x15050 `popglobal 862`；0x15055 `call 0x15466`（清场）；0x1505A `pushstring 'BGS001'`；0x15063/0x15064 两个 `pushfalse`；0x15065 `pushint16 2000`；0x15068 `pushstack 253`(arg2)；0x1506A `pushstack 254`(arg3)；0x1506C..0x15072 `1024/2`；0x15075..0x15077 `640/2`；0x15078 `pushfalse` → 0x15079 `call 0x3DB1F`（9 参）；0x1507E..0x15085 `pushint8 0`×3 + `pushfalse` → 0x15085 `call 0x3F6A0`（4 参）；0x1508A `ret`。与背景族（K1/K2/K3/K4/K5）共用同一个载入器 `0x3DB1F`，但这里给的是**屏幕中心坐标**而不是 arg1..arg5。",
+   "purpose_next": "`0x3DB1F` 的 9 个形参逐个定名（这里出现 2000 / 512 / 320 与族里的 50 / arg 序列不同位），`0x3F6A0(0,0,0,false)` 的用途未读；`BGS` 与 `BG` 两种前缀的差别（BGS 是否「标题/结局专用」）待证",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x150CD",

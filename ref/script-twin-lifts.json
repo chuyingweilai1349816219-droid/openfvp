@@ -2,10 +2,208 @@
  "schema": "fvp-script-twin-lifts/1",
  "source": "iroseka.hcb + ref/script-functions.json（活孪生必须 confidence=A）",
  "rule": "a zero-call G function lifts when: skeleton (opcode/call-target/global/slot/syscall, with pushint*/pushstring immediates blanked) equals exactly one live main-index function whose confidence is A, and every differing instruction is a pushint*/pushstring immediate",
- "count": 17,
+ "count": 23,
  "no_twin": [],
  "twin_not_a": [],
  "purposes": {
+  "0x0F502": {
+   "purpose": "**活孪生骨架的另一条语句（A：逐条比对）**：与活函数 `0x0F1A0` 的指令骨架逐条同一（opcode 序列 / `call` 目标 / 全局号 / 槽号 / `syscall` 号全同，132 条指令一一对应），**只有 8 处立即数不同**（字符串 `鏡の部屋`、`BG007_000`、`BG007_000`、`BG007_500`、`BG007_000`、`BG007_000`、`BG007_000`、`BG007_000`）。⇒ 同一句型的另一条语句，语义随活孪生 `0x0F1A0`：**背景装载（`加奈の部屋`，K4 骨架：多变体 + `arg9` 特例）**：`0x3AA57('加奈の部屋')` 设",
+   "evidence": "活孪生 `0x0F1A0`（132 条指令，confidence=A）；本条 `0x0F502`（132 条）。骨架键一致（pushint*/pushstring 立即数抹平后逐条相等）。逐条差异 8 处：0x0F505[pushstring] `pushstring ['鏡の部屋']` → 活侧 `['加奈の部屋']`；0x0F53D[pushstring] `pushstring ['BG007_000']` → 活侧 `['BG005_000']`；0x0F5B5[pushstring] `pushstring ['BG007_000']` → 活侧 `['BG005_000']`；0x0F5D3[pushstring] `pushstring ['BG007_500']` → 活侧 `['BG005_500']`；0x0F5E7[pushstring] `pushstring ['BG007_000']` → 活侧 `['BG005_000']`；0x0F606[pushstring] `pushstring ['BG007_000']` → 活侧 `['BG005_010']`；0x0F63B[pushstring] `pushstring ['BG007_000']` → 活侧 `['BG005_030']`；0x0F64F[pushstring] `pushstring ['BG007_000']` → 活侧 `['BG005_020']`。",
+   "purpose_evidence": "活孪生 `0x0F1A0`（132 条指令，confidence=A）；本条 `0x0F502`（132 条）。骨架键一致（pushint*/pushstring 立即数抹平后逐条相等）。逐条差异 8 处：0x0F505[pushstring] `pushstring ['鏡の部屋']` → 活侧 `['加奈の部屋']`；0x0F53D[pushstring] `pushstring ['BG007_000']` → 活侧 `['BG005_000']`；0x0F5B5[pushstring] `pushstring ['BG007_000']` → 活侧 `['BG005_000']`；0x0F5D3[pushstring] `pushstring ['BG007_500']` → 活侧 `['BG005_500']`；0x0F5E7[pushstring] `pushstring ['BG007_000']` → 活侧 `['BG005_000']`；0x0F606[pushstring] `pushstring ['BG007_000']` → 活侧 `['BG005_010']`；0x0F63B[pushstring] `pushstring ['BG007_000']` → 活侧 `['BG005_030']`；0x0F64F[pushstring] `pushstring ['BG007_000']` → 活侧 `['BG005_020']`。",
+   "confidence": "A",
+   "purpose_confidence": "A",
+   "next": null,
+   "twin": "0x0F1A0",
+   "diffs": [
+    {
+     "pc_dead": "0x0F505",
+     "pc_live": "0x0F1A3",
+     "op": "pushstring",
+     "dead": [
+      "鏡の部屋"
+     ],
+     "live": [
+      "加奈の部屋"
+     ]
+    },
+    {
+     "pc_dead": "0x0F53D",
+     "pc_live": "0x0F1DD",
+     "op": "pushstring",
+     "dead": [
+      "BG007_000"
+     ],
+     "live": [
+      "BG005_000"
+     ]
+    },
+    {
+     "pc_dead": "0x0F5B5",
+     "pc_live": "0x0F255",
+     "op": "pushstring",
+     "dead": [
+      "BG007_000"
+     ],
+     "live": [
+      "BG005_000"
+     ]
+    },
+    {
+     "pc_dead": "0x0F5D3",
+     "pc_live": "0x0F273",
+     "op": "pushstring",
+     "dead": [
+      "BG007_500"
+     ],
+     "live": [
+      "BG005_500"
+     ]
+    },
+    {
+     "pc_dead": "0x0F5E7",
+     "pc_live": "0x0F287",
+     "op": "pushstring",
+     "dead": [
+      "BG007_000"
+     ],
+     "live": [
+      "BG005_000"
+     ]
+    },
+    {
+     "pc_dead": "0x0F606",
+     "pc_live": "0x0F2A6",
+     "op": "pushstring",
+     "dead": [
+      "BG007_000"
+     ],
+     "live": [
+      "BG005_010"
+     ]
+    },
+    {
+     "pc_dead": "0x0F63B",
+     "pc_live": "0x0F2DB",
+     "op": "pushstring",
+     "dead": [
+      "BG007_000"
+     ],
+     "live": [
+      "BG005_030"
+     ]
+    },
+    {
+     "pc_dead": "0x0F64F",
+     "pc_live": "0x0F2EF",
+     "op": "pushstring",
+     "dead": [
+      "BG007_000"
+     ],
+     "live": [
+      "BG005_020"
+     ]
+    }
+   ]
+  },
+  "0x0F6A3": {
+   "purpose": "**活孪生骨架的另一条语句（A：逐条比对）**：与活函数 `0x0F1A0` 的指令骨架逐条同一（opcode 序列 / `call` 目标 / 全局号 / 槽号 / `syscall` 号全同，132 条指令一一对应），**只有 8 处立即数不同**（字符串 `つかさの部屋`、`BG008_000`、`BG008_000`、`BG008_500`、`BG008_000`、`BG008_010`、`BG008_030`、`BG008_020`）。⇒ 同一句型的另一条语句，语义随活孪生 `0x0F1A0`：**背景装载（`加奈の部屋`，K4 骨架：多变体 + `arg9` 特例）**：`0x3AA57('加奈の部屋')` 设",
+   "evidence": "活孪生 `0x0F1A0`（132 条指令，confidence=A）；本条 `0x0F6A3`（132 条）。骨架键一致（pushint*/pushstring 立即数抹平后逐条相等）。逐条差异 8 处：0x0F6A6[pushstring] `pushstring ['つかさの部屋']` → 活侧 `['加奈の部屋']`；0x0F6E2[pushstring] `pushstring ['BG008_000']` → 活侧 `['BG005_000']`；0x0F75A[pushstring] `pushstring ['BG008_000']` → 活侧 `['BG005_000']`；0x0F778[pushstring] `pushstring ['BG008_500']` → 活侧 `['BG005_500']`；0x0F78C[pushstring] `pushstring ['BG008_000']` → 活侧 `['BG005_000']`；0x0F7AB[pushstring] `pushstring ['BG008_010']` → 活侧 `['BG005_010']`；0x0F7E0[pushstring] `pushstring ['BG008_030']` → 活侧 `['BG005_030']`；0x0F7F4[pushstring] `pushstring ['BG008_020']` → 活侧 `['BG005_020']`。",
+   "purpose_evidence": "活孪生 `0x0F1A0`（132 条指令，confidence=A）；本条 `0x0F6A3`（132 条）。骨架键一致（pushint*/pushstring 立即数抹平后逐条相等）。逐条差异 8 处：0x0F6A6[pushstring] `pushstring ['つかさの部屋']` → 活侧 `['加奈の部屋']`；0x0F6E2[pushstring] `pushstring ['BG008_000']` → 活侧 `['BG005_000']`；0x0F75A[pushstring] `pushstring ['BG008_000']` → 活侧 `['BG005_000']`；0x0F778[pushstring] `pushstring ['BG008_500']` → 活侧 `['BG005_500']`；0x0F78C[pushstring] `pushstring ['BG008_000']` → 活侧 `['BG005_000']`；0x0F7AB[pushstring] `pushstring ['BG008_010']` → 活侧 `['BG005_010']`；0x0F7E0[pushstring] `pushstring ['BG008_030']` → 活侧 `['BG005_030']`；0x0F7F4[pushstring] `pushstring ['BG008_020']` → 活侧 `['BG005_020']`。",
+   "confidence": "A",
+   "purpose_confidence": "A",
+   "next": null,
+   "twin": "0x0F1A0",
+   "diffs": [
+    {
+     "pc_dead": "0x0F6A6",
+     "pc_live": "0x0F1A3",
+     "op": "pushstring",
+     "dead": [
+      "つかさの部屋"
+     ],
+     "live": [
+      "加奈の部屋"
+     ]
+    },
+    {
+     "pc_dead": "0x0F6E2",
+     "pc_live": "0x0F1DD",
+     "op": "pushstring",
+     "dead": [
+      "BG008_000"
+     ],
+     "live": [
+      "BG005_000"
+     ]
+    },
+    {
+     "pc_dead": "0x0F75A",
+     "pc_live": "0x0F255",
+     "op": "pushstring",
+     "dead": [
+      "BG008_000"
+     ],
+     "live": [
+      "BG005_000"
+     ]
+    },
+    {
+     "pc_dead": "0x0F778",
+     "pc_live": "0x0F273",
+     "op": "pushstring",
+     "dead": [
+      "BG008_500"
+     ],
+     "live": [
+      "BG005_500"
+     ]
+    },
+    {
+     "pc_dead": "0x0F78C",
+     "pc_live": "0x0F287",
+     "op": "pushstring",
+     "dead": [
+      "BG008_000"
+     ],
+     "live": [
+      "BG005_000"
+     ]
+    },
+    {
+     "pc_dead": "0x0F7AB",
+     "pc_live": "0x0F2A6",
+     "op": "pushstring",
+     "dead": [
+      "BG008_010"
+     ],
+     "live": [
+      "BG005_010"
+     ]
+    },
+    {
+     "pc_dead": "0x0F7E0",
+     "pc_live": "0x0F2DB",
+     "op": "pushstring",
+     "dead": [
+      "BG008_030"
+     ],
+     "live": [
+      "BG005_030"
+     ]
+    },
+    {
+     "pc_dead": "0x0F7F4",
+     "pc_live": "0x0F2EF",
+     "op": "pushstring",
+     "dead": [
+      "BG008_020"
+     ],
+     "live": [
+      "BG005_020"
+     ]
+    }
+   ]
+  },
   "0x0F848": {
    "purpose": "**活孪生骨架的另一条语句（A：逐条比对）**：与活函数 `0x0E827` 的指令骨架逐条同一（opcode 序列 / `call` 目标 / 全局号 / 槽号 / `syscall` 号全同，125 条指令一一对应），**只有 7 处立即数不同**（字符串 `鈴の部屋`、`BG010_000`、`BG010_000`、`BG010_000`、`BG010_010`、`BG010_030`、`BG010_020`）。⇒ 同一句型的另一条语句，语义随活孪生 `0x0E827`：**背景装载（`管理人室`，K2 骨架：多变体）**：`0x3AA57('管理人室')` 设地点名 → `g862 = ",
    "evidence": "活孪生 `0x0E827`（125 条指令，confidence=A）；本条 `0x0F848`（125 条）。骨架键一致（pushint*/pushstring 立即数抹平后逐条相等）。逐条差异 7 处：0x0F84B[pushstring] `pushstring ['鈴の部屋']` → 活侧 `['管理人室']`；0x0F883[pushstring] `pushstring ['BG010_000']` → 活侧 `['BG001_000']`；0x0F8FB[pushstring] `pushstring ['BG010_000']` → 活侧 `['BG001_000']`；0x0F90F[pushstring] `pushstring ['BG010_000']` → 活侧 `['BG001_000']`；0x0F92E[pushstring] `pushstring ['BG010_010']` → 活侧 `['BG001_010']`；0x0F963[pushstring] `pushstring ['BG010_030']` → 活侧 `['BG001_030']`；0x0F977[pushstring] `pushstring ['BG010_020']` → 活侧 `['BG001_020']`。",
@@ -90,6 +288,105 @@
      ],
      "live": [
       "BG001_020"
+     ]
+    }
+   ]
+  },
+  "0x0F9CB": {
+   "purpose": "**活孪生骨架的另一条语句（A：逐条比对）**：与活函数 `0x0F1A0` 的指令骨架逐条同一（opcode 序列 / `call` 目标 / 全局号 / 槽号 / `syscall` 号全同，132 条指令一一对应），**只有 8 处立即数不同**（字符串 `あゆむの部屋`、`BG011_000`、`BG011_000`、`BG011_500`、`BG011_000`、`BG011_010`、`BG011_030`、`BG011_020`）。⇒ 同一句型的另一条语句，语义随活孪生 `0x0F1A0`：**背景装载（`加奈の部屋`，K4 骨架：多变体 + `arg9` 特例）**：`0x3AA57('加奈の部屋')` 设",
+   "evidence": "活孪生 `0x0F1A0`（132 条指令，confidence=A）；本条 `0x0F9CB`（132 条）。骨架键一致（pushint*/pushstring 立即数抹平后逐条相等）。逐条差异 8 处：0x0F9CE[pushstring] `pushstring ['あゆむの部屋']` → 活侧 `['加奈の部屋']`；0x0FA0A[pushstring] `pushstring ['BG011_000']` → 活侧 `['BG005_000']`；0x0FA82[pushstring] `pushstring ['BG011_000']` → 活侧 `['BG005_000']`；0x0FAA0[pushstring] `pushstring ['BG011_500']` → 活侧 `['BG005_500']`；0x0FAB4[pushstring] `pushstring ['BG011_000']` → 活侧 `['BG005_000']`；0x0FAD3[pushstring] `pushstring ['BG011_010']` → 活侧 `['BG005_010']`；0x0FB08[pushstring] `pushstring ['BG011_030']` → 活侧 `['BG005_030']`；0x0FB1C[pushstring] `pushstring ['BG011_020']` → 活侧 `['BG005_020']`。",
+   "purpose_evidence": "活孪生 `0x0F1A0`（132 条指令，confidence=A）；本条 `0x0F9CB`（132 条）。骨架键一致（pushint*/pushstring 立即数抹平后逐条相等）。逐条差异 8 处：0x0F9CE[pushstring] `pushstring ['あゆむの部屋']` → 活侧 `['加奈の部屋']`；0x0FA0A[pushstring] `pushstring ['BG011_000']` → 活侧 `['BG005_000']`；0x0FA82[pushstring] `pushstring ['BG011_000']` → 活侧 `['BG005_000']`；0x0FAA0[pushstring] `pushstring ['BG011_500']` → 活侧 `['BG005_500']`；0x0FAB4[pushstring] `pushstring ['BG011_000']` → 活侧 `['BG005_000']`；0x0FAD3[pushstring] `pushstring ['BG011_010']` → 活侧 `['BG005_010']`；0x0FB08[pushstring] `pushstring ['BG011_030']` → 活侧 `['BG005_030']`；0x0FB1C[pushstring] `pushstring ['BG011_020']` → 活侧 `['BG005_020']`。",
+   "confidence": "A",
+   "purpose_confidence": "A",
+   "next": null,
+   "twin": "0x0F1A0",
+   "diffs": [
+    {
+     "pc_dead": "0x0F9CE",
+     "pc_live": "0x0F1A3",
+     "op": "pushstring",
+     "dead": [
+      "あゆむの部屋"
+     ],
+     "live": [
+      "加奈の部屋"
+     ]
+    },
+    {
+     "pc_dead": "0x0FA0A",
+     "pc_live": "0x0F1DD",
+     "op": "pushstring",
+     "dead": [
+      "BG011_000"
+     ],
+     "live": [
+      "BG005_000"
+     ]
+    },
+    {
+     "pc_dead": "0x0FA82",
+     "pc_live": "0x0F255",
+     "op": "pushstring",
+     "dead": [
+      "BG011_000"
+     ],
+     "live": [
+      "BG005_000"
+     ]
+    },
+    {
+     "pc_dead": "0x0FAA0",
+     "pc_live": "0x0F273",
+     "op": "pushstring",
+     "dead": [
+      "BG011_500"
+     ],
+     "live": [
+      "BG005_500"
+     ]
+    },
+    {
+     "pc_dead": "0x0FAB4",
+     "pc_live": "0x0F287",
+     "op": "pushstring",
+     "dead": [
+      "BG011_000"
+     ],
+     "live": [
+      "BG005_000"
+     ]
+    },
+    {
+     "pc_dead": "0x0FAD3",
+     "pc_live": "0x0F2A6",
+     "op": "pushstring",
+     "dead": [
+      "BG011_010"
+     ],
+     "live": [
+      "BG005_010"
+     ]
+    },
+    {
+     "pc_dead": "0x0FB08",
+     "pc_live": "0x0F2DB",
+     "op": "pushstring",
+     "dead": [
+      "BG011_030"
+     ],
+     "live": [
+      "BG005_030"
+     ]
+    },
+    {
+     "pc_dead": "0x0FB1C",
+     "pc_live": "0x0F2EF",
+     "op": "pushstring",
+     "dead": [
+      "BG011_020"
+     ],
+     "live": [
+      "BG005_020"
      ]
     }
    ]
@@ -787,6 +1084,116 @@
     }
    ]
   },
+  "0x12218": {
+   "purpose": "**活孪生骨架的另一条语句（A：逐条比对）**：与活函数 `0x0F1A0` 的指令骨架逐条同一（opcode 序列 / `call` 目标 / 全局号 / 槽号 / `syscall` 号全同，132 条指令一一对应），**只有 9 处立即数不同**（字符串 `学校・階段`、`BG044_000`、`BG044_000`、`BG044_600`、`BG044_000`、`BG044_010`、`BG044_030`、`BG044_020`）。⇒ 同一句型的另一条语句，语义随活孪生 `0x0F1A0`：**背景装载（`加奈の部屋`，K4 骨架：多变体 + `arg9` 特例）**：`0x3AA57('加奈の部屋')` 设",
+   "evidence": "活孪生 `0x0F1A0`（132 条指令，confidence=A）；本条 `0x12218`（132 条）。骨架键一致（pushint*/pushstring 立即数抹平后逐条相等）。逐条差异 9 处：0x1221B[pushstring] `pushstring ['学校・階段']` → 活侧 `['加奈の部屋']`；0x12255[pushstring] `pushstring ['BG044_000']` → 活侧 `['BG005_000']`；0x122CD[pushstring] `pushstring ['BG044_000']` → 活侧 `['BG005_000']`；0x122E3[pushint8] `pushint8 [100]` → 活侧 `[1]`；0x122EB[pushstring] `pushstring ['BG044_600']` → 活侧 `['BG005_500']`；0x122FF[pushstring] `pushstring ['BG044_000']` → 活侧 `['BG005_000']`；0x1231E[pushstring] `pushstring ['BG044_010']` → 活侧 `['BG005_010']`；0x12353[pushstring] `pushstring ['BG044_030']` → 活侧 `['BG005_030']`；…共 9 处。",
+   "purpose_evidence": "活孪生 `0x0F1A0`（132 条指令，confidence=A）；本条 `0x12218`（132 条）。骨架键一致（pushint*/pushstring 立即数抹平后逐条相等）。逐条差异 9 处：0x1221B[pushstring] `pushstring ['学校・階段']` → 活侧 `['加奈の部屋']`；0x12255[pushstring] `pushstring ['BG044_000']` → 活侧 `['BG005_000']`；0x122CD[pushstring] `pushstring ['BG044_000']` → 活侧 `['BG005_000']`；0x122E3[pushint8] `pushint8 [100]` → 活侧 `[1]`；0x122EB[pushstring] `pushstring ['BG044_600']` → 活侧 `['BG005_500']`；0x122FF[pushstring] `pushstring ['BG044_000']` → 活侧 `['BG005_000']`；0x1231E[pushstring] `pushstring ['BG044_010']` → 活侧 `['BG005_010']`；0x12353[pushstring] `pushstring ['BG044_030']` → 活侧 `['BG005_030']`；…共 9 处。",
+   "confidence": "A",
+   "purpose_confidence": "A",
+   "next": null,
+   "twin": "0x0F1A0",
+   "diffs": [
+    {
+     "pc_dead": "0x1221B",
+     "pc_live": "0x0F1A3",
+     "op": "pushstring",
+     "dead": [
+      "学校・階段"
+     ],
+     "live": [
+      "加奈の部屋"
+     ]
+    },
+    {
+     "pc_dead": "0x12255",
+     "pc_live": "0x0F1DD",
+     "op": "pushstring",
+     "dead": [
+      "BG044_000"
+     ],
+     "live": [
+      "BG005_000"
+     ]
+    },
+    {
+     "pc_dead": "0x122CD",
+     "pc_live": "0x0F255",
+     "op": "pushstring",
+     "dead": [
+      "BG044_000"
+     ],
+     "live": [
+      "BG005_000"
+     ]
+    },
+    {
+     "pc_dead": "0x122E3",
+     "pc_live": "0x0F26B",
+     "op": "pushint8",
+     "dead": [
+      100
+     ],
+     "live": [
+      1
+     ]
+    },
+    {
+     "pc_dead": "0x122EB",
+     "pc_live": "0x0F273",
+     "op": "pushstring",
+     "dead": [
+      "BG044_600"
+     ],
+     "live": [
+      "BG005_500"
+     ]
+    },
+    {
+     "pc_dead": "0x122FF",
+     "pc_live": "0x0F287",
+     "op": "pushstring",
+     "dead": [
+      "BG044_000"
+     ],
+     "live": [
+      "BG005_000"
+     ]
+    },
+    {
+     "pc_dead": "0x1231E",
+     "pc_live": "0x0F2A6",
+     "op": "pushstring",
+     "dead": [
+      "BG044_010"
+     ],
+     "live": [
+      "BG005_010"
+     ]
+    },
+    {
+     "pc_dead": "0x12353",
+     "pc_live": "0x0F2DB",
+     "op": "pushstring",
+     "dead": [
+      "BG044_030"
+     ],
+     "live": [
+      "BG005_030"
+     ]
+    },
+    {
+     "pc_dead": "0x12367",
+     "pc_live": "0x0F2EF",
+     "op": "pushstring",
+     "dead": [
+      "BG044_020"
+     ],
+     "live": [
+      "BG005_020"
+     ]
+    }
+   ]
+  },
   "0x123BB": {
    "purpose": "**活孪生骨架的另一条语句（A：逐条比对）**：与活函数 `0x0E827` 的指令骨架逐条同一（opcode 序列 / `call` 目标 / 全局号 / 槽号 / `syscall` 号全同，125 条指令一一对应），**只有 7 处立即数不同**（字符串 `学校・放送室`、`BG045_000`、`BG045_000`、`BG045_000`、`BG045_010`、`BG045_030`、`BG045_020`）。⇒ 同一句型的另一条语句，语义随活孪生 `0x0E827`：**背景装载（`管理人室`，K2 骨架：多变体）**：`0x3AA57('管理人室')` 设地点名 → `g862 = ",
    "evidence": "活孪生 `0x0E827`（125 条指令，confidence=A）；本条 `0x123BB`（125 条）。骨架键一致（pushint*/pushstring 立即数抹平后逐条相等）。逐条差异 7 处：0x123BE[pushstring] `pushstring ['学校・放送室']` → 活侧 `['管理人室']`；0x123FA[pushstring] `pushstring ['BG045_000']` → 活侧 `['BG001_000']`；0x12472[pushstring] `pushstring ['BG045_000']` → 活侧 `['BG001_000']`；0x12486[pushstring] `pushstring ['BG045_000']` → 活侧 `['BG001_000']`；0x124A5[pushstring] `pushstring ['BG045_010']` → 活侧 `['BG001_010']`；0x124DA[pushstring] `pushstring ['BG045_030']` → 活侧 `['BG001_030']`；0x124EE[pushstring] `pushstring ['BG045_020']` → 活侧 `['BG001_020']`。",
@@ -1238,6 +1645,127 @@
     }
    ]
   },
+  "0x13A17": {
+   "purpose": "**活孪生骨架的另一条语句（A：逐条比对）**：与活函数 `0x0F1A0` 的指令骨架逐条同一（opcode 序列 / `call` 目标 / 全局号 / 槽号 / `syscall` 号全同，132 条指令一一对应），**只有 10 处立即数不同**（字符串 `空`、`BG063_000`、`BG063_000`、`BG062_600`、`BG063_000`、`BG063_010`、`BG063_030`、`BG063_020`）。⇒ 同一句型的另一条语句，语义随活孪生 `0x0F1A0`：**背景装载（`加奈の部屋`，K4 骨架：多变体 + `arg9` 特例）**：`0x3AA57('加奈の部屋')` 设",
+   "evidence": "活孪生 `0x0F1A0`（132 条指令，confidence=A）；本条 `0x13A17`（132 条）。骨架键一致（pushint*/pushstring 立即数抹平后逐条相等）。逐条差异 10 处：0x13A1A[pushstring] `pushstring ['空']` → 活侧 `['加奈の部屋']`；0x13A24[pushint8] `pushint8 [0]` → 活侧 `[1]`；0x13A4C[pushstring] `pushstring ['BG063_000']` → 活侧 `['BG005_000']`；0x13AC4[pushstring] `pushstring ['BG063_000']` → 活侧 `['BG005_000']`；0x13ADA[pushint8] `pushint8 [100]` → 活侧 `[1]`；0x13AE2[pushstring] `pushstring ['BG062_600']` → 活侧 `['BG005_500']`；0x13AF6[pushstring] `pushstring ['BG063_000']` → 活侧 `['BG005_000']`；0x13B15[pushstring] `pushstring ['BG063_010']` → 活侧 `['BG005_010']`；…共 10 处。",
+   "purpose_evidence": "活孪生 `0x0F1A0`（132 条指令，confidence=A）；本条 `0x13A17`（132 条）。骨架键一致（pushint*/pushstring 立即数抹平后逐条相等）。逐条差异 10 处：0x13A1A[pushstring] `pushstring ['空']` → 活侧 `['加奈の部屋']`；0x13A24[pushint8] `pushint8 [0]` → 活侧 `[1]`；0x13A4C[pushstring] `pushstring ['BG063_000']` → 活侧 `['BG005_000']`；0x13AC4[pushstring] `pushstring ['BG063_000']` → 活侧 `['BG005_000']`；0x13ADA[pushint8] `pushint8 [100]` → 活侧 `[1]`；0x13AE2[pushstring] `pushstring ['BG062_600']` → 活侧 `['BG005_500']`；0x13AF6[pushstring] `pushstring ['BG063_000']` → 活侧 `['BG005_000']`；0x13B15[pushstring] `pushstring ['BG063_010']` → 活侧 `['BG005_010']`；…共 10 处。",
+   "confidence": "A",
+   "purpose_confidence": "A",
+   "next": null,
+   "twin": "0x0F1A0",
+   "diffs": [
+    {
+     "pc_dead": "0x13A1A",
+     "pc_live": "0x0F1A3",
+     "op": "pushstring",
+     "dead": [
+      "空"
+     ],
+     "live": [
+      "加奈の部屋"
+     ]
+    },
+    {
+     "pc_dead": "0x13A24",
+     "pc_live": "0x0F1B5",
+     "op": "pushint8",
+     "dead": [
+      0
+     ],
+     "live": [
+      1
+     ]
+    },
+    {
+     "pc_dead": "0x13A4C",
+     "pc_live": "0x0F1DD",
+     "op": "pushstring",
+     "dead": [
+      "BG063_000"
+     ],
+     "live": [
+      "BG005_000"
+     ]
+    },
+    {
+     "pc_dead": "0x13AC4",
+     "pc_live": "0x0F255",
+     "op": "pushstring",
+     "dead": [
+      "BG063_000"
+     ],
+     "live": [
+      "BG005_000"
+     ]
+    },
+    {
+     "pc_dead": "0x13ADA",
+     "pc_live": "0x0F26B",
+     "op": "pushint8",
+     "dead": [
+      100
+     ],
+     "live": [
+      1
+     ]
+    },
+    {
+     "pc_dead": "0x13AE2",
+     "pc_live": "0x0F273",
+     "op": "pushstring",
+     "dead": [
+      "BG062_600"
+     ],
+     "live": [
+      "BG005_500"
+     ]
+    },
+    {
+     "pc_dead": "0x13AF6",
+     "pc_live": "0x0F287",
+     "op": "pushstring",
+     "dead": [
+      "BG063_000"
+     ],
+     "live": [
+      "BG005_000"
+     ]
+    },
+    {
+     "pc_dead": "0x13B15",
+     "pc_live": "0x0F2A6",
+     "op": "pushstring",
+     "dead": [
+      "BG063_010"
+     ],
+     "live": [
+      "BG005_010"
+     ]
+    },
+    {
+     "pc_dead": "0x13B4A",
+     "pc_live": "0x0F2DB",
+     "op": "pushstring",
+     "dead": [
+      "BG063_030"
+     ],
+     "live": [
+      "BG005_030"
+     ]
+    },
+    {
+     "pc_dead": "0x13B5E",
+     "pc_live": "0x0F2EF",
+     "op": "pushstring",
+     "dead": [
+      "BG063_020"
+     ],
+     "live": [
+      "BG005_020"
+     ]
+    }
+   ]
+  },
   "0x14116": {
    "purpose": "**活孪生骨架的另一条语句（A：逐条比对）**：与活函数 `0x0E827` 的指令骨架逐条同一（opcode 序列 / `call` 目标 / 全局号 / 槽号 / `syscall` 号全同，125 条指令一一对应），**只有 8 处立即数不同**（字符串 `灯台・バルコニー`、`BG065_000`、`BG065_000`、`BG065_000`、`BG065_010`、`BG065_030`、`BG065_020`）。⇒ 同一句型的另一条语句，语义随活孪生 `0x0E827`：**背景装载（`管理人室`，K2 骨架：多变体）**：`0x3AA57('管理人室')` 设地点名 → `g862 = ",
    "evidence": "活孪生 `0x0E827`（125 条指令，confidence=A）；本条 `0x14116`（125 条）。骨架键一致（pushint*/pushstring 立即数抹平后逐条相等）。逐条差异 8 处：0x14119[pushstring] `pushstring ['灯台・バルコニー']` → 活侧 `['管理人室']`；0x14131[pushint8] `pushint8 [0]` → 活侧 `[1]`；0x14159[pushstring] `pushstring ['BG065_000']` → 活侧 `['BG001_000']`；0x141D1[pushstring] `pushstring ['BG065_000']` → 活侧 `['BG001_000']`；0x141E5[pushstring] `pushstring ['BG065_000']` → 活侧 `['BG001_000']`；0x14204[pushstring] `pushstring ['BG065_010']` → 活侧 `['BG001_010']`；0x14239[pushstring] `pushstring ['BG065_030']` → 活侧 `['BG001_030']`；0x1424D[pushstring] `pushstring ['BG065_020']` → 活侧 `['BG001_020']`。",
@@ -1465,6 +1993,28 @@
      ],
      "live": [
       "BG100_000"
+     ]
+    }
+   ]
+  },
+  "0x1508C": {
+   "purpose": "**活孪生骨架的另一条语句（A：逐条比对）**：与活函数 `0x1504B` 的指令骨架逐条同一（opcode 序列 / `call` 目标 / 全局号 / 槽号 / `syscall` 号全同，27 条指令一一对应），**只有 1 处立即数不同**（字符串 `BGS002`）。⇒ 同一句型的另一条语句，语义随活孪生 `0x1504B`：**BGS 系背景载入包装（`BGS001`，3 参）**：`g862 = 0` → `0x15466(false,fa",
+   "evidence": "活孪生 `0x1504B`（27 条指令，confidence=A）；本条 `0x1508C`（27 条）。骨架键一致（pushint*/pushstring 立即数抹平后逐条相等）。逐条差异 1 处：0x1509B[pushstring] `pushstring ['BGS002']` → 活侧 `['BGS001']`。",
+   "purpose_evidence": "活孪生 `0x1504B`（27 条指令，confidence=A）；本条 `0x1508C`（27 条）。骨架键一致（pushint*/pushstring 立即数抹平后逐条相等）。逐条差异 1 处：0x1509B[pushstring] `pushstring ['BGS002']` → 活侧 `['BGS001']`。",
+   "confidence": "A",
+   "purpose_confidence": "A",
+   "next": null,
+   "twin": "0x1504B",
+   "diffs": [
+    {
+     "pc_dead": "0x1509B",
+     "pc_live": "0x1505A",
+     "op": "pushstring",
+     "dead": [
+      "BGS002"
+     ],
+     "live": [
+      "BGS001"
      ]
     }
    ]

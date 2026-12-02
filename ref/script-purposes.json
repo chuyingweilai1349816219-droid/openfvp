@@ -1527,10 +1527,10 @@
    "next": null
   },
   "0x1504B": {
-   "purpose": "素材包装（素材包装）：`BGS001`（27 条指令）",
-   "evidence": "体内 pushstring：0x1505A 'BGS001'；syscall：（无）；2 个调用点",
-   "confidence": "G",
-   "next": "只有素材串、没有 syscall：实际演出由被调者做，下一步读其 callees"
+   "purpose": "**BGS 系背景载入包装（`BGS001`，3 参）**：`g862 = 0` → `0x15466(false,false)` 清场 → `0x3DB1F('BGS001', false, false, 2000, arg2, arg3, 512, 320, false)`（**512 = 1024/2**、**320 = 640/2** ⇒ 屏幕中心；`2000` 是这一支的时长/淡入量，两条 `false` 是它的开关位；`arg2`/`arg3` 原样转发）→ `0x3F6A0(0, 0, 0, false)`。",
+   "evidence": "initstack[3,0]（args 槽 252..254 = arg1..arg3）；函数体 0x1504B..0x1508A（27 条）。0x1504E `pushint8 0` → 0x15050 `popglobal 862`；0x15055 `call 0x15466`（清场）；0x1505A `pushstring 'BGS001'`；0x15063/0x15064 两个 `pushfalse`；0x15065 `pushint16 2000`；0x15068 `pushstack 253`(arg2)；0x1506A `pushstack 254`(arg3)；0x1506C..0x15072 `1024/2`；0x15075..0x15077 `640/2`；0x15078 `pushfalse` → 0x15079 `call 0x3DB1F`（9 参）；0x1507E..0x15085 `pushint8 0`×3 + `pushfalse` → 0x15085 `call 0x3F6A0`（4 参）；0x1508A `ret`。与背景族（K1/K2/K3/K4/K5）共用同一个载入器 `0x3DB1F`，但这里给的是**屏幕中心坐标**而不是 arg1..arg5。",
+   "confidence": "A",
+   "next": "`0x3DB1F` 的 9 个形参逐个定名（这里出现 2000 / 512 / 320 与族里的 50 / arg 序列不同位），`0x3F6A0(0,0,0,false)` 的用途未读；`BGS` 与 `BG` 两种前缀的差别（BGS 是否「标题/结局专用」）待证"
   },
   "0x5F5A0": {
    "purpose": "素材包装（显示/播放）：`BGM/050`（3378 条指令）",
@@ -4255,6 +4255,12 @@
    "evidence": "initstack[9,0]；函数体 0x14BC3..0x14C56（52 条）。0x14BC6 `pushstring '一本道'` → 0x14BCF `call 0x3AA57`；0x14BD4 `pushint8 0` → 0x14BD6 `popglobal 862`；0x14BDB `call 0x15466`；0x14BE0..0x14BEF `arg4` 缺省 640；0x14BF1 `arg8 == −1` → 0x14BFC `g62='BG100_000'` → 0x14C1F 尾部；否则 0x14C10 `g62='BG100_000'` 直接落进尾部。尾部 0x14C30 `0x3DB1F(...)` → 0x14C3C `g62 += 'b'` → 0x14C51 `0x3DC4A(...)` → `ret`。",
    "confidence": "A",
    "next": "K5 形态里 `arg7`/`arg9`/`g859`/`g860` 完全没被读（无变体分派）；`0x3DB1F`/`0x3DC4A` 的形参仍未读"
+  },
+  "0x0F1A0": {
+   "purpose": "**背景装载（`加奈の部屋`，K4 骨架：多变体 + `arg9` 特例）**：`0x3AA57('加奈の部屋')` 设地点名 → `g862 = 1`（场景类别）→ `0x15466(false,false)` 清场 → **arg4 缺省 = 1280/2 = 640** → 按 `arg8`/`arg7`/`arg9`/`g859`/`g860` 选背景素材写 **`g62`**（本房间素材：`BG005_000` / `BG005_010` / `BG005_020` / `BG005_030` / **`BG005_500`**）→ `0x3DB1F(g62, false, 50, arg1..arg5, false)` 载入 → `g62 += 'b'` → `0x3DC4A(g62, false, 50, arg1..arg5, false)` 载第二层。K4 与 K2（`0x0E827`）的区别就是多了一条 **`arg9 == 1 ⇒ BG005_500`** 的快路。",
+   "evidence": "initstack[9,0]（args 槽 246..254）；函数体 0x0F1A0..0x0F341（132 条）。0x0F1A3 `pushstring '加奈の部屋'` → 0x0F1B0 `call 0x3AA57`；0x0F1B5 `pushint8 1` → 0x0F1B7 `popglobal 862`；0x0F1BC `call 0x15466`；0x0F1C1..0x0F1D0 `arg4` 缺省 640。**素材分派事实（逐支地址）**：① 0x0F1D2 `arg8 == −1`（`pushint8 1`+`neg`）→ 0x0F1DD `g62='BG005_000'`（0x0F1E9）→ jmp END；② 0x0F269 `arg9 == 1` → 0x0F273 `g62='BG005_500'`（0x0F27F）→ jmp END（K4 特有）；③ 0x0F287 `g62='BG005_000'`（0x0F293）→ jmp END（默认/`g859 >= 1` 侧）；④ 0x0F29B `g860 == 253` → 0x0F2A6 `g62='BG005_010'` + 0x0F2BC `call 0x4F0B9(1, -1, 253, false, false)` → END；⑤ 0x0F2C6 `g860 == 252` → 0x0F2D1 `arg9 == 1` ? `g62='BG005_030'`（0x0F2DB）: `g62='BG005_020'`（0x0F2EF）+ 0x0F305 `call 0x4F0B9(1, -1, 252, false, false)` → END；分派入口 0x0F1F1 起是 `arg7`（==1/==2/==3/其它）与 0x0F231 起的 `(g860 == 254) || (g860 == 253 && g859 >= 1)` 链。**尾部**：0x0F31B `call 0x3DB1F(g62,false,50,arg1..arg5,false)` → 0x0F328 `g62 += 'b'` → 0x0F33C `call 0x3DC4A(g62,…)` → `ret`。",
+   "confidence": "A",
+   "next": "`0x3DB1F`/`0x3DC4A`/`0x4F0B9`/`0x3AA57` 的形参语义未读；`g859`/`g860` 语义未定；`arg7 == 2/3` 两支的完整跳转链未逐条列（其余分支已按地址写清）"
   }
  }
 }

@@ -1730,9 +1730,9 @@
    "strings": [
     "BGS002"
    ],
-   "purpose": "**活函数同骨架族的未引用成员**：指令骨架与 `[86091]` 逐条一致（opcode 序列 + call 目标 + 全局号 + 栈槽全同，**只有立即数不同**⇒ 同一形状族的另一条语句，参数不同）。族内语义：素材包装（素材包装）：`BGS001`（27 条指令）",
-   "purpose_evidence": "骨架与活函数 `[86091]` 完全一致（骨架 = opcode + call 目标 + 全局号 + 栈槽，立即数抹平；本函数 27 条指令）；活孪生地址：0x1504B。",
-   "purpose_confidence": "G",
+   "purpose": "**活孪生骨架的另一条语句（A：逐条比对）**：与活函数 `0x1504B` 的指令骨架逐条同一（opcode 序列 / `call` 目标 / 全局号 / 槽号 / `syscall` 号全同，27 条指令一一对应），**只有 1 处立即数不同**（字符串 `BGS002`）。⇒ 同一句型的另一条语句，语义随活孪生 `0x1504B`：**BGS 系背景载入包装（`BGS001`，3 参）**：`g862 = 0` → `0x15466(false,fa",
+   "purpose_evidence": "活孪生 `0x1504B`（27 条指令，confidence=A）；本条 `0x1508C`（27 条）。骨架键一致（pushint*/pushstring 立即数抹平后逐条相等）。逐条差异 1 处：0x1509B[pushstring] `pushstring ['BGS002']` → 活侧 `['BGS001']`。",
+   "purpose_confidence": "A",
    "purpose_next": null
   },
   {
