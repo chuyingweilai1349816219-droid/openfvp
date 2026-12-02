@@ -1,0 +1,16 @@
+{
+ "note": "站立立绘落点基线：只存 BMP 的 sha256/大小，不存画面；由 tests/verify_sprite_anchor.py 生成",
+ "anchor": "bottom",
+ "frames": {
+  "mio-2280000": {
+   "sha256": "53796a1a9a78e41463cc63972d0f584d1e32c55d3556e1087002bfe99d73c10b",
+   "bytes": 6220854,
+   "desc": "CHR_澪_基_夏制服L img(786,728) prim(0,0) 1250x1972 s0.6"
+  },
+  "shinku-6420000": {
+   "sha256": "fea41bf1c90b98e27165223d9dee4c90f40623e2bd8857288ef9948749739e5c",
+   "bytes": 6220854,
+   "desc": "CHR_真紅_基_白衣制服L img(645,982) prim(0,0) 1897x1718 s0.6"
+  }
+ }
+}

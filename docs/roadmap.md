@@ -918,3 +918,14 @@ MISSING              0
 - 结论：`head`（图头=中心）在**唯一稳定帧**（澪）上构图正确；公式只能从 `0x42B12C` 顶点/矩阵取证。
 - `?` 下一步：找 alpha=255 的 CHR 稳定帧再验一次，连中就把 `head` 提为默认 + 门禁。
 
+
+### 第 385 轮（关键进展）：`bottom` 落点模型同时对上两帧稳定立绘
+
+- 扫描 12M 步得到两帧 **alpha=255 的稳定立绘**：澪（2,280,000，prim 0,0）、
+  **真紅（6,420,000，prim 0,0）** —— 后者是新有效用例（1.86M 那帧 prim=464/alpha=225 是淡入态）。
+- 四模型对比：`centre`/`exe`/`head` 各自只能对上其中一帧；**`bottom`（`y=画布高−rh`, `x=gx−rw/2`）
+  两帧都对**。直观含义：图底对齐画布底，图片自身的矩形截断边落到画布外。
+- 落实：`--sprite-anchor bottom`（默认仍 `centre`）；新门禁 `tests/verify_sprite_anchor.py`（**10 项**，
+  两帧 sha256 冻结进 `tests/sprite-anchor-baseline.json`，只存 hash 不存画面；并要求 centre≠bottom）。
+- `?` 待补：`bottom` 的 exe 侧证据（`0x42B12C` 顶点/矩阵）；`prim.y≠0` 时是否仍成立（现模型忽略 prim.y）。
+

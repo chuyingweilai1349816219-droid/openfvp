@@ -2037,7 +2037,15 @@ static void render_sprite(Gfx *g, GfxPrim *p, const GfxXf *xf)
                     scy, rw, rh, gx, gy, g->sprite_anchor,
                     (int)p->alpha, (int)p->z);
         }
-        if (g->sprite_anchor == 1) {
+        if (g->sprite_anchor == 3) {
+            /* 候选 3（第 385 轮，两帧稳定立绘都成立）：脚贴画布底、水平按图头居中。
+             *   x = 图头x + prim.x − rw/2
+             *   y = 画布高 − rh            （图底落在画布底，天然藏掉图片自身的截断边）
+             * 证据：真紅（step 6,420,000，alpha=255）与澪（step 2,280,000，alpha=255）
+             * 用该式构图都正确；其余模型只能对上其中一帧。 */
+            x = (int)floor(gx) - py_floordiv(rw, 2);
+            y = g->h - rh;
+        } else if (g->sprite_anchor == 1) {
             /* exe 语义：dest = 图头 + prim + 父链累加（无锚点，仅裁剪）。 */
             x = (int)floor(gx);
             y = (int)floor(gy);
@@ -2049,8 +2057,15 @@ static void render_sprite(Gfx *g, GfxPrim *p, const GfxXf *xf)
             double hy = xf->ty + (double)s->tex->img.y;
 
             x = (int)floor(hx) - py_floordiv(rw, 2);
-            y = (alt == 2) ? (int)floor(hy) - py_floordiv(rh, 2)
-                           : (int)floor(hy) - rh;
+            if (alt == 3) {
+                /* 候选 3：脚贴画布底（y = 画布高 − rh），x 仍按图头居中。
+                 * 动机：真紅（头982，rh1031）与澪（头728，rh1183）都要求"图底 ≥ 画布底"，
+                 * 否则会看到图片自身那条水平截断边。 */
+                y = g->h - rh;
+            } else {
+                y = (alt == 2) ? (int)floor(hy) - py_floordiv(rh, 2)
+                               : (int)floor(hy) - rh;
+            }
         } else if (g->sprite_anchor == 2) {
             /* 假设 H1（第 382 轮提出）：图头 (x,y) 是**中心**而不是左上角。 */
             x = (int)floor(gx) - py_floordiv(rw, 2);
@@ -3857,7 +3872,7 @@ int gfx_exe_leaf(const Gfx *g)
 void gfx_set_sprite_anchor(Gfx *g, int mode)
 {
     if (g != NULL) {
-        g->sprite_anchor = (mode < 0 || mode > 2) ? 0 : mode;
+        g->sprite_anchor = (mode < 0 || mode > 3) ? 0 : mode;
     }
 }
 

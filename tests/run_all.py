@@ -347,6 +347,12 @@ def build_steps(args):
                       note='step intersection, fnv/geometry mapping, summary '
                            'counts, --min-step / --max-frames'))
 
+    # 4h12. standing-sprite placement baseline (--sprite-anchor bottom, two settled frames)
+    vsa = os.path.join(HERE, 'verify_sprite_anchor.py')
+    steps.append(Step('verify_sprite_anchor.py', [PY, '-X', 'utf8', vsa], 900,
+                      note='bottom anchor frozen on two alpha=255 sprite frames '
+                           '(sha256 only, no images); centre must differ'))
+
     # 4h9. render determinism (per-frame canvas fingerprints, needs game data)
     vrd = os.path.join(HERE, 'verify_render_determinism.py')
     steps.append(Step('verify_render_determinism.py', [PY, '-X', 'utf8', vrd],

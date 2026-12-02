@@ -4,6 +4,25 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-03（五百二十续）：`bottom` 落点模型同时对上两帧稳定立绘（新门禁 10 项）
+
+第 385 轮（实现阶段第 48 轮，**关键进展**）：
+
+- **方法学修正生效**：按第 384 轮的教训只看 alpha=255 的**稳定帧**，扫 12M 步得到两帧：
+  澪（**2,280,000**，图头 786,728，prim 0,0，750×1183）、**真紅（6,420,000，图头 645,982，prim 0,0，
+  1138×1031）**——后者是新增有效用例（1.86M 那帧 prim=464/alpha=225 是淡入态，已弃用）。
+- **四模型对比**：`centre`（y=gy−rh）只能对澪（真紅露截断边）、`exe`（1:1）两帧都不对、
+  `head`（y=gy−rh/2）只能对澪、**`bottom`（y=画布高−rh，x=gx−rw/2）两帧都对**。
+  直观含义：图底对齐画布底 ⇒ 图片自身的矩形截断边落到画布外（`centre` 那 98 px 硬边正因此）。
+- **代码**：新增 `--sprite-anchor bottom`（`gfx_set_sprite_anchor()` 支持 0..3），**默认仍 `centre`**
+  （既有画面与冻结基线不受影响）。
+- **门禁**：新增 `tests/verify_sprite_anchor.py`（**10 项**）—— 两帧在 `bottom` 下的 BMP **sha256 冻结**
+  到 `tests/sprite-anchor-baseline.json`（**只存 hash、不存画面**），并要求 `centre` 与 `bottom` 输出不同；
+  已接入 `tests/run_all.py`（`--only verify_sprite_anchor` PASS，71.6 s）。
+- **诚实负面**：`bottom` 目前只有**图像证据**（两帧构图正确），还缺 exe 侧算式证据（`0x42B12C` 顶点/矩阵）；
+  且该模型**忽略 prim.y**，`prim.y≠0` 时是否成立未验 ⇒ 暂不设为默认。
+- **回归**：`tests/compare.py` 仍 **PASS**。
+
 ## [未发布] — 2026-12-03（五百一十九续）：HZC1 头无隐藏锚点；立绘两帧其实状态不同（方法学修正）
 
 第 384 轮（实现阶段第 47 轮）：
