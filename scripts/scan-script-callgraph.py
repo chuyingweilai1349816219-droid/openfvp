@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """scan-script-callgraph.py —— 统计 iroseka.hcb 的函数规模与调用图。
 
-用途：回答「穷尽逆向要多少工作量」的分母问题（见 docs/script-scale.md）。
+用途：回答「穷尽分析要多少工作量」的分母问题（见 docs/script-scale.md）。
 
 口径：
   * 函数 = 以 `initstack` 指令为入口，区间到下一个入口为止

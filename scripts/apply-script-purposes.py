@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""apply-script-purposes.py —— 把人工逆向结论（ref/script-purposes.json）合并进
+"""apply-script-purposes.py —— 把人工分析结论（ref/script-purposes.json）合并进
 机器索引（ref/script-functions.json），并打印覆盖率。
 
 为什么要两份文件：
@@ -8,7 +8,7 @@
     重生成会清空 `purpose`；
   * `ref/script-purposes.json` 是**人工结论文本**（用途一句话 + 地址证据 + 下一步），
     小而可评审；本脚本负责把前者盖到后者上。
-所以：逆向结论一律写进 `ref/script-purposes.json`，再跑一次本脚本。
+所以：分析结论一律写进 `ref/script-purposes.json`，再跑一次本脚本。
 
 用法：
   python scripts/apply-script-purposes.py            # 合并并打印统计

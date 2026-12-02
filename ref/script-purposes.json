@@ -1,6 +1,6 @@
 {
  "schema": "fvp-script-purposes/1",
- "note": "人工逆向结论（用途一句话 + 地址证据）。由 scripts/apply-script-purposes.py 合并进 ref/script-functions.json 的 purpose/purpose_evidence/purpose_next/purpose_confidence 字段。confidence: A=地址+指令已定死；?=部分定死，next 写下一步读哪个地址。",
+ "note": "人工分析结论（用途一句话 + 地址证据）。由 scripts/apply-script-purposes.py 合并进 ref/script-functions.json 的 purpose/purpose_evidence/purpose_next/purpose_confidence 字段。confidence: A=地址+指令已定死；?=部分定死，next 写下一步读哪个地址。",
  "purposes": {
   "0x7DC5F": {
    "purpose": "章节调度器：按 global[106] 选择要播的章节/路线，并用局部标志决定是否链式播放下一章；全链播完 12 章后按 global[867..870] 选角色路线",

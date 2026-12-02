@@ -59,7 +59,7 @@ SOURCES = [
 
 # slot↔arg 配对：slot 在前，或 arg 在前（两种书写顺序都收）
 FORWARD = re.compile(r'(?:pushstack|slot)\s*(\d{3})[^0-9\n]{0,14}?arg\s*(\d+)')
-REVERSE = re.compile(r'arg\s*(\d+)[^0-9\n]{0,14}?(?:pushstack|slot)\s*(\d{3})')
+OLD_ORDER = re.compile(r'arg\s*(\d+)[^0-9\n]{0,14}?(?:pushstack|slot)\s*(\d{3})')
 ADDR = re.compile(r'0x([0-9A-Fa-f]{5})')
 WINDOW = 90
 
@@ -81,7 +81,7 @@ def pairings(txt):
     seen = []
     for m in FORWARD.finditer(txt):
         seen.append((m.start(), int(m.group(1)), int(m.group(2)), m.group(0)))
-    for m in REVERSE.finditer(txt):
+    for m in OLD_ORDER.finditer(txt):
         st, arg, slot = m.start(), int(m.group(1)), int(m.group(2))
         if any(abs(st - s) < 16 and sl == slot for s, sl, _a, _t in seen):
             continue
