@@ -1,8 +1,8 @@
 {
  "schema": "fvp-remaining-g-types-v1",
  "note": "由 scripts/classify-remaining-g.py 生成：对 purpose_confidence == \"G\" 的函数按 opcode 画像机器分类，口径见脚本 docstring，可用 --check 复算校验。",
- "total_functions": 220,
- "total_instr": 120634,
+ "total_functions": 216,
+ "total_instr": 120220,
  "types": [
   {
    "key": "A",
@@ -75,8 +75,8 @@
   {
    "key": "L",
    "name": "图元装载/演出包装",
-   "count": 54,
-   "instr": 14780,
+   "count": 53,
+   "instr": 14721,
    "entries": [
     {
      "fn": "0x6478E",
@@ -342,11 +342,6 @@
      "fn": "0x3EA97",
      "instr": 73,
      "callers": 1
-    },
-    {
-     "fn": "0x79142",
-     "instr": 59,
-     "callers": 2
     }
    ]
   },
@@ -479,8 +474,8 @@
   {
    "key": "J",
    "name": "位移动画执行器",
-   "count": 39,
-   "instr": 8667,
+   "count": 38,
+   "instr": 8597,
    "entries": [
     {
      "fn": "0x3EC8C",
@@ -666,11 +661,6 @@
      "fn": "0x74B40",
      "instr": 72,
      "callers": 1
-    },
-    {
-     "fn": "0x36FCD",
-     "instr": 70,
-     "callers": 2
     },
     {
      "fn": "0x3F25A",
@@ -944,74 +934,6 @@
    ]
   },
   {
-   "key": "O",
-   "name": "其它引擎 syscall",
-   "count": 12,
-   "instr": 2794,
-   "entries": [
-    {
-     "fn": "0x6B4CC",
-     "instr": 707,
-     "callers": 14
-    },
-    {
-     "fn": "0x5C52C",
-     "instr": 424,
-     "callers": 11
-    },
-    {
-     "fn": "0x33FC4",
-     "instr": 325,
-     "callers": 1
-    },
-    {
-     "fn": "0x5F2E7",
-     "instr": 237,
-     "callers": 1
-    },
-    {
-     "fn": "0x6E8FE",
-     "instr": 218,
-     "callers": 4
-    },
-    {
-     "fn": "0x3A11F",
-     "instr": 170,
-     "callers": 1
-    },
-    {
-     "fn": "0x42C92",
-     "instr": 169,
-     "callers": 2
-    },
-    {
-     "fn": "0x3E2C7",
-     "instr": 156,
-     "callers": 1
-    },
-    {
-     "fn": "0x74C04",
-     "instr": 116,
-     "callers": 1
-    },
-    {
-     "fn": "0x3D382",
-     "instr": 104,
-     "callers": 1
-    },
-    {
-     "fn": "0x2A61F",
-     "instr": 94,
-     "callers": 4
-    },
-    {
-     "fn": "0x3D17D",
-     "instr": 74,
-     "callers": 1
-    }
-   ]
-  },
-  {
    "key": "P",
    "name": "数据表(字符串为主)",
    "count": 14,
@@ -1086,6 +1008,69 @@
      "fn": "0x66CB3",
      "instr": 104,
      "callers": 2
+    }
+   ]
+  },
+  {
+   "key": "O",
+   "name": "其它引擎 syscall",
+   "count": 11,
+   "instr": 2576,
+   "entries": [
+    {
+     "fn": "0x6B4CC",
+     "instr": 707,
+     "callers": 14
+    },
+    {
+     "fn": "0x5C52C",
+     "instr": 424,
+     "callers": 11
+    },
+    {
+     "fn": "0x33FC4",
+     "instr": 325,
+     "callers": 1
+    },
+    {
+     "fn": "0x5F2E7",
+     "instr": 237,
+     "callers": 1
+    },
+    {
+     "fn": "0x3A11F",
+     "instr": 170,
+     "callers": 1
+    },
+    {
+     "fn": "0x42C92",
+     "instr": 169,
+     "callers": 2
+    },
+    {
+     "fn": "0x3E2C7",
+     "instr": 156,
+     "callers": 1
+    },
+    {
+     "fn": "0x74C04",
+     "instr": 116,
+     "callers": 1
+    },
+    {
+     "fn": "0x3D382",
+     "instr": 104,
+     "callers": 1
+    },
+    {
+     "fn": "0x2A61F",
+     "instr": 94,
+     "callers": 4
+    },
+    {
+     "fn": "0x3D17D",
+     "instr": 74,
+     "callers": 1
     }
    ]
   },
@@ -1225,8 +1210,8 @@
   {
    "key": "M",
    "name": "存档界面/读写",
-   "count": 4,
-   "instr": 383,
+   "count": 3,
+   "instr": 316,
    "entries": [
     {
      "fn": "0x6F911",
@@ -1242,11 +1227,6 @@
      "fn": "0x6FA47",
      "instr": 74,
      "callers": 1
-    },
-    {
-     "fn": "0x3CBD5",
-     "instr": 67,
-     "callers": 2
     }
    ]
   }

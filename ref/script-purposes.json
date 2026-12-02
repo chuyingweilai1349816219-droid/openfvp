@@ -1677,10 +1677,10 @@
    "next": null
   },
   "0x79142": {
-   "purpose": "素材包装（显示/播放）：`cut_e15_10`（59 条指令）",
-   "evidence": "体内 pushstring：0x79152 'cut_e15_10'；syscall：PrimSetAlpha×1；2 个调用点",
-   "confidence": "G",
-   "next": null
+   "purpose": "素材包装 `cut_e15_10` 的出现/退场（1 参）：`arg1 == 1` ⇒ 装 prim 480（组 5）到 (512,300)、α 0→255（1000ms）+ 1000ms 位移（起点 y=50）；否则先推进一帧（`0x37913`）再 α 255→0（1000ms），最后 `0x4F710(false)` —— 即批量停掉 prim 480..492 的位移并释放图元",
+   "evidence": "initstack[1,0]；0x79149 `eq` + 0x7914A `jmpcond 0x791B1`。出现支：0x79162 `call 0x2354B`(480,'cut_e15_10',5,false) → 0x7916C `syscall 77`（PrimSetAlpha 480,0）→ 0x79172 `pushint16 1024` + 0x79177 `div` + 0x79178 `pushint16 300` → 0x7917C `call 0x35AB7`(480,512,300,false) → 0x79190 `call 0x3F389`(480,0,255,1000,…) → 0x791A7 `call 0x3F436`(480,false,50,false,0,1000,3,false,1,false) → 0x791AC `jmp 0x791D5`。退场支：0x791B5 `call 0x37913`(false×4) → 0x791CA `call 0x3F389`(480,255,0,1000,…,1,…) → 0x791D0 `call 0x4F710`(false)；0x791D5 `ret`",
+   "confidence": "A",
+   "next": "① 这是本轮唯一**直接复用第 312 轮成果**的地方：`0x4F710(false)` 就是「批量停 prim 480..488/492 的位移 + 释放图元」（§4.105），说明 `cut_e15_10` 的退场是「整屏清理」而不是只隐藏自己 —— 两条记录的 `next` 现在互相印证；② 与 `0x7894F`/`0x7964C`/`0x78EF2` 同模板但退场带整屏清理，差异原因未查；③ 位移实参映射同前几条仍未对齐"
   },
   "0x791D7": {
    "purpose": "素材包装（显示/播放）：`cut_e16_10`（61 条指令）",
@@ -2175,10 +2175,10 @@
    "next": "`g248`/`g93`/`g1589`/`g56` 语义未定（`g1589` 在 §4.82/§4.87/§4.92 多次出现，控制时长缩减）；50 → 25 → 1 这个阶梯与过场时长的「加速」逻辑一致"
   },
   "0x36FCD": {
-   "purpose": "帧动画（MotionAnim×12；70 条指令）",
-   "evidence": "syscall 统计：MotionAnim×12；2 个调用点；写全局 （无）",
-   "confidence": "G",
-   "next": "具体作用的图元/界面未定：下一步读调用者 0x23804 与函数体"
+   "purpose": "循环帧动画（1 参）：只有 `arg1 == 194` 才执行 —— prim 205 显示，然后连续发 12 次 `MotionAnim(205, …)`：帧号 209→208→207→206 重复 3 轮，每帧 200ms、无 loop（第一帧的 loop 参数也是 0），即「上浮/闪烁循环」的定长播法",
+   "evidence": "initstack[1,0]；0x36FD2 `pushint16 194` + 0x36FD5 `neq` + 0x36FD6 `jmpcond 0x37082` → 参数不是 194 直接 ret。0x36FE0 `call 0x23804`(205,1)（显示）。12 次 `syscall 45`（MotionAnim）：0x36FF0 (205,209,200,0)、0x36FFD (205,208,200,false)、0x3700A (205,207,200,false)、0x37017 (205,206,200,false)、0x37024 (205,209,200,false)、0x37031 (205,208,200,false)、0x3703E (205,207,200,false)、0x3704B (205,206,200,false)、0x37058 (205,209,200,false)、0x37065 (205,208,200,false)、0x37072 (205,207,200,false)、0x3707F (205,206,200,false)；0x37082 `ret`",
+   "confidence": "A",
+   "next": "① 12 次是写死的（3 轮 × 4 帧），与「192 次 200ms = 2.4s」的总时长对应，为什么不是循环参数（loop=true）而是展开 12 次未证；② 参数 194 的语义（哪个状态/哪段演出触发）未查 —— 下一步扫 70 个调用点里传 194 的上下文；③ prim 205 与其子图元 206..209 属于哪个图元组未归组"
   },
   "0x37404": {
    "purpose": "**切换显示模式并等 alpha 动画结束（1 参，41 条）**：`arg1 != -1` ⇒ `g120 = true`、`g124 = false`、`g66 = false` → `0x374E8(true, false, false)` → `0x37CF3(1, false)`；`arg1 == -1` ⇒ 只 `0x37CF3(0, false)`。随后**轮询** `MotionAlphaTest(35)`：仍为 `true`（动画未完）⇒ `ThreadNext()` 再测；为 `false` ⇒ `ret`。",
@@ -2253,10 +2253,10 @@
    "next": "具体作用的图元/界面未定：下一步读调用者 0x3CB65, 0x3CBD5 与函数体"
   },
   "0x3CBD5": {
-   "purpose": "存档写入（SaveData×1；67 条指令）",
-   "evidence": "syscall 统计：SaveData×1；2 个调用点；写全局 （无）",
-   "confidence": "G",
-   "next": "具体作用的图元/界面未定：下一步读调用者 0x23804, 0x23890 与函数体"
+   "purpose": "存档按钮（Save）的按下处理（无参）：`g833 != 1`、`g188 == true`（已按下）、`g248 != 0`（等待中）任一成立就返回；否则 `SaveData(1, 902, false)` 写系统槽 902，失败时用 `0x415AE(5,false,false)` 播 SE（通道 19）；随后 prim 55 隐藏 / 56 显示并偏移到 (3,3) → 等 25ms → 按 `g158` 二选一（true：55 显示、56 隐藏；false：55 隐藏）→ 56 位置归零 → `0x3D952()`",
+   "evidence": "initstack[0,0]；0x3CBDD `eq` + 0x3CBDE `jmpcond 0x3CBE4` → 0x3CBE3 `ret`（非 g833==1 退出）。0x3CBE8 `eq`（g188==true）+ 0x3CBE9 `jmpcond 0x3CBEF` → 0x3CBEE `ret`。0x3CBF4 `eq`（g248==0）+ 0x3CBF5 `jmpcond 0x3CC85` → 0x3CC85 `ret`（等待中不处理）。存档：0x3CBFC `pushint16 902` + 0x3CC00 `syscall 95`（SaveData 1,902,false）+ 0x3CC05 `eq`（结果 != true）+ 0x3CC06 `jmpcond 0x3CC10` → 0x3CC0B `jmp 0x3CC19`（成功跳过 SE），失败则 0x3CC14 `call 0x415AE`(5,false,false)（SE 通道 19）。按下动画：0x3CC1D `call 0x23804`(55,0)、0x3CC26 `call 0x23804`(56,1)、0x3CC31 `call 0x35D14`(56,2,2)（→ PrimSetXY 约 (3,3)）→ 0x3CC3B `call 0x23890`(25,−2)（等 25ms、不看输入）→ 0x3CC45 `jmpcond 0x3CC6C`（g158==true 走 0x3CC4A 支：55 显示、56 隐藏、56 归零；false 走 0x3CC6C 支：55 隐藏、56 归零）→ 0x3CC80 `call 0x3D952`；0x3CC85 `ret`",
+   "confidence": "A",
+   "next": "① `SaveData(1, 902, false)` 的三个实参语义（存档类型/槽号/是否静默）需与 `docs/save-*` 的槽位表核；② `g188`（按钮已按下标志）、`g248`（等待中）、`g158`（选中分支）三者的写入端未扫；③ `0x3D952` 未读（同族 `0x3D99E` 是存档界面收尾，本条可能是它的兄弟）"
   },
   "0x3CD9C": {
    "purpose": "菜单/页切换的一次性动作（无参，`g204` 防重入）：`g204 != true` 时才执行 —— 先按 `g814` 选实参推进一帧（`0x37913`，差一个 −1），置 `g204 = true`，`0x24093(1,false)` → `0x68D79()` → `0x24093(0,false)` 包夹，`InputFlash()` 清输入，`0x42E9C(0,250,…)` 转场，复位 `g204`，再按 `g814` 调 `0x374E8(false,false,false)` 或 `0x374E8(false,false,-1)` 恢复，最后 `g248 == 0` 时调 `0x36CA6`",
@@ -3027,10 +3027,10 @@
    "next": "① `0x6E8FE`（218 条，G）是「四个方向（1..4）」的导航实现，未读 —— 它决定上下左右怎么移动 `g1406`；② bit9..12 与方向键的对应（上/下/左/右 顺序）未与输入表核对；③ 无悬停时用 bit 1 定位「第一个类型 5」的规则里，为什么排除类型 4/3/2 未证；④ `g1405`（InputGetRepeat 缓存）的写入只有 `0x6E46B` 一处，已确认"
   },
   "0x6E8FE": {
-   "purpose": "调试输出（Debmess×3；218 条指令）",
-   "evidence": "syscall 统计：Debmess×3；4 个调用点；写全局 g1406",
-   "confidence": "G",
-   "next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体"
+   "purpose": "OPTION 的四方向导航（1 参 = 方向 1..4）：从当前项 `g1406` 出发，按方向取该行的「下一目标 ID」列（方向 1/2/3/4 → `garr[1345]/[1346]/[1347]/[1348]`），再在对象表里按 `garr[1352]`（ID 列）找到目标行；目标行是类型 6/7（分隔/占位）时报 `[FileSystem] Target set miss.` 并返回，是类型 3/2 且「值已等于当前值」或类型 1（中间节点）时**沿目标行继续跳**（跟着链走），否则把该行号写进 `g1406` 作为新的焦点",
+   "evidence": "initstack[1,3]；0x6E901/0x6E904 两个标志清零（slot1 = 目标 ID，slot2 = 已找到）。目标 ID：0x6E90C `jmpcond 0x6E91E`（方向 1 → 0x6E914 `garr_read`（garr[1345]））；方向 2 → 0x6E92B `garr_read`（garr[1346]）；方向 3 → 0x6E942 `garr_read`（garr[1347]）；方向 4 → 0x6E959 `garr_read`（garr[1348]）。目标为空：0x6E961 `neq`（!= false）+ 0x6E962 `jmpcond 0x6EB62` → 0x6EB62 `pushstring '[FileSystem] Check Arg error.'` + 0x6EB83 `syscall 13`（Debmess）+ ret。循环：0x6E96A `eq`（slot2==false）+ 0x6E96B `jmpcond 0x6EB5D`；0x6E976 `pushglobal 1314` + 0x6E979 `lt` + 0x6E97A `jmpcond 0x6E99D`：0x6E981 `garr_read`（garr[1352][i]）+ 0x6E986 `eq`（== 目标 ID）→ 命中则 0x6E995 `add` + 0x6E996 `copystack 0` 继续，否则 0x6E98C `jmp 0x6E99D`。越界：0x6E9A2 `ge` + 0x6E9A3 `jmpcond 0x6E9C9` → 0x6E9A8 `pushstring '[FileSystem] Target Lost.'` + 0x6E9C5 `syscall 13` + ret。类型检查：0x6E9D0 `eq`（7）+ 0x6E9D8 `eq`（6）+ 0x6E9D9 `logor` + 0x6E9DA `jmpcond 0x6EA09` → 类型 6/7 时 0x6E9DF `pushstring '[FileSystem] Target set miss.'` + 0x6EA00 `syscall 13` + ret。类型 2 且值相等：0x6EA10 `eq`（2）+ 0x6EA13 `garr_read`（garr[1350]）+ 0x6EA18 `garr_read`（garr[1351]）+ 0x6EA1B `eq` + 0x6EA1D `jmpcond 0x6EA7A` → 条件成立时沿方向列更新目标（0x6EA2E/0x6EA44/0x6EA5A/0x6EA70 四个 `garr_read`，注意方向 1/2/4 都取 `garr[1348]`、只有方向 3 取 `garr[1347]` —— 这是原版的不对称）→ 0x6EA75 `jmp 0x6EB58`。类型 3 且值相等：0x6EA81 `eq`（3）+ 同法相等判断 → 0x6EA98 支（方向 1/3 取 garr[1348]、方向 2 取 garr[1348]、方向 4 取 garr[1348]；方向 3 取 garr[1347]）→ 0x6EAE6 `jmp 0x6EB58`。类型 1（中间节点）：0x6EAF2 `eq`（1）+ 0x6EAF3 `jmpcond 0x6EB50` → 0x6EB02/0x6EB18/0x6EB2E/0x6EB44 四个方向列 → 0x6EB4B `jmp 0x6EB58`。落点：0x6EB52 `popglobal 1406`（= i）+ 0x6EB56 `copystack 2`（已找到）→ 0x6EB58 `jmp 0x6E967` 回循环；0x6EB86 `ret`",
+   "confidence": "A",
+   "next": "① 方向 1/2/4 在「跳过已选中项」时都取 `garr[1348]` 而方向 3 取 `garr[1347]` —— 这个不对称是原版行为还是我读错一列，需要再逐列核（下一步把 garr[1345..1348] 四列的初始化点找出来对照）；② 三条 Debmess 错误信息（Check Arg error / Target Lost / Target set miss）说明这套导航有健壮性检查，但正常流程里会否触发未证；③ `garr[1352]` 是「ID 列」、`garr[1345..1348]` 是「四方向目标 ID 列」，这四列的写入端未扫"
   },
   "0x6F10C": {
    "purpose": "**输入驱动（掩码 2）+ 按行类型分派（0 参，22 条）**：若 `InputGetDown() & 2` 为真 ⇒ `0x6F581()`；否则看 `garr[1336][g1406] == 5`：是 ⇒ `0x6F4A7(g1406, 1)`，否则 ⇒ `0x6F220(g1406, true)`。",
