@@ -4,6 +4,22 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-03（五百零八续）：更正 —— 那个 OPTION 是引擎侧 config 面板；桌面壳新增 `--dump-globals`
+
+第 373 轮（实现阶段第 36 轮）：
+
+- **更正第 371 轮**：截图里的 OPTION/基本設定 界面是**引擎侧系统菜单的 config 面板**，不是脚本侧 OPTION。
+  证据：①日志 `system-menu: 8/8 assets loaded (prim 5000..5007)`（`main_win32.c` 的 `--system-menu` 路径）；
+  ②`main_win32.c:5242 system-menu: config panel` 分支（占位）；③脚本侧取值全局 `g2799+6k`
+  （accessor `0x6BEE4`：`arg1==28..` → `ret2 g2799/g2805/…`）在桌面 50 s/120 s 的 dump 里**全部未赋值**；
+  ④type-5 图元只有 5 个、层 14..19 无图元 ⇒ 脚本 OPTION 从未打开。
+- **新工具**：桌面壳 `--dump-globals FILE`（格式 `index type value`，type 0=int 1=float 2=str 4=bool）。
+  第一版只写 int，导致"值是字符串"的全局看起来像未赋值 —— 改为全类型后确认这些选项全局**确实一个都没赋值**。
+- **结论**：OPTION 的"数值空白"是**我方引擎侧 UI 的实现缺口**（config 面板没有取值/滑条数值），
+  与脚本、渲染都无关。`?` 下一步：接真实配置源（`src/flags.c`/`textattr.c` 已有配置）或改走脚本侧 OPTION。
+- **状态稳定性**：桌面 45 s 与 120 s 的图元表**完全一致**（162 个图元、同样 5 个 type-5）⇒ 不是"再跑久一点就出来"。
+- **回归**：`tests/compare.py` 仍 **PASS**。
+
 ## [未发布] — 2026-12-03（五百零七续）：桌面 `--dump-prims` 量化 OPTION 界面的两个问题
 
 第 372 轮（实现阶段第 35 轮）：

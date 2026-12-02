@@ -789,3 +789,14 @@ MISSING              0
   （只被初始化写 2 次，pc `0x364b3`）⇒ 遮罩不是隐藏机制，菜单是脚本还没收起。
 - `?` 下一步：①层 14..19 的 `PrimSetText` 何时发生（层号来自变量）；②标题菜单淡出由哪段脚本负责。
 
+
+### 第 373 轮（更正）：那个 OPTION 是引擎侧 config 面板，不是脚本侧
+
+- 证据：`system-menu: 8/8 assets loaded (prim 5000..5007)`、`main_win32.c:5242 config panel` 分支；
+  脚本侧取值全局 `g2799+6k` 在桌面 50 s/120 s 的 `--dump-globals` 里全部未赋值（改全类型 dump 后仍为空）；
+  type-5 图元只有 5 个、层 14..19 无图元 ⇒ 脚本 OPTION 从未打开。
+- 新工具：桌面壳 `--dump-globals FILE`（`index type value`，type 0=int/1=float/2=str/4=bool）；
+  修掉了"只写 int 导致字符串全局看着像未赋值"的坑。
+- 结论：空白是**我方引擎侧 UI 缺口**（config 面板占位），不是脚本/渲染问题。
+- `?` 下一步：接真实配置源，或改走脚本侧 OPTION（`0x6BEE4` 家族需定点补读）。
+

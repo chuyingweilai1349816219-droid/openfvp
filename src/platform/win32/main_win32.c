@@ -166,6 +166,10 @@ typedef struct Options {
      * 写进日志（诊断正文位置用，不影响渲染）。 */
     int dump_text_prims;
     int dump_prims; /* --dump-prims：退出时导出图元表（诊断） */
+    /* --dump-globals FILE：退出时把非零 int 全局写成 "index value"（与 headless 同格式）。
+     * 用途：OPTION 界面的取值来自 accessor 0x6BEE4（arg1==28.. → ret2 g2799/g2805/…，步长 6），
+     * 只有能 dump 全局，才能判断"界面空白"是值没初始化还是没画出来。 */
+    const wchar_t *dump_globals_path;
     /* --dump-scene FILE [--dump-scene-at MS]：把窗口此刻渲染的这一帧的
      * 图槽/图元/文本窗口状态导出成 FVPS（bin/fvp.exe --scene 的输入）。
      * 为什么要在窗口侧导出：只有这边有真实素材 + motion，正文浮游旁白那一帧
@@ -805,6 +809,7 @@ static void defaults(Options *o)
     /* 这两个标志以前没初始化：Options 是栈上的，未指定时 `if (opts.dump_prims)`
      * 读到的是垃圾值（可能凭空在退出时打一张空的图元表）。 */
     o->dump_prims = 0;
+    o->dump_globals_path = NULL;
     o->dump_text_prims = 0;
     o->shot_div = 1;
     o->shot_prefix[0] = L'\0';
@@ -1107,6 +1112,8 @@ static int parse_args(int argc, wchar_t **argv, Options *o)
             o->key_mask = (int)v;
         } else if (wcscmp(a, L"--dump-prims") == 0) {
         o->dump_prims = 1;
+    } else if (wcscmp(a, L"--dump-globals") == 0 && i + 1 < argc) {
+        o->dump_globals_path = argv[++i];
     } else if (wcscmp(a, L"--pctrace") == 0 && i + 1 < argc) {
         wcsncpy(o->pctrace_path, argv[++i], PATH_CAP - 1);
         o->pctrace_path[PATH_CAP - 1] = 0;
@@ -6422,6 +6429,51 @@ int WINAPI WinMain(HINSTANCE inst, HINSTANCE prev, LPSTR cmdline, int show)
             fvp_logf("scene: %s (exit frame)", u8p);
         } else {
             fvp_logf("scene: cannot write %s", u8p);
+        }
+    }
+    if (opts.dump_globals_path != NULL) {
+        FILE *gf = _wfopen(opts.dump_globals_path, L"wb");
+        int gi;
+
+        if (gf != NULL) {
+            /* 格式：`index type value`（type 0=int 1=float 2=str 3=null 4=bool）。
+             * 早期版本只写 int，导致"值是字符串"的全局看起来像"没赋值" ——
+             * OPTION 取值（g2799/g2805/…）就吃过这个误判的亏。 */
+            for (gi = 0; gi < FVP_GLOBAL_COUNT; ++gi) {
+                const FvpValue *gv = &vm.globals[gi];
+
+                if (gv->type == (uint8_t)FVP_INT) {
+                    if (gv->i == 0) {
+                        continue;
+                    }
+                    fprintf(gf, "%d 0 %lld\n", gi, (long long)gv->i);
+                } else if (gv->type == (uint8_t)FVP_FLOAT) {
+                    fprintf(gf, "%d 1 %g\n", gi, (double)gv->f);
+                } else if (gv->type == (uint8_t)FVP_STR &&
+                           gv->str != NULL && gv->str->len > 0) {
+                    size_t k;
+
+                    fprintf(gf, "%d 2 ", gi);
+                    for (k = 0; k < gv->str->len; ++k) {
+                        unsigned char c = (unsigned char)gv->str->data[k];
+
+                        if (c == 0x5C) {
+                            fprintf(gf, "\\\\");
+                        } else if (c == 0x0A) {
+                            fprintf(gf, "\\n");
+                        } else if (c < 0x20) {
+                            fprintf(gf, "\\x%02x", (unsigned)c);
+                        } else {
+                            fputc((int)c, gf);
+                        }
+                    }
+                    fputc(0x0A, gf);
+                } else if (gv->type == (uint8_t)FVP_BOOL) {
+                    fprintf(gf, "%d 4 %lld\n", gi, (long long)gv->i);
+                }
+            }
+            fclose(gf);
+            fvp_logf("globals -> %ls", opts.dump_globals_path);
         }
     }
     if (opts.dump_prims) {
