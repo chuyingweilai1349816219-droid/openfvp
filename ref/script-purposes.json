@@ -843,10 +843,10 @@
    "next": "选项数与布局未定，下一步读 0x69CDC..0x69D60"
   },
   "0x774A1": {
-   "purpose": "立绘差分/特效包装：显示素材 `sd_e202_10..20`",
-   "evidence": "体内 pushstring 'sd_e202_10..20'；同族形状（素材名 + 图元设置 + 显示）",
-   "confidence": "G",
-   "next": null
+   "purpose": "素材 `sd_e202_*` 的四段显隐（2 参）：段 1 ⇒ prim **484/480/485** 的 `sd_e202_10/11/12`（600ms）、`g2593 = true`；段 2 ⇒ prim **481** `sd_e202_20`（400ms）、`g2594 = true`；段 3 ⇒ prim **488** `sd_e202_31` + prim **480** `sd_e202_30`（400ms）、`g2595 = true`；段 4 ⇒ prim **484/488/480/485** 的 `sd_e202_10/31/30/12`（600ms）+ prim **481** `sd_e202_40`（400ms）、`g2596 = true`；其它值 ⇒ 淡出 480（600ms）并 `0x4F710(false)`",
+   "evidence": "initstack[2,0]；段 1：0x774CA `call 0x2354B`(484,'sd_e202_10')、0x774E2 (480,'sd_e202_11')、0x774FA (485,'sd_e202_12') → 0x77526/0x7753A/0x7754F `call 0x3F389`（600ms）→ 0x77555 `popglobal 2593`。段 2：0x77583 `call 0x2354B`(481,'sd_e202_20') → 0x775A0 `call 0x3F389`(481,…,400) → 0x775B0 `popglobal 2594`。段 3：0x775DE `call 0x2354B`(488,'sd_e202_31')、0x775F6 (480,'sd_e202_30') → 0x77624/0x77638/0x7764D `call 0x3F389`（400ms）→ 0x7765D `popglobal 2595`。段 4：0x7768B `call 0x2354B`(484,'sd_e202_10')、0x776A3 (488,'sd_e202_31')、0x776BB (480,'sd_e202_30')、0x776D3 (485,'sd_e202_12') → 0x77711/0x77725/0x77739/0x7774E `call 0x3F389`（600ms）→ 0x7777E `call 0x2354B`(481,'sd_e202_40') → 0x7779B `call 0x3F389`(481,…,400) → 0x777AB `popglobal 2596`。其它：0x777DA `call 0x3F389`(…,600) → 0x777E5 `call 0x4F710`(false)",
+   "confidence": "A",
+   "next": "① `g2593..g2596` 读取端未扫；② 段 4 是「段 1+段 3 的叠加 + 新贴图 40」，说明 `sd_e202` 是可在四态间切换的复合素材；③ 四段的 prim 复用关系（480/481/484/485/488）与组号未查"
   },
   "0x7711E": {
    "purpose": "立绘差分/特效包装：显示素材 `sd_e071_10..40`",
@@ -993,10 +993,10 @@
    "next": null
   },
   "0x76492": {
-   "purpose": "立绘差分包装：显示素材 `sd_e012_10`",
-   "evidence": "体内 pushstring 'sd_e012_10'；同族形状（素材 + PrimSetAlpha + 显示）",
-   "confidence": "G",
-   "next": null
+   "purpose": "素材 `sd_e012_*` 的分段显隐（2 参）：段 1 ⇒ prim **480** `sd_e012_10` + prim **482** `sd_e012_11`（480 淡入 400ms、482 带位移 600ms 并淡入 600ms）、`g2570 = true`；段 2 ⇒ prim **481** `sd_e012_20` 淡入 400ms、`g2571 = true`；段 3 ⇒ prim **480** `sd_e012_30` 淡入 400ms、`g2572 = true`；其它值 ⇒ 淡出 481/480（500ms）并 `0x4F710(false)`",
+   "evidence": "initstack[2,0]；段 1：0x764BB `call 0x2354B`(480,'sd_e012_10')、0x764D3 `call 0x2354B`(482,'sd_e012_11') → 0x764F7 `call 0x3F389`(480,…,400) → 0x7651C `call 0x3F436`（482 位移 600ms）→ 0x76531 `call 0x3F389`(482,…,600) → 0x76541 `popglobal 2570`（true）。段 2：0x7656F `call 0x2354B`(481,'sd_e012_20') → 0x7658C `call 0x3F389`(481,…,400) → 0x765A6 `popglobal 2571`。段 3：0x765D4 `call 0x2354B`(480,'sd_e012_30') → 0x765F1 `call 0x3F389`(480,…,400) → 0x76601 `popglobal 2572`。其它：0x7661F `call 0x3F389`(481/482,…,500)、0x76632 `call 0x3F389`(480,…,500) → 0x76638 `call 0x4F710`(false)",
+   "confidence": "A",
+   "next": "① `g2570..g2572` 读取端未扫；② 段 1 的 482 与段 2 的 481 是「副 prim」还是「独立层」未证（482 带位移说明它是光效/动作层）；③ 与 §4.120 的 5 条同模板，可合并进同一张族表"
   },
   "0x7ADE7": {
    "purpose": "立绘差分包装：显示素材 `cut_e303_10`",
@@ -1017,10 +1017,10 @@
    "next": null
   },
   "0x76E44": {
-   "purpose": "立绘差分包装：显示素材 `sd_e061_10`",
-   "evidence": "体内 pushstring 'sd_e061_10'；同族形状（素材 + PrimSetAlpha + 显示）",
-   "confidence": "G",
-   "next": null
+   "purpose": "素材 `sd_e061_*` 的两段显隐（2 参）：段 1 ⇒ prim **480/481/482/483** 的 `sd_e061_10/11/12/13`（位移 400ms + 淡入 400ms）、`g2585 = true`；段 2 ⇒ prim **484/485/486** 的 `sd_e061_20/21/12`（486 复用 `_12`，位移 300ms + 淡入 300ms）、`g2586 = true`；其它值 ⇒ 淡出 480/481/483/486（600ms）并 `0x4F710(false)`",
+   "evidence": "initstack[2,0]；段 1：0x76E6D `call 0x2354B`(480,'sd_e061_10')、0x76E85 (481,'sd_e061_11')、0x76E9D (482,'sd_e061_12')、0x76EB5 (483,'sd_e061_13') → 0x76F06 `call 0x3F436`（位移 400ms）→ 0x76F1F `call 0x3F436` → 0x76F3F/0x76F53/0x76F67/0x76F7C `call 0x3F389`（四个 prim 淡入 400ms）→ 0x76F82 `popglobal 2585`。段 2：0x76FB0 `call 0x2354B`(484,'sd_e061_20')、0x76FC8 (485,'sd_e061_21')、0x76FE0 (486,'sd_e061_12') → 0x7703C `call 0x3F436`（位移 300ms）→ 0x77055 `call 0x3F436` → 0x7708D/0x770A2 `call 0x3F389`（淡入 300ms）→ 0x770BC `popglobal 2586`。其它：0x770DA/0x770EC/0x770FE `call 0x3F389`（600ms）→ 0x77117 `call 0x4F710`(false)",
+   "confidence": "A",
+   "next": "① `g2585`/`g2586` 读取端未扫；② 段 2 的 prim 486 复用 `sd_e061_12`（与段 1 的 482 同素材），说明是「同一贴图换位置」；③ 段 1 有四个 prim 同时淡入，与 §4.120 的单/双 prim 模板不同，属于「多层复合」变体"
   },
   "0x798EF": {
    "purpose": "立绘差分包装：显示素材 `cut_e26_10`",
@@ -1545,16 +1545,16 @@
    "next": null
   },
   "0x761A0": {
-   "purpose": "素材包装（显示/播放）：`endback1`（240 条指令）",
-   "evidence": "体内 pushstring：0x761FF 'endback1'、0x7621D 'fin1'、0x76246 'endback2'；syscall：PrimSetAlpha×12；5 个调用点",
-   "confidence": "G",
-   "next": null
+   "purpose": "结局演出（ENDING，1 参）：入口 `0x23FD1(true)` 屏蔽控制 → `0x0E75B`（场景恢复 −2 变体）→ `0x7BC0B(-1,false,false)` → `0x4F4B6(false)` 停位移 → `0x42E9C(9, 7000, false×7)` 长转场 → `0x423D1(false,3000)` 停语音 → `0x2383C(3000,false)` 等 3 秒 → 再 `0x0E75B` → `0x3F6A0(0,0,0,false)`；随后**交替把 `endback1..6` 装进 prim 483、把 `fin1` 装进 prim 482**（各 6 次），做 **10000ms** 的淡入，再补一段 5000ms 的收尾淡变，最后 `0x4F710(false)` 整屏清理",
+   "evidence": "initstack[1,0]；0x761A4 `call 0x23FD1`(true) → 0x761A9 `call 0x0E75B` → 0x761B3 `call 0x7BC0B`(−1,false,false) → 0x761B9 `call 0x4F4B6`(false) → 0x761CA `call 0x42E9C`(9,7000,false×7) → 0x761D3 `call 0x423D1`(false,3000) → 0x761DC `call 0x2383C`(3000,false) → 0x761E1 `call 0x0E75B` → 0x761ED `call 0x3F6A0`(0,0,0,false)。素材装载（每对 = endbackN → prim 483、fin1 → prim 482）：0x7620D `call 0x2354B`(483,'endback1')、0x76227 (482,'fin1')；0x76254 'endback2'、0x7626E 'fin1'；0x7629B 'endback3'、0x762B5 'fin1'；0x762E2 'endback4'、0x762FC 'fin1'；0x76329 'endback5'、0x76343 'fin1'；0x76366 'endback6'、0x76380 'fin1'。动画：0x7639C `call 0x3F389`（482/483 淡入 10000ms）、0x76425 `call 0x3F389`（5000ms 收尾）；0x7644A `call 0x4F710`(false)",
+   "confidence": "A",
+   "next": "**结构级 A：中段分支（240 条里的装载/动画段）未逐条抄**，只记录了 6 组素材装载与两端动画的地址。未定项：① `arg1` 在本函数体内未被读，保留签名位；② `0x7BC0B`（特效包装，3 参）与 `0x3F6A0`（画面/演出参数设置，4 参）的实参语义；③ `endback1..6` 是「结局背景的 6 帧」还是「6 个结局分支的背景」未证；④ `fin1`（fin = 终）的层叠关系（与 483 交替装载）需看 `0x2354B` 的组参数"
   },
   "0x7663F": {
-   "purpose": "素材包装（显示/播放）：`sd_e013_10`（181 条指令）",
-   "evidence": "体内 pushstring：0x76658 'sd_e013_10'、0x76670 'sd_e013_20'、0x766ED 'sd_e013_30'；syscall：PrimSetAlpha×3, ThreadStart×1, ThreadExit×1；4 个调用点",
-   "confidence": "G",
-   "next": null
+   "purpose": "素材 `sd_e013_*` 的分段显隐（2 参）：段 1 ⇒ prim **488** `sd_e013_10` + prim **480** `sd_e013_20`（480 淡入 300ms，488 淡入 400ms）、`g2573 = true`；段 2 ⇒ prim **481** `sd_e013_30` 淡入 300ms、`g2574 = true`；段 3 ⇒ prim **480** `sd_e013_40` 淡入 300ms、`g2575 = true`；其它值 ⇒ 淡出 481/488（500ms）并 `0x4F710(false)`",
+   "evidence": "initstack[2,0]；段 1：0x76668 `call 0x2354B`(488,'sd_e013_10')、0x76680 `call 0x2354B`(480,'sd_e013_20') → 0x7669D `call 0x3F389`(488,…,400) → 0x766B5 `call 0x3F436`（480 位移 300ms）→ 0x766C9 `call 0x3F389`(480,…,300) → 0x766CF `popglobal 2573`。段 2：0x766FD `call 0x2354B`(481,'sd_e013_30') → 0x76721 `call 0x3F389`(481,…,300) → 0x76735 `call 0x3F389`(481,…,300) → 0x76745 `popglobal 2574`。段 3：0x76773 `call 0x2354B`(480,'sd_e013_40') → 0x7678D `call 0x3F389`(480,…,300) → 0x767A6 `call 0x3F436` → 0x767BA `call 0x3F389`(480,…,300) → 0x767CA `popglobal 2575`。其它：0x767E8 `call 0x3F389`(481/488,…,500)、0x767FB `call 0x3F389`(480,…,500) → 0x76806 `call 0x4F710`(false)",
+   "confidence": "A",
+   "next": "① `g2573..g2575` 读取端未扫；② 段 2 出现两次 300ms 的 `0x3F389`（同 prim 481），是「淡入 + 位置补偿」还是重复调用未证，需读该段全文；③ prim 480 在段 1/段 3 复用（换贴图）"
   },
   "0x7683D": {
    "purpose": "素材 `sd_e021_*` 的分段显隐（2 参）：`arg1` = 1/2/3 → 装 prim **480/481/482** 的 `sd_e021_10/20/30`（组 5）、α 从 0 淡到 255（600ms）、并把 `g2576`/`g2577`/`g2578` 置 true；其它值 ⇒ 推进一帧后 `0x4F710(false)` 整屏清理（停 prim 480..492 位移并释放）",
@@ -1575,10 +1575,10 @@
    "next": "① `0x24072`（前置推进 + 转发，2,536 调用点）在这里做一次「推进」，与 `0x37913` 的分工未证；② 两个 prim 的「主/副」关系（488 带位移、480 不带）说明这是一组「图案 + 光效」；③ `g2581` 的读取端未扫"
   },
   "0x76BBF": {
-   "purpose": "素材包装（显示/播放）：`sd_e052_10`（196 条指令）",
-   "evidence": "体内 pushstring：0x76BD8 'sd_e052_10'、0x76BF0 'sd_e052_11'、0x76C08 'sd_e052_12'；syscall：PrimSetAlpha×7, ThreadStart×1, ThreadExit×1；4 个调用点",
-   "confidence": "G",
-   "next": null
+   "purpose": "素材 `sd_e052_*` 的分段显隐（2 参）：段 1 ⇒ prim **480** `sd_e052_10` + prim **487** `sd_e052_11` + prim **488** `sd_e052_12`（淡入 500ms）、`g2582 = true`；段 2 ⇒ prim **481** `sd_e052_20` 淡入 400ms、`g2583 = true`；段 3 ⇒ prim **480** `sd_e052_30` + prim **482** `sd_e052_31` + prim **483** `sd_e052_32`（淡入 400ms）、`g2584 = true`；其它值 ⇒ `0x4F710(false)` 清理",
+   "evidence": "initstack[2,0]；段 1：0x76BE8 `call 0x2354B`(480,'sd_e052_10')、0x76C00 (487,'sd_e052_11')、0x76C18 (488,'sd_e052_12') → 0x76C4F `call 0x3F389`(…,500) → 0x76C55 `popglobal 2582`。段 2：0x76C83 `call 0x2354B`(481,'sd_e052_20') → 0x76CA0 `call 0x3F389`(481,…,400) → 0x76CB0 `popglobal 2583`。段 3：0x76CDE `call 0x2354B`(480,'sd_e052_30')、0x76CF6 (482,'sd_e052_31')、0x76D0E (483,'sd_e052_32') → 0x76D53 `call 0x3F389`(…,400) → 0x76D67 `call 0x3F389`(482,…,400) → 0x76D80 `call 0x3F436` → 0x76D94 `call 0x3F389`(483,…,400) → 0x76DD1 `popglobal 2584`。0x76DDA `call 0x4F710`(false)",
+   "confidence": "A",
+   "next": "① `g2582..g2584` 读取端未扫；② 三段分别用 3/1/3 个 prim，说明 `sd_e052` 是三层的复合素材；③ 段 1 的 487/488 与段 3 的 482/483 是否成对（副层）未证"
   },
   "0x772F3": {
    "purpose": "素材 `sd_e091_*` 的两段显隐（2 参）：`arg1 == 1` ⇒ 装 prim **480/481/482** 的 `sd_e091_10/11/12`（组 5）、α 0→255（600ms）、`g2591 = true`；`arg1 == 2` ⇒ 装 prim **483/484** 的 `sd_e091_20/21`、α 0→255（400ms）、`g2592 = true`；其它值 ⇒ `0x4F710(false)` 清理",

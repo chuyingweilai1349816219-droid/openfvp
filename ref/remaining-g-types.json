@@ -1,8 +1,8 @@
 {
  "schema": "fvp-remaining-g-types-v1",
  "note": "由 scripts/classify-remaining-g.py 生成：对 purpose_confidence == \"G\" 的函数按 opcode 画像机器分类，口径见脚本 docstring，可用 --check 复算校验。",
- "total_functions": 186,
- "total_instr": 117203,
+ "total_functions": 180,
+ "total_instr": 115836,
  "types": [
   {
    "key": "A",
@@ -75,8 +75,8 @@
   {
    "key": "L",
    "name": "图元装载/演出包装",
-   "count": 45,
-   "instr": 13916,
+   "count": 39,
+   "instr": 12549,
    "entries": [
     {
      "fn": "0x6478E",
@@ -134,23 +134,8 @@
      "callers": 3
     },
     {
-     "fn": "0x774A1",
-     "instr": 296,
-     "callers": 14
-    },
-    {
-     "fn": "0x76E44",
-     "instr": 290,
-     "callers": 6
-    },
-    {
      "fn": "0x78212",
      "instr": 279,
-     "callers": 5
-    },
-    {
-     "fn": "0x761A0",
-     "instr": 240,
      "callers": 5
     },
     {
@@ -174,11 +159,6 @@
      "callers": 3
     },
     {
-     "fn": "0x76BBF",
-     "instr": 196,
-     "callers": 4
-    },
-    {
      "fn": "0x7B128",
      "instr": 183,
      "callers": 11
@@ -187,11 +167,6 @@
      "fn": "0x7534B",
      "instr": 181,
      "callers": 3
-    },
-    {
-     "fn": "0x7663F",
-     "instr": 181,
-     "callers": 4
     },
     {
      "fn": "0x70BA0",
@@ -207,11 +182,6 @@
      "fn": "0x33E17",
      "instr": 165,
      "callers": 1
-    },
-    {
-     "fn": "0x76492",
-     "instr": 164,
-     "callers": 8
     },
     {
      "fn": "0x2363E",
