@@ -679,6 +679,16 @@ def build_steps(args):
                            'callers==0; 0x00308<-776, 0x01C52<-7250, 0x1A214<-107028 are '
                            'prim-id coincidences; g74 writes {-1,0,1,3} (9 writes/18 reads)'))
 
+    # 6.4792 倍率模态返回码（第 219 轮续：local12 9 个写点 1×4/2×5 + 两道门 + 滚轮）
+    vmr = os.path.join(HERE, 'verify_script_modal_return.py')
+    steps.append(Step('verify_script_modal_return.py',
+                      [PY, '-X', 'utf8', vmr], 900,
+                      skip_reason=None,
+                      note='0x3B220 returns local12: 1 (confirm/close, 4 sites) x 2 '
+                           '(not confirmed, 5 sites); gates 0x3B233->0x3B2D2 (g74!=1) and '
+                           '0x3B23D->0x3B273 (g75!=true); pre-confirm chain reads '
+                           'InputGetWheel twice; all four 1-sites call 0x3B9DC first'))
+
     # 6.48 标题画面场景的脚本侧事实（素材/槽位/菜单项图元号；缺 HCB 时自己 SKIP）
     vts = os.path.join(HERE, 'verify_title_scene.py')
     steps.append(Step('verify_title_scene.py', [PY, '-X', 'utf8', vts], 900,
