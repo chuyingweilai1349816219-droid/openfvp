@@ -967,10 +967,10 @@
     "　　真紅　　"
    ],
    "sig": "(none)",
-   "purpose": "说话者「真紅」名前面板（global[222]=1）：按名字变体选串，默认「　？真紅　　」",
-   "purpose_evidence": "0x00048 '　 ？？？ 　'、0x00057 '　？真紅　　'、0x00083 ' 真紅／悠馬 '；0x0003D 起 pushstack 逐值 eq 选变体；随后 call 0x01476（TextColor 配色）与 0x3A0A0（名前打印）",
-   "purpose_next": null,
-   "purpose_confidence": "G"
+   "purpose": "**名前（角色名）显示包装（3 参）**：`g222 = 1` → `0x1476(g222)`（说话者文本配色）→ 若 `g1602 ∈ {0,2,4,6}` 则 `g1602 += 1` → **按 `arg2`（名字 id）分派**：`arg2 == -1` → 名字对 **`'　 ？？？ 　'` / `'　？真紅　　'`**；`arg2 == 1` → **`' 真紅／悠馬 '` / `'　　真紅　　'`**；其它 → **`'　　真紅　　'` / `false`** —— 每支都 `0x3A0A0(名字串, 第二串)`（名前/台词窗口文本设置）+ `0x7618D(g222, true)`（刷新）→ 若 `g1602 ∈ {0,1,4,5}` 则 `g1602 += 2` → `g28 = 1`、`g280 = arg1`、`g281 = arg3`、`g282 = 0x6BCCD(1)`（表项 getter）。",
+   "purpose_evidence": "initstack[3,0]（args 槽 252..254 = arg1..arg3）；函数体 0x00004..0x00115（86 条）。0x00007 `pushint8 1` → 0x00009 `popglobal 222`；0x0000C `pushglobal 222` → 0x0000F `call 0x1476`；状态机一：0x00014..0x0002F 判 `g1602 ∈ {0,2,4,6}`（三处 `eq` + 两次 `logor`），为真 → 0x00034 `g1602 += 1`；**分派**：0x0003D `pushstack 253`(arg2) `== -1` → 0x00048 `pushstring '　 ？？？ 　'` + 0x00057 `pushstring '　？真紅　　'` → 0x00066 `call 0x3A0A0` → 0x0006F `0x7618D(g222, true)`；0x00079 `pushstack 253 == 1` → 0x00083 `' 真紅／悠馬 '` + 0x00092 `'　　真紅　　'` → 0x000A1 `call 0x3A0A0`；否则 0x000B4 `'　　真紅　　'` + `pushfalse` → 0x000C4 `call 0x3A0A0`；状态机二：0x000D2..0x000ED 判 `g1602 ∈ {0,1,4,5}`，为真 → 0x000F2 `g1602 += 2`；尾部：0x000FB `g28 = 1`、0x00100 `g280 = arg1`、0x00105 `g281 = arg3`、0x0010A `pushint8 1` → 0x0010C `call 0x6BCCD` → `pushtemp` → 0x00112 `popglobal 282`；`ret`。",
+   "purpose_next": "`arg1`/`arg3` 只被写进 `g280`/`g281`，语义未定；`0x6BCCD(1)` 的返回存 `g282`，含义（当前对话者 id？）未证；同族另外 21 个「名前包装」有各自的字符串对，可用本条的模板逐个展开",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x00117",
@@ -41351,10 +41351,10 @@
    "immediates_n": 1,
    "strings": [],
    "sig": "(none)",
-   "purpose": "输入状态刷新 + 后续处理：arg2==1 时先调 0x37913（InputGetState 包装），再调 0x24001(arg2, arg1)",
-   "purpose_evidence": "0x24075 arg2==1 → 0x2407F 四个 false + call 0x37913；随后 0x24088 pushstack 253/254 + call 0x24001；2,536 个调用点",
-   "purpose_next": "0x24001 的语义未定，下一步读 0x24001",
-   "purpose_confidence": "G"
+   "purpose": "**前置推进 + 转发（2 参，2536 调用点）**：若 `arg1 == 1` 先 `0x37913(false, false, false, false)`（输入 + motion 推进包装）→ 再 `0x24001(arg1, arg2)`。",
+   "purpose_evidence": "initstack[2,0]（args 槽 253/254 = arg1/arg2）；函数体 0x24072..0x24091（15 条）。0x24075 `pushstack 253` + 0x24077 `pushint8 1` + 0x24079 `eq` + 0x2407A `jmpcond 0x24088`；不跳时 0x2407F..0x24082 压 `false×4` → 0x24083 `call 0x37913`；汇合点 0x24088 压 `arg1, arg2` → 0x2408C `call 0x24001`；`ret`。",
+   "purpose_next": "`0x24001` 的用途未读（2536 个调用点都经这里转发）；`arg1` 的语义（=1 才推进）未定",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x24093",
@@ -48382,10 +48382,10 @@
    "immediates_n": 0,
    "strings": [],
    "sig": "(none)",
-   "purpose": "薄 thunk：3 个实参原样转发给 0x4B189（立绘 parts 合成主函数）",
-   "purpose_evidence": "0x4AFAF pushstack 252/253/254 → 0x4AFB5 call 0x4B189 → ret；758 个调用点",
-   "purpose_next": null,
-   "purpose_confidence": "G"
+   "purpose": "**转发包装（3 参 → `0x4B189`）**：把 `arg1`/`arg2`/`arg3` 原样压栈后 `call 0x4B189`（立绘槽批量重载器），无其它动作。758 个调用点。",
+   "purpose_evidence": "initstack[3,0]（args 槽 252..254 = arg1..arg3）；函数体 0x4AFAC..0x4AFBA（7 条）：0x4AFAF `pushstack 252` + 0x4AFB1 `pushstack 253` + 0x4AFB3 `pushstack 254` → 0x4AFB5 `call 0x4B189`；`ret`。",
+   "purpose_next": "`0x4B189`（立绘槽批量重载器）本身的形参表未逐项读；本包装只是转发",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x4AFC8",
