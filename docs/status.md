@@ -218,7 +218,13 @@
 **已办（第 219 轮）**：`ref/script-callgraph.json` 已按 `ThreadStart` 口径重冻结
 （线程入口 22→**19**、`never_only` 1,186→**1,189**），证据见 `docs/script-map.md` §10。
 
-### 第 232 轮小结（**订正：存档里其实有 pc / sp / 帧基址**）
+### 第 232 轮小结（**订正：存档里其实有 pc / sp / 帧基址**；674 个活包装抬 A）
+
+- **674 个「立绘显示语句包装」按自身立即数抬 A**（主索引）：判据同 §11.13，
+  新增 `scripts/extract-script-wrappers.py` + `ref/script-purposes-lifted.json`，
+  交叉验证 3 例（`0x157FA`/`0x1581D`/`0x15863`）与原人工结论逐项一致。
+  **主索引 A 118 → 792**（G 2131 → 1457）；与零调用桶合计 **A 1,968 / G 1,470 = 57.2%**。
+  门禁 `tests/verify_script_wrapper_lift.py`。
 
 - 订正 `docs/save-snapshot.md` §4.2：它曾断言「序列化的协程上下文里没有 pc / sp / 栈」，
   于是把「读档只能重放到台词」当成原版硬限制。第 221 轮已从 VM handler 认出

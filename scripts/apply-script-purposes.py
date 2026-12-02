@@ -26,6 +26,9 @@ FUNCS = os.path.join(ROOT, 'ref', 'script-functions.json')
 PURP = os.path.join(ROOT, 'ref', 'script-purposes.json')
 GEN = os.path.join(ROOT, 'ref', 'script-purposes-generated.json')
 GEN2 = os.path.join(ROOT, 'ref', 'script-purposes-wrappers.json')
+# 第 232 轮新增：按**自身立即数**解出来的 A 级结论（立绘显示语句包装 674 个）。
+# 优先级：人工结论 > LIFTED（A）> GEN/GEN2（G）。
+LIFTED = os.path.join(ROOT, 'ref', 'script-purposes-lifted.json')
 
 
 def main():
@@ -35,9 +38,10 @@ def main():
     funcs = json.load(io.open(FUNCS, encoding='utf-8'))
     purp = json.load(io.open(PURP, encoding='utf-8'))
     table = dict(purp['purposes'])
-    # 机检生成的用途（confidence=G）作为底座，人工结论覆盖它
+    # 先铺 A 级的机检结论（按自身立即数解出的），再铺 G 级生成结论；
+    # 因为全程用 setdefault，先铺的优先，所以顺序不能反。
     gen_n = 0
-    for path in (GEN, GEN2):
+    for path in (LIFTED, GEN, GEN2):
         if os.path.isfile(path):
             g = json.load(io.open(path, encoding='utf-8'))['purposes']
             gen_n += len(g)

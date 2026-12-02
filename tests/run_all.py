@@ -749,6 +749,15 @@ def build_steps(args):
                            '(0 callers, .mpg); the .mpg fallback is unreachable because '
                            '0x426FF is an unconditional jmp and nothing targets 0x42704'))
 
+    # 6.4799 立绘包装抬 A（第 232 轮：674 条按自身立即数解出 role/face/costume/parts）
+    vwl = os.path.join(HERE, 'verify_script_wrapper_lift.py')
+    steps.append(Step('verify_script_wrapper_lift.py',
+                      [PY, '-X', 'utf8', vwl], 900,
+                      skip_reason=None,
+                      note='674 live 0x474AD wrappers re-derived from their own four '
+                           'immediates (role/face/costume/parts); three hand-read cases '
+                           'agree exactly; main index A 792 / G 1457'))
+
     # 6.48 标题画面场景的脚本侧事实（素材/槽位/菜单项图元号；缺 HCB 时自己 SKIP）
     vts = os.path.join(HERE, 'verify_title_scene.py')
     steps.append(Step('verify_title_scene.py', [PY, '-X', 'utf8', vts], 900,

@@ -4,6 +4,27 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-02（三百七十二续）：主索引 674 个立绘包装抬 **A**（全局 A 418 → 1,968）
+
+第 232 轮续。
+
+- 判据与第 231 轮同源（`docs/script-map.md` §11.13）：`initstack[9,0]` + 4 条 `pushconst` +
+  9 条 `pushstack(246..254)` + `call 0x474AD` + `ret`，四个常量即 `role`/`face`/`costume`/`parts`
+  （引擎 arg1..arg4；旧口径 arg13/12/11/10，§6）。
+- 新增 `scripts/extract-script-wrappers.py` → `ref/script-purposes-lifted.json`（**A** 级），
+  由 `scripts/apply-script-purposes.py` 作为第三来源接入：**人工 > LIFTED(A) > GEN/GEN2(G)**。
+- **交叉验证 3 例**（历史上都是人工读的）：`0x157FA`→(1,1,2,0)、`0x1581D`→(1,1,2,1)、
+  `0x15863`→(1,1,2,3)，与原结论逐项一致。
+- 角色分布：加奈 202 / 澪 124 / 真紅 87 / つかさ 79 / 鈴 60 / 鏡 56 / あゆむ 25 / 白 12 /
+  蓮 11 / 時雨 10 / とおる 7 / role 0 1（§6=未指定 vs §4.20=悠馬，**口径未统一**，如实并列）。
+- **全局 A/G：主索引 A 118 → 792（G 2131 → 1457）+ 零调用桶 A 1176 / G 13
+  = A 1,968 / G 1,470（A 占 57.2%）**，第 230 轮时是 12.2%。
+- 新增门禁 `tests/verify_script_wrapper_lift.py`（674 条 + 3 例交叉验证 + A/G 计数）。
+- **过程台账**（用户指定文档）：`work/REVERSE-NOTES.md` **§100**（存档 pc/sp 订正）与
+  **§101**（674 条抬 A 的完整推导 + 存档文件结构实测负结果）。
+
+`check-docs` PASS。
+
 ## [未发布] — 2026-12-02（三百七十一续）：**订正「原版存档不含 pc/栈」——三个字段就是 pc / sp / 帧基址**
 
 第 232 轮。
