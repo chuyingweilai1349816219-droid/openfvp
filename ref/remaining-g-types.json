@@ -1,8 +1,8 @@
 {
  "schema": "fvp-remaining-g-types-v1",
  "note": "由 scripts/classify-remaining-g.py 生成：对 purpose_confidence == \"G\" 的函数按 opcode 画像机器分类，口径见脚本 docstring，可用 --check 复算校验。",
- "total_functions": 139,
- "total_instr": 105933,
+ "total_functions": 136,
+ "total_instr": 105217,
  "types": [
   {
    "key": "A",
@@ -93,8 +93,8 @@
   {
    "key": "L",
    "name": "图元装载/演出包装",
-   "count": 21,
-   "instr": 8295,
+   "count": 19,
+   "instr": 7984,
    "entries": [
     {
      "fn": "0x6478E",
@@ -147,11 +147,6 @@
      "callers": 1
     },
     {
-     "fn": "0x7268A",
-     "instr": 213,
-     "callers": 3
-    },
-    {
      "fn": "0x7534B",
      "instr": 181,
      "callers": 3
@@ -192,102 +187,9 @@
      "callers": 1
     },
     {
-     "fn": "0x68BA7",
-     "instr": 98,
-     "callers": 1
-    },
-    {
      "fn": "0x6F4A7",
      "instr": 89,
      "callers": 4
-    }
-   ]
-  },
-  {
-   "key": "H",
-   "name": "输入驱动菜单/模态 UI",
-   "count": 16,
-   "instr": 7082,
-   "entries": [
-    {
-     "fn": "0x59087",
-     "instr": 1537,
-     "callers": 1
-    },
-    {
-     "fn": "0x3B220",
-     "instr": 871,
-     "callers": 3
-    },
-    {
-     "fn": "0x34FB5",
-     "instr": 848,
-     "callers": 1
-    },
-    {
-     "fn": "0x3BBC2",
-     "instr": 785,
-     "callers": 1
-    },
-    {
-     "fn": "0x3A300",
-     "instr": 420,
-     "callers": 3
-    },
-    {
-     "fn": "0x58096",
-     "instr": 420,
-     "callers": 1
-    },
-    {
-     "fn": "0x692E3",
-     "instr": 405,
-     "callers": 2
-    },
-    {
-     "fn": "0x67542",
-     "instr": 293,
-     "callers": 1
-    },
-    {
-     "fn": "0x73B3C",
-     "instr": 293,
-     "callers": 1
-    },
-    {
-     "fn": "0x5BE4F",
-     "instr": 217,
-     "callers": 1
-    },
-    {
-     "fn": "0x2A1ED",
-     "instr": 182,
-     "callers": 1
-    },
-    {
-     "fn": "0x3D788",
-     "instr": 179,
-     "callers": 8
-    },
-    {
-     "fn": "0x3A76D",
-     "instr": 168,
-     "callers": 1
-    },
-    {
-     "fn": "0x7421D",
-     "instr": 163,
-     "callers": 1
-    },
-    {
-     "fn": "0x6799F",
-     "instr": 156,
-     "callers": 1
-    },
-    {
-     "fn": "0x71A91",
-     "instr": 145,
-     "callers": 1
     }
    ]
   },
@@ -421,6 +323,89 @@
      "fn": "0x36B56",
      "instr": 125,
      "callers": 3
+    }
+   ]
+  },
+  {
+   "key": "H",
+   "name": "输入驱动菜单/模态 UI",
+   "count": 15,
+   "instr": 6677,
+   "entries": [
+    {
+     "fn": "0x59087",
+     "instr": 1537,
+     "callers": 1
+    },
+    {
+     "fn": "0x3B220",
+     "instr": 871,
+     "callers": 3
+    },
+    {
+     "fn": "0x34FB5",
+     "instr": 848,
+     "callers": 1
+    },
+    {
+     "fn": "0x3BBC2",
+     "instr": 785,
+     "callers": 1
+    },
+    {
+     "fn": "0x3A300",
+     "instr": 420,
+     "callers": 3
+    },
+    {
+     "fn": "0x58096",
+     "instr": 420,
+     "callers": 1
+    },
+    {
+     "fn": "0x67542",
+     "instr": 293,
+     "callers": 1
+    },
+    {
+     "fn": "0x73B3C",
+     "instr": 293,
+     "callers": 1
+    },
+    {
+     "fn": "0x5BE4F",
+     "instr": 217,
+     "callers": 1
+    },
+    {
+     "fn": "0x2A1ED",
+     "instr": 182,
+     "callers": 1
+    },
+    {
+     "fn": "0x3D788",
+     "instr": 179,
+     "callers": 8
+    },
+    {
+     "fn": "0x3A76D",
+     "instr": 168,
+     "callers": 1
+    },
+    {
+     "fn": "0x7421D",
+     "instr": 163,
+     "callers": 1
+    },
+    {
+     "fn": "0x6799F",
+     "instr": 156,
+     "callers": 1
+    },
+    {
+     "fn": "0x71A91",
+     "instr": 145,
+     "callers": 1
     }
    ]
   },
