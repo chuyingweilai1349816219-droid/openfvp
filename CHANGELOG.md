@@ -4,6 +4,23 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-03（四百九十八续）：`test_textalpha.c` 门禁 —— alpha==0 不画、128/255 画
+
+第 363 轮（实现阶段第 26 轮）：
+
+- **新门禁** `tests/test_textalpha.c`（**7 项全过**）：用 gfx 公开 API 造 type-5 文本图元，钉住第 362 轮
+  证出的 A 类语义：① `alpha == 0` 一条都不画（原版 `0x42AE68 je 0x42B72E`）；② `alpha == 255` 画；
+  ③ `alpha == 128` 也画（中间值走近似混合但必须上屏）；④ `draw == 0` 不画；
+  ⑤ `alpha == 0` 的画面与"没有文本图元"**逐字节相同**。
+- **实现要点（写进注释，供后续复用）**：文本图元必须 `gfx_prim_group_in()` 挂进根链才会被 `walk_tree`
+  走到（第一版没挂，测试误报"alpha==255 也不画"）；`gfx_stats_snapshot()` 返回的是**跨帧累计**，
+  测试必须做差才是"这一帧画了几条"。
+- **接线**：`make test_textalpha`、`tests/harness_build.py`、`tests/run_all.py`（`--only test_textalpha` PASS）；
+  不依赖游戏数据（内置 8×16 字体画 `A`）。
+- **长跑结果（诚实记录）**：6M 步、183 行文本下 `tw=8`（人名图元）仍然只有 **2 次** alpha 写入且都为 0
+  ⇒ 人名板在本作前 6M 步内始终不可见，与"alpha==0 不画"的语义一致；**"有说话人场景"的正面验证仍缺**。
+- **回归**：`tests/compare.py` 仍 **PASS**（未改渲染语义）。
+
 ## [未发布] — 2026-12-03（四百九十七续）：`alpha == 0` = 不画（A 类）—— 人名板不可见是忠实行为
 
 第 362 轮（实现阶段第 25 轮）：

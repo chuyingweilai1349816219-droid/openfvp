@@ -323,6 +323,18 @@ def build_steps(args):
                       note='typed-bool + click-mask 0x0D starts the story '
                            '(g10/g74 cleared); 0x0B does not'))
 
+    # 4h8. text prim alpha semantics: alpha==0 draws nothing (exe 0x42AE68)
+    test_textalpha = tools.get('test_textalpha')
+    if not test_textalpha or not os.path.isfile(test_textalpha):
+        steps.append(Step('test_textalpha', None, 0,
+                          skip_reason='bin/test_textalpha.exe missing '
+                                      '(run: make test_textalpha)'))
+    else:
+        steps.append(Step('test_textalpha', [test_textalpha], 60,
+                          note='alpha==0 must not draw; 128/255 must draw; '
+                               'draw==0 skips; alpha==0 frame equals the '
+                               'no-text frame byte for byte'))
+
     # 4h7. text-prim geometry determinism (needs the game data + font atlas)
     vtp = os.path.join(HERE, 'verify_text_prims.py')
     steps.append(Step('verify_text_prims.py', [PY, '-X', 'utf8', vtp], 1800,

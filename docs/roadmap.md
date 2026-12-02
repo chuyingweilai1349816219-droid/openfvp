@@ -681,3 +681,15 @@ MISSING              0
   （含 `0x42AE68 je 0x42b72e`、`0x42B72E pop %edi`），`--check` 通过。
 - `?` 仍未验证：有说话人的场景下是否会有文本图元 alpha>0（继续推进剧情 + `FVP_DBG_TEXTALPHA=1`）。
 
+
+### 第 363 轮：`test_textalpha.c` 门禁（alpha==0 不画 / 128 与 255 画 / draw==0 不画）
+
+- 新增 `tests/test_textalpha.c`（**7 项全过**）：用 gfx 公开 API 造 type-5 文本图元，验证
+  ① `alpha==0` 一条不画；② `alpha==255` 画；③ `alpha==128` 也画；④ `draw==0` 不画；
+  ⑤ `alpha==0` 的画面与"没有文本图元"**逐字节相同**。
+- 实现要点（供后续复用）：文本图元必须 `gfx_prim_group_in` 挂进根链才会被 `walk_tree` 走到；
+  `gfx_stats_snapshot()` 给的是**跨帧累计**，测试里必须做差才是"这一帧画了几条"。
+- 已接入 `make test_textalpha`、`tests/harness_build.py`、`tests/run_all.py`（不依赖游戏数据）。
+- **长跑结果（诚实记录）**：6M 步、183 行文本下 `tw=8`（人名）仍然只有 2 次 alpha 写入且都是 0
+  ⇒ **人名板在本作前 6M 步内始终不可见**，与"alpha==0 不画"一致；仍缺"有说话人场景"的正面验证。
+

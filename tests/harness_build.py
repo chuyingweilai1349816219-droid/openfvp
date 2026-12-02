@@ -144,6 +144,8 @@ def public_tools():
                                         'test_typedbool.exe'),
         'test_windowmode': os.path.join(FVP, 'bin',
                                          'test_windowmode.exe'),
+        'test_textalpha': os.path.join(FVP, 'bin',
+                                      'test_textalpha.exe'),
         'test_motion': os.path.join(FVP, 'bin', 'test_motion.exe'),
         'test_gfx_xform': os.path.join(FVP, 'bin', 'test_gfx_xform.exe'),
         'test_titleenter': os.path.join(FVP, 'bin',

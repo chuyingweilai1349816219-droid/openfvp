@@ -196,7 +196,7 @@ test_gfx: $(GFX_TEST)
 $(GFX_TEST): tests/test_gfx.c src/gfx.h $(GFX_OBJ) | bin
 	$(CC) $(CFLAGS) -Isrc -o $@ tests/test_gfx.c $(GFX_OBJ) $(LDFLAGS) -lm
 
-.PHONY: gfx test_gfx test_gfx_motion
+.PHONY: gfx test_gfx test_gfx_motion test_textalpha
 
 clean-gfx:
 	-rm -f $(GFX_OBJ) $(GFX_LIB) $(GFX_TEST)
@@ -374,6 +374,12 @@ test_gfx_motion: $(GFX_MOTION_TEST)
 
 $(GFX_MOTION_TEST): tests/test_gfx_motion.c src/gfx.h $(GFX_OBJ) | bin
 	$(CC) $(CFLAGS) -Isrc -o $@ tests/test_gfx_motion.c $(GFX_OBJ) $(LDFLAGS) -lm
+
+# 文本图元 alpha 语义（alpha==0 不画，原版 0x42AE68 je 0x42B72E）
+TEXTALPHA_TEST = bin/test_textalpha$(EXE)
+test_textalpha: $(TEXTALPHA_TEST)
+$(TEXTALPHA_TEST): tests/test_textalpha.c src/gfx.h $(GFX_OBJ) | bin
+	$(CC) $(CFLAGS) -Isrc -o $@ tests/test_textalpha.c $(GFX_OBJ) $(LDFLAGS) -lm
 
 clean-gfx-motion:
 	-rm -f $(GFX_MOTION_TEST)
@@ -718,6 +724,7 @@ clean-typedbool:
 #   make test_windowmode
 # ---------------------------------------------------------------------------
 WINDOWMODE_TEST = bin/test_windowmode$(EXE)
+
 
 test_windowmode: $(WINDOWMODE_TEST)
 
