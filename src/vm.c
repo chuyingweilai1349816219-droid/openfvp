@@ -2366,7 +2366,7 @@ int fvp_vm_v3d_motion(FvpVM *vm, const FvpValue *time_ms, const FvpValue *mode)
     return 1;
 }
 
-int fvp_vm_window_mode(FvpVM *vm, const FvpValue *mode)
+int fvp_vm_window_mode(FvpVM *vm, const FvpValue *mode, FvpValue *out)
 {
     long m;
 
@@ -2380,9 +2380,25 @@ int fvp_vm_window_mode(FvpVM *vm, const FvpValue *mode)
     vm->window_mode_calls += 1u;
     vm->window_mode_last = (int)m;
     if (m == 0 || m == 1) {
+        /* handler 0x43d0d0：置位 `engine->[0x8c]->0x1fc` 并把该值当返回值。 */
         vm->window_state = (int)m;
+        if (out != NULL) {
+            *out = fvp_make_int(m);
+        }
+        return 1;
     }
-    return 1;
+    if (m == 2) {
+        /* 查询当前值；当前值 == 2 时返回 -1（handler 0x43d0d0 的既有分支）。 */
+        int cur = vm->window_state;
+
+        if (out != NULL) {
+            *out = fvp_make_int(cur == 2 ? -1 : cur);
+        }
+        return 1;
+    }
+    /* -1 与 3..6：只记录，不写返回值（`-1` 的"切回"分支还没读完，
+     * 见 docs/vm-commands.md；这里保持"不写"= null，与旧行为一致）。 */
+    return 0;
 }
 
 int fvp_vm_exit_mode(FvpVM *vm, const FvpValue *mode)

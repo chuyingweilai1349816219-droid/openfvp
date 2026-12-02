@@ -406,3 +406,14 @@ MISSING              0
   `for (i = 52; i <= 88; i++)` 矛盾（循环永不终止）⇒ 默认极性才是原版行为；本轮只改值表示与 `jmpcond`。
 - 未完成：`--typed-bool` 下脚本仍卡在 `0x235C9` 循环、900k 步 0 行文本 → 下一轮定位该循环条件。
 
+
+### 第 340 轮：`WindowMode(147)` 返回值（handler 0x43d0d0）
+
+- 修正：`case 147` 以前丢弃返回值（`(void)fvp_vm_window_mode()`），而 handler `0x43d0d0`
+  对模式 0/1/2 都有返回值（0/1 回该值，2 回当前值、当前值==2 时回 −1）。
+- 证据：`docs/vm-commands.md` §WindowMode + 脚本 `0x5BDA5`（`WindowMode(2)` 的返回值与 `g2626` 比较，
+  `0x5BDAD neq`）。修正前该查询永远拿到 null，`0x5BD98` 被反复调用 736 次。
+- 门禁：`tests/test_windowmode.c`（23 项）已接 `make` 与 `run_all`；冻结基线仍 PASS。
+- 遗留：这是 `--typed-bool` 路径上的一个具体缺口，但打开它之后脚本仍停在启动段（0 行文本），
+  下一轮继续沿 `--pctrace` 的热点找下一个缺口（当前热点 `0x5BD98` / `0x23827`）。
+

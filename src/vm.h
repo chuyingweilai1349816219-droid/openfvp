@@ -810,7 +810,13 @@ int fvp_vm_gaiji_load(FvpVM *vm, const FvpValue *s1, const FvpValue *size,
 int fvp_vm_v3d_motion(FvpVM *vm, const FvpValue *time_ms, const FvpValue *mode);
 /* WindowMode(147) / ExitMode(17)：记录最后一次模式值，返回 1 = 生效
  * （参数必须是 int，且分别落在 -1..6 / 0..4）。 */
-int fvp_vm_window_mode(FvpVM *vm, const FvpValue *mode);
+/* WindowMode(147) —— handler 0x43d0d0：
+ *   模式 0/1 -> 把窗口状态置 0/1，**并把这个值作为返回值**；
+ *   模式 2   -> 返回当前值（当前值 == 2 时返回 -1）；
+ *   其它 -1 / 3..6 -> 只记录，不写返回值。
+ * 第 340 轮修正：以前这里只记字段、返回值被丢弃，脚本 0x5BDA5 的
+ * `WindowMode(2)` 查询永远拿到 null，窗口模式协商循环因此空转。*/
+int fvp_vm_window_mode(FvpVM *vm, const FvpValue *mode, FvpValue *out);
 int fvp_vm_exit_mode(FvpVM *vm, const FvpValue *mode);
 /* TextBuff(110)：记录文本窗口缓冲尺寸，返回 1 = 生效。
  * a / b 为 NULL 时用默认 8；任一分量 > 0x400 时整条命令放弃（返回 0）。 */

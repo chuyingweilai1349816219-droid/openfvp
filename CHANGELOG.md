@@ -4,6 +4,24 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-02（四百七十五续）：`WindowMode(147)` 返回值语义修正
+
+第 340 轮（实现阶段第 3 轮）：
+
+- **bug**：`case 147` 以前是 `(void)fvp_vm_window_mode(...)`，返回值被丢弃、`temp` 一直 null。
+  但 handler `0x43d0d0`（`docs/vm-commands.md` §WindowMode）对 **模式 0/1 返回该值、模式 2 返回当前值
+  （当前值 == 2 时返回 −1）**，只有 −1 / 3..6 不写返回值。
+- **证据（脚本侧用法）**：`0x5BD98` 的窗口模式协商：`0x5BDA5` 调 `WindowMode(2)` 后
+  `0x5BDAD pushtemp; neq` 把返回值与 `g2626` 比较；拿到 null 永远谈不成 ⇒ 该函数被反复调用
+  （实测 736 次 / 400k 步）。
+- **修正**：`fvp_vm_window_mode(vm, mode, FvpValue *out)` 输出返回值，`case 147` 写进 `t->temp`；
+  越界/非 int 仍整条忽略且不计数。
+- **门禁**：新增 `tests/test_windowmode.c`（23 项：0/1 置位并返回、2 查询、状态为 2 时回 −1、
+  −1/3..6 不写值但记录、越界与非 int 被忽略且不计数、NULL 安全），已接 `make test_windowmode`
+  与 `tests/run_all.py`；`tests/compare.py --run` 仍 **PASS**（默认路径文本基线未动）。
+- **诚实负面**：这是 `--typed-bool` 路径上的一个具体缺口；修掉后脚本仍停在启动段（900k 步 0 行文本），
+  当前热点是 `0x5BD98` / `0x23827`（ThreadNext）——菜单门控 `0x3AF57` 仍未到达。
+
 ## [未发布] — 2026-12-02（四百七十四续）：`--typed-bool`（比较值表示 + jmpcond 判假）+ 一条极性结论被证伪
 
 第 339 轮（实现阶段第 2 轮）：

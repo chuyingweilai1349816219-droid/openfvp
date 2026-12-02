@@ -2636,12 +2636,14 @@ void fvp_syscall(FvpVM *vm, FvpThread *t, uint16_t cid)
             return;
         }
         break;
-    case 147:
-        if (argc >= 1) {
-            (void)fvp_vm_window_mode(vm, &args[0]);
+    case 147: {
+        FvpValue out;
+        if (argc >= 1 && fvp_vm_window_mode(vm, &args[0], &out)) {
+            t->temp = out;   /* 模式 0/1 返回该值；模式 2 返回当前值 */
             return;
         }
         break;
+    }
     case 17:
         if (argc >= 1) {
             (void)fvp_vm_exit_mode(vm, &args[0]);

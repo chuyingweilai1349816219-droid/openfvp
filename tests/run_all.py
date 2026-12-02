@@ -300,6 +300,18 @@ def build_steps(args):
                           note='comparisons push FVP_BOOL; jmpcond judges by '
                                'type only (int 0 is true, 0x3AD0F artifact)'))
 
+    # 4h4. WindowMode(147) return-value semantics (handler 0x43d0d0)
+    test_windowmode = tools.get('test_windowmode')
+    if not test_windowmode or not os.path.isfile(test_windowmode):
+        steps.append(Step('test_windowmode', None, 0,
+                          skip_reason='bin/test_windowmode.exe missing '
+                                      '(run: make test_windowmode)'))
+    else:
+        steps.append(Step('test_windowmode', [test_windowmode], 120,
+                          note='mode 0/1 set+return the state, mode 2 queries '
+                               'it (-1 when the state is 2); script 0x5BDA5 '
+                               'needs the return value'))
+
     # 4i. animation tween core (Motion* timeline math, not wired to gfx yet)
     test_motion = tools['test_motion']
     if not os.path.isfile(test_motion):

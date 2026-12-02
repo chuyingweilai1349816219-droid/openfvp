@@ -1003,6 +1003,23 @@ current=M`。
 记进 `FvpVM`（`window_mode_last / window_state / exit_mode_last` + 调用计数），
 外壳与 `fvm` 汇总打印 `window mode=.. state=.. ; exit mode=..`。
 
+> **第 340 轮修正（返回值被吞掉）**：上面"只记录"的做法把 `WindowMode` 的**返回值**也丢了
+> （`case 147` 里 `(void)fvp_vm_window_mode(...)`，`temp` 一直是 null）。但 handler `0x43d0d0`
+> 对模式 0/1/2 是**有返回值**的：
+>
+> | 入参 | 行为 | 返回值 |
+> |---|---|---|
+> | 0 / 1 | 置窗口状态并记录 | **该值**（0 / 1） |
+> | 2 | 查询当前状态 | **当前值**；当前值 == 2 时返回 **-1** |
+> | −1 / 3..6 | 只记录 | 不写（脚本拿到 null） |
+> | 其它 / 非 int | 整条忽略（连记录都不做） | 不写 |
+>
+> 脚本 `0x5BD98` 的窗口模式协商正是靠它：`0x5BDA5 pushglobal g2626; pushint8 2; syscall 147`
+> 后 `0x5BDAD pushtemp; neq` 把返回值与 `g2626` 比较 —— 拿到 null 就永远谈不成，
+> 于是该函数被反复调用（实测 736 次）。现在改成 `FvpValue *out` 输出参数，
+> `case 147` 把值写进 `t->temp`；`tests/test_windowmode.c`（23 项）钉住四种入参的表。
+> 默认回归路径的文本基线未受影响（`tests/compare.py --run` 仍 PASS）。
+
 实测（iroseka 90 万步）：`WindowMode(0)` 1 次、`ExitMode(2)` 1 次。
 
 ### TextBuff(110)（**已实现：只记录尺寸**）

@@ -714,6 +714,22 @@ clean-typedbool:
 .PHONY: test_typedbool clean-typedbool
 
 # ---------------------------------------------------------------------------
+# WindowMode(147) 返回值语义（handler 0x43d0d0）
+#   make test_windowmode
+# ---------------------------------------------------------------------------
+WINDOWMODE_TEST = bin/test_windowmode$(EXE)
+
+test_windowmode: $(WINDOWMODE_TEST)
+
+$(WINDOWMODE_TEST): tests/test_windowmode.c src/vm.c src/vm.h $(OBJ) | bin
+	$(CC) $(CFLAGS) -Isrc -o $@ tests/test_windowmode.c $(filter-out src/main.o,$(OBJ)) $(LDFLAGS) -lm
+
+clean-windowmode:
+	-rm -f $(WINDOWMODE_TEST)
+
+.PHONY: test_windowmode clean-windowmode
+
+# ---------------------------------------------------------------------------
 # 标题菜单布局/命中（引擎侧 UI，几何来自原版实测）
 #   make test_titlemenu
 # ---------------------------------------------------------------------------
