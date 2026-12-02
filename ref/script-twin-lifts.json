@@ -3,7 +3,18 @@
  "source": "iroseka.hcb + ref/script-functions.json（活孪生必须 confidence=A）",
  "rule": "a zero-call G function lifts when: skeleton (opcode/call-target/global/slot/syscall, with pushint*/pushstring immediates blanked) equals exactly one live main-index function whose confidence is A, and every differing instruction is a pushint*/pushstring immediate",
  "count": 32,
- "no_twin": [],
+ "no_twin": [
+  [
+   "0x4743D",
+   2,
+   0
+  ],
+  [
+   "0x47475",
+   2,
+   0
+  ]
+ ],
  "twin_not_a": [],
  "purposes": {
   "0x0EE5A": {

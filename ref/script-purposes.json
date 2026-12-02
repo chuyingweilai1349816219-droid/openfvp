@@ -411,10 +411,10 @@
    "next": "`0x2363E` 的用途未读（组加入后的刷新/重排？）；它仍是 G"
   },
   "0x235E8": {
-   "purpose": "图元组加入包装（3 实参版）：`PrimGroupIn(父, 子, ?)`",
-   "evidence": "0x235E8 21 条指令；syscall PrimGroupIn；76 个调用点",
-   "confidence": "G",
-   "next": "第 3 个实参语义未定"
+   "purpose": "**图元组加入 + 二段挂组（3 参，21 条）**：`PrimGroupIn(arg1, arg2)`（syscall 73）→ 若 `arg3 != false && 0 <= arg3 <= 32` 则 `0x2361E(arg2, arg3)`（再挂一次组）。",
+   "evidence": "initstack[3,0]（args 槽 252..254 = arg1..arg3）；函数体 0x235E8..0x23610（21 条）；0x235EB `arg1` + 0x235ED `arg2` -> 0x235EF `syscall 73`（PrimGroupIn）；0x235F2 `arg3 != false`、0x235F6 `arg3 >= 0`、0x235FC `arg3 <= 32` 三个条件 `logand` -> 0x23602 `jmpcond`；为真时 0x23607 `arg2` + 0x23609 `arg3` -> 0x2360B `call 0x2361E`；`ret`。",
+   "confidence": "A",
+   "next": "`0x2361E`（PrimGroupIn 包装）的第二实参为什么是 arg2 而不是 arg1，未证；组号上限 32 与 §4.46 的 0..32 范围一致（可互参）"
   },
   "0x15486": {
    "purpose": "**清场 / 显示层复位（2 参，315 条，70 调用点）**：① 头部 9 步固定序列（`0x3DB12` → `0x3793D(false×4)` → `0x23827` ThreadNext → `0x3EC40(false)` → `0x150CD` → `0x157A1` → `0x4AFC8(0)` → `0x4F0B9(-1,254,false,false)` → `0x3DE8C(-1,254,false)`）；② 按 **`g857`** 的取值分支，每支把 `g860`/`g861` 设成一对**层号**后再调 `0x3DE8C(-1, 层, false)` + `0x3DF3E(-1, 层, false)`（层复位/层隐藏两连）；③ 最后若 `arg2 == 1` 再补一段 `(252,252)`。层对按 `g857`：**1/2 → (254,255)**、**3..10、15 → (254,254)**、**11/12 → (253,253)**、**13/14 → (252,252)**。",
@@ -819,10 +819,10 @@
    "next": "这几列属于哪张表（与 CG/回想相关？）未定，下一步找 garr 1370 的读者"
   },
   "0x67076": {
-   "purpose": "写 `global[911]`/`[912]` 与 `garr[1371..1372]` 的状态设置（21 条指令）",
-   "evidence": "globals_written g911/g912；garr 1371/1372；11 调用点",
-   "confidence": "G",
-   "next": "语义未定，下一步读 0x67076..0x670A0"
+   "purpose": "**表行进位 + 两次表读 + 后续调用（1 参，21 条）**：`0x328E5()` → **`g911 = garr[1371][g907 + g910]`**、**`g912 = garr[1372][g907 + g910]`** → `0x2BAB7()` → `0x678BC()` → 若 `arg1 != 1` 再 `0x678A7()`。",
+   "evidence": "initstack[1,0]（args 槽 254 = arg1）；函数体 0x67076..0x670B1（21 条）；0x67079 `call 0x328E5`；0x6707E `g907` + 0x67081 `g910` + 0x67084 `add` -> 0x67085 `garr_read 1371` -> 0x67088 `popglobal 911`；0x6708B `g907` + 0x6708E `g910` + 0x67091 `add` -> 0x67092 `garr_read 1372` -> 0x67095 `popglobal 912`；0x67098 `call 0x2BAB7`；0x6709D `call 0x678BC`；0x670A2 `arg1 != 1` -> 0x670A7 `jmpcond`；不等 1 时 0x670AC `call 0x678A7`；`ret`。",
+   "confidence": "A",
+   "next": "`g907`/`g910`/`g911`/`g912` 的语义未定（只证「索引 = g907 + g910，取自表 1371/1372」）；`0x328E5`/`0x2BAB7`/`0x678BC`/`0x678A7` 的用途未读"
   },
   "0x69B9F": {
    "purpose": "图元配置：`PrimGroupIn`/`PrimSetDraw`/`PrimSet*` + `garr[924]`（29 条指令）",
@@ -2433,22 +2433,22 @@
    "next": "具体作用的图元/界面未定：下一步读调用者 0x235C9, 0x3F389 与函数体"
   },
   "0x4743D": {
-   "purpose": "图元可见性设置（PrimSetDraw×5；22 条指令）",
-   "evidence": "syscall 统计：PrimSetDraw×5；1 个调用点；写全局 （无）",
-   "confidence": "G",
-   "next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体"
+   "purpose": "**显示 prim 505~509 五个图元（0 参，22 条）**：若 **`g843 == 1`** 则对 prim 505/506/507/508/509 依次 `PrimSetDraw(prim, 1)`（syscall 79，1 = 显示）。",
+   "evidence": "initstack[0,0]；函数体 0x4743D..0x47473（22 条）；0x47440 `g843` + 0x47443 `pushint8 1` + 0x47445 `eq` -> 0x47446 `jmpcond`；五次 PrimSetDraw：0x47450（505,1）、0x47458（506,1）、0x47460（507,1）、0x47468（508,1）、0x47470（509,1）。",
+   "confidence": "A",
+   "next": "`g843` 语义未定；prim 505~509 属于哪个界面层未查（与 0x47475 成对）"
   },
   "0x47475": {
-   "purpose": "图元可见性设置（PrimSetDraw×5；22 条指令）",
-   "evidence": "syscall 统计：PrimSetDraw×5；1 个调用点；写全局 （无）",
-   "confidence": "G",
-   "next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体"
+   "purpose": "**隐藏 prim 505~509 五个图元（0 参，22 条）**：与 `0x4743D` 骨架逐条相同，只把五个 `PrimSetDraw` 的第二实参从 **1 换成 0**（隐藏）。",
+   "evidence": "initstack[0,0]；函数体 0x47475..0x474AB（22 条）；0x47478 `g843` + 0x4747B `pushint8 1` + 0x4747D `eq` -> 0x4747E `jmpcond`；五次 PrimSetDraw(...,0)：0x47488（505）、0x47490（506）、0x47498（507）、0x474A0（508）、0x474A8（509）；与 0x4743D 差别只有 5 个立即数。",
+   "confidence": "A",
+   "next": "与 0x4743D 是一对「显示/隐藏」；`g843` 语义与 prim 505~509 的界面层未查"
   },
   "0x4F082": {
-   "purpose": "引擎命令组合（PartsMotionTest×1；22 条指令）",
-   "evidence": "syscall 统计：PartsMotionTest×1；2 个调用点；写全局 （无）",
-   "confidence": "G",
-   "next": "具体作用的图元/界面未定：下一步读调用者 0x23827 与函数体"
+   "purpose": "**轮询 PartsMotion 直到全部停下（0 参，22 条）**：`local0 = 100`；**while (`local0 < 131)**：`PartsMotionTest(local0)`（syscall 69）—— 结果为 `true`（还在动）⇒ `0x23827()`（ThreadNext 让出）并**重测同一编号**；为 `false` ⇒ `local0 += 1` 测下一个。循环到尾即 `ret`。",
+   "evidence": "initstack[0,1]；函数体 0x4F082..0x4F0B7（22 条）；0x4F085 `pushint8 100` -> 0x4F087 `copystack 0`；0x4F089 `local0 < 131` -> 0x4F08F `jmpcond 0x4F0B7`（假则 ret）；0x4F094 `local0` -> 0x4F096 `syscall 69`（PartsMotionTest）-> 0x4F099 `pushtemp` + 0x4F09A `pushtrue` + 0x4F09B `eq` -> 0x4F09C `jmpcond 0x4F0AB`；为真 0x4F0A1 `call 0x23827` -> 0x4F0A6 `jmp 0x4F089`（重测）；为假 0x4F0AB `local0` + 0x4F0AD `pushint8 1` + 0x4F0AF `add` -> 0x4F0B0 `copystack 0` -> 0x4F0B2 `jmp 0x4F089`。",
+   "confidence": "A",
+   "next": "编号范围 100..130（31 个）是写死的；`PartsMotionTest` 的返回值语义（true = 还在动）按本函数的用法推断，未与引擎侧核对"
   },
   "0x4F4B6": {
    "purpose": "位移动画停止 + 位移 Z 停止（MotionMoveStop×2、MotionMoveZStop×2、MotionMoveRStop×2；118 条指令）",
@@ -3525,10 +3525,10 @@
    "next": "这几列属于哪张表（OPTION 1336..1357 / CG 1368..1374 / 其它）未逐列定，下一步按列号对照"
   },
   "0x2A5EE": {
-   "purpose": "garr 表操作：读 garr[—]，写 garr[905]",
-   "evidence": "0x2A5EE..0x2A61E：garr_read=[]，garr_write=[905]，call=[]",
-   "confidence": "G",
-   "next": "这几列属于哪张表（OPTION 1336..1357 / CG 1368..1374 / 其它）未逐列定，下一步按列号对照"
+   "purpose": "**清空环形缓冲（0 参，22 条）**：`local0 = 5`；**while (`local0` >= 0)** `garr[905][local0] = -1`、`local0 -= 1`；循环结束后 **`g903 = 0`**、**`g904 = 0`**。",
+   "evidence": "initstack[0,1]；函数体 0x2A5EE..0x2A61D（22 条）；0x2A5F1 `pushint8 5` -> 0x2A5F3 `copystack 0`；0x2A5F5 `local0 >= 0` -> 0x2A5FA `jmpcond`（假则跳出）；循环体 0x2A5FF `local0` + 0x2A601 `pushint8 1` + 0x2A603 `neg` -> 0x2A604 `garr_write 905`（写 -1）；0x2A607 `local0` + 0x2A609 `pushint8 1` + 0x2A60B `sub` -> 0x2A60C `copystack 0` -> 0x2A60E `jmp 0x2A5F5`；0x2A613 `0` -> 0x2A615 `popglobal 903`；0x2A618 `0` -> 0x2A61A `popglobal 904`；`ret`。",
+   "confidence": "A",
+   "next": "`g903` 的语义未定（只证它被清 0）；`garr[905]` 与 0x2A712 的环形缓冲是同一张表（可互参）"
   },
   "0x2A712": {
    "purpose": "**环形缓冲写入（0 参，16 条）**：`garr[905][g904] = g902`（`pushglobal 904` 作索引、`pushglobal 902` 作值）→ `g904 = g904 + 1` → 若 **`g904 >= 5` 则 `g904 = 0`**（5 槽环形，索引 0..4）。",
