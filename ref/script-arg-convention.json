@@ -11,14 +11,17 @@
   "script-purposes-textwindow.json",
   "script-purposes-assetdispatch.json",
   "script-purposes-multistate.json",
-  "script-twin-lifts.json"
+  "script-twin-lifts.json",
+  "script-purposes-namewrappers.json",
+  "script-purposes-shapes-main.json",
+  "script-purposes-sequences.json"
  ],
  "counts": {
-  "engine": 101,
+  "engine": 103,
   "callee_engine": 1,
   "old_marked": 0,
   "unmarked": 0
  },
- "pairs": 102,
+ "pairs": 104,
  "rows": []
 }

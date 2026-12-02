@@ -23216,10 +23216,10 @@
     "BG026_020"
    ],
    "sig": "(none)",
-   "purpose": "背景装载：白の家・遠巻き（雑踏）（默认素材 `BG026_020`，变体 BG026_000/BG026_020）",
-   "purpose_evidence": "0x109D8 pushstring '白の家・遠巻き（雑踏）' → call 0x3AAEF；默认背景写 global[62]；体内 BG 串 BG026_000/BG026_020",
-   "purpose_next": null,
-   "purpose_confidence": "G"
+   "purpose": "**K8 最简背景装载族**：`0x3AAEF(地点名)` 设地点名 → `g862 = 0` → `0x15486(false,false)` 清场 → `arg4`（槽 249）缺省 **1280/2 = 640** → 按 `arg8 == -1` / 某参 == 1 选背景素材写 **`g62`** → `0x3DB1F(g62, false, 50, arg1..arg5, false)` 载入 → `g62 += 'b'` → `0x3DC4A(g62, false, 50, arg1..arg5, false)` 载第二层。本族**没有** `0x4F0B9`/`0x419B9`/`g859`/`g860` 那套变体分派（比 K1–K7 都简单）。 本函数：地点名 **`白の家・遠巻き（雑踏）`**；素材 `BG026_000` / `BG026_020` —— `arg8 == -1` → `BG026_020`；**`arg6 == 1`（槽 251）→ `BG026_000`**；其它 → `BG026_020`。",
+   "purpose_evidence": "initstack[9,0]；函数体 0x109D5..0x10A96（59 条）；0x109D8 `pushstring '白の家・遠巻き（雑踏）'` → 0x109F1 `call 0x3AAEF`；0x109F8 `g862 = 0`；0x109FD `call 0x15486`；0x10A02..0x10A11 `arg4` 缺省 640（1280/2）；0x10A13 `arg8 == -1` → 0x10A1E `g62 = 'BG026_020'`；0x10A32 `arg6 == 1`（`pushstack 251`）→ 0x10A3C `g62 = 'BG026_000'`；否则 0x10A50 `g62 = 'BG026_020'`；0x10A70 `0x3DB1F(g62, false, 50, arg1..arg5, false)` → 0x10A7D `g62 += 'b'` → 0x10A91 `0x3DC4A(...)`；`ret`。",
+   "purpose_next": "变体判据是 **arg6（槽 251）**；`arg8`/`arg6` 的语义（变体选择键）未与引擎侧核对；与 K1–K7 相比少了 `g859`/`g860` 分派 —— 这类「无变体分派」的房间有多少个未统计",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x10A98",
@@ -24280,10 +24280,10 @@
     "b"
    ],
    "sig": "(none)",
-   "purpose": "背景装载：秋の世界（默认素材 `BG103_000`）",
-   "purpose_evidence": "0x14E30 pushstring '秋の世界' → call 0x3AAEF；默认背景写 global[62]；体内 BG 串 BG103_000",
-   "purpose_next": null,
-   "purpose_confidence": "G"
+   "purpose": "**K8 最简背景装载族**：`0x3AAEF(地点名)` 设地点名 → `g862 = 0` → `0x15486(false,false)` 清场 → `arg4`（槽 249）缺省 **1280/2 = 640**、**`arg5`（槽 250）缺省 1300 − 110 = 1190** → 按 `arg8 == -1` / 某参 == 1 选背景素材写 **`g62`** → `0x3DB1F(g62, false, 50, arg1..arg5, false)` 载入 → `g62 += 'b'` → `0x3DC4A(g62, false, 50, arg1..arg5, false)` 载第二层。本族**没有** `0x4F0B9`/`0x419B9`/`g859`/`g860` 那套变体分派（比 K1–K7 都简单）。 本函数：地点名 **`秋の世界`**（其余分支与 0x109D5 同形，素材串按 diff 不同）。",
+   "purpose_evidence": "initstack[9,0]；函数体 0x14E2D..0x14E6C（60 条）；0x14E30 `pushstring '秋の世界'` → 0x14E3B `call 0x3AAEF`；`g862 = 0`；`call 0x15486`；0x14E4C..0x14E5B `arg4` 缺省 640（1280/2）；**比 0x109D5 多一段**：0x14E5D `arg5(250) == false` → 0x14E66 `pushint16 1300` + 0x14E69 `pushint8 110` + 0x14E6B `sub` → 0x14E6C `copystack 250`（=1190）；0x14E6E `arg8 == -1` → 素材 1（见 diff）；0x14E8A `arg9 == 1`（槽 254）→ 素材 2；其它 → 素材 1；载入尾部同 0x109D5（`0x3DB1F` → `g62 += 'b'` → `0x3DC4A`）。",
+   "purpose_next": "本函数是 60 条（多一条 `arg5 = 1300−110`），素材串按 diff 不同但**未逐条抄出数值**（diff 显示为 pushstring 差异，具体串已在 diff 输出里，未写进本条）；`1300−110 = 1190` 的语义（Y 偏移？）未定",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x14ED5",
@@ -24313,10 +24313,10 @@
     "BG104_000"
    ],
    "sig": "(none)",
-   "purpose": "背景装载：一本道・暗闇の木立（默认素材 `BG104_000`，变体 BG104_000/BG104_100）",
-   "purpose_evidence": "0x14ED8 pushstring '一本道・暗闇の木立' → call 0x3AAEF；默认背景写 global[62]；体内 BG 串 BG104_000/BG104_100",
-   "purpose_next": null,
-   "purpose_confidence": "G"
+   "purpose": "**K8 最简背景装载族**：`0x3AAEF(地点名)` 设地点名 → `g862 = 0` → `0x15486(false,false)` 清场 → `arg4`（槽 249）缺省 **1280/2 = 640** → 按 `arg8 == -1` / 某参 == 1 选背景素材写 **`g62`** → `0x3DB1F(g62, false, 50, arg1..arg5, false)` 载入 → `g62 += 'b'` → `0x3DC4A(g62, false, 50, arg1..arg5, false)` 载第二层。本族**没有** `0x4F0B9`/`0x419B9`/`g859`/`g860` 那套变体分派（比 K1–K7 都简单）。 本函数：地点名 **`一本道・暗闇の木立`**；素材 `BG104_000` / `BG104_100` —— `arg8 == -1` → `BG104_000`；**`arg9 == 1`（槽 254，注意不是 arg7）→ `BG104_100`**；其它 → `BG104_000`。",
+   "purpose_evidence": "initstack[9,0]；函数体 0x14ED5..0x14F96（59 条，与 0x109D5 同骨架）；**逐条 diff**（对 0x109D5 同下标比较）只有 5 处差异：；0x14ED8 `pushstring '一本道・暗闇の木立'`（原 0x109D8 的房间名）；0x14F1A `g62 = 'BG104_000'`（arg8 == -1 支，原 'BG026_020'）；0x14F2E `pushstack 254`（原 0x10A32 的 `pushstack 251`：argc=9 时 = arg6）—— **判据从 **arg6** 变成 **arg9****；0x14F38 `g62 = 'BG104_100'`（arg9 == 1 支，原 'BG026_000'）；0x14F4C `g62 = 'BG104_000'`（else 支，原 'BG026_020'）；尾部与 0x109D5 同形。",
+   "purpose_next": "同 0x109D5：`arg8`/`arg9` 的变体键语义未与引擎侧核对；本族「判据可能是 arg7 也可能是 arg9」这点需要统计",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x14F94",
@@ -24346,10 +24346,10 @@
     "BG105_000"
    ],
    "sig": "(none)",
-   "purpose": "背景装载：異世界・空（默认素材 `BG105_000`，变体 BG105_000/BG105_010）",
-   "purpose_evidence": "0x14F97 pushstring '異世界・空' → call 0x3AAEF；默认背景写 global[62]；体内 BG 串 BG105_000/BG105_010",
-   "purpose_next": null,
-   "purpose_confidence": "G"
+   "purpose": "**K8 最简背景装载族**：`0x3AAEF(地点名)` 设地点名 → `g862 = 0` → `0x15486(false,false)` 清场 → `arg4`（槽 249）缺省 **1280/2 = 640** → 按 `arg8 == -1` / 某参 == 1 选背景素材写 **`g62`** → `0x3DB1F(g62, false, 50, arg1..arg5, false)` 载入 → `g62 += 'b'` → `0x3DC4A(g62, false, 50, arg1..arg5, false)` 载第二层。本族**没有** `0x4F0B9`/`0x419B9`/`g859`/`g860` 那套变体分派（比 K1–K7 都简单）。 本函数：地点名 **`異世界・空`**；素材 `BG105_000` / `BG105_010` —— `arg8 == -1` → `BG105_000`；**`arg9 == 1`（槽 254）→ `BG105_010`**；其它 → `BG105_000`。",
+   "purpose_evidence": "initstack[9,0]；函数体 0x14F94..0x15055（59 条，与 0x109D5 同骨架）；**逐条 diff**（对 0x109D5 同下标比较）只有 5 处差异：；0x14F97 `pushstring '異世界・空'`；0x14FD1 `g62 = 'BG105_000'`（arg8 == -1 支）；0x14FE5 `pushstack 254`（判据 = arg9；原 0x10A32 是 arg7）；0x14FEF `g62 = 'BG105_010'`（arg9 == 1 支）；0x15003 `g62 = 'BG105_000'`（else 支）；尾部同形。",
+   "purpose_next": "同 0x109D5：变体键（arg8/arg9）语义未核对",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x1504B",
