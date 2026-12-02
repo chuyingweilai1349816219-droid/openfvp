@@ -178,7 +178,7 @@
   },
   "0x0E717": {
    "purpose": "场景清场重绘（变体 A，0 参）：global[862]=1 后复位 motion/prims/text，末尾按 -1 重设文本",
-   "evidence": "0x0E71A global[862]=1 → 0x0E71F call 0x3DB12 → 0x0E728 call 0x3F53E → 0x0E72D call 0x2374C → 0x0E732 call 0x3EC40 → 0x0E738 call 0x157A1 → 0x0E73D call 0x4AFB8 → 0x0E744 call 0x150CD → 0x0E74A arg=-1 调 0x3E0E5；627 个调用点",
+   "evidence": "0x0E71A global[862]=1 → 0x0E71F call 0x3DB12 → 0x0E728 call 0x3F53E → 0x0E72D call 0x2374C → 0x0E733 call 0x3EC40 → 0x0E738 call 0x157A1 → 0x0E73F call 0x4AFB8 → 0x0E744 call 0x150CD → 0x0E74A arg=-1 调 0x3E0E5；627 个调用点",
    "confidence": "G",
    "next": "-1 与 0x0E75B 的 -2 分别代表什么（文本通道？）下一步读 0x3E0E5"
   },
@@ -322,7 +322,7 @@
   },
   "0x235C9": {
    "purpose": "图元释放三连：`GraphLoad(prim, false)` → `PrimGroupOut(prim)` → `PrimSetNull(prim)`",
-   "evidence": "0x235CC pushstack 254 + pushfalse → 0x235CF syscall 22（GraphLoad）；0x235D2 syscall 75（PrimGroupOut）；0x235D7 syscall 80（PrimSetNull）；291 个调用点",
+   "evidence": "0x235CC pushstack 254 + pushfalse → 0x235CF syscall 22（GraphLoad）；0x235D4 syscall 75（PrimGroupOut）；0x235D9 syscall 80（PrimSetNull）；291 个调用点",
    "confidence": "A",
    "next": null
   },
@@ -472,7 +472,7 @@
   },
   "0x38441": {
    "purpose": "5 参状态 setter：arg3 先做 0..13 范围校验，再写 `global[854]`（值不合法时置 0）",
-   "evidence": "0x38444 arg3>=0、0x3844B arg3<=13 取 logor；不满足 → 0x38454 arg3=0；0x38460 popglobal 854；随后再按 arg2/arg1 写 g31/g32（0x38465 起）；302 调用点",
+   "evidence": "0x38444 arg3>=0、0x3844B arg3<=13 取 logor；不满足 → 0x38454 arg3=0；0x38462 popglobal 854；随后再按 arg2/arg1 写 g31/g32（0x38465 起）；302 调用点",
    "confidence": "G",
    "next": "g31/g32/g855 的语义与 0..13 的含义（章？场景？）未定，下一步读 0x38468..0x38500"
   },
@@ -778,7 +778,7 @@
   },
   "0x37217": {
    "purpose": "**UI 收起/展开动画**（2 参）：`call 0x23804(prim, 0/1)` 显隐 prim **790 / 513 / 36 / 514**；`call 0x3F389` 让 prim **514 / 37 / 552** alpha 淡到 255 或 0（时长 arg1，缺省 **120**，`g1589==1` 减半、`g1589==0` 钳 1，由 MotionAlpha 执行）；`call 0x3F436/0x3F53E` 做位移动画；收尾置 **`g53` = 「UI 已收起」**（true 收起 / false 展开）与 **`g28` = 0**（名前面板隐藏）。",
-   "evidence": "initstack[2,1]；0x37230 arg1 缺省 120；0x3723B..0x37281 g1589 的两档调整；0x3729E/0x372B3/0x372C6 `call 0x23804(790|513|36|514, 1)`，0x372D5.. 同四条传 0；0x372F2..0x37341 `call 0x3F389`（514/37/552）与 `call 0x3F53E`（37，1000）；0x37346 `pushtrue → popglobal 53` + `0 → popglobal 28`；0x373FA `pushfalse → popglobal 53` + `0 → popglobal 28`；10 个调用点",
+   "evidence": "initstack[2,1]；0x37230 arg1 缺省 120；0x3723B..0x37281 g1589 的两档调整；0x3729E 起/0x372B8/0x372CB `call 0x23804(790|513|36|514, 1)`，0x372D5.. 同四条传 0；0x372F2..0x37341 `call 0x3F389`（514/37/552）与 `call 0x3F53E`（37，1000）；0x37346 `pushtrue → popglobal 53` + `0 → popglobal 28`；0x373F9 `pushfalse → popglobal 53` + `0 → popglobal 28`；10 个调用点",
    "confidence": "A",
    "next": "0x3F53E（10 参 MotionMoveS2 执行器）的实参语义未定：下一步读 0x3F53E..0x3F5A0"
   },
@@ -928,7 +928,7 @@
   },
   "0x4ED5D": {
    "purpose": "**Parts 参数设置器**（引擎 4 参）：**arg1（槽 251）= 角色 id**（12 个调用点各传角色 id），**arg2（槽 252）= Parts 参数值**（`0x474AD` 用 `pushstack 245` 传自己的引擎 arg4 = Parts，见 §6），写 **g[433+该角色的槽号]**（433..445，槽 5 的 g438 空缺）；**arg3（槽 253）缺省 150、arg4（槽 254）缺省 0**；组内再按 `g[316+k]` 选 100/101 表页。",
-   "evidence": "0x4ED60 `pushstack 253`(引擎 arg3) == false → 0x4ED69 `pushint16 150` + `copystack 253`；0x4ED6E `pushstack 254`(引擎 arg4) == false → 0x4ED77 `pushint8 0` + `copystack 254`；0x4ED7B 起 `pushstack 251`(引擎 arg1 = 角色 id) 逐值分支：==1 → 0x4EDA8 `pushstack 252`+`popglobal 433`、==2 → 0x4EDDF `popglobal 434`、==3 → 0x4EE16 `popglobal 435`、==4 → 0x4EE4D `popglobal 436`…（继续到 g445，缺口 g438 对应角色 6）；组内 0x4ED85 `pushglobal 316` ==1 → local0=100、==0 → local0=101 （即 §4.20 的 `100+2k`/`101+2k` 表页）。调用点 `0x4756E pushint8 1` + `0x47570 pushstack 245`（0x474AD 的引擎 arg4 = Parts；旧口径记作 arg10）→ `0x47574 call`；12 个调用点 0x47574/0x478A3/0x47D92/0x480F7/0x48498/0x487E5/0x48A4A/0x48D09/0x4904A/0x49373/0x495AC/0x497E7。**第 235 轮按引擎口径改写编号**：旧稿 arg1/2/3/4 = 新 arg4/3/2/1（`argN = 255 − slot`）。",
+   "evidence": "0x4ED60 `pushstack 253`(引擎 arg3) == false → 0x4ED69 `pushint16 150` + `copystack 253`；0x4ED6E `pushstack 254`(引擎 arg4) == false → 0x4ED77 `pushint8 0` + `copystack 254`；0x4ED7B 起 `pushstack 251`(引擎 arg1 = 角色 id) 逐值分支：==1 → 0x4EDA8 `pushstack 252`+`popglobal 433`、==2 → 0x4EDE1 `popglobal 434`、==3 → 0x4EE18 `popglobal 435`、==4 → 0x4EE4F `popglobal 436`…（继续到 g445，缺口 g438 对应角色 6）；组内 0x4ED85 `pushglobal 316` ==1 → local0=100、==0 → local0=101 （即 §4.20 的 `100+2k`/`101+2k` 表页）。调用点 `0x4756E pushint8 1` + `0x47570 pushstack 245`（0x474AD 的引擎 arg4 = Parts；旧口径记作 arg10）→ `0x47574 call`；12 个调用点 0x47574/0x478A3/0x47D92/0x480F7/0x48498/0x487E5/0x48A4A/0x48D09/0x4904A/0x49373/0x495AC/0x497E7。**第 235 轮按引擎口径改写编号**：旧稿 arg1/2/3/4 = 新 arg4/3/2/1（`argN = 255 − slot`）。",
    "confidence": "A",
    "next": "arg3（槽 253，缺省 150）/arg4（槽 254，缺省 0）的名字未定；arg1 分支里 433..445 的「哪个角色 id 对哪个全局」按槽号推，下一步逐个读 0x4ED7B..0x4EE60 的分支确认"
   },
@@ -1257,8 +1257,8 @@
    "next": null
   },
   "0x36331": {
-   "purpose": "按尺寸表 B 换算：`640 × arg / 0x361FA(?)`",
-   "evidence": "0x36331 9 条：`640 s254 mul c0x361FA pushtemp div ret2`",
+   "purpose": "按尺寸表 B 换算：`640 × arg1` 交给 `0x361FA` 换算后再整除（`0x3633A call`）",
+   "evidence": "0x36331 9 条：0x36334 `pushint16 640` / 0x36337 `pushstack 254`(arg1) / 0x36339 `mul` / 0x3633A `call 0x361FA` / 0x3633F `pushtemp` / 0x36340 `div` / 0x36341 `ret2`",
    "confidence": "A",
    "next": null
   },
@@ -1527,8 +1527,8 @@
    "next": null
   },
   "0x1504B": {
-   "purpose": "**BGS 系背景载入包装（`BGS001`，3 参）**：`g862 = 0` → `0x15466(false,false)` 清场 → `0x3DB1F('BGS001', false, false, 2000, arg2, arg3, 512, 320, false)`（**512 = 1024/2**、**320 = 640/2** ⇒ 屏幕中心；`2000` 是这一支的时长/淡入量，两条 `false` 是它的开关位；`arg2`/`arg3` 原样转发）→ `0x3F6A0(0, 0, 0, false)`。",
-   "evidence": "initstack[3,0]（args 槽 252..254 = arg1..arg3）；函数体 0x1504B..0x1508A（27 条）。0x1504E `pushint8 0` → 0x15050 `popglobal 862`；0x15055 `call 0x15466`（清场）；0x1505A `pushstring 'BGS001'`；0x15063/0x15064 两个 `pushfalse`；0x15065 `pushint16 2000`；0x15068 `pushstack 253`(arg2)；0x1506A `pushstack 254`(arg3)；0x1506C..0x15072 `1024/2`；0x15075..0x15077 `640/2`；0x15078 `pushfalse` → 0x15079 `call 0x3DB1F`（9 参）；0x1507E..0x15085 `pushint8 0`×3 + `pushfalse` → 0x15085 `call 0x3F6A0`（4 参）；0x1508A `ret`。与背景族（K1/K2/K3/K4/K5）共用同一个载入器 `0x3DB1F`，但这里给的是**屏幕中心坐标**而不是 arg1..arg5。",
+   "purpose": "**BGS 系背景载入包装（`BGS001`，3 参）**：`g862 = 0` → `0x15486(false,false)` 清场 → `0x3DB1F('BGS001', false, false, 2000, arg2, arg3, 512, 320, false)`（**512 = 1024/2**、**320 = 640/2** ⇒ 屏幕中心；`2000` 是这一支的时长/淡入量，两条 `false` 是它的开关位；`arg2`/`arg3` 原样转发）→ `0x3F6A0(0, 0, 0, false)`。",
+   "evidence": "initstack[3,0]（args 槽 252..254 = arg1..arg3）；函数体 0x1504B..0x1508A（27 条）。0x1504E `pushint8 0` → 0x15050 `popglobal 862`；0x15055 `call 0x15486`（清场）；0x1505A `pushstring 'BGS001'`；0x15063/0x15064 两个 `pushfalse`；0x15065 `pushint16 2000`；0x15068 `pushstack 253`(arg2)；0x1506A `pushstack 254`(arg3)；0x1506C..0x15072 `1024/2`；0x15075..0x15077 `640/2`；0x15078 `pushfalse` → 0x15079 `call 0x3DB1F`（9 参）；0x1507E..0x15082 `pushint8 0`×3 + `pushfalse` → 0x15085 `call 0x3F6A0`（4 参）；0x1508A `ret`。与背景族（K1/K2/K3/K4/K5）共用同一个载入器 `0x3DB1F`，但这里给的是**屏幕中心坐标**而不是 arg1..arg5。",
    "confidence": "A",
    "next": "`0x3DB1F` 的 9 个形参逐个定名（这里出现 2000 / 512 / 320 与族里的 50 / arg 序列不同位），`0x3F6A0(0,0,0,false)` 的用途未读；`BGS` 与 `BG` 两种前缀的差别（BGS 是否「标题/结局专用」）待证"
   },
@@ -2230,13 +2230,13 @@
   },
   "0x3B220": {
    "purpose": "**倍率选择模态的等待循环**（8 参、21 局部）：**`arg3`/`arg4` = 鼠标光标 X/Y**（调用方 `0x50B96` 用 `InputGetCursX`(29)/`InputGetCursY`(30) 填进 local16/local17，再按 local0,local1,local16,... 的压栈顺序传入）⇒ **模态框在光标位置弹出**；`arg5`/`arg6` 恒 false（local18/19 零写点）、`arg7` 在该支为 **true**（0x5202D）、`arg8` = false；**`arg1` = `InputGetDown`(31) 的返回值、`arg2` = `InputGetState`(34) 的返回值**（`0x51EE7 → 0x51EE8 copystack 0`、`0x51EED → 0x51EEE copystack 1`）⇒ 即「本帧按下的键」与「输入状态」。进入时 `call 0x36D6E(1)` 装载倍率档位条（框 prim 192/193 + 194..204 的 x1.0..x2.8 与 x禁止 + 205/206），随后按 `test` 掩码 0/13/5/4 等确认、`g160 == 1` 并入；**返回码存在 `local12`（多值）**：调用方 `0x52055` 判 ==1、`0x52069` 判 ==2；函数末尾 `0x3B9D8 pushstack 12 → 0x3B9DA ret2` 把 local12 作为返回值。",
-   "evidence": "0x3B220 `initstack[8,21]`；0x3B223 local19 = false；0x3B228 `call 0x36D6E(1)`；0x3B22D `g74 == 1`、0x3B238 `g75 == true` 两道门；0x3B242..0x3B258 对 `slot 247`（引擎 arg1） 依次 `test` 掩码 0/13/5/4 并 OR；0x3B259 `g160 == 1` 并入；`0x3B228 call 0x36D6E(1)` 的用途第 188 轮已定 = **模态框图元装载器**（`g29 != true` 时装 prim 192/193/194…，见 §4.31）；**三个调用点（第 193 轮）**：0x3AF2C（在 `0x3AB0D` 主输入轮询/等待循环）、0x5204D（在 `0x50B96` 主菜单输入循环）、0x560BC（在 `0x54C68` alpha 动画 + PrimHit）；**调用签名（第 194 轮，0x5204D）**：`0x3B220(local0, local1, local16, local17, local18, local19, local26, false)`，返回值经 `pushtemp → copystack 27` 存进 local27，随后 `local27 == 1` 分支；**实参来源（第 195 轮，在 0x50B96 内）**：local16 ← 0x517A5、local17 ← 0x517AB、local26 ← 0x51F4F/0x51FC4/0x5202D（3 处，最后一处紧贴调用）；**local18/local19 全函数没有任何写点**（`copystack 18/19` 命中 0）⇒ 实际传的是 false/false；**arg1/arg2 = InputGetCursX/Y**：0x517A1 `syscall 29` → `pushtemp` → 0x517A5 `copystack 16`；0x517A7 `syscall 30` → `pushtemp` → 0x517AB `copystack 17`（均在 0x50B96 内）；**实参位置订正（第 196 轮末）**：调用序列是 `pushstack 0,1,16,17,18,19,26` + `pushfalse` ⇒ arg1=local0、arg2=local1、**arg3=local16（= `0x517A5 ← syscall 29 InputGetCursX`）**、**arg4=local17（= `0x517AB ← syscall 30 InputGetCursY`）**、arg5=local18(零写点)、arg6=local19(零写点)、arg7=local26（`0x5202D pushtrue → copystack 26`）、arg8=false；**arg1/arg2（第 197 轮）**：0x51EE4 `syscall 31 InputGetDown` → pushtemp → 0x51EE8 copystack 0；0x51EEA `syscall 34 InputGetState` → pushtemp → 0x51EEE copystack 1（都在 0x50B96 内）；**返回码分派（第 198 轮）**：0x52055 `local27 == 1` → 0x52069；0x52069 `local27 == 2` → 0x52078 一侧 ⇒ 返回值至少有两种；**体量实测（第 199 轮）**：`0x3B220..0x3B600` 共 417 条指令且**期间没有 `ret`** ⇒ 函数体比预想大，返回点还在更后面；**函数末尾实测（第 200 轮）**：从 0x3B220 往后第一个 `ret`/`ret2` 在 **0x3B9DA**（`ret2`），全程 **870 条指令**（0x3B220..0x3B9DA）；**返回码寄存器 local12（第 201 轮）**：`copystack 12` 共 **9 个写点** —— 0x3B26C=1、0x3B289=2、0x3B2C6=1、0x3B32C=1、0x3B34A=2、0x3B3AC=2、0x3B91D、0x3B9B9、0x3B9D1=2；末尾 0x3B9D8 `pushstack 12` → 0x3B9DA `ret2`；收尾前 0x3B9C5/0x3B9C7 `pushint8 1 / pushint8 -1` → `call 0x24093`（0x3B9CA）；**收尾调用定名（第 202 轮）**：`0x3B9CA call 0x24093(1,-1)` 的目标 `0x24093` = **动画暂停包装**（`MotionPause`+`V3DMotionPause`，A 类，24 调用点）⇒ 模态确认/退出时先暂停所有动画再返回；**两个写点条件（第 203 轮）**：`local12 = 1`（0x3B26C）← `0x3B242..0x3B25F` 的 `(slot247 test 0/13/5/4)` ∪ `g160 == 1` → 0x3B265 `call 0x3B9DC`；`local12 = 2`（0x3B289）← `0x3B273 g12 == true` 且 `0x3B27D pushstack 247 / pushint8 5 / test`；**第三个写点（第 204 轮）**：`local12 = 1`（0x3B2C6）← 条件链末尾是 `0x3B2B4 pushstack 247 / 0x3B2B6 pushint8 6 / 0x3B2B8 test`（键位 **bit 6**），同样先 `0x3B2BF call 0x3B9DC` 再赋 1⇒ 返回 1 的路径 = 「命中一组确认键（bit 0/4/5/6/13…）+ call 0x3B9DC」；`g75`（0x3B238 的门）写点 3 处（0x3EC48/0x3FA2B/0x3FA34）、读点 7 处（含 0x3B238/0x3B33E）；**槽位口径订正（第 235 轮）**：`initstack[8,21]` ⇒ args 区 = 槽 247..254，`slot 247` 就是**引擎 arg1**（旧稿误记作 arg9）；`test` 的掩码作用在 arg1（= `InputGetDown` 的键位掩码）上，与上文「arg1 = 系统键位掩码」自洽。",
+   "evidence": "0x3B220 `initstack[8,21]`；0x3B223 local19 = false；0x3B228 `call 0x36D6E(1)`；0x3B22D `g74 == 1`、0x3B238 `g75 == true` 两道门；0x3B242..0x3B258 对 `slot 247`（引擎 arg1） 依次 `test` 掩码 0/13/5/4 并 OR；0x3B259 `g160 == 1` 并入；`0x3B228 call 0x36D6E(1)` 的用途第 188 轮已定 = **模态框图元装载器**（`g29 != true` 时装 prim 192/193/194…，见 §4.31）；**三个调用点（第 193 轮）**：0x3AF2C（在 `0x3AB0D` 主输入轮询/等待循环）、0x5204D（在 `0x50B96` 主菜单输入循环）、0x560BC（在 `0x54C68` alpha 动画 + PrimHit）；**调用签名（第 194 轮，0x5204D）**：`0x3B220(local0, local1, local16, local17, local18, local19, local26, false)`，返回值经 `pushtemp → copystack 27` 存进 local27，随后 `local27 == 1` 分支；**实参来源（第 195 轮，在 0x50B96 内）**：local16 ← 0x517A5、local17 ← 0x517AB、local26 ← 0x51F4F/0x51FC4/0x5202D（3 处，最后一处紧贴调用）；**local18/local19 全函数没有任何写点**（`copystack 18/19` 命中 0）⇒ 实际传的是 false/false；**arg1/arg2 = InputGetCursX/Y**：0x517A1 `syscall 29` → `pushtemp` → 0x517A5 `copystack 16`；0x517A7 `syscall 30` → `pushtemp` → 0x517AB `copystack 17`（均在 0x50B96 内）；**实参位置订正（第 196 轮末）**：调用序列是 `pushstack 0,1,16,17,18,19,26` + `pushfalse` ⇒ arg1=local0、arg2=local1、**arg3=local16（= `0x517A5 ← syscall 29 InputGetCursX`）**、**arg4=local17（= `0x517AB ← syscall 30 InputGetCursY`）**、arg5=local18(零写点)、arg6=local19(零写点)、arg7=local26（`0x5202C pushtrue → copystack 26`）、arg8=false；**arg1/arg2（第 197 轮）**：0x51EE4 `syscall 31 InputGetDown` → pushtemp → 0x51EE8 copystack 0；0x51EEA `syscall 34 InputGetState` → pushtemp → 0x51EEE copystack 1（都在 0x50B96 内）；**返回码分派（第 198 轮）**：0x52055 `local27 == 1` → 0x52069；0x52069 `local27 == 2` → 0x52078 一侧 ⇒ 返回值至少有两种；**体量实测（第 199 轮）**：`0x3B220..0x3B600` 共 417 条指令且**期间没有 `ret`** ⇒ 函数体比预想大，返回点还在更后面；**函数末尾实测（第 200 轮）**：从 0x3B220 往后第一个 `ret`/`ret2` 在 **0x3B9DA**（`ret2`），全程 **870 条指令**（0x3B220..0x3B9DA）；**返回码寄存器 local12（第 201 轮）**：`copystack 12` 共 **9 个写点** —— 0x3B26C=1、0x3B289=2、0x3B2C6=1、0x3B32C=1、0x3B34A=2、0x3B3AC=2、0x3B91D、0x3B9B9、0x3B9D1=2；末尾 0x3B9D8 `pushstack 12` → 0x3B9DA `ret2`；收尾前 0x3B9C5/0x3B9C7 `pushint8 1 / pushint8 -1` → `call 0x24093`（0x3B9CA）；**收尾调用定名（第 202 轮）**：`0x3B9CA call 0x24093(1,-1)` 的目标 `0x24093` = **动画暂停包装**（`MotionPause`+`V3DMotionPause`，A 类，24 调用点）⇒ 模态确认/退出时先暂停所有动画再返回；**两个写点条件（第 203 轮）**：`local12 = 1`（0x3B26C）← `0x3B242..0x3B25F` 的 `(slot247 test 0/13/5/4)` ∪ `g160 == 1` → 0x3B265 `call 0x3B9DC`；`local12 = 2`（0x3B289）← `0x3B273 g12 == true` 且 `0x3B27D pushstack 247 / pushint8 5 / test`；**第三个写点（第 204 轮）**：`local12 = 1`（0x3B2C6）← 条件链末尾是 `0x3B2B4 pushstack 247 / 0x3B2B6 pushint8 6 / 0x3B2B8 test`（键位 **bit 6**），同样先 `0x3B2BF call 0x3B9DC` 再赋 1⇒ 返回 1 的路径 = 「命中一组确认键（bit 0/4/5/6/13…）+ call 0x3B9DC」；`g75`（0x3B238 的门）写点 3 处（0x3EC48/0x3FA2B/0x3FA34）、读点 7 处（含 0x3B238/0x3B33E）；**槽位口径订正（第 235 轮）**：`initstack[8,21]` ⇒ args 区 = 槽 247..254，`slot 247` 就是**引擎 arg1**（旧稿误记作 arg9）；`test` 的掩码作用在 arg1（= `InputGetDown` 的键位掩码）上，与上文「arg1 = 系统键位掩码」自洽。",
    "confidence": "G",
    "next": "剩余 6 个 `local12` 写点（0x3B32C/0x3B34A/0x3B3AC/0x3B91D/0x3B9B9/0x3B9D1）的条件；`0x3B9DC` 已在第 206 轮定名（模态框收尾：隐藏 prim 192 + MotionAnimStop），`g74` 语义待查"
   },
   "0x3B9DC": {
    "purpose": "**模态框收尾**（无参、1 局部）：**`g74` 是三态（-1 / 0 / 1）**，三个值的产生点已全部定位；**读点只用 `==1` / `!=0` / `>=1` 三种判据，没有 `== -1`** ⇒ `-1` 是「真但不等于 1」的第三态（初始/特殊态：`0x3E866` 那处由 `g1552 ∈ {1,2,3}` 等条件触发，`g1552` 是 **OPTION 键 3** 的值，见 §4.26 的键表），`0` 假、`1` 正常真，`g74 != 0` 时 `call 0x23804(192, 0)` 隐藏模态框 prim **192**，再 `syscall 46 MotionAnimStop(192)` 停掉该图元的动画。`0x3B220` 里每次「确认」（返回 1）前都会先调它。",
-   "evidence": "0x3B9DC `initstack[0,1]`；0x3B9DF `g74 != 0` 门控（0x3B9E5）；0x3B9EA/0x3B9ED `call 0x23804(192,0)`（PrimSetDraw 包装，见 §4.24）；0x3B9F4 `pushint16 192` → 0x3B9F7 `syscall 46 MotionAnimStop`；调用点：0x3B265、0x3B2BF（都在 0x3B220 的「返回 1」路径上）；**`g74` 的读写面（第 208 轮）**：写点 **9 处**（`0x363F6`、`0x3E12F`、`0x3E139`、`0x3E866`、`0x3EADC`、`0x3EAE6` …），读点 **18 处**（`0x23D50`、`0x34FC2`、`0x350C8`、`0x3574F`、`0x3585D`、`0x3AE9A` …）⇒ `g74` 是被多子系统共用的状态旗标，不专属模态框；**`g74` 三态（第 209 轮）**：成对写点 0x3E121..0x3E139 = `if (g74 == -1) g74 = 1; else g74 = 0`（`0x3E12F` / `0x3E139`）⇒ g74 至少有 -1 这个特殊态，不是 bool；**又一个写点（第 210 轮）**：`0x363F4/0x363F6 pushint8 0 → popglobal 74` = g74 显式清 0（该处上下文先 `0x363EF call 0x23804(0)…`）；**`g74` 三值产生点（第 212 轮，逐个看写点前一条）**：`-1` ← `0x3E866`（前一条是 `neg`，即 `-1`）；`0` ← `0x363F6` / `0x3E139` / `0x3EAE6`（`pushint8 0`）；`1` ← `0x3E12F`（-1→1 的切换支）/ `0x3EADC`（`pushint8 1`）；**读点判据（第 213 轮）**：`0x23D50` = `g74 >= 1`（op 0x25 实为 ge）；`0x34FC2`/`0x350C8`/`0x3AE9A` = `g74 == 1`；`0x3574F`/`0x3585D` = `g74 != 0`⇒ 没有任何读点判 `== -1`，-1 只在「!=0」意义下为真；**`-1` 触发条件（第 214 轮）**：`0x3E849..0x3E85D` 是 `g1552 == 1 || == 2 || == 3` 的 OR 链，成立后 `0x3E863 pushint8 1 → 0x3E865 neg → 0x3E866 popglobal 74`（把 1 取负成 -1）⇒ `g74 = -1` 与 **OPTION 键 3（g1552）的取值 1/2/3** 相关",
+   "evidence": "0x3B9DC `initstack[0,1]`；0x3B9DF `g74 != 0` 门控（0x3B9E5）；0x3B9EA/0x3B9EF `call 0x23804(192,0)`（PrimSetDraw 包装，见 §4.24）；0x3B9F4 `pushint16 192` → 0x3B9F7 `syscall 46 MotionAnimStop`；调用点：0x3B265、0x3B2BF（都在 0x3B220 的「返回 1」路径上）；**`g74` 的读写面（第 208 轮）**：写点 **9 处**（`0x363F6`、`0x3E12F`、`0x3E139`、`0x3E866`、`0x3EADC`、`0x3EAE6` …），读点 **18 处**（`0x23D50`、`0x34FC2`、`0x350C8`、`0x3574F`、`0x3585D`、`0x3AE9A` …）⇒ `g74` 是被多子系统共用的状态旗标，不专属模态框；**`g74` 三态（第 209 轮）**：成对写点 0x3E121..0x3E139 = `if (g74 == -1) g74 = 1; else g74 = 0`（`0x3E12F` / `0x3E139`）⇒ g74 至少有 -1 这个特殊态，不是 bool；**又一个写点（第 210 轮）**：`0x363F4/0x363F4 pushint8 0 → popglobal 74` = g74 显式清 0（该处上下文先 `0x363EF call 0x23804(0)…`）；**`g74` 三值产生点（第 212 轮，逐个看写点前一条）**：`-1` ← `0x3E866`（前一条是 `neg`，即 `-1`）；`0` ← `0x363F6` / `0x3E139` / `0x3EAE6`（`pushint8 0`）；`1` ← `0x3E12F`（-1→1 的切换支）/ `0x3EADC`（`pushint8 1`）；**读点判据（第 213 轮）**：`0x23D50` = `g74 >= 1`（op 0x25 实为 ge）；`0x34FC2`/`0x350C8`/`0x3AE9A` = `g74 == 1`；`0x3574F`/`0x3585D` = `g74 != 0`⇒ 没有任何读点判 `== -1`，-1 只在「!=0」意义下为真；**`-1` 触发条件（第 214 轮）**：`0x3E849..0x3E85D` 是 `g1552 == 1 || == 2 || == 3` 的 OR 链，成立后 `0x3E863 pushint8 1 → 0x3E865 neg → 0x3E866 popglobal 74`（把 1 取负成 -1）⇒ `g74 = -1` 与 **OPTION 键 3（g1552）的取值 1/2/3** 相关",
    "confidence": "A",
    "next": "`g74 = -1` 的完整条件还含 `0x3E840` 之前的分支（本轮只读到 g1552 那一段）：下一步读 `0x3E7F0..0x3E848`，把 -1 的完整触发式写出来"
   },
@@ -2410,7 +2410,7 @@
   },
   "0x426A7": {
    "purpose": "**现行 Movie（OP/ED）播放器**（`initstack[2,1]`，257 条，4 个调用点）：`arg1` = 影片号（`-1` ⇒ 走拆除分支 `0x428C8`）；`arg2` 归一成 0/1。播放：置 `g285 = 1` → `0x42255(false)`（音乐淡出）→ 拼 `movie/` + `IntToText(arg1,2)` + **`.wmv`** → `Movie(path,false)`；成功则 prim 292 装载（`0x234E5(292,false,-2)`、`0x35CF2(292,1024,640)`）→ 淡出其它图元 769/770/771/772/773/774/776 → **`MovieState(1)` 轮询**（每帧 `ThreadNext`，直到返回值 `!= true`，期间 `InputGetState` 的 bit 3/1 可提前跳出）→ 收尾按 `arg2` 选 `0x42AC6(50,0/‑2,…)`，再 `MovieStop` + 把 768/772/773/774 重新显示。",
-   "evidence": "0x426AA..0x426B0 `arg1 == -1` → `jmpcond 0x428C8`（拆除）；0x426B7..0x426C0 `arg2 == false` → 0；0x426C2 `g285 = 1`；0x426C7..0x426C8 `call 0x42255(false)`；0x426CD `pushstring 'movie/'`、0x426DE `syscall 24 IntToText(arg1,2)`、0x426E7 `pushstring '.wmv'` → 0x426F4 `syscall 61 Movie`；0x426F8..0x426FA 成功（`!= false`）→ `jmpcond 0x42709` → 0x4274F，失败（`== false`）→ 0x426FF `jmp 0x4282E`；**0x42704 `jmp 0x4270E` 无任何跳转目标指向它，且它紧跟在 0x426FF 的无条件 `jmp` 之后 ⇒ 0x42704 与 0x4270E（`.mpg` 回退段 0x4270E..0x4274A）都是不可达死代码**；0x4274F `pushint16 292` + `pushfalse` + `pushint8 2`/`neg` → 0x42756 `call 0x234E5`；0x4275E `pushint16 1024`/`640` → `0x35CF2`；0x427D1..0x427F9 对 769/770/771/772/773/774/776 七个 prim `call 0x23804`（隐藏）；0x427FE `pushint8 1` → 0x42800 `syscall 62 MovieState`；0x42804..0x42806 `pushtemp != true` → `jmpcond 0x4282E`（结束）；0x4280B `call 0x23827`(ThreadNext)、0x42810/0x42817 `syscall 34 InputGetState` 的 `test 3`/`test 1` OR → 命中即 `jmp 0x4282E`，否则 `jmp 0x427FE` 回圈；0x4282E..0x42854 按 `arg2 != 1`（0x42838 `pushint8 50`+六个 false → `call 0x42AC6`）或 `== 1`（0x4284A `pushint8 50`+`-2` → 同）收尾；0x42859 `syscall 63 MovieStop`；0x4285C..0x4287F 把 774/768/773/772 重新 `call 0x23804(…,1)`（显示）。",
+   "evidence": "0x426AA..0x426B0 `arg1 == -1` → `jmpcond 0x428C8`（拆除）；0x426B7..0x426C0 `arg2 == false` → 0；0x426C2 `g285 = 1`；0x426C7..0x426C8 `call 0x42255(false)`；0x426CD `pushstring 'movie/'`、0x426DE `syscall 24 IntToText(arg1,2)`、0x426E7 `pushstring '.wmv'` → 0x426F4 `syscall 61 Movie`；0x426F8..0x426FA 成功（`!= false`）→ `jmpcond 0x42709` → 0x4274F，失败（`== false`）→ 0x426FF `jmp 0x4282E`；**0x42704 `jmp 0x4270E` 无任何跳转目标指向它，且它紧跟在 0x426FF 的无条件 `jmp` 之后 ⇒ 0x42704 与 0x4270E（`.mpg` 回退段 0x4270E..0x4274A）都是不可达死代码**；0x4274F `pushint16 292` + `pushfalse` + `pushint8 2`/`neg` → 0x42756 `call 0x234E5`；0x4275E `pushint16 1024`/`640` → `0x35CF2`；0x427D1..0x427F9 对 769/770/771/772/773/774/776 七个 prim `call 0x23804`（隐藏）；0x427FE `pushint8 1` → 0x42800 `syscall 62 MovieState`；0x42804..0x42803 `pushtemp != true` → `jmpcond 0x4282E`（结束）；0x4280B `call 0x23827`(ThreadNext)、0x42810/0x42817 `syscall 34 InputGetState` 的 `test 3`/`test 1` OR → 命中即 `jmp 0x4282E`，否则 `jmp 0x427FE` 回圈；0x4282E..0x42854 按 `arg2 != 1`（0x42838 `pushint8 50`+六个 false → `call 0x42AC6`）或 `== 1`（0x4284A `pushint8 50`+`-2` → 同）收尾；0x42859 `syscall 63 MovieStop`；0x4285C..0x4287F 把 774/768/773/772 重新 `call 0x23804(…,1)`（显示）。",
    "confidence": "A",
    "next": "① `0x428C8` 拆除分支的完整步骤；② `g285` 的读者；③ `.mpg` 回退段是否在更早版本里可达（与零调用的 `0x4297B` 对照）。"
   },
@@ -3430,13 +3430,13 @@
   },
   "0x0E79F": {
    "purpose": "场景清场重绘（变体 -3，0 参）：与 0x0E717 同构，末尾把 -3 交给 0x3E0E5",
-   "evidence": "0x0E79F..0x0E7BA 与 0x0E717..0x0E754 逐条同构，唯一差异 0x0E7B6 pushint8 3/neg",
+   "evidence": "0x0E79F..0x0E7BA 与 0x0E717..0x0E754 逐条同构，唯一差异 0x0E7C5 pushint8 3/neg",
    "confidence": "A",
    "next": null
   },
   "0x0E7E3": {
    "purpose": "场景清场重绘（变体 -4，0 参）：同构，末尾 -4 交给 0x3E0E5",
-   "evidence": "同 0x0E79F，差异 0x0E7FA pushint8 4/neg",
+   "evidence": "同 0x0E79F，差异 0x0E809 pushint8 4/neg",
    "confidence": "A",
    "next": null
   },
@@ -3628,7 +3628,7 @@
   },
   "0x3631F": {
    "purpose": "按尺寸表 A 换算：`1024 × arg / 0x360D5(?)`（返回换算后的比例值）",
-   "evidence": "0x3631F 9 条：`1024 s254 mul c0x360D5 pushtemp div ret2`",
+   "evidence": "0x3631F 9 条：`1024 s254 mul c0x360CD pushtemp div ret2`",
    "confidence": "A",
    "next": null
   },
@@ -4113,8 +4113,8 @@
    "next": "这几列属于哪张表（OPTION 1336..1357 / CG 1368..1374 / 其它）未逐列定，下一步按列号对照"
   },
   "0x72BA3": {
-   "purpose": "百分比换算：`arg2 × 10 × arg3 / arg1`，再经 `0x72FA3` 取整",
-   "evidence": "0x72BA3 15 条：`s252 10 mul s253 mul s254 div copystack s0 c0x72FA3 pushtemp ret2`",
+   "purpose": "百分比换算：`arg2 × 10 × arg3 / arg1`，再经 `0x72BB5 call 0x72FA3` 取整",
+   "evidence": "0x72BA3 15 条：0x72BA6 `pushstack 252`(arg1) / 0x72BA8 `pushint8 10` / 0x72BAA `mul` / 0x72BAB `pushstack 253`(arg2) / 0x72BAD `mul` / 0x72BAE `pushstack 254`(arg3) / 0x72BB0 `div` / 0x72BB1 `copystack 0` / 0x72BB5 `call 0x72FA3` / 0x72BBA `pushtemp` / 0x72BBB `ret2`",
    "confidence": "A",
    "next": null
   },
@@ -4233,34 +4233,34 @@
    "next": null
   },
   "0x10102": {
-   "purpose": "**背景装载（`異界１`，K1 骨架）**：`0x3AA57('異界１')` 设地点名 → `g862 = 0`（场景类别）→ `0x15466(false,false)` 清场 → **arg4 缺省 = 1280/2 = 640** → 按 `arg8`/`arg7`/`g859`/`g860` 选背景素材写入 **`g62`（当前背景名）** → `0x3DB1F(g62, false, 50, arg1..arg5, false)` 载入背景 → `g62 += 'b'` → `0x3DC4A(g62, false, 50, arg1..arg5, false)` 再载入一层（`b` 后缀）。本条所有分支都写同一个素材 `BG017_000`（異界１ 只有一张）。",
-   "evidence": "initstack[9,0]（args 槽 246..254）；函数体 0x10102..0x1027E（130 条）。0x10105 `pushstring '異界１'` → 0x1010E `call 0x3AA57`（地点名设置）；0x10113 `pushint8 0` → 0x10115 `popglobal 862`；0x1011A `call 0x15466`（清场）；0x1011F `pushstack 249`(arg4)+`pushfalse`+`eq` → 0x10123 `jmpcond 0x10130`；0x10128 `pushint16 1280`+`pushint8 2`+`div` → 0x1012E `copystack 249`（arg4 缺省 640）。**素材分派**：0x10130 `pushstack 253`(arg8) == −1（`pushint8 1`+`neg`）→ 0x1013B `g62 = 'BG017_000'` → jmp 尾部；否则 0x1014F `arg7 != false` 才进：arg7 == 1 → 0x101C7、== 2 → 0x101F3、== 3 → 0x1022B、其它/ false → 0x1018F。0x1018F 的条件：`(g860 == 254) || (g860 == 253 && g859 >= 1)` 为真 → 0x101E8；否则 `g859 >= 1` → 0x101C7；再否则 `g62 = 'BG017_000'`（0x101B3）→ 尾部。0x101C7/0x101F3/0x1022B 三支都先 `0x41999(510, 0, false, false, false)`（0x101CF/0x101FB/0x10233）再写 `g62 = 'BG017_000'`；0x101F3 支另调 `0x4F0B9(1, -1, 253, false, false)`（0x10216）；0x101E8 支以 `g860 == 253` 为门、0x10220 支以 `g860 == 252` 为门。**尾部（0x10247..0x10279）**：`0x3DB1F(g62, false, 50, arg1..arg5, false)`（0x10258）→ `g62 = g62 + 'b'`（0x10260 `pushstring 'b'`+`add`+`popglobal 62`）→ `0x3DC4A(g62, false, 50, arg1..arg5, false)`（0x10279）→ `ret`。",
+   "purpose": "**背景装载（`異界１`，K1 骨架）**：`0x3AAEF('異界１')` 设地点名 → `g862 = 0`（场景类别）→ `0x15486(false,false)` 清场 → **arg4 缺省 = 1280/2 = 640** → 按 `arg8`/`arg7`/`g859`/`g860` 选背景素材写入 **`g62`（当前背景名）** → `0x3DB1F(g62, false, 50, arg1..arg5, false)` 载入背景 → `g62 += 'b'` → `0x3DC4A(g62, false, 50, arg1..arg5, false)` 再载入一层（`b` 后缀）。本条所有分支都写同一个素材 `BG017_000`（異界１ 只有一张）。",
+   "evidence": "initstack[9,0]（args 槽 246..254）；函数体 0x10102..0x1027E（130 条）。0x10105 `pushstring '異界１'` → 0x1010E `call 0x3AAEF`（地点名设置）；0x10113 `pushint8 0` → 0x10115 `popglobal 862`；0x1011A `call 0x15486`（清场）；0x1011F `pushstack 249`(arg4)+`pushfalse`+`eq` → 0x10123 `jmpcond 0x10130`；0x10128 `pushint16 1280`+`pushint8 2`+`div` → 0x1012E `copystack 249`（arg4 缺省 640）。**素材分派**：0x10130 `pushstack 253`(arg8) == −1（`pushint8 1`+`neg`）→ 0x1013B `g62 = 'BG017_000'` → jmp 尾部；否则 0x1014F `arg7 != false` 才进：arg7 == 1 → 0x101C7、== 2 → 0x101F3、== 3 → 0x1022B、其它/ false → 0x1018F。0x1018F 的条件：`(g860 == 254) || (g860 == 253 && g859 >= 1)` 为真 → 0x101E8；否则 `g859 >= 1` → 0x101C7；再否则 `g62 = 'BG017_000'`（0x101B3）→ 尾部。0x101C7/0x101F3/0x1022B 三支都先 `0x419B9(510, 0, false, false, false)`（0x101CF/0x101FB/0x10233）再写 `g62 = 'BG017_000'`；0x101F3 支另调 `0x4F0B9(1, -1, 253, false, false)`（0x10216）；0x101E8 支以 `g860 == 253` 为门、0x10220 支以 `g860 == 252` 为门。**尾部（0x10247..0x10279）**：`0x3DB1F(g62, false, 50, arg1..arg5, false)`（0x10258）→ `g62 = g62 + 'b'`（0x10260 `pushstring 'b'`+`add`+`popglobal 62`）→ `0x3DC4A(g62, false, 50, arg1..arg5, false)`（0x10279）→ `ret`。",
    "confidence": "A",
-   "next": "`0x3DB1F`/`0x3DC4A`（背景载入双层，最后两个 call）与 `0x41999(510,...)` 的形参语义未读；`g859`/`g860` 的语义未定（本轮只证明它们是素材分派的条件）；同类 K2/K3 骨架（125/112 条）的成员有多个素材变体，需按本条同样的读法逐个确认。"
+   "next": "`0x3DB1F`/`0x3DC4A`（背景载入双层，最后两个 call）与 `0x419B9(510,...)` 的形参语义未读；`g859`/`g860` 的语义未定（本轮只证明它们是素材分派的条件）；同类 K2/K3 骨架（125/112 条）的成员有多个素材变体，需按本条同样的读法逐个确认。"
   },
   "0x0E827": {
-   "purpose": "**背景装载（`管理人室`，K2 骨架：多变体）**：`0x3AA57('管理人室')` 设地点名 → `g862 = 1`（场景类别）→ `0x15466(false,false)` 清场 → **arg4 缺省 = 1280/2 = 640** → 按 `arg8`/`arg7`/`g859`/`g860`/`arg9` 选背景素材写 **`g62`**（本房间素材：`BG001_000` / `BG001_010` / `BG001_020` / `BG001_030`）→ `0x3DB1F(g62, false, 50, arg1..arg5, false)` 载入 → `g62 += 'b'` → `0x3DC4A(g62, false, 50, arg1..arg5, false)` 载第二层。",
-   "evidence": "initstack[9,0]（args 槽 246..254）；函数体 0x0E827..0x0E9A8（125 条）。0x0E82A `pushstring '管理人室'` → 0x0E835 `call 0x3AA57`；0x0E83A `pushint8 1` → 0x0E83C `popglobal 862`；0x0E841 `call 0x15466`；0x0E846 `arg4==false` → 0x0E84F `1280/2` → 0x0E855 `copystack 249`（缺省 640）。**分派**：`arg8 == −1`（0x0E857..0x0E85D）→ 0x0E862 `g62='BG001_000'` → END；否则 `arg7`：==1 → 0x0E8EE（`g62='BG001_000'`）；==2 → 0x0E90D（`g62='BG001_010'` + 0x0E923 `call 0x4F0B9(1, -1, 253, false, false)`）；==3 → 0x0E938（`arg9 == 1` → `g62='BG001_030'`，否则 `g62='BG001_020'` + 0x0E96C `call 0x4F0B9(1, -1, 252, false, false)`）；其它/false → 0x0E8B6：`(g860 == 254) || (g860 == 253 && g859 >= 1)` 为真 → 0x0E902（`g860 == 253` → 0x0E92D 那支；否则 `g62='BG001_010'` + `0x4F0B9(1,-1,253,…)`）；否则 `g859 >= 1` → 0x0E8EE（`BG001_000`）；再否则 0x0E8DA `g62='BG001_000'`。**尾部**：0x0E982 `call 0x3DB1F(g62,false,50,arg1..arg5,false)` → 0x0E98F `g62 += 'b'` → 0x0E9A3 `call 0x3DC4A(g62,…)` → `ret`。",
+   "purpose": "**背景装载（`管理人室`，K2 骨架：多变体）**：`0x3AAEF('管理人室')` 设地点名 → `g862 = 1`（场景类别）→ `0x15486(false,false)` 清场 → **arg4 缺省 = 1280/2 = 640** → 按 `arg8`/`arg7`/`g859`/`g860`/`arg9` 选背景素材写 **`g62`**（本房间素材：`BG001_000` / `BG001_010` / `BG001_020` / `BG001_030`）→ `0x3DB1F(g62, false, 50, arg1..arg5, false)` 载入 → `g62 += 'b'` → `0x3DC4A(g62, false, 50, arg1..arg5, false)` 载第二层。",
+   "evidence": "initstack[9,0]（args 槽 246..254）；函数体 0x0E827..0x0E9A8（125 条）。0x0E82A `pushstring '管理人室'` → 0x0E835 `call 0x3AAEF`；0x0E83A `pushint8 1` → 0x0E83C `popglobal 862`；0x0E841 `call 0x15486`；0x0E846 `arg4==false` → 0x0E84F `1280/2` → 0x0E855 `copystack 249`（缺省 640）。**分派**：`arg8 == −1`（0x0E857..0x0E85D）→ 0x0E862 `g62='BG001_000'` → END；否则 `arg7`：==1 → 0x0E8EE（`g62='BG001_000'`）；==2 → 0x0E90D（`g62='BG001_010'` + 0x0E923 `call 0x4F0B9(1, -1, 253, false, false)`）；==3 → 0x0E938（`arg9 == 1` → `g62='BG001_030'`，否则 `g62='BG001_020'` + 0x0E96C `call 0x4F0B9(1, -1, 252, false, false)`）；其它/false → 0x0E8B6：`(g860 == 254) || (g860 == 253 && g859 >= 1)` 为真 → 0x0E902（`g860 == 253` → 0x0E92D 那支；否则 `g62='BG001_010'` + `0x4F0B9(1,-1,253,…)`）；否则 `g859 >= 1` → 0x0E8EE（`BG001_000`）；再否则 0x0E8DA `g62='BG001_000'`。**尾部**：0x0E982 `call 0x3DB1F(g62,false,50,arg1..arg5,false)` → 0x0E98F `g62 += 'b'` → 0x0E9A3 `call 0x3DC4A(g62,…)` → `ret`。",
    "confidence": "A",
-   "next": "`0x3DB1F`/`0x3DC4A`/`0x4F0B9`/`0x3AA57` 的形参语义未读；`g859`/`g860` 只证是分派条件、语义未定；`arg9` 只在 `arg7 == 3` 一支参与选 020/030，含义未定"
+   "next": "`0x3DB1F`/`0x3DC4A`/`0x4F0B9`/`0x3AAEF` 的形参语义未读；`g859`/`g860` 只证是分派条件、语义未定；`arg9` 只在 `arg7 == 3` 一支参与选 020/030，含义未定"
   },
   "0x10280": {
-   "purpose": "**背景装载（`異界２`，K3 骨架：单素材）**：`0x3AA57('異界２')` → `g862 = 0` → `0x15466(false,false)` 清场 → arg4 缺省 640 → 按 `arg8`/`arg7`/`g859`/`g860` 分派，但**所有分支都写同一张 `BG018_000`** → `0x3DB1F(g62,…)` 载入 → `g62 += 'b'` → `0x3DC4A(g62,…)` 载第二层。",
-   "evidence": "initstack[9,0]；函数体 0x10280..0x103D5（112 条）。0x10283 `pushstring '異界２'` → 0x1028C `call 0x3AA57`；0x10291 `pushint8 0` → 0x10293 `popglobal 862`；0x10298 `call 0x15466`；0x1029D..0x102AC `arg4` 缺省 640。`arg8 == −1` → 0x102B9 `g62='BG018_000'`；`arg7 == 1` → 0x10345、==2 → 0x10364（+`0x4F0B9(1,-1,253,…)`）、==3 → 0x1038F；其它/false → 0x1030D 的 `(g860==254)||(g860==253&&g859>=1)` 链 —— **五支全部写 `BG018_000`**（`異界２` 只有一张底图）。尾部 0x103AF `0x3DB1F(...)` → 0x103BB `g62 += 'b'` → 0x103D0 `0x3DC4A(...)` → `ret`。",
+   "purpose": "**背景装载（`異界２`，K3 骨架：单素材）**：`0x3AAEF('異界２')` → `g862 = 0` → `0x15486(false,false)` 清场 → arg4 缺省 640 → 按 `arg8`/`arg7`/`g859`/`g860` 分派，但**所有分支都写同一张 `BG018_000`** → `0x3DB1F(g62,…)` 载入 → `g62 += 'b'` → `0x3DC4A(g62,…)` 载第二层。",
+   "evidence": "initstack[9,0]；函数体 0x10280..0x103D5（112 条）。0x10283 `pushstring '異界２'` → 0x1028C `call 0x3AAEF`；0x10291 `pushint8 0` → 0x10293 `popglobal 862`；0x10298 `call 0x15486`；0x1029D..0x102AC `arg4` 缺省 640。`arg8 == −1` → 0x102B9 `g62='BG018_000'`；`arg7 == 1` → 0x10345、==2 → 0x10364（+`0x4F0B9(1,-1,253,…)`）、==3 → 0x1038F；其它/false → 0x1030D 的 `(g860==254)||(g860==253&&g859>=1)` 链 —— **五支全部写 `BG018_000`**（`異界２` 只有一张底图）。尾部 0x103AF `0x3DB1F(...)` → 0x103BB `g62 += 'b'` → 0x103D0 `0x3DC4A(...)` → `ret`。",
    "confidence": "A",
    "next": "与 0x0E827 同一族但只有单素材；`arg7 == 2` 那支仍带 `0x4F0B9(1,-1,253,...)` 调用，说明该调用与「选素材」无关（可能是遮罩/淡入设置），语义待读"
   },
   "0x14BC3": {
-   "purpose": "**背景装载（`一本道`，K5 骨架：最短形态）**：`0x3AA57('一本道')` → `g862 = 0` → `0x15466(false,false)` 清场 → arg4 缺省 640 → `arg8 == −1` 与否则**两条路都写 `BG100_000`** → `0x3DB1F(g62,…)` 载入 → `g62 += 'b'` → `0x3DC4A(g62,…)` 载第二层。",
-   "evidence": "initstack[9,0]；函数体 0x14BC3..0x14C56（52 条）。0x14BC6 `pushstring '一本道'` → 0x14BCF `call 0x3AA57`；0x14BD4 `pushint8 0` → 0x14BD6 `popglobal 862`；0x14BDB `call 0x15466`；0x14BE0..0x14BEF `arg4` 缺省 640；0x14BF1 `arg8 == −1` → 0x14BFC `g62='BG100_000'` → 0x14C1F 尾部；否则 0x14C10 `g62='BG100_000'` 直接落进尾部。尾部 0x14C30 `0x3DB1F(...)` → 0x14C3C `g62 += 'b'` → 0x14C51 `0x3DC4A(...)` → `ret`。",
+   "purpose": "**背景装载（`一本道`，K5 骨架：最短形态）**：`0x3AAEF('一本道')` → `g862 = 0` → `0x15486(false,false)` 清场 → arg4 缺省 640 → `arg8 == −1` 与否则**两条路都写 `BG100_000`** → `0x3DB1F(g62,…)` 载入 → `g62 += 'b'` → `0x3DC4A(g62,…)` 载第二层。",
+   "evidence": "initstack[9,0]；函数体 0x14BC3..0x14C56（52 条）。0x14BC6 `pushstring '一本道'` → 0x14BCF `call 0x3AAEF`；0x14BD4 `pushint8 0` → 0x14BD6 `popglobal 862`；0x14BDB `call 0x15486`；0x14BE0..0x14BEF `arg4` 缺省 640；0x14BF1 `arg8 == −1` → 0x14BFC `g62='BG100_000'` → 0x14C1F 尾部；否则 0x14C10 `g62='BG100_000'` 直接落进尾部。尾部 0x14C30 `0x3DB1F(...)` → 0x14C3C `g62 += 'b'` → 0x14C51 `0x3DC4A(...)` → `ret`。",
    "confidence": "A",
    "next": "K5 形态里 `arg7`/`arg9`/`g859`/`g860` 完全没被读（无变体分派）；`0x3DB1F`/`0x3DC4A` 的形参仍未读"
   },
   "0x0F1A0": {
-   "purpose": "**背景装载（`加奈の部屋`，K4 骨架：多变体 + `arg9` 特例）**：`0x3AA57('加奈の部屋')` 设地点名 → `g862 = 1`（场景类别）→ `0x15466(false,false)` 清场 → **arg4 缺省 = 1280/2 = 640** → 按 `arg8`/`arg7`/`arg9`/`g859`/`g860` 选背景素材写 **`g62`**（本房间素材：`BG005_000` / `BG005_010` / `BG005_020` / `BG005_030` / **`BG005_500`**）→ `0x3DB1F(g62, false, 50, arg1..arg5, false)` 载入 → `g62 += 'b'` → `0x3DC4A(g62, false, 50, arg1..arg5, false)` 载第二层。K4 与 K2（`0x0E827`）的区别就是多了一条 **`arg9 == 1 ⇒ BG005_500`** 的快路。",
-   "evidence": "initstack[9,0]（args 槽 246..254）；函数体 0x0F1A0..0x0F341（132 条）。0x0F1A3 `pushstring '加奈の部屋'` → 0x0F1B0 `call 0x3AA57`；0x0F1B5 `pushint8 1` → 0x0F1B7 `popglobal 862`；0x0F1BC `call 0x15466`；0x0F1C1..0x0F1D0 `arg4` 缺省 640。**素材分派事实（逐支地址）**：① 0x0F1D2 `arg8 == −1`（`pushint8 1`+`neg`）→ 0x0F1DD `g62='BG005_000'`（0x0F1E9）→ jmp END；② 0x0F269 `arg9 == 1` → 0x0F273 `g62='BG005_500'`（0x0F27F）→ jmp END（K4 特有）；③ 0x0F287 `g62='BG005_000'`（0x0F293）→ jmp END（默认/`g859 >= 1` 侧）；④ 0x0F29B `g860 == 253` → 0x0F2A6 `g62='BG005_010'` + 0x0F2BC `call 0x4F0B9(1, -1, 253, false, false)` → END；⑤ 0x0F2C6 `g860 == 252` → 0x0F2D1 `arg9 == 1` ? `g62='BG005_030'`（0x0F2DB）: `g62='BG005_020'`（0x0F2EF）+ 0x0F305 `call 0x4F0B9(1, -1, 252, false, false)` → END；分派入口 0x0F1F1 起是 `arg7`（==1/==2/==3/其它）与 0x0F231 起的 `(g860 == 254) || (g860 == 253 && g859 >= 1)` 链。**尾部**：0x0F31B `call 0x3DB1F(g62,false,50,arg1..arg5,false)` → 0x0F328 `g62 += 'b'` → 0x0F33C `call 0x3DC4A(g62,…)` → `ret`。",
+   "purpose": "**背景装载（`加奈の部屋`，K4 骨架：多变体 + `arg9` 特例）**：`0x3AAEF('加奈の部屋')` 设地点名 → `g862 = 1`（场景类别）→ `0x15486(false,false)` 清场 → **arg4 缺省 = 1280/2 = 640** → 按 `arg8`/`arg7`/`arg9`/`g859`/`g860` 选背景素材写 **`g62`**（本房间素材：`BG005_000` / `BG005_010` / `BG005_020` / `BG005_030` / **`BG005_500`**）→ `0x3DB1F(g62, false, 50, arg1..arg5, false)` 载入 → `g62 += 'b'` → `0x3DC4A(g62, false, 50, arg1..arg5, false)` 载第二层。K4 与 K2（`0x0E827`）的区别就是多了一条 **`arg9 == 1 ⇒ BG005_500`** 的快路。",
+   "evidence": "initstack[9,0]（args 槽 246..254）；函数体 0x0F1A0..0x0F341（132 条）。0x0F1A3 `pushstring '加奈の部屋'` → 0x0F1B0 `call 0x3AAEF`；0x0F1B5 `pushint8 1` → 0x0F1B7 `popglobal 862`；0x0F1BC `call 0x15486`；0x0F1C1..0x0F1D0 `arg4` 缺省 640。**素材分派事实（逐支地址）**：① 0x0F1D2 `arg8 == −1`（`pushint8 1`+`neg`）→ 0x0F1DD `g62='BG005_000'`（0x0F1E9）→ jmp END；② 0x0F269 `arg9 == 1` → 0x0F273 `g62='BG005_500'`（0x0F27F）→ jmp END（K4 特有）；③ 0x0F287 `g62='BG005_000'`（0x0F293）→ jmp END（默认/`g859 >= 1` 侧）；④ 0x0F29B `g860 == 253` → 0x0F2A6 `g62='BG005_010'` + 0x0F2BC `call 0x4F0B9(1, -1, 253, false, false)` → END；⑤ 0x0F2C6 `g860 == 252` → 0x0F2D1 `arg9 == 1` ? `g62='BG005_030'`（0x0F2DB）: `g62='BG005_020'`（0x0F2EF）+ 0x0F305 `call 0x4F0B9(1, -1, 252, false, false)` → END；分派入口 0x0F1F1 起是 `arg7`（==1/==2/==3/其它）与 0x0F231 起的 `(g860 == 254) || (g860 == 253 && g859 >= 1)` 链。**尾部**：0x0F31B `call 0x3DB1F(g62,false,50,arg1..arg5,false)` → 0x0F328 `g62 += 'b'` → 0x0F33C `call 0x3DC4A(g62,…)` → `ret`。",
    "confidence": "A",
-   "next": "`0x3DB1F`/`0x3DC4A`/`0x4F0B9`/`0x3AA57` 的形参语义未读；`g859`/`g860` 语义未定；`arg7 == 2/3` 两支的完整跳转链未逐条列（其余分支已按地址写清）"
+   "next": "`0x3DB1F`/`0x3DC4A`/`0x4F0B9`/`0x3AAEF` 的形参语义未读；`g859`/`g860` 语义未定；`arg7 == 2/3` 两支的完整跳转链未逐条列（其余分支已按地址写清）"
   }
  }
 }

@@ -68,7 +68,8 @@ def parse(body, ins):
         return None
     gate = ops[i][1][0]
     cmp_op = ops[i + 2][0]
-    gate_pc = ops[i + 2][2]
+    gate_pc = ops[i][2]          # pushglobal 的地址
+    eq_pc = ops[i + 2][2]
     jmp_pc = ops[i + 3][2]
     i += 4
     # TextColor(4 字面量)
@@ -79,14 +80,16 @@ def parse(body, ins):
         return None
     win = ops[i][1][0]
     color = (ops[i + 1][1][0], ops[i + 2][1][0], ops[i + 3][1][0])
-    color_pc = ops[i + 4][2]
+    color_pc = ops[i + 4][2]     # syscall 112
+    win_pc = ops[i][2]
     i += 5
     # TextClear
     if not (i + 1 < len(ops) and ops[i][0] == 'pushint8'
             and ops[i + 1][0] == 'syscall' and ops[i + 1][1] == [111]
             and ops[i][1][0] == win):
         return None
-    clear_pc = ops[i + 1][2]
+    clear_pc = ops[i + 1][2]     # syscall 111
+    clear_win_pc = ops[i][2]
     i += 2
     # TextPrint(win, gT)
     if not (i + 2 < len(ops) and ops[i][0] == 'pushint8'
@@ -94,13 +97,15 @@ def parse(body, ins):
             and ops[i + 2][0] == 'syscall' and ops[i + 2][1] == [123]):
         return None
     txtglob = ops[i + 1][1][0]
-    print_pc = ops[i + 2][2]
+    print_pc = ops[i + 2][2]     # syscall 123
+    print_win_pc = ops[i][2]
     i += 3
     # 写回窗口状态
     if not (i + 1 < len(ops) and ops[i][0] == 'pushint8'
             and ops[i + 1][0] == 'popglobal' and ops[i + 1][1] == [gate]):
         return None
     newstate = ops[i][1][0]
+    state_pc_push = ops[i][2]
     state_pc = ops[i + 1][2]
     i += 2
     # 显示版：g101 = win
@@ -108,6 +113,7 @@ def parse(body, ins):
     if (i + 1 < len(ops) and ops[i][0] == 'pushint8'
             and ops[i + 1][0] == 'popglobal' and ops[i + 1][1] == [101]):
         active = ops[i][1][0]
+        active_pc_push = ops[i][2]
         active_pc = ops[i + 1][2]
         i += 2
     # 尾
@@ -129,10 +135,13 @@ def parse(body, ins):
     if not (i + 1 < len(ops) and ops[i][0] == 'ret' and ops[i + 1][0] == 'ret'):
         return None
     return {'pairs': pairs, 'gate': gate, 'cmp': cmp_op, 'gate_pc': gate_pc,
+            'eq_pc': eq_pc,
             'jmp_pc': jmp_pc, 'win': win, 'color': color, 'color_pc': color_pc,
             'clear_pc': clear_pc, 'print_pc': print_pc, 'txtglob': txtglob,
-            'newstate': newstate, 'state_pc': state_pc, 'active': active,
+            'newstate': newstate, 'state_pc': state_pc,
+            'state_pc_push': state_pc_push, 'active': active,
             'active_pc': active_pc if active is not None else None,
+            'active_pc_push': (active_pc_push if active is not None else None),
             'tail': tail, 'tail_pc': tail_pc}
 
 
@@ -199,8 +208,8 @@ def main():
                              pairs[len(prefix)][1]))
             i += 3
         ev = ('0x%05X `initstack[0,0]`；' % f + '；'.join(prefix)
-              + '；0x%05X `pushglobal %d`+`pushint8 1`+`%s`+`jmpcond`（%s 时才执行下面一段）'
-              % (d['gate_pc'], d['gate'], d['cmp'],
+              + '；0x%05X `pushglobal %d` + `pushint8 1` + 0x%05X `%s` + `jmpcond`（%s 时才执行下面一段）'
+              % (d['gate_pc'], d['gate'], d['eq_pc'], d['cmp'],
                  'g%d %s 1' % (d['gate'], cmp_txt))
               + '；0x%05X `syscall 112` TextColor(%d,%d,%d,%d)'
               % (d['color_pc'], d['win'], d['color'][0], d['color'][1],
@@ -208,10 +217,11 @@ def main():
               + '；0x%05X `syscall 111` TextClear(%d)' % (d['clear_pc'], d['win'])
               + '；0x%05X `syscall 123` TextPrint(%d, g%d)'
               % (d['print_pc'], d['win'], d['txtglob'])
-              + '；0x%05X `pushint8 %d`+`popglobal %d`'
-              % (d['state_pc'], d['newstate'], d['gate'])
-              + ('；0x%05X `pushint8 %d`+`popglobal 101`（当前活动窗口）'
-                 % (d['active_pc'], d['active']) if d['active'] is not None else '')
+              + '；0x%05X `pushint8 %d` + 0x%05X `popglobal %d`'
+              % (d['state_pc_push'], d['newstate'], d['state_pc'], d['gate'])
+              + ('；0x%05X `pushint8 %d` + 0x%05X `popglobal 101`（当前活动窗口）'
+                 % (d['active_pc_push'], d['active'], d['active_pc'])
+                 if d['active'] is not None else '')
               + '；0x%05X %s' % (d['tail_pc'],
                                  '`pushtrue`+`popglobal 251`（窗口可见）' if mode == '显示'
                                  else '`pushfalse`+`popglobal 251`（窗口不可见）')

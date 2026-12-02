@@ -372,7 +372,7 @@
     "BG029_000",
     "BG029_000"
    ],
-   "purpose": "**活孪生骨架的另一条语句（A：逐条比对）**：与活函数 `0x10102` 的指令骨架逐条同一（opcode 序列 / `call` 目标 / 全局号 / 槽号 / `syscall` 号全同，130 条指令一一对应），**只有 10 处立即数不同**（字符串 `旅先の旅籠`、`BG029_000`、`BG029_000`、`BG029_000`、`BG029_000`、`BG029_000`）。⇒ 同一句型的另一条语句，语义随活孪生 `0x10102`：**背景装载（`異界１`，K1 骨架）**：`0x3AA57('異界１')` 设地点名 → `g862 = 0`（场景类",
+   "purpose": "**活孪生骨架的另一条语句（A：逐条比对）**：与活函数 `0x10102` 的指令骨架逐条同一（opcode 序列 / `call` 目标 / 全局号 / 槽号 / `syscall` 号全同，130 条指令一一对应），**只有 10 处立即数不同**（字符串 `旅先の旅籠`、`BG029_000`、`BG029_000`、`BG029_000`、`BG029_000`、`BG029_000`）。⇒ 同一句型的另一条语句，语义随活孪生 `0x10102`：**背景装载（`異界１`，K1 骨架）**：`0x3AAEF('異界１')` 设地点名 → `g862 = 0`（场景类",
    "purpose_evidence": "活孪生 `0x10102`（130 条指令，confidence=A）；本条 `0x10B70`（130 条）。骨架键一致（pushint*/pushstring 立即数抹平后逐条相等）。逐条差异 10 处：0x10B73[pushstring] `pushstring ['旅先の旅籠']` → 活侧 `['異界１']`；0x10B85[pushint8] `pushint8 [1]` → 活侧 `[0]`；0x10BAD[pushstring] `pushstring ['BG029_000']` → 活侧 `['BG017_000']`；0x10C25[pushstring] `pushstring ['BG029_000']` → 活侧 `['BG017_000']`；0x10C39[pushint16] `pushint16 [610]` → 活侧 `[510]`；0x10C46[pushstring] `pushstring ['BG029_000']` → 活侧 `['BG017_000']`；0x10C65[pushint16] `pushint16 [610]` → 活侧 `[510]`；0x10C72[pushstring] `pushstring ['BG029_000']` → 活侧 `['BG017_000']`；…共 10 处。",
    "purpose_confidence": "A",
    "purpose_next": null
@@ -410,7 +410,7 @@
     "BG030_000",
     "BG030_000"
    ],
-   "purpose": "**活孪生骨架的另一条语句（A：逐条比对）**：与活函数 `0x10102` 的指令骨架逐条同一（opcode 序列 / `call` 目标 / 全局号 / 槽号 / `syscall` 号全同，130 条指令一一对应），**只有 9 处立即数不同**（字符串 `朝霧の街`、`BG030_000`、`BG030_000`、`BG030_000`、`BG030_000`、`BG030_000`）。⇒ 同一句型的另一条语句，语义随活孪生 `0x10102`：**背景装载（`異界１`，K1 骨架）**：`0x3AA57('異界１')` 设地点名 → `g862 = 0`（场景类",
+   "purpose": "**活孪生骨架的另一条语句（A：逐条比对）**：与活函数 `0x10102` 的指令骨架逐条同一（opcode 序列 / `call` 目标 / 全局号 / 槽号 / `syscall` 号全同，130 条指令一一对应），**只有 9 处立即数不同**（字符串 `朝霧の街`、`BG030_000`、`BG030_000`、`BG030_000`、`BG030_000`、`BG030_000`）。⇒ 同一句型的另一条语句，语义随活孪生 `0x10102`：**背景装载（`異界１`，K1 骨架）**：`0x3AAEF('異界１')` 设地点名 → `g862 = 0`（场景类",
    "purpose_evidence": "活孪生 `0x10102`（130 条指令，confidence=A）；本条 `0x10CF2`（130 条）。骨架键一致（pushint*/pushstring 立即数抹平后逐条相等）。逐条差异 9 处：0x10CF5[pushstring] `pushstring ['朝霧の街']` → 活侧 `['異界１']`；0x10D2D[pushstring] `pushstring ['BG030_000']` → 活侧 `['BG017_000']`；0x10DA5[pushstring] `pushstring ['BG030_000']` → 活侧 `['BG017_000']`；0x10DB9[pushint16] `pushint16 [620]` → 活侧 `[510]`；0x10DC6[pushstring] `pushstring ['BG030_000']` → 活侧 `['BG017_000']`；0x10DE5[pushint16] `pushint16 [620]` → 活侧 `[510]`；0x10DF2[pushstring] `pushstring ['BG030_000']` → 活侧 `['BG017_000']`；0x10E1D[pushint16] `pushint16 [620]` → 活侧 `[510]`；…共 9 处。",
    "purpose_confidence": "A",
    "purpose_next": null
@@ -448,7 +448,7 @@
     "BG032_000",
     "BG032_000"
    ],
-   "purpose": "**活孪生骨架的另一条语句（A：逐条比对）**：与活函数 `0x10102` 的指令骨架逐条同一（opcode 序列 / `call` 目标 / 全局号 / 槽号 / `syscall` 号全同，130 条指令一一对应），**只有 10 处立即数不同**（字符串 `とある名もないふたりの話・遊郭「いざなぎ」・建物の中`、`BG032_000`、`BG032_000`、`BG032_000`、`BG032_000`、`BG032_000`）。⇒ 同一句型的另一条语句，语义随活孪生 `0x10102`：**背景装载（`異界１`，K1 骨架）**：`0x3AA57('異界１')` 设地点名 → `g862 = 0`（场景类",
+   "purpose": "**活孪生骨架的另一条语句（A：逐条比对）**：与活函数 `0x10102` 的指令骨架逐条同一（opcode 序列 / `call` 目标 / 全局号 / 槽号 / `syscall` 号全同，130 条指令一一对应），**只有 10 处立即数不同**（字符串 `とある名もないふたりの話・遊郭「いざなぎ」・建物の中`、`BG032_000`、`BG032_000`、`BG032_000`、`BG032_000`、`BG032_000`）。⇒ 同一句型的另一条语句，语义随活孪生 `0x10102`：**背景装载（`異界１`，K1 骨架）**：`0x3AAEF('異界１')` 设地点名 → `g862 = 0`（场景类",
    "purpose_evidence": "活孪生 `0x10102`（130 条指令，confidence=A）；本条 `0x1105E`（130 条）。骨架键一致（pushint*/pushstring 立即数抹平后逐条相等）。逐条差异 10 处：0x11061[pushstring] `pushstring ['とある名もないふたりの話・遊郭「いざなぎ」・建物の中']` → 活侧 `['異界１']`；0x1109D[pushint8] `pushint8 [1]` → 活侧 `[0]`；0x110C5[pushstring] `pushstring ['BG032_000']` → 活侧 `['BG017_000']`；0x1113D[pushstring] `pushstring ['BG032_000']` → 活侧 `['BG017_000']`；0x11151[pushint16] `pushint16 [640]` → 活侧 `[510]`；0x1115E[pushstring] `pushstring ['BG032_000']` → 活侧 `['BG017_000']`；0x1117D[pushint16] `pushint16 [640]` → 活侧 `[510]`；0x1118A[pushstring] `pushstring ['BG032_000']` → 活侧 `['BG017_000']`；…共 10 处。",
    "purpose_confidence": "A",
    "purpose_next": null
@@ -514,7 +514,7 @@
     "BG045_000",
     "BG045_000"
    ],
-   "purpose": "**活孪生骨架的另一条语句（A：逐条比对）**：与活函数 `0x0E827` 的指令骨架逐条同一（opcode 序列 / `call` 目标 / 全局号 / 槽号 / `syscall` 号全同，125 条指令一一对应），**只有 7 处立即数不同**（字符串 `学校・放送室`、`BG045_000`、`BG045_000`、`BG045_000`、`BG045_010`、`BG045_030`、`BG045_020`）。⇒ 同一句型的另一条语句，语义随活孪生 `0x0E827`：**背景装载（`管理人室`，K2 骨架：多变体）**：`0x3AA57('管理人室')` 设地点名 → `g862 = ",
+   "purpose": "**活孪生骨架的另一条语句（A：逐条比对）**：与活函数 `0x0E827` 的指令骨架逐条同一（opcode 序列 / `call` 目标 / 全局号 / 槽号 / `syscall` 号全同，125 条指令一一对应），**只有 7 处立即数不同**（字符串 `学校・放送室`、`BG045_000`、`BG045_000`、`BG045_000`、`BG045_010`、`BG045_030`、`BG045_020`）。⇒ 同一句型的另一条语句，语义随活孪生 `0x0E827`：**背景装载（`管理人室`，K2 骨架：多变体）**：`0x3AAEF('管理人室')` 设地点名 → `g862 = ",
    "purpose_evidence": "活孪生 `0x0E827`（125 条指令，confidence=A）；本条 `0x123BB`（125 条）。骨架键一致（pushint*/pushstring 立即数抹平后逐条相等）。逐条差异 7 处：0x123BE[pushstring] `pushstring ['学校・放送室']` → 活侧 `['管理人室']`；0x123FA[pushstring] `pushstring ['BG045_000']` → 活侧 `['BG001_000']`；0x12472[pushstring] `pushstring ['BG045_000']` → 活侧 `['BG001_000']`；0x12486[pushstring] `pushstring ['BG045_000']` → 活侧 `['BG001_000']`；0x124A5[pushstring] `pushstring ['BG045_010']` → 活侧 `['BG001_010']`；0x124DA[pushstring] `pushstring ['BG045_030']` → 活侧 `['BG001_030']`；0x124EE[pushstring] `pushstring ['BG045_020']` → 活侧 `['BG001_020']`。",
    "purpose_confidence": "A",
    "purpose_next": null
@@ -552,7 +552,7 @@
     "BG049_000",
     "BG049_000"
    ],
-   "purpose": "**活孪生骨架的另一条语句（A：逐条比对）**：与活函数 `0x0E827` 的指令骨架逐条同一（opcode 序列 / `call` 目标 / 全局号 / 槽号 / `syscall` 号全同，125 条指令一一对应），**只有 8 处立即数不同**（字符串 `商店街・路地裏`、`BG049_000`、`BG049_000`、`BG049_000`、`BG049_010`、`BG049_030`、`BG049_020`）。⇒ 同一句型的另一条语句，语义随活孪生 `0x0E827`：**背景装载（`管理人室`，K2 骨架：多变体）**：`0x3AA57('管理人室')` 设地点名 → `g862 = ",
+   "purpose": "**活孪生骨架的另一条语句（A：逐条比对）**：与活函数 `0x0E827` 的指令骨架逐条同一（opcode 序列 / `call` 目标 / 全局号 / 槽号 / `syscall` 号全同，125 条指令一一对应），**只有 8 处立即数不同**（字符串 `商店街・路地裏`、`BG049_000`、`BG049_000`、`BG049_000`、`BG049_010`、`BG049_030`、`BG049_020`）。⇒ 同一句型的另一条语句，语义随活孪生 `0x0E827`：**背景装载（`管理人室`，K2 骨架：多变体）**：`0x3AAEF('管理人室')` 设地点名 → `g862 = ",
    "purpose_evidence": "活孪生 `0x0E827`（125 条指令，confidence=A）；本条 `0x12C23`（125 条）。骨架键一致（pushint*/pushstring 立即数抹平后逐条相等）。逐条差异 8 处：0x12C26[pushstring] `pushstring ['商店街・路地裏']` → 活侧 `['管理人室']`；0x12C3C[pushint8] `pushint8 [0]` → 活侧 `[1]`；0x12C64[pushstring] `pushstring ['BG049_000']` → 活侧 `['BG001_000']`；0x12CDC[pushstring] `pushstring ['BG049_000']` → 活侧 `['BG001_000']`；0x12CF0[pushstring] `pushstring ['BG049_000']` → 活侧 `['BG001_000']`；0x12D0F[pushstring] `pushstring ['BG049_010']` → 活侧 `['BG001_010']`；0x12D44[pushstring] `pushstring ['BG049_030']` → 活侧 `['BG001_030']`；0x12D58[pushstring] `pushstring ['BG049_020']` → 活侧 `['BG001_020']`。",
    "purpose_confidence": "A",
    "purpose_next": null
@@ -590,7 +590,7 @@
     "BG052_000",
     "BG052_000"
    ],
-   "purpose": "**活孪生骨架的另一条语句（A：逐条比对）**：与活函数 `0x0E827` 的指令骨架逐条同一（opcode 序列 / `call` 目标 / 全局号 / 槽号 / `syscall` 号全同，125 条指令一一对应），**只有 7 处立即数不同**（字符串 `商店街・銭湯「はなのゆ」・内部`、`BG052_000`、`BG052_000`、`BG052_000`、`BG052_010`、`BG052_030`、`BG052_020`）。⇒ 同一句型的另一条语句，语义随活孪生 `0x0E827`：**背景装载（`管理人室`，K2 骨架：多变体）**：`0x3AA57('管理人室')` 设地点名 → `g862 = ",
+   "purpose": "**活孪生骨架的另一条语句（A：逐条比对）**：与活函数 `0x0E827` 的指令骨架逐条同一（opcode 序列 / `call` 目标 / 全局号 / 槽号 / `syscall` 号全同，125 条指令一一对应），**只有 7 处立即数不同**（字符串 `商店街・銭湯「はなのゆ」・内部`、`BG052_000`、`BG052_000`、`BG052_000`、`BG052_010`、`BG052_030`、`BG052_020`）。⇒ 同一句型的另一条语句，语义随活孪生 `0x0E827`：**背景装载（`管理人室`，K2 骨架：多变体）**：`0x3AAEF('管理人室')` 设地点名 → `g862 = ",
    "purpose_evidence": "活孪生 `0x0E827`（125 条指令，confidence=A）；本条 `0x13176`（125 条）。骨架键一致（pushint*/pushstring 立即数抹平后逐条相等）。逐条差异 7 处：0x13179[pushstring] `pushstring ['商店街・銭湯「はなのゆ」・内部']` → 活侧 `['管理人室']`；0x131C7[pushstring] `pushstring ['BG052_000']` → 活侧 `['BG001_000']`；0x1323F[pushstring] `pushstring ['BG052_000']` → 活侧 `['BG001_000']`；0x13253[pushstring] `pushstring ['BG052_000']` → 活侧 `['BG001_000']`；0x13272[pushstring] `pushstring ['BG052_010']` → 活侧 `['BG001_010']`；0x132A7[pushstring] `pushstring ['BG052_030']` → 活侧 `['BG001_030']`；0x132BB[pushstring] `pushstring ['BG052_020']` → 活侧 `['BG001_020']`。",
    "purpose_confidence": "A",
    "purpose_next": null
@@ -628,7 +628,7 @@
     "BG053_000",
     "BG053_000"
    ],
-   "purpose": "**活孪生骨架的另一条语句（A：逐条比对）**：与活函数 `0x0E827` 的指令骨架逐条同一（opcode 序列 / `call` 目标 / 全局号 / 槽号 / `syscall` 号全同，125 条指令一一对应），**只有 7 处立即数不同**（字符串 `商店街・銭湯「はなのゆ」・女湯、脱衣所`、`BG053_000`、`BG053_000`、`BG053_000`、`BG053_010`、`BG053_030`、`BG053_020`）。⇒ 同一句型的另一条语句，语义随活孪生 `0x0E827`：**背景装载（`管理人室`，K2 骨架：多变体）**：`0x3AA57('管理人室')` 设地点名 → `g862 = ",
+   "purpose": "**活孪生骨架的另一条语句（A：逐条比对）**：与活函数 `0x0E827` 的指令骨架逐条同一（opcode 序列 / `call` 目标 / 全局号 / 槽号 / `syscall` 号全同，125 条指令一一对应），**只有 7 处立即数不同**（字符串 `商店街・銭湯「はなのゆ」・女湯、脱衣所`、`BG053_000`、`BG053_000`、`BG053_000`、`BG053_010`、`BG053_030`、`BG053_020`）。⇒ 同一句型的另一条语句，语义随活孪生 `0x0E827`：**背景装载（`管理人室`，K2 骨架：多变体）**：`0x3AAEF('管理人室')` 设地点名 → `g862 = ",
    "purpose_evidence": "活孪生 `0x0E827`（125 条指令，confidence=A）；本条 `0x1330F`（125 条）。骨架键一致（pushint*/pushstring 立即数抹平后逐条相等）。逐条差异 7 处：0x13312[pushstring] `pushstring ['商店街・銭湯「はなのゆ」・女湯、脱衣所']` → 活侧 `['管理人室']`；0x13368[pushstring] `pushstring ['BG053_000']` → 活侧 `['BG001_000']`；0x133E0[pushstring] `pushstring ['BG053_000']` → 活侧 `['BG001_000']`；0x133F4[pushstring] `pushstring ['BG053_000']` → 活侧 `['BG001_000']`；0x13413[pushstring] `pushstring ['BG053_010']` → 活侧 `['BG001_010']`；0x13448[pushstring] `pushstring ['BG053_030']` → 活侧 `['BG001_030']`；0x1345C[pushstring] `pushstring ['BG053_020']` → 活侧 `['BG001_020']`。",
    "purpose_confidence": "A",
    "purpose_next": null
@@ -666,7 +666,7 @@
     "BG065_000",
     "BG065_000"
    ],
-   "purpose": "**活孪生骨架的另一条语句（A：逐条比对）**：与活函数 `0x0E827` 的指令骨架逐条同一（opcode 序列 / `call` 目标 / 全局号 / 槽号 / `syscall` 号全同，125 条指令一一对应），**只有 8 处立即数不同**（字符串 `灯台・バルコニー`、`BG065_000`、`BG065_000`、`BG065_000`、`BG065_010`、`BG065_030`、`BG065_020`）。⇒ 同一句型的另一条语句，语义随活孪生 `0x0E827`：**背景装载（`管理人室`，K2 骨架：多变体）**：`0x3AA57('管理人室')` 设地点名 → `g862 = ",
+   "purpose": "**活孪生骨架的另一条语句（A：逐条比对）**：与活函数 `0x0E827` 的指令骨架逐条同一（opcode 序列 / `call` 目标 / 全局号 / 槽号 / `syscall` 号全同，125 条指令一一对应），**只有 8 处立即数不同**（字符串 `灯台・バルコニー`、`BG065_000`、`BG065_000`、`BG065_000`、`BG065_010`、`BG065_030`、`BG065_020`）。⇒ 同一句型的另一条语句，语义随活孪生 `0x0E827`：**背景装载（`管理人室`，K2 骨架：多变体）**：`0x3AAEF('管理人室')` 设地点名 → `g862 = ",
    "purpose_evidence": "活孪生 `0x0E827`（125 条指令，confidence=A）；本条 `0x14116`（125 条）。骨架键一致（pushint*/pushstring 立即数抹平后逐条相等）。逐条差异 8 处：0x14119[pushstring] `pushstring ['灯台・バルコニー']` → 活侧 `['管理人室']`；0x14131[pushint8] `pushint8 [0]` → 活侧 `[1]`；0x14159[pushstring] `pushstring ['BG065_000']` → 活侧 `['BG001_000']`；0x141D1[pushstring] `pushstring ['BG065_000']` → 活侧 `['BG001_000']`；0x141E5[pushstring] `pushstring ['BG065_000']` → 活侧 `['BG001_000']`；0x14204[pushstring] `pushstring ['BG065_010']` → 活侧 `['BG001_010']`；0x14239[pushstring] `pushstring ['BG065_030']` → 活侧 `['BG001_030']`；0x1424D[pushstring] `pushstring ['BG065_020']` → 活侧 `['BG001_020']`。",
    "purpose_confidence": "A",
    "purpose_next": null
@@ -707,7 +707,7 @@
     ".mpg"
    ],
    "purpose": "**早期版 Movie（OP/ED）播放器**（`initstack[4,1]`，122 条，**零调用**）：`arg1` = 影片号（`false`/0 ⇒ 走停止分支）、`arg2` = 播放模式（`1/2/3` ⇒ 把 prim 292 加入组 `12/11/5`，缺省 1）、`arg3` = alpha（缺省 255）、`arg4` = blend（缺省 0）。播放分支：拼 `movie/` + `IntToText(arg1, 2)` + **`.mpg`** → `Movie(path,false)`；成功则 prim 292 装载（`0x234E5(292,false,-2)`）→ 宽高 800×600（`0x35CF2`）→ `PrimSetAlpha`/`PrimSetBlend` → 按 `arg2` 分组。停止分支：`MovieStop` + `0x235C9(292)`（图元释放三连）。",
-   "purpose_evidence": "0x4297E..0x42989 `arg1 == false` → 0；0x4298B..0x42990 `arg1 == 0` → `jmpcond 0x42AB9`（停止）；0x42995 `pushstring 'movie/'`→`copystack 0`；0x429A0..0x429AA `local0 + IntToText(arg1,2)`（0x429A4 `pushint8 2`、0x429A6 `syscall 24 IntToText`）；0x429AD..0x429B7 追加 `pushstring '.mpg'`；0x429B9 `Movie(local0, false)`（`syscall 61`）；0x429C0..0x429C2 `pushtemp == false` ⇒ `jmp 0x42AB9`（打开失败即停止）；0x429D6 `pushint16 292` + `pushfalse` + `pushint8 2`/`neg` → 0x429DD `call 0x234E5`；0x429E2 `pushint16 800`/`600` → 0x429EB `call 0x35CF2`（图元宽高）；0x429F9 `pushint16 255` 缺省 alpha → 0x42A03 `syscall 77 PrimSetAlpha`；0x42A0F `pushint8 0` 缺省 blend → 0x42A18 `syscall 78 PrimSetBlend`；0x42A24 `pushint8 1` 缺省模式；0x42A2D `arg2 == 1` → 0x42A38 `PrimSetAlpha(292,200)`、0x42A40 `PrimSetBlend(292,0)`、0x42A4D `call 0x35A57(292,400,300,false)`、0x42A59 `call 0x35D14(292,0,0)`、0x42A67 `syscall 91 PrimSetZ(292,3600)`、0x42A75 `syscall 82 PrimSetRS(292,4000)`、0x42A7D `call 0x2361E(292,12)`；`arg2 == 2` → 组 11（0x42A96）；`arg2 == 3` → 组 5（0x42AAF）；停止分支 0x42AB9 `syscall 63 MovieStop` + 0x42ABF `call 0x235C9(292)`。**零调用**：全脚本无 `call` 指向、也不在 39 个 ThreadStart 字面量里 ⇒ 被现行播放器 `0x426A7` 取代。",
+   "purpose_evidence": "0x4297E..0x42989 `arg1 == false` → 0；0x4298B..0x42990 `arg1 == 0` → `jmpcond 0x42AB9`（停止）；0x42995 `pushstring 'movie/'`→`copystack 0`；0x429A0..0x429AA `local0 + IntToText(arg1,2)`（0x429A4 `pushint8 2`、0x429A6 `syscall 24 IntToText`）；0x429AD..0x429B7 追加 `pushstring '.mpg'`；0x429B9 `Movie(local0, false)`（`syscall 61`）；0x429C0..0x429BF `pushtemp == false` ⇒ `jmp 0x42AB9`（打开失败即停止）；0x429D6 `pushint16 292` + `pushfalse` + `pushint8 2`/`neg` → 0x429DD `call 0x234E5`；0x429E2 `pushint16 800`/`600` → 0x429EB `call 0x35CF2`（图元宽高）；0x429F9 `pushint16 255` 缺省 alpha → 0x42A03 `syscall 77 PrimSetAlpha`；0x42A0F `pushint8 0` 缺省 blend → 0x42A18 `syscall 78 PrimSetBlend`；0x42A24 `pushint8 1` 缺省模式；0x42A2D `arg2 == 1` → 0x42A38 `PrimSetAlpha(292,200)`、0x42A40 `PrimSetBlend(292,0)`、0x42A4D `call 0x35A57(292,400,300,false)`、0x42A59 `call 0x35D14(292,0,0)`、0x42A67 `syscall 91 PrimSetZ(292,3600)`、0x42A75 `syscall 82 PrimSetRS(292,4000)`、0x42A7D `call 0x2361E(292,12)`；`arg2 == 2` → 组 11（0x42A96）；`arg2 == 3` → 组 5（0x42AAF）；停止分支 0x42AB9 `syscall 63 MovieStop` + 0x42ABF `call 0x235C9(292)`。**零调用**：全脚本无 `call` 指向、也不在 39 个 ThreadStart 字面量里 ⇒ 被现行播放器 `0x426A7` 取代。",
    "purpose_confidence": "A",
    "purpose_next": "① 谁曾经调用它（无调用点 ⇒ 只能是更早版本脚本残留）；② `arg2` 的 1/2/3 三档是否对应 OP/ED/预告（下一步比对 `0x426A7` 的分组写法）。"
   },
@@ -751,7 +751,7 @@
    "garr": [],
    "strings": [],
    "purpose": "**图元 188/189 的「停动画 → 释放 → 重装 + 重新配置」总收尾**（`initstack[8,2]`，121 条）：① 六次停动画 `MotionMoveStop(188/189)`、`MotionMoveZStop(188/189)`、`MotionAlphaStop(188/189)`；② `0x235C9(188)`、`0x235C9(189)` 释放两枚图元；③ 参数归一化（`arg3 += 90`；`arg4` 缺省 2000、`arg5` 缺省 0、`arg6` 缺省 2000、`arg7` 缺省 **1280/2 = 640**、`arg8` 缺省 **720/2 + 50 = 410**）；④ `g161 = 0`；⑤ `0x2354B(188, arg1, 12, false)` 重新装素材；⑥ 用 `0x3633D`/`0x36344`（尺寸表换算）把 `arg7`/`arg8` 换成实际像素后调 `0x35A57` 落位；⑦ `0x35D14(188, arg4, arg5)` 设坐标、`PrimSetZ(188, arg6)`、`PrimSetRS(188, arg7, arg8)`、`PrimSetAlpha(188,255)`、`GraphRGB(188, g196, g197, g198)`；⑧ `g70 = 0`。",
-   "purpose_evidence": "0x3DD64..0x3DD85 六个 Stop（`MotionMoveStop(188)`/`(189)`、`MotionMoveZStop`、`MotionAlphaStop`）；0x3DD88/0x3DD90 `call 0x235C9(188)`/`(189)`；0x3DD98 `pushint16 188`→`copystack 1`（local1 = 188）；0x3DD9D..0x3DDBC `arg2 == false → 0`；0x3DDC2..0x3DDD8 `arg3 + 90`；0x3DDDA..0x3DDF3 `arg4` 缺省 2000；0x3DDF5..0x3DDFF `arg5` 缺省 0；0x3DE03..0x3DE12 `arg6` 缺省 2000；0x3DE14..0x3DE26 `arg7` 缺省 1280/2 = 640；0x3DE1D..0x3DE26 `arg8` 缺省 720/2 + 50 = 410；0x3DE28 `pushint8 0`→`popglobal 161`；0x3DE2D `pushint16 188`+`pushstack 247`（arg1）+`pushint8 12`+`pushfalse`→0x3DE35 `call 0x2354B`；0x3DE3A..0x3DE4F `0x3633D(local1, arg7)` 与 `0x36344(arg7, arg8)` 换算后 → `call 0x35A57`；0x3DE54..0x3DE5A `call 0x35D14(188, arg4, arg5)`；0x3DE63 `PrimSetZ(188, arg6)`；0x3DE6C `PrimSetRS(188, arg7, arg8)`；0x3DE74 `PrimSetAlpha(188,255)`；0x3DE82 `GraphRGB(188, g196, g197, g198)`；0x3DE87 `pushint8 0`→`popglobal 70`；0x3DE8A `ret`。",
+   "purpose_evidence": "0x3DD64..0x3DD85 六个 Stop（`MotionMoveStop(188)`/`(189)`、`MotionMoveZStop`、`MotionAlphaStop`）；0x3DD88/0x3DD93 `call 0x235C9(188)`/`(189)`；0x3DD98 `pushint16 188`→`copystack 1`（local1 = 188）；0x3DD9D..0x3DDBC `arg2 == false → 0`；0x3DDC2..0x3DDD8 `arg3 + 90`；0x3DDDA..0x3DDF3 `arg4` 缺省 2000；0x3DDF5..0x3DDFF `arg5` 缺省 0；0x3DE03..0x3DE12 `arg6` 缺省 2000；0x3DE14..0x3DE26 `arg7` 缺省 1280/2 = 640；0x3DE1D..0x3DE26 `arg8` 缺省 720/2 + 50 = 410；0x3DE28 `pushint8 0`→`popglobal 161`；0x3DE2D `pushint16 188`+`pushstack 247`（arg1）+`pushint8 12`+`pushfalse`→0x3DE35 `call 0x2354B`；0x3DE3A..0x3DE4F `0x3633D(local1, arg7)` 与 `0x36344(arg7, arg8)` 换算后 → `call 0x35A57`；0x3DE54..0x3DE5A `call 0x35D14(188, arg4, arg5)`；0x3DE63 `PrimSetZ(188, arg6)`；0x3DE6C `PrimSetRS(188, arg7, arg8)`；0x3DE74 `PrimSetAlpha(188,255)`；0x3DE82 `GraphRGB(188, g196, g197, g198)`；0x3DE85 `pushint8 0`→`popglobal 70`；0x3DE8A `ret`。",
    "purpose_confidence": "A",
    "purpose_next": "① `arg3 += 90` 与 `arg8 = 720/2 + 50` 这两个偏移的来历（下一步查同族 `0x3DE8C`（下一个函数，本函数体止于 0x3DE8B）里的颜色档位 105/100/253… 分支）；② `g161`/`g70` 的读者；③ prim 188/189 对应屏幕哪一块。"
   },
@@ -884,7 +884,7 @@
     "BG035_000",
     "BG035_000"
    ],
-   "purpose": "**活孪生骨架的另一条语句（A：逐条比对）**：与活函数 `0x10280` 的指令骨架逐条同一（opcode 序列 / `call` 目标 / 全局号 / 槽号 / `syscall` 号全同，112 条指令一一对应），**只有 7 处立即数不同**（字符串 `流星群の夜に・人間庭園`、`BG035_000`、`BG035_000`、`BG035_000`、`BG035_000`、`BG035_000`）。⇒ 同一句型的另一条语句，语义随活孪生 `0x10280`：**背景装载（`異界２`，K3 骨架：单素材）**：`0x3AA57('異界２')` → `g862 = 0` → `0",
+   "purpose": "**活孪生骨架的另一条语句（A：逐条比对）**：与活函数 `0x10280` 的指令骨架逐条同一（opcode 序列 / `call` 目标 / 全局号 / 槽号 / `syscall` 号全同，112 条指令一一对应），**只有 7 处立即数不同**（字符串 `流星群の夜に・人間庭園`、`BG035_000`、`BG035_000`、`BG035_000`、`BG035_000`、`BG035_000`）。⇒ 同一句型的另一条语句，语义随活孪生 `0x10280`：**背景装载（`異界２`，K3 骨架：单素材）**：`0x3AAEF('異界２')` → `g862 = 0` → `0",
    "purpose_evidence": "活孪生 `0x10280`（112 条指令，confidence=A）；本条 `0x112F1`（112 条）。骨架键一致（pushint*/pushstring 立即数抹平后逐条相等）。逐条差异 7 处：0x112F4[pushstring] `pushstring ['流星群の夜に・人間庭園']` → 活侧 `['異界２']`；0x11312[pushint8] `pushint8 [1]` → 活侧 `[0]`；0x1133A[pushstring] `pushstring ['BG035_000']` → 活侧 `['BG018_000']`；0x113B2[pushstring] `pushstring ['BG035_000']` → 活侧 `['BG018_000']`；0x113C6[pushstring] `pushstring ['BG035_000']` → 活侧 `['BG018_000']`；0x113E5[pushstring] `pushstring ['BG035_000']` → 活侧 `['BG018_000']`；0x11410[pushstring] `pushstring ['BG035_000']` → 活侧 `['BG018_000']`。",
    "purpose_confidence": "A",
    "purpose_next": null
@@ -921,7 +921,7 @@
     "BG036_000",
     "BG036_000"
    ],
-   "purpose": "**活孪生骨架的另一条语句（A：逐条比对）**：与活函数 `0x10280` 的指令骨架逐条同一（opcode 序列 / `call` 目标 / 全局号 / 槽号 / `syscall` 号全同，112 条指令一一对应），**只有 7 处立即数不同**（字符串 `流星群の夜に・四季の部屋`、`BG036_000`、`BG036_000`、`BG036_000`、`BG036_000`、`BG036_000`）。⇒ 同一句型的另一条语句，语义随活孪生 `0x10280`：**背景装载（`異界２`，K3 骨架：单素材）**：`0x3AA57('異界２')` → `g862 = 0` → `0",
+   "purpose": "**活孪生骨架的另一条语句（A：逐条比对）**：与活函数 `0x10280` 的指令骨架逐条同一（opcode 序列 / `call` 目标 / 全局号 / 槽号 / `syscall` 号全同，112 条指令一一对应），**只有 7 处立即数不同**（字符串 `流星群の夜に・四季の部屋`、`BG036_000`、`BG036_000`、`BG036_000`、`BG036_000`、`BG036_000`）。⇒ 同一句型的另一条语句，语义随活孪生 `0x10280`：**背景装载（`異界２`，K3 骨架：单素材）**：`0x3AAEF('異界２')` → `g862 = 0` → `0",
    "purpose_evidence": "活孪生 `0x10280`（112 条指令，confidence=A）；本条 `0x11458`（112 条）。骨架键一致（pushint*/pushstring 立即数抹平后逐条相等）。逐条差异 7 处：0x1145B[pushstring] `pushstring ['流星群の夜に・四季の部屋']` → 活侧 `['異界２']`；0x1147B[pushint8] `pushint8 [1]` → 活侧 `[0]`；0x114A3[pushstring] `pushstring ['BG036_000']` → 活侧 `['BG018_000']`；0x1151B[pushstring] `pushstring ['BG036_000']` → 活侧 `['BG018_000']`；0x1152F[pushstring] `pushstring ['BG036_000']` → 活侧 `['BG018_000']`；0x1154E[pushstring] `pushstring ['BG036_000']` → 活侧 `['BG018_000']`；0x11579[pushstring] `pushstring ['BG036_000']` → 活侧 `['BG018_000']`。",
    "purpose_confidence": "A",
    "purpose_next": null
@@ -949,7 +949,7 @@
    "garr": [],
    "strings": [],
    "purpose": "**两枚图元（prim 235/236）的滑入滑出 + 淡入淡出**（`initstack[2,0]`，112 条）：`arg2`（时长，缺省 **300**）归一；`arg1 == 1` 走**进**分支 —— 对 235 调 `0x35C54(235,1,0,-48,800,48)`、对 236 调 `0x35C54(236,1,0,648,800,48)`，两者 `PrimSetAlpha(…,0)`、加入组 5（`0x2361E`），再各调 `0x35A57(…,arg2,3,true)` 起位移 + `MotionAlpha(…, 0, 255, arg2, false, false)` 淡入；`arg1 != 1` 走**出**分支（位移反向 + `MotionAlpha(…, 255, 0, arg2, …)` 淡出）。",
-   "purpose_evidence": "0x4F3BB..0x4F3C7 `arg2 == false` → 300；0x4F3C9 `pushstack 253`+`pushint8 1`+`eq`→0x4F3CE `jmpcond 0x4F46D`（出分支）；进分支：0x4F3D3..0x4F3E2 压 `235,1,0,-48,800,48` → `call 0x35C54`；0x4F3E7 `PrimSetAlpha(235,0)`（syscall 77）；0x4F3EF..0x4F401 压 `236,1,0,600+48,800,48` → `call 0x35C54`；0x4F406 `PrimSetAlpha(236,0)`；0x4F40E/0x4F418 `call 0x2361E(235|236, 5)`（入组 5）；0x4F422..0x4F42F 压 `235,false,false,false,0,arg2,3,true` → `call 0x35A57`；0x4F434..0x4F440 `syscall 42 MotionAlpha(235,0,255,arg2,false,false)`；0x4F443..0x4F454 对 236 压 `600-48` → `call 0x35A57`；0x4F459..0x4F465 `MotionAlpha(236,0,255,arg2,false,false)`；出分支从 0x4F46D 起同形反向。",
+   "purpose_evidence": "0x4F3BB..0x4F3C7 `arg2 == false` → 300；0x4F3C9 `pushstack 253`+`pushint8 1`+`eq`→0x4F3CE `jmpcond 0x4F46D`（出分支）；进分支：0x4F3D3..0x4F3E2 压 `235,1,0,-48,800,48` → `call 0x35C54`；0x4F3E7 `PrimSetAlpha(235,0)`（syscall 77）；0x4F3EF..0x4F401 压 `236,1,0,600+48,800,48` → `call 0x35C54`；0x4F406 `PrimSetAlpha(236,0)`；0x4F40E..0x4F413 / 0x4F418..0x4F41D `call 0x2361E(235|236, 5)`（入组 5）；0x4F422..0x4F42F 压 `235,false,false,false,0,arg2,3,true` → `call 0x35A57`；0x4F434..0x4F440 `syscall 42 MotionAlpha(235,0,255,arg2,false,false)`；0x4F443..0x4F454 对 236 压 `600-48` → `call 0x35A57`；0x4F459..0x4F465 `MotionAlpha(236,0,255,arg2,false,false)`；出分支从 0x4F46D 起同形反向。",
    "purpose_confidence": "A",
    "purpose_next": "① 出分支后半（0x4F492 之后）的完整步骤；② prim 235/236 对应屏幕上哪块 UI（下一步查 `0x3C6A0..0x3C7C0` 一带的 UI 面板绑定）。"
   },
@@ -1144,7 +1144,7 @@
     "ＭＡＰ　ＭＯＶＥＭＥＮＴ"
    ],
    "purpose": "**地图移动模式（debug）的收尾块 + 三次 `SaveCreate`**（`initstack[0,1]`，72 条）：先用 `SaveCreate(0, g863)`、`SaveCreate(2, 'ＭＡＰ　ＭＯＶＥＭＥＮＴ')`、`SaveCreate(3, 904)` 建三条存档项，再进 `ThreadNext` 轮询循环；循环体：`ControlPulse` → `0x3C277`（批量隐藏 prim）→ `0x3C415`（界面命中/选择）→ `ControlMask(false)` → 隐藏 prim 93/94/95/96/97/98/795/796 → `0x56903`（图元 alpha）→ 置 `g83=g84=g85=g86=1`、`g200=false` → `g206==true` 时 `0x39D8E(0)` → `ThreadNext`。**与活函数 `0x23CB6`（5 个调用点）的收尾块几乎逐条相同**，区别是本函数多了开头三条 `SaveCreate` 与轮询循环、少了 `0x23CCC` 的 `0x37428(false,false,false)`。",
-   "purpose_evidence": "0x23AB2 `pushint8 1`→0x23AB4 `jmpcond 0x23B98`（1 恒真 ⇒ 该跳转**永不成立**，是残留守卫）；0x23AB9..0x23ABE `pushint8 0`+`pushglobal 863`→`syscall 93 SaveCreate`→`pushtemp`→`copystack 0`；0x23AC4..0x23AE5 `pushint8 2`+`pushstring 'ＭＡＰ　ＭＯＶＥＭＥＮＴ'`→`SaveCreate`；0x23AE7..0x23AF0 `pushint8 3`+`pushint16 904`→`SaveCreate`；0x23AF2 `syscall 133 ThreadNext`→`pushtemp`→`copystack 0`；0x23AFC `jmpcond 0x23B8E`（`local0 != true` ⇒ 退出）；0x23B01 `syscall 9 ControlPulse`；0x23B04 `call 0x3C277`；0x23B09 `call 0x3C415`；0x23B0F `call 0x23FD1`(ControlMask false)；0x23B14..0x23B49 八次 `call 0x23804` 隐藏 prim 93/94/95/96/97/98/795/796；0x23B4E `call 0x56903`；0x23B53..0x23B68 `g83..g86=1`、`g200=false`；0x23B6F `g206==true` 判断→0x23B77 `call 0x39D8E(0)`；0x23B7C `call 0x23827`；0x23B81 `pushfalse`→`copystack 0`→0x23B84 `jmp 0x23AB2`。**对照活函数 0x23CB6**：`0x23CB9 syscall 9`、`0x23CBC call 0x3C277`、`0x23CC1 call 0x3C415`、`0x23CC7 call 0x23FD1`、`0x23CCC..0x23CCF call 0x37428`、`0x23CD4..0x23D09` 同样八个 prim、`0x23D0E call 0x56903`、`0x23D13..0x23D28` 同样四个全局 + g200、`0x23D30 g206` 门 → `0x23D37 call 0x39D8E`、`0x23D3C call 0x23827`。",
+   "purpose_evidence": "0x23AB2 `pushint8 1`→0x23AB4 `jmpcond 0x23B98`（1 恒真 ⇒ 该跳转**永不成立**，是残留守卫）；0x23AB9..0x23AB9 `pushint8 0`+`pushglobal 863`→`syscall 93 SaveCreate`→`pushtemp`→`copystack 0`；0x23AC4..0x23AE7 `pushint8 2`+`pushstring 'ＭＡＰ　ＭＯＶＥＭＥＮＴ'`→`SaveCreate`；0x23AE7..0x23AE7 `pushint8 3`+`pushint16 904`→`SaveCreate`；0x23AF2 `syscall 133 ThreadNext`→`pushtemp`→`copystack 0`；0x23AFC `jmpcond 0x23B8E`（`local0 != true` ⇒ 退出）；0x23B01 `syscall 9 ControlPulse`；0x23B04 `call 0x3C277`；0x23B09 `call 0x3C415`；0x23B0F `call 0x23FD1`(ControlMask false)；0x23B14..0x23B49 八次 `call 0x23804` 隐藏 prim 93/94/95/96/97/98/795/796；0x23B4E `call 0x56903`；0x23B53..0x23B68 `g83..g86=1`、`g200=false`；0x23B6F `g206==true` 判断→0x23B77 `call 0x39D8E(0)`；0x23B7C `call 0x23827`；0x23B81 `pushfalse`→`copystack 0`→0x23B84 `jmp 0x23AB2`。**对照活函数 0x23CB6**：`0x23CB9 syscall 9`、`0x23CBC call 0x3C277`、`0x23CC1 call 0x3C415`、`0x23CC7 call 0x23FD1`、`0x23CCC..0x23CCF call 0x37428`、`0x23CD4..0x23D09` 同样八个 prim、`0x23D0E call 0x56903`、`0x23D13..0x23D28` 同样四个全局 + g200、`0x23D30 g206` 门 → `0x23D37 call 0x39D8E`、`0x23D3C call 0x23827`。",
    "purpose_confidence": "A",
    "purpose_next": "① `SaveCreate` 的（type, value）语义：type 0/2/3 各代表什么（下一步读 exe handler `0x43C060`）；② `g863` 的语义（本函数把它当存档项 0 的标签）；③ 本函数是否 DEAD（零调用；但 `0x23CB6` 是 5 个调用点的活函数 ⇒ 本函数很可能是开发期残留）。"
   },
@@ -1257,7 +1257,7 @@
    ],
    "strings": [],
    "purpose": "**CG/回想表的查找函数**：`arg1` 为 false 或 0 时用 `g894` 当键；随后在 `g1358` 上限内遍历 `garr(1368)`，与候选键 `garr(1371)` 比较，返回匹配项索引（`initstack[1,4]`，54 条）。",
-   "purpose_evidence": "0x2A17A..0x2A189：`(arg1 == false) || (arg1 == 0)` → 0x2A18E `pushglobal 894`→`copystack 0`（local0 = 键），否则 local0 = arg1；0x2A19C..0x2A1A7 local1/2/3 = 0/1000/0；0x2A1A9 `local1 < g1358` 循环；0x2A1B4 `garr_read 1368[local1]` 与 `local0` 比较（0x2A1BB `eq`）；0x2A1C1 `garr_read 1371[local1] != local2`。",
+   "purpose_evidence": "0x2A17A..0x2A189：`(arg1 == false) || (arg1 == 0)` → 0x2A18E `pushglobal 894`→`copystack 0`（local0 = 键），否则 local0 = arg1；0x2A19C..0x2A1A7 local1/2/3 = 0/1000/0；0x2A1A9 `local1 < g1358` 循环；0x2A1B6 `garr_read 1368[local1]` 与 `local0` 比较（0x2A1BB `eq`）；0x2A1C5 `garr_read 1371[local1] != local2`。",
    "purpose_confidence": "A",
    "purpose_next": "循环后半段（0x2A1C8..0x2A176）的比较/计数细节未逐条读；下一步读 0x2A1C8..0x2A176。"
   },
@@ -1609,7 +1609,7 @@
     "graph/"
    ],
    "purpose": "**素材路径自动补 `graph/` 前缀的加载包装**（引擎 4 参，`initstack[4,1]`，32 条）：`local0 = 'graph/' + arg3`（槽 253）→ `GraphLoad(arg2, local0)`（arg2 = 槽 252）→ `0x35BCC(arg1, arg4, false, false)`（arg1 = 槽 251；浮点转整数 + 图元 sprite 配置）→ 若 `arg4 != false && 0 <= arg4 <= 32` 则 `call 0x235BE(arg1, arg4)`（图元组加入）。",
-   "purpose_evidence": "0x23582 `initstack[4,1]`；0x23585 `pushstring 'graph/'`→0x2358E `copystack 0`；0x23590..0x23595 `pushstack 0` + `pushstack 253`(引擎 arg3) + `add` → `copystack 0`；0x23597 `pushstack 252`(引擎 arg2) + `pushstack 0` → 0x2359B `syscall 22` = GraphLoad；0x2359E..0x235A4 `pushstack 251`(引擎 arg1) / `pushstack 254`(引擎 arg4) / `false` / `false` → `call 0x35BCC`；0x235A9..0x235B9 `arg4 != false && arg4 >= 0 && arg4 <= 32`；0x235BE `pushstack 251` + `pushstack 254` → 0x235C2 `call 0x2361E`（图元组加入包装）；0x235C7 `ret`。**第 235 轮按引擎口径改写编号**：旧稿的 arg1/2/3 = 新 arg2/3/1（错位一档，`argN = 255 − slot`）。",
+   "purpose_evidence": "0x23582 `initstack[4,1]`；0x23585 `pushstring 'graph/'`→0x2358E `copystack 0`；0x23590..0x23597 `pushstack 0` + `pushstack 253`(引擎 arg3) + `add` → `copystack 0`；0x23597 `pushstack 252`(引擎 arg2) + `pushstack 0` → 0x2359B `syscall 22` = GraphLoad；0x2359E..0x235A0 `pushstack 251`(引擎 arg1) / `pushstack 254`(引擎 arg4) / `false` / `false` → `call 0x35BCC`；0x235A9..0x235B9 `arg4 != false && arg4 >= 0 && arg4 <= 32`；0x235BE `pushstack 251` + `pushstack 254` → 0x235C2 `call 0x2361E`（图元组加入包装）；0x235C7 `ret`。**第 235 轮按引擎口径改写编号**：旧稿的 arg1/2/3 = 新 arg2/3/1（错位一档，`argN = 255 − slot`）。",
    "purpose_confidence": "A",
    "purpose_next": null
   },
@@ -1703,7 +1703,7 @@
    "garr": [],
    "strings": [],
    "purpose": "`GraphRGB` 包装：把 prim 号**归一成 190/191**（`arg1` 为 false 或 0 → 191；`arg1 == 191` → 191；否则 → 190），再 `GraphRGB(prim, arg2, arg3, arg4)`（`initstack[4,0]`，28 条）。",
-   "purpose_evidence": "0x3F346 `initstack[4,0]`；0x3F349..0x3F353 `arg1 == false \\|\\| arg1 == 0` → 0x3F358 `pushint16 191`→`copystack 251`；0x3F362 `arg1 == 191` → 同样 191；否则 0x3F377 `pushint16 190`→`copystack 251`；0x3F37C..0x3F384 `pushstack 251/252/253/254`→`syscall 23 GraphRGB`（argc=4）；0x3F387 `ret`。",
+   "purpose_evidence": "0x3F346 `initstack[4,0]`；0x3F349..0x3F353 `arg1 == false \\|\\| arg1 == 0` → 0x3F358 `pushint16 191`→`copystack 251`；0x3F362 `arg1 == 191` → 同样 191；否则 0x3F377 `pushint16 190`→`copystack 251`；0x3F37C..0x3F382 `pushstack 251/252/253/254`→`syscall 23 GraphRGB`（argc=4）；0x3F387 `ret`。",
    "purpose_confidence": "A",
    "purpose_next": null
   },
@@ -1730,7 +1730,7 @@
    "strings": [
     "BGS002"
    ],
-   "purpose": "**活孪生骨架的另一条语句（A：逐条比对）**：与活函数 `0x1504B` 的指令骨架逐条同一（opcode 序列 / `call` 目标 / 全局号 / 槽号 / `syscall` 号全同，27 条指令一一对应），**只有 1 处立即数不同**（字符串 `BGS002`）。⇒ 同一句型的另一条语句，语义随活孪生 `0x1504B`：**BGS 系背景载入包装（`BGS001`，3 参）**：`g862 = 0` → `0x15466(false,fa",
+   "purpose": "**活孪生骨架的另一条语句（A：逐条比对）**：与活函数 `0x1504B` 的指令骨架逐条同一（opcode 序列 / `call` 目标 / 全局号 / 槽号 / `syscall` 号全同，27 条指令一一对应），**只有 1 处立即数不同**（字符串 `BGS002`）。⇒ 同一句型的另一条语句，语义随活孪生 `0x1504B`：**BGS 系背景载入包装（`BGS001`，3 参）**：`g862 = 0` → `0x15486(false,fa",
    "purpose_evidence": "活孪生 `0x1504B`（27 条指令，confidence=A）；本条 `0x1508C`（27 条）。骨架键一致（pushint*/pushstring 立即数抹平后逐条相等）。逐条差异 1 处：0x1509B[pushstring] `pushstring ['BGS002']` → 活侧 `['BGS001']`。",
    "purpose_confidence": "A",
    "purpose_next": null
@@ -1885,7 +1885,7 @@
     "SHINKU_e03e1"
    ],
    "purpose": "**立绘差分显示语句包装**（20 条固定骨架）：置 `g1679 = true` → `0x0E4ED`（清场，G 级语义）→ `0x3E64F`（差分装载器 `0x3E64F`，引擎 arg1（槽 245）= 资产 `SHINKU_e03e1`、引擎 arg10（槽 254）= 包码 `false`）→ `0x0E514`（显示/等待，G 级语义）。",
-   "purpose_evidence": "0x01C52 `initstack[6,0]`；0x01C55 `pushtrue`；0x01C58 `popglobal 1679`；0x01C59 `call 0x0E4ED`（清场）；`pushstring 'SHINKU_e03e1'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x01C7C `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x01C85 `call 0x0E514`（显示）；0x01C8A `ret`。**被调三者置信度（逐条核）**：`0x3E64F`=A（人读 10 参，槽 245..254；见 docs/script-map.md §4.16 与 ref/script-arg-convention.json）、`0x0E4ED`=G（清场：调用链已读，被调职责未定）、`0x0E514`=G（显示/等待：只读到缺省化与收尾）。包装自身「置哪个 global / 资产名 / 包码 / 转发哪些实参」是 A 级（自身立即数）。",
+   "purpose_evidence": "0x01C52 `initstack[6,0]`；0x01C55 `pushtrue`；0x01C56 `popglobal 1679`；0x01C59 `call 0x0E4ED`（清场）；`pushstring 'SHINKU_e03e1'` + `pushstack 249` + `pushint8 1` + `pushfalse` + `pushstack 250..253` + `pushfalse` + `pushfalse`；0x01C7C `call 0x3E64F`（0x3E64F 差分装载）；`pushfalse`×2 + `pushstack 254`；0x01C85 `call 0x0E514`（显示）；0x01C8A `ret`。**被调三者置信度（逐条核）**：`0x3E64F`=A（人读 10 参，槽 245..254；见 docs/script-map.md §4.16 与 ref/script-arg-convention.json）、`0x0E4ED`=G（清场：调用链已读，被调职责未定）、`0x0E514`=G（显示/等待：只读到缺省化与收尾）。包装自身「置哪个 global / 资产名 / 包码 / 转发哪些实参」是 A 级（自身立即数）。",
    "purpose_confidence": "A",
    "purpose_next": null
   },
@@ -8716,7 +8716,7 @@
    "garr": [],
    "strings": [],
    "purpose": "**雪特效开关包装**（`initstack[2,0]`，20 条）：`arg2` 归一成 0/1（`==1` → 1，否则 0）→ `call 0x6478E(arg1)`（图形装载 + 图元清空）→ `SnowStart(0, arg2)`、`SnowStart(1, arg2)`。",
-   "purpose_evidence": "0x66720 `initstack[2,0]`；0x66723 `pushstack 254`(arg2)/`pushint8 1`/`eq`/`jmpcond 0x66736` ⇒ 相等时 0x6672D `copystack 254`=1，否则 0x66736..0x66738 = 0；0x6673A `pushstack 253`(arg1)→0x6673C `call 0x6478E`；0x66741 `pushint8 0`+0x66743 `pushstack 254`→0x66745 `syscall 98 SnowStart`；0x66748 `pushint8 1`+0x6674A `pushstack 254`→0x6674C `syscall 98`；0x6674F `ret`。",
+   "purpose_evidence": "0x66720 `initstack[2,0]`；0x66723 `pushstack 254`(arg2)/`pushint8 1`/`eq`/`jmpcond 0x66736` ⇒ 相等时 0x6672F `copystack 254`=1，否则 0x66736..0x66738 = 0；0x6673A `pushstack 253`(arg1)→0x6673C `call 0x6478E`；0x66741 `pushint8 0`+0x66743 `pushstack 254`→0x66745 `syscall 98 SnowStart`；0x66748 `pushint8 1`+0x6674A `pushstack 254`→0x6674C `syscall 98`；0x6674F `ret`。",
    "purpose_confidence": "A",
    "purpose_next": null
   },
@@ -8761,7 +8761,7 @@
    "garr": [],
    "strings": [],
    "purpose": "**特效组收尾**：`arg1 == 1` → `0x4F710(0)`（动画停止组）→ `0x4166E(77, false, false, false)` → `0x7C425(1)`；否则只 `0x4F710(0)`。",
-   "purpose_evidence": "0x7C3F5 `pushstack 253`+`pushint8 1`+`eq`→0x7C3FA `jmpcond 0x7C41C`（关）；开：0x7C3FF `pushint8 0`→0x7C401 `call 0x4F710`；0x7C406..0x7C40B `pushint8 77`+`pushfalse`×3→0x7C40B `call 0x4166E`；0x7C410 `pushint8 1`→0x7C412 `call 0x7C425`；关：0x7C41C `pushint8 0`→0x7C41E `call 0x4F710`；0x7C423 `ret`。",
+   "purpose_evidence": "0x7C3F5 `pushstack 253`+`pushint8 1`+`eq`→0x7C3FA `jmpcond 0x7C41C`（关）；开：0x7C3FF `pushint8 0`→0x7C401 `call 0x4F710`；0x7C406 `pushint8 77` + 0x7C408..0x7C40A `pushfalse`×3 → 0x7C40B `call 0x4166E`；0x7C410 `pushint8 1`→0x7C412 `call 0x7C425`；关：0x7C41C `pushint8 0`→0x7C41E `call 0x4F710`；0x7C423 `ret`。",
    "purpose_confidence": "A",
    "purpose_next": null
   },
@@ -8782,7 +8782,7 @@
    "garr": [],
    "strings": [],
    "purpose": "**BGM 播放包装（通道 `g213`）**（`initstack[1,0]`，18 条）：把 `arg1` 归一成 1/0（`false`→0；非 1 → `false`），然后 `AudioPlay(g213, arg1)`。",
-   "purpose_evidence": "0x425DF `initstack[1,0]`；0x425E2 `pushstack 254`/`pushfalse`/`eq`/`jmpcond 0x425EF` ⇒ `arg1 == false` 时 0x425ED `copystack 254` 写 0；0x425EF `arg1 != 1` 时 0x425FA `pushfalse`/`copystack 254`；0x425FC `pushglobal 213`+0x425FF `pushstack 254`→0x42601 `syscall 1 AudioPlay`（argc=2）；0x42604 `ret`。",
+   "purpose_evidence": "0x425DF `initstack[1,0]`；0x425E2 `pushstack 254`/`pushfalse`/`eq`/`jmpcond 0x425EF` ⇒ `arg1 == false` 时 0x425ED `copystack 254` 写 0；0x425EF `arg1 != 1` 时 0x425F9 `pushfalse`/`copystack 254`；0x425FC `pushglobal 213`+0x425FF `pushstack 254`→0x42601 `syscall 1 AudioPlay`（argc=2）；0x42604 `ret`。",
    "purpose_confidence": "A",
    "purpose_next": null
   },
@@ -33404,7 +33404,7 @@
    "garr": [],
    "strings": [],
    "purpose": "`PrimSetUV` 包装：UV 由 `arg2`/`arg3` 各乘一个 **float32 常数** 后 `FloatToInt` 取整（`initstack[3,0]`，15 条）。常数 = `0x3FF00000`（**1.875**）与 `0x3FD80000`（**1.6875**）。",
-   "purpose_evidence": "0x35CD0 `initstack[3,0]`；0x35D3 `pushstack 252`(arg1) 保留在栈上；0x35D3..0x35CDD `pushstack 253`(arg2)×`pushfloat 0x3FF00000`→`mul`→`syscall 20 FloatToInt`→`pushtemp`；0x35CE1..0x35CE9 `pushstack 254`(arg3)×`pushfloat 0x3FD00000`→`mul`→`FloatToInt`→`pushtemp`；0x35CED `syscall 88 PrimSetUV`（argc=3）⇒ `PrimSetUV(arg1, int(arg2*K1), int(arg3*K2))`；0x35CF0 `ret`。",
+   "purpose_evidence": "0x35CD0 `initstack[3,0]`；0x035DF `pushstack 252`(arg1) 保留在栈上；0x35D3..0x35CE1 `pushstack 253`(arg2)×`pushfloat 0x3FF00000`→`mul`→`syscall 20 FloatToInt`→`pushtemp`；0x35CE1..0x35CE1 `pushstack 254`(arg3)×`pushfloat 0x3FD00000`→`mul`→`FloatToInt`→`pushtemp`；0x35CED `syscall 88 PrimSetUV`（argc=3）⇒ `PrimSetUV(arg1, int(arg2*K1), int(arg3*K2))`；0x35CF0 `ret`。",
    "purpose_confidence": "A",
    "purpose_next": "若 1.875 = 1920/1024、1.6875 = 1080/640 成立，则这两个乘数是「1024×640 → 1920×1080」的 HD 缩放；**用途层仍是假设**，下一步用同族活函数与 UV 取值范围独立验证。"
   },
@@ -33447,7 +33447,7 @@
    "garr": [],
    "strings": [],
    "purpose": "`SaveThumbSize` 包装：缩略图宽高由 `arg1`/`arg2` 各乘 **float32 常数** 后取整（`initstack[2,0]`，14 条）。常数同 `0x35CD0`：`0x3FF00000`（**1.875**）/ `0x3FD80000`（**1.6875**）。",
-   "purpose_evidence": "0x35D56 `initstack[2,0]`；0x35D59..0x35D61 `pushstack 253`(arg1)×`pushfloat 0x3FF00000`→`FloatToInt`→`pushtemp`；0x35D65..0x35D6D `pushstack 254`(arg2)×`pushfloat 0x3FD00000`→`FloatToInt`→`pushtemp`；0x35D71 `syscall 94 SaveThumbSize`（argc=2）；0x35D74 `ret`。",
+   "purpose_evidence": "0x35D56 `initstack[2,0]`；0x35D59..0x35D65 `pushstack 253`(arg1)×`pushfloat 0x3FF00000`→`FloatToInt`→`pushtemp`；0x35D65..0x35D65 `pushstack 254`(arg2)×`pushfloat 0x3FD00000`→`FloatToInt`→`pushtemp`；0x35D71 `syscall 94 SaveThumbSize`（argc=2）；0x35D74 `ret`。",
    "purpose_confidence": "A",
    "purpose_next": "缩略图基准尺寸（乘数前的 w/h）从哪来：下一步读 `SaveThumbSize` 的 exe handler 与存档头里的缩略图字段。"
   },

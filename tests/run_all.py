@@ -759,6 +759,15 @@ def build_steps(args):
                            'wrappers (global/asset/pkg); three hand-read 0x474AD cases agree '
                            'exactly; main index A 1,524 / G 725'))
 
+    # 6.47997 证据地址可追溯（第 244 轮：11,670 条「地址+指令名」断言全部落到真实指令）
+    vea = os.path.join(HERE, 'verify_evidence_addresses.py')
+    steps.append(Step('verify_evidence_addresses.py',
+                      [PY, '-X', 'utf8', vea], 600,
+                      skip_reason=None,
+                      note='evidence-address gate: 11,670 address+mnemonic claims across 8 '
+                           'purpose sources are resolved against HCB instruction starts with '
+                           'matching opcodes; 0 mismatches (852 were fixed this round)'))
+
     # 6.47996 活孪生骨架（第 241 轮：零调用桶 3 条按活孪生 0x10102 逐条差异抬 A）
     vtl = os.path.join(HERE, 'verify_twin_lifts.py')
     steps.append(Step('verify_twin_lifts.py',

@@ -8,7 +8,7 @@
   换算 `i_new = argc + 1 − i_old`。
 
 本门禁锁死：
-  1. `ref/script-arg-convention.json` 与 `scripts/check-arg-convention.py` 重算一致（98 处配对）；
+  1. `ref/script-arg-convention.json` 与 `scripts/check-arg-convention.py` 重算一致（102 处配对）；
   2. **未标注旧口径又不合引擎口径的配对 = 0**（`--check` rc=0）；
   3. 5 个第 235 轮改写过的函数在结论源里用引擎口径写出槽位：
      `0x23804`（槽 253=arg1 / 254=arg2）、`0x3E64F`（槽 245=arg1 / 254=arg10）、
@@ -35,8 +35,8 @@ LIFTED = os.path.join(ROOT, 'ref', 'script-purposes-lifted.json')
 HCB = os.path.join(r'C:\Users\Mechrevo\Downloads', '五彩斑斓的世界HD',
                    'iroseka.hcb')
 
-WANT_PAIRS = 98
-WANT_ENGINE = 97
+WANT_PAIRS = 102
+WANT_ENGINE = 101
 WANT_CALLEE = 1
 
 # 第 235 轮改写过的 5 条：函数 → [(槽, 引擎 argN)] 必须在正文里成对出现
@@ -120,7 +120,7 @@ def main():
                            capture_output=True, text=True)
         print('   check-arg-convention --check rc=%d %s'
               % (r.returncode, (r.stdout or '').strip()[:100]))
-        check(r.returncode == 0, '98 处配对与 HCB 重算一致（0 处未标注）')
+        check(r.returncode == 0, '102 处配对与 HCB 重算一致（0 处未标注）')
     else:
         print('SKIP: 缺 iroseka.hcb -> 重算跳过')
 
@@ -129,7 +129,7 @@ def main():
         for f in fails:
             print('  -', f)
         return 1
-    print('OK: 结论源 98 处栈槽↔argN 配对全部符合引擎口径（97 本函数 + 1 被调函数上下文），'
+    print('OK: 结论源 102 处栈槽↔argN 配对全部符合引擎口径（101 本函数 + 1 被调函数上下文），'
           '0 处未标注旧口径；5 条旧编号结论已改写；732 条差分包装逐条标 A/G/G')
     return 0
 
