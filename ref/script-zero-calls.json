@@ -750,10 +750,10 @@
    "globals_read_n": 3,
    "garr": [],
    "strings": [],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
-   "purpose_next": null
+   "purpose": "**图元 188/189 的「停动画 → 释放 → 重装 + 重新配置」总收尾**（`initstack[8,2]`，121 条）：① 六次停动画 `MotionMoveStop(188/189)`、`MotionMoveZStop(188/189)`、`MotionAlphaStop(188/189)`；② `0x235C9(188)`、`0x235C9(189)` 释放两枚图元；③ 参数归一化（`arg3 += 90`；`arg4` 缺省 2000、`arg5` 缺省 0、`arg6` 缺省 2000、`arg7` 缺省 **1280/2 = 640**、`arg8` 缺省 **720/2 + 50 = 410**）；④ `g161 = 0`；⑤ `0x2354B(188, arg1, 12, false)` 重新装素材；⑥ 用 `0x3633D`/`0x36344`（尺寸表换算）把 `arg7`/`arg8` 换成实际像素后调 `0x35A57` 落位；⑦ `0x35D14(188, arg4, arg5)` 设坐标、`PrimSetZ(188, arg6)`、`PrimSetRS(188, arg7, arg8)`、`PrimSetAlpha(188,255)`、`GraphRGB(188, g196, g197, g198)`；⑧ `g70 = 0`。",
+   "purpose_evidence": "0x3DD64..0x3DD85 六个 Stop（`MotionMoveStop(188)`/`(189)`、`MotionMoveZStop`、`MotionAlphaStop`）；0x3DD88/0x3DD90 `call 0x235C9(188)`/`(189)`；0x3DD98 `pushint16 188`→`copystack 1`（local1 = 188）；0x3DD9D..0x3DDBC `arg2 == false → 0`；0x3DDC2..0x3DDD8 `arg3 + 90`；0x3DDDA..0x3DDF3 `arg4` 缺省 2000；0x3DDF5..0x3DDFF `arg5` 缺省 0；0x3DE03..0x3DE12 `arg6` 缺省 2000；0x3DE14..0x3DE26 `arg7` 缺省 1280/2 = 640；0x3DE1D..0x3DE26 `arg8` 缺省 720/2 + 50 = 410；0x3DE28 `pushint8 0`→`popglobal 161`；0x3DE2D `pushint16 188`+`pushstack 247`（arg1）+`pushint8 12`+`pushfalse`→0x3DE35 `call 0x2354B`；0x3DE3A..0x3DE4F `0x3633D(local1, arg7)` 与 `0x36344(arg7, arg8)` 换算后 → `call 0x35A57`；0x3DE54..0x3DE5A `call 0x35D14(188, arg4, arg5)`；0x3DE63 `PrimSetZ(188, arg6)`；0x3DE6C `PrimSetRS(188, arg7, arg8)`；0x3DE74 `PrimSetAlpha(188,255)`；0x3DE82 `GraphRGB(188, g196, g197, g198)`；0x3DE87 `pushint8 0`→`popglobal 70`；0x3DE8A `ret`。",
+   "purpose_confidence": "A",
+   "purpose_next": "① `arg3 += 90` 与 `arg8 = 720/2 + 50` 这两个偏移的来历（下一步查同族 `0x3DE8C`（下一个函数，本函数体止于 0x3DE8B）里的颜色档位 105/100/253… 分支）；② `g161`/`g70` 的读者；③ prim 188/189 对应屏幕哪一块。"
   },
   {
    "fn": "0x3DFF0",
@@ -784,10 +784,10 @@
    "globals_read_n": 0,
    "garr": [],
    "strings": [],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
-   "purpose_next": null
+   "purpose": "**图元 186/187 的组合 Motion 启动器 + 可选等待**（`initstack[7,0]`，119 条）：`arg5`（缺省 1000）= 时长、`arg6`（缺省 3）= 缓动 mode、`arg7`（缺省 0）= 是否等待。① `arg1 != false || arg2 != false` → 对 prim **186/187** 各调一次 `0x3F436`（MotionMove 执行器，10 参）；② `arg3 != false` → 对 186/187 各调 `0x3F4C2`（MotionMoveZ 执行器）；③ `arg4 != false` → 对 186/187 各调 `0x3F53E`（MotionMove 变体）；④ `arg7 == 1` → **循环等待**直到 `MotionMoveTest(186) && MotionMoveZTest(186) && MotionMoveRTest(186)` 同时为真（未满足则 `call 0x23827` ThreadNext 让出一帧）。",
+   "purpose_evidence": "0x3DFF3..0x3DFFF `arg5 == false` → 1000；0x3E001..0x3E00C `arg6 == false` → 3；0x3E00E..0x3E019 `arg7 == false` → 0；0x3E01B..0x3E024 `(arg1 != false) || (arg2 != false)`；0x3E029..0x3E039 压 `186,false,false,arg1,arg2,arg5,arg6,false,false,false` → `call 0x3F436`；0x3E03E..0x3E04E 对 187 同形；0x3E053..0x3E069 `arg3 != false` → 压 `186,false,arg3,arg5,arg6,false,false,false` → `call 0x3F4C2`；0x3E06E..0x3E07B 对 187 同形；0x3E080..0x3E096 `arg4 != false` → 压 `186,false,arg4,arg5,arg6,false,false,false` → `call 0x3F53E`；0x3E09B..0x3E0A8 对 187 同形；0x3E0AD..0x3E0B2 `arg7 == 1` 才进等待；0x3E0B7 `MotionMoveTest(186)`、0x3E0C0 `MotionMoveZTest(186)`、0x3E0CA `MotionMoveRTest(186)` 三次结果 `== true` 后 OR → 0x3E0D4 `jmpcond 0x3E0E3`（全真才退出）；0x3E0D9 `call 0x23827` + 0x3E0DE `jmp 0x3E0B7` 回圈；0x3E0E3 `ret`。",
+   "purpose_confidence": "A",
+   "purpose_next": "`arg1..arg4`（槽位 248/249/250/251）的语义：它们分别是 10 参 MotionMove 的 from_x/from_y（arg1/arg2）与 MotionMoveZ 的 z1（arg3）、MotionMove 变体的一个实参（arg4）——具体对应哪个形参位，下一步对照 `ref/exe-motion-params.json` 里 0x3F436/0x3F4C2/0x3F53E 的 arg_layout 逐位核对。"
   },
   {
    "fn": "0x7BE8F",

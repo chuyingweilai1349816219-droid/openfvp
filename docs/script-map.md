@@ -1516,3 +1516,28 @@ ret
 
 > **过程台账**：以上每一轮的原始读数、订正记录与「下一步读哪个地址」同时写进
 > `work/REVERSE-NOTES.md` 的 §85–§97（该目录按 `.gitignore` 不入库，只作本地开发参考）。
+
+### 11.11 第 229 轮：零调用桶 **1,181 / 1,189 = 99.3%**（剩 8）
+
+本轮落 **2 条 A 级**：
+
+| 地址 | 指令 | 结论 |
+|---|---:|---|
+| `0x3DFF0` | 119 | **prim 186/187 的组合 Motion 启动器 + 可选等待**：`arg5`=时长（缺省 1000）、`arg6`=缓动 mode（缺省 3）、`arg7`=是否等待（缺省 0）；`arg1\|\|arg2` → 对 186/187 各调 `0x3F436`（MotionMove，10 参）；`arg3` → 各调 `0x3F4C2`（MotionMoveZ）；`arg4` → 各调 `0x3F53E`；`arg7 == 1` → 循环等到 `MotionMoveTest(186) && MotionMoveZTest(186) && MotionMoveRTest(186)` 全真（`ThreadNext` 让出） |
+| `0x3DD61` | 121 | **prim 188/189 的「停动画 → 释放 → 重装 + 重配置」总收尾**：六次 Stop（Move/MoveZ/Alpha × 188/189）→ `0x235C9` 释放两枚 → 参数归一化（`arg3 += 90`；`arg7` 缺省 **1280/2=640**、`arg8` 缺省 **720/2+50=410**）→ `g161 = 0` → `0x2354B(188,arg1,12,false)` 重装 → `0x3633D`/`0x36344` 尺寸表换算 → `0x35A57` 落位 → `0x35D14` 坐标 → `PrimSetZ`/`PrimSetRS`/`PrimSetAlpha(255)`/`GraphRGB(188,g196,g197,g198)` → `g70 = 0` |
+
+**剩 8 个**（全部是 100 条以上的大函数）：
+
+| 地址 | 指令 | 已知概要 |
+|---|---:|---|
+| `0x7D514` | 667 | `mag_ef310_01..` 特效线程体（`MotionAnim`×10+、`PrimSetAlpha`） |
+| `0x6EB88` | 609 | `Debmess`（串 `SLF_Target Lost. NowTarg…`） |
+| `0x7C878` | 519 | `mag_ef200_1..` 特效线程体 |
+| `0x6C6A6` | 450 | 写 `g2631/g2637/g2643…`（10 个）的纯状态块 |
+| `0x7D1DB` | 327 | `mag_ef300_01..` 特效线程体 |
+| `0x150EF` | 190 | `BGS_EFFECT01_A/B`、`BGS_EFFECT10_A/B` 背景特效 |
+| `0x1191C` | 149 | 9 参、写 `g62`+`g862`、地点名串（「加奈の教室」） |
+| `0x3E50B` | 127 | `ColorSet` + `PrimSetNull` |
+
+> **台账**：逐条明细同时写进本地 `work/REVERSE-NOTES.md` §98；可公开的逐轮索引另见
+> [`docs/reverse-ledger.md`](reverse-ledger.md)（含复现命令、形状类规则与五条「给开发的提醒」）。
