@@ -4013,3 +4013,57 @@ hits: {}                                                               ← 一�
 - 是 `InputGetDown` 位 + 内部索引（← 那就该用键位推进，而不是光标）；
 - 还是某个"光标在图元矩形内"的**别的命令**（不是 76 PrimHit）。
 只有读清这一段，选项 A 才有可执行的形态。
+
+### 67 第 401 轮：**找到了"点不动标题"的真因** —— `ControlPulse(9)` 只写不读
+
+**一、读 `0x59087`（标题主函数，1537 条）的菜单确认段**
+
+```
+0x59216  pushglobal 236 ; pushint8 1 ; neq ; jmpcond 0x5923D     ; g236 != 1 才继续
+0x59221  syscall 31        ; InputGetDown()
+0x59224  pushtemp ; pushint8 3 ; test                            ; bit3
+0x59228  syscall 31 ; pushtemp ; pushint8 1 ; test               ; bit1
+0x5922F  logor ; jmpcond 0x5923D
+0x59235  syscall 9         ; **ControlPulse()**   ← 标题"确认"走这里
+```
+
+同一形状在 `0x5923D..0x5925C`、`0x59275..0x59289` 又出现两次（三个分支共用）。
+⇒ **标题的"确认"不是 PrimHit，而是 `InputGetDown` 的位 3|位 1 → `ControlPulse`**。
+这与第 400 轮的实测完全吻合（脚本从不对标题图元调用 `PrimHit`）。
+
+**二、`ControlPulse` 在本引擎里"只写不读"**
+
+| 位置 | 我们的实现 |
+|---|---|
+| `syscall 9` → `fvp_vm_control_pulse()` → `vm->pulse = 1` | ✅ 有（`vm.c:2522`） |
+| 谁消费 `vm->pulse`？ | ❌ **全仓只有 main.c 的统计打印，没有任何消费者** |
+
+**三、实测：pulse 确实在发，但没人接**
+
+新增诊断 `FVP_DBG_PULSE=1`（在 `fvp_vm_control_pulse` 里打印），桌面壳 12 s：
+
+```
+pulse lines: 5
+pulse set step=135251
+pulse set step=135838
+pulse set step=136130 ...
+```
+
+⇒ 脚本**按了 5 次"确认"**，我们的引擎把标志置 1 后**再也不看它**，于是点击从未变成任何动作。
+
+**四、exe 侧消费者位置（下一轮读它）**
+
+```
+0x43f600  ...  mov 0x8c(%eax),%ecx
+0x43f608  cmp %bl,0x200(%ecx)        ; 鼠标按下状态
+0x43f60e  jne 0x43f84b
+0x43f614  cmp %bl,0xfd9(%esi)        ; 0xfd9 = 上一次的 pulse 锁存
+0x43f6df  cmp %bl,0xfd8(%esi)        ; ← **0xfd8 就是我们写的 pulse**
+0x43f6e9  mov %bl,0xfd8(%esi)        ; 消费后清零
+```
+
+⇒ 帧更新里有一段专门处理 `0xfd8/0xfd9`（pulse 与其锁存），并与 `0x200`（鼠标按下）联动。
+**这一段就是缺失的 `ControlPulse` 语义**。
+
+`?` 下一步（≤1 函数）：读 `0x43f600` 这一段完整逻辑，确定 pulse 消费后到底做什么
+（推测：按光标位置做一次"点击派发"，等价于鼠标按下；需指令级确认后才能实现）。

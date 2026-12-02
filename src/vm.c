@@ -2526,6 +2526,13 @@ void fvp_vm_control_pulse(FvpVM *vm)
     }
     vm->control_calls[1] += 1u;
     vm->pulse = 1u; /* 静态分析 0x437460：movb $0x1,0xfd8(engine) */
+    /* 诊断 FVP_DBG_PULSE=1：打印每次 ControlPulse。
+     * 用途：确认"标题确认键"是否真的发了 pulse，而引擎侧有没有消费它
+     * （exe 在 0x43f6df 消费；本引擎目前只写不读 —— 见 docs/ingame-menu.md §67）。 */
+    if (getenv("FVP_DBG_PULSE") != NULL) {
+        fprintf(stderr, "pulse set step=%llu\n",
+                (unsigned long long)vm->steps);
+    }
 }
 
 int fvp_vm_cursor_change(FvpVM *vm, const FvpValue *arg)
