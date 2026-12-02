@@ -417,3 +417,12 @@ MISSING              0
 - 遗留：这是 `--typed-bool` 路径上的一个具体缺口，但打开它之后脚本仍停在启动段（0 行文本），
   下一轮继续沿 `--pctrace` 的热点找下一个缺口（当前热点 `0x5BD98` / `0x23827`）。
 
+
+### 第 341 轮：`--typed-bool` 停点定位 + `--key-mask`（fvm/headless）
+
+- 定位 `--typed-bool` 的停点：`0x5973B` 循环等 `g81`；`g81` 只由确认框执行器 `0x577C8`
+  在 `0x578D0` 置 true；300k 步里确认框执行 125 次、`g81` 只置真 1 次 ⇒ 在「弹框 → 等 `g81` → 再弹框」间打转。
+- 结论：`typed_bool` 暂不能转默认；根因是比较/逻辑结果的**去向**仍按旧口径，需要逐 opcode 审。
+- 新增 `bin/fvm.exe` / headless 的 `--key-mask N`（`InputGetState(34)` 固定掩码），与 `bin/fvp.exe` 对齐。
+- 回归：`tests/compare.py` 仍 PASS（冻结基线未动）；`test_windowmode` 23、`test_typedbool` 20、`test_clickmenu` 21 全过。
+

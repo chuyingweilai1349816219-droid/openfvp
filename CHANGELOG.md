@@ -4,6 +4,24 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-02（四百七十六续）：`--typed-bool` 停点定位 + `--key-mask`（fvm/headless）
+
+第 341 轮（实现阶段第 4 轮）：
+
+- **诊断能力**：`bin/fvm.exe` 与 headless 外壳新增 `--key-mask N`（把 `InputGetState(34)` 固定成 N），
+  与 `bin/fvp.exe` 的同名参数对齐。脚本侧菜单同时接受 state 位与 down 位
+  （`0x3BFEC..0x3C052` 的条件），所以交互测试两条通道都要能喂。
+- **停点定位（证据链）**：`--typed-bool` 下脚本稳定停在 `0x5973B..0x59756` ——
+  `InputGetCursX/Y` → `call 0x23827`（ThreadNext）→ `if (g81 == true) 退出`。
+  `g81` 全脚本只有两处写：`0x578D0`（true）、`0x57F54`（false），都在**确认框执行器 `0x577C8`** 内。
+  300k 步 `--pctrace`：`0x577C8` 执行 **125** 次、`0x578D0` 只执行 **1** 次
+  ⇒ 脚本在「弹确认框 → 等 `g81` → 又弹确认框」之间打转，900k 步文本 **0 行**。
+- **结论**：`typed_bool` 暂不能转默认。根因不是输入、也不是某条命令，而是**比较/逻辑结果的去向**
+  仍按旧口径（`FVP_BOOL` 参与算术、存进 global 后再与 int 比较等），需要逐 opcode 审；
+  下一轮先定 `0x24..0x27` 比较器返回的符号方向（第 339 轮已证伪旧的"exe 极性"）。
+- **验证**：`tests/compare.py` 仍 **PASS**（冻结基线字节前缀不变）；`test_windowmode` 23 项、
+  `test_typedbool` 20 项、`test_clickmenu` 21 项全过；`--key-mask 3` 的 300k 步正文 111 行（与不带该参数一致）。
+
 ## [未发布] — 2026-12-02（四百七十五续）：`WindowMode(147)` 返回值语义修正
 
 第 340 轮（实现阶段第 3 轮）：

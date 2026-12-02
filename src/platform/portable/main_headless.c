@@ -203,6 +203,7 @@ int main(int argc, char **argv)
     int bool_type = 0;
     int typed_bool = 0;   /* --typed-bool：比较压 FVP_BOOL，jmpcond 只看类型 */ /* --bool-type：原版的“类型即真假”语义（默认关，影响冻结基线） */ /* --primhit-all：诊断用，PrimHit 一律命中 */
     int cmp_matrix = 0; /* --cmp-matrix：只换 0x22..0x27 的类型对矩阵 */
+    int64_t key_mask = 0; /* --key-mask：InputGetState(34) 的固定掩码 */
     int faithful_ops = 0; /* --faithful-ops：按 exe 字节执行 0x08/0x09 等（见 ref/exe-vm-ops.json） */
     int exe_frames = 0;  /* --exe-frames：单一栈帧模型（exe 0x44473D） */
     int exe_cmp = 0;     /* --exe-cmp：0x25/0x27 按 exe 极性 */
@@ -254,6 +255,8 @@ int main(int argc, char **argv)
             text_fixed = 1;
         } else if (strcmp(a, "--primhit-all") == 0) {
             primhit_all = 1;
+        } else if (strcmp(a, "--key-mask") == 0 && i + 1 < argc) {
+            key_mask = strtoll(argv[++i], NULL, 0);
         } else if (strcmp(a, "--typed-bool") == 0) {
             typed_bool = 1;
         } else if (strcmp(a, "--bool-type") == 0) {
@@ -418,6 +421,7 @@ int main(int argc, char **argv)
     }
     vm.bool_type = bool_type;
     vm.typed_bool = typed_bool;
+    vm.key_mask = key_mask;
     vm.faithful_ops = faithful_ops;
     vm.cmp_matrix = cmp_matrix;
     vm.legacy_frames = legacy_frames;

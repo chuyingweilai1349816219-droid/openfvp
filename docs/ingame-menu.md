@@ -2059,3 +2059,38 @@ prim 2750..2754 必须分别对应 x = 110/400/690/980/1270 与取值 = 2/3/5/4/
 
 **下一步**：`--typed-bool` 下卡在 `0x235C9` 循环 —— 先定位它的循环条件（下一个该读的地址），
 再判断是本轮模式还有缺口，还是脚本本身在等某个引擎状态（如 `MotionTest` / `PrimHit`）。
+
+### 6 第 341 轮：`--typed-bool` 停在哪里（证据）与 `--key-mask`
+
+**停点定位**（`--typed-bool`，300k 步 `--pctrace`）：
+
+| 事实 | 证据 |
+|---|---|
+| 稳定循环在 `0x5973B..0x59756`：`InputGetCursX/Y` → `call 0x23827`（ThreadNext）→ `if (g81 == true) 退出`，否则回 `0x5973B` | 末 3000 步热点：`0x59741..0x59750` 各 64–65 次 + `0x23827` 83 次 |
+| `g81` 全脚本**只有两处写** | 扫 `popglobal 81`：`0x578D0`（置 true）与 `0x57F54`（置 false），都在函数 `0x577C8` 内 |
+| `0x577C8` = **确认框执行器**（`docs/ingame-menu.md` §3） | 它在 `0x578CF/0x578D0` 处 `g81 = true`，随后 `ExitMode(3)`（`0x578DB..0x578DD`） |
+| 该确认框在 300k 步内执行 **125 次**，`g81` 只被置 true **1 次** | `--pctrace` 计数：`0x577C8` 125、`0x578CF` 1、`0x578D0` 1 |
+
+⇒ `--typed-bool` 下脚本在「弹确认框 → 等待 `g81` → 又弹确认框」之间打转，而不是进入正文
+（900k 步文本 0 行）。**结论：`typed_bool` 不能作为默认开启**；它暴露的是**比较/逻辑 opcode 的
+返回值语义**在别处仍按旧口径（例如把 `FVP_BOOL` 当整数参与算术/比较、或写进 global 后再与 int 比较），
+这条要逐个 opcode 审，不能靠输入或个别命令补。
+
+**本轮实现（诊断能力，不是语义改动）**：`bin/fvm.exe` 与 headless 新增 `--key-mask N`
+（把 `InputGetState(34)` 固定成 N），与 `bin/fvp.exe` 的同名参数对齐。脚本侧菜单接受
+「state 位 或 down 位」（见附三的 `0x3BFEC..0x3C052` 条件），所以测试交互时两条通道都要能喂。
+用法示例：
+
+```powershell
+# 正文照常：111 行（300k 步），与不带该参数时一致
+.\bin\fvm.exe <iroseka.hcb> --steps 300000 --click 600 --quiet --key-mask 3 --text-out out\km.txt
+# 菜单键注入（位上 9 = 0x200，第 0/N/2N 次点击生效）
+.\bin\fvm.exe <iroseka.hcb> --steps 300000 --click 600 --menu-every 6 --typed-bool
+```
+
+**下一步（按优先级）**：
+1. 逐个 opcode 审 `typed_bool` 下的返回值语义（比较/逻辑/位测试结果的**去向**：参与算术、
+   存入 global、作 syscall 实参时该怎么折算），地址：`0x444F10`（eq）/`0x445020`（neq）/
+   `0x444E40`（test）已定，还需 `docs/vm-commands.md` 里 0x24..0x27 的比较器返回**符号方向**。
+2. 上面那条 `0x25/0x27` 的极性（第 339 轮已证伪旧"exe 极性"）在 `--typed-bool` 下要重新定死，
+   否则 `for (i=52;i<=88;i++)` 这类循环仍可能走错方向。

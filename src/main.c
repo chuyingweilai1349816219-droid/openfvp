@@ -43,6 +43,8 @@ static void fvp_usage(FILE *f, const char *prog)
 "  --save-history FILE  restore the dialogue history ring from a save slot\n"
             "  --pc N           start at an explicit pc (research hook)\n"
             "  --timeline       use the virtual clock (ThreadSleep/ThreadWait wake by ms)\n"
+            "  --key-mask N     fix InputGetState(34) to N (script-side menus\n"
+            "                   accept either state or down bits)\n"
             "  --typed-bool     comparisons push FVP_BOOL and jmpcond judges by\n"
             "                   type only (exe 0x445A30: jump iff type byte == 0;\n"
             "                   int 0 counts as true)\n"
@@ -573,6 +575,7 @@ int main(int argc, char **argv)
     int timeline = 0;
     int bool_type = 0;
     int typed_bool = 0;
+    int64_t key_mask = 0;   /* --key-mask：InputGetState(34) 的固定掩码 */
     int faithful_ops = 0;
     int cmp_matrix = 0;
     int legacy_frames = 1; /* 回归跑分口径：复现 ref/fvm_ref.py（见 --exe-frames） */
@@ -680,6 +683,13 @@ int main(int argc, char **argv)
             legacy_frames = 0;
         } else if (strcmp(a, "--timeline") == 0) {
             timeline = 1;
+        } else if (strcmp(a, "--key-mask") == 0) {
+            if (i + 1 >= argc ||
+                !fvp_parse_i64(argv[i + 1], &key_mask)) {
+                fprintf(stderr, "fvm: bad --key-mask value\n");
+                return 2;
+            }
+            ++i;
         } else if (strcmp(a, "--typed-bool") == 0) {
             typed_bool = 1;
         } else if (strcmp(a, "--bool-type") == 0) {
@@ -782,6 +792,7 @@ int main(int argc, char **argv)
     vm.timeline_on = timeline;
     vm.bool_type = bool_type;
     vm.typed_bool = typed_bool;
+    vm.key_mask = key_mask;
     vm.faithful_ops = faithful_ops;
     vm.cmp_matrix = cmp_matrix;
     vm.legacy_frames = legacy_frames;
