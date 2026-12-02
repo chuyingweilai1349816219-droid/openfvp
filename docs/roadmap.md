@@ -929,3 +929,13 @@ MISSING              0
   两帧 sha256 冻结进 `tests/sprite-anchor-baseline.json`，只存 hash 不存画面；并要求 centre≠bottom）。
 - `?` 待补：`bottom` 的 exe 侧证据（`0x42B12C` 顶点/矩阵）；`prim.y≠0` 时是否仍成立（现模型忽略 prim.y）。
 
+
+### 第 386 轮：`bottom` 降级为外壳拟合模型（无 exe 依据）+ 星空 HD 交叉验证受阻
+
+- exe 的 blit 是 1:1（`0x42AE40`/`0x438AB0`）⇒ "脚贴画布底"不可能发生在 blit 里。
+- `bottom` 的 x 来自图头（图头=中心，同 `head`），y 来自画布（`画布高−rh`，与图头无关）⇒
+  **混合拟合式**，两帧图像成立但无 exe 算式支持 ⇒ 标为**外壳模型**，不设为默认。
+- 星空 HD 交叉验证：8M 步 `primhit=180/0`、`texts_total=0` ⇒ 卡在标题/开场，未画出立绘；
+  该作入口条件不同，需要单独配输入时序。
+- `?` 下一步：读 `0x428BD0`（GraphLoad 装载器），看 `CHR_*` 是否有尺寸/锚点归一化。
+
