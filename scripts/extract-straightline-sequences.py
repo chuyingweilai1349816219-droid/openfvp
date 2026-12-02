@@ -125,8 +125,10 @@ def translate(body, ins, cmds, argc, argc_of_call):
             idx = stack.pop() if stack else ('expr', '?')
             stack.append(('expr', 'garr[%d][%s]' % (a[0], show(idx))))
         elif n == 'garr_write':
-            idx = stack.pop() if stack else ('expr', '?')
+            # 栈序：**先压索引、后压值**（见 0x6E1BA：pushglobal 1358 索引 / pushstack 245 值），
+            # 所以弹栈顺序是「值 → 索引」。
             val = stack.pop() if stack else ('expr', '?')
+            idx = stack.pop() if stack else ('expr', '?')
             steps.append((p, 'store', 'garr[%d][%s]' % (a[0], show(idx)),
                           [show(val)]))
         elif n in ('initstack', 'ret', 'ret2'):

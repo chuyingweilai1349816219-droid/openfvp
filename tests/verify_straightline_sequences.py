@@ -39,6 +39,9 @@ CASES = {
     '0x36086': ['FloatToInt((arg1 * float(1.875)))',
                 'FloatToInt((arg2 * float(1.6875)))', 'V3DMotion(<ret>'],
     '0x23BEA': ['SaveCreate(0, g863)', 'slot0 = <ret>'],
+    # 第 265 轮：garr_write 的栈序修正后，表行追加器的序列必须是这样（索引走后、值走前）
+    '0x6E1BA': ['garr[1368][g1358] = arg1', 'garr[1377][g1367] = arg10',
+                'garr[1368][(g1358 + 1)] = 255', 'g1358 = (g1358 + 1)'],
 }
 
 fails = []
@@ -68,7 +71,7 @@ def main():
         for nd in needles:
             if nd not in rec['purpose']:
                 bad.append((k, nd))
-    check(not bad, '4 条样本的序列内容全对（异常 %r）' % (bad[:3],))
+    check(not bad, '5 条样本的序列内容全对（异常 %r）' % (bad[:3],))
     check('0x2C08A' in (T.get('skip') or []), '巨型直序函数 0x2C08A 在 skip 名单里')
 
     F = {r['fn']: r for r in

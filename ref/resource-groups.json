@@ -499,7 +499,7 @@
   "3": "该资源在脚本里的全局槽 `gN`（773 行互不相同）",
   "4": "**组内变体序号**（1..N，按名字 base 首次出现顺序编号；773/773 行验证一致）",
   "5": "组号（与第 1 字段恒等，773/773 行验证一致）",
-  "6-10": "其余 5 个字段（false / 0 / false / false / false 形态），语义未读"
+  "6-10": "对应列 garr[1373..1377]，773 行里恒为 false / 0 / false / false / false —— **值恒定但语义未读**（可能是「层级/偏移/可动」之类的开关）"
  },
  "variant_index_check": {
   "rows": 773,
@@ -520,5 +520,11 @@
  "field5_equals_group_check": {
   "rows": 773,
   "mismatch": 0
+ },
+ "table_structure": {
+  "columns": "10 列 = garr[1368..1377]；行号计数器 = g1358..g1367（每列一个）",
+  "appender": "0x6E1BA(arg1..arg10)：写当前行 → 每列下一行写终止符 255 → 10 个计数器各 +1",
+  "terminator": 255,
+  "evidence": "0x6E1BA 的直序序列（见 ref/script-purposes-sequences.json）与 0x2C08A 的 773 次调用"
  }
 }
