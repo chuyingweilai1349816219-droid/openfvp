@@ -3792,3 +3792,32 @@ dest = 父链累加 + prim(x,y) + 图头(x,y)
 
 `?` 仍缺：桌面壳在**真实剧情里出现站立立绘**的那一帧截图（本轮 60 s 跑到的是存档界面，没有立绘）
 ——下一轮用更长的 `--run-seconds` 或 `--menu-at-ms` 组合去撞那一帧，用肉眼确认新默认在交互路径上也对。
+
+### 60 第 394 轮：桌面壳撞到 **CG 场景**（真紅＋人名板「悠馬」）；门禁把「默认==chain」扩到三帧
+
+**一、桌面壳的定位手段：`--opening --title-menu --pick 0`**
+
+前几轮桌面壳 60–120 s 总是停在 FILE LOAD 界面（自动点击先撞到 Continue）。本轮改用**直接选 New Game**：
+
+```powershell
+bin\fvp.exe --game <dir> --opening --title-menu --pick 0 --run-seconds 45 `
+    --auto-click 300 --typed-bool --click-masks 0x0D,0x0B,0x0F,0x104 --key-mask 2 `
+    --screenshot out\win394b_45.bmp --log out\win394b_45.log --no-audio
+```
+
+45 s / 65 s 两帧都稳定落在**天台 CG 场景**（真紅 躺卧 CG + 人名板「悠馬」+ 进度条 `SKIP`），
+说明这条捷径能稳定进入正文（比靠合成点击撞标题更可控）。
+
+**注意**：这是 **CG**（`graph_vis*` 一族，2× 素材），不是站立立绘；本轮的立绘默认改动在 CG 上不受影响，
+所以"桌面壳立绘帧"仍未截到 —— 需要继续往后跑（本作正文前段以 CG 为主）。
+
+**二、门禁加固：`default == chain` 扩到三帧**
+
+`tests/verify_sprite_anchor.py`：15 → **16 项** —— 现在对**每一帧**（澪 2.28M、真紅 6.42M）都检查
+「不传 `--sprite-anchor` 的输出 == `chain`」，而不是只查第一帧。**16/16 PASS**。
+
+**三、`docs/status.md` 的旧记录已改**
+
+`status.md:1094` 原是「立绘落点 … 保留已知不完美的底边锚」，现改为：**已定案**（chain 为默认，
+引用 `0x42b22e/0x42b257`、`0x42af55`、`0x4289F0` 三条指令证据），并保留两个 `?`
+（真紅帧图底 49 px、`+0x510/+0x512 ≠ 0` 的裁剪构图）。

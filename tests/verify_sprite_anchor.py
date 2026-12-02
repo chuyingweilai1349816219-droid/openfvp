@@ -142,10 +142,11 @@ def main(argv=None):
     # 默认（不传 --sprite-anchor）必须等于 chain：2026-12-03 第 392 轮把默认模型改成
     # chain（图头不参与落点），这条检查防止悄悄改回 centre。
     if '--write-baseline' not in argv and os.path.isfile(BASELINE):
-        dflt, _ = render(hcb, FRAMES[0][1], 'default', FRAMES[0][0])
-        chain_sha, _ = render(hcb, FRAMES[0][1], 'chain', FRAMES[0][0])
-        check(dflt is not None and dflt == chain_sha,
-              '默认落点模型应等于 chain（engine 默认 = chain，第 392 轮）')
+        for tag, steps, _desc in FRAMES:
+            dflt, _ = render(hcb, steps, 'default', tag)
+            chain_sha, _ = render(hcb, steps, 'chain', tag)
+            check(dflt is not None and dflt == chain_sha,
+                  '%s: 默认落点模型应等于 chain（engine 默认 = chain，第 392 轮）' % tag)
 
     print('verify_sprite_anchor: %d passed, %d failed' % (passes, len(fails)))
     for f in fails:
