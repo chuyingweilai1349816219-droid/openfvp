@@ -1953,6 +1953,8 @@ static void xf_identity(GfxXf *xf)
 static int g_render_phase;
 static unsigned long g_render_seq;
 
+static unsigned long long g_dbg_steps; /* 定义在文件后部；这里前向声明供立绘诊断使用 */
+
 static void render_sprite(Gfx *g, GfxPrim *p, const GfxXf *xf)
 {
     GfxSlot *s;
@@ -2027,11 +2029,12 @@ static void render_sprite(Gfx *g, GfxPrim *p, const GfxXf *xf)
         rh = py_round((double)ch * scy);
         if (getenv("FVP_DBG_SPRITE") != NULL) {
             fprintf(stderr,
-                    "sprite name=%s img_xy=%d,%d prim_xy=%d,%d "
+                    "sprite step=%llu name=%s img_xy=%d,%d prim_xy=%d,%d "
                     "img_wh=%dx%d scale=%.4f,%.4f rw,rh=%d,%d "
                     "gx,gy=%.1f,%.1f anchor=%d\n",
-                    s->name, s->tex->img.x, s->tex->img.y, p->x, p->y,
-                    cw, ch, scx, scy, rw, rh, gx, gy, g->sprite_anchor);
+                    (unsigned long long)g_dbg_steps, s->name,
+                    s->tex->img.x, s->tex->img.y, p->x, p->y, cw, ch, scx,
+                    scy, rw, rh, gx, gy, g->sprite_anchor);
         }
         if (g->sprite_anchor == 1) {
             /* exe 语义：dest = 图头 + prim + 父链累加（无锚点，仅裁剪）。 */
@@ -2071,10 +2074,11 @@ static void render_sprite(Gfx *g, GfxPrim *p, const GfxXf *xf)
          * 只露头顶"。见 CHANGELOG 二百零三续。 */
         if (getenv("FVP_DBG_SPRITE") != NULL) {
             fprintf(stderr,
-                    "vis name=%s img_xy=%d,%d prim_xy=%d,%d img_wh=%dx%d "
-                    "scale=%.4f,%.4f\n",
-                    s->name, s->tex->img.x, s->tex->img.y, p->x, p->y,
-                    cw, ch, scx, scy);
+                    "vis step=%llu name=%s img_xy=%d,%d prim_xy=%d,%d "
+                    "img_wh=%dx%d scale=%.4f,%.4f\n",
+                    (unsigned long long)g_dbg_steps, s->name,
+                    s->tex->img.x, s->tex->img.y, p->x, p->y, cw, ch, scx,
+                    scy);
         }
         rw = cw / 2;
         rh = ch / 2;
@@ -4161,6 +4165,9 @@ void gfx_debug_dump_prims(Gfx *g, FILE *out)
 }
 
 /* 诊断开关缓存（避免每次 PrimHit 都查环境变量）。 */
+/* 前向声明：下面立绘诊断要用它（定义在文件后部的 gfx 诊断段）。 */
+static unsigned long long g_dbg_steps;
+
 static int dbg_primhit_on(void)
 {
     static int on = -1;
