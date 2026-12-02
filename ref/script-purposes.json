@@ -2163,10 +2163,10 @@
    "next": "`g119` 的语义未定（本函数是唯一写点之一）；prim 210 / 788 属于哪个界面层未查"
   },
   "0x36CA6": {
-   "purpose": "alpha 动画（MotionAlpha×1；45 条指令）",
-   "evidence": "syscall 统计：MotionAlpha×1；5 个调用点；写全局 g56",
-   "confidence": "G",
-   "next": "具体作用的图元/界面未定：下一步读调用者 0x23804 与函数体"
+   "purpose": "**图元 210 的淡入 + 显示 788（0 参，45 条）**：仅当 **`g248 == 0 && g93 != true`**：`local0 = 200`；`g1589 == 1` ⇒ `local0 = 100`；`local0 <= 0` ⇒ 1；`g1589 == 0` ⇒ 1 → `0x23804(788, 1)`（显示）→ `MotionAlpha(210, false, 255, local0, false, false)`（**淡入到 255**）→ **`g56 = true`**。",
+   "evidence": "initstack[0,1]；函数体 0x36CA6..0x36D0E（45 条）；0x36CA9 `g248 == 0` 与 0x36CB4 `g93 != true` 两个 `jmpcond` 把关；0x36CBE `pushint16 200` -> 0x36CC1 `copystack 0`；0x36CC3 `g1589 == 1` -> 0x36CC9 `jmpcond 0x36CD5`；真 0x36CCE `local0 / 2` -> 0x36CD3 `copystack 0`；0x36CD5 `local0 <= 0` -> 0x36CDA `jmpcond 0x36CE3`；真 0x36CDF `1` -> 0x36CE1 `copystack 0`；0x36CE3 `g1589 == 0` -> 0x36CE9 `jmpcond 0x36CF2`；真 0x36CEE `1`；0x36CF2 `788, 1` -> 0x36CF7 `call 0x23804`；0x36CFC..0x36D07 压 `210, false, 255, local0, false, false` -> 0x36D07 `syscall 42`（MotionAlpha）；0x36D0A `pushtrue` -> 0x36D0B `popglobal 56`；`ret`。",
+   "confidence": "A",
+   "next": "与 §4.96 `0x36D10`（同门控的**淡出**）是一对：一个 `g56 = true`、一个 `g56 = false`，说明 `g56` 记录「210 是否已显示」；200/100/1 与淡出的 50/25/1 是两套时长"
   },
   "0x36D10": {
    "purpose": "**图元 210 的淡出（0 参，42 条）**：仅当 **`g248 == 0 && g93 != true`** 时执行：`local0 = 50`；`g1589 == 1` ⇒ `local0 = 50 / 2 = 25`；`local0 <= 0` ⇒ 1；`g1589 == 0` ⇒ `local0 = 1`；然后 `MotionAlpha(210, false, 0, local0, false, false)`（淡出到 0，时长 local0）→ **`g56 = false`**。",
@@ -2313,10 +2313,10 @@
    "next": "具体作用的图元/界面未定：下一步读调用者 0x23827 与函数体"
   },
   "0x3F63A": {
-   "purpose": "引擎命令组合（V3DMotionStop×1；45 条指令）",
-   "evidence": "syscall 统计：V3DMotionStop×1；3 个调用点；写全局 （无）",
-   "confidence": "G",
-   "next": "具体作用的图元/界面未定：下一步读调用者 0x360B3, 0x3F8CA 与函数体"
+   "purpose": "**V3D 运动设置（4 参，45 条）**：`V3DMotionStop()`（syscall 144）→ 缺省归一：`arg4 == false ⇒ 1`、`arg1 == false ⇒ 0`、`arg2 == false ⇒ 0`、`arg3 == false ⇒ -200` → 若 **`g1575 == true` 且 `arg4 != 0`** ⇒ `0x3F8CA(arg3, false, false)` + `0x360B3(arg1, arg2, arg3)`。",
+   "evidence": "initstack[4,0]（args 槽 251..254 = arg1..arg4）；函数体 0x3F63A..0x3F69E（45 条）；0x3F63D `syscall 144`（V3DMotionStop）；0x3F640 `arg4 == false` -> 0x3F644 `jmpcond 0x3F64D`；真 0x3F649 `pushint8 1` -> 0x3F64B `copystack 254`；0x3F64F `arg1 == false` -> 0x3F651 `jmpcond 0x3F65A`；真 → 0；0x3F65A `arg2 == false` -> 0x3F65E；真 → 0；0x3F667 `arg3 == false` -> 0x3F66B；真 0x3F670 `pushint16 200` + 0x3F673 `neg` -> 0x3F674 `copystack 253`（−200）；0x3F676 `g1575 == true` 与 0x3F680 `arg4 != 0` -> 0x3F67B/0x3F685 两个 `jmpcond`；都满足则 0x3F68E `call 0x3F8CA`（arg3, false, false）+ 0x3F699 `call 0x360B3`（arg1, arg2, arg3）；`ret`。",
+   "confidence": "A",
+   "next": "**第三个 3D 子系统**（前有 `V3DMotionTest` syscall 145 在 §4.95 主循环里）：`V3DMotionStop`(144) + `0x3F8CA` + `0x360B3`；`g1575` 门控语义未定；`-200` 缺省值的含义未证"
   },
   "0x3F8CA": {
    "purpose": "图元 alpha/淡入淡出设置（PrimSetAlpha×1；56 条指令）",
@@ -2367,10 +2367,10 @@
    "next": "`4500` 与 `+1000` 的语义（淡出时长 ms？）未定；`g208` 是音频通道还是资源名未与 BGM 表对上"
   },
   "0x422FC": {
-   "purpose": "音量设置 + 输入状态读取（AudioVol×2、InputGetState×1；45 条指令）",
-   "evidence": "syscall 统计：AudioVol×2、InputGetState×1；3 个调用点；写全局 （无）",
-   "confidence": "G",
-   "next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体"
+   "purpose": "**BGM 音量调整（1 参，45 条）**：`g1578 == true` 时：`arg1 == -2` ⇒ （`g1566 != 1` 且 `InputGetState() & 1` 非 0 时直接 `ret`）→ `local0 = min(g211, 70)` → `AudioVol(g207, local0, 500)`；`arg1 == -1` ⇒ `AudioVol(g207, g211, 500)`。",
+   "evidence": "initstack[1,1]（args 槽 254 = arg1）；函数体 0x422FC..0x4236C（45 条）；0x422FF `g1578 == true` -> 0x42304 `jmpcond 0x4236D`（假则 ret）；0x42309 `arg1 == -2` -> 0x4230F `jmpcond 0x42355`；0x42314 `g1566 != 1` -> 0x4231A `jmpcond 0x4231F`；0x4231F `syscall 34`（InputGetState）+ `pushint8 1` + `test` -> 0x42326 `jmpcond 0x4232B`；为真 0x4232B `ret`；0x4232F `g211 <= 70` -> 0x42332 `jmpcond 0x42337`；真 0x42337 `g211` -> 0x4233A `copystack 0`；假 0x42341 `70` -> 0x42343 `copystack 0`；0x42345 `g207, local0, 500` -> 0x4234D `syscall 6`（AudioVol）；0x42355 `arg1 == -1` -> 0x4235B `jmpcond 0x4236C`；真 0x42360 `g207, g211, 500` -> 0x42369 `syscall 6`（AudioVol）。",
+   "confidence": "A",
+   "next": "`g1578`（音量控制使能？）、`g211`（当前音量上限 70）、`g207`（BGM 通道）语义未定；**500 是淡入/淡出时长**；`arg1` 的 -1/-2 两个哨兵分别走「直接设」与「限制到 70」两条路"
   },
   "0x4236E": {
    "purpose": "音量设置（AudioType×4、AudioVol×4；43 条指令）",
@@ -2997,10 +2997,10 @@
    "next": "返回值语义**反常**：命中 'メイリオ' 时返回 **-2**、未命中时返回表长 —— 本记录只按指令直译，**不解释意图**；`g954 == -6` 这个条件（可能是「字体缺失」模式）未证；`'メイリオ'` 是 Windows 常见字体名，为什么硬编码未查"
   },
   "0x6E2E1": {
-   "purpose": "图元加入父组 + 存档写入（PrimGroupIn×5、SaveData×1、PrimSetSprt×1；44 条指令）",
-   "evidence": "syscall 统计：PrimGroupIn×5、SaveData×1、PrimSetSprt×1；1 个调用点；写全局 （无）",
-   "confidence": "G",
-   "next": "具体作用的图元/界面未定：下一步读调用者 0x706CB 与函数体"
+   "purpose": "**存档/读档界面搭建（0 参，44 条）**：`SaveData(0, false, false)` → 四个入组：`PrimGroupIn(2502,2500)`、`(2503,2500)`、`(2504,2500)`、`(2500, 21)` → `0x706CB(2501, 'slf_prt_sheet', false)`（装载表格素材）→ 按 **`g1399 == 1`** 选背景：是 ⇒ `0x706CB(2500, 'slf_load_bg', false)`，否 ⇒ `0x706CB(2500, 'slf_save_bg', false)` → `PrimSetSprt(2501, 2500, false, false)` → `PrimGroupIn(2501, 2502)`。",
+   "evidence": "initstack[0,0]；函数体 0x6E2E1..0x6E379（44 条）；0x6E2E4/0x6E2E6/0x6E2E7 压 `0, false, false` -> 0x6E2E8 `syscall 95`（SaveData）；0x6E2F1/0x6E2FA/0x6E303/0x6E30B 四次 `syscall 73`（PrimGroupIn 2502/2503/2504/2500）；0x6E30E `2501, 'slf_prt_sheet', false` -> 0x6E322 `call 0x706CB`；0x6E327 `g1399 == 1` -> 0x6E32D `jmpcond 0x6E34E`；真 0x6E332 `2500, 'slf_load_bg'` -> 0x6E344 `call 0x706CB`；假 0x6E34E `2500, 'slf_save_bg'` -> 0x6E360 `call 0x706CB`；0x6E36D `syscall 85`（PrimSetSprt 2501）；0x6E376 `syscall 73`（PrimGroupIn 2501→2502）；`ret`。",
+   "confidence": "A",
+   "next": "`g1399` 是「读档/存档模式」标志；三个素材名 `slf_prt_sheet`/`slf_load_bg`/`slf_save_bg` 明确了这是**存档界面**（Save/Load Frame）；`SaveData(0,false,false)` 的三个实参含义未查"
   },
   "0x6E37B": {
    "purpose": "**三段批量清理（0 参，45 条）**：① `i = 12..31` 逐个 `TextClear(i)`（syscall 111）；② `i = 2500..3499` 逐个 `PrimGroupOut(i)` + `PrimSetNull(i)`；③ `i = 2500..3499` 逐个 `GraphLoad(i, false)`。",
@@ -3717,10 +3717,10 @@
    "next": null
   },
   "0x3D0FC": {
-   "purpose": "按钮状态切到 prim 67/68（g248≥0 前置；调 0x3D9EB）",
-   "evidence": "`g248 0 ge`；`67 0/68 1 c0x23804`、`68 2 2 c0x35D14`；c0x23827；`g158 T eq` → c0x3D9EB",
-   "confidence": "G",
-   "next": "按钮身份未定"
+   "purpose": "**按钮 67/68 的按下/复原切换（0 参，45 条）**：仅当 **`g248 <= 0`**：`0x23804(67,0)` + `(68,1)` + `0x35D14(68, 2, 2)` + `0x23890(25, −2)` → `ThreadNext()` → 若 **`g158 == true`** ⇒ `0x23804(67,1)` + `(68,0)` + `0x35D14(68,0,0)`；否则 ⇒ `0x23804(67,0)` + `0x35D14(68,0,0)` → `0x3D9EB()`。",
+   "evidence": "initstack[0,0]；函数体 0x3D0FC..0x3D17B（45 条）；0x3D0FF `g248 <= 0` -> 0x3D105 `jmpcond 0x3D176`；0x3D10A `23804(67,0)`；0x3D117 `call 0x23804(68,1)`；0x3D122 `call 0x35D14(68,2,2)`；0x3D12C `call 0x23890(25,-2)`；0x3D131 `call 0x23827`（ThreadNext）；0x3D136 `g158 == true` -> 0x3D13B `jmpcond 0x3D162`；真：0x3D144 `(67,1)`、0x3D14D `(68,0)`、0x3D158 `0x35D14(68,0,0)` -> 0x3D15D `jmp 0x3D176`；假：0x3D166 `(67,0)`、0x3D171 `0x35D14(68,0,0)`；0x3D176 `call 0x3D9EB`；`ret`。",
+   "confidence": "A",
+   "next": "与 `0x3CB65`（§4.87，prim 52/53）、`0x3CD26`（§4.88，prim 61/62）**同一模板**，本函数是 prim **67/68** —— 至少有 4 组按钮用同一套「按下→复原」代码；`g158` 语义未定"
   },
   "0x3D253": {
    "purpose": "按钮状态切到 prim 76/77/87/88（g1600 两态；调 0x3DA60 组）",
