@@ -21,6 +21,8 @@
 
 复算：`.\out\pyenv\runner.exe scripts\assess-remaining-g.py --check`（`tests/verify_remaining_g.py` 会调用它）。
 
+**第 332 轮现状**：剩余 G **154 条 / 107,756 条指令**（热 G **0**）；引擎接触 103（66.88%）、无 syscall 47、仅非引擎 syscall 4；规模桶 81–200 = **62**、201–600 = 57、>600 = 35；调用点桶 1 = 85、2–5 = 45、6–20 = 24。
+
 ---
 
 ## 1 结论先说

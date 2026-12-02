@@ -1,8 +1,8 @@
 {
  "schema": "fvp-remaining-g-types-v1",
  "note": "由 scripts/classify-remaining-g.py 生成：对 purpose_confidence == \"G\" 的函数按 opcode 画像机器分类，口径见脚本 docstring，可用 --check 复算校验。",
- "total_functions": 163,
- "total_instr": 108861,
+ "total_functions": 154,
+ "total_instr": 107756,
  "types": [
   {
    "key": "A",
@@ -73,10 +73,28 @@
    ]
   },
   {
+   "key": "B",
+   "name": "スタッフロール",
+   "count": 2,
+   "instr": 8852,
+   "entries": [
+    {
+     "fn": "0x6134C",
+     "instr": 5474,
+     "callers": 1
+    },
+    {
+     "fn": "0x5F5A0",
+     "instr": 3378,
+     "callers": 4
+    }
+   ]
+  },
+  {
    "key": "L",
    "name": "图元装载/演出包装",
-   "count": 31,
-   "instr": 9419,
+   "count": 24,
+   "instr": 8550,
    "entries": [
     {
      "fn": "0x6478E",
@@ -154,39 +172,14 @@
      "callers": 3
     },
     {
-     "fn": "0x69158",
-     "instr": 160,
-     "callers": 1
-    },
-    {
-     "fn": "0x72C82",
-     "instr": 158,
-     "callers": 4
-    },
-    {
      "fn": "0x73459",
      "instr": 137,
-     "callers": 1
-    },
-    {
-     "fn": "0x739ED",
-     "instr": 135,
      "callers": 1
     },
     {
      "fn": "0x3E0E5",
      "instr": 126,
      "callers": 14
-    },
-    {
-     "fn": "0x7327D",
-     "instr": 114,
-     "callers": 1
-    },
-    {
-     "fn": "0x68471",
-     "instr": 112,
-     "callers": 1
     },
     {
      "fn": "0x7103F",
@@ -202,16 +195,6 @@
      "fn": "0x68BA7",
      "instr": 98,
      "callers": 1
-    },
-    {
-     "fn": "0x66F8D",
-     "instr": 95,
-     "callers": 1
-    },
-    {
-     "fn": "0x72E04",
-     "instr": 95,
-     "callers": 4
     },
     {
      "fn": "0x6F4A7",
@@ -232,24 +215,6 @@
      "fn": "0x68C92",
      "instr": 84,
      "callers": 1
-    }
-   ]
-  },
-  {
-   "key": "B",
-   "name": "スタッフロール",
-   "count": 2,
-   "instr": 8852,
-   "entries": [
-    {
-     "fn": "0x6134C",
-     "instr": 5474,
-     "callers": 1
-    },
-    {
-     "fn": "0x5F5A0",
-     "instr": 3378,
-     "callers": 4
     }
    ]
   },
@@ -359,8 +324,8 @@
   {
    "key": "J",
    "name": "位移动画执行器",
-   "count": 27,
-   "instr": 7259,
+   "count": 25,
+   "instr": 7023,
    "entries": [
     {
      "fn": "0x3EC8C",
@@ -486,16 +451,6 @@
      "fn": "0x36B56",
      "instr": 125,
      "callers": 3
-    },
-    {
-     "fn": "0x4F4B6",
-     "instr": 118,
-     "callers": 3
-    },
-    {
-     "fn": "0x4F5E3",
-     "instr": 118,
-     "callers": 2
     }
    ]
   },
