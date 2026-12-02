@@ -68,10 +68,12 @@ def build():
         variant_pcs = []
         compares = []
         load186 = load187 = adds_b = clear_pc = None
+        calls = []
         for i, pc in enumerate(body):
             e = ins[pc]
             n, av = e[1], e[2]
             if n == 'call' and av:
+                calls.append({'pc': '0x%05X' % pc, 'target': '0x%05X' % av[0]})
                 if av[0] == BANNER:
                     # walk back to the nearest pushstring
                     for j in range(i - 1, max(-1, i - 4), -1):
@@ -123,6 +125,7 @@ def build():
             'variants': variants,
             'variant_pcs': variant_pcs,
             'compares': compares,
+            'calls': calls,
             'clear_pc': '0x%05X' % clear_pc if clear_pc else None,
             'loader_186': '0x%05X' % load186 if load186 else None,
             'loader_187': '0x%05X' % load187 if load187 else None,
