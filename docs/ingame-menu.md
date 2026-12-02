@@ -2126,3 +2126,41 @@ prim 2750..2754 必须分别对应 x = 110/400/690/980/1270 与取值 = 2/3/5/4/
 `0x23804..0x2381E`（`PrimSetDraw` 包装，2270 次）、`0x5C0D2`（跳过门控，615 次）、
 `0x5BD98`（窗口模式协商）——即脚本停在 UI 区而不是正文。下一个该读的地址：`0x5C0D2` 之后
 `0x5C158..0x5C1E0` 的分支链（它决定"跳过/继续"），以及 `0x5BD98` 的调用者。
+
+### 8 第 343 轮：`typed_bool` 真的把脚本带到了**标题画面**（视觉证据）+ headless 工具链修复
+
+**先修工具链（否则下面的实验全是假的）**：`bin/fvp-headless.exe` 自第 338 轮起就没重建过 ——
+`Makefile` 的默认目标只建 `bin/fvm.exe`（`make headless` 才建 headless），而 `main_headless.c` 的
+`--typed-bool` 帮助串里还留了一个**裸换行**导致编译失败（`main_headless.c:42`）。
+两个都修好后，`--typed-bool` / `--key-mask` / `--menu-mask` / `--menu-every` 在 headless 里才真正可用。
+
+**视觉证据（本轮结论）**：`FVP_CURSOR="1600,530"` + `--typed-bool` + 900k 步：
+
+| 观测 | 结果 |
+|---|---|
+| 画面 | **标题画面完整渲染**：`いろとりどりのセカイ HD Re:GENERATION` logo、蓝天白云背景、右侧 `New Game / Continue / Option / Exit` 四项菜单可见 |
+| `FVP_DBG_PRIMHIT=1` | `[primhit] id=1501 hit=1 cursor=(1600,530) prim_xy=(0,0) wh_set=0 img=(1445,495,340,80) type=4` —— **图元 1501 = New Game**（图头矩形 1445,495,340,80） |
+| 计数 | 900k 步 `primhit=4900 / 命中 932` |
+| 文本 | 0 行（仍在标题，未进入正文） |
+
+⇒ 与默认口径对照（`--exe-frames`，无 `--typed-bool`：900k 步 **250 行正文**）可以确认：
+**默认口径是"跳过标题直接进正文"（错），`typed_bool` 才是原版行为（先标题、等用户选 New Game）**。
+这把第 339–342 轮那串"跑不出正文"的谜团解释清楚了 —— 不是跑错，是**停在了本该停的地方**。
+
+**现在缺的是"确认键"**：hover 命中链已经通了（`0x5979A PrimHit(1501, false)` 命中 932 次），
+但点击没有让标题菜单前进。标题主循环在 **`0x59087`**（`0x5973B`/`0x5979A` 都在它体内；
+它也在 12 个确认框调用点里，`0x59DDD`）。下一轮该读的地址：
+- `0x59448..0x59480`（`PrimSetText`+`0x74036` 配置 + `g236` 判定 + `InputGetDown` 位 3）
+- `0x59787..0x597AE`（`call 0x368403` 分支：`PrimHit(1501)` 命中后走哪条）
+
+**已确认的工具用法（写进文档，后续复用）**：
+
+```powershell
+# 合成光标（headless 没有鼠标；PrimHit 需要 vm.cx/cy）
+$env:FVP_CURSOR='1600,530'
+# 看 PrimHit 命中细节
+$env:FVP_DBG_PRIMHIT='1'
+.\bin\fvp-headless.exe <iroseka.hcb> --steps 900000 --typed-bool --click 400 --screenshot out\t.bmp
+```
+
+> 截图只作验收用，**不进仓库**（含游戏画面）。

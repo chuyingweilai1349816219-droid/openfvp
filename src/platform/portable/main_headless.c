@@ -40,8 +40,7 @@ static void usage(FILE *f, const char *argv0)
                "(input for bin/fvp.exe --scene)\n");
     fprintf(f, "  --quiet           do not echo text\n");
     fprintf(f, "  --typed-bool      comparisons push FVP_BOOL, jmpcond judges "
-"
-               "                    by type only (exe 0x445A30; int 0 is true)\n");
+               "by type only (exe 0x445A30; int 0 is true)\n");
     fprintf(f, "  --bool-type       faithful bool semantics "
                "(comparisons push FVP_NULL for false; changes output)\n");
     fprintf(f, "  --faithful-ops    execute op 0x08/0x09, pushtemp and the "

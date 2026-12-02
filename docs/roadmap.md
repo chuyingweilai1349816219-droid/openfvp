@@ -440,3 +440,17 @@ MISSING              0
 - 现状：`--exe-frames --typed-bool` 仍 0 行，热点在 `0x23804`（PrimSetDraw 包装）/ `0x5C0D2`（跳过门控）/
   `0x5BD98`（窗口模式）⇒ 脚本停在 UI 区。下一轮读 `0x5C158..0x5C1E0` 的分支链。
 
+
+### 第 343 轮：`typed_bool` 到达标题画面（视觉证据）+ headless 工具链修复
+
+- **工具链**：`bin/fvp-headless.exe` 自第 338 轮未重建（Makefile 默认只建 `fvm.exe`），且
+  `main_headless.c` 的 `--typed-bool` 帮助串里有一个裸换行导致编译失败 —— 两者已修，
+  headless 现在真正支持 `--typed-bool/--key-mask/--menu-mask/--menu-every`。
+- **视觉证据**：`FVP_CURSOR="1600,530" --typed-bool` 900k 步 → **完整标题画面**
+  （logo + New Game/Continue/Option/Exit），`[primhit] id=1501 hit=1 img=(1445,495,340,80)`
+  即 **图元 1501 = New Game**，命中 932 次。
+- **结论更正**：默认口径（`--exe-frames`，无 typed-bool）900k 步 250 行正文 = **跳过标题**，是错的；
+  `typed_bool` 才是原版行为（先标题等用户选择）。第 339–342 轮的"跑不出正文"是**停在标题**，不是跑错。
+- 下一轮：读 `0x59448..0x59480` / `0x59787..0x597AE`（标题主循环 `0x59087` 的确认分支），
+  把"点击 New Game → 进入正文"接通。
+

@@ -4,6 +4,27 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-02（四百七十八续）：`typed_bool` 到达标题画面（视觉证据）+ headless 工具链修复
+
+第 343 轮（实现阶段第 6 轮）：
+
+- **工具链修复（前提）**：`bin/fvp-headless.exe` 自第 338 轮起未重建（`Makefile` 默认目标只建
+  `bin/fvm.exe`，headless 要 `make headless`），且 `src/platform/portable/main_headless.c` 的
+  `--typed-bool` 帮助串里有一个**裸换行**（`main_headless.c:42`）导致编译失败。两者已修，
+  headless 现在真正支持 `--typed-bool` / `--key-mask` / `--menu-mask` / `--menu-every`。
+- **视觉证据（本轮核心）**：`FVP_CURSOR="1600,530"` + `--typed-bool` + 900k 步 → **完整标题画面**
+  （`いろとりどりのセカイ HD Re:GENERATION` logo、背景、右侧 New Game/Continue/Option/Exit 四项）；
+  `FVP_DBG_PRIMHIT=1` 显示 `[primhit] id=1501 hit=1 cursor=(1600,530) img=(1445,495,340,80)`
+  ⇒ **图元 1501 = "New Game"**，900k 步命中 932 次（`primhit=4900/932`）。
+- **结论更正**：默认口径（`--exe-frames`、无 `--typed-bool`）900k 步 250 行正文 = **跳过标题直接进正文**，
+  与原版不符；`typed_bool` 才是原版行为（先标题、等玩家选 New Game）。
+  ⇒ 第 339–342 轮"typed_bool 跑不出正文"的谜团解释清楚：**它停在了本该停的地方**。
+- **当前缺口**：hover 链已通（`0x5979A PrimHit(1501,false)`），但点击不能让标题前进；
+  标题主循环是 `0x59087`（`0x5973B`/`0x5979A` 在它体内）。下一轮读
+  `0x59448..0x59480`（`g236` 判定 + `InputGetDown` 位 3）与 `0x59787..0x597AE`（`call 0x368403` 分支）。
+- **门禁/回归**：`tests/compare.py` 仍 **PASS**（默认路径冻结基线未动）；`test_typedbool` 23、`test_clickmenu` 21、
+  `test_windowmode` 23 全过；`check-docs` / `verify_no_terms` 通过。截图仅用于验收，**不入库**（含游戏画面）。
+
 ## [未发布] — 2026-12-02（四百七十七续）：`typed_bool` 假值表示修复 + 游戏路径口径更正
 
 第 342 轮（实现阶段第 5 轮）：
