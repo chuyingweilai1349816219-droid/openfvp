@@ -1311,16 +1311,16 @@
    "next": null
   },
   "0x58026": {
-   "purpose": "图元可见性组合（20 条指令）：两处 `call 0x23804`（PrimSetDraw 包装）",
-   "evidence": "callees 0x23804；11 调用点",
-   "confidence": "G",
-   "next": null
+   "purpose": "**两条 UI 图元的互斥显示（prim 95/96，1 参，20 条）**：`arg1 == 1` ⇒ `0x23804(95, 0)` + `0x23804(96, 1)`；否则 `0x23804(95, 1)` + `0x23804(96, 0)`（`0x23804` = PrimSetDraw 包装，第二实参 1=显示 / 0=隐藏）。",
+   "evidence": "initstack[1,0]；函数体 0x58026..0x5805C（20 条）；0x58029 `arg1 == 1` → 0x5802E `jmpcond`；真支：0x58033 `pushint8 95` + 0x58035 `pushint8 0` → 0x58037 `call 0x23804`；0x5803C `pushint8 96` + 0x5803E `pushint8 1` → 0x58040 `call 0x23804`；假支：0x5804A `95, 1` → `call 0x23804`；0x58053 `96, 0` → `call 0x23804`；`ret`。",
+   "confidence": "A",
+   "next": "prim 95/96 属于哪个界面层未查；「1 = 显示」是沿用 0x23804 的记录（arg2 为 false 时缺省成 1）"
   },
   "0x5805E": {
-   "purpose": "图元可见性组合（20 条指令，与 0x58026 同组）",
-   "evidence": "callees 0x23804；11 调用点",
-   "confidence": "G",
-   "next": null
+   "purpose": "**两条 UI 图元的互斥显示（prim 97/98，1 参，20 条）**：与 `0x58026` 逐条同形，只把图元换成 **97 / 98**：`arg1 == 1` ⇒ `0x23804(97,0)` + `0x23804(98,1)`；否则 `0x23804(97,1)` + `0x23804(98,0)`。",
+   "evidence": "initstack[1,0]；函数体 0x5805E..0x58094（20 条）；0x58061 `arg1 == 1` → 0x58066 `jmpcond`；真支 0x5806B `97, 0` → 0x5806F `call 0x23804`、0x58074 `98, 1` → 0x58078 `call 0x23804`；假支 0x58082 `97, 1` → 0x58086 `call 0x23804`、0x5808B `98, 0` → 0x5808F `call 0x23804`；`ret`。与 `0x58026` 的差别只有 4 个立即数（95/96 → 97/98），**骨架逐条相同**。",
+   "confidence": "A",
+   "next": "prim 97/98 属于哪层未查；与 0x58026 成对（95/96 与 97/98 可能是两组互斥 UI）"
   },
   "0x70A1C": {
    "purpose": "图元释放：`PrimGroupOut` + `PrimSetNull`（31 条指令）",
@@ -1923,10 +1923,10 @@
    "next": "存档槽 902 的用途（哪个存档位/哪个数据段）未与存档结构表对上"
   },
   "0x23993": {
-   "purpose": "存档创建 + 线程让出（SaveCreate×1、ThreadNext×1；19 条指令）",
-   "evidence": "syscall 统计：SaveCreate×1、ThreadNext×1；2 个调用点；写全局 g236,g237",
-   "confidence": "G",
-   "next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体"
+   "purpose": "**存档创建 + 让出 → 成功置 `g236`/`g237`（槽 901，19 条）**：`SaveCreate(3, 901)`（syscall 93）→ 返回值存 `local0` → `ThreadNext()` → 返回值再存 `local0` → `local0 == true` 时 **`g236 = 1` 且 `g237 = 1`**；`ret`。",
+   "evidence": "initstack[0,1]；函数体 0x23993..0x239BA（19 条）；0x23996 `pushint8 3` + 0x23998 `pushint16 901` → 0x2399B `syscall 93`（SaveCreate）；0x2399E `pushtemp` + 0x2399F `copystack 0`；0x239A1 `syscall 133`；0x239A4 `pushtemp` + 0x239A5 `copystack 0`；0x239A7..0x239AB 判 `local0 == true`；0x239B0 `pushint8 1` → 0x239B2 `popglobal 236`；0x239B5 `pushint8 1` → 0x239B7 `popglobal 237`；`ret`。",
+   "confidence": "A",
+   "next": "`g236`/`g237` 语义未定；与 0x239F2（只置 g237）的差别（为什么槽 901 要置两个）未证"
   },
   "0x239BC": {
    "purpose": "存档写入 + 读档（SaveData×1、Load×1；20 条指令）",
@@ -1935,10 +1935,10 @@
    "next": "具体作用的图元/界面未定：下一步读调用者 0x23827, 0x23C56 与函数体"
   },
   "0x239F2": {
-   "purpose": "存档创建 + 线程让出（SaveCreate×1、ThreadNext×1；17 条指令）",
-   "evidence": "syscall 统计：SaveCreate×1、ThreadNext×1；1 个调用点；写全局 g237",
-   "confidence": "G",
-   "next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体"
+   "purpose": "**存档创建 + 让出 → 成功置 `g237`（槽 906，17 条）**：`SaveCreate(3, 906)`（syscall 93）→ 返回值存 `local0` → `ThreadNext()`（syscall 133）→ 返回值再存 `local0` → `local0 == true` 时 **`g237 = 1`**；`ret`。",
+   "evidence": "initstack[0,1]；函数体 0x239F2..0x23A14（17 条）；0x239F5 `pushint8 3` + 0x239F7 `pushint16 906` → 0x239FA `syscall 93`（SaveCreate）；0x239FD `pushtemp` + 0x239FE `copystack 0`；0x23A00 `syscall 133`（ThreadNext）；0x23A03 `pushtemp` + 0x23A04 `copystack 0`；0x23A06 `pushstack 0` + 0x23A08 `pushtrue` + 0x23A09 `eq` → 0x23A0A `jmpcond`；0x23A0F `pushint8 1` → 0x23A11 `popglobal 237`；`ret`。",
+   "confidence": "A",
+   "next": "`g237` 的语义未定（0x23993 里它与 `g236` 同时被置 1）；`SaveCreate` 首参 3 的含义（模式？）未读"
   },
   "0x23A4C": {
    "purpose": "**存档写入 → 回读 + 让出（槽 906，0 参，14 条）**：`SaveData(1, 906, false)`（syscall 95）→ 成功时 `Load(906)`（syscall 40）→ `0x23827()`（ThreadNext）；否则 `ret`。",
@@ -1959,10 +1959,10 @@
    "next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体"
   },
   "0x23BAE": {
-   "purpose": "存档写入 + 读档（SaveData×1、Load×1；15 条指令）",
-   "evidence": "syscall 统计：SaveData×1、Load×1；2 个调用点；写全局 g1580",
-   "confidence": "G",
-   "next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体"
+   "purpose": "**存档写入 → 置门 → 回读（槽 903，0 参，15 条）**：`SaveData(1, 903, false)`（syscall 95）→ 成功时 **`g1580 = true`** → `Load(903)`（syscall 40）；否则 `ret`。",
+   "evidence": "initstack[0,0]；函数体 0x23BAE..0x23BCC（15 条）；0x23BB1 `pushint8 1` + 0x23BB3 `pushint16 903` + 0x23BB6 `pushfalse` → 0x23BB7 `syscall 95`（SaveData）；0x23BBA `pushtemp` + 0x23BBB `pushtrue` + 0x23BBC `eq` → 0x23BBD `jmpcond`；0x23BC2 `pushtrue` → 0x23BC3 `popglobal 1580`；0x23BC6 `pushint16 903` → 0x23BC9 `syscall 40`（Load）；`ret`。",
+   "confidence": "A",
+   "next": "`g1580` 与 0x23BCE 里的「是否要写 903 槽」门是同一个全局：本函数置 true、0x23BCE 消费后置 false —— 两者构成一对（但 `g1580` 的确切语义仍未定）"
   },
   "0x23BCE": {
    "purpose": "**条件存档写入（槽 903，0 参，13 条）**：`g1580 == true` 时 `SaveData(2, 903, false)`（syscall 95）并把 **`g1580 = false`**；否则什么都不做。",
@@ -2361,10 +2361,10 @@
    "next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体"
   },
   "0x4222D": {
-   "purpose": "音频停止（AudioStop×1；17 条指令）",
-   "evidence": "syscall 统计：AudioStop×1；1 个调用点；写全局 （无）",
-   "confidence": "G",
-   "next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体"
+   "purpose": "**音频停止（带缺省，1 参，17 条）**：`arg1 == false` ⇒ `arg1 = 4500`；否则 **`arg1 = arg1 + 1000`** → `AudioStop(g208, arg1)`（syscall 4）。",
+   "evidence": "initstack[1,0]；函数体 0x4222D..0x42253（17 条）；0x42230 `arg1 == false` → 0x42239 `pushint16 4500` + 0x4223C `copystack 254`；否则 0x42243 `arg1` + 0x42245 `pushint16 1000` + 0x42248 `add` → 0x42249 `copystack 254`；0x4224B `pushglobal 208` + 0x4224B..0x42250 → 0x42250 `syscall 4`（AudioStop）；`ret`。",
+   "confidence": "A",
+   "next": "`4500` 与 `+1000` 的语义（淡出时长 ms？）未定；`g208` 是音频通道还是资源名未与 BGM 表对上"
   },
   "0x422FC": {
    "purpose": "音量设置 + 输入状态读取（AudioVol×2、InputGetState×1；45 条指令）",
@@ -2781,10 +2781,10 @@
    "next": "具体作用的图元/界面未定：下一步读调用者 0x2361E, 0x35B08 与函数体"
   },
   "0x66751": {
-   "purpose": "引擎命令组合（SnowStop×2；20 条指令）",
-   "evidence": "syscall 统计：SnowStop×2；1 个调用点；写全局 g852",
-   "confidence": "G",
-   "next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体"
+   "purpose": "**雪（Snow）开关（1 参，20 条）**：`arg1 == 1` ⇒ `arg1 = true`，否则 `arg1 = false`（三态归一成 bool）→ `SnowStop(0, arg1)` 与 `SnowStop(1, arg1)`（syscall 99，两个通道）→ **`g852 = false`**；`ret`。",
+   "evidence": "initstack[1,0]；函数体 0x66751..0x6677B（20 条）；0x66754 `arg1 == 1` → 0x6675E `pushtrue` → 0x6675F `copystack 254`；否则 0x66766 `pushfalse` → 0x66767 `copystack 254`；0x66769 `pushint8 0` + 0x6676B `arg1` → 0x6676D `syscall 99`（SnowStop）；0x66770 `pushint8 1` + 0x66772 `arg1` → 0x66774 `syscall 99`（SnowStop）；0x66777 `pushfalse` → 0x66778 `popglobal 852`；`ret`。",
+   "confidence": "A",
+   "next": "`SnowStop` 的两个通道（0/1）含义未定；`g852` 语义未定（本函数只把它清 false）"
   },
   "0x667BF": {
    "purpose": "图元可见性设置（PrimSetDraw×6；39 条指令）",
@@ -3531,10 +3531,10 @@
    "next": "这几列属于哪张表（OPTION 1336..1357 / CG 1368..1374 / 其它）未逐列定，下一步按列号对照"
   },
   "0x2A712": {
-   "purpose": "garr 表操作：读 garr[—]，写 garr[905]",
-   "evidence": "0x2A712..0x2A738：garr_read=[]，garr_write=[905]，call=[]",
-   "confidence": "G",
-   "next": "这几列属于哪张表（OPTION 1336..1357 / CG 1368..1374 / 其它）未逐列定，下一步按列号对照"
+   "purpose": "**环形缓冲写入（0 参，16 条）**：`garr[905][g904] = g902`（`pushglobal 904` 作索引、`pushglobal 902` 作值）→ `g904 = g904 + 1` → 若 **`g904 >= 5` 则 `g904 = 0`**（5 槽环形，索引 0..4）。",
+   "evidence": "initstack[0,0]；函数体 0x2A712..0x2A737（16 条）；0x2A715 `pushglobal 904`（索引）+ 0x2A718 `pushglobal 902`（值）→ 0x2A71B `garr_write 905`（**栈序：索引先压、值后压**，见 §4.65）；0x2A71E `g904` + 0x2A721 `pushint8 1` + 0x2A723 `add` → 0x2A724 `popglobal 904`；0x2A727 `g904` + 0x2A72A `pushint8 5` + 0x2A72C `ge` → 0x2A72D `jmpcond`；0x2A732 `pushint8 0` → 0x2A734 `popglobal 904`；`ret`。",
+   "confidence": "A",
+   "next": "环形缓冲长度 5 是写死的（`pushint8 5`）；`g902`（值）与 `g904`（索引）的上游写入点未查，所以「这个环形缓冲存什么」未定"
   },
   "0x2A739": {
    "purpose": "garr 表操作：读 garr[1370]",
