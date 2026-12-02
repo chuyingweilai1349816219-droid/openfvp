@@ -3597,10 +3597,10 @@
    "next": "这几列属于哪张表（OPTION 1336..1357 / CG 1368..1374 / 其它）未逐列定，下一步按列号对照"
   },
   "0x2C08A": {
-   "purpose": "场景内联片段：含台词『SHINKU_e01a』（8508 条指令）",
-   "evidence": "体内 pushstring 0x2C095、0x2C0B7、0x2C0D9；无 syscall ⇒ 演出全部通过调用其它函数完成；4 个调用点",
-   "confidence": "G",
-   "next": "所属章节/子场景未定：下一步沿调用者往上找（本章体或子场景体）"
+   "purpose": "**资源表构建器（巨型直序函数：8,508 条指令 / 774 次调用）**：先 `0x6DF99(false)`（表初始化），然后**依次调用 773 次 `0x6E1BA(...)`** 往表里追加 773 行（`0x6E1BA` = 表行追加器，写 `garr[1368..1377]`）。每行 10 个字段，实测形态：`(组号, '资源名', 全局槽 gN, 变体号, 组号, false, 0, false, false, false)`。773 行按组号分布：组 1 130 行、2 148、3 150、4 108、5 89、6 73、7 30、8 45；资源名前缀 SHINKU 130 / KANA 148 / MIO 150 / KYO 108 / TSUKASA 89 / SD 45 / ETC 103。**全量序列见 `ref/script-bigtable-2C08A.json`，结构化视图见 `ref/resource-table.json`。**",
+   "evidence": "initstack[0,0]；函数体 0x2C08A..0x321E3（8,508 条，**无 jmp/jmpcond**）。首步 0x2C08E `call 0x6DF99(false)`；随后 773 次 `call 0x6E1BA(...)`，例如 0x2C0B0 `0x6E1BA(1, 'SHINKU_e01a', g1669, 1, 1, false, 0, false, false, false)`、0x321E3 `0x6E1BA(8, 'SD_501d', g2614, 15, 8, false, 0, false, false, false)`；773 行的结构化结果在 `ref/resource-table.json`（每行带 pc）。",
+   "confidence": "A",
+   "next": "10 个字段里第 1/4/5 个的含义未定（第 5 个与组号完全一致；第 4 个取值 4..15，疑似「表情/变体号」）；组号 1..8 到角色的映射未证（名字前缀与组号的对应关系可从表里统计，但「组号 = 角色」这一步还没与 §4.20 的角色表核对）；`0x6E1BA` 的第 10 个字段（末尾 false）作用未读"
   },
   "0x321EA": {
    "purpose": "OPTION/表批量追加：`0x6DF99` 置参数后连续 `0x6E1BA` 追加多行（g2615..g2623 作行号）",

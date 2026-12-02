@@ -759,6 +759,15 @@ def build_steps(args):
                            'wrappers (global/asset/pkg); three hand-read 0x474AD cases agree '
                            'exactly; main index A 1,524 / G 725'))
 
+    # 6.48001 资源表（第 262 轮：0x2C08A 774 步 / 773 行资源表）
+    vrt = os.path.join(HERE, 'verify_resource_table.py')
+    steps.append(Step('verify_resource_table.py',
+                      [PY, '-X', 'utf8', vrt], 600,
+                      skip_reason=None,
+                      note='resource-table gate: 0x2C08A (8,508 instrs, 774 calls, branchless) '
+                           'exported as ref/script-bigtable-2C08A.json (774 steps) and '
+                           'ref/resource-table.json (773 rows, 8 groups, unique slots)'))
+
     # 6.48000 直序调用序列（第 260 轮：无分支的 44 条 G 逐条直译抬 A）
     vss = os.path.join(HERE, 'verify_straightline_sequences.py')
     steps.append(Step('verify_straightline_sequences.py',
