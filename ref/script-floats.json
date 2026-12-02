@@ -1,0 +1,98 @@
+{
+ "schema": "fvp-script-floats/1",
+ "source": "iroseka.hcb + work/iroseka_HD.asm",
+ "opcode": "0x0d pushfloat",
+ "encoding": "float32 (4 bytes, flds/fstps)",
+ "handler": "0x445b10",
+ "handler_evidence": [
+  {
+   "addr": "0x445b2f",
+   "instr": "flds (%edx,%esi,1)",
+   "meaning": "从脚本读 4 字节单精度浮点"
+  },
+  {
+   "addr": "0x445b32",
+   "instr": "add $0x4,%edx",
+   "meaning": "pc 前进 4 字节（不是 8）⇒ 立即数是 float32"
+  },
+  {
+   "addr": "0x445b44",
+   "instr": "fstps 0xc(%ecx,%eax,8)",
+   "meaning": "把单精度值存进 Variant 的 value 槽"
+  }
+ ],
+ "sites": 57,
+ "distinct_values": 5,
+ "values": [
+  {
+   "float32": 1.875,
+   "raw_hex": "0x3FF00000",
+   "sites": 21,
+   "first_sites": [
+    "0x35938",
+    "0x3597F",
+    "0x359AD",
+    "0x359C4",
+    "0x35A51",
+    "0x35A7F"
+   ]
+  },
+  {
+   "float32": 1.6875,
+   "raw_hex": "0x3FD80000",
+   "sites": 19,
+   "first_sites": [
+    "0x35944",
+    "0x35996",
+    "0x35A68",
+    "0x35A96",
+    "0x35ADC",
+    "0x35AF9"
+   ]
+  },
+  {
+   "float32": 1.399999976158142,
+   "raw_hex": "0x3FB33333",
+   "sites": 14,
+   "first_sites": [
+    "0x35A12",
+    "0x35DE0",
+    "0x35E1A",
+    "0x35E54",
+    "0x35E79",
+    "0x35E9E"
+   ]
+  },
+  {
+   "float32": 1.2400000095367432,
+   "raw_hex": "0x3F9EB852",
+   "sites": 2,
+   "first_sites": [
+    "0x36374",
+    "0x36389"
+   ]
+  },
+  {
+   "float32": 0.75,
+   "raw_hex": "0x3F400000",
+   "sites": 1,
+   "first_sites": [
+    "0x363A0"
+   ]
+  }
+ ],
+ "ratio_notes": [
+  {
+   "float32": 1.875,
+   "ratio": "1920/1024",
+   "exact": true,
+   "hypothesis": "若成立则为「1024×640 → 1920×1080」的 HD 坐标缩放；用途待独立验证（不能只凭比例就下结论）"
+  },
+  {
+   "float32": 1.6875,
+   "ratio": "1080/640",
+   "exact": true,
+   "hypothesis": "若成立则为「1024×640 → 1920×1080」的 HD 坐标缩放；用途待独立验证（不能只凭比例就下结论）"
+  }
+ ]
+}

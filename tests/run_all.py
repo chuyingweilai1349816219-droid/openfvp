@@ -728,6 +728,16 @@ def build_steps(args):
                            'zero-call bucket with 90 dead instructions; 0x4229B and '
                            '0x3DAB4 keep their original bodies as unreachable code'))
 
+    # 6.4797 浮点编码（第 224 轮：opcode 0x0d = 4 字节单精度；订正 1.0/0.375 → 1.875/1.6875）
+    vflt = os.path.join(HERE, 'verify_script_floats.py')
+    steps.append(Step('verify_script_floats.py',
+                      [PY, '-X', 'utf8', vflt], 900,
+                      skip_reason=None,
+                      note='pushfloat (opcode 0x0d) handler 0x445b10 does `flds` + '
+                           '`add $0x4` => 4-byte float32; 57 sites / 5 values '
+                           '(1.875, 1.6875, 1.4, 1.24, 0.75); the old double-high-word '
+                           'reading (1.0 / 0.375) is corrected'))
+
     # 6.48 标题画面场景的脚本侧事实（素材/槽位/菜单项图元号；缺 HCB 时自己 SKIP）
     vts = os.path.join(HERE, 'verify_title_scene.py')
     steps.append(Step('verify_title_scene.py', [PY, '-X', 'utf8', vts], 900,

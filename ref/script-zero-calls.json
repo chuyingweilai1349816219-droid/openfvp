@@ -33403,10 +33403,10 @@
    "globals_read_n": 0,
    "garr": [],
    "strings": [],
-   "purpose": "`PrimSetUV` 包装：UV 由 `arg2`/`arg3` 各乘一个浮点常数后 `FloatToInt` 取整（`initstack[3,0]`，15 条）。两个常数立即数是 `0x3FF00000` 与 `0x3FD00000`。",
+   "purpose": "`PrimSetUV` 包装：UV 由 `arg2`/`arg3` 各乘一个 **float32 常数** 后 `FloatToInt` 取整（`initstack[3,0]`，15 条）。常数 = `0x3FF00000`（**1.875**）与 `0x3FD80000`（**1.6875**）。",
    "purpose_evidence": "0x35CD0 `initstack[3,0]`；0x35D3 `pushstack 252`(arg1) 保留在栈上；0x35D3..0x35CDD `pushstack 253`(arg2)×`pushfloat 0x3FF00000`→`mul`→`syscall 20 FloatToInt`→`pushtemp`；0x35CE1..0x35CE9 `pushstack 254`(arg3)×`pushfloat 0x3FD00000`→`mul`→`FloatToInt`→`pushtemp`；0x35CED `syscall 88 PrimSetUV`（argc=3）⇒ `PrimSetUV(arg1, int(arg2*K1), int(arg3*K2))`；0x35CF0 `ret`。",
    "purpose_confidence": "A",
-   "purpose_next": "`pushfloat` 的立即数按 4 字节单精度解释（`ref/fvm_ref.py` 0x0c 分支 `struct.unpack('<f')`）时 K1 = 1.875、K2 = 1.5；若按「双精度高 32 位」解释则是 1.0 / 0.25。**两种解释会改变语义，必须先定死**：下一步读 exe 侧 opcode 0x0c 的 handler，确认是单精度还是双精度高字。"
+   "purpose_next": "若 1.875 = 1920/1024、1.6875 = 1080/640 成立，则这两个乘数是「1024×640 → 1920×1080」的 HD 缩放；**用途层仍是假设**，下一步用同族活函数与 UV 取值范围独立验证。"
   },
   {
    "fn": "0x42658",
@@ -33446,10 +33446,10 @@
    "globals_read_n": 0,
    "garr": [],
    "strings": [],
-   "purpose": "`SaveThumbSize` 包装：缩略图宽高由 `arg1`/`arg2` 各乘浮点常数后取整（`initstack[2,0]`，14 条）。常数同 `0x35CD0`：`0x3FF00000` / `0x3FD00000`。",
+   "purpose": "`SaveThumbSize` 包装：缩略图宽高由 `arg1`/`arg2` 各乘 **float32 常数** 后取整（`initstack[2,0]`，14 条）。常数同 `0x35CD0`：`0x3FF00000`（**1.875**）/ `0x3FD80000`（**1.6875**）。",
    "purpose_evidence": "0x35D56 `initstack[2,0]`；0x35D59..0x35D61 `pushstack 253`(arg1)×`pushfloat 0x3FF00000`→`FloatToInt`→`pushtemp`；0x35D65..0x35D6D `pushstack 254`(arg2)×`pushfloat 0x3FD00000`→`FloatToInt`→`pushtemp`；0x35D71 `syscall 94 SaveThumbSize`（argc=2）；0x35D74 `ret`。",
    "purpose_confidence": "A",
-   "purpose_next": "同 `0x35CD0`：先定死 `pushfloat` 的立即数解释（单精度 / 双精度高字）。"
+   "purpose_next": "缩略图基准尺寸（乘数前的 w/h）从哪来：下一步读 `SaveThumbSize` 的 exe handler 与存档头里的缩略图字段。"
   },
   {
    "fn": "0x017B4",

@@ -43054,8 +43054,8 @@
    "immediates_n": 0,
    "strings": [],
    "sig": "CursorMove|FloatToInt",
-   "purpose": "光标移动：把 x×1.0、y×0.375 再 `FloatToInt` 后调 `CursorMove(?, x, y)`",
-   "purpose_evidence": "0x35936 arg2×1072693248(1.0f) → syscall 20（FloatToInt）；0x35942 arg1×1071120384(0.375f) → 同上；0x3594E pushstack 254（第三个实参）→ 0x35950 syscall 11（CursorMove）；48 调用点",
+   "purpose": "光标移动：把 y×1.875、x×1.6875 再 `FloatToInt` 后调 `CursorMove(?, x, y)`",
+   "purpose_evidence": "0x35936 arg2×`pushfloat 0x3FF00000`(=1.875f) → syscall 20（FloatToInt）；0x35942 arg1×`pushfloat 0x3FD80000`(=1.6875f) → 同上；0x3594E pushstack 254（第三个实参）→ 0x35950 syscall 11（CursorMove）；48 调用点；**第 224 轮订正**：`0x3FF00000` = float32 **1.875**、`0x3FD80000` = float32 **1.6875**（opcode 0x0d handler `0x445b10` 用 `flds` 且 `add $0x4` ⇒ 4 字节单精度）。旧稿把它们当「双精度高 32 位」读成 1.0 / 0.375 是**错的**；1.875 = 1920/1024、1.6875 = 1080/640，与 1024×640 → 1920×1080 的 HD 缩放一致。",
    "purpose_next": null,
    "purpose_confidence": "A"
   },
@@ -43154,8 +43154,8 @@
     "p"
    ],
    "sig": "Debmess|FloatToInt|PrimSetOP",
-   "purpose": "立绘坐标调试输出 + 换算：`Debmess('o', FloatToInt(arg3×1.0))`、`Debmess('p', FloatToInt(arg2×0.375))`，并按 arg1 调 `PrimSetOP`",
-   "purpose_evidence": "0x35AC3 pushstring 'o' + arg3×1072693248(1.0f) → syscall 20（FloatToInt）→ syscall 13（Debmess）；0x35AD6 pushstring 'p' + arg2×1071120384(0.375f) → 同上；sig 含 PrimSetOP；271 调用点",
+   "purpose": "立绘坐标调试输出 + 换算：`Debmess('o', FloatToInt(arg3×1.875))`、`Debmess('p', FloatToInt(arg2×1.6875))`，并按 arg1 调 `PrimSetOP`",
+   "purpose_evidence": "0x35AC3 pushstring 'o' + arg3×`pushfloat 0x3FF00000`(=1.875f) → syscall 20（FloatToInt）→ syscall 13（Debmess）；0x35AD6 pushstring 'p' + arg2×`pushfloat 0x3FD80000`(=1.6875f) → 同上；sig 含 PrimSetOP；271 调用点；**第 224 轮订正**：`0x3FF00000` = float32 **1.875**、`0x3FD80000` = float32 **1.6875**（opcode 0x0d handler `0x445b10` 用 `flds` 且 `add $0x4` ⇒ 4 字节单精度）。旧稿把它们当「双精度高 32 位」读成 1.0 / 0.375 是**错的**；1.875 = 1920/1024、1.6875 = 1080/640，与 1024×640 → 1920×1080 的 HD 缩放一致。",
    "purpose_next": null,
    "purpose_confidence": "A"
   },
@@ -43348,8 +43348,8 @@
    "immediates_n": 1,
    "strings": [],
    "sig": "FloatToInt|TextBuff",
-   "purpose": "文本位置换算：x×1.0、y×0.375 → `FloatToInt`，再按 1024 边界处理后进 `TextBuff`",
-   "purpose_evidence": "0x35D79 arg2×1072693248(1.0f) → syscall 20；0x35D87 arg1×1071120384(0.375f) → syscall 20；0x35D97 pushint16 1024 + le；sig 含 TextBuff；11 调用点",
+   "purpose": "文本位置换算：y×1.875、x×1.6875 → `FloatToInt`，再按 1024 边界处理后进 `TextBuff`",
+   "purpose_evidence": "0x35D79 arg2×`pushfloat 0x3FF00000`(=1.875f) → syscall 20；0x35D87 arg1×`pushfloat 0x3FD80000`(=1.6875f) → syscall 20；0x35D97 pushint16 1024 + le；sig 含 TextBuff；11 调用点；**第 224 轮订正**：`0x3FF00000` = float32 **1.875**、`0x3FD80000` = float32 **1.6875**（opcode 0x0d handler `0x445b10` 用 `flds` 且 `add $0x4` ⇒ 4 字节单精度）。旧稿把它们当「双精度高 32 位」读成 1.0 / 0.375 是**错的**；1.875 = 1920/1024、1.6875 = 1080/640，与 1024×640 → 1920×1080 的 HD 缩放一致。",
    "purpose_next": "1024 边界的分支语义未定，下一步读 0x35D9A..0x35DC0",
    "purpose_confidence": "G"
   },
@@ -46310,7 +46310,7 @@
     "graph_vis/"
    ],
    "sig": "GraphLoad|PrimSetNull|PrimSetRS|PrimSetZ",
-   "purpose": "**立绘差分装载器**（10 参）：对 prim **190 / 191** 做 `GraphLoad`/`PrimSetNull`；**arg4 → `PrimSetZ(191,arg4)`**、**arg3 → `PrimSetRS(191,arg3,1000)`**；**arg2 → `global[76]`**；**arg5** 与 2000 比较（时长）、**arg6** 是浮点值（经 `0x3639B` FloatToInt）、**arg7** 是装载开关（false/0 时不装载）、**arg8** 是槽位（false/0/1/2 四路）、**arg9** 是 id（-1 特殊）、**arg10** 是资源名基串；**arg1 = 资源包选择码**：1 → 前缀 `graph_vis1/`、2 → `graph_vis2/`、其它 → `graph_vis/`，拼到 arg10 前面再交给 `GraphLoad`；坐标经 `0x35AB7`（x×1.0 / y×0.375）。",
+   "purpose": "**立绘差分装载器**（10 参）：对 prim **190 / 191** 做 `GraphLoad`/`PrimSetNull`；**arg4 → `PrimSetZ(191,arg4)`**、**arg3 → `PrimSetRS(191,arg3,1000)`**；**arg2 → `global[76]`**；**arg5** 与 2000 比较（时长）、**arg6** 是浮点值（经 `0x3639B` FloatToInt）、**arg7** 是装载开关（false/0 时不装载）、**arg8** 是槽位（false/0/1/2 四路）、**arg9** 是 id（-1 特殊）、**arg10** 是资源名基串；**arg1 = 资源包选择码**：1 → 前缀 `graph_vis1/`、2 → `graph_vis2/`、其它 → `graph_vis/`，拼到 arg10 前面再交给 `GraphLoad`；坐标经 `0x35AB7`（x×**1.875** / y×**1.6875**，float32 常数，第 224 轮订正，见 `ref/script-floats.json`）。",
    "purpose_evidence": "initstack[10,0]；0x3E886/0x3E893 GraphLoad+PrimSetNull prim 190/191；**arg1 选择包前缀**：0x3E89C `pushstack 254`(arg1) == 1 → 0x3E8A6 `pushstring 'graph_vis1/'`；== 2 → 0x3E8C8 `pushstring 'graph_vis2/'`；否则 0x3E8E0 `pushstring 'graph_vis/'`；三支都 `pushstack 245`(arg10) `add` → copystack 245；随后 0x3E8F2 把拼接串交给 `call 0x3EA99`（GraphLoad 包装）。0x3E9DF slot251=arg4 → 0x3E9E1 PrimSetZ；0x3E9E7 slot252=arg3 + 1000 → 0x3E9EC PrimSetRS；0x3E6EA arg2 → popglobal 76；0x3E665 arg8 四路 switch；0x3E6B9 arg9 与 -1 比较；0x3E829 arg5 与 2000 比较；0x3E7D7 arg6 → call 0x3639B",
    "purpose_next": null,
    "purpose_confidence": "A"
