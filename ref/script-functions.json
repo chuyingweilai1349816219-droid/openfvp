@@ -24505,7 +24505,7 @@
    "sig": "(none)",
    "purpose": "**清场 / 显示层复位（2 参，315 条，70 调用点）**：① 头部 9 步固定序列（`0x3DB12` → `0x3793D(false×4)` → `0x23827` ThreadNext → `0x3EC40(false)` → `0x150CD` → `0x157A1` → `0x4AFC8(0)` → `0x4F0B9(-1,254,false,false)` → `0x3DE8C(-1,254,false)`）；② 按 **`g857`** 的取值分支，每支把 `g860`/`g861` 设成一对**层号**后再调 `0x3DE8C(-1, 层, false)` + `0x3DF3E(-1, 层, false)`（层复位/层隐藏两连）；③ 最后若 `arg2 == 1` 再补一段 `(252,252)`。层对按 `g857`：**1/2 → (254,255)**、**3..10、15 → (254,254)**、**11/12 → (253,253)**、**13/14 → (252,252)**。",
    "purpose_evidence": "initstack[2,0]（args 槽 253/254 = arg1/arg2）；函数体 0x15486..0x1579F（315 条，16 个 jmpcond / 39 次 call）；**头部**：0x15489 `call 0x3DB12`；0x15492 `call 0x3793D(false×4)`；0x15497 `call 0x23827`（ThreadNext）；0x1549D `call 0x3EC40(false)`；0x154A2 `call 0x150CD`；0x154A7 `call 0x157A1`；0x154AE `call 0x4AFC8(0)`；0x154BA `call 0x4F0B9(-1, 254, false, false)`；0x154C5 `call 0x3DE8C(-1, 254, false)`；**层对分派**（`g857 == k` 的守卫 → 该支设置的 `g860/g861`）：k=1 `0x154D0`→(254,255)；k=2 `0x15500`→(254,255)；k=3 `0x15530`、k=4 `0x15560`、k=5 `0x15590`、k=6 `0x155C0`、k=7 `0x155F0`、k=8 `0x15620`、k=9 `0x15650`、k=10 `0x15680`、k=15 `0x156B0` → 全部 (254,254)；k=11 `0x156E0`、k=12 `0x15710` → (253,253)；k=13 `0x15740`、k=14 `0x15770` → (252,252)；每支的三条动作（以 k=1 为例）：0x154D7 `g860 = 254`、0x154DC `g861 = 255`、0x154E5 `0x3DE8C(-1,255,false)`、0x154F0 `0x3DF3E(-1,255,false)`；**收尾**：0x15795 `arg2 != 1` → 直接 `ret`；`arg2 == 1` 时 0x15775..0x15790 再补 `g860 = g861 = 252` + `0x3DE8C(-1,252,false)` + `0x3DF3E(-1,252,false)` → `ret`；同族计数：本函数 16 次 `0x3DE8C` + 15 次 `0x3DF3E`（`0x3DF3E` 少一次是头部那支只调了 `0x3DE8C`）。",
-   "purpose_next": "`0x3DE8C` / `0x3DF3E` 两个「层复位/层隐藏」函数本身仍是 G（形参 = (-1, 层号, false)）；`g857` 的语义（模式/场景号？）未定 —— 本函数只证它是分派键；`0x3793D` / `0x3EC40` / `0x150CD` / `0x157A1` / `0x4AFC8` 的形参语义未逐项读",
+   "purpose_next": "`g857` 的语义（模式/场景号？）未定 —— 本函数只证它是分派键；`0x3DE8C`/`0x3DF3E` 已读（写 `g193..195` / `g196..198` 层状态三元组，见各自记录）；头部 `0x3793D` / `0x3EC40` / `0x150CD` / `0x157A1` / `0x4AFC8` 的形参语义未逐项读",
    "purpose_confidence": "A"
   },
   {
@@ -46122,10 +46122,10 @@
    "immediates_n": 7,
    "strings": [],
    "sig": "(none)",
-   "purpose": "写 `global[193..195]` 的状态设置（76 条指令，与 0x3DF3E 同组）",
-   "purpose_evidence": "globals_written g193/g194/g195；0x3DE8C 76 条指令；16 调用点",
-   "purpose_next": "语义未定，下一步 find pushglobal 193",
-   "purpose_confidence": "G"
+   "purpose": "**层状态三元组设置（3 参，78 条；写 `global[193..195]`）**：`arg1 <= -1` 时**跳过** `arg2` 分档（本函数被 `0x15486` 以 `(-1, 层, false)` 调用，走的就是这条快路）；否则按 `arg2` 取固定三元组——`arg2 == 255` → `(105, 105, 105)`、`arg2 == 254 / 253 / 252` → `(100, 100, 100)`、其它落到缺省化；尾部把 `false` 的实参缺省成 **100**，然后 **`g193 = arg1`、`g194 = arg2`、`g195 = arg3`**。与 `0x3DF3E` 同形，只是写 `g196..g198`。",
+   "purpose_evidence": "initstack[3,0]（args 槽 252..254 = arg1..arg3）；函数体 0x3DE8C..0x3DF3C（76 条）；快路守卫：0x3DE8F..0x3DE95 `arg1 <= -1`（`pushint8 1` + `neg` + `le`）→ 0x3DF06；分档：0x3DE9A `arg2 == 255` → 0x3DEA4..0x3DEAE `(105,105,105)`；0x3DEB5 `arg2 == 254` → 0x3DEBF..0x3DEC9 `(100,100,100)`；0x3DED0 `arg2 == 253` → 0x3DEDC..0x3DEE4 `(100,100,100)`；0x3DEEB `arg2 == 252` → 0x3DEF5..0x3DEFF `(100,100,100)`；缺省化：0x3DF0F `arg1 == false → 100`；0x3DF1C `arg2 == false → 100`；0x3DF29 `arg3 == false → 100`；写全局：0x3DF2F `g193 = arg1`；0x3DF34 `g194 = arg2`；0x3DF39 `g195 = arg3`；`ret`。",
+   "purpose_next": "`arg1 <= -1` 这个快路的**语义**未定（`-1` 可能表示\"保持当前层\"）；105 / 100 两个常量是「透明度? 亮度?」未证；`g193..g195` 的消费端未读",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x3DF3E",
@@ -46146,10 +46146,10 @@
    "immediates_n": 8,
    "strings": [],
    "sig": "(none)",
-   "purpose": "写 `global[196..198]` 的状态设置（76 条指令，与 0x3DE8C 同组）",
-   "purpose_evidence": "globals_written g196/g197/g198；0x3DF3E 76 条指令；15 调用点",
-   "purpose_next": "同 0x3DE8C",
-   "purpose_confidence": "G"
+   "purpose": "**层状态三元组设置（3 参，76 条；写 `global[196..198]`）**：与 `0x3DE8C` 逐条同形，只有写入的三个全局不同 —— `arg1 <= -1` 跳过 `arg2` 分档；`arg2 == 255` → `(105,105,105)`、`254/253/252` → `(100,100,100)`；尾部 `false` → **100**；最后 **`g196 = arg1`、`g197 = arg2`、`g198 = arg3`**。`0x15486` 里与 `0x3DE8C` 成对调用（`(-1, 层, false)`）。",
+   "purpose_evidence": "initstack[3,0]（args 槽 252..254 = arg1..arg3）；函数体 0x3DF3E..0x3DFEE（76 条）；快路守卫：0x3DF41..0x3DF47 `arg1 <= -1` → 0x3DFB7；分档：0x3DF4C `arg2 == 255` → 0x3DF56..0x3DF60 `(105,105,105)`；0x3DF67 `arg2 == 254` → 0x3DF71..0x3DF77 `(100,100,100)；其后 253 / 252 两档同形（共 4 档）；缺省化：0x3DFC0 `arg1 == false → 100`；0x3DFCE `arg2 == false → 100`；0x3DFDB `arg3 == false → 100`；写全局：0x3DFE1 `g196 = arg1`；0x3DFE6 `g197 = arg2`；0x3DFEB `g198 = arg3`；`ret`。",
+   "purpose_next": "与 `0x3DE8C` 共同的未定项：`arg1 <= -1` 的语义、105/100 两个常量、`g196..g198` 的消费端；两组全局（193..195 / 196..198）是否对应「两层图元的颜色/透明度」未证",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x3E0E5",
