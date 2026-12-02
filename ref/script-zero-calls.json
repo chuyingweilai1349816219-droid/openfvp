@@ -44,10 +44,10 @@
     "mag_ef310_02",
     "mag_ef310_03"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
-   "purpose_next": null
+   "purpose": "**魔法特效 `mag_ef310` 的动画体（三组共 12 枚图元）**（`initstack[2,0]`，667 条）：装 `mag_ef310_01..04` → prim **482..485**、`mag_ef310_11..14` → prim **486/489/490/491**、`mag_ef310_21..24` → prim **465/466/467/468**（`0x2354B`，共 12 次）；12 枚各设 `PrimSetRS2(…,false,2000,2000)` 并各起 `MotionAnim`；动画主要靠 **45 次 `0x3F389`（MotionAlpha 执行器）**，另有 3 次 `0x2383C`（输入等待）、2 次 `0x4F5E3`、2 次 `0x4F710`（动画停止组）。",
+   "purpose_evidence": "12 次 `0x2354B` 装载配对：(482,`mag_ef310_01`)、(483,`_02`)、(484,`_03`)、(485,`_04`)、(486,`mag_ef310_11`)、(489,`_12`)、(490,`_13`)、(491,`_14`)、(465,`mag_ef310_21`)、(466,`_22`)、(467,`_23`)、(468,`_24`)；`syscall 45 MotionAnim` 目标 prim 同上 12 个；syscall 统计 `MotionAnim×12`、`PrimSetRS2×12`、`PrimSetTile×2`、`PrimSetAlpha×2`、`MotionAnimStop×1`；调用计数 `0x3F389`×45、`0x2383C`×3、`0x2361E`×2、`0x4F5E3`×2、`0x4F710`×2、`0x234E5`×1。",
+   "purpose_confidence": "A",
+   "purpose_next": "45 次 `0x3F389` 的实参序列（三组各 15 次？）与 `0x4F5E3` 的语义；下一步按三组 prim 分段抽参数，并核对 `_11x`/`_21x` 两组为何用 489..491 / 465..468 的乱序 prim。"
   },
   {
    "fn": "0x6EB88",
@@ -77,10 +77,10 @@
    "strings": [
     "SLF_Target Lost. NowTargetNum = "
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
-   "purpose_next": null
+   "purpose": "**调试诊断：目标丢失时打印报告**（`initstack[1,9]`，609 条）：在若干 `garr` 表里查找「目标」（共 **36 次 `garr_read`**，配合 77 次 `copystack` 的局部变量维护与 52 次`jmpcond` 的比较链），找不到时调 `Debmess` 输出 `SLF_Target Lost. NowTargetNum = `，并把结果写进 `g1406`。",
+   "purpose_evidence": "唯一 syscall：0x6F107 `syscall 13 Debmess`；唯一字符串 `'SLF_Target Lost. NowTargetNum = '`；opcode 分布 `pushstack 171 / copystack 77 / pushint8 69 / jmpcond 52 / garr_read 36 / eq 34 / jmp 29 / add 18`（典型的查表+比较+局部变量循环体）；写 `g1406`。",
+   "purpose_confidence": "A",
+   "purpose_next": "① 36 次 `garr_read` 涉及哪几张表（下一步按 garr id 分组统计）；② `g1406` 的读者（它与 §11.9 的 `0x6F7C3` 里「当前 OPTION 项号 g1406」是否同一个语义）。"
   },
   {
    "fn": "0x7C878",
@@ -119,10 +119,10 @@
     "mag_ef200_2",
     "mag_ef200_3"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
-   "purpose_next": null
+   "purpose": "**魔法特效 `mag_ef200` 的动画体**（`initstack[2,0]`，519 条）：装了 **6 枚**图元 **481..486** = `mag_ef200_1.._6`（`0x2354B`），另有 **487/488** 也收到 MotionAnim；用 **24 次 `0x3F389`（MotionAlpha 执行器）** + 6 次 `0x3F53E`（MotionMoveS2 执行器）驱动动画，6 次 `0x35AB7`（坐标换算），3 次 `0x4F710`（动画停止组）；syscall 统计：`MotionAnim×8`、`PrimSetRS2×6`、`PrimSetBlend×6`、`PrimSetTile×2`、`PrimSetAlpha×2`、`MotionAnimStop×2`、`MotionAnimTest×1`、`MotionMoveS2×1`。",
+   "purpose_evidence": "6 次 `0x2354B` 装载：(481,`mag_ef200_1`)、(482,`mag_ef200_2`)、(483,`mag_ef200_3`)、(484,`mag_ef200_4`)、(485,`mag_ef200_5`)、(486,`mag_ef200_6`)；`syscall 45 MotionAnim` 的目标 prim = 481..488；调用计数：`0x3F389`×24、`0x35AB7`×6、`0x3F53E`×6、`0x4F710`×3、`0x2361E`×2、`0x234E5`×1、`0x35D14`×1、`0x23827`×1、`0x4166E`×1、`0x7CD88`×1。",
+   "purpose_confidence": "A",
+   "purpose_next": "24 次 `0x3F389` 的实参序列（每枚图元的 alpha 曲线/时长）与 6 次 `0x3F53E` 的位移参数——下一步按 481..486 分组逐条抽；`0x7CD88` 是自调用（内联展开）。"
   },
   {
    "fn": "0x6C6A6",
@@ -149,10 +149,10 @@
    "globals_read_n": 64,
    "garr": [],
    "strings": [],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
-   "purpose_next": null
+   "purpose": "**两张全局表的「第 0 列」按行搬运**（`initstack[1,0]`，450 条）：`arg1`（0..63）选中一行，执行 `global[2631 + 6·arg1] = global[988 + 5·arg1]`。即把**步长 5 的源表**（基址 988）第 0 列搬到**步长 6 的目标表**（基址 2631）对应行第 0 列。64 行是**展开成 64 路 `arg1 == k` 比较**（每行 7 条指令 × 64 = 448 + init/ret）。",
+   "purpose_evidence": "0x6C6A9 `pushstack 254`（arg1）→ `pushint8 k` → `eq` → `jmpcond <下一行>` → `pushglobal 988+5k` → `popglobal 2631+6k` → `jmp <函数尾>`，共 **64 组**；实测配对：k=0 `g988→g2631`、k=1 `g993→g2637`、k=2 `g998→g2643`、…、k=63 `g1303→g3009`；**源步长恒为 5、目标步长恒为 6**（相邻差集合 = {5} / {6}）。全函数无 syscall、无 call、无字符串（纯全局搬运）。",
+   "purpose_confidence": "A",
+   "purpose_next": "① 源表 `g988..`（步长 5）与目标表 `g2631..`（步长 6）各是什么表（下一步查这两段全局的其它读写点）；② 为什么只搬第 0 列（其余 4/5 列由别处搬？）。"
   },
   {
    "fn": "0x22F48",
@@ -231,10 +231,10 @@
     "mag_ef300_02",
     "mag_ef300_03"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
-   "purpose_next": null
+   "purpose": "**魔法特效 `mag_ef300` 的开关与动画体**（`initstack[2,0]`，327 条）：prim **482/483/484/485** 分别装 `mag_ef300_01/_02/_03/_04`（`0x2354B`），每个都设 `PrimSetRS2(prim,false,2000,2000)`。`arg2 == 1` 走**关断**分支（`MotionAnimStop(488)` + `0x4F710` 停动画组）；`arg1`（缺省 0）决定播放方式：先对 prim **480** 设 `PrimSetTile(480,1,0,0,800,600)`、`PrimSetAlpha(480,0)`、`0x235C9(488)`/`0x234E5(488,5,false)`，随后用 **21 次 `0x3F389`（MotionAlpha 执行器）** 驱动 482..485 的淡入淡出，中间穿插 3 次 `0x2383C`（输入等待）与 2 次 `0x2361E`（入组）。",
+   "purpose_evidence": "0x7D1DE..0x7D1E9 `arg2 == false` → 0；0x7D1EB..0x7D1F0 `arg2 == 1` → `jmpcond 0x7D493`（关断分支）；0x7D1F5 `pushint16 488`→0x7D1F8 `syscall 46 MotionAnimStop`；0x7D1FB..0x7D20A `PrimSetTile(480,1,0,0,800,600)`；0x7D20D `pushint16 480`+`pushint8 5`→0x7D212 `call 0x2361E`；0x7D217 `PrimSetAlpha(480,0)`；0x7D21F..0x7D225 `call 0x234E5(488,5,false)`；0x7D22A/0x7D250/0x7D276/0x7D29C 四次 `0x2354B` 装 482..485 = `mag_ef300_01..04`；0x7D247/0x7D26D/0x7D293/… 四次 `PrimSetRS2(prim,false,2000,2000)`；全函数 21 次 `call 0x3F389`、3 次 `call 0x2383C`、2 次 `call 0x2361E`、2 次 `call 0x4F710`、4 次 `syscall 45 MotionAnim`、2 次 `syscall 86 PrimSetTile`。",
+   "purpose_confidence": "A",
+   "purpose_next": "① 21 次 `0x3F389` 的实参序列（每枚图元的 alpha 曲线/时长）——下一步按 482..485 分组逐条抽；② `arg1` 的取值域（0/1/2… 是否对应不同特效强度）；③ prim 480 与 488 在这套特效里各是什么（480 被 `PrimSetTile` 铺底，488 被停动画/换装）。"
   },
   {
    "fn": "0x150EF",
@@ -263,10 +263,10 @@
     "BGS_EFFECT01_B",
     "BGS_EFFECT10_A"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
-   "purpose_next": null
+   "purpose": "**背景特效（BGS_EFFECT）装载器**（`initstack[1,0]`，190 条）：`arg1`（缺省 1）= 档位，三档分别装不同的素材对到 prim **240/241** —— `1` → `BGS_EFFECT01_A/B`；`2` → `BGS_EFFECT10_A/B`；`3` → `BG063_020_parts1/2`。三档统一设 `PrimSetAlpha(…,96)`、`PrimSetBlend(…,1)`、位置 `(1500/2, 800/2+50)`、`PrimSetZ(…,600)`；**最后各起一条线程**：档 1 → `ThreadStart(10, 0x1533A)`、档 2 → `0x1539B`、档 3 → `0x153FD`。",
+   "purpose_evidence": "0x150F2..0x150FD `arg1 == false` → 1；0x150FF..0x15104 `arg1 == 1` → **档 1**：0x15109 `pushint16 240`+0x1510C `pushstring 'BGS_EFFECT01_A'`+`pushint8 5`+`pushfalse`→0x15120 `call 0x2354B`；0x15125/0x15128 同形装 241=`BGS_EFFECT01_B`；0x15146/0x1514E `PrimSetAlpha(240|241,96)`；0x15156/0x1515E `PrimSetBlend(…,1)`；0x15174/0x1518C `0x35A57(240|241, 1500/2, 800/2+50, false)`；0x15197/0x151A0 `PrimSetZ(…,600)`；0x151A3 `pushint8 10`+0x151A5 `pushint32 86842`(=0x1533A)→0x151AA `syscall 136 ThreadStart`。**档 2**（`0x151B2` 起，串 `BGS_EFFECT10_A`@0x151BF / `_B`@0x151DB）→ 0x1526C `ThreadStart(10, 0x1539B)`；**档 3**（串 `BG063_020_parts1`@0x15281 / `parts2`@0x1529F）→ 0x15335 `ThreadStart(10, 0x153FD)`。三档的 ThreadStart 目标正是 §10/§11.7 里那三个「纯计算空线程」——**互相印证**：它们就是这里的尾巴（脚本残留的空线程启动点）。",
+   "purpose_confidence": "A",
+   "purpose_next": "① 档位 1/2/3 分别对应哪个剧情场景的天气/光效（下一步从调用者上下文或章节体反查）；② 240/241 这对图元的尺寸/UV 从哪来（本函数没设，靠素材自带）。"
   },
   {
    "fn": "0x1191C",
@@ -302,10 +302,10 @@
     "BG040_000",
     "BG040_000"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
-   "purpose_next": null
+   "purpose": "**地点「加奈の教室」的场景设置语句**（`initstack[9,0]`，149 条）：标题窗（9）显示地点名 `加奈の教室`（`0x3AAEF`）→ 装载背景 `BG040_000`/`_010`/`_020`/`_030`（`0x15486` 背景装载核心）→ 播 4 次环境音（`0x419B9`，`se_env/` 通道）→ 2 次写 `global[524..527]`（`0x4F0B9`）→ 2 次显示层复位（`0x3DB1F`/`0x3DC4A`）；最后写 `g62` 与 `g862`。",
+   "purpose_evidence": "0x1192C `call 0x3AAEF`（章节/地点标题：`TextClear(9)` + `TextPrint(9,名字)`）；0x11938 `call 0x15486`（背景/场景装载核心，57 个背景装载器都调它）；0x119EC/0x11A17/0x11A23/0x11A5A 四次 `call 0x419B9`（环境音 `se_env/`）；0x11A3E/0x11A93 两次 `call 0x4F0B9`（写 `global[524..527]`）；0x11AA9 `call 0x3DB1F`、0x11ACA `call 0x3DC4A`（显示层复位）；字符串 `加奈の教室`、`BG040_000`×3、`BG040_010`、`BG040_020`、`BG040_030`、`b`；写 `g62`、`g862`。",
+   "purpose_confidence": "A",
+   "purpose_next": "① `g62`/`g862` 的确切语义（下一步查它们的全体写点，与 §11.3 那批 9 参「地点名」函数对照——它们形状相同，应属同一族）；② 9 个形参各自的含义（本函数只用到部分）。"
   },
   {
    "fn": "0x7A141",
@@ -476,10 +476,10 @@
    "globals_read_n": 0,
    "garr": [],
    "strings": [],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
-   "purpose_next": null
+   "purpose": "**全屏遮罩/闪光的颜色档位设置**（`initstack[4,0]`，127 条）：prim **16/17** 是两枚全屏图元（`1024×640`，加入**组 13**）。`arg1` = 档位：`== 1` → `ColorSet(5,255,255,255,255)`；`== 2` → `(5,255,128,128,255)`；`== 3` → `(5,0,32,96,255)`；`== 4` → `(5,0,255,0,255)`；其它/0 → `(5,0,0,0,255)`。若 `arg1 != -1` 且 `arg2 != false`，再按 `ColorSet(5, arg1, arg2, arg3, arg4)` 覆盖；然后对 16/17 各调 `0x35C54(prim,5,0,0,1024,640)` + `0x2361E(prim,13)`；**`arg1 == -1` ⇒ `PrimSetNull(16)`、`PrimSetNull(17)`（把遮罩卸掉）**。",
+   "purpose_evidence": "0x3E50E..0x3E512 `arg1 != false` 才跳到档位分支；0x3E517..0x3E54C 参数缺省化（slot 252/253 → 0、slot 254 → 255）；0x3E551 `arg1 == 1` → 0x3E569 `syscall 7 ColorSet(5,255,255,255,255)`；0x3E571 `== 2` → 0x3E589 `ColorSet(5,255,128,128,255)`；0x3E591 `== 3` → 0x3E5A6 `ColorSet(5,0,32,96,255)`；0x3E5AE `== 4` → 0x3E5C4 `ColorSet(5,0,255,0,255)`；0x3E5CC 兜底 → 0x3E5D7 `ColorSet(5,0,0,0,255)`；0x3E5DA..0x3E5E0 `arg1 != -1` 才继续；0x3E5E5..0x3E5E9 `arg2 != false` → 0x3E5F8 `ColorSet(5,arg1,arg2,arg3,arg4)`；0x3E5FB/0x3E617 `0x35C54(17|16, 5, 0, 0, 1024, 640)` + 0x3E612/0x3E62E `0x2361E(17|16, 13)`；0x3E638..0x3E64A `arg1 == -1` → `PrimSetNull(16)`、`PrimSetNull(17)`；0x3E64D `ret`。",
+   "purpose_confidence": "A",
+   "purpose_next": "① `ColorSet` 的 5 个实参里第一个常量 5 是什么（颜色槽/调色板索引？下一步读 exe handler）；② 两枚全屏图元 16/17 谁盖在谁上面（`PrimSetZ` 未在此函数设置）。"
   },
   {
    "fn": "0x123BB",
