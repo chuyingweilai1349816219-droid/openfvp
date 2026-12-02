@@ -3069,10 +3069,10 @@
    "next": "具体作用的图元/界面未定：下一步读调用者 0x415AE, 0x577C8 与函数体"
   },
   "0x6FAF3": {
-   "purpose": "存档写入 + 线程让出（SaveData×1、SaveWrite×1、ThreadNext×1；55 条指令）",
-   "evidence": "syscall 统计：SaveData×1、SaveWrite×1、ThreadNext×1；1 个调用点；写全局 g1439,g1441,g3017",
-   "confidence": "G",
-   "next": "具体作用的图元/界面未定：下一步读调用者 0x23CB6, 0x415AE 与函数体"
+   "purpose": "**存档写入流程（1 参，55 条）**：若 **`arg1 == 905` 或 `== 902` 或 `>= 481`** ⇒ `0x415AE(5, F, F)` 后 `ret`（拒绝）；否则 `SaveData(1, arg1, false)`，失败 ⇒ `0x415AE(5,…)` + `ret`；`0x577C8(5) != 1` ⇒ `ret`；成功路径：`0x415AE(3,…)` → `SaveWrite(arg1)` → `0x6F416()` → **`g3017 = arg1`** → `ThreadNext()` → 若为 `true` 再 `0x23CB6()` → **`g1439 = arg1`**、**`g1441 = true`**。",
+   "evidence": "initstack[1,0]（args 槽 254 = arg1）；函数体 0x6FAF3..0x6FB70（55 条）；0x6FAF8 `arg1 == 905`、0x6FAFE `arg1 == 902`、0x6FB05 `arg1 >= 481` 三路 `logor` -> 0x6FB0A `jmpcond 0x6FB19`；命中：0x6FB13 `call 0x415AE(5,F,F)` -> `ret`；0x6FB19 `pushint8 1` + `arg1` + `pushfalse` -> 0x6FB1E `syscall 95`（SaveData）-> 0x6FB24 `jmpcond 0x6FB3F`；失败支 0x6FB29 `0x577C8(5)` -> 0x6FB33 `neq 1` -> 0x6FB34 `jmpcond 0x6FB39`（ret）；成功：0x6FB43 `call 0x415AE(3,F,F)`；0x6FB4A `syscall 96`（SaveWrite）；0x6FB4D `call 0x6F416`；0x6FB54 `popglobal 3017`；0x6FB57 `syscall 133`（ThreadNext）-> 0x6FB5D `jmpcond 0x6FB67`；真 0x6FB62 `call 0x23CB6`；0x6FB69 `popglobal 1439`；0x6FB6D `popglobal 1441`。",
+   "confidence": "A",
+   "next": "`905/902/481` 三个「拒绝槽」与 §4.83 的环形 481..492 + 902/905/906 号冲突（这些号被系统占用）—— 这条互相印证；`g3017`/`g1439`/`g1441` 语义未定"
   },
   "0x6FB72": {
    "purpose": "**存档写入 → 关/开音频 → 回读（1 参，22 条）**：`SaveData(1, arg1, false)`（syscall 95）成功 ⇒ `0x415AE(3, false, false)`（音频控制）→ `Load(arg1)`（syscall 40）；失败 ⇒ `0x415AE(5, false, false)`。",
@@ -3135,10 +3135,10 @@
    "next": "具体作用的图元/界面未定：下一步读调用者 0x25E93, 0x70707 与函数体"
   },
   "0x70EC3": {
-   "purpose": "图元 sprite 配置 + 图元加入父组（PrimSetSprt×1、PrimGroupIn×1、PrimSetXY×1；53 条指令）",
-   "evidence": "syscall 统计：PrimSetSprt×1、PrimGroupIn×1、PrimSetXY×1；1 个调用点；写全局 g1389",
-   "confidence": "G",
-   "next": "具体作用的图元/界面未定：下一步读调用者 0x25E93, 0x70707 与函数体"
+   "purpose": "**把一行变成图元（1 参，53 条）**：`PrimSetSprt(garr[1337][arg1], 2502, false, false)` → `PrimGroupIn(garr[1337][arg1], 2501)` → `PrimSetXY(…, garr[1339][arg1], garr[1340][arg1])` → **`g1389 = garr[1337][arg1]`** → 若 `garr[1346][arg1] != -1` 再 `0x70707(garr[1337]+1, garr[1338], garr[1346], garr[1347], garr[1348], garr[1349], garr[1350], garr[1351], 2502)` → `0x25E93(garr[1352][arg1], 65535)`。",
+   "evidence": "initstack[1,0]（args 槽 254 = arg1）；函数体 0x70EC3..0x70F48（53 条）；0x70ED0 `syscall 85`（PrimSetSprt，prim=garr[1337][arg1]、2502）；0x70EDB `syscall 73`（PrimGroupIn，组 2501）；0x70EED `syscall 90`（PrimSetXY，x=garr[1339]、y=garr[1340]）；0x70EF5 `popglobal 1389`；0x70EFD `garr[1346][arg1] != -1` -> 0x70F01 `jmpcond 0x70F48`；真：0x70F34 `call 0x70707`（9 实参：garr[1337]+1, garr[1338], garr[1346], garr[1347], garr[1348], garr[1349], garr[1350], garr[1351], 2502）；0x70F3E `pushint32 65535` + 0x70F43 `call 0x25E93`（0x25E93(garr[1352][arg1], 65535)）；`ret`。",
+   "confidence": "A",
+   "next": "`0x70707`（9 实参）与 `0x25E93` 未读；65535 = 0xFFFF 的语义（掩码/上限）未证；组 2501/2502 与 §4.90 的 UI 段一致"
   },
   "0x70F4A": {
    "purpose": "文本字号 + 图元文本设置（TextSize×2、PrimSetText×1、TextBuff×1、TextFontGet×1、TextFont×1、TextColor×1；102 条指令）",
@@ -3219,10 +3219,10 @@
    "next": "具体作用的图元/界面未定：下一步读调用者 0x25E93, 0x415AE 与函数体"
   },
   "0x72BFE": {
-   "purpose": "图元坐标设置 + 图元宽高设置（PrimSetXY×1、PrimSetWH×1；54 条指令）",
-   "evidence": "syscall 统计：PrimSetXY×1、PrimSetWH×1；4 个调用点；写全局 （无）",
-   "confidence": "G",
-   "next": "具体作用的图元/界面未定：下一步读调用者 0x72BBE, 0x72BCC 与函数体"
+   "purpose": "**按行设置滑块图元的位置/尺寸（2 参，54 条）**：`garr[1345][arg1] < 10` 时先 `0x72EF3(garr[1345][arg1])`，然后 `x = 0x72BBE(garr[1343][arg1] − g1416, garr[1351][arg1], garr[1352][arg1]) + garr[1339][arg1]` → `PrimSetXY(garr[1337][arg1]+1, x, 0x72BCC(garr[1337][arg1]))`；否则 ⇒ `0x72BBE(garr[1343][arg1], …)` → `PrimSetWH(garr[1337][arg1]+1, x, garr[1344][arg1])`。",
+   "evidence": "initstack[2,1]（args 槽 253/254 = arg1/arg2）；函数体 0x72BFE..0x72C80（54 条）；0x72C01 `garr[1345][arg1] < 10` -> 0x72C09 `jmpcond 0x72C57`（否则走另一支）；真：0x72C13 `call 0x72EF3`；0x72C18 `garr[1343][arg1] − g1416` + 0x72C23 `garr[1351][arg1]` + 0x72C28 `garr[1352][arg1]` -> 0x72C2B `call 0x72BBE` -> 0x72C31 `copystack 0`；0x72C33 `local0 + garr[1339][arg1]` -> 0x72C3B `copystack 0`；0x72C3D `garr[1337][arg1]+1` + `local0` + `0x72BCC(garr[1337][arg1])` -> 0x72C4F `syscall 90`（PrimSetXY）；否则 0x72C57 `garr[1343][arg1]` + `garr[1351]` + `garr[1352]` -> 0x72C66 `call 0x72BBE` -> 0x72C6C `copystack 0`；0x72C70 `garr[1337]+1` + `local0` + `garr[1344][arg1]` -> 0x72C7D `syscall 89`（PrimSetWH）。",
+   "confidence": "A",
+   "next": "`0x72BBE`（位置换算）/`0x72BCC`（Y 换算）未读；`garr[1345]`（档位）与 `g1416`（滑块宽度 12）的关系未证；两支分别是「XY 定位」与「WH 定尺寸」，判据是档位 < 10"
   },
   "0x72C82": {
    "purpose": "图元 UV 设置 + 图元可见性设置（PrimSetUV×9、PrimSetDraw×2；158 条指令）",
@@ -3237,10 +3237,10 @@
    "next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体"
   },
   "0x72EF3": {
-   "purpose": "调试输出（Debmess×1；53 条指令）",
-   "evidence": "syscall 统计：Debmess×1；5 个调用点；写全局 g1414,g1415,g1416,g1417",
-   "confidence": "G",
-   "next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体"
+   "purpose": "**滑块（slider）参数表选择（1 参，53 条）**：固定写入 `g1418 = 545`、`g1419 = 768`、`g1420 = 15`、`g1421 = 19`；然后按 `arg1`：`== 0` ⇒ `g1414 = 374`、`g1415 = 493`、`g1416 = 12`、`g1417 = 28`；`== 1` 或 `>= 10` ⇒ 四个都置 0；其它 ⇒ `Debmess('[SLIDER_THUMN_SET] ThumNumber Error', false)`（syscall 13）。",
+   "evidence": "initstack[1,0]（args 槽 254 = arg1）；函数体 0x72EF3..0x72FA1（53 条）；固定四写：0x72EF6 `545` -> `popglobal 1418`；0x72EFC `768` -> `popglobal 1419`；0x72F02 `15` -> `popglobal 1420`；0x72F07 `19` -> `popglobal 1421`；0x72F0E `arg1 == 0` -> 0x72F11 `jmpcond 0x72F31`；真：0x72F16 `374` -> `g1414`、0x72F1C `493` -> `g1415`、0x72F22 `12` -> `g1416`、0x72F27 `28` -> `g1417` -> 0x72F2C `jmp 0x72FA1`；0x72F33 `arg1 == 1` -> 0x72F36 `jmpcond 0x72F54`；真：四个 0 -> 0x72F4F `jmp 0x72FA1`；0x72F56 `arg1 >= 10` -> 0x72F59 `jmpcond 0x72F77`；真：四个 0 -> 0x72F72 `jmp 0x72FA1`；否则 0x72F77 `pushstring '[SLIDER_THUMN_SET] ThumNumber Error'` + 0x72F9D `pushfalse` -> 0x72F9E `syscall 13`（Debmess）。",
+   "confidence": "A",
+   "next": "`g1414..g1421` 八个滑块参数（X/Y 宽/高 + 固定 545/768/15/19）语义未定；错误串 `[SLIDER_THUMN_SET]` 说明滑块有 10 个档位（0..9），越界报错 —— 与 OPTION 的 `garr[1352]` 范围有关但未对上"
   },
   "0x7303E": {
    "purpose": "**图元脱离父组 + 清空 + 隐藏（1 参，14 条）**：`arg1 != false` 时对 **prim 2506** 依次 `PrimGroupOut(2506)`（syscall 75）→ `PrimSetNull(2506)`（syscall 80）→ `PrimSetDraw(2506, 0)`（syscall 79）；否则 `ret`。",
@@ -3759,10 +3759,10 @@
    "next": null
   },
   "0x3E22D": {
-   "purpose": "场景内联片段：含台词『graph/』（56 条指令）",
-   "evidence": "体内 pushstring 0x3E256、0x3E269；无 syscall ⇒ 演出全部通过调用其它函数完成；1 个调用点",
-   "confidence": "G",
-   "next": "所属章节/子场景未定：下一步沿调用者往上找（本章体或子场景体）"
+   "purpose": "**背景图装载（3 参，56 条）**：`arg1 ∈ {false, 1} ⇒ 1`，其它 `⇒ 2`；路径 `arg3 == 1 ? 'graph/' : 'graph_bg/'` + `arg2`，并把 **`arg3 = 1`**；然后 `arg1 == 1` ⇒ `0x234A3(186, 路径, arg3)` + `0x234E5(186, 12, false)`；`arg1 == 2` ⇒ 同样对 **187**。",
+   "evidence": "initstack[3,1]（args 槽 252..254 = arg1..arg3）；函数体 0x3E22D..0x3E2C5（56 条）；0x3E230 `arg1 == false` 或 0x3E236 `arg1 == 1` -> 0x3E239 `logor` -> 0x3E23A `jmpcond 0x3E248`；真 0x3E23F `1` -> 0x3E241 `copystack 252` -> 0x3E243 `jmp 0x3E24C`；否则 0x3E248 `2` -> 0x3E24A `copystack 252`；0x3E24E `arg3 == 1` -> 0x3E251 `jmpcond 0x3E269`；真 0x3E256 `'graph/'` + `arg2` -> 0x3E262 `copystack 0` -> 0x3E264 `jmp 0x3E27A`；否则 0x3E269 `'graph_bg/'` + `arg2` -> 0x3E278 `copystack 0`；0x3E27A `pushint8 1` -> 0x3E27C `copystack 254`；0x3E280 `arg1 == 1` -> 0x3E283 `jmpcond 0x3E2A4`；真：0x3E28F `call 0x234A3(186, local0, arg3)` -> 0x3E29A `call 0x234E5(186, 12, false)` -> 0x3E29F `jmp 0x3E2C5`；0x3E2A4 `arg1 == 2` -> 0x3E2A9 `jmpcond 0x3E2C5`；真：0x3E2B5 `call 0x234A3(187, local0, arg3)` -> 0x3E2C0 `call 0x234E5(187, 12, false)`。",
+   "confidence": "A",
+   "next": "**第三套路径约定**：`'graph/'` 与 `'graph_bg/'`（前有 `'etc/'`/`'graph/'`（§4.83 `0x706CB`）与 §4.46 的无前缀）——三套并存，实现要分开；组号 12 与 §4.46 的组表未对"
   },
   "0x3E429": {
    "purpose": "选项切分：按 arg1 ∈ {false,1,2} 选组（prim 186/187，8 或 12 项）后 `PrimGroupIn`；并处理 arg1==-1 时的线程退出 `0x47385`",
