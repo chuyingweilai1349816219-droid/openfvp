@@ -24525,10 +24525,10 @@
    "immediates_n": 5,
    "strings": [],
    "sig": "(none)",
-   "purpose": "清场链一步（31 条指令）：被 `0x0E4ED`/`0x0E717` 调用",
-   "purpose_evidence": "0x157A1 31 条指令；0x0E503/0x0E738 调它；7 调用点",
-   "purpose_next": "下一步读 0x157A1..0x157C0",
-   "purpose_confidence": "G"
+   "purpose": "**停 4 个环境音通道（受 `g269` 门控，0 参，31 条）**：若 **`g269 == true`** ⇒ 什么都不做（`ret`）；否则对通道 0/1/2/3 各调 `0x419B9(false, ch, 2000, 0, false)`（`arg1 = false` 走停止支 ⇒ `SoundStop(4+ch, 2000)`）。",
+   "purpose_evidence": "initstack[0,0]；函数体 0x157A1..0x157E6（31 条）；0x157A4 `g269` + 0x157A7 `pushtrue` + 0x157A8 `neq` -> 0x157A9 `jmpcond 0x157E6`（不等于 true 才继续）；四次停止调用：0x157B7（ch=0）、0x157C5（ch=1）、0x157D3（ch=2）、0x157E1（ch=3），每次压 `false, ch, 2000, 0, false` 后 `call 0x419B9`；`ret`。",
+   "purpose_next": "`g269` 语义未定（形态像「静音/不播环境音」开关）；本函数正是 `0x15486`（§4.57 清场）头部调用的那个 —— 所以「清场」包含「停环境音」，这一环现在闭合",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x157E8",
@@ -43177,10 +43177,10 @@
    "immediates_n": 0,
    "strings": [],
    "sig": "FloatToInt|PrimSetSnow",
-   "purpose": "雪/粒子图元包装：`FloatToInt` + `PrimSetSnow`",
-   "purpose_evidence": "0x35B08 32 条指令；syscall FloatToInt、PrimSetSnow；74 个调用点",
-   "purpose_next": null,
-   "purpose_confidence": "G"
+   "purpose": "**`PrimSetSnow` 雪效果参数包装（4 参）**：`arg3 != false` ⇒ `local0 = FloatToInt(arg3 × 1.875)`、`arg4 != false` ⇒ `local1 = FloatToInt(arg4 × 1.6875)`（否则两者 false）→ `PrimSetSnow(arg1, arg2, local0, local1)`（syscall 84，4 参）。",
+   "purpose_evidence": "initstack[4,2]（args 槽 251..254 = arg1..arg4）；函数体 0x35B08..0x35B4A（32 条）；0x35B0B/0x35B0E 两个 `pushfalse` -> `copystack 0/1`；0x35B11 `arg3 != false` -> 0x35B15 `jmpcond 0x35B28`；为真 0x35B1A `arg3` + 0x35B1C `pushfloat 0x3FF00000`（1.875）+ 0x35B21 `mul` -> 0x35B22 `syscall 20`（FloatToInt）-> 0x35B26 `copystack 0`；0x35B28 `arg4 != false` -> 0x35B2C `jmpcond 0x35B3F`；为真 0x35B31 `arg4` + 0x35B33 `pushfloat 0x3FD80000`（1.6875）+ 0x35B38 `mul` -> 0x35B39 `syscall 20` -> 0x35B3D `copystack 1`；0x35B3F `arg1, arg2, local0, local1` -> 0x35B47 `syscall 84`（PrimSetSnow）；`ret`。",
+   "purpose_next": "`PrimSetSnow` 的 4 个形参（prim/sprite/强度?/速度?）未与引擎侧核对；1.875/1.6875 这对常数第 6 次出现（§4.34/§4.66/§4.67 等）",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x35B4C",
@@ -43348,10 +43348,10 @@
    "immediates_n": 1,
    "strings": [],
    "sig": "FloatToInt|TextBuff",
-   "purpose": "文本位置换算：y×1.875、x×1.6875 → `FloatToInt`，再按 1024 边界处理后进 `TextBuff`",
-   "purpose_evidence": "0x35D79 arg2×`pushfloat 0x3FF00000`(=1.875f) → syscall 20；0x35D87 arg1×`pushfloat 0x3FD80000`(=1.6875f) → syscall 20；0x35D97 pushint16 1024 + le；sig 含 TextBuff；11 调用点；**第 224 轮订正**：`0x3FF00000` = float32 **1.875**、`0x3FD80000` = float32 **1.6875**（opcode 0x0d handler `0x445b10` 用 `flds` 且 `add $0x4` ⇒ 4 字节单精度）。旧稿把它们当「双精度高 32 位」读成 1.0 / 0.375 是**错的**；1.875 = 1920/1024、1.6875 = 1080/640，与 1024×640 → 1920×1080 的 HD 缩放一致。",
-   "purpose_next": "1024 边界的分支语义未定，下一步读 0x35D9A..0x35DC0",
-   "purpose_confidence": "G"
+   "purpose": "**`TextBuff` 文本缓冲设置（3 参，带 HD 缩放 + 1024 上限）**：`x = FloatToInt(arg2 × 1.875)`、`y = FloatToInt(arg3 × 1.6875)`；`x >= 1024` 则 `x = 1024`、`y >= 1024` 则 `y = 1024` → `TextBuff(arg1, x, y)`（syscall 110）。",
+   "purpose_evidence": "initstack[3,2]（args 槽 252..254 = arg1..arg3）；函数体 0x35D76..0x35DBE（31 条）；0x35D79 `arg2` + 0x35D7B `pushfloat 0x3FF00000`（1.875）+ 0x35D80 `mul` -> 0x35D81 `syscall 20`（FloatToInt）-> 0x35D85 `copystack 0`；0x35D87 `arg3` + 0x35D89 `pushfloat 0x3FD80000`（1.6875）+ 0x35D8E `mul` -> 0x35D8F `syscall 20` -> 0x35D93 `copystack 1`；0x35D95 `local0 >= 1024` -> 0x35D9B `jmpcond`；为真 0x35DA0 `1024` -> 0x35DA3 `copystack 0`；0x35DA5 `local1 >= 1024` -> 0x35DAB `jmpcond`；为真 0x35DB0 `1024` -> 0x35DB3 `copystack 1`；0x35DB5 `arg1, local0, local1` -> 0x35DBB `syscall 110`（TextBuff）；`ret`。",
+   "purpose_next": "上限 1024 是写死的（与 1024×640 的基准分辨率一致，可互参）；`TextBuff` 的 3 个形参（prim/宽/高？）未与引擎侧核对",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x35DC0",
@@ -52826,10 +52826,10 @@
    "immediates_n": 3,
    "strings": [],
    "sig": "AudioState|SaveCreate|ThreadNext",
-   "purpose": "存档创建 + 线程让出（SaveCreate×1、ThreadNext×1、AudioState×1；28 条指令）",
-   "purpose_evidence": "syscall 统计：SaveCreate×1、ThreadNext×1、AudioState×1；2 个调用点；写全局 g209,g897",
-   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x2A4A9 与函数体",
-   "purpose_confidence": "G"
+   "purpose": "**存档创建 + 音频状态检查（0 参，28 条）**：若 **`g892 == 3 && g897 == true`** ⇒ `g897 = false` → `SaveCreate(3, 800)`（syscall 93）→ `ThreadNext()`（syscall 133）→ 若 **`AudioState(g207) == false`** 则 `g209 = 0` 并 `0x2A4A9()`；否则（音频还在放）直接 `ret`。",
+   "purpose_evidence": "initstack[0,1]；函数体 0x68431..0x6846F（28 条）；0x68434 `pushfalse` -> 0x68435 `copystack 0`；0x68437 `g892 == 3`、0x6843D `g897 == true` -> 0x68442 `logand` -> 0x68443 `jmpcond 0x68470`（不满足则 ret）；0x68448 `pushfalse` -> 0x68449 `popglobal 897`；0x6844C `pushint8 3` + 0x6844E `pushint16 800` -> 0x68451 `syscall 93`（SaveCreate）；0x68454 `syscall 133`（ThreadNext）；0x68457 `pushfalse` + 0x68458 `g207` -> 0x6845B `syscall 3`（AudioState）+ 0x6845F `eq` -> 0x68460 `jmpcond 0x6846F`（不等则 ret）；0x68465 `pushint8 0` -> 0x68467 `popglobal 209`；0x6846A `call 0x2A4A9`；`ret`。",
+   "purpose_next": "`g892`/`g897`/`g207`/`g209` 语义未定（`g207` 是音轨号、`AudioState` 返回是否在放）；`0x2A4A9` 未读",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x68471",
@@ -57563,10 +57563,10 @@
    "immediates_n": 3,
    "strings": [],
    "sig": "PrimGroupOut|PrimSetNull",
-   "purpose": "图元移出父组 + 图元清空（PrimGroupOut×1、PrimSetNull×1；31 条指令）",
-   "purpose_evidence": "syscall 统计：PrimGroupOut×1、PrimSetNull×1；1 个调用点；写全局 （无）",
-   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体",
-   "purpose_confidence": "G"
+   "purpose": "**批量释放图元区间（2 参，31 条）**：`arg1 == false` ⇒ `local0 = 2500`（缺省起点），否则 `local0 = arg1`；`arg2 == false` ⇒ `arg2 = 3499`（缺省终点）→ **while (`local0 <= arg2`)**：`PrimGroupOut(local0)` + `PrimSetNull(local0)`，`local0 += 1`。",
+   "purpose_evidence": "initstack[2,1]（args 槽 253/254 = arg1/arg2）；函数体 0x74196..0x741DE（31 条）；0x74199 `arg1 == false` -> 0x7419D `jmpcond 0x741AC`；为真 0x741A2 `pushint16 2500` -> 0x741A5 `copystack 0`；否则 0x741AC `arg1` -> 0x741AE `copystack 0`；0x741B0 `arg2 == false` -> 0x741B4 `jmpcond 0x741BE`；为真 0x741B9 `pushint16 3499` -> 0x741BC `copystack 254`；0x741BE `local0 <= arg2` -> 0x741C3 `jmpcond 0x741DE`（结束 ret）；循环体 0x741CA `syscall 75`（PrimGroupOut）、0x741CF `syscall 80`（PrimSetNull）、0x741D2..0x741D7 `local0 + 1` -> 0x741D9 `jmp 0x741BE`。",
+   "purpose_next": "缺省区间 **2500..3499** 是 1000 个图元的批量释放 —— 这个编号范围（2500 起）与 §4.80/§4.82 见到的 2500/2501/2505/2511/2530 同一段，说明 2500+ 是「UI 图元段」；`arg1` 可指定起点、`arg2` 可指定终点",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x741E0",
@@ -57702,10 +57702,10 @@
    "immediates_n": 4,
    "strings": [],
    "sig": "(none)",
-   "purpose": "garr 表打包转发：读 garr[1336] → 0x741E0",
-   "purpose_evidence": "0x74452..0x74497：garr_read=[1336]，garr_write=[]，call=['0x741E0']",
-   "purpose_next": "这几列属于哪张表（OPTION 1336..1357 / CG 1368..1374 / 其它）未逐列定，下一步按列号对照",
-   "purpose_confidence": "G"
+   "purpose": "**对类型 ∈ {1,9,12} 的行逐个处理（0 参，31 条）**：扫 `local0 = 0 .. g1314 − 1`，若 `garr[1336][local0]` 为 **1 / 9 / 12** 之一，调 **`0x741E0(local0)`**；否则跳过。",
+   "purpose_evidence": "initstack[0,1]；函数体 0x74452..0x74496（31 条）；0x74455 `pushint8 0` -> 0x74457 `copystack 0`；0x74459 `local0 < g1314` -> 0x7445F `jmpcond 0x74496`（结束 ret）；0x74466 `garr_read 1336` + 0x74469 `pushint8 1` + 0x7446B `eq`、0x74471 `pushint8 9`、0x7447A `pushint8 12` 三路 `logor` -> 0x7447E `jmpcond 0x7448A`（不匹配 -> 进位）；匹配：0x74483 `local0` -> 0x74485 `call 0x741E0`；进位 0x7448A `local0 + 1` -> 0x7448F `copystack 0` -> 0x74491 `jmp 0x74459`。",
+   "purpose_next": "类型码 {1,9,12} 与 §4.80 的 `0x74501` 完全一致（同一批类型），说明这三个类型是「有亮度/需特殊处理」的一类；`0x741E0` 未读",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x74498",
