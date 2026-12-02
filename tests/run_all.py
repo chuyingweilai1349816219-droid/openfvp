@@ -277,6 +277,18 @@ def build_steps(args):
                           note='wheel accumulate / take-clears / negative / '
                                'NULL safety'))
 
+    # 4h2. synthetic input mask + menu-key model (fvp_vm_synth_click_mask)
+    test_clickmenu = tools.get('test_clickmenu')
+    if not test_clickmenu or not os.path.isfile(test_clickmenu):
+        steps.append(Step('test_clickmenu', None, 0,
+                          skip_reason='bin/test_clickmenu.exe missing '
+                                      '(run: make test_clickmenu)'))
+    else:
+        steps.append(Step('test_clickmenu', [test_clickmenu], 120,
+                          note='click mask model: menu_every==0 keeps old '
+                               'values; menu_every>0 injects bit 9 on the '
+                               '0/N/2N-th click (down and up edges)'))
+
     # 4i. animation tween core (Motion* timeline math, not wired to gfx yet)
     test_motion = tools['test_motion']
     if not os.path.isfile(test_motion):

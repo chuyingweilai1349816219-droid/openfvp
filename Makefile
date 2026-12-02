@@ -679,6 +679,25 @@ clean-vmmisc:
 .PHONY: test_vmmisc clean-vmmisc
 
 # ---------------------------------------------------------------------------
+# 合成输入掩码 + 菜单键位模型（外壳输入模型）
+#   make test_clickmenu
+#   bin/test_clickmenu.exe
+# 钉住 fvp_vm_synth_click_mask()：menu_every == 0 时与旧行为逐值相同，
+# menu_every > 0 时第 0/N/2N… 次点击换成 menu_mask（默认 0x200 = 位 9）。
+# ---------------------------------------------------------------------------
+CLICKMENU_TEST = bin/test_clickmenu$(EXE)
+
+test_clickmenu: $(CLICKMENU_TEST)
+
+$(CLICKMENU_TEST): tests/test_clickmenu.c src/vm.c src/vm.h $(OBJ) | bin
+	$(CC) $(CFLAGS) -Isrc -o $@ tests/test_clickmenu.c $(filter-out src/main.o,$(OBJ)) $(LDFLAGS) -lm
+
+clean-clickmenu:
+	-rm -f $(CLICKMENU_TEST)
+
+.PHONY: test_clickmenu clean-clickmenu
+
+# ---------------------------------------------------------------------------
 # 标题菜单布局/命中（引擎侧 UI，几何来自原版实测）
 #   make test_titlemenu
 # ---------------------------------------------------------------------------

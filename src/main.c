@@ -31,6 +31,9 @@ static void fvp_usage(FILE *f, const char *prog)
             "  --steps N        instruction budget (default 2000000)\n"
             "  --click N        synthetic click every N steps (default 0)\n"
             "  --click-mask N    synthetic click bitmask (default 0x0B)\n"
+            "  --menu-mask N    bitmask used for every menu_every-th click\n"
+            "                   (default 0x200 = bit 9, the script's menu key)\n"
+            "  --menu-every N   inject the menu mask every N clicks (0 = off)\n"
             "  --cursor X,Y     synthetic cursor position (default 960,540)\n"
             "  --text-out FILE  write \"[layer] text\" lines (CRLF) to FILE\n"
             "  --quiet          do not echo text / debmess to stdout\n"
@@ -559,6 +562,8 @@ int main(int argc, char **argv)
     int stall_exit = 0;
     int64_t click = 0;
     int64_t click_mask = 0x0B; /* 与 headless 默认一致；--click-mask 可改 */
+    int64_t menu_mask = 0x200; /* 位 9 = 脚本 0x3AF6B 处的菜单键 */
+    int64_t menu_every = 0;    /* 0 = 不注入菜单键（默认，保基线） */
     int64_t cx = 960;
     int64_t cy = 540;
     int quiet = 0;
@@ -627,6 +632,20 @@ int main(int argc, char **argv)
             if (i + 1 >= argc ||
                 !fvp_parse_i64(argv[i + 1], &click_mask)) {
                 fprintf(stderr, "fvm: bad --click-mask value\n");
+                return 2;
+            }
+            ++i;
+        } else if (strcmp(a, "--menu-mask") == 0) {
+            if (i + 1 >= argc ||
+                !fvp_parse_i64(argv[i + 1], &menu_mask)) {
+                fprintf(stderr, "fvm: bad --menu-mask value\n");
+                return 2;
+            }
+            ++i;
+        } else if (strcmp(a, "--menu-every") == 0) {
+            if (i + 1 >= argc ||
+                !fvp_parse_i64(argv[i + 1], &menu_every)) {
+                fprintf(stderr, "fvm: bad --menu-every value\n");
                 return 2;
             }
             ++i;
@@ -777,6 +796,8 @@ int main(int argc, char **argv)
     }
     vm.click_period = click;
     vm.click_mask = (int)click_mask;
+    vm.menu_mask = (int)menu_mask;
+    vm.menu_every = (int)menu_every;
     vm.cx = cx;
     vm.cy = cy;
     if (start_pc >= 0) {

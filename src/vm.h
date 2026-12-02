@@ -300,6 +300,25 @@ typedef struct FvpVM {
     /* 上一帧的点击掩码：InputGetUp(35) 用它算"抬起边沿"（上一帧按下、本帧
      * 没按下）。原版抬起也是输入子系统每帧采样出来的。 */
     int prev_frame_click_mask;
+    /* ---- 菜单键位（外壳输入模型，非原版常量）----------------------------
+     *
+     * 原版打开脚本侧系统菜单/回想界面的入口在 `0x3AB0D`（主输入轮询循环）：
+     *   0x3AF5C  g124 != true ?            （忙标志，null/false 才继续）
+     *   0x3AF66  g34  != true ?            （另一个忙标志）
+     *   0x3AF6B  test 位 9, InputGetDown() （= (1<<9) & mask）
+     *   0x3AF70  InputGetWheel() > 0
+     *   0x3AF78  两者都假 -> 跳过
+     *   0x3AF7D  g158 = true
+     *   0x3AF81  call 0x3CD9C              （菜单一次性动作：0x24093 夹 0x68D79）
+     * 即**位 9（掩码 0x200）** 是脚本认定的"菜单键"。原版这个位由哪个物理
+     * 按键产生**静态不可得**（ref/exe-input-mask.json：engine+0x43C 的写点在
+     * exe 之外），所以外壳自己选一个键，并把它标成模型：
+     *   - menu_every > 0 时，第 0、menu_every、2×menu_every… 次合成点击把掩码
+     *     换成 menu_mask（默认 0x200 = 位 9），其余点击仍用 click_mask；
+     *   - menu_every == 0（默认）=> 不注入，保持旧行为（冻结基线不受影响）。
+     * 这只影响"外壳怎么按键"，不改变脚本/引擎语义。 */
+    int menu_mask;
+    int menu_every;
     /* ThreadNext(133) 的调用次数。一次 ThreadNext = 所有线程让出一次 = 原版的一帧；
      * 没有逐帧循环的外壳（headless）用它推算动画时钟该走多少毫秒。 */
     uint64_t thread_next_calls;
@@ -798,6 +817,15 @@ int fvp_vm_cursor_move(FvpVM *vm, const FvpValue *x, const FvpValue *y,
  * fvp_vm_wheel_take() 返回累计值并把累加器清零（取走语义）。 */
 void fvp_vm_wheel_add(FvpVM *vm, int delta);
 int fvp_vm_wheel_take(FvpVM *vm);
+
+/* 合成输入掩码（外壳输入模型的唯一出口，供 InputGetDown(31) / InputGetUp(35)
+ * 共用，也便于单测直接验证）。
+ *   release == 0  -> 「按下」边沿：frame_click_mask 优先，否则按 click_period
+ *                    的周期给出 click_mask；
+ *   release == 1  -> 「抬起」边沿：上一帧按下本帧没按下，或周期后一位。
+ * menu_every > 0 时，第 0 / menu_every / 2×… 次点击改用 menu_mask。
+ * 该函数只决定「外壳按了哪个位」，不改变脚本或引擎语义。 */
+int fvp_vm_synth_click_mask(FvpVM *vm, int release);
 
 /* Attach (or detach, gfx == NULL) a rendering context.  Only the syscall
  * layer uses it; the VM's own semantics (steps, stacks, temp values, text

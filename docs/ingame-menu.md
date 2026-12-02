@@ -1967,3 +1967,66 @@ type 11 的动作是 `0x709B4(键, garr[1352])` —— 把**最大值**写进去
 
 `check_option()` 增加 2 条断言：这组按钮行必须 **25 行**（5 界面 × 5 按钮）、
 prim 2750..2754 必须分别对应 x = 110/400/690/980/1270 与取值 = 2/3/5/4/6。
+---
+
+## 附五：脚本侧菜单的真正入口（第 338 轮，实现阶段）
+
+第 47–48 轮把"点图元 73 打开菜单"证伪之后，这一轮在**主输入轮询循环**里找到了入口：
+`0x3AB0D`（677 条，被对白行函数 `0x3B216` 调用 **51,079** 次）内部有一次性菜单动作。
+
+### 1 入口与门控（逐指令）
+
+| 地址 | 指令 | 结论 |
+|---|---|---|
+| `0x3AF57` | `pushglobal g124; pushtrue; neq; jmpcond` | `g124 == true` ⇒ 跳过（忙标志 1） |
+| `0x3AF61` | `pushglobal g34; pushtrue; neq; jmpcond` | `g34 == true` ⇒ 跳过（忙标志 2） |
+| `0x3AF6B` | `pushstack 0; pushint8 9; test` | **`test(位 9, slot0)`**（`slot0` 在 `0x3ADE6` 处 = `InputGetDown()`） |
+| `0x3AF70` | `syscall 36`（InputGetWheel） | 滚轮 > 0 也满足条件 |
+| `0x3AF78` | `logor; jmpcond` | 两者都假 ⇒ 跳过 |
+| `0x3AF7D` | `pushtrue; popglobal g158` | 置「已进菜单」标志 |
+| `0x3AF81` | `call 0x3CD9C` | **菜单一次性动作**（`g204` 防重入 → `0x24093(1/0)` 夹 `0x68D79` → `InputFlash` → `0x42E9C(0,250,…)`） |
+| `0x3AF86` | `pushfalse; popglobal g158` | 复位 |
+| `0x3AF8A` | `pushint8 0; popglobal g160` | 清 `g160` |
+
+⇒ **脚本认定的"菜单键"就是 `InputGetDown` 的位 9（掩码 `0x200`）**，或滚轮向上。
+按 `test = (1 << b) & a`（`ref/exe-vm-ops.json`，源 `0x444E40`）读，位号 9 无歧义。
+
+### 2 为什么我们的引擎现在打不开菜单（根因，已定位）
+
+`0x3AD0D` 是一条**编译器产物**：
+
+```
+0x3AD0D  pushint8 0
+0x3AD0F  jmpcond 0x3B16D     ; 原版：int 0 的类型字节是 int，不是 0
+0x3AD14  ...                 ; 于是永远不跳，整个输入块（含 0x3ADE2 InputGetDown、0x3AF57 门控）必执行
+```
+
+原版 `jmpcond`（handler `0x445A30`）只看**类型字节**（`cmpb $0x0,(%edx)`），`int 0` 的类型不是 0 ⇒ 算真 ⇒ **不跳**。
+我们的默认 VM 用"数值真假"（`int 0` 算假）⇒ **跳了** ⇒ `0x3ADE2`（InputGetDown）、`0x3ADF7`、
+`0x3AF57`/`0x3AF61`/`0x3AF6B`/`0x3AF7D`/`0x3AF81` **一条都没执行**。
+
+实测（`bin/fvm.exe` + `--pctrace`，200 万步）：`0x3AB0D` 进了 449 次，`0x3ADE2`/`0x3AF57`/`0x3CD9C` 均 **0 次**。
+这就是"满掩码也打不开脚本侧菜单"（`tests/verify_key_mask.py`）的机制层原因，**不是键位问题**。
+
+### 3 本轮实现：菜单键位模型（外壳侧，默认关闭）
+
+既然"位 9"是脚本要求的输入，外壳就必须能产生它。原版位→键映射静态不可得
+（`ref/exe-input-mask.json`：`engine+0x43C` 的写点在 exe 之外），所以这是**显式的外壳输入模型**：
+
+- `src/vm.h`：`FvpVM.menu_mask`（默认 `0x200`）、`FvpVM.menu_every`（默认 `0` = 关闭）；
+- `src/vm.c`：`fvp_vm_synth_click_mask(vm, release)` —— 合成输入掩码的唯一出口；
+  `menu_every > 0` 时第 0、N、2N… 次点击把掩码换成 `menu_mask`，按下/抬起边沿用同一套下标；
+  **真实外壳的 `frame_click_mask` 优先**（玩家真按了什么，模型不覆盖）；
+- `src/syscall.c`：`InputGetDown(31)` / `InputGetUp(35)` 都改走这个函数（避免两处各写一遍错位）；
+- CLI/headless：`--menu-mask N` / `--menu-every N`；Win32 外壳的 ESC/右键接入留到下一步
+  （要先解决 §2 的 `jmpcond` 语义，否则键位再对也进不去）。
+- 门禁：`tests/test_clickmenu.c`（21 项）钉住"`menu_every == 0` 时与旧实现逐值相同"与注入规则；
+  `tests/compare.py --run` 仍 **PASS**（冻结基线是字节前缀，6496 / 11515 B），说明默认路径零回归。
+
+### 4 诚实的下一步
+
+打开菜单的真正前置是 **`jmpcond` 换成原版语义**（只看类型字节）。仓库里已有 `--bool-type` 开关，
+但打开后脚本会走进另一条路并卡在别处（本轮实测：卡在 `0x235fe` / `0x38a9f` 的轮询，
+文本 0 行）——说明"类型即真假"会连带改变比较类 opcode 的返回值，需要**逐条把比较/逻辑 opcode
+也改成原版类型语义**，再重跑冻结基线并逐段解释文本差异。这是下一轮的主任务。
+

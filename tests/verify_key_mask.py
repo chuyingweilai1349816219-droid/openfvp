@@ -120,7 +120,10 @@ def main():
         print('\nFAIL: %d 项不满足' % len(fails))
         return 1
     print('\nOK: --key-mask 生效；满掩码也打不开脚本侧系统菜单 —— '
-          '菜单入口在状态网（global[55]/[152]/[158]…）里，不是键位')
+          '第 338 轮已定位机制原因：0x3AD0F 的 pushint8 0 + jmpcond 在原版不跳 '
+          '(jmpcond 只看类型字节)，我们的默认 VM 跳了，于是 0x3ADE2 的 InputGetDown '
+          '与 0x3AF57 的菜单门控整段被跳过；位 9(0x200) 是脚本认定的菜单键，'
+          '见 docs/ingame-menu.md 附五')
     return 0
 
 

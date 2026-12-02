@@ -382,3 +382,17 @@ MISSING              0
 > 不同 pc，最后 2 万步热点是 `0x235C9..0x235D9`（reset helper，各 700 次）；调用者一带是
 > `0x23681` 起的"reset 图元 + PrimGroupIn 装组"大段（`PrimGroupIn` 共 29,897 次）。
 > 即 faithful 模式会反复重装菜单图元、走不到下一段逻辑；下一步从这段的循环条件查起。
+
+### 第 338 轮：主线切到实现（用户指令）
+
+用户指示「暂停逐函数分析，按已定死的结论改引擎」。本轮落地：
+
+- **新能力**：合成输入掩码统一出口 `fvp_vm_synth_click_mask()` + 菜单键位模型
+  （`FvpVM.menu_mask = 0x200` / `menu_every`，默认关闭），CLI/headless 新增
+  `--menu-mask` / `--menu-every`；单测 `tests/test_clickmenu.c`（21 项）。
+- **定位到菜单打不开的机制原因**：`0x3AD0F pushint8 0; jmpcond` 是编译器产物，
+  原版不跳（`int` 的类型字节非 0），我们的默认 VM 跳了，于是整段输入处理被跳过。
+  详见 `docs/ingame-menu.md` 附五。
+- **下一步（实现主线）**：把 `jmpcond` 与比较/逻辑 opcode 一起改成原版类型语义，
+  重跑 `ref/ref-900k.txt` 并逐段解释差异；之后菜单/回想/字体三个脚本侧界面才能真开起来。
+

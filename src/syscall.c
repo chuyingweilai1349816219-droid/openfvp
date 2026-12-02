@@ -1850,39 +1850,18 @@ void fvp_syscall(FvpVM *vm, FvpThread *t, uint16_t cid)
         return;
     case 111: /* TextClear(layer) */
         return;
-    case 31: /* InputGetDown: 边沿触发的合成点击
+    case 31: /* InputGetDown: 合成点击的「按下」边沿。
                *
-               * 原版每帧把输入子系统采到的**位掩码**（engine+0x43C）交给脚本，
-               * 按下与抬起是两种不同的边沿：脚本普遍是
-               *   syscall 31; test 位  /  syscall 35; ...  （等一次变化）
-               * 而不是只要按着就成立。我们以前让 600 步里有 2 步持续为按下，
-               * 没有边沿 → 那些等边沿的循环 4M 步也退不出来（CHANGELOG 五十二/五十三）。
-               * 现在：第 0 步 = 按下，第 1 步 = 抬起边沿（InputGetUp），其余为 0。
-               *
-               * frame_click_mask 优先：点击在**本帧内**对所有调用可见（原版就是
-               * 每帧一个掩码）。只让第一次调用看到时，脚本"先处理对话推进、
-               * 再分发快捷命令条"的顺序会让后面的分发永远读不到点击。 */
-        if (vm->frame_click_mask != 0) {
-            t->temp = fvp_make_int(vm->frame_click_mask);
-        } else if (vm->click_period > 0 &&
-            (vm->steps % (uint64_t)vm->click_period) == 0u) {
-            t->temp = fvp_make_int(vm->click_mask > 0 ? vm->click_mask : 1);
-        } else {
-            t->temp = fvp_make_int(0);
-        }
+               * 掩码计算集中在 fvp_vm_synth_click_mask()（src/vm.c），因为
+               * 「菜单键位模型」（menu_every/menu_mask）也要在 InputGetUp(35)
+               * 的抬起边沿上保持一致 —— 两处各写一遍会错位。
+               * 原版语义参照：InputGetDown 返回 engine+0x43C 的当帧位掩码
+               * （0x437770 读、0x4310A4 test），位号由 test 的 (1<<b) 选取。 */
+        t->temp = fvp_make_int(fvp_vm_synth_click_mask(vm, 0));
         return;
-    case 35: /* InputGetUp（cmd_table: 35 = InputGetUp, 36 = InputGetWheel）
-               * 抬起边沿：上一帧有按下掩码、本帧没有 → 报抬起。 */
-        if (vm->prev_frame_click_mask != 0 && vm->frame_click_mask == 0) {
-            t->temp = fvp_make_int(vm->prev_frame_click_mask > 0
-                                       ? vm->prev_frame_click_mask
-                                       : 1);
-        } else if (vm->click_period > 0 &&
-            (vm->steps % (uint64_t)vm->click_period) == 1u) {
-            t->temp = fvp_make_int(vm->click_mask > 0 ? vm->click_mask : 1);
-        } else {
-            t->temp = fvp_make_int(0);
-        }
+    case 35: /* InputGetUp: 合成点击的「抬起」边沿（上一帧按下、本帧没按下）。
+              * 掩码同样走 fvp_vm_synth_click_mask()，保持菜单键位模型一致。 */
+        t->temp = fvp_make_int(fvp_vm_synth_click_mask(vm, 1));
         return;
     case 36: /* InputGetWheel: 取走外壳累计的滚轮增量（120 = 一格） */
         t->temp = fvp_make_int(fvp_vm_wheel_take(vm));

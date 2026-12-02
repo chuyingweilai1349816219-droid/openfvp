@@ -1231,6 +1231,11 @@ void fvp_vm_init(FvpVM *vm, FvpHcb *hcb, int quiet)
     vm->click_mask = 1;
     vm->frame_click_mask = 0;
     vm->prev_frame_click_mask = 0;
+    /* 菜单键位模型：默认关闭（menu_every = 0），打开时每 menu_every 次合成
+     * 点击把掩码换成 menu_mask。位 9 = 0x200 是脚本 0x3AF6B 处认定的菜单键
+     * （见 src/vm.h 的字段注释与 docs/ingame-menu.md）。 */
+    vm->menu_mask = 0x200;
+    vm->menu_every = 0;
     fvp_arena_init(&vm->arena);
     fvp_map_init(&vm->garr);
     fvp_map_init(&vm->larr);
@@ -2495,6 +2500,53 @@ int fvp_vm_wheel_take(FvpVM *vm)
     v = vm->wheel_delta;
     vm->wheel_delta = 0;
     return v;
+}
+
+/* 合成输入掩码：见 vm.h 的声明注释。InputGetDown(31) / InputGetUp(35) 都走它，
+ * 这样「菜单键位模型」只有一处实现，单测（tests/test_clickmenu.c）可以直接覆盖。 */
+int fvp_vm_synth_click_mask(FvpVM *vm, int release)
+{
+    unsigned long long idx;
+    int mask;
+
+    if (vm == NULL) {
+        return 0;
+    }
+    if (!release) {
+        if (vm->frame_click_mask != 0) {
+            /* 真实外壳的每帧掩码 = 玩家这一帧到底按了什么，模型不覆盖它。 */
+            return vm->frame_click_mask;
+        }
+        if (vm->click_period > 0 &&
+            (vm->steps % (uint64_t)vm->click_period) == 0u) {
+            mask = vm->click_mask > 0 ? vm->click_mask : 1;
+        } else {
+            return 0;
+        }
+        if (vm->menu_every > 0) {
+            idx = vm->steps / (unsigned long long)vm->click_period;
+            if (idx % (unsigned long long)vm->menu_every == 0ull) {
+                mask = vm->menu_mask;
+            }
+        }
+        return mask;
+    }
+    if (vm->prev_frame_click_mask != 0 && vm->frame_click_mask == 0) {
+        return vm->prev_frame_click_mask > 0 ? vm->prev_frame_click_mask : 1;
+    }
+    if (vm->click_period > 0 &&
+        (vm->steps % (uint64_t)vm->click_period) == 1u) {
+        mask = vm->click_mask > 0 ? vm->click_mask : 1;
+    } else {
+        return 0;
+    }
+    if (vm->menu_every > 0 && vm->steps > 0u) {
+        idx = (vm->steps - 1u) / (unsigned long long)vm->click_period;
+        if (idx % (unsigned long long)vm->menu_every == 0ull) {
+            mask = vm->menu_mask;
+        }
+    }
+    return mask;
 }
 
 void fvp_vm_free(FvpVM *vm)

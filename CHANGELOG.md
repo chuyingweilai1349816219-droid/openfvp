@@ -4,6 +4,30 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-02（四百七十三续）：实现阶段开工 —— 合成输入掩码统一出口 + 菜单键位模型
+
+第 338 轮，主题切换：用户指示「暂停逐函数分析，按已定死的结论改引擎」。本轮是**实现阶段第一轮**。
+
+- **新能力（外壳输入模型）**：`FvpVM.menu_mask`（默认 `0x200` = 位 9）、`FvpVM.menu_every`（默认 0 = 关闭）；
+  `fvp_vm_synth_click_mask(vm, release)` 成为 `InputGetDown(31)` / `InputGetUp(35)` 的**唯一掩码出口**
+  （以前两处各写一遍，菜单模型会错位）。`menu_every > 0` 时第 0/N/2N… 次点击换成 `menu_mask`，
+  按下与抬起边沿用同一套下标；**真实外壳的 `frame_click_mask` 优先**，模型不覆盖玩家输入。
+- **CLI/headless 选项**：`--menu-mask N`、`--menu-every N`（默认关闭，冻结基线不受影响）。
+- **机制层定位（本轮最重要的结论）**：脚本侧系统菜单/回想界面的入口在 `0x3AB0D`：
+  `0x3AF57 g124` → `0x3AF61 g34` → **`0x3AF6B test 位 9, InputGetDown()`** 或 `InputGetWheel() > 0`
+  → `0x3AF7D g158 = true` → `0x3AF81 call 0x3CD9C`。而这段代码之前有一条编译器产物
+  `0x3AD0D pushint8 0; 0x3AD0F jmpcond`：原版 `jmpcond`（`0x445A30`）只看类型字节，`int 0` 算真 ⇒ **不跳**；
+  我们的默认 VM 按"数值真假"跳了 ⇒ `0x3ADE2`（InputGetDown）与整段菜单门控**从未执行**。
+  实测 200 万步 `--pctrace`：`0x3AB0D` 进 449 次、`0x3ADE2`/`0x3AF57`/`0x3CD9C` 均 0 次。
+- **门禁**：新增 `tests/test_clickmenu.c`（21 项，覆盖"`menu_every == 0` 与旧实现逐值相同"、注入下标、
+  抬起边沿、`frame_click_mask` 优先、NULL 安全），已接入 `make test_clickmenu` 与 `tests/run_all.py`；
+  `tests/compare.py --run` 仍 **PASS**（冻结基线字节前缀 6496 / 11515 B），默认路径零回归；
+  `tests/verify_key_mask.py` 的说明改为指向本轮的机制结论（断言不变、仍通过）。
+- **诚实负面**：菜单**仍然打不开** —— 前置是把 `jmpcond` 与比较/逻辑 opcode 一起改成原版类型语义
+  （仓库已有 `--bool-type`，但打开后脚本走进另一条路并卡在 `0x235fe`/`0x38a9f` 的轮询、文本 0 行），
+  这需要逐条改 opcode 并重跑冻结基线、逐段解释文本差异，是下一轮的主任务。
+  位 9 的物理按键映射依然静态不可得（`ref/exe-input-mask.json`），外壳自选的 ESC/右键接入也顺延到该修复之后。
+
 ## [未发布] — 2026-12-02（四百七十二续）：字体选择界面 3 条（489 条）+ 标签更正
 
 第 337 轮。3 条 G→A + 一处标签更正：

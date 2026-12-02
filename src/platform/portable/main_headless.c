@@ -47,6 +47,10 @@ static void usage(FILE *f, const char *argv0)
     fprintf(f, "  --primhit-all     PrimHit always answers hit "
                "(diagnostic: push the script past the title menu)\n");
     fprintf(f, "  --click N         synthetic click every N steps\n");
+    fprintf(f, "  --click-mask N    synthetic click bitmask (default 0x0B)\n");
+    fprintf(f, "  --menu-mask N     bitmask for every menu_every-th click\n"
+               "                    (default 0x200 = bit 9, script menu key)\n");
+    fprintf(f, "  --menu-every N    inject the menu mask every N clicks (0 = off)\n");
     fprintf(f, "  --exe-frames      single-stack frame model (exe 0x44473D: sp = marker - A)\n");
     fprintf(f, "  --exe-cmp         0x25/0x27 use the exe polarity (see src/vm.h)\n");
     fprintf(f, "  --null-unset      an unset global reads null (exe zero-initialised array)\n");
@@ -201,6 +205,8 @@ int main(int argc, char **argv)
     int null_unset = 0;  /* --null-unset：未赋值 global 读 null */
     int legacy_frames = 0;  /* 默认沿用 headless 原有行为（exe 单一栈）；--legacy-frames 切回 */
     int click_mask = 0x0B;
+    int menu_mask = 0x200;   /* 位 9：脚本 0x3AF6B 认定的菜单键（外壳模型） */
+    int menu_every = 0;      /* 0 = 不注入（默认，冻结基线不受影响） */
     int frame_ms = 16;
     int i;
     FvpEncoding enc = FVP_ENC_CP932;
@@ -236,6 +242,10 @@ int main(int argc, char **argv)
             click_mask = (int)strtol(argv[++i], NULL, 0);
         } else if (strcmp(a, "--click") == 0 && i + 1 < argc) {
             click = strtoull(argv[++i], NULL, 10);
+        } else if (strcmp(a, "--menu-mask") == 0 && i + 1 < argc) {
+            menu_mask = (int)strtol(argv[++i], NULL, 0);
+        } else if (strcmp(a, "--menu-every") == 0 && i + 1 < argc) {
+            menu_every = (int)strtol(argv[++i], NULL, 0);
         } else if (strcmp(a, "--text-fixed-layout") == 0) {
             text_fixed = 1;
         } else if (strcmp(a, "--primhit-all") == 0) {
@@ -304,6 +314,8 @@ int main(int argc, char **argv)
      * 键位与按钮的完整对应还没逆完，这里只保证"点击能满足脚本轮询的位"，
      * 属于合成输入模型的一部分；--click-mask 可改。 */
     vm.click_mask = click_mask;
+    vm.menu_mask = menu_mask;
+    vm.menu_every = menu_every;
     /* 打开 VM 的虚拟时钟（--timeline 等价）：`fvp_vm_run` 只在 timeline_on 时
      * 把所有线程都阻塞的等待推进到下一个唤醒点（timeline_advance）。headless 没有
      * 真实帧循环，关着时钟时 `ThreadRaise(ms)`/定时器语义只能"醒来即继续"，

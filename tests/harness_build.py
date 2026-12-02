@@ -138,6 +138,8 @@ def public_tools():
         'test_thumb': os.path.join(FVP, 'bin', 'test_thumb.exe'),
         'test_encode': os.path.join(FVP, 'bin', 'test_encode.exe'),
         'test_wheel': os.path.join(FVP, 'bin', 'test_wheel.exe'),
+        'test_clickmenu': os.path.join(FVP, 'bin',
+                                        'test_clickmenu.exe'),
         'test_motion': os.path.join(FVP, 'bin', 'test_motion.exe'),
         'test_gfx_xform': os.path.join(FVP, 'bin', 'test_gfx_xform.exe'),
         'test_titleenter': os.path.join(FVP, 'bin',
