@@ -9,7 +9,8 @@
   "script-purposes-lifted.json",
   "script-purposes-tables.json",
   "script-purposes-textwindow.json",
-  "script-purposes-assetdispatch.json"
+  "script-purposes-assetdispatch.json",
+  "script-purposes-multistate.json"
  ],
  "counts": {
   "engine": 93,

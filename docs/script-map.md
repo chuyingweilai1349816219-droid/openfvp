@@ -1934,3 +1934,38 @@ END: ret / ret
   `tests/verify_asset_dispatch_family.py`；作为第五个机检 A 源接入合并链。
 - **全局 A/G：主索引 A 1,596 → 1,624（G 653 → 625）+ 零调用桶 A 1,176 / G 13
   = A 2,800 / G 638 = A 占 81.4%**。
+### 4.40 第 240 轮：`cut_*` 素材的「N 路切换」49 条（A 类；含第 239 轮 28 条的超集）
+
+第 239 轮做的是**两分支**（`arg1` = 0/1）的 28 条；本轮把同一族放宽成 **N 路分派**，
+覆盖到 `0x7852A..0x7B9D4` 一带 **49 条**（28 + 21），**67 个互不相同的 `cut_*` 素材**。
+
+样本 `0x7852A`（4 个分支，`arg1` = 状态码）：
+
+| `arg1` | 分支内容（逐条实参来自字节） |
+|---:|---|
+| 1 | `0x2354B(480, 'cut_e01_10', 5, false)` → `PrimSetAlpha(480,0)` → `0x35AB7(480,512,300,false)` → `0x3F389(480,0,255,700,1,false,false,false)` |
+| 2 | 同上但素材 `cut_e01_20` |
+| 3 | `0x2354B(481, 'cut_e01_30', 5, false)`（prim **481**）→ … → `0x23804(480, 0)`（把 480 隐掉） |
+| -1 | `0x3F389(481, 255, 0, 700, 1, false, false, false)`（alpha 归 255） |
+| 其它 | `0x3F389(480, 255, 0, 700, 1, false, false, false)` |
+
+判据（`scripts/extract-asset-multistate-family.py`，不匹配就不收）：
+`initstack[1,0]` + **≥2 个分派守卫**（`pushstack 254 / pushint8 k [/ neg] / eq / jmpcond`，
+状态码互不相同且 ⊆ {-1,0,1,2,3,4,5}）+ 每块以「`jmp END`」或（末块）「END 的 `ret`」收尾 +
+**每块都是纯字面量 call/syscall 序列**（`bool`/`int` 分开渲染，`add/sub/mul/div/neg` 只在整数上折叠）+
+函数体 ≤ 400 条 + **族签名：第一块必须含 `0x2354B(prim, '<素材>', 5, false)`**。
+
+产出 `ref/script-purposes-multistate.json`：**49 条 / 67 个素材**。素材清单（实现可直用）含
+`cut_e01_10/_20/_30`、`cut_e02_10.._40`、`cut_e03_*`、`cut_e07_*`、`cut_e17_*`、`cut_e19_*`、
+`cut_e22_*`、`cut_e26_*`、`cut_e250/_251`、`cut_e303.._305`、`cut_e404/_405`、`cut_e504/_505` 等。
+`MULTIST` 在多态族里**优先于**第 239 轮的 `ASSETD`（多态文本严格更全），所以那 28 条现在用多态文本。
+
+### 11.20 第 240 轮：**`cut_*` 素材 N 路切换 49 条抬 A**（主索引 A 1,624 → 1,645）
+
+- 第 239 轮的两分支模板放宽成 **N 路分派**，一次收 **49 条 / 67 个素材**（含第 239 轮 28 条）。
+- 每条结论 = `arg1` 各状态码 → 该分支的**纯字面量调用序列**（装载素材 / `PrimSetAlpha` /
+  `0x35AB7` 换算 / `0x3F389`·`0x3F436` 执行器 / `0x23804` 显隐），默认块（若有）单列。
+- 新增 `scripts/extract-asset-multistate-family.py`、`ref/script-purposes-multistate.json`、
+  `tests/verify_multistate_asset_family.py`；作为第六个机检 A 源接入（优先于 ASSETD）。
+- **全局 A/G：主索引 A 1,624 → 1,645（G 625 → 604）+ 零调用桶 A 1,176 / G 13
+  = A 2,821 / G 617 = A 占 82.1%**。

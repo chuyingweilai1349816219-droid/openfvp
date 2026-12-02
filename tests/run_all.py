@@ -759,6 +759,16 @@ def build_steps(args):
                            'wrappers (global/asset/pkg); three hand-read 0x474AD cases agree '
                            'exactly; main index A 1,524 / G 725'))
 
+    # 6.47995 素材 N 态切换族（第 240 轮：49 条 cut_* 切换包装按 N 路分派模板抬 A）
+    vms = os.path.join(HERE, 'verify_multistate_asset_family.py')
+    steps.append(Step('verify_multistate_asset_family.py',
+                      [PY, '-X', 'utf8', vms], 600,
+                      skip_reason=None,
+                      note='multistate asset family gate: 49 wrappers / 67 distinct cut_* '
+                           'assets by N-way dispatch on arg1 (each branch a pure literal '
+                           'call table; keys 1..4 plus 0/-1 reset paths); main index '
+                           'A 1,645 / G 604'))
+
     # 6.47994 素材显示/隐藏族（第 239 轮：28 条 cut_* 素材包装按双分支模板抬 A）
     vad = os.path.join(HERE, 'verify_asset_dispatch_family.py')
     steps.append(Step('verify_asset_dispatch_family.py',
