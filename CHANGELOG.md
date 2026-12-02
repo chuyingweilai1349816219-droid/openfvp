@@ -4,6 +4,23 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-03（五百三十续）：桌面自动化卡在 OPTION 面板；`--sprite-anchor` 进帮助与门禁
+
+第 395 轮（实现阶段第 58 轮）：
+
+- **诚实记录**：桌面壳用 `--opening --title-menu --pick 0` 连跑 100 s / 140 s，两帧**逐字节相同**
+  （同 sha256），画面都是 **OPTION/基本設定 面板** ⇒ 合成点击把游戏带进面板后就停住
+  （面板等待的输入我们没给到）。**桌面壳目前没有稳定的"走到站立立绘帧"的自动化路径**。
+  `?` 下一步：调输入序列，或给桌面壳也加"按 VM 步号脚本化输入"（headless 已有 `--input-script`）。
+- **`--sprite-anchor` 补进帮助**：`main_win32.c` 帮助串新增一行；`--help --console` 生成的
+  `bin/fvp-help.txt`（运行时产物）现含该项（69 行）；`tests/verify_win32_help.py` 的 `KEYS` 加入
+  `'--sprite-anchor'`，防止以后被删。
+- **一致性论证**：两壳共用 `src/gfx.c` 的 `render_sprite` 与同一默认值（`sprite_anchor = 4`），
+  桌面壳仅在显式传参数时覆盖（唯一调用点在 `gfx_set_exe_leaf` 之后且 `>= 0` 才调用）
+  ⇒ 落点行为与 headless 的 `chain` **由代码路径保证一致**，只是还没肉眼看到那张帧。
+- **验证**：`verify_win32_help` PASS（关键项缺 `[]`）、`verify_win32_shell` **9/9**、`tests/compare.py` **PASS**。
+- **诚实负面**：立绘的"桌面可见性"仍未亲眼确认；本轮没有新的立绘正确性证据。
+
 ## [未发布] — 2026-12-03（五百二十九续）：桌面壳用 `--pick 0` 进正文（撞到 CG 场景）；立绘门禁 16 项
 
 第 394 轮（实现阶段第 57 轮）：

@@ -30,7 +30,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 FVP = os.path.dirname(HERE)
 SHELL = os.path.join(FVP, 'bin', 'fvp.exe')
 HELP_TXT = os.path.join(FVP, 'bin', 'fvp-help.txt')
-KEYS = ('--game', '--title-menu', '--dump-scene-prim', '--fullscreen')
+KEYS = ('--game', '--title-menu', '--dump-scene-prim', '--fullscreen',
+        '--sprite-anchor')
 
 fails = []
 

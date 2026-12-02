@@ -574,6 +574,7 @@ static const wchar_t *usage_text(void)
            L"  --auto-click MS     每 MS 毫秒注入一次合成点击（配 --no-input 可确定性推进对话）\n"
                   L"  --click-mask N      合成点击的位掩码（默认 0 = 只有位 0）\n"
                   L"  --click-masks A,B,C 每次点击轮换掩码（模拟玩家换键；标题要位 2）\n"
+        L"  --sprite-anchor M   站立立绘落点：centre|exe|head|bottom|chain（默认 chain）\n"
            L"  --key-mask N        把 InputGetState(34) 的键位掩码固定成 N（诊断；0 = 不按键）\n"
            L"  --skip-to-story MS  前 MS 毫秒照常播；之后若还没有正文就注入点击加速脚本开场（默认 9000，仅调试用）\n"
            L"  --dump-text-prims   每 500 ms 把文本图元 id/层号/位置/父链绝对位置写进日志\n"

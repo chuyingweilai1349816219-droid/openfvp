@@ -3821,3 +3821,33 @@ bin\fvp.exe --game <dir> --opening --title-menu --pick 0 --run-seconds 45 `
 `status.md:1094` 原是「立绘落点 … 保留已知不完美的底边锚」，现改为：**已定案**（chain 为默认，
 引用 `0x42b22e/0x42b257`、`0x42af55`、`0x4289F0` 三条指令证据），并保留两个 `?`
 （真紅帧图底 49 px、`+0x510/+0x512 ≠ 0` 的裁剪构图）。
+
+### 61 第 395 轮：桌面壳自动化会**卡在 OPTION/config 面板**；`--sprite-anchor` 进帮助与门禁
+
+**一、桌面壳的自动化瓶颈（诚实记录）**
+
+用 `--opening --title-menu --pick 0` 连跑 100 s / 140 s，两帧**逐字节相同**（同 sha256 `e7c75514…`）：
+
+```
+100 s → OPTION / 基本設定 面板（左竖排 OPTION、四个分区、HELP、右侧标题菜单仍在）
+140 s → 同一画面（hash 完全一致）
+```
+
+⇒ 自动点击把游戏带进了 OPTION 面板后**就停住了**（面板等待特定输入，而我们的合成点击没有满足）。
+这意味着：**桌面壳目前没有稳定的"走到站立立绘帧"的自动化路径** —— 45/65 s 能稳定拿到天台 CG，
+再往后就会被菜单/面板吸住。`?` 下一步要么调输入序列（更精确的点击位置/掩码），要么给桌面壳加
+"按 VM 步号脚本化输入"（headless 已有 `--input-script`，桌面壳还没有）。
+
+**二、`--sprite-anchor` 补进帮助文本与门禁**
+
+- `src/platform/win32/main_win32.c` 的帮助串新增一行：
+  `--sprite-anchor M   站立立绘落点：centre|exe|head|bottom|chain（默认 chain）`；
+- `--help --console` 生成的 `bin/fvp-help.txt`（运行时产物、不入库）现在含该行（69 行）；
+- `tests/verify_win32_help.py` 的 `KEYS` 增加 `'--sprite-anchor'` ⇒ 以后若有人删掉帮助里的这一项，门禁会红。
+- 验证：`verify_win32_help` PASS（关键项缺 `[]`）、`verify_win32_shell` **9/9**、`tests/compare.py` **PASS**。
+
+**三、为什么"桌面壳没截到立绘帧"不等于"桌面壳落点不对"**
+
+两条外壳共用同一段渲染代码（`src/gfx.c` 的 `render_sprite`）与同一个默认值（`sprite_anchor = 4`）；
+桌面壳**只有**在显式传 `--sprite-anchor` 时才覆盖（全文件唯一调用点在 `gfx_set_exe_leaf` 之后，且 `>= 0` 才调用）。
+⇒ 桌面壳的落点行为与 headless 的 `chain` **由代码路径保证一致**，只是"还没肉眼看到那张帧"。
