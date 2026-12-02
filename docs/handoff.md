@@ -167,4 +167,4 @@
   统计口径不互斥、`jmpcond` 极性差点写反……每次都是「机器抓住 → 订正 → 写进台账」；
 - **不当批量凑数**：两次「批量提取器」（第 248、262 轮）产出质量不合格，**直接删除不落库**。
 
-**逆向台账（公开、已被门禁守）**：`docs/reverse-ledger.md`（第 219–308 轮）；本地原始读数 `work/REVERSE-NOTES.md`（§1–§171，gitignore）；人读表：`docs/script-map.md`（§4.x/§11.x）。
+**逆向过程台账（非公开）**：`work/REVERSE-NOTES.md`（§1–§171，`.gitignore` 排除，不入库）；人读表：`docs/script-map.md`（§4.x/§11.x）。
