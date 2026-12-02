@@ -289,7 +289,8 @@ int main(int argc, char **argv)
     int in_idx = 0;
     int shot_text_max = 12;
     int shot_text_n = 0;
-    int sprite_anchor = 0; /* --sprite-anchor exe|centre：站立立绘落点模型 */
+    /* -1 = 用引擎默认（chain），>=0 = 显式覆盖（0..4）。 */
+    int sprite_anchor = -1; /* --sprite-anchor centre|exe|head|bottom|chain */
     const char *font_paths[8]; /* --font FILE（可重复）：GFXF 位图字体图集 */
     int font_n = 0;
     int shot_on_text_done = 0;
@@ -618,7 +619,9 @@ int main(int argc, char **argv)
         }
     }
     gfx_set_exe_leaf(gfx, legacy_frames ? 0 : 1);
-    gfx_set_sprite_anchor(gfx, sprite_anchor);
+    if (sprite_anchor >= 0) {
+        gfx_set_sprite_anchor(gfx, sprite_anchor);
+    }
     if (primhit_all) {
         gfx_set_prim_hit_all(gfx, 1);
     }

@@ -69,8 +69,10 @@ def render(hcb, steps, anchor, tag):
         os.unlink(path)
     env = dict(os.environ)
     env['FVP_CURSOR'] = '1600,530'
-    cmd = [HEADLESS, hcb, '--steps', steps, '--sprite-anchor', anchor,
+    cmd = [HEADLESS, hcb, '--steps', steps,
            '--screenshot', path] + COMMON
+    if anchor != 'default':
+        cmd += ['--sprite-anchor', anchor]
     subprocess.run(cmd, capture_output=True, env=env, timeout=900)
     if not os.path.exists(path):
         return None, None
@@ -136,6 +138,14 @@ def main(argv=None):
                           '（图头不参与落点，第 390 轮结论）' % tag)
     else:
         print('SKIP: no %s yet (run with --write-baseline)' % BASELINE)
+
+    # 默认（不传 --sprite-anchor）必须等于 chain：2026-12-03 第 392 轮把默认模型改成
+    # chain（图头不参与落点），这条检查防止悄悄改回 centre。
+    if '--write-baseline' not in argv and os.path.isfile(BASELINE):
+        dflt, _ = render(hcb, FRAMES[0][1], 'default', FRAMES[0][0])
+        chain_sha, _ = render(hcb, FRAMES[0][1], 'chain', FRAMES[0][0])
+        check(dflt is not None and dflt == chain_sha,
+              '默认落点模型应等于 chain（engine 默认 = chain，第 392 轮）')
 
     print('verify_sprite_anchor: %d passed, %d failed' % (passes, len(fails)))
     for f in fails:

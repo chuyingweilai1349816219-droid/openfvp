@@ -4,6 +4,26 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-03（五百二十七续）：默认立绘落点改为 `chain`（图头不参与），影响面为零基线
+
+第 392 轮（实现阶段第 55 轮，**默认值变更**）：
+
+- **影响面实测**：新增诊断 `FVP_SPRITE_ANCHOR_DEFAULT=4`（临时改默认）后跑受影响门禁 ——
+  `verify_render_determinism` 6/6、`verify_frame_map` 7/7、`verify_text_prims` 11/11、
+  `verify_prim_tree` PASS、`verify_win32_shell` 9/9 ⇒ **现有冻结基线里没有"画了站立立绘的帧"**，
+  切换默认**不改动任何既有基线**（`ref/ref-900k.txt`、`tests/original-baseline.json`、
+  `tests/render-hash-baseline.json` 全部不动）。
+- **切换**：`src/gfx.c` 的 `sprite_anchor` 默认 **0(centre) → 4(chain)**；headless 的
+  `--sprite-anchor` 默认从硬编码 `0` 改为 **`-1`（用引擎默认）**，只在显式传参时覆盖。
+  依据见第 389–390 轮：blit 只把实参 (x,y) 加到记录矩形上（`0x42b22e/0x42b257`），
+  记录的 `+0x510/+0x512` 只用于裁剪（`0x42af55` 之后），装载/重设（`0x4289F0`）把 `+0x514/+0x516` 清 0。
+- **旧版式降级**：`centre`（底边中点锚）在 `docs/render-model.md` §2.2 明确标为**旧拟合版式、非默认**；
+  `--sprite-anchor centre|exe|head|bottom` 保留为诊断选项。
+- **门禁加固**：`tests/verify_sprite_anchor.py` 14 → **15 项**，新增「不传参数时的输出必须等于 `chain`」，
+  防止默认被悄悄改回。当前 **15/15 PASS**。
+- `?` 仍未解：①真紅帧图底露 49 px 原版是否有；②`+0x510/+0x512 ≠ 0`（有裁剪）时的构图。
+- **回归**：`tests/compare.py` 仍 **PASS**；上述 5 个门禁全过。
+
 ## [未发布] — 2026-12-03（五百二十六续）：`chain` 扩到三帧 + 门禁 14 项（bottom 与 chain 双基线）
 
 第 391 轮（实现阶段第 54 轮）：

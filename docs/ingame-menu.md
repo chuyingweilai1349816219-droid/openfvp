@@ -3732,3 +3732,40 @@ dest = 父链累加 + prim(x,y) + 图头(x,y)
 
 `?` 下一轮：量化"切默认"的影响面 —— 把默认改成 `chain` 后，哪些冻结基线会变（`render-hash`、
 `frame-map`、像素基线），逐项判断是否属于"被证错的旧基线"。
+
+### 58 第 392 轮：**默认落点模型改为 `chain`**（图头不参与），并量清了影响面
+
+第 390–391 轮把 `chain` 做成可选模型、三帧合理、有反汇编依据。本轮做最后一步：量化「切默认」的影响面，然后切。
+
+**一、影响面实测：现有冻结基线**不含任何"画了站立立绘的帧"**
+
+用新加的诊断 `FVP_SPRITE_ANCHOR_DEFAULT=4`（临时改默认，不改行为）跑受影响的门禁：
+
+| 门禁 | `chain` 作默认时 |
+|---|---|
+| `verify_render_determinism`（61 帧指纹） | **6/6 PASS** |
+| `verify_frame_map`（帧对照表） | **7/7 PASS** |
+| `verify_text_prims`（281 帧 / 671 图元） | **11/11 PASS** |
+| `verify_prim_tree` | **PASS** |
+| `verify_win32_shell`（桌面壳端到端） | **9/9 PASS** |
+
+⇒ 这些基线采样的时段里**没有站立立绘**，所以切换默认**不改动任何既有冻结基线**
+（`ref/ref-900k.txt`、`tests/original-baseline.json`、`tests/render-hash-baseline.json` 都不动）。
+
+**二、切换本身**
+
+- `src/gfx.c`：`gfx_create` 的 `sprite_anchor` 默认 **0 → 4（chain）**，并在注释里写明依据
+  （`0x42af55` 之后是 clip、`0x42b22e/0x42b257` 只加实参、`0x4289F0` 写 `+0x510/+0x512` 仅用于 clip）。
+- `src/platform/portable/main_headless.c`：`--sprite-anchor` 的默认从 `0`（硬编码 centre）改成 **`-1` = 用引擎默认**，
+  只有显式给参数时才覆盖。
+- 其余模型（`centre`/`exe`/`head`/`bottom`）保留为**诊断选项**，`docs/render-model.md` §2.2 里的
+  「底边中点锚」明确标为**旧版式/非默认**。
+
+**三、门禁加固**
+
+`tests/verify_sprite_anchor.py` 从 14 项 → **15 项**：新增「**不传 `--sprite-anchor` 时的输出必须等于 `chain`**」，
+防止以后悄悄改回 `centre`。当前 **15/15 PASS**。
+
+`?` 仍未解（不阻碍默认切换）：
+1. 真紅帧图片下沿露出 49 px（`rh=1031 < 1080`）原版是否也这样；
+2. `+0x510/+0x512 ≠ 0`（有裁剪的立绘）时的构图。

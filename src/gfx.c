@@ -740,7 +740,25 @@ Gfx *gfx_create(int w, int h, const GfxHost *host)
     }
     g->group_xform = 1;
     g->exe_leaf = 0;
-    g->sprite_anchor = 0;
+    /* 默认 = chain(4)：图头 x/y 不参与落点（第 390–391 轮结论）。
+     * 依据：blit 里记录 `+0x510/+0x512` 只用于裁剪（0x42af55 之后的 clip 段），
+     * 写像素只加实参 (x,y)（0x42b22e/0x42b257）；`0x4289F0` 把 w/h 写进记录并把
+     * +0x514/+0x516 清 0。旧的 `centre`（底边中点锚）与 `exe`（图头+prim）都与这条
+     * 指令级证据矛盾，故默认改为 chain；其余模型保留为诊断选项。 */
+    g->sprite_anchor = 4;
+    {
+        /* 诊断 FVP_SPRITE_ANCHOR_DEFAULT=0..4：临时更换默认落点模型，用于量化
+         * "把默认切成 chain" 会影响哪些冻结基线（不改变默认行为）。 */
+        const char *dflt = getenv("FVP_SPRITE_ANCHOR_DEFAULT");
+
+        if (dflt != NULL) {
+            int m = atoi(dflt);
+
+            if (m >= 0 && m <= 4) {
+                g->sprite_anchor = m;
+            }
+        }
+    }
     fvp_motion_init(&g->motion);
     if (host != NULL) {
         g->host = *host;
