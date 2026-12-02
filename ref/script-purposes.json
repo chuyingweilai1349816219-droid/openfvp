@@ -1005,10 +1005,10 @@
    "next": null
   },
   "0x780D4": {
-   "purpose": "立绘差分包装：显示素材 `sd_e402_10`",
-   "evidence": "体内 pushstring 'sd_e402_10'；同族形状（素材 + PrimSetAlpha + 显示）",
-   "confidence": "G",
-   "next": null
+   "purpose": "素材 `sd_e402_*` 的分段显隐（2 参）：`arg1` = 1/2/3 → 装 prim **480/481/480** 的 `sd_e402_10/20/30`（组 5）、α 0→255（**700/600/600ms**）、并把 `g2608`/`g2609`/`g2610` 置 true；其它值 ⇒ 推进一帧后把 480/481 淡出（700ms）并 `0x4F710(false)` 清理",
+   "evidence": "initstack[2,0]；0x780DB `eq` + 0x780DC `jmpcond 0x78128`。段 1：0x780E5 `call 0x37913` → 0x780ED 'sd_e402_10' + 0x780FD `call 0x2354B`(480,…) → 0x78107 `syscall 77` → 0x7811A `call 0x3F389`(480,0,255,700) → 0x78120 `popglobal 2608`。段 2：0x7813E 'sd_e402_20' + 0x7814E `call 0x2354B`(481,…) → 0x7816B `call 0x3F389`(481,0,255,600) → 0x7817B `popglobal 2609`。段 3：0x781A9 'sd_e402_30' + 0x781C6 `call 0x3F389`(480,0,255,600) → 0x781D6 `popglobal 2610`。其它：0x78205 `call 0x3F389`(481…) → 0x7820B `call 0x4F710`(false)；0x78210 `ret`",
+   "confidence": "A",
+   "next": "① 段 3 复用 prim 480（与段 1 同 prim、不同素材），说明它是「同一图元换贴图」，切换时旧素材会被覆盖 —— 这个行为与段 1 的 700ms 淡入配对；② `g2608..g2610` 读取端未扫；③ 与 `sd_e021/sd_e051/sd_e091/sd_e032` 同类，可归纳模板"
   },
   "0x7AF34": {
    "purpose": "立绘差分包装：显示素材 `cut_e304_10`",
@@ -1557,22 +1557,22 @@
    "next": null
   },
   "0x7683D": {
-   "purpose": "素材包装（显示/播放）：`sd_e021_10`（97 条指令）",
-   "evidence": "体内 pushstring：0x76856 'sd_e021_10'、0x768A7 'sd_e021_20'、0x768F8 'sd_e021_30'；syscall：PrimSetAlpha×3；4 个调用点",
-   "confidence": "G",
-   "next": null
+   "purpose": "素材 `sd_e021_*` 的分段显隐（2 参）：`arg1` = 1/2/3 → 装 prim **480/481/482** 的 `sd_e021_10/20/30`（组 5）、α 从 0 淡到 255（600ms）、并把 `g2576`/`g2577`/`g2578` 置 true；其它值 ⇒ 推进一帧后 `0x4F710(false)` 整屏清理（停 prim 480..492 位移并释放）",
+   "evidence": "initstack[2,0]；0x76842 `pushint8 1` + 0x76844 `eq` + 0x76845 `jmpcond 0x76891`（段 1/2/3 分派）。段 1：0x7684E `call 0x37913`（false×4）→ 0x76856 `pushstring` 'sd_e021_10' + 0x76866 `call 0x2354B`(480,…,5,false) → 0x76870 `syscall 77`（PrimSetAlpha 480,0）→ 0x76883 `call 0x3F389`(480,0,255,600,…) → 0x76889 `popglobal 2576`（true）。段 2：0x768A7 'sd_e021_20' + 0x768B7 `call 0x2354B`(481,…) + 0x768C1 `syscall 77` + 0x768D4 `call 0x3F389`(481,0,255,600) + 0x768DA `popglobal 2577`。段 3：0x768F8 'sd_e021_30' + 0x76908 `call 0x2354B`(482,…) + 0x76912 `syscall 77` + 0x76925 `call 0x3F389`(482,0,255,600) + 0x7692B `popglobal 2578`。其它：0x76937 `call 0x37913` + 0x7693D `call 0x4F710`(false)；0x76942 `ret`",
+   "confidence": "A",
+   "next": "① `g2576/g2577/g2578` 三个「该段已加载」标志的读取端未扫；② `arg2`（槽254）在本函数里未被读，保留签名位；③ 与同类 `sd_*` 包装（本轮另外 5 条）的差别只在「段数/prim 起始/时长」，可归纳成模板"
   },
   "0x76944": {
-   "purpose": "素材包装（显示/播放）：`sd_e032_10`（139 条指令）",
-   "evidence": "体内 pushstring：0x7695D 'sd_e032_10'、0x76975 'sd_e032_20'、0x76A06 'sd_e032_30'；syscall：PrimSetAlpha×2, ThreadStart×1, ThreadExit×1；3 个调用点",
-   "confidence": "G",
-   "next": null
+   "purpose": "素材 `sd_e032_*` 的分段显隐（2 参）：`arg1 == 1` ⇒ 装 prim **488** 的 `sd_e032_10` 与 prim **480** 的 `sd_e032_20`、488 淡入 400ms、480 淡入 600ms，`g2579 = true`；`arg1 == 2` ⇒ 装 prim **481** 的 `sd_e032_30`、淡入 400ms，`g2580 = true`；其它值 ⇒ 淡出 480/488 并 `0x4F710(false)`",
+   "evidence": "initstack[2,0]；0x7694B `eq`（==1）+ 0x7694C `jmpcond 0x769F0`。段 1：0x7696D 'sd_e032_10' + 0x76985 'sd_e032_20'（两处 `call 0x2354B`，prim 488/480）→ 0x769A1 `call 0x3F389`(488,0,255,400) → 0x769B7 `call 0x3F436`(488,…600) → 0x769E2 `call 0x3F389`(480,0,255,600) → 0x769E8 `popglobal 2579`。段 2：0x76A16 'sd_e032_30' + 0x76A3A `call 0x3F436`(481,…400) → 0x76A4F `call 0x3F389`(481,0,255,400) → 0x76A5F `popglobal 2580`。其它：0x76A7D `call 0x3F389`(480/488…) → 0x76A9B `call 0x4F710`(false)；0x76AA0 `ret`",
+   "confidence": "A",
+   "next": "① 两段用不同 prim 组合（488+480 / 481），第 2 段是否依赖第 1 段的加载状态未证；② `g2579`/`g2580` 读取端未扫；③ 与 `0x76AD4` 同属「双 prim 素材」，可合并成模板"
   },
   "0x76AD4": {
-   "purpose": "素材包装（显示/播放）：`sd_e051_10`（96 条指令）",
-   "evidence": "体内 pushstring：0x76AF5 'sd_e051_10'、0x76B0D 'sd_e051_11'；syscall：PrimSetAlpha×1；2 个调用点",
-   "confidence": "G",
-   "next": null
+   "purpose": "素材 `sd_e051_*` 的显隐（2 参）：`arg1 == 1` ⇒ 推进一帧 → `0x24072(1,false)` → 装 prim **488** 的 `sd_e051_10` 与 prim **480** 的 `sd_e051_11`（组 5）→ 两者 α 0→255（400ms，488 还带一次位移）→ `g2581 = true`；其它值 ⇒ 推进一帧后把 480/488 淡出并 `0x4F710(false)` 清理",
+   "evidence": "initstack[2,0]；0x76ADB `eq` + 0x76ADC `jmpcond 0x76B89`。显：0x76AE5 `call 0x37913`(false×4) → 0x76AED `call 0x24072`(1,false) → 0x76AF5 'sd_e051_10' + 0x76B05 `call 0x2354B`(488,…) → 0x76B0D 'sd_e051_11' + 0x76B1D `call 0x2354B`(480,…) → 0x76B27 `syscall 77`（PrimSetAlpha 480,0）→ 0x76B39 `call 0x3F389`(488,0,255,400) → 0x76B4F `call 0x3F436`(488,…)（位移）→ 0x76B63 `call 0x3F389`(480,0,255,400) → 0x76B7B `call 0x3F436`(480,…) → 0x76B81 `popglobal 2581`（true）。隐：0x76B8D `call 0x37913` → 0x76B9F `call 0x3F389`(480,255→0,400) → 0x76BB2 `call 0x3F389`(488,…,400) → 0x76BB8 `call 0x4F710`(false)；0x76BBD `ret`",
+   "confidence": "A",
+   "next": "① `0x24072`（前置推进 + 转发，2,536 调用点）在这里做一次「推进」，与 `0x37913` 的分工未证；② 两个 prim 的「主/副」关系（488 带位移、480 不带）说明这是一组「图案 + 光效」；③ `g2581` 的读取端未扫"
   },
   "0x76BBF": {
    "purpose": "素材包装（显示/播放）：`sd_e052_10`（196 条指令）",
@@ -1581,10 +1581,10 @@
    "next": null
   },
   "0x772F3": {
-   "purpose": "素材包装（显示/播放）：`sd_e091_10`（128 条指令）",
-   "evidence": "体内 pushstring：0x7730C 'sd_e091_10'、0x77324 'sd_e091_11'、0x7733C 'sd_e091_12'；syscall：PrimSetAlpha×5, ThreadStart×1, ThreadExit×1；3 个调用点",
-   "confidence": "G",
-   "next": null
+   "purpose": "素材 `sd_e091_*` 的两段显隐（2 参）：`arg1 == 1` ⇒ 装 prim **480/481/482** 的 `sd_e091_10/11/12`（组 5）、α 0→255（600ms）、`g2591 = true`；`arg1 == 2` ⇒ 装 prim **483/484** 的 `sd_e091_20/21`、α 0→255（400ms）、`g2592 = true`；其它值 ⇒ `0x4F710(false)` 清理",
+   "evidence": "initstack[2,0]；0x772FA `eq`（==1）+ 0x772FB `jmpcond 0x773A5`。段 1：0x7731C 'sd_e091_10' + 0x77334 'sd_e091_11' + 0x7734C 'sd_e091_12'（三处 `call 0x2354B`，prim 480/481/482）→ 0x77382 `call 0x3F389`(480,0,255,600) → 0x77397 `call 0x3F389`(481,…,600) → 0x7739D `popglobal 2591`。段 2：0x773CB 'sd_e091_20' + 0x773E3 'sd_e091_21'（prim 483/484）→ 0x77416 `call 0x3F389`(483,0,255,400) → 0x7742A `call 0x3F389`(484,…,400) → 0x77454 `popglobal 2592` → 0x7745D `call 0x4F710`(false)；0x7745? `ret`",
+   "confidence": "A",
+   "next": "① 本轮这 6 条里唯一「两段各带 3/2 个 prim」的，说明 `sd_e091` 是两层的复合素材；② `g2591`/`g2592` 读取端未扫；③ `0x3F389` 的实参位（prim, 0, 255, 时长）已在本条与同类里反复出现，可作为「alpha 执行器调用约定」的样本"
   },
   "0x7781E": {
    "purpose": "素材包装（显示/播放）：`sd_e203_10`（227 条指令）",
@@ -1881,10 +1881,10 @@
    "next": null
   },
   "0x7C2BE": {
-   "purpose": "素材包装（显示/播放）：`EF_e02_1`（121 条指令）",
-   "evidence": "体内 pushstring：0x7C2DC 'EF_e02_1'、0x7C31B 'EF_e02_2'；syscall：PrimSetZ×2, MotionMoveStop×2；2 个调用点",
-   "confidence": "G",
-   "next": null
+   "purpose": "特效 `EF_e02` 的开关（2 参）：`arg1 == 1` ⇒ 装 prim **459** `'EF_e02_1'` 与 prim **460** `'EF_e02_2'`（组 6），两者都居中 (512,320)、`PrimSetXY(prim,0,0)`、`PrimSetZ(prim, arg2)`（`arg2` 缺省 **1000**）；停掉旧的位移后，459 向右（x 800）、460 向左（x −800）各做 **10000ms** 位移 + 600 的 Z 动画 + **10000ms** 淡出（255→0）；`arg1 != 1` ⇒ `0x4F4B6(0)` 停位移",
+   "evidence": "initstack[2,1]；0x7C2C3 `pushfalse` + 0x7C2C5 `jmpcond 0x7C2CF` → 0x7C2CA `pushint16 1000` + 0x7C2CD `copystack 0`（local0 = arg2 缺省 1000）。0x7C2D3 `eq 1` + 0x7C2D4 `jmpcond 0x7C3E9`。开：0x7C2DC 'EF_e02_1' + 0x7C2EA `call 0x2354B`(459,…,6,false) → 0x7C2F2 `pushint16 1024` + 0x7C2F7 `div`（512）+ 0x7C2FD `div`（320）→ 0x7C2FF `call 0x35AB7`(459,512,320,false) → 0x7C30B `call 0x35D14`(459,0,0) → 0x7C315 `syscall 91`（PrimSetZ 459, local0）；0x7C31B 'EF_e02_2' + 0x7C329 `call 0x2354B`(460,…) → 0x7C33E `call 0x35AB7`(460,512,320) → 0x7C34A `call 0x35D14`(460,0,0) → 0x7C354 `syscall 91`（460, local0）→ 0x7C35A/0x7C360 `syscall 49`（MotionMoveStop 459/460）→ 0x7C376 `call 0x3F436`(459, x 800, y 1000?, 10000ms, mode 3) → 0x7C38A `call 0x3F4C2`(459, z 600, 10000ms) → 0x7C39E `call 0x3F389`(459,255→0,10000) → 0x7C3B7 `call 0x3F436`(460, x −800, 10000ms) → 0x7C3CB `call 0x3F4C2`(460, 600, 10000) → 0x7C3DF `call 0x3F389`(460,255→0,10000)。关：0x7C3EB `call 0x4F4B6`(0)；0x7C3F0 `ret`",
+   "confidence": "A",
+   "next": "① `arg2` 作为 Z 值（缺省 1000）的语义（图层深度）需与 §render-model 的 Z 表核；② `0x4F4B6`（位移停止四连，G）未读；③ 位移/ Z 的实参我按 `0x3F436`/`0x3F4C2` 的实参位读出，具体坐标对（800/1000 与 −800/1000）与素材尺寸的关系未验证"
   },
   "0x017EF": {
    "purpose": "调色板设置（ColorSet×35；219 条指令）",

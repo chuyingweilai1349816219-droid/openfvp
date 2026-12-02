@@ -1,8 +1,8 @@
 {
  "schema": "fvp-remaining-g-types-v1",
  "note": "由 scripts/classify-remaining-g.py 生成：对 purpose_confidence == \"G\" 的函数按 opcode 画像机器分类，口径见脚本 docstring，可用 --check 复算校验。",
- "total_functions": 192,
- "total_instr": 117902,
+ "total_functions": 186,
+ "total_instr": 117203,
  "types": [
   {
    "key": "A",
@@ -75,8 +75,8 @@
   {
    "key": "L",
    "name": "图元装载/演出包装",
-   "count": 50,
-   "instr": 14494,
+   "count": 45,
+   "instr": 13916,
    "entries": [
     {
      "fn": "0x6478E",
@@ -229,11 +229,6 @@
      "callers": 4
     },
     {
-     "fn": "0x76944",
-     "instr": 139,
-     "callers": 3
-    },
-    {
      "fn": "0x73459",
      "instr": 137,
      "callers": 1
@@ -249,19 +244,9 @@
      "callers": 1
     },
     {
-     "fn": "0x772F3",
-     "instr": 128,
-     "callers": 3
-    },
-    {
      "fn": "0x3E0E5",
      "instr": 126,
      "callers": 14
-    },
-    {
-     "fn": "0x780D4",
-     "instr": 118,
-     "callers": 8
     },
     {
      "fn": "0x7327D",
@@ -287,16 +272,6 @@
      "fn": "0x68BA7",
      "instr": 98,
      "callers": 1
-    },
-    {
-     "fn": "0x7683D",
-     "instr": 97,
-     "callers": 4
-    },
-    {
-     "fn": "0x76AD4",
-     "instr": 96,
-     "callers": 2
     },
     {
      "fn": "0x66F8D",
@@ -459,8 +434,8 @@
   {
    "key": "J",
    "name": "位移动画执行器",
-   "count": 36,
-   "instr": 8468,
+   "count": 35,
+   "instr": 8347,
    "entries": [
     {
      "fn": "0x3EC8C",
@@ -626,11 +601,6 @@
      "fn": "0x36B56",
      "instr": 125,
      "callers": 3
-    },
-    {
-     "fn": "0x7C2BE",
-     "instr": 121,
-     "callers": 2
     },
     {
      "fn": "0x4F4B6",
