@@ -53,12 +53,39 @@ static void usage(FILE *f, const char *argv0)
     fprintf(f, "  --menu-mask N     bitmask for every menu_every-th click\n"
                "                    (default 0x200 = bit 9, script menu key)\n");
     fprintf(f, "  --menu-every N    inject the menu mask every N clicks (0 = off)\n");
+    fprintf(f, "  --key-mask N      fix InputGetState(34) to N\n");
+    fprintf(f, "  --dump-globals FILE  write \"index value\" lines for set globals\n");
     fprintf(f, "  --exe-frames      single-stack frame model (exe 0x44473D: sp = marker - A)\n");
     fprintf(f, "  --exe-cmp         0x25/0x27 use the exe polarity (see src/vm.h)\n");
     fprintf(f, "  --null-unset      an unset global reads null (exe zero-initialised array)\n");
     fprintf(f, "  --text-fixed-layout  legacy text layout (synthetic box;\n");
     fprintf(f, "                    used by tests/verify_headless.py to exercise\n");
     fprintf(f, "                    the renderer without an asset host)\n");
+}
+
+/* 把非零的 int 全局变量写成 "index value" 行（与 bin/fvm.exe --dump-globals 同格式）。
+ * 用途：脚本侧 UI 的门控大量依赖 global（标题确认分支 0x5946B 判 `g236 == 1`、
+ * 菜单入口 0x3AF5C 判 `g124`），没有全局快照就只能猜。 */
+static int headless_dump_globals(const char *path, const FvpVM *vm)
+{
+    FILE *f;
+    int i;
+
+    f = fopen(path, "wb");
+    if (f == NULL) {
+        return 0;
+    }
+    for (i = 0; i < FVP_GLOBAL_COUNT; ++i) {
+        if (vm->globals[i].type != (uint8_t)FVP_INT) {
+            continue;
+        }
+        if (vm->globals[i].i == 0) {
+            continue;
+        }
+        fprintf(f, "%d %lld\n", i, (long long)vm->globals[i].i);
+    }
+    fclose(f);
+    return 1;
 }
 
 /* 32 位 BMP（自上而下，BGRA 源画布转 BGR，alpha 丢）。返回 1 成功。 */
@@ -203,6 +230,7 @@ int main(int argc, char **argv)
     int typed_bool = 0;   /* --typed-bool：比较压 FVP_BOOL，jmpcond 只看类型 */ /* --bool-type：原版的“类型即真假”语义（默认关，影响冻结基线） */ /* --primhit-all：诊断用，PrimHit 一律命中 */
     int cmp_matrix = 0; /* --cmp-matrix：只换 0x22..0x27 的类型对矩阵 */
     int64_t key_mask = 0; /* --key-mask：InputGetState(34) 的固定掩码 */
+    const char *dump_globals = NULL; /* --dump-globals FILE */
     int faithful_ops = 0; /* --faithful-ops：按 exe 字节执行 0x08/0x09 等（见 ref/exe-vm-ops.json） */
     int exe_frames = 0;  /* --exe-frames：单一栈帧模型（exe 0x44473D） */
     int exe_cmp = 0;     /* --exe-cmp：0x25/0x27 按 exe 极性 */
@@ -254,6 +282,8 @@ int main(int argc, char **argv)
             text_fixed = 1;
         } else if (strcmp(a, "--primhit-all") == 0) {
             primhit_all = 1;
+        } else if (strcmp(a, "--dump-globals") == 0 && i + 1 < argc) {
+            dump_globals = argv[++i];
         } else if (strcmp(a, "--key-mask") == 0 && i + 1 < argc) {
             key_mask = strtoll(argv[++i], NULL, 0);
         } else if (strcmp(a, "--typed-bool") == 0) {
@@ -536,6 +566,11 @@ int main(int argc, char **argv)
         sink.f = NULL;
         printf("headless: text lines -> %s (%d line(s))\n", text_out,
                sink.lines);
+    }
+    /* 全局快照必须在 fvp_vm_free 之前（否则读已释放的 vm->globals）。 */
+    if (dump_globals != NULL) {
+        (void)headless_dump_globals(dump_globals, &vm);
+        fprintf(stderr, "fvp-headless: globals -> %s\n", dump_globals);
     }
     gfx_destroy(gfx);
     fvp_vm_free(&vm);

@@ -1912,6 +1912,20 @@ void fvp_syscall(FvpVM *vm, FvpThread *t, uint16_t cid)
             } else if (id == 3) {
                 vm->save_slot = (int)args[1].i;
             }
+            /* 第 344 轮：**必须写返回值**。脚本 0x23993 的用法是
+             *   `SaveCreate(3, 901); pushtemp; copystack 0; ThreadNext;
+             *    pushtemp; copystack 0; if (local0 == true) g236 = 1;`
+             * —— 即"发起建槽 → 让出一帧 → 取结果"，结果 == true 才置
+             * `g236`（= 存档槽已就绪）。`g236` 又是标题菜单确认分支的门
+             * （`0x5946B pushglobal 236; pushint8 1; neq`）—— 以前这里不写
+             * 返回值，`g236` 永远为 null，于是**点了 New Game 也进不去**
+             * （2026-12-02 实测：图元 1501 命中 932 次，确认链只跑一次后
+             * 又退回标题循环）。
+             *
+             * 诚实标注：外壳没有落盘失败通道（写盘在 save.c 里另走一条路），
+             * 原版 `0x43C060` 在失败时返回什么**还没逆到** ⇒ 这里恒答"成功"，
+             * 记为外壳模型；下一步读 `0x43C060` 的返回值写入点。 */
+            t->temp = fvp_make_int(1);
         }
         return;
     case 94:

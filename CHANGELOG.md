@@ -4,6 +4,24 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-02（四百七十九续）：标题确认门 `g236`、`SaveCreate` 返回值、headless `--dump-globals`
+
+第 344 轮（实现阶段第 7 轮）：
+
+- **标题菜单结构定死**：图元 **1501 New Game / 1508 Continue / 1515 Option / 1522 / 1529 Exit**
+  （`0x59448..0x59823`）；hover 走 `PrimHit(prim,false)` + `call 0x368403(index,…)`；确认输入在 24 处统一是
+  `InputGetDown` 的 **位 3 | 位 1**（掩码 0x0A，我们的 click_mask 0x0B 覆盖）。
+- **确认分文的门是 `g236`**：`0x5946B` 要求 `g236 == 1`，否则整段确认体跳过；`g236` 只在 `0x239B0` 被置 1，
+  前置是 `0x23993` 的 `SaveCreate(3,901)` → `ThreadNext` → **返回值 == true**。
+- **修正**：`case 93 SaveCreate` 以前完全不写 `temp` ⇒ `g236` 永远 null ⇒ 点 New Game 也进不去。
+  现在恒答成功（`t->temp = 1`），并在源码注释里标为外壳模型（原版 `0x43C060` 失败返回值 `?`，下一步读该 handler）。
+- **新工具**：`bin/fvp-headless.exe --dump-globals FILE`（`index value`，与 `bin/fvm.exe` 同格式；
+  必须在 `fvp_vm_free()` 之前写 —— 第一版写在释放之后，已修）。
+- **实测（`--typed-bool`，`FVP_CURSOR=1600,530`，300k 步）**：`g237 = 1`、`g101 = 4`、`primhit 326/22`
+  （修前 1556/268）⇒ 流程确实变化，但画面仍是标题同帧，且 **`g236` 被置 1 之后又被清掉**（dump 只打非零 int）。
+- **诚实负面**：New Game 仍未进入正文；下一步要读 **`g236` 的全部写入端**，定位把它清 0 的那一处
+  （候选在 `0x59087` 体内、`0x5946B` 之前）。`tooltip`/片头等其余 UI 语义未动。
+
 ## [未发布] — 2026-12-02（四百七十八续）：`typed_bool` 到达标题画面（视觉证据）+ headless 工具链修复
 
 第 343 轮（实现阶段第 6 轮）：
