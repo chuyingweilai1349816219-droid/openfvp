@@ -1173,10 +1173,10 @@
    "next": "① 与 `0x5A862`/`0x5A8E4`/`0x5A966`（prim 1500/1507/1514 的动画组）同模板，唯独本条是 5 连且首帧带 loop=2；`g847` 是该组的防重入标志，消费端未扫；② 组内子图元 1523..1527 对应哪个面板（从 0x59F13 的按钮对 1522/1521 推，可能是第 4 个按钮）未证"
   },
   "0x5AA6A": {
-   "purpose": "动画包装：`MotionAnim` + 写 `global[848]`",
-   "evidence": "syscall MotionAnim；写 g848；51 条指令；6 调用点",
-   "confidence": "G",
-   "next": null
+   "purpose": "动画组（prim 1528 及其子图元 1530/1531/1532/1533/1534，1 参）：`arg1 == 0` ⇒ 复位 `g848 = 0`；`arg1 == 2` ⇒ 单帧 `MotionAnim(1528,1530,1,2)`；其它且 `g848 != 1` ⇒ 五连 30ms（1531 带 loop=2，1532/1533/1534/1530 无 loop）后 `g848 = 1` 防重入。与 `0x5A9E8`（prim 1521 / `g847`）逐条同构",
+   "evidence": "initstack[1,0]；0x5AA71 `eq`（==0）+ 0x5AA72 `jmpcond 0x5AA81` → 0x5AA79 `popglobal 848`（0）+ 0x5AA7C `jmp 0x5AAEA`。==2：0x5AA85 `eq` + 0x5AA86 `jmpcond 0x5AA9D` → 0x5AA8B `pushint16 1528` + 0x5AA8E `pushint16 1530` + 0x5AA95 `syscall 45`（MotionAnim 1,2）。其它：0x5AAA0 `pushint8 1` + 0x5AAA2 `neq` + 0x5AAA3 `jmpcond 0x5AAEA`（g848==1 直接 ret）→ 0x5AAB2 `syscall 45`（1528,1531,30,2）、0x5AABE（1528,1532,30,false）、0x5AACA（1528,1533,30,false）、0x5AAD6（1528,1534,30,false）、0x5AAE2（1528,1530,30,false）→ 0x5AAE7 `popglobal 848`（1）；0x5AAEA `ret`",
+   "confidence": "A",
+   "next": "① 该组对应系统菜单第 5 个按钮（1528/1529 与 0x59F13 的第 5 行配对一致），但「五连里为什么首帧带 loop=2」与 0x5A862 族的六连不同，未证；② `g848` 与 `g844..g848` 一组五个防重入标志，消费端只在本族内部，外部无人读；③ 子图元 1530..1534 的帧序语义（哪一帧是「按下」哪一帧是「松开」）未查"
   },
   "0x3F4C2": {
    "purpose": "**MotionMoveZ 执行器**（8 参）：**Motion 执行器族**统一骨架：① `arg2`（槽 253）三态归一（false→false / 1→true / 其它 false）；② 门控 `g1551 == 0 && g245 == false`（+ 本族附加门，见下）；③ 发起 Motion*（syscall 的 argv[0] = **最先压**的那个值）；④ `arg2 == true` 时用对应 *Test 轮询，`Test 为真 && slot250 > 1` 后 `call 0x23827`（ThreadNext）。 实参：`arg8`=prim、`arg7`=z1、`arg6`=z2、`arg5`=ms、`arg4`=mode、`arg3`=flag、`arg1`=−1 特例门、`arg2`=是否轮询。syscall `57 MotionMoveZ` + `59 MotionMoveZTest`。",
@@ -3015,16 +3015,16 @@
    "next": "① 循环里 0x6E5DB / 0x6E6EB 两套事件分发（g1425 选）是核心但未读，键盘/鼠标两条路径的差异未定；② `0x70993`（初始化）、`0x6E2E1`、`0x6F4A7`、`0x6F461`、`0x7268A` 六个下游只到「调了谁」；③ `g1405`（重复键）、`g1406`/`g1407`（上一项/当前项）、`g1410`（退出）、`g1425`（输入源）、`g1439`/`g1440`（延迟项）、`g1441`（延迟处理中）七个状态全局的写入端未扫；④ 循环条件 `pushint8 1` 是「恒真」写法，退出只能靠 `g1410`，已证但风格上要留意"
   },
   "0x6E5DB": {
-   "purpose": "prim 命中测试 + 按键按下读取（PrimHit×1、InputGetDown×1；109 条指令）",
-   "evidence": "syscall 统计：PrimHit×1、InputGetDown×1；1 个调用点；写全局 g1406,g1410,g1411,g1438",
-   "confidence": "G",
-   "next": "具体作用的图元/界面未定：下一步读调用者 0x6F220 与函数体"
+   "purpose": "OPTION 键盘路径的悬停/确认（无参，每帧）：遍历对象表 `g1314` 行，找出第一个「鼠标命中且不是导航占位项」的行写进 `g1406`（类型 6/7/1 视为占位跳过、类型 3 且 `garr[1350]==garr[1351]` 也跳过；都不命中则 `g1406 = -1`）；随后读 `InputGetDown` 的 bit0/bit1（mask 3）：按下时若 `g1438 != 0` ⇒ `g1410 = true` + `g1411 = 65535`（退出 OPTION），否则把 `g1438` 清零并遍历类型 4 的行：写 `garr[1351][i] = 0` 并 `0x6F220(i,false)` 重画",
+   "evidence": "initstack[0,1]；0x6E5DE `pushint8 0` + 0x6E5E0 `copystack 0`（i=0）→ 0x6E5E4 `pushglobal 1314` + 0x6E5E7 `lt` + 0x6E5E8 `jmpcond 0x6E669`。逐行：0x6E5EF `garr_read`（garr[1337][i]）+ 0x6E5F3 `syscall 76`（PrimHit,true）+ 0x6E5F8 `eq` + 0x6E5F9 `jmpcond 0x6E65D`（未命中 → 0x6E65D i+=1 继续）。命中后：0x6E605 `eq`（类型 6）+ 0x6E60D `eq`（7）+ 0x6E616 `eq`（1）+ 两处 `logor` + 0x6E618 `jmpcond 0x6E62E` → 是占位则 0x6E61D i+=1 继续；0x6E635 `eq`（类型 3）+ 0x6E638 `garr_read`（garr[1350]）+ 0x6E63D `garr_read`（garr[1351]）+ 0x6E640 `eq` + 0x6E641 `logand` + 0x6E642 `jmpcond 0x6E658` → 条件不成立（非「类型3且值相等」）则 0x6E658 `jmp 0x6E669` 收口，成立则 i+=1 继续。收口：0x6E66B `pushglobal 1314` + 0x6E66E `ge` + 0x6E66F `jmpcond 0x6E67F` → 越界时 0x6E676 `neg` + 0x6E677 `popglobal 1406`（−1），否则 0x6E681 `popglobal 1406`（= i）。确认键：0x6E684 `syscall 31`（InputGetDown）+ 0x6E688 `pushint8 3` + 0x6E68A `test` + 0x6E68B `jmpcond 0x6E6E9`（未按 → ret）→ 0x6E695 `neq`（g1438 != 0）+ 0x6E696 `jmpcond 0x6E6DD`：是 → 0x6E6DE `popglobal 1410`（true）+ 0x6E6E1 `pushint32 65535` + 0x6E6E6 `popglobal 1411`；否 → 0x6E69D `popglobal 1438`（0）+ 循环 0x6E6AA `jmpcond 0x6E6D8`：0x6E6B1 `garr_read`（garr[1336][i]）+ 0x6E6B6 `eq`（类型 4）→ 0x6E6C1 `garr_write`（garr[1351][i] = g1438）+ 0x6E6C7 `call 0x6F220`(i,false)；0x6E6D0 `add` + 0x6E6D1 `copystack 0` + 0x6E6D3 `jmp 0x6E6A4`；0x6E6E9 `ret`",
+   "confidence": "A",
+   "next": "① 类型 6/7/1 的「占位/不可选」语义、类型 3 的「值相等才跳过」规则只到结构层，需与 `docs/option-screen.md` 的控件表核对；② `g1438`（第一次确认的标志：非 0 时再按确认就退出）写入端只有本函数与 0x6E6EB，是否还有其他入口未扫；③ `0x6F220` 是「No BUTTON cmd」调试输出（A 级），说明这批调用在正常流程里只打印错误 —— 为什么每行都要调它，未证"
   },
   "0x6E6EB": {
-   "purpose": "按键按下读取（InputGetDown×1；194 条指令）",
-   "evidence": "syscall 统计：InputGetDown×1；1 个调用点；写全局 g1406,g1410,g1411,g1438",
-   "confidence": "G",
-   "next": "具体作用的图元/界面未定：下一步读调用者 0x6E8FE, 0x6F220 与函数体"
+   "purpose": "OPTION 鼠标/重复键路径的分发（无参，每帧）：确认键（mask 3）处理与 `0x6E5DB` 同构（`g1438 != 0` ⇒ 退出 OPTION；否则清 `g1438` 并把类型 4 行的值清零 + 重画）；`g1406 == -1`（无悬停）时，用重复键的 bit9/10/11/12/1 中的任一 → 遍历对象表找**第一个类型 5 的行**写进 `g1406`；否则（有悬停）按 bit9/10/11/12 分别调 `0x6E8FE(1..4)`（四个方向），bit1 则 `g1406 += 1` 并循环跳过不可项（类型 7/6/1、类型 3 且值相等、类型 2 且值相等），越界回 0",
+   "evidence": "initstack[0,2]；0x6E6EE `pushglobal 1406` + 0x6E6F1 `copystack 0`（slot0 = g1406）。确认键：0x6E6F3 `syscall 31`（InputGetDown）+ 0x6E6F9 `test 3` + 0x6E6FA `jmpcond 0x6E75D` → 按下时 0x6E704 `neq`（g1438 != 0）+ 0x6E705 `jmpcond 0x6E74C`：是 → 0x6E74D `popglobal 1410`（true）+ 0x6E755 `popglobal 1411`（65535）；否 → 0x6E70C `popglobal 1438`（0）+ 循环 0x6E718 `lt` + 0x6E719 `jmpcond 0x6E747`：0x6E720 `garr_read`（garr[1336][i]）+ 0x6E725 `eq`（类型 4）→ 0x6E730 `garr_write`（garr[1351][i] = g1438）+ 0x6E736 `call 0x6F220`(i,false)。无悬停：0x6E760 `pushint8 1` + 0x6E762 `neg` + 0x6E763 `eq` + 0x6E764 `jmpcond 0x6E7C7` → 0x6E76E..0x6E78A 用 g1405 的 bit 9/10/11/12/1 经 `test`+`logor` 合并 + 0x6E78B `jmpcond 0x6E7C2` → 命中则 0x6E792 起遍历找首个类型 5（0x6E7A6 `eq` + 0x6E7A7 `jmpcond`）→ 0x6E7BF `popglobal 1406`。有悬停：0x6E7CC `test 9` + 0x6E7CD `jmpcond` → 0x6E7D4 `call 0x6E8FE`(1)；0x6E7E3 `test 10` → 0x6E7EB `call 0x6E8FE`(2)；0x6E7FA `test 11` → 0x6E802 `call 0x6E8FE`(3)；0x6E811 `test 12` → 0x6E819 `call 0x6E8FE`(4)；0x6E828 `test 1` + 0x6E829 `jmpcond 0x6E8FB` → 0x6E831 `pushint8 1` + 0x6E834 `popglobal 1406`（g1406 += 1）→ 循环 0x6E844 `ge` + 0x6E845 `jmpcond 0x6E859`（越界 → 0x6E84C `popglobal 1406`（0））；跳过规则：0x6E861 `eq`（7）+ 0x6E86A `eq`（6）+ 0x6E874 `eq`（1）三处 `logor` → 0x6E87E 再 `+1`；0x6E896 `eq`（类型3）+ 0x6E89A `garr_read`（[1350]）+ 0x6E8A0 `garr_read`（[1351]）+ 0x6E8A3 `eq` → 0x6E8AF 再 `+1`；0x6E8C5 `eq`（类型2）+ 同法相等判断 → 0x6E8DE 再 `+1`；0x6E8EC 收口；0x6E8FC `ret`",
+   "confidence": "A",
+   "next": "① `0x6E8FE`（218 条，G）是「四个方向（1..4）」的导航实现，未读 —— 它决定上下左右怎么移动 `g1406`；② bit9..12 与方向键的对应（上/下/左/右 顺序）未与输入表核对；③ 无悬停时用 bit 1 定位「第一个类型 5」的规则里，为什么排除类型 4/3/2 未证；④ `g1405`（InputGetRepeat 缓存）的写入只有 `0x6E46B` 一处，已确认"
   },
   "0x6E8FE": {
    "purpose": "调试输出（Debmess×3；218 条指令）",
@@ -3207,10 +3207,10 @@
    "next": "`0x70749`/`0x709B4`/`0x25E93`/`0x71985` 的用途未读；`garr[1353]`/`garr[1351]` 与 OPTION 表的「键列/值列」关系（§ingame-menu）需核对；掩码 2 的键位未定"
   },
   "0x7291D": {
-   "purpose": "图元 UV 设置 + 图元 alpha/淡入淡出设置（PrimSetUV×4、PrimSetAlpha×2；71 条指令）",
-   "evidence": "syscall 统计：PrimSetUV×4、PrimSetAlpha×2；3 个调用点；写全局 （无）",
-   "confidence": "G",
-   "next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体"
+   "purpose": "对象行的 UV 双图元设置 + 配对图元 alpha（2 参）：`arg2 == 128` 走「单格」版面 —— 主图元 `PrimSetUV(prim, garr[1341], garr[1342])`、配对图元 `PrimSetUV(prim+1, garr[1341] + 2×garr[1343], garr[1342])`；否则走「三格」版面 —— 主图元 UV 的 u = `garr[1341] + garr[1343]`、配对图元 u = `garr[1341] + 3×garr[1343]`。最后按 `garr[1351]` 决定配对图元 alpha：值为 false ⇒ 0、否则 255",
+   "evidence": "initstack[2,0]；0x72922 `pushint16 128` + 0x72925 `eq` + 0x72926 `jmpcond 0x72966`（128 走 0x72966 支）。非 128 支：0x7292D `garr_read`（garr[1337][arg1]）+ 0x72932 `garr_read`（garr[1341]）+ 0x72937 `garr_read`（garr[1343]）+ 0x7293A `add` + 0x7293D `garr_read`（garr[1342]）+ 0x72940 `syscall 88`（PrimSetUV）；0x72945 `garr_read`（garr[1337]）+ 0x72948 `pushint8 1` + 0x7294A `add` + 0x72952 `garr_read`（garr[1343]）+ 0x72955 `pushint8 3` + 0x72957 `mul` + 0x72958 `add` + 0x7295E `syscall 88`。128 支：0x72968 `garr_read`（garr[1337]）+ 0x7296D `garr_read`（garr[1341]）+ 0x72972 `garr_read`（garr[1342]）+ 0x72975 `syscall 88`；0x7297A `garr_read`（garr[1337]）+ 0x7297D `pushint8 1` + 0x7297F `add` + 0x72987 `garr_read`（garr[1343]）+ 0x7298A `pushint8 2` + 0x7298C `mul` + 0x7298D `add` + 0x72993 `syscall 88`。alpha：0x72998 `garr_read`（garr[1351][arg1]）+ 0x7299B `pushfalse` + 0x7299C `eq` + 0x7299D `jmpcond 0x729B4` → 相等（值为 false）时 0x729A2..0x729AC `syscall 77`（PrimSetAlpha prim+1, 0），否则 0x729B4..0x729BF `syscall 77`（prim+1, 255）；0x729C2 `ret`",
+   "confidence": "A",
+   "next": "① `arg2 == 128`（单格 vs 三格 UV 步长 2× 与 3×）的版面含义未证 —— 128 可能是「图标 1 格宽 vs 3 格宽」的图集页号或格宽；② `garr[1343]` 在此是 UV 步长（与 `0x70545` 的 28/16 步长同类），但两张图集的对应关系未查；③ 配对图元 `prim+1` 的 alpha 只取 0/255（无过渡），与「选中标志」的用法未核对"
   },
   "0x729C4": {
    "purpose": "按键按下读取 + 光标 X 读取（InputGetDown×1、InputGetCursX×1、InputGetUp×1、ThreadNext×1；112 条指令）",
@@ -3693,10 +3693,10 @@
    "next": "「先按 0 再按 1」的两段式很像「按下再弹回」的视觉反馈，但**这是推断**；`0x23890(25,-2)` 未读；`g120` 语义未定；prim 52/53/25 的界面归属未查"
   },
   "0x3CC87": {
-   "purpose": "按钮状态切到 prim 58/59（g833 前置；置 g188/g199；调 `0x3D99E`）",
-   "evidence": "`g833 1 eq` 不成立即 ret；`58 0/59 1 c0x23804`、`59 2 2 c0x35D14`；`g158 T eq` 分支；`T c0x23FD1`（ControlMask）、`T G199`、c0x3D99E",
-   "confidence": "G",
-   "next": "按钮身份与 g188/g199 语义未定"
+   "purpose": "按钮按下反馈（无参）：`g833 != 1` 直接返回；`g248 == 0` 时执行一次 —— `g188 = true`、`0x415AE(2,false,false)` 播 SE（通道 16）、prim 58 隐藏 / 59 显示、`0x35D14(59,2,2)` 把 59 偏移到 (3,3)、`0x23890(25,−2)` 等 25ms；随后按 `g158` 二选一：true ⇒ 58 显示、59 隐藏并把 59 位置归零；false ⇒ 58 隐藏、59 位置归零；最后 `0x23FD1(true)`（ControlMask 屏蔽）、`g199 = true`、`0x3D99E()`",
+   "evidence": "initstack[0,0]；0x3CC8F `eq` + 0x3CC90 `jmpcond 0x3CC96` → 否（g833 != 1）则 0x3CC95 `ret`。0x3CC99 `pushint8 0` + 0x3CC9B `eq` + 0x3CC9C `jmpcond 0x3CD24`（g248 != 0 直接 ret）→ 0x3CCA2 `popglobal 188`（true）→ 0x3CCA9 `call 0x415AE`(2,false,false)（SE 通道 16）→ 0x3CCB2 `call 0x23804`(58,0) → 0x3CCBB `call 0x23804`(59,1) → 0x3CCC6 `call 0x35D14`(59,2,2) → 0x3CCD0 `call 0x23890`(25,−2)（等 25ms、不看输入）→ 0x3CCDA `jmpcond 0x3CD01`（g158==true 走 0x3CCDF 支）：0x3CCE3 `call 0x23804`(58,1) + 0x3CCEC `call 0x23804`(59,0) + 0x3CCF7 `call 0x35D14`(59,0,0)；否则 0x3CD05 `call 0x23804`(58,0) + 0x3CD10 `call 0x35D14`(59,0,0) → 0x3CD16 `call 0x23FD1`(true) → 0x3CD1C `popglobal 199`（true）→ 0x3CD1F `call 0x3D99E`；0x3CD24 `ret`",
+   "confidence": "A",
+   "next": "① `g833`（本函数的总闸，与系统菜单 8/9 按钮同源）、`g248`（等待标志）、`g158`（二选一分支键）、`g188`/`g199` 四个全局语义未证；② `0x415AE(2,false,false)` 是 SE 通道 16（arg1=2 → ch=16）；③ `0x23FD1` 是 ControlMask 包装（与 `0x23FDB` 配对的「屏蔽控制」），此处传入 true 的语义（屏蔽多久）未查；④ `0x3D99E` 是存档界面收尾（29 条，A），本函数调它是为了把 58/59/246 的显示态收回去 —— 两处配合的时序未验证"
   },
   "0x3CD26": {
    "purpose": "**按钮「按下/复原」切换（prim 61/62，0 参，41 条）**：先 `0x23804(61,0)` + `0x23804(62,1)` + `0x35D14(62, 2, 2)` + `0x23890(25, −2)` → `ThreadNext()`；再按 **`g158 == true`** 分派：真 ⇒ `0x23804(61,1)` + `0x23804(62,0)` + `0x35D14(62,0,0)`；假 ⇒ `0x23804(61,0)` + `0x35D14(62,0,0)` → `0x3CD9C()`。",
