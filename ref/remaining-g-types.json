@@ -1,8 +1,8 @@
 {
  "schema": "fvp-remaining-g-types-v1",
  "note": "由 scripts/classify-remaining-g.py 生成：对 purpose_confidence == \"G\" 的函数按 opcode 画像机器分类，口径见脚本 docstring，可用 --check 复算校验。",
- "total_functions": 243,
- "total_instr": 126052,
+ "total_functions": 242,
+ "total_instr": 122272,
  "types": [
   {
    "key": "A",
@@ -388,14 +388,9 @@
   {
    "key": "H",
    "name": "输入驱动菜单/模态 UI",
-   "count": 23,
-   "instr": 14150,
+   "count": 22,
+   "instr": 10370,
    "entries": [
-    {
-     "fn": "0x50B96",
-     "instr": 3780,
-     "callers": 11
-    },
     {
      "fn": "0x54C68",
      "instr": 2757,
