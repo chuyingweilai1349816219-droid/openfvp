@@ -65,6 +65,8 @@ static void usage(FILE *f, const char *argv0)
     fprintf(f, "  --screenshot-text-dir DIR  save a BMP per frame that "
                "actually drew text\n");
     fprintf(f, "  --screenshot-text-max N  cap those BMPs (default 12)\n");
+    fprintf(f, "  --sprite-anchor M  standing sprite placement: centre "
+               "(legacy) | exe (1:1, faithful candidate)\n");
     fprintf(f, "  --font FILE       load a GFXF bitmap font atlas "
                "(bin/gfx-font-NN.bin; repeatable)\n");
     fprintf(f, "  --render-every N  render one frame every N steps "
@@ -287,6 +289,7 @@ int main(int argc, char **argv)
     int in_idx = 0;
     int shot_text_max = 12;
     int shot_text_n = 0;
+    int sprite_anchor = 0; /* --sprite-anchor exe|centre：站立立绘落点模型 */
     const char *font_paths[8]; /* --font FILE（可重复）：GFXF 位图字体图集 */
     int font_n = 0;
     int shot_on_text_done = 0;
@@ -379,6 +382,10 @@ int main(int argc, char **argv)
             shot_text_dir = argv[++i];
         } else if (strcmp(a, "--screenshot-text-max") == 0 && i + 1 < argc) {
             shot_text_max = (int)strtol(argv[++i], NULL, 0);
+        } else if (strcmp(a, "--sprite-anchor") == 0 && i + 1 < argc) {
+            const char *m = argv[++i];
+
+            sprite_anchor = (strcmp(m, "exe") == 0) ? 1 : 0;
         } else if (strcmp(a, "--font") == 0 && i + 1 < argc) {
             if (font_n < 8) {
                 font_paths[font_n++] = argv[++i];
@@ -601,6 +608,7 @@ int main(int argc, char **argv)
         }
     }
     gfx_set_exe_leaf(gfx, legacy_frames ? 0 : 1);
+    gfx_set_sprite_anchor(gfx, sprite_anchor);
     if (primhit_all) {
         gfx_set_prim_hit_all(gfx, 1);
     }

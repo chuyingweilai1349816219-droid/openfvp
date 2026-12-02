@@ -562,6 +562,13 @@ struct Gfx {
      *      （见 ref/exe-prim-group.json）。
      * 关掉时保持旧的版式（居中 + 父链求和），冻结像素基线走这条。 */
     int exe_leaf;
+    /* 站立立绘（`graph_bs/CHR_*`）的落点模型：
+     *   0 = 底边中点锚（旧版式，出图试出来的；当前默认，保持既有画面）
+     *   1 = **exe 语义**：1:1 落在 (图头 x/y + prim x/y + 父链累加)，无锚点
+     * 证据：`0x42AE40` 的 blit dest 就是调用方给的 (x,y)，只做裁剪；`0x438AB0`
+     * 只沿父链累加 x/y，没有 (W-w)/2、也没有底边锚（ref/exe-sprite-blit.json 的
+     * no_canvas_centring）。⇒ 忠实候选是 1；默认保持 0 直到有原版站立立绘帧可对照。 */
+    int sprite_anchor;
     /* 场景回放专用：兜底只画"不在根链上"的孤儿精灵（冻结基线走旧规则） */
     int scene_strict;
     int typewriter_on; /* 逐字显示总开关（外壳 --typewriter，默认关） */
@@ -733,6 +740,7 @@ Gfx *gfx_create(int w, int h, const GfxHost *host)
     }
     g->group_xform = 1;
     g->exe_leaf = 0;
+    g->sprite_anchor = 0;
     fvp_motion_init(&g->motion);
     if (host != NULL) {
         g->host = *host;
@@ -2017,8 +2025,14 @@ static void render_sprite(Gfx *g, GfxPrim *p, const GfxXf *xf)
 
         rw = py_round((double)cw * scx);
         rh = py_round((double)ch * scy);
-        x = (int)floor(gx) - py_floordiv(rw, 2);
-        y = (int)floor(gy) - rh;
+        if (g->sprite_anchor == 1) {
+            /* exe 语义：dest = 图头 + prim + 父链累加（无锚点，仅裁剪）。 */
+            x = (int)floor(gx);
+            y = (int)floor(gy);
+        } else {
+            x = (int)floor(gx) - py_floordiv(rw, 2);
+            y = (int)floor(gy) - rh;
+        }
         mode = GFX_MODE_CHAR;
     } else if (ch > cw) {
         /* standing portrait: bottom-centre anchor (render-model.md 2.2) */
@@ -3797,6 +3811,18 @@ void gfx_set_exe_leaf(Gfx *g, int on)
 int gfx_exe_leaf(const Gfx *g)
 {
     return (g != NULL) ? g->exe_leaf : 0;
+}
+
+void gfx_set_sprite_anchor(Gfx *g, int mode)
+{
+    if (g != NULL) {
+        g->sprite_anchor = (mode == 1) ? 1 : 0;
+    }
+}
+
+int gfx_sprite_anchor(const Gfx *g)
+{
+    return (g != NULL) ? g->sprite_anchor : 0;
 }
 
 void gfx_set_scene_strict(Gfx *g, int on)
