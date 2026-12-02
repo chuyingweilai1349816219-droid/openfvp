@@ -43471,10 +43471,10 @@
    "immediates_n": 1,
    "strings": [],
    "sig": "FloatToInt|TextSpace",
-   "purpose": "浮点转整数（FloatToInt×2、TextSpace×1；61 条指令）",
-   "purpose_evidence": "syscall 统计：FloatToInt×2、TextSpace×1；1 个调用点；写全局 （无）",
-   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体",
-   "purpose_confidence": "G"
+   "purpose": "`TextSpace` 文本间距设置包装（3 参）：`arg2`/`arg3` 非 false 时各自 ×1.4（float 0x3FB33333 = 1068708659）后 `FloatToInt`，并钳制到 **±32**；最后 `TextSpace(arg1, x, y)`（syscall 128）",
+   "purpose_evidence": "initstack[3,2]；0x36001/0x36004 两个局部清零。arg2（槽253）：0x3600A `neq`（!= false）+ 0x3600B `jmpcond 0x36041` → 0x36012 `pushfloat 1068708659` + 0x36017 `mul` + 0x36018 `syscall 20`（FloatToInt）+ 0x3601C `copystack 0`；0x36022 `ge`（>=32）+ 0x36023 `jmpcond 0x36031` → 0x3602A `copystack 0`（32），否则 0x36036 `le`（<=−32）→ 0x3603F `copystack 0`（−32）。arg3（槽254）：0x36044 `neq` + 0x36045 `jmpcond 0x3607B` → 同法 ×1.4 + `syscall 20` + 钳 ±32（0x3605C/0x36070）。0x36081 `syscall 128`（TextSpace 槽252, slot0, slot1）；0x36084 `ret`",
+   "purpose_next": "① 常量 1068708659 = float32 **1.4**，与 HD 缩放族（1.875/1.6875/1.24/1.4）的 1.4 是同一个；② ±32 的钳制与 `0x35F1A`（TextOutSize 的 64/32 上限）同源，说明文本参数统一按 1.4 缩放并封顶；③ `TextSpace` 两参的语义（字间距/行间距）未与 `docs/vm-commands.md` 的 128 号命令对照",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x36086",
@@ -45144,10 +45144,10 @@
    "immediates_n": 7,
    "strings": [],
    "sig": "AudioSilentOn|PrimSetUV|PrimSetWH",
-   "purpose": "图元 UV 设置 + 图元宽高设置（PrimSetUV×1、PrimSetWH×1、AudioSilentOn×1；61 条指令）",
-   "purpose_evidence": "syscall 统计：PrimSetUV×1、PrimSetWH×1、AudioSilentOn×1；1 个调用点；写全局 g121,g222,g223,g234",
-   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x36D10, 0x39F27 与函数体",
-   "purpose_confidence": "G"
+   "purpose": "「回到初始状态」的复位（无参，疑似回标题/重开）：把 prim 92 的 UV 设成 (1153,1047)、宽高设成 (0,33)；`g249 = true` 时调 `0x39F27(false×5)` 重置文本窗、随后 `g249 = false`；清 `g121`、`g234`；调 `0x3D55C`、`0x36D10`；`g1579 != true && g280 != false` 时停语音（`0x423D1(false,500)`）；`0x4247A(false,500,false,false)` 停音频；清 `g280/g281/g248/g834/g222/g223`；`AudioSilentOn(g212)`；`0x4F87F(-1)`；`0x756F0()`",
+   "purpose_evidence": "initstack[0,0]；0x3B18B `syscall 88`（PrimSetUV 92,1153,1047）→ 0x3B194 `syscall 89`（PrimSetWH 92,0,33）→ 0x3B198 `popglobal 249`（true）→ 0x3B1A0 `call 0x39F27`(false×5) → 0x3B1A6 `popglobal 249`（false）→ 0x3B1AB `popglobal 121`（0）→ 0x3B1AE `call 0x3D55C` → 0x3B1B4 `popglobal 234`（false）→ 0x3B1B7 `call 0x36D10`。语音/音频：0x3B1C0 `neq`（g1579 != true）+ 0x3B1C1 `jmpcond 0x3B1D9` + 0x3B1CA `neq`（g280 != false）+ 0x3B1CB `jmpcond 0x3B1D9` → 0x3B1D1 `pushint16 500` + 0x3B1D4 `call 0x423D1`(false,500)；0x3B1DF `call 0x4247A`(false,500,false,false)。清标志：0x3B1E5 `popglobal 280`（false）、0x3B1EA `popglobal 281`（0）、0x3B1EF `popglobal 248`（0）、0x3B1F4 `popglobal 834`（0）、0x3B1F9 `popglobal 222`（0）、0x3B1FE `popglobal 223`（0）→ 0x3B204 `syscall 2`（AudioSilentOn g212）→ 0x3B20A `call 0x4F87F`(−1) → 0x3B20F `call 0x756F0`；0x3B214 `ret`",
+   "purpose_next": "① `0x3D55C`/`0x36D10`/`0x4F87F`/`0x756F0` 四个下游未读 —— 它们才决定「复位到什么状态」；② prim 92 的 UV (1153,1047) 与宽高 (0,33) 是「清空文本图标」还是「换成初始底图」未证；③ `g1579` 与 `g280`（语音状态）的组合条件说明「有语音在播才停」，但停的是哪个通道的语音（`g212`）未与 §音频文档核对",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x3B216",
@@ -45767,10 +45767,10 @@
    "immediates_n": 6,
    "strings": [],
    "sig": "(none)",
-   "purpose": "按钮按下：切到 prim 79/80，置 g152/g158/g34，调 0x24093（暂停）/0x3C277（隐藏）/0x3C415",
-   "purpose_evidence": "`79 0/80 1 c0x23804`、`80 2 2 c0x35D14`；`T G152 T G158 T G34`、`1 F c0x24093`、c0x3C277、c0x3C415、c0x70881；末尾 `F G34 F G158 F G152 0 F c0x24093`",
-   "purpose_next": "g34/g152/g158 语义未定",
-   "purpose_confidence": "G"
+   "purpose": "「配置/设置」按钮的按下流程（无参，prim 对 **79/80**）：`g248 <= 0` 时直接返回；否则先 `0x3C415()` 重排按钮条 → prim 79 隐藏 / 80 显示并偏移 (3,3) → 等 25ms → `ThreadNext` → 按 `g158` 二选一 → 置 `g152/g158/g34 = true` → `0x24093(1,false)`（暂停）→ `0x3C277()`（隐藏）→ `0x3C415()`（重排）→ `0x70881()` → 复位 `g34/g158/g152` → `0x24093(0,false)`（恢复）",
+   "purpose_evidence": "initstack[0,0]；0x3D4AA `pushint8 0` + 0x3D4AC `le` + 0x3D4AD `jmpcond 0x3D55A` → 0x3D55A `ret`（g248 <= 0 直接返回）。0x3D4B2 `call 0x3C415`（按钮条布局，§4.110）→ 0x3D4BB `call 0x23804`(79,0)、0x3D4C4 (80,1)、0x3D4CF `call 0x35D14`(80,2,2) → 0x3D4D9 `call 0x23890`(25,−2) → 0x3D4DE `call 0x23827`。0x3D4E7 `eq`（g158==true）+ 0x3D4E8 `jmpcond 0x3D50F` → 0x3D4F1 `call 0x23804`(79,1) + 0x3D4FA (80,0) + 0x3D505 `call 0x35D14`(80,0,0)；否则 0x3D513 `call 0x23804`(79,0) + 0x3D51E `call 0x35D14`(80,0,0)。0x3D524 `popglobal 152`（true）、0x3D528 `popglobal 158`（true）、0x3D52C `popglobal 34`（true）→ 0x3D532 `call 0x24093`(1,false) → 0x3D537 `call 0x3C277` → 0x3D53C `call 0x3C415` → 0x3D541 `call 0x70881` → 0x3D547 `popglobal 34`（false）、0x3D54B `popglobal 158`（false）、0x3D54F `popglobal 152`（false）→ 0x3D555 `call 0x24093`(0,false)；0x3D55A `ret`",
+   "purpose_next": "① 与本轮 `0x3D4A4` 同模板的还有 `0x3CC87`(58/59)、`0x3CBD5`(55/56)、`0x3D17D`(73/74) —— 四个按钮实例现在齐了，各按钮对应「存档/配置/回标题/…」的映射仍未与菜单项表核对；② `0x3C277`（隐藏）、`0x70881`、`0x3D55C` 未读；③ `g152`/`g158`/`g34`/`g248` 四个标志语义未证",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x3D55C",
@@ -51848,10 +51848,10 @@
     "a_top_s1"
    ],
    "sig": "PrimGroupIn|PrimSetDraw|PrimSetSprt",
-   "purpose": "图元 sprite 配置 + 图元加入父组（PrimSetSprt×1、PrimGroupIn×1、PrimSetDraw×1；77 条指令）",
-   "purpose_evidence": "syscall 统计：PrimSetSprt×1、PrimGroupIn×1、PrimSetDraw×1；2 个调用点；写全局 g886,g887,g888,g889",
-   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x2A031, 0x2A88D 与函数体",
-   "purpose_confidence": "G"
+   "purpose": "「a_top」界面的初始化（无参）：清 `g917`；用 `0x706CB` 装载 3 个素材（prim 2500 `'a_top_p1'`、2501 `'a_top_p2'`、2511 `'a_top_s1'`）、给 2511 配 sprite、把 2505 挂进组 768、把 769 设为不画；随后依次调 `0x2C08A`、`0x321EA`、`0x322B3`，并把三次 `0x2A031()` 的返回值分别写进 `g886/g887/g888`；`g889` 取 `g2625 == true`，`g890` 取 `0x2A88D() == true`；若 `g917 == true` 则把 `g886..g890` 与 `g2625` 全置 true；最后 `0x2A8C4`、`0x678A7`、`0x678BC`（对象表逐行播放，§4.112）",
+   "purpose_evidence": "initstack[0,0]；0x66874 `popglobal 917`（false）。三次装载：0x66877 `pushint16 2500` + 0x6687A `pushstring` 'a_top_p1' + 0x66886 `call 0x706CB`；0x6688B 2501 'a_top_p2'；0x6689F 2511 'a_top_s1'。0x668BB `syscall 85`（PrimSetSprt 2511,2511,false,false）→ 0x668C4 `syscall 73`（PrimGroupIn 2505,768）→ 0x668CC `syscall 79`（PrimSetDraw 769,0）。初始化调用：0x668CF `call 0x2C08A` → 0x668D4 `call 0x2A031` + 0x668DA `popglobal 886` → 0x668DD `call 0x321EA` → 0x668E2 `call 0x2A031` + 0x668E8 `popglobal 887` → 0x668EB `call 0x322B3` → 0x668F0 `call 0x2A031` + 0x668F6 `popglobal 888`。标志：0x668FD `eq`（g2625==true）+ 0x668FE `jmpcond 0x6690C` → 0x66904 `popglobal 889`（true）或 0x6690D `popglobal 889`（false）；0x66911 `popglobal 890`（false）→ 0x66914 `call 0x2A88D` + 0x6691B `eq` + 0x6691C `jmpcond 0x66925` → 0x66922 `popglobal 890`（true）。0x66929 `eq`（g917==true）+ 0x6692A `jmpcond 0x66947` → 0x66930/0x66934/0x66938/0x6693C/0x66940 `popglobal 886..890`（true）+ 0x66944 `popglobal 2625`（true）。收尾：0x66947 `call 0x2A8C4` → 0x6694C `call 0x678A7` → 0x66951 `call 0x678BC`；0x66956 `ret`",
+   "purpose_next": "① `'a_top'` 前缀的 3 个素材属于哪个界面（アルバム/标题上栏？）未与素材表核对；② prim 2500/2501/2511 与组 768、图元 2505/769 的层级关系只到调用层；③ `g886..g890` 五个标志 + `g917`/`g2625` 的语义未证（只有「初始化时按条件点 true」这一层）；④ `0x2A031` 被调三次取返回值，是被调函数的「状态查询」，其返回语义未读",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x66958",
@@ -57851,10 +57851,10 @@
    "immediates_n": 4,
    "strings": [],
    "sig": "InputGetDown",
-   "purpose": "按键按下读取（InputGetDown×2；68 条指令）",
-   "purpose_evidence": "syscall 统计：InputGetDown×2；1 个调用点；写全局 g1409",
-   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x29FD5, 0x415AE 与函数体",
-   "purpose_confidence": "G"
+   "purpose": "OPTION 行的「确认并应用」（无参）：`(InputGetDown & 8 || InputGetDown & 2)` 且 `0x7473E(true)` 通过时执行应用 —— `0x709B4(garr[1353][g1406], garr[1352][g1406])` 把目标值写进当前值；若 `garr[1345][g1406] == true` 则把 `g1406` 记进 `g1409`（焦点记忆）；遍历全表把 `garr[1353]` 相同的项都 `0x74501(i,false)` 重画；`garr[1348][g1406] != true` 时播 SE（`0x415AE(2,false,false)`，通道 16）；最后 `0x29FD5(garr[1353][g1406], garr[1351][g1406])`。否则走 `0x74501(g1406, true)`（只重绘/高亮当前行）",
+   "purpose_evidence": "initstack[0,1]；0x7475E `syscall 31`（InputGetDown）+ 0x74764 `test 8` + 0x7476B `test 2` + 0x7476C `logor` + 0x7476E `call 0x7473E`(true) + 0x74774 `eq` + 0x74775 `logand` + 0x74776 `jmpcond 0x747FF` → 0x74803 `call 0x74501`(g1406,true)。应用支：0x7477E `garr_read`（garr[1353]）+ 0x74784 `garr_read`（garr[1352]）+ 0x74787 `call 0x709B4`；0x7478F `garr_read`（garr[1345]）+ 0x74793 `eq`（==true）+ 0x74794 `jmpcond 0x7479F` → 0x7479C `popglobal 1409`（= g1406）。同组重画：0x7479F `pushint8 0` + 0x747A8 `lt` 循环（0x747B0 `garr_read`（garr[1353][i]）+ 0x747B6 `garr_read`（garr[1353][g1406]）+ 0x747B9 `eq` + 0x747BA `jmpcond 0x747C7`）→ 0x747C2 `call 0x74501`(i,false)。0x747D6 `garr_read`（garr[1348]）+ 0x747DA `neq`（!= true）+ 0x747DB `jmpcond 0x747E9` → 0x747E4 `call 0x415AE`(2,false,false)（SE 通道 16）。0x747EC `garr_read`（garr[1353]）+ 0x747F2 `garr_read`（garr[1351]）+ 0x747F5 `call 0x29FD5`；0x747FA `jmp 0x74808`",
+   "purpose_next": "① `garr[1345]`（第一个方向列）与 `garr[1348]`（第四个方向列）在本函数里被当作「是否记焦点」「是否播 SE」的开关，与 §4.116 的导航列语义需要一起核；② `0x7473E`（按下判定）、`0x74501`（行重绘）、`0x29FD5`（应用下游）三个函数未读；③ `g1409`（焦点记忆）的读取端未扫",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x7480A",
@@ -57945,10 +57945,10 @@
    "immediates_n": 7,
    "strings": [],
    "sig": "MotionAlpha|MotionAlphaTest|PrimSetXY|ThreadNext",
-   "purpose": "alpha 动画 + alpha 测试（等待）（MotionAlpha×3、MotionAlphaTest×3、ThreadNext×3、PrimSetXY×1；72 条指令）",
-   "purpose_evidence": "syscall 统计：MotionAlpha×3、MotionAlphaTest×3、ThreadNext×3、PrimSetXY×1；1 个调用点；写全局 （无）",
-   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体",
-   "purpose_confidence": "G"
+   "purpose": "选中行的三段 alpha 动画（无参）：取当前项 `g1406` 的图元 `garr[1337]`，先 `MotionAlpha(prim, 255→240, 100ms)` 并轮询到结束；再 `PrimSetXY(prim, garr[1339], garr[1340])`；随后 `MotionAlpha(prim, 0→90, 600ms)`、再 `MotionAlpha(prim, 0→255, 1200ms)`，每段都用 `MotionAlphaTest` + `ThreadNext` 等到播完",
+   "purpose_evidence": "initstack[0,1]；0x74B46 `copystack 0`（slot0 = g1406）。第一段：0x74B4A `garr_read`（garr[1337]）+ 0x74B50 `pushint16 240` + 0x74B57 `syscall 42`（MotionAlpha 255,240,100）→ 0x74B5C `jmpcond 0x74B7E` 进入轮询：0x74B61 `pushfalse` + 0x74B67 `syscall 44`（MotionAlphaTest）+ 0x74B6C `jmpcond 0x74B76` → 0x74B71 `jmp 0x74B7E`（结束）否则 0x74B76 `syscall 133`（ThreadNext）+ 0x74B79 `jmp 0x74B5A`。位置：0x74B85 `garr_read`（garr[1339]）+ 0x74B8A `garr_read`（garr[1340]）+ 0x74B8D `syscall 90`（PrimSetXY）。第二段：0x74B98 `pushint16 600` + 0x74B9D `syscall 42`（MotionAlpha false,90,600）→ 同构轮询（0x74BA2–0x74BBF）。第三段：0x74BCD `pushint16 1200` + 0x74BD2 `syscall 42`（false,255,1200）→ 同构轮询（0x74BD7–0x74BF4）；0x74BF9 `ret`",
+   "purpose_next": "① 三段 alpha 的语义（255→240 的「按下变暗」→ 0→90 的「淡出」→ 0→255 的「淡入」）是**推定**，需在实机上对一次帧；② `garr[1339]/garr[1340]` 在本函数被用作目标坐标，与 §4.112 对象表的 8 列布局要对照（1339/1340 之前被当作参数字段）；③ `MotionAlpha` 用 false 作起始值（=0）而第一段用 255，说明前两段是连续动画、中间不改位置",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x74C04",

@@ -1,8 +1,8 @@
 {
  "schema": "fvp-remaining-g-types-v1",
  "note": "由 scripts/classify-remaining-g.py 生成：对 purpose_confidence == \"G\" 的函数按 opcode 画像机器分类，口径见脚本 docstring，可用 --check 复算校验。",
- "total_functions": 210,
- "total_instr": 119819,
+ "total_functions": 204,
+ "total_instr": 119414,
  "types": [
   {
    "key": "A",
@@ -75,8 +75,8 @@
   {
    "key": "L",
    "name": "图元装载/演出包装",
-   "count": 53,
-   "instr": 14721,
+   "count": 52,
+   "instr": 14644,
    "entries": [
     {
      "fn": "0x6478E",
@@ -329,11 +329,6 @@
      "callers": 1
     },
     {
-     "fn": "0x66870",
-     "instr": 77,
-     "callers": 2
-    },
-    {
      "fn": "0x69C2E",
      "instr": 77,
      "callers": 1
@@ -474,8 +469,8 @@
   {
    "key": "J",
    "name": "位移动画执行器",
-   "count": 37,
-   "instr": 8540,
+   "count": 36,
+   "instr": 8468,
    "entries": [
     {
      "fn": "0x3EC8C",
@@ -656,11 +651,6 @@
      "fn": "0x4F5E3",
      "instr": 118,
      "callers": 2
-    },
-    {
-     "fn": "0x74B40",
-     "instr": 72,
-     "callers": 1
     }
    ]
   },
@@ -715,8 +705,8 @@
   {
    "key": "I",
    "name": "输入轮询/光标包装",
-   "count": 18,
-   "instr": 5560,
+   "count": 17,
+   "instr": 5492,
    "entries": [
     {
      "fn": "0x3FBDC",
@@ -802,19 +792,14 @@
      "fn": "0x72578",
      "instr": 100,
      "callers": 1
-    },
-    {
-     "fn": "0x7475B",
-     "instr": 68,
-     "callers": 1
     }
    ]
   },
   {
    "key": "Q",
    "name": "纯脚本逻辑(无 syscall)",
-   "count": 19,
-   "instr": 5278,
+   "count": 18,
+   "instr": 5212,
    "entries": [
     {
      "fn": "0x28312",
@@ -904,11 +889,6 @@
     {
      "fn": "0x2A3AF",
      "instr": 80,
-     "callers": 1
-    },
-    {
-     "fn": "0x3D4A4",
-     "instr": 66,
      "callers": 1
     }
    ]
@@ -1052,8 +1032,8 @@
   {
    "key": "K",
    "name": "音频设置/播放控制",
-   "count": 3,
-   "instr": 2274,
+   "count": 2,
+   "instr": 2213,
    "entries": [
     {
      "fn": "0x26A63",
@@ -1063,11 +1043,6 @@
     {
      "fn": "0x6CCE0",
      "instr": 159,
-     "callers": 1
-    },
-    {
-     "fn": "0x3B180",
-     "instr": 61,
      "callers": 1
     }
    ]
@@ -1157,8 +1132,8 @@
   {
    "key": "N",
    "name": "文本排版/显示控制",
-   "count": 3,
-   "instr": 438,
+   "count": 2,
+   "instr": 377,
    "entries": [
     {
      "fn": "0x64408",
@@ -1169,11 +1144,6 @@
      "fn": "0x35DC0",
      "instr": 155,
      "callers": 3
-    },
-    {
-     "fn": "0x35FFE",
-     "instr": 61,
-     "callers": 1
     }
    ]
   },
