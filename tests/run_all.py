@@ -689,6 +689,16 @@ def build_steps(args):
                            '0x3B23D->0x3B273 (g75!=true); pre-confirm chain reads '
                            'InputGetWheel twice; all four 1-sites call 0x3B9DC first'))
 
+    # 6.4793 零调用桶盘点（第 220 轮：1,189 个 / 25,630 指令，分档 47/242/7/893）
+    vzc = os.path.join(HERE, 'verify_script_zero_calls.py')
+    steps.append(Step('verify_script_zero_calls.py',
+                      [PY, '-X', 'utf8', vzc], 900,
+                      skip_reason=None,
+                      note='zero-call bucket (never called, never ThreadStart-launched): '
+                           '1,189 functions / 25,630 instrs; profile 47 with syscall / '
+                           '242 global-only / 7 pure compute / 893 tiny; main entry '
+                           '0x22F48 and title loop 0x5A779 are inside it'))
+
     # 6.48 标题画面场景的脚本侧事实（素材/槽位/菜单项图元号；缺 HCB 时自己 SKIP）
     vts = os.path.join(HERE, 'verify_title_scene.py')
     steps.append(Step('verify_title_scene.py', [PY, '-X', 'utf8', vts], 900,

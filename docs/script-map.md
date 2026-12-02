@@ -1083,3 +1083,68 @@ ret
   `0x0030B..0x0030F pushstack 252/253/254` → `0x00311 call 0x117` → `ret`（实参原样转发）。
   目标 `0x117`（第 185 轮已定）：`initstack[3,0]`；`0x0011A g222 = 2`（说话者 id 2）→ `0x00122 call 0x1476`（TextColor）→ 按 `g1603 ∈ {0,2,4,6}` 的偶奇分支（`0x00127..0x00141`），否则 `g1603 += 1` ⇒ **说话者「id 2」的名前面板函数**（与 §4.13 的 19 个名前面板同族）。
 
+## 11. 零调用桶盘点（第 220 轮：1,189 个，收尾阶段的入口清单）
+
+**口径**：`call` 无任何目标指向、且地址不是紧邻 `syscall 136 ThreadStart` 的那个字面量
+⇒ **1,189 个**（指令 **25,630 = 2.7%**）。其中 3 个已有用途（§10 的三例 `preseen`）
+⇒ **仍待写用途 = 1,186 个**。本轮**只做盘点、没写任何语义结论**（避免用形状猜语义）。
+
+**产物**：`ref/script-zero-calls.json`（1,189 条，字段：`instr` / `argc` / `locals` /
+`arg_slots_used` / `calls` / `syscalls` / `globals_written` / `garr` / `strings` /
+`purpose`（空位待填）/ `purpose_evidence` / `purpose_confidence` / `purpose_next`），
+生成器 `scripts/scan-script-zero-calls.py`（可复跑）。
+
+### 11.1 分档（按「像不像入口」）
+
+| 档 | 个数 | 含义 / 收尾优先级 |
+|---|---:|---|
+| **有 syscall** | **47** | 最可能被引擎按地址调用（或死代码）⇒ **第一优先，逐个必须给用途** |
+| 无 syscall 但写全局 | 242 | 纯状态写入/初始化块（很可能是被内联掉的旧版本）⇒ 第二优先 |
+| 纯计算（≥20 条，无 syscall、无全局写） | 7 | `0x2A177`(54)、`0x7BFC1`(48)、`0x7BADC`/`0x7BB41`/`0x7BBA6`/`0x7BE27`(37)、`0x6677D`(33) |
+| 极小（<20 条） | 893 | 空函数 / 转发 thunk / 常量返回 ⇒ 按形状批量处理（模板 + 抽样核对） |
+
+### 11.2 「有 syscall」的 47 个，按首个 syscall 分家族
+
+| 家族 | 个数 | 地址（指令数, argc） |
+|---|---:|---|
+| `PrimSetAlpha` 显示/淡入链 | 11 | `0x150EF`(190,a1)、`0x7A141`(145,a1)、`0x7AC24`(113,a1)、`0x4F3B8`(112,a2)、`0x7BD38`(92,a1)、`0x79374`(84,a1)、`0x7A2CB`(82,a1)、`0x43CD4`(72,a1)、`0x79EC6`(61,a1)、`0x7A920`(61,a1)、`0x7986E`(49,a1) |
+| `ThreadStart` 启动器 | 3 | `0x4034D`(40,a10)、`0x409FC`(30,a5)、`0x4107A`(30,a5) —— **自己压地址起线程**，是「入口的入口」 |
+| `SaveData`/`Load` 存档族 | 3 | `0x23A16`(20,a0)、`0x23C36`(15,a0)、`0x23C75`(13,a0) |
+| `MotionAnimStop` 特效线程 | 2 | `0x7D514`(667,a2)、`0x7D1DB`(327,a2) —— 体内串 `mag_ef310_01` / `mag_ef300_01` |
+| `AudioVol` | 2 | `0x4229B`(44,a1)、`0x017B4`(13,a1) |
+| `AudioStop` | 2 | `0x42585`(38,a2)、`0x42658`(15,a0) |
+| `FloatToInt` | 2 | `0x35CD0`(15,a3)、`0x35D56`(14,a2) |
+| `DissolveWait` | 2 | `0x42B8F`(5,a0)、`0x437FB`(5,a0) |
+| `Debmess` 调试 | 1 | `0x6EB88`(609,a1) —— 串 `SLF_Target Lost. NowTarg…` |
+| `PrimSetTile` 特效线程 | 1 | `0x7C878`(519,a2) —— 串 `mag_ef200_1` |
+| **`SysProjFolder`/`CursorChange`/`ExitMode`** | 1 | **`0x22F48`(394,a0) = 脚本主入口**（写 10 个全局，`global[106]` 唯一写入者） |
+| `ColorSet`/`PrimSetNull` | 1 | `0x3E50B`(127,a4) |
+| `IntToText`+`Movie` | 1 | `0x4297B`(122,a4) —— **唯一碰 `Movie` 的零调用函数**，OP/ED 线索 |
+| `MotionMoveStop` 收尾 | 1 | `0x3DD61`(121,a8) |
+| `MotionMoveTest` 等待 | 1 | `0x3DFF0`(119,a7) |
+| `PrimSetRS2` | 1 | `0x7BE8F`(119,a3) |
+| **`TitleMenu`** | 1 | **`0x5A779`(92,a0)** —— `TitleMenu`+`DissolveWait`+`AudioState`+`InputGetDown`：标题菜单主循环 |
+| `MotionAlpha` | 1 | `0x43DA4`(79,a1) |
+| `SaveCreate` | 1 | `0x23AAF`(72,a0) —— `SaveCreate`+`ThreadNext`+`ControlPulse`，写 5 个全局 |
+| `GraphLoad` | 1 | `0x23582`(32,a4) |
+| `GraphRGB` | 1 | `0x3F346`(28,a4) |
+| `TextClear`+`TextPrint` | 1 | `0x3A71B`(26,a0) |
+| `SnowStart` | 1 | `0x66720`(20,a2) |
+| `AudioPlay` | 1 | `0x425DF`(18,a1) |
+| `TextFont` | 1 | `0x3AA61`(7,a1) |
+| `PrimGroupIn`/`PrimGroupOut`/`PrimSetNull` | 3 | `0x23612`(6,a1)、`0x2362F`(6,a1)、`0x235DE`(5,a1) |
+
+### 11.3 242 个「写全局、无 syscall」里最像入口的
+
+- `0x6C6A6`（450 条，写 10 个全局 `g2631/g2637/g2643/g2649…`）= 桶内最大的纯状态块；
+- `0x1191C` / `0x10B70` / `0x10CF2` / `0x1105E` / `0x123BB` / `0x12C23` / `0x13176` …
+  （9 个参数、写 `g62`+`g862`、体内是地点名串如「加奈の教室」「旅先の旅籠」「学校・放送室」）
+  ⇒ 形状高度一致，疑似**地点/背景切换语句的包装**（尚未定语义，不下结论）。
+
+### 11.4 收尾顺序（本清单就是 1,186 条的施工顺序）
+
+1. **47 个有 syscall 的**（尤其 `0x22F48`/`0x5A779`/`0x23AAF`/`0x4034D` 三个 ThreadStart 启动器）——
+   这类最可能是「入口但未被 call」，先判可达性再写用途；
+2. **242 个写全局的** —— 按「写了哪组全局」聚类，与已逆的界面/系统对齐；
+3. **893 个极小函数** —— 按形状批量（空函数/转发 thunk/常量返回），逐类抽样核对字节码；
+4. **7 个纯计算** —— 最后按调用它们的缺失上下文判死代码。

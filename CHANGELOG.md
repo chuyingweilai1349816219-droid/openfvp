@@ -4,6 +4,26 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-02（三百五十八续）：零调用桶盘点（1,189 个，收尾阶段施工清单）
+
+第 220 轮。
+
+- 新增 `ref/script-zero-calls.json`（1,189 条）+ `scripts/scan-script-zero-calls.py`：
+  零调用桶（无 `call` 目标、且地址不是紧邻 `ThreadStart` 的字面量）= **1,189 个 / 25,630 指令（2.7%）**；
+  其中 3 个已预覆盖 ⇒ **仍待写用途 1,186 个**。本轮**只盘点、不写语义**（JSON 里 `purpose` 全空）。
+- 分档：**有 syscall 47** / 只写全局 242 / 纯计算（≥20 条）7 / 极小（<20 条）893。
+- 47 个「有 syscall」按首个 syscall 分家族列进 `docs/script-map.md` §11.2。点名：
+  `0x22F48`(394，脚本主入口)、`0x5A779`(92，`TitleMenu`+`DissolveWait`+`AudioState` 标题菜单循环)、
+  `0x23AAF`(72，`SaveCreate`+`ThreadNext`+`ControlPulse`)、`0x4034D`/`0x409FC`/`0x4107A`（自己压地址
+  起线程的启动器）、`0x4297B`(122，唯一碰 `Movie` 的零调用函数)、`0x7D514`(667)/`0x7C878`(519)/
+  `0x7D1DB`(327)（`mag_ef*` 特效线程）、`0x6EB88`(609，`Debmess`)。
+- 242 个只写全局的：`0x6C6A6`(450，写 `g2631/g2637/…`）与 9 参地点名形状（`0x1191C` 等，写
+  `g62`+`g862`，体内「学校・放送室」等串）最像入口，**语义仍 ?**。
+- 新增门禁 `tests/verify_script_zero_calls.py`（桶成员与 HCB 重算一致 + 分档 + 点名函数），
+  挂 `tests/run_all.py` 6.4793 步。
+
+覆盖 2,249/2,249（A 117 / G 2,132 / ? 0）；`check-docs` PASS。
+
 ## [未发布] — 2026-12-02（三百五十七续）：`0x3B220` 的 9 个返回码写点全部定条件
 
 第 219 轮续。
