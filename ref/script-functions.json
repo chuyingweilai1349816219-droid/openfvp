@@ -47248,10 +47248,10 @@
     "se/"
    ],
    "sig": "IntToText|SoundLoad|SoundPlay|SoundStop|SoundType",
-   "purpose": "SE 播放变体：`se/` + `IntToText` 拼编号 → `SoundLoad`/`SoundPlay`（51 条指令）",
-   "purpose_evidence": "0x415FF 51 条指令；syscall IntToText、SoundLoad、SoundPlay、Sound*；字符串 se/；21 调用点",
-   "purpose_next": "与 0x4166E（1,491 调用）的差异未定",
-   "purpose_confidence": "G"
+   "purpose": "**SE 播放器（第二套，3 参，51 条）**：通道 **10**、路径前缀 **`'se/'`**，文件名 `IntToText(arg1 + 9000, 4)`（4 位数字）；`arg3 ∈ {false, 1}` ⇒ 播放：`arg2 == 0` 时归一成 `false` → `SoundStop(10, 0)` → `SoundType(10, 2)` → `SoundLoad(10, 'se/' + 名)` → `SoundPlay(10, arg2, false)`；否则（其它 arg3）⇒ **`SoundStop(10, arg2)`**。",
+   "purpose_evidence": "initstack[3,3]（args 槽 252..254 = arg1..arg3）；函数体 0x415FF..0x4166C（51 条）；0x41602 `pushint8 10` -> 0x41604 `copystack 2`；0x41606 `pushstring 'se/'` -> 0x4160C `copystack 0`；0x4160E `arg1 + 9000` -> 0x41614 `copystack 252`；0x41618 `pushint8 4` -> 0x4161A `syscall 24`（IntToText）-> 0x4161E `copystack 1`；0x41620 `local0 + local1` -> 0x41625 `copystack 0`；0x41627 `arg3 == false` 或 0x4162D `arg3 == 1` -> 0x41630 `logor` -> 0x41631 `jmpcond 0x41665`（否则走停止支）；0x41636 `arg2 == 0` -> 0x4163B `jmpcond 0x41643`；真 0x41640 `pushfalse` -> 0x41641 `copystack 253`；0x41643 `10, 0` -> 0x41647 `syscall 104`（SoundStop）；0x4164A `10, 2` -> 0x4164E `syscall 105`（SoundType）；0x41651 `10, local0` -> 0x41655 `syscall 100`（SoundLoad）；0x41658 `10, arg2, false` -> 0x4165D `syscall 102`（SoundPlay）；0x41665 `10, arg2` -> 0x41669 `syscall 104`（SoundStop）。",
+   "purpose_next": "**这是与 `0x419B9`（§4.56，通道 4..7 / `se_env/`）不同的一套**：本函数固定通道 10、前缀 `'se/'`、编号 = `arg1 + 9000` 四位数字 —— 说明「效果音 SE」有两套独立播放器；`arg2` 在停止支被当成通道号传给 `SoundStop(10, arg2)`（可疑，可能是笔误），照抄",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x4166E",
@@ -50279,10 +50279,10 @@
    "immediates_n": 10,
    "strings": [],
    "sig": "MotionAnim",
-   "purpose": "帧动画（MotionAnim×6；51 条指令）",
-   "purpose_evidence": "syscall 统计：MotionAnim×6；5 个调用点；写全局 g844",
-   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体",
-   "purpose_confidence": "G"
+   "purpose": "**动画组 A（prim 1500 的子图元组，1 参，51 条）**：`arg1 == 0` ⇒ **`g844 = 0`**（复位）；`arg1 == 2` ⇒ `MotionAnim(1500, 1502, 1, 2)`；其它且 **`g844 != 1`** ⇒ 六连 `MotionAnim`：`(1500,1503,30,2)`、`(1500,1504,30,false)`、`(1500,1505,30,false)`、`(1500,1506,30,false)`、`(1500,1502,30,false)`，末尾 **`g844 = 1`**。",
+   "purpose_evidence": "initstack[1,0]（args 槽 254 = arg1）；函数体 0x5A862..0x5A8E2（51 条）；0x5A865 `arg1 == 0` -> 0x5A86A `jmpcond 0x5A879`；真 0x5A86F `pushint8 0` -> 0x5A871 `popglobal 844` -> 0x5A874 `jmp 0x5A8E2`；0x5A879 `arg1 == 2` -> 0x5A87E `jmpcond 0x5A895`；真 0x5A883..0x5A88D `MotionAnim(1500,1502,1,2)` -> 0x5A890 `jmp 0x5A8E2`；0x5A895 `g844 != 1` -> 0x5A89B `jmpcond 0x5A8E2`；真：0x5A8AA `(1500,1503,30,2)`、0x5A8B6 `(1500,1504,30,false)`、0x5A8C2 `(1500,1505,30,false)`、0x5A8CE `(1500,1506,30,false)`、0x5A8DA `(1500,1502,30,false)` → 0x5A8DD `pushint8 1` -> 0x5A8DF `popglobal 844`。",
+   "purpose_next": "`g844` 是「已展开」标志；prim 1500 与子 1502..1506 的语义未定（形态像菜单展开/折叠动画）；本函数与 `0x5A8E4`/`0x5A966` 是同族（g845/g846 + prim 1507/1514）",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x5A8E4",
@@ -50305,10 +50305,10 @@
    "immediates_n": 10,
    "strings": [],
    "sig": "MotionAnim",
-   "purpose": "动画包装：`MotionAnim` + 写 `global[845]`",
-   "purpose_evidence": "syscall MotionAnim；写 g845；51 条指令；6 调用点",
-   "purpose_next": null,
-   "purpose_confidence": "G"
+   "purpose": "**动画组 B（prim 1507 的子图元组，1 参，51 条）**：与 `0x5A862` 逐条同形，标志换成 **`g845`**、prim 基址 **1507**、子图元 **1509/1510/1511/1512/1513**：`arg1 == 0` ⇒ `g845 = 0`；`arg1 == 2` ⇒ `MotionAnim(1507, 1509, 1, 2)`；其它且 `g845 != 1` ⇒ 五连 `(1507,1510|1511|1512|1513|1509, 30, …)` 后 `g845 = 1`。",
+   "purpose_evidence": "initstack[1,0]；函数体 0x5A8E4..0x5A964（51 条）；0x5A8E7 `arg1 == 0` -> 0x5A8EC `jmpcond 0x5A8FB`；真 0x5A8F1 `0` -> 0x5A8F3 `popglobal 845`；0x5A8FB `arg1 == 2` -> 0x5A900 `jmpcond 0x5A917`；真 0x5A90F `MotionAnim(1507,1509,1,2)` -> 0x5A912 `jmp 0x5A964`；0x5A917 `g845 != 1` -> 0x5A91D `jmpcond 0x5A964`；真：0x5A92C `(1507,1510,30,2)`、0x5A938 `(1507,1511,30,false)`、0x5A944 `(1507,1512,30,false)`、0x5A950 `(1507,1513,30,false)`、0x5A95C `(1507,1509,30,false)` → 0x5A95F `1` -> 0x5A961 `popglobal 845`。",
+   "purpose_next": "与 `0x5A862` 同族（模板完全一致，只换编号）；`g845` 语义未定；子图元个数（1502..1506 五个 vs 1509..1513 五个）一致",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x5A966",
@@ -50331,10 +50331,10 @@
    "immediates_n": 10,
    "strings": [],
    "sig": "MotionAnim",
-   "purpose": "帧动画（MotionAnim×6；51 条指令）",
-   "purpose_evidence": "syscall 统计：MotionAnim×6；5 个调用点；写全局 g846",
-   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体",
-   "purpose_confidence": "G"
+   "purpose": "**动画组 C（prim 1514 的子图元组，1 参，51 条）**：与 `0x5A862` 逐条同形，标志换成 **`g846`**、prim 基址 **1514**、子图元 **1516/1517/1518/1519/1520**：`arg1 == 0` ⇒ `g846 = 0`；`arg1 == 2` ⇒ `MotionAnim(1514, 1516, 1, 2)`；其它且 `g846 != 1` ⇒ 五连后 `g846 = 1`。",
+   "purpose_evidence": "initstack[1,0]；函数体 0x5A966..0x5A9E6（51 条）；0x5A969 `arg1 == 0` -> 0x5A96E `jmpcond 0x5A97D`；真 0x5A973 `0` -> 0x5A975 `popglobal 846`；0x5A97D `arg1 == 2` -> 0x5A982 `jmpcond 0x5A999`；真 0x5A991 `MotionAnim(1514,1516,1,2)` -> 0x5A994 `jmp 0x5A9E6`；0x5A999 `g846 != 1` -> 0x5A99F `jmpcond 0x5A9E6`；真：0x5A9AE `(1514,1517,30,2)`、0x5A9BA `(1514,1518,30,false)`、0x5A9C6 `(1514,1519,30,false)`、0x5A9D2 `(1514,1520,30,false)`、0x5A9DE `(1514,1516,30,false)` → 0x5A9E1 `1` -> 0x5A9E3 `popglobal 846`。",
+   "purpose_next": "三兄弟（`0x5A862`/`0x5A8E4`/`0x5A966`）的 prim 基址 1500/1507/1514 相差 7，子图元编号也各差 7 —— **三段结构完全一致**；这是「同族三份」的又一例（可考虑加进 REPS，但骨架键含立即数，孪生机检会判不同）",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x5A9E8",
@@ -56148,10 +56148,10 @@
    "immediates_n": 4,
    "strings": [],
    "sig": "(none)",
-   "purpose": "garr 表打包转发：读 garr[1351,1353] → 0x709B4",
-   "purpose_evidence": "0x7179C..0x71820：garr_read=[1351, 1353]，garr_write=[]，call=['0x709B4', '0x71985', '0x709B4']",
-   "purpose_next": "这几列属于哪张表（OPTION 1336..1357 / CG 1368..1374 / 其它）未逐列定，下一步按列号对照",
-   "purpose_confidence": "G"
+   "purpose": "**同步两个键（51/52）行的值（0 参，50 条）**：仅当 **`g1422 == 1`** 时执行；扫 `local0 = 0 .. g1314 − 1`：键 `garr[1353][local0] == 51` 且值 `garr[1351][local0] != g1599` ⇒ `0x709B4(51, g1599)` + `0x71985(local0, false)`；键 `== 52` 且值 `!= g1595` ⇒ `0x709B4(52, g1595)` + `0x71985(local0, false)`。",
+   "purpose_evidence": "initstack[0,1]；函数体 0x7179C..0x7181F（50 条）；0x7179F `g1422 == 1` -> 0x717A5 `jmpcond 0x7181F`（不等则 ret）；0x717AA `pushint8 0` -> 0x717AC `copystack 0`；0x717AE `local0 < g1314` -> 0x717B4 `jmpcond 0x7181F`；0x717BB `garr_read 1353` + 0x717BE `pushint8 51` + 0x717C0 `eq` -> 0x717C1 `jmpcond 0x717E6`（不是 51 -> 检查 52）；0x717C8 `garr_read 1351` + 0x717CB `g1599` + 0x717CE `neq` -> 0x717CF `jmpcond 0x717E6`；命中：0x717D4 `51, g1599` -> 0x717D9 `call 0x709B4`；0x717DE `local0, false` -> 0x717E1 `call 0x71985`；0x717E6 起同形判键 52 + `g1595`（0x717EE/0x717F8/0x717FC/0x71806/0x7180E）；0x71813 `local0 + 1` -> 0x71818 `copystack 0` -> 0x7181A `jmp 0x717AE`。",
+   "purpose_next": "`g1422`（§4.83 `0x2426A` 里被置 1）、`g1599`、`g1595` 语义未定；键 51/52 是 OPTION 表的哪两项未对上",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x71821",
