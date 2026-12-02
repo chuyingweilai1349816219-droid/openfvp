@@ -43982,10 +43982,10 @@
    "immediates_n": 5,
    "strings": [],
    "sig": "MotionAlpha",
-   "purpose": "alpha 动画（MotionAlpha×1；42 条指令）",
-   "purpose_evidence": "syscall 统计：MotionAlpha×1；4 个调用点；写全局 g56",
-   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体",
-   "purpose_confidence": "G"
+   "purpose": "**图元 210 的淡出（0 参，42 条）**：仅当 **`g248 == 0 && g93 != true`** 时执行：`local0 = 50`；`g1589 == 1` ⇒ `local0 = 50 / 2 = 25`；`local0 <= 0` ⇒ 1；`g1589 == 0` ⇒ `local0 = 1`；然后 `MotionAlpha(210, false, 0, local0, false, false)`（淡出到 0，时长 local0）→ **`g56 = false`**。",
+   "purpose_evidence": "initstack[0,1]；函数体 0x36D10..0x36D6C（42 条）；0x36D13 `g248 == 0` 与 0x36D1E `g93 != true` -> 0x36D19/0x36D23 两个 `jmpcond` 把关；0x36D28 `pushint8 50` -> 0x36D2A `copystack 0`；0x36D2C `g1589 == 1` -> 0x36D32 `jmpcond 0x36D3E`；真 0x36D37 `local0 / 2` -> 0x36D3C `copystack 0`；0x36D3E `local0 <= 0` -> 0x36D43 `jmpcond 0x36D4C`；真 0x36D48 `1` -> 0x36D4A `copystack 0`；0x36D4C `g1589 == 0` -> 0x36D52 `jmpcond 0x36D5B`；真 0x36D57 `1` -> 0x36D59 `copystack 0`；0x36D5B..0x36D65 压 `210, false, 0, local0, false, false` -> 0x36D65 `syscall 42`（MotionAlpha）；0x36D68 `pushfalse` -> 0x36D69 `popglobal 56`；`ret`。",
+   "purpose_next": "`g248`/`g93`/`g1589`/`g56` 语义未定（`g1589` 在 §4.82/§4.87/§4.92 多次出现，控制时长缩减）；50 → 25 → 1 这个阶梯与过场时长的「加速」逻辑一致",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x36D6E",
@@ -55971,10 +55971,10 @@
     "MaskPrim Error."
    ],
    "sig": "Debmess|PrimSetDraw",
-   "purpose": "图元可见性设置 + 调试输出（PrimSetDraw×2、Debmess×1；42 条指令）",
-   "purpose_evidence": "syscall 统计：PrimSetDraw×2、Debmess×1；1 个调用点；写全局 g1428",
-   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x70707 与函数体",
-   "purpose_confidence": "G"
+   "purpose": "**遮罩图元创建（1 参，42 条）**：若 `garr[1337][arg1]` 为 **0 或 false** ⇒ `Debmess('MaskPrim Error.', garr[1337][arg1])` 并 `ret`；否则 **`g1428 = garr[1337][arg1]`** → `0x70707(g1428, 2501, 678, 650, 339, 39, 155, 836, 2503)`（9 实参）→ 若 **`g1381 == false`** ⇒ `PrimSetDraw(g1428, 1)`（显示），否则 ⇒ `PrimSetDraw(g1428, 0)`（隐藏）。",
+   "purpose_evidence": "initstack[1,0]（args 槽 254 = arg1）；函数体 0x71190..0x71209（42 条）；0x71193 `garr[1337][arg1] == 0` 或 0x7119D `== false` -> 0x711A2 `logor` -> 0x711A3 `jmpcond 0x711C3`；命中：0x711A8 `pushstring 'MaskPrim Error.'` + 0x711BC `garr[1337][arg1]` -> 0x711BF `syscall 13`（Debmess）-> `ret`；0x711C5 `garr[1337][arg1]` -> 0x711C8 `popglobal 1428`；0x711CB..0x711E5 压 9 实参（g1428, 2501, 678, 650, 339, 39, 155, 836, 2503）-> 0x711E5 `call 0x70707`；0x711EA `g1381 == false` -> 0x711EF `jmpcond 0x71201`；真 0x711F9 `syscall 79`（PrimSetDraw 1）；假 0x71206 `syscall 79`（PrimSetDraw 0）。",
+   "purpose_next": "**第二个 `Debmess` 错误串**（`'MaskPrim Error.'`，前有 `'[SLIDER_THUMN_SET] ThumNumber Error'`、`'[DB_CODE] not Found.'`）—— 说明原版脚本有自检；`0x70707` 9 实参语义未读；`g1381` 未定",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x7120B",
@@ -57734,10 +57734,10 @@
    "immediates_n": 3,
    "strings": [],
    "sig": "InputGetDown|PrimHit",
-   "purpose": "prim 命中测试 + 按键按下读取（PrimHit×1、InputGetDown×1；42 条指令）",
-   "purpose_evidence": "syscall 统计：PrimHit×1、InputGetDown×1；1 个调用点；写全局 g1406,g1410,g1411",
-   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体",
-   "purpose_confidence": "G"
+   "purpose": "**命中检测（0 参，42 条）**：扫 `local0 = 0 .. g1314 − 1`，**首个** `PrimHit(garr[1337][local0], false) == true` 的行 ⇒ `g1406 = local0` 并退出；扫完都没有 ⇒ **`g1406 = -1`**；随后若 `InputGetDown() & 3` 非 0 ⇒ **`g1410 = true`**、**`g1411 = 65535`**。",
+   "purpose_evidence": "initstack[0,1]；函数体 0x74498..0x744FF（42 条）；0x7449B `pushint8 0` -> 0x7449D `copystack 0`；0x7449F `local0 < g1314` -> 0x744A5 `jmpcond 0x744CC`（扫完）；0x744AA `garr[1337][local0]` + 0x744AF `pushfalse` -> 0x744B0 `syscall 76`（PrimHit）-> 0x744B4 `pushtrue` + 0x744B5 `eq` -> 0x744B6 `jmpcond 0x744C0`（未命中 -> 进位）；命中 0x744BB `jmp 0x744CC`；进位 0x744C0 `local0 + 1` -> 0x744C5 `copystack 0` -> 0x744C7 `jmp 0x7449F`；扫完 0x744CC `local0 >= g1314` -> 0x744D2 `jmpcond 0x744E2`；真 0x744D7 `-1` -> 0x744DA `popglobal 1406`；否则 0x744E2 `local0` -> 0x744E4 `popglobal 1406`；0x744E7 `syscall 31`（InputGetDown）+ 0x744EB `pushint8 3` + 0x744ED `test` -> 0x744EE `jmpcond 0x744FF`；非 0 时 0x744F3 `pushtrue` -> `popglobal 1410`；0x744F7 `pushint32 65535` -> `popglobal 1411`。",
+   "purpose_next": "**`g1406` 的语义在这里揭晓**：它是「当前命中行」，扫不到时置 **-1**（与 §4.41 K 族 `arg8 == -1` 的哨兵约定一致）；`g1410`/`g1411` 语义未定（65535 = 0xFFFF）",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x74501",
@@ -61311,10 +61311,10 @@
    "immediates_n": 6,
    "strings": [],
    "sig": "MotionMoveTest",
-   "purpose": "线程入口：特效 `EF_syouki` 的 MotionMoveTest 等待线程",
-   "purpose_evidence": "被 `0x7C0E4` 在 0x7C17F 作为线程入口压栈（initstack 入口，无任何 call 指向）；41 条指令",
-   "purpose_next": null,
-   "purpose_confidence": "G"
+   "purpose": "**图元 452 的两段位移动画（0 参，41 条）**：`ThreadNext()` → 段 1 `0x35A37(452, 0, 0, 200, 150, 5000, 4, true)` → **轮询 `MotionMoveTest(452)`**（未完则 `ThreadNext` 再测）→ 段 2 `0x35A37(452, false, false, 0, 0, 5000, 4, true)` → 再轮询。",
+   "purpose_evidence": "initstack[0,0]；函数体 0x7C1B5..0x7C225（41 条）；0x7C1B8 `pushint8 1` -> 0x7C1BA `jmpcond 0x7C225`（int 1 永不跳）；0x7C1BF `call 0x23827`（ThreadNext）；段 1：0x7C1C4..0x7C1D7 压 `452, 0, 0, 200, 150, 5000, 4, true` -> 0x7C1D7 `call 0x35A37`；轮询：0x7C1DF `syscall 50`（MotionMoveTest 452）-> 0x7C1E3 `pushtrue` + 0x7C1E4 `eq` -> 0x7C1E5 `jmpcond 0x7C1F4`；未完 0x7C1EA `call 0x23827` -> 0x7C1EF `jmp 0x7C1DC`；段 2：0x7C1F4..0x7C203 压 `452, false, false, 0, 0, 5000, 4, true` -> 0x7C203 `call 0x35A37`；0x7C208 起同样轮询 -> 0x7C220 `jmp 0x7C1BF`。",
+   "purpose_next": "两段参数只差前 4 个（200/150 → 0/0），时长都是 5000ms、模式 4；`4` 这个模式值与其他处的 1/3 不同，语义未定",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x7C227",
@@ -61338,10 +61338,10 @@
    "immediates_n": 5,
    "strings": [],
    "sig": "MotionMoveTest",
-   "purpose": "线程入口：特效 `EF_syouki` 的 MotionMoveTest 等待线程（第二支）",
-   "purpose_evidence": "被 `0x7C0E4` 在 0x7C189 作为线程入口压栈（initstack 入口，无任何 call 指向）；41 条指令",
-   "purpose_next": null,
-   "purpose_confidence": "G"
+   "purpose": "**图元 453 的两段位移动画（0 参，41 条）**：`ThreadNext()` → 段 1 `0x35A37(453, 200, false, 0, false, 12000, 4, true)` → 轮询 `MotionMoveTest(453)` → 段 2 `0x35A37(453, false, false, 200, false, 12000, 4, true)` → 再轮询。",
+   "purpose_evidence": "initstack[0,0]；函数体 0x7C227..0x7C294（41 条）；0x7C22A `pushint8 1` -> 0x7C22C `jmpcond 0x7C294`（永不跳）；0x7C231 `call 0x23827`；段 1：0x7C236..0x7C246 压 `453, 200, false, 0, false, 12000, 4, true` -> 0x7C246 `call 0x35A37`；0x7C24E `syscall 50`（MotionMoveTest 453）-> 0x7C254 `jmpcond 0x7C263`；未完 0x7C259 `call 0x23827` -> 0x7C25E `jmp 0x7C24B`；段 2：0x7C263..0x7C272 压 `453, false, false, 200, false, 12000, 4, true` -> 0x7C272 `call 0x35A37`；0x7C27A 起轮询 -> 0x7C28F `jmp 0x7C231`。",
+   "purpose_next": "与 `0x7C1B5` 是同模板的一对（prim 452/453、5000ms vs 12000ms）；**时长差 2.4 倍**说明逐条手写（同 §4.93 的过场结论）",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x7C296",
