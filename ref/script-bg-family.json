@@ -1,0 +1,891 @@
+{
+ "schema": "fvp-script-bg-family/1",
+ "criterion": "calls 0x3AAEF and (0x3DB1F or 0x3DC4A)",
+ "count": 68,
+ "members": [
+  {
+   "fn": "0x0E827",
+   "instr": 125,
+   "callers": 102,
+   "titles": [
+    "管理人室",
+    "BG001_000",
+    "BG001_000",
+    "BG001_000"
+   ],
+   "uses_186": true,
+   "uses_187": true
+  },
+  {
+   "fn": "0x0E9AA",
+   "instr": 134,
+   "callers": 118,
+   "titles": [
+    "食堂",
+    "BG002_000",
+    "BG002_000",
+    "BG002_000"
+   ],
+   "uses_186": true,
+   "uses_187": true
+  },
+  {
+   "fn": "0x0EB4C",
+   "instr": 122,
+   "callers": 14,
+   "titles": [
+    "厨房",
+    "BG003_000",
+    "BG003_000",
+    "BG003_000"
+   ],
+   "uses_186": true,
+   "uses_187": true
+  },
+  {
+   "fn": "0x0ECB7",
+   "instr": 143,
+   "callers": 41,
+   "titles": [
+    "廊下",
+    "BG004_000",
+    "BG004_000",
+    "BG004_000"
+   ],
+   "uses_186": true,
+   "uses_187": true
+  },
+  {
+   "fn": "0x0EE5A",
+   "instr": 143,
+   "callers": 27,
+   "titles": [
+    "廊下",
+    "BG004_100",
+    "BG004_100",
+    "BG004_100"
+   ],
+   "uses_186": true,
+   "uses_187": true
+  },
+  {
+   "fn": "0x0EFFD",
+   "instr": 143,
+   "callers": 18,
+   "titles": [
+    "廊下",
+    "BG004_200",
+    "BG004_200",
+    "BG004_200"
+   ],
+   "uses_186": true,
+   "uses_187": true
+  },
+  {
+   "fn": "0x0F1A0",
+   "instr": 132,
+   "callers": 16,
+   "titles": [
+    "加奈の部屋",
+    "BG005_000",
+    "BG005_000",
+    "BG005_500"
+   ],
+   "uses_186": true,
+   "uses_187": true
+  },
+  {
+   "fn": "0x0F343",
+   "instr": 139,
+   "callers": 17,
+   "titles": [
+    "澪の部屋",
+    "BG006_000",
+    "BG006_000",
+    "BG006_500"
+   ],
+   "uses_186": true,
+   "uses_187": true
+  },
+  {
+   "fn": "0x0F502",
+   "instr": 132,
+   "callers": 55,
+   "titles": [
+    "鏡の部屋",
+    "BG007_000",
+    "BG007_000",
+    "BG007_500"
+   ],
+   "uses_186": true,
+   "uses_187": true
+  },
+  {
+   "fn": "0x0F6A3",
+   "instr": 132,
+   "callers": 10,
+   "titles": [
+    "つかさの部屋",
+    "BG008_000",
+    "BG008_000",
+    "BG008_500"
+   ],
+   "uses_186": true,
+   "uses_187": true
+  },
+  {
+   "fn": "0x0F848",
+   "instr": 125,
+   "callers": 47,
+   "titles": [
+    "鈴の部屋",
+    "BG010_000",
+    "BG010_000",
+    "BG010_000"
+   ],
+   "uses_186": true,
+   "uses_187": true
+  },
+  {
+   "fn": "0x0F9CB",
+   "instr": 132,
+   "callers": 12,
+   "titles": [
+    "あゆむの部屋",
+    "BG011_000",
+    "BG011_000",
+    "BG011_500"
+   ],
+   "uses_186": true,
+   "uses_187": true
+  },
+  {
+   "fn": "0x0FB70",
+   "instr": 125,
+   "callers": 17,
+   "titles": [
+    "地下室",
+    "BG013_000",
+    "BG013_000",
+    "BG013_000"
+   ],
+   "uses_186": true,
+   "uses_187": true
+  },
+  {
+   "fn": "0x0FCF1",
+   "instr": 183,
+   "callers": 27,
+   "titles": [
+    "玄関",
+    "BG014_000",
+    "BG014_000",
+    "BG014_001"
+   ],
+   "uses_186": true,
+   "uses_187": true
+  },
+  {
+   "fn": "0x0FF39",
+   "instr": 161,
+   "callers": 72,
+   "titles": [
+    "寮門前",
+    "BG015_000",
+    "BG015_000",
+    "BG015_000"
+   ],
+   "uses_186": true,
+   "uses_187": true
+  },
+  {
+   "fn": "0x10102",
+   "instr": 130,
+   "callers": 4,
+   "titles": [
+    "異界１",
+    "BG017_000",
+    "BG017_000",
+    "BG017_000"
+   ],
+   "uses_186": true,
+   "uses_187": true
+  },
+  {
+   "fn": "0x10280",
+   "instr": 112,
+   "callers": 5,
+   "titles": [
+    "異界２",
+    "BG018_000",
+    "BG018_000",
+    "BG018_000"
+   ],
+   "uses_186": true,
+   "uses_187": true
+  },
+  {
+   "fn": "0x103D7",
+   "instr": 112,
+   "callers": 7,
+   "titles": [
+    "異界２・時計塔の広場",
+    "BG019_000",
+    "BG019_000",
+    "BG019_000"
+   ],
+   "uses_186": true,
+   "uses_187": true
+  },
+  {
+   "fn": "0x1053C",
+   "instr": 78,
+   "callers": 11,
+   "titles": [
+    "商人の町・裏路地",
+    "BG020_000",
+    "BG020_000",
+    "BG020_001"
+   ],
+   "uses_186": true,
+   "uses_187": true
+  },
+  {
+   "fn": "0x10632",
+   "instr": 98,
+   "callers": 37,
+   "titles": [
+    "商人の町",
+    "BG021_000",
+    "BG021_000",
+    "BG021_500"
+   ],
+   "uses_186": true,
+   "uses_187": true
+  },
+  {
+   "fn": "0x1076E",
+   "instr": 65,
+   "callers": 1,
+   "titles": [
+    "賭博屋",
+    "BG023_000",
+    "BG023_000",
+    "BG023_000"
+   ],
+   "uses_186": true,
+   "uses_187": true
+  },
+  {
+   "fn": "0x1082F",
+   "instr": 72,
+   "callers": 33,
+   "titles": [
+    "時雨の仕事場",
+    "BG024_000",
+    "BG024_000",
+    "BG024_100"
+   ],
+   "uses_186": true,
+   "uses_187": true
+  },
+  {
+   "fn": "0x10914",
+   "instr": 65,
+   "callers": 8,
+   "titles": [
+    "白の家",
+    "BG025_000",
+    "BG025_000",
+    "BG025_000"
+   ],
+   "uses_186": true,
+   "uses_187": true
+  },
+  {
+   "fn": "0x109D5",
+   "instr": 59,
+   "callers": 5,
+   "titles": [
+    "白の家・遠巻き（雑踏）",
+    "BG026_020",
+    "BG026_000",
+    "BG026_020"
+   ],
+   "uses_186": true,
+   "uses_187": true
+  },
+  {
+   "fn": "0x10A98",
+   "instr": 66,
+   "callers": 8,
+   "titles": [
+    "白の家・玄関",
+    "BG027_000",
+    "BG027_000",
+    "BG027_100"
+   ],
+   "uses_186": true,
+   "uses_187": true
+  },
+  {
+   "fn": "0x10B70",
+   "instr": 130,
+   "callers": 0,
+   "titles": [
+    "旅先の旅籠",
+    "BG029_000",
+    "BG029_000",
+    "BG029_000"
+   ],
+   "uses_186": true,
+   "uses_187": true
+  },
+  {
+   "fn": "0x10CF2",
+   "instr": 130,
+   "callers": 0,
+   "titles": [
+    "朝霧の街",
+    "BG030_000",
+    "BG030_000",
+    "BG030_000"
+   ],
+   "uses_186": true,
+   "uses_187": true
+  },
+  {
+   "fn": "0x10E72",
+   "instr": 145,
+   "callers": 2,
+   "titles": [
+    "とある名もないふたりの話・遊郭のある町",
+    "BG031_000",
+    "BG031_000",
+    "BG031_001"
+   ],
+   "uses_186": true,
+   "uses_187": true
+  },
+  {
+   "fn": "0x1105E",
+   "instr": 130,
+   "callers": 0,
+   "titles": [
+    "とある名もないふたりの話・遊郭「いざなぎ」・建物の中",
+    "BG032_000",
+    "BG032_000",
+    "BG032_000"
+   ],
+   "uses_186": true,
+   "uses_187": true
+  },
+  {
+   "fn": "0x1120A",
+   "instr": 73,
+   "callers": 2,
+   "titles": [
+    "とある名もないふたりの話・丘",
+    "BG033_000",
+    "BG033_001",
+    "BG033_000"
+   ],
+   "uses_186": true,
+   "uses_187": true
+  },
+  {
+   "fn": "0x112F1",
+   "instr": 112,
+   "callers": 0,
+   "titles": [
+    "流星群の夜に・人間庭園",
+    "BG035_000",
+    "BG035_000",
+    "BG035_000"
+   ],
+   "uses_186": true,
+   "uses_187": true
+  },
+  {
+   "fn": "0x11458",
+   "instr": 112,
+   "callers": 0,
+   "titles": [
+    "流星群の夜に・四季の部屋",
+    "BG036_000",
+    "BG036_000",
+    "BG036_000"
+   ],
+   "uses_186": true,
+   "uses_187": true
+  },
+  {
+   "fn": "0x115C1",
+   "instr": 67,
+   "callers": 16,
+   "titles": [
+    "最果ての古書店",
+    "BG038_000",
+    "BG038_500",
+    "BG038_000"
+   ],
+   "uses_186": true,
+   "uses_187": true
+  },
+  {
+   "fn": "0x1168E",
+   "instr": 238,
+   "callers": 60,
+   "titles": [
+    "悠馬の教室",
+    "BG039_000",
+    "BG039_000",
+    "BG039_005"
+   ],
+   "uses_186": true,
+   "uses_187": true
+  },
+  {
+   "fn": "0x1191C",
+   "instr": 149,
+   "callers": 0,
+   "titles": [
+    "加奈の教室",
+    "BG040_000",
+    "BG040_000",
+    "BG040_000"
+   ],
+   "uses_186": true,
+   "uses_187": true
+  },
+  {
+   "fn": "0x11AD1",
+   "instr": 220,
+   "callers": 8,
+   "titles": [
+    "学校・廊下",
+    "BG041_000",
+    "BG041_000",
+    "BG041_600"
+   ],
+   "uses_186": true,
+   "uses_187": true
+  },
+  {
+   "fn": "0x11D3D",
+   "instr": 238,
+   "callers": 22,
+   "titles": [
+    "学校・校門前",
+    "BG042_000",
+    "BG042_000",
+    "BG042_000"
+   ],
+   "uses_186": true,
+   "uses_187": true
+  },
+  {
+   "fn": "0x11FD9",
+   "instr": 194,
+   "callers": 28,
+   "titles": [
+    "学校・屋上",
+    "BG043_000",
+    "BG043_000",
+    "BG043_500"
+   ],
+   "uses_186": true,
+   "uses_187": true
+  },
+  {
+   "fn": "0x12218",
+   "instr": 132,
+   "callers": 7,
+   "titles": [
+    "学校・階段",
+    "BG044_000",
+    "BG044_000",
+    "BG044_600"
+   ],
+   "uses_186": true,
+   "uses_187": true
+  },
+  {
+   "fn": "0x123BB",
+   "instr": 125,
+   "callers": 0,
+   "titles": [
+    "学校・放送室",
+    "BG045_000",
+    "BG045_000",
+    "BG045_000"
+   ],
+   "uses_186": true,
+   "uses_187": true
+  },
+  {
+   "fn": "0x12542",
+   "instr": 125,
+   "callers": 65,
+   "titles": [
+    "悠馬のアパートの部屋",
+    "BG046_000",
+    "BG046_000",
+    "BG046_000"
+   ],
+   "uses_186": true,
+   "uses_187": true
+  },
+  {
+   "fn": "0x126D1",
+   "instr": 161,
+   "callers": 24,
+   "titles": [
+    "アパートの外",
+    "BG047_000",
+    "BG047_000",
+    "BG047_000"
+   ],
+   "uses_186": true,
+   "uses_187": true
+  },
+  {
+   "fn": "0x128A0",
+   "instr": 324,
+   "callers": 61,
+   "titles": [
+    "商店街",
+    "BG048_000",
+    "BG048_000",
+    "BG048_500"
+   ],
+   "uses_186": true,
+   "uses_187": true
+  },
+  {
+   "fn": "0x12C23",
+   "instr": 125,
+   "callers": 0,
+   "titles": [
+    "商店街・路地裏",
+    "BG049_000",
+    "BG049_000",
+    "BG049_000"
+   ],
+   "uses_186": true,
+   "uses_187": true
+  },
+  {
+   "fn": "0x12DAC",
+   "instr": 189,
+   "callers": 61,
+   "titles": [
+    "海沿いの道",
+    "BG050_000",
+    "BG050_000",
+    "BG050_000"
+   ],
+   "uses_186": true,
+   "uses_187": true
+  },
+  {
+   "fn": "0x12FB3",
+   "instr": 149,
+   "callers": 3,
+   "titles": [
+    "商店街・銭湯「はなのゆ」",
+    "BG051_000",
+    "BG051_020",
+    "BG051_020"
+   ],
+   "uses_186": true,
+   "uses_187": true
+  },
+  {
+   "fn": "0x13176",
+   "instr": 125,
+   "callers": 0,
+   "titles": [
+    "商店街・銭湯「はなのゆ」・内部",
+    "BG052_000",
+    "BG052_000",
+    "BG052_000"
+   ],
+   "uses_186": true,
+   "uses_187": true
+  },
+  {
+   "fn": "0x1330F",
+   "instr": 125,
+   "callers": 0,
+   "titles": [
+    "商店街・銭湯「はなのゆ」・女湯、脱衣所",
+    "BG053_000",
+    "BG053_000",
+    "BG053_000"
+   ],
+   "uses_186": true,
+   "uses_187": true
+  },
+  {
+   "fn": "0x134B0",
+   "instr": 161,
+   "callers": 2,
+   "titles": [
+    "公園",
+    "BG061_000",
+    "BG061_000",
+    "BG061_000"
+   ],
+   "uses_186": true,
+   "uses_187": true
+  },
+  {
+   "fn": "0x13677",
+   "instr": 170,
+   "callers": 285,
+   "titles": [
+    "空",
+    "BG062_000",
+    "BG062_500",
+    "BG062_501"
+   ],
+   "uses_186": true,
+   "uses_187": true
+  },
+  {
+   "fn": "0x138A6",
+   "instr": 119,
+   "callers": 41,
+   "titles": [
+    "空",
+    "BG062_025",
+    "BG062_025",
+    "BG062_025"
+   ],
+   "uses_186": true,
+   "uses_187": true
+  },
+  {
+   "fn": "0x13A17",
+   "instr": 132,
+   "callers": 30,
+   "titles": [
+    "空",
+    "BG063_000",
+    "BG063_000",
+    "BG062_600"
+   ],
+   "uses_186": true,
+   "uses_187": true
+  },
+  {
+   "fn": "0x13BB2",
+   "instr": 125,
+   "callers": 5,
+   "titles": [
+    "空",
+    "BG063_100",
+    "BG063_100",
+    "BG063_100"
+   ],
+   "uses_186": true,
+   "uses_187": true
+  },
+  {
+   "fn": "0x13D30",
+   "instr": 143,
+   "callers": 8,
+   "titles": [
+    "空",
+    "BG063_025",
+    "BG063_025",
+    "BG063_025"
+   ],
+   "uses_186": true,
+   "uses_187": true
+  },
+  {
+   "fn": "0x13ED1",
+   "instr": 205,
+   "callers": 44,
+   "titles": [
+    "灯台・周辺",
+    "BG064_000",
+    "BG064_000",
+    "BG064_500"
+   ],
+   "uses_186": true,
+   "uses_187": true
+  },
+  {
+   "fn": "0x14116",
+   "instr": 125,
+   "callers": 0,
+   "titles": [
+    "灯台・バルコニー",
+    "BG065_000",
+    "BG065_000",
+    "BG065_000"
+   ],
+   "uses_186": true,
+   "uses_187": true
+  },
+  {
+   "fn": "0x142A1",
+   "instr": 191,
+   "callers": 46,
+   "titles": [
+    "海岸",
+    "BG066_000",
+    "BG066_000",
+    "BG066_000"
+   ],
+   "uses_186": true,
+   "uses_187": true
+  },
+  {
+   "fn": "0x144A4",
+   "instr": 154,
+   "callers": 5,
+   "titles": [
+    "風車",
+    "BG070_000",
+    "BG070_000",
+    "BG070_000"
+   ],
+   "uses_186": true,
+   "uses_187": true
+  },
+  {
+   "fn": "0x1464D",
+   "instr": 154,
+   "callers": 3,
+   "titles": [
+    "風車",
+    "BG071_000",
+    "BG071_000",
+    "BG071_000"
+   ],
+   "uses_186": true,
+   "uses_187": true
+  },
+  {
+   "fn": "0x147F6",
+   "instr": 118,
+   "callers": 29,
+   "titles": [
+    "異世界・森",
+    "BG080_000",
+    "BG080_000",
+    "BG080_000"
+   ],
+   "uses_186": true,
+   "uses_187": true
+  },
+  {
+   "fn": "0x1495E",
+   "instr": 175,
+   "callers": 121,
+   "titles": [
+    "空",
+    "BG085_000",
+    "BG085_001",
+    "BG085_000"
+   ],
+   "uses_186": true,
+   "uses_187": true
+  },
+  {
+   "fn": "0x14BC3",
+   "instr": 52,
+   "callers": 6,
+   "titles": [
+    "一本道",
+    "BG100_000",
+    "BG100_000",
+    "b"
+   ],
+   "uses_186": true,
+   "uses_187": true
+  },
+  {
+   "fn": "0x14C58",
+   "instr": 52,
+   "callers": 4,
+   "titles": [
+    "御魂送り・春",
+    "BG101_000",
+    "BG101_000",
+    "b"
+   ],
+   "uses_186": true,
+   "uses_187": true
+  },
+  {
+   "fn": "0x14CF3",
+   "instr": 52,
+   "callers": 6,
+   "titles": [
+    "御魂送り・夏",
+    "BG102_000",
+    "BG102_000",
+    "b"
+   ],
+   "uses_186": true,
+   "uses_187": true
+  },
+  {
+   "fn": "0x14D8E",
+   "instr": 52,
+   "callers": 7,
+   "titles": [
+    "御魂送り・夏・空",
+    "BG102_001",
+    "BG102_001",
+    "b"
+   ],
+   "uses_186": true,
+   "uses_187": true
+  },
+  {
+   "fn": "0x14E2D",
+   "instr": 60,
+   "callers": 2,
+   "titles": [
+    "秋の世界",
+    "BG103_000",
+    "BG103_000",
+    "b"
+   ],
+   "uses_186": true,
+   "uses_187": true
+  },
+  {
+   "fn": "0x14ED5",
+   "instr": 59,
+   "callers": 18,
+   "titles": [
+    "一本道・暗闇の木立",
+    "BG104_000",
+    "BG104_100",
+    "BG104_000"
+   ],
+   "uses_186": true,
+   "uses_187": true
+  },
+  {
+   "fn": "0x14F94",
+   "instr": 59,
+   "callers": 2,
+   "titles": [
+    "異世界・空",
+    "BG105_000",
+    "BG105_010",
+    "BG105_000"
+   ],
+   "uses_186": true,
+   "uses_187": true
+  }
+ ]
+}
