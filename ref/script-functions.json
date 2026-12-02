@@ -22497,10 +22497,10 @@
     "BG003_000"
    ],
    "sig": "(none)",
-   "purpose": "背景装载：厨房（默认素材 `BG003_000`，变体 BG003_000/BG003_010/BG003_020）",
-   "purpose_evidence": "0x0EB4F pushstring '厨房' → call 0x3AAEF；默认背景写 global[62]；体内 BG 串 BG003_000/BG003_010/BG003_020",
-   "purpose_next": null,
-   "purpose_confidence": "G"
+   "purpose": "**背景装载（`厨房`／`BG003_*`，K2 骨架：3 个变体）**：`0x3AAEF('厨房')` 设地点名（`0x0EB56`）→ `g862 = 1`（`0x0EB5D`）→ `0x15486(false,false)` 清场 → `arg4` 缺省 640 → 按 `slot253 == -1`（`0x0EB7A`）、`slot252 == 1`（`0x0EBA2`）、`slot252 == 2`（`0x0EBB6`）、`slot252 == 3`（`0x0EBCA`） 选素材写 **`g62`**：`BG003_000`/`BG003_010`/`BG003_020` → `0x3DB1F(g62, false, 50, arg1..arg5, false)`（`0x0EC8A`）载 prim 186 → `g62 += 'b'`（`0x0EC92`）→ `0x3DC4A(...)`（`0x0ECAB`）载 prim 187。**附加调用**：`0x419B9`（停环境音）0 处（``）；`0x4F0B9`（槽组调度）2 处（`0x0EC44`/`0x0EC74`）。",
+   "purpose_evidence": "initstack[9,0]（args 槽 246..254 = arg1..arg9）；`0x0EB4F` pushstring '厨房' / `0x0EB56` call 0x3AAEF；`0x0EB5D` popglobal g862（= 1）；清场 `0x15486`：`0x0EB62`；比较 `0x0EB7A`：slot 253 == -1；比较 `0x0EBA2`：slot 252 == 1；比较 `0x0EBB6`：slot 252 == 2；比较 `0x0EBCA`：slot 252 == 3；`0x0EB83` pushstring 'BG003_000'；`0x0EBFB` pushstring 'BG003_000'；`0x0EC0F` pushstring 'BG003_000'；`0x0EC2E` pushstring 'BG003_010'；`0x0EC5E` pushstring 'BG003_020'；`0x0EC8A` call 0x3DB1F（prim 186）；`0x0EC92` pushstring 'b'；`0x0ECAB` call 0x3DC4A（prim 187）；`0x0EC44` call 0x4F0B9（槽组调度）；`0x0EC74` call 0x4F0B9（槽组调度）。",
+   "purpose_next": "本条按「家族模板 + 冻结常量表」写：骨架已对 5 个同族成员逐条手读（`0x13677`/`0x0E9AA`/`0x147F6`/`0x138A6`/`0x10632`），本条的素材串/比较对/装载点全部取自 `ref/script-bg-constants.json`（每项带地址）；**分支的完整触发顺序未逐条抄**（如需 100% 等价，下一步按地址逐段抄该函数）。`g859`/`g860` 语义未定（台账已记）。",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x0ECB7",
@@ -22670,10 +22670,10 @@
     "BG006_500"
    ],
    "sig": "(none)",
-   "purpose": "背景装载：澪の部屋（默认素材 `BG006_000`，变体 BG006_000/BG006_010/BG006_011/BG006_020/BG006_030/BG006_500）",
-   "purpose_evidence": "0x0F346 pushstring '澪の部屋' → call 0x3AAEF；默认背景写 global[62]；体内 BG 串 BG006_000/BG006_010/BG006_011/BG006_020/BG006_030/BG006_500",
-   "purpose_next": null,
-   "purpose_confidence": "G"
+   "purpose": "**背景装载（`澪の部屋`／`BG006_*`，K2 骨架：6 个变体）**：`0x3AAEF('澪の部屋')` 设地点名（`0x0F351`）→ `g862 = 1`（`0x0F358`）→ `0x15486(false,false)` 清场 → `arg4` 缺省 640 → 按 `slot253 == -1`（`0x0F375`）、`slot252 == 1`（`0x0F39D`）、`slot252 == 2`（`0x0F3B1`）、`slot252 == 3`（`0x0F3C5`）、`slot254 == 1`（`0x0F40C`）、`slot254 == 1`（`0x0F449`）、`slot254 == 1`（`0x0F492`） 选素材写 **`g62`**：`BG006_000`/`BG006_010`/`BG006_011`/`BG006_020`/`BG006_030`/`BG006_500` → `0x3DB1F(g62, false, 50, arg1..arg5, false)`（`0x0F4DA`）载 prim 186 → `g62 += 'b'`（`0x0F4E2`）→ `0x3DC4A(...)`（`0x0F4FB`）载 prim 187。**附加调用**：`0x419B9`（停环境音）0 处（``）；`0x4F0B9`（槽组调度）2 处（`0x0F47B`/`0x0F4C4`）。",
+   "purpose_evidence": "initstack[9,0]（args 槽 246..254 = arg1..arg9）；`0x0F346` pushstring '澪の部屋' / `0x0F351` call 0x3AAEF；`0x0F358` popglobal g862（= 1）；清场 `0x15486`：`0x0F35D`；比较 `0x0F375`：slot 253 == -1；比较 `0x0F39D`：slot 252 == 1；比较 `0x0F3B1`：slot 252 == 2；比较 `0x0F3C5`：slot 252 == 3；比较 `0x0F40C`：slot 254 == 1；比较 `0x0F449`：slot 254 == 1；比较 `0x0F492`：slot 254 == 1；`0x0F37E` pushstring 'BG006_000'；`0x0F3F6` pushstring 'BG006_000'；`0x0F414` pushstring 'BG006_500'；`0x0F428` pushstring 'BG006_000'；`0x0F451` pushstring 'BG006_011'；`0x0F465` pushstring 'BG006_010'；`0x0F49A` pushstring 'BG006_030'；`0x0F4AE` pushstring 'BG006_020'；`0x0F4DA` call 0x3DB1F（prim 186）；`0x0F4E2` pushstring 'b'；`0x0F4FB` call 0x3DC4A（prim 187）；`0x0F47B` call 0x4F0B9（槽组调度）；`0x0F4C4` call 0x4F0B9（槽组调度）。",
+   "purpose_next": "本条按「家族模板 + 冻结常量表」写：骨架已对 5 个同族成员逐条手读（`0x13677`/`0x0E9AA`/`0x147F6`/`0x138A6`/`0x10632`），本条的素材串/比较对/装载点全部取自 `ref/script-bg-constants.json`（每项带地址）；**分支的完整触发顺序未逐条抄**（如需 100% 等价，下一步按地址逐段抄该函数）。`g859`/`g860` 语义未定（台账已记）。",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x0F502",
@@ -23283,10 +23283,10 @@
     "BG031_001"
    ],
    "sig": "(none)",
-   "purpose": "背景装载：とある名もないふたりの話・遊郭のある町（默认素材 `BG031_000`，变体 BG031_000/BG031_001）",
-   "purpose_evidence": "0x10E75 pushstring 'とある名もないふたりの話・遊郭のある町' → call 0x3AAEF；默认背景写 global[62]；体内 BG 串 BG031_000/BG031_001",
-   "purpose_next": null,
-   "purpose_confidence": "G"
+   "purpose": "**背景装载（`とある名もないふたりの話・遊郭のある町`／`BG031_*`，K2 骨架：2 个变体）**：`0x3AAEF('とある名もないふたりの話・遊郭のある町')` 设地点名（`0x10E9E`）→ `g862 = 0`（`0x10EA5`）→ `0x15486(false,false)` 清场 → `arg4` 缺省 640 → 按 `slot253 == -1`（`0x10EC2`）、`slot252 == 1`（`0x10EEA`）、`slot252 == 2`（`0x10EFE`）、`slot252 == 3`（`0x10F12`）、`slot251 == 1`（`0x10F66`）、`slot251 == 1`（`0x10FB0`）、`slot251 == 1`（`0x10FFA`） 选素材写 **`g62`**：`BG031_000`/`BG031_001` → `0x3DB1F(g62, false, 50, arg1..arg5, false)`（`0x11036`）载 prim 186 → `g62 += 'b'`（`0x1103E`）→ `0x3DC4A(...)`（`0x11057`）载 prim 187。**附加调用**：`0x419B9`（停环境音）3 处（`0x10F5F`/`0x10FA9`/`0x10FF3`）；`0x4F0B9`（槽组调度）0 处（``）。",
+   "purpose_evidence": "initstack[9,0]（args 槽 246..254 = arg1..arg9）；`0x10E75` pushstring 'とある名もないふたりの話・遊郭のある町' / `0x10E9E` call 0x3AAEF；`0x10EA5` popglobal g862（= 0）；清场 `0x15486`：`0x10EAA`；比较 `0x10EC2`：slot 253 == -1；比较 `0x10EEA`：slot 252 == 1；比较 `0x10EFE`：slot 252 == 2；比较 `0x10F12`：slot 252 == 3；比较 `0x10F66`：slot 251 == 1；比较 `0x10FB0`：slot 251 == 1；比较 `0x10FFA`：slot 251 == 1；`0x10ECB` pushstring 'BG031_000'；`0x10F43` pushstring 'BG031_000'；`0x10F6E` pushstring 'BG031_001'；`0x10F82` pushstring 'BG031_000'；`0x10FB8` pushstring 'BG031_001'；`0x10FCC` pushstring 'BG031_000'；`0x11002` pushstring 'BG031_001'；`0x11016` pushstring 'BG031_000'；`0x11036` call 0x3DB1F（prim 186）；`0x1103E` pushstring 'b'；`0x11057` call 0x3DC4A（prim 187）；`0x10F5F` call 0x419B9（停环境音）；`0x10FA9` call 0x419B9（停环境音）；`0x10FF3` call 0x419B9（停环境音）。",
+   "purpose_next": "本条按「家族模板 + 冻结常量表」写：骨架已对 5 个同族成员逐条手读（`0x13677`/`0x0E9AA`/`0x147F6`/`0x138A6`/`0x10632`），本条的素材串/比较对/装载点全部取自 `ref/script-bg-constants.json`（每项带地址）；**分支的完整触发顺序未逐条抄**（如需 100% 等价，下一步按地址逐段抄该函数）。`g859`/`g860` 语义未定（台账已记）。",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x1120A",
@@ -23420,10 +23420,10 @@
     "BG041_600"
    ],
    "sig": "(none)",
-   "purpose": "背景装载：学校・廊下（默认素材 `BG041_000`，变体 BG041_000/BG041_001/BG041_010/BG041_020/BG041_030/BG041_600）",
-   "purpose_evidence": "0x11AD4 pushstring '学校・廊下' → call 0x3AAEF；默认背景写 global[62]；体内 BG 串 BG041_000/BG041_001/BG041_010/BG041_020/BG041_030/BG041_600",
-   "purpose_next": null,
-   "purpose_confidence": "G"
+   "purpose": "**背景装载（`学校・廊下`／`BG041_*`，K2 骨架：6 个变体）**：`0x3AAEF('学校・廊下')` 设地点名（`0x11AE1`）→ `g862 = 1`（`0x11AE8`）→ `0x15486(false,false)` 清场 → `arg4` 缺省 640 → 按 `slot253 == -1`（`0x11B05`）、`slot252 == 1`（`0x11B2D`）、`slot252 == 2`（`0x11B41`）、`slot252 == 3`（`0x11B55`）、`slot254 == 100`（`0x11BB7`）、`slot254 == 1`（`0x11CCD`） 选素材写 **`g62`**：`BG041_000`/`BG041_001`/`BG041_010`/`BG041_020`/`BG041_030`/`BG041_600` → `0x3DB1F(g62, false, 50, arg1..arg5, false)`（`0x11D15`）载 prim 186 → `g62 += 'b'`（`0x11D1D`）→ `0x3DC4A(...)`（`0x11D36`）载 prim 187。**附加调用**：`0x419B9`（停环境音）5 处（`0x11BDA`/`0x11C44`/`0x11C50`/`0x11C70`/`0x11C9B`）；`0x4F0B9`（槽组调度）2 处（`0x11CB6`/`0x11CFF`）。",
+   "purpose_evidence": "initstack[9,0]（args 槽 246..254 = arg1..arg9）；`0x11AD4` pushstring '学校・廊下' / `0x11AE1` call 0x3AAEF；`0x11AE8` popglobal g862（= 1）；清场 `0x15486`：`0x11AED`；比较 `0x11B05`：slot 253 == -1；比较 `0x11B2D`：slot 252 == 1；比较 `0x11B41`：slot 252 == 2；比较 `0x11B55`：slot 252 == 3；比较 `0x11BB7`：slot 254 == 100；比较 `0x11CCD`：slot 254 == 1；`0x11B0E` pushstring 'BG041_000'；`0x11B86` pushstring 'BG041_000'；`0x11BBF` pushstring 'BG041_600'；`0x11BDF` pushstring 'BG041_000'；`0x11C55` pushstring 'BG041_001'；`0x11C75` pushstring 'BG041_000'；`0x11CA0` pushstring 'BG041_010'；`0x11CD5` pushstring 'BG041_030'；`0x11CE9` pushstring 'BG041_020'；`0x11D15` call 0x3DB1F（prim 186）；`0x11D1D` pushstring 'b'；`0x11D36` call 0x3DC4A（prim 187）；`0x11BDA` call 0x419B9（停环境音）；`0x11C44` call 0x419B9（停环境音）；`0x11C50` call 0x419B9（停环境音）；`0x11C70` call 0x419B9（停环境音）；`0x11C9B` call 0x419B9（停环境音）；`0x11CB6` call 0x4F0B9（槽组调度）；`0x11CFF` call 0x4F0B9（槽组调度）。",
+   "purpose_next": "本条按「家族模板 + 冻结常量表」写：骨架已对 5 个同族成员逐条手读（`0x13677`/`0x0E9AA`/`0x147F6`/`0x138A6`/`0x10632`），本条的素材串/比较对/装载点全部取自 `ref/script-bg-constants.json`（每项带地址）；**分支的完整触发顺序未逐条抄**（如需 100% 等价，下一步按地址逐段抄该函数）。`g859`/`g860` 语义未定（台账已记）。",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x11D3D",
@@ -23700,10 +23700,10 @@
     "BG051_020"
    ],
    "sig": "(none)",
-   "purpose": "背景装载：商店街・銭湯「はなのゆ」（默认素材 `BG051_000`，变体 BG051_000/BG051_020）",
-   "purpose_evidence": "0x12FB6 pushstring '商店街・銭湯「はなのゆ」' → call 0x3AAEF；默认背景写 global[62]；体内 BG 串 BG051_000/BG051_020",
-   "purpose_next": null,
-   "purpose_confidence": "G"
+   "purpose": "**背景装载（`商店街・銭湯「はなのゆ」`／`BG051_*`，K2 骨架：2 个变体）**：`0x3AAEF('商店街・銭湯「はなのゆ」')` 设地点名（`0x12FD1`）→ `g862 = 0`（`0x12FD8`）→ `0x15486(false,false)` 清场 → `arg4` 缺省 640 → 按 `slot253 == -1`（`0x12FF5`）、`slot252 == 1`（`0x1301D`）、`slot252 == 2`（`0x13031`）、`slot252 == 3`（`0x13045`）、`slot254 == 1`（`0x13106`） 选素材写 **`g62`**：`BG051_000`/`BG051_020` → `0x3DB1F(g62, false, 50, arg1..arg5, false)`（`0x1314E`）载 prim 186 → `g62 += 'b'`（`0x13156`）→ `0x3DC4A(...)`（`0x1316F`）载 prim 187。**附加调用**：`0x419B9`（停环境音）4 处（`0x13091`/`0x130BC`/`0x130F3`/`0x130FF`）；`0x4F0B9`（槽组调度）2 处（`0x130D7`/`0x13138`）。",
+   "purpose_evidence": "initstack[9,0]（args 槽 246..254 = arg1..arg9）；`0x12FB6` pushstring '商店街・銭湯「はなのゆ」' / `0x12FD1` call 0x3AAEF；`0x12FD8` popglobal g862（= 0）；清场 `0x15486`：`0x12FDD`；比较 `0x12FF5`：slot 253 == -1；比较 `0x1301D`：slot 252 == 1；比较 `0x13031`：slot 252 == 2；比较 `0x13045`：slot 252 == 3；比较 `0x13106`：slot 254 == 1；`0x12FFE` pushstring 'BG051_000'；`0x13076` pushstring 'BG051_020'；`0x13096` pushstring 'BG051_020'；`0x130C1` pushstring 'BG051_020'；`0x1310E` pushstring 'BG051_020'；`0x13122` pushstring 'BG051_020'；`0x1314E` call 0x3DB1F（prim 186）；`0x13156` pushstring 'b'；`0x1316F` call 0x3DC4A（prim 187）；`0x13091` call 0x419B9（停环境音）；`0x130BC` call 0x419B9（停环境音）；`0x130F3` call 0x419B9（停环境音）；`0x130FF` call 0x419B9（停环境音）；`0x130D7` call 0x4F0B9（槽组调度）；`0x13138` call 0x4F0B9（槽组调度）。",
+   "purpose_next": "本条按「家族模板 + 冻结常量表」写：骨架已对 5 个同族成员逐条手读（`0x13677`/`0x0E9AA`/`0x147F6`/`0x138A6`/`0x10632`），本条的素材串/比较对/装载点全部取自 `ref/script-bg-constants.json`（每项带地址）；**分支的完整触发顺序未逐条抄**（如需 100% 等价，下一步按地址逐段抄该函数）。`g859`/`g860` 语义未定（台账已记）。",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x134B0",
@@ -23871,10 +23871,10 @@
     "BG063_100"
    ],
    "sig": "(none)",
-   "purpose": "背景装载：空（默认素材 `BG063_100`，变体 BG063_100/BG063_110/BG063_120/BG105_010）",
-   "purpose_evidence": "0x13BB5 pushstring '空' → call 0x3AAEF；默认背景写 global[62]；体内 BG 串 BG063_100/BG063_110/BG063_120/BG105_010",
-   "purpose_next": null,
-   "purpose_confidence": "G"
+   "purpose": "**背景装载（`空`／`BG063_*`，K2 骨架：4 个变体）**：`0x3AAEF('空')` 设地点名（`0x13BBA`）→ `g862 = 0`（`0x13BC1`）→ `0x15486(false,false)` 清场 → `arg4` 缺省 640 → 按 `slot253 == -1`（`0x13BDE`）、`slot252 == 1`（`0x13C06`）、`slot252 == 2`（`0x13C1A`）、`slot252 == 3`（`0x13C2E`）、`slot254 == 1000`（`0x13CBF`） 选素材写 **`g62`**：`BG063_100`/`BG063_110`/`BG063_120`/`BG105_010` → `0x3DB1F(g62, false, 50, arg1..arg5, false)`（`0x13D08`）载 prim 186 → `g62 += 'b'`（`0x13D10`）→ `0x3DC4A(...)`（`0x13D29`）载 prim 187。**附加调用**：`0x419B9`（停环境音）0 处（``）；`0x4F0B9`（槽组调度）2 处（`0x13CA8`/`0x13CF2`）。",
+   "purpose_evidence": "initstack[9,0]（args 槽 246..254 = arg1..arg9）；`0x13BB5` pushstring '空' / `0x13BBA` call 0x3AAEF；`0x13BC1` popglobal g862（= 0）；清场 `0x15486`：`0x13BC6`；比较 `0x13BDE`：slot 253 == -1；比较 `0x13C06`：slot 252 == 1；比较 `0x13C1A`：slot 252 == 2；比较 `0x13C2E`：slot 252 == 3；比较 `0x13CBF`：slot 254 == 1000；`0x13BE7` pushstring 'BG063_100'；`0x13C5F` pushstring 'BG063_100'；`0x13C73` pushstring 'BG063_100'；`0x13C92` pushstring 'BG063_110'；`0x13CC8` pushstring 'BG105_010'；`0x13CDC` pushstring 'BG063_120'；`0x13D08` call 0x3DB1F（prim 186）；`0x13D10` pushstring 'b'；`0x13D29` call 0x3DC4A（prim 187）；`0x13CA8` call 0x4F0B9（槽组调度）；`0x13CF2` call 0x4F0B9（槽组调度）。",
+   "purpose_next": "本条按「家族模板 + 冻结常量表」写：骨架已对 5 个同族成员逐条手读（`0x13677`/`0x0E9AA`/`0x147F6`/`0x138A6`/`0x10632`），本条的素材串/比较对/装载点全部取自 `ref/script-bg-constants.json`（每项带地址）；**分支的完整触发顺序未逐条抄**（如需 100% 等价，下一步按地址逐段抄该函数）。`g859`/`g860` 语义未定（台账已记）。",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x13D30",
@@ -24011,10 +24011,10 @@
     "BG070_000"
    ],
    "sig": "(none)",
-   "purpose": "背景装载：風車（默认素材 `BG070_000`）",
-   "purpose_evidence": "0x144A7 pushstring '風車' → call 0x3AAEF；默认背景写 global[62]；体内 BG 串 BG070_000",
-   "purpose_next": null,
-   "purpose_confidence": "G"
+   "purpose": "**背景装载（`風車`／`BG070_*`，K2 骨架：1 个变体）**：`0x3AAEF('風車')` 设地点名（`0x144AE`）→ `g862 = 0`（`0x144B5`）→ `0x15486(false,false)` 清场 → `arg4` 缺省 640 → 按 `slot253 == -1`（`0x144D2`）、`slot252 == 1`（`0x144FA`）、`slot252 == 2`（`0x1450E`）、`slot252 == 3`（`0x14522`） 选素材写 **`g62`**：`BG070_000` → `0x3DB1F(g62, false, 50, arg1..arg5, false)`（`0x14625`）载 prim 186 → `g62 += 'b'`（`0x1462D`）→ `0x3DC4A(...)`（`0x14646`）载 prim 187。**附加调用**：`0x419B9`（停环境音）6 处（`0x1456E`/`0x1457A`/`0x145A5`/`0x145B1`/`0x145E8`/`0x145F4`）；`0x4F0B9`（槽组调度）2 处（`0x145CC`/`0x1460F`）。",
+   "purpose_evidence": "initstack[9,0]（args 槽 246..254 = arg1..arg9）；`0x144A7` pushstring '風車' / `0x144AE` call 0x3AAEF；`0x144B5` popglobal g862（= 0）；清场 `0x15486`：`0x144BA`；比较 `0x144D2`：slot 253 == -1；比较 `0x144FA`：slot 252 == 1；比较 `0x1450E`：slot 252 == 2；比较 `0x14522`：slot 252 == 3；`0x144DB` pushstring 'BG070_000'；`0x14553` pushstring 'BG070_000'；`0x1457F` pushstring 'BG070_000'；`0x145B6` pushstring 'BG070_000'；`0x145F9` pushstring 'BG070_000'；`0x14625` call 0x3DB1F（prim 186）；`0x1462D` pushstring 'b'；`0x14646` call 0x3DC4A（prim 187）；`0x1456E` call 0x419B9（停环境音）；`0x1457A` call 0x419B9（停环境音）；`0x145A5` call 0x419B9（停环境音）；`0x145B1` call 0x419B9（停环境音）；`0x145E8` call 0x419B9（停环境音）；`0x145F4` call 0x419B9（停环境音）；`0x145CC` call 0x4F0B9（槽组调度）；`0x1460F` call 0x4F0B9（槽组调度）。",
+   "purpose_next": "本条按「家族模板 + 冻结常量表」写：骨架已对 5 个同族成员逐条手读（`0x13677`/`0x0E9AA`/`0x147F6`/`0x138A6`/`0x10632`），本条的素材串/比较对/装载点全部取自 `ref/script-bg-constants.json`（每项带地址）；**分支的完整触发顺序未逐条抄**（如需 100% 等价，下一步按地址逐段抄该函数）。`g859`/`g860` 语义未定（台账已记）。",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x1464D",
@@ -24046,10 +24046,10 @@
     "BG071_000"
    ],
    "sig": "(none)",
-   "purpose": "背景装载：風車（默认素材 `BG071_000`，变体 BG071_000/BG071_020）",
-   "purpose_evidence": "0x14650 pushstring '風車' → call 0x3AAEF；默认背景写 global[62]；体内 BG 串 BG071_000/BG071_020",
-   "purpose_next": null,
-   "purpose_confidence": "G"
+   "purpose": "**背景装载（`風車`／`BG071_*`，K2 骨架：2 个变体）**：`0x3AAEF('風車')` 设地点名（`0x14657`）→ `g862 = 0`（`0x1465E`）→ `0x15486(false,false)` 清场 → `arg4` 缺省 640 → 按 `slot253 == -1`（`0x1467B`）、`slot252 == 1`（`0x146A3`）、`slot252 == 2`（`0x146B7`）、`slot252 == 3`（`0x146CB`） 选素材写 **`g62`**：`BG071_000`/`BG071_020` → `0x3DB1F(g62, false, 50, arg1..arg5, false)`（`0x147CE`）载 prim 186 → `g62 += 'b'`（`0x147D6`）→ `0x3DC4A(...)`（`0x147EF`）载 prim 187。**附加调用**：`0x419B9`（停环境音）6 处（`0x14717`/`0x14723`/`0x1474E`/`0x1475A`/`0x14791`/`0x1479D`）；`0x4F0B9`（槽组调度）2 处（`0x14775`/`0x147B8`）。",
+   "purpose_evidence": "initstack[9,0]（args 槽 246..254 = arg1..arg9）；`0x14650` pushstring '風車' / `0x14657` call 0x3AAEF；`0x1465E` popglobal g862（= 0）；清场 `0x15486`：`0x14663`；比较 `0x1467B`：slot 253 == -1；比较 `0x146A3`：slot 252 == 1；比较 `0x146B7`：slot 252 == 2；比较 `0x146CB`：slot 252 == 3；`0x14684` pushstring 'BG071_000'；`0x146FC` pushstring 'BG071_000'；`0x14728` pushstring 'BG071_000'；`0x1475F` pushstring 'BG071_000'；`0x147A2` pushstring 'BG071_020'；`0x147CE` call 0x3DB1F（prim 186）；`0x147D6` pushstring 'b'；`0x147EF` call 0x3DC4A（prim 187）；`0x14717` call 0x419B9（停环境音）；`0x14723` call 0x419B9（停环境音）；`0x1474E` call 0x419B9（停环境音）；`0x1475A` call 0x419B9（停环境音）；`0x14791` call 0x419B9（停环境音）；`0x1479D` call 0x419B9（停环境音）；`0x14775` call 0x4F0B9（槽组调度）；`0x147B8` call 0x4F0B9（槽组调度）。",
+   "purpose_next": "本条按「家族模板 + 冻结常量表」写：骨架已对 5 个同族成员逐条手读（`0x13677`/`0x0E9AA`/`0x147F6`/`0x138A6`/`0x10632`），本条的素材串/比较对/装载点全部取自 `ref/script-bg-constants.json`（每项带地址）；**分支的完整触发顺序未逐条抄**（如需 100% 等价，下一步按地址逐段抄该函数）。`g859`/`g860` 语义未定（台账已记）。",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x147F6",
@@ -42152,10 +42152,10 @@
    "immediates_n": 5,
    "strings": [],
    "sig": "(none)",
-   "purpose": "**个别イベント（子场景）分派器**：置 `global[833]=1`，按 `global[896]` 与 arg1 选 10 个子场景体之一",
-   "purpose_evidence": "0x2A3B2 global[833]=1；0x2A3B7/0x2A3CC/0x2A3FF… 对 global[896] 逐值比较，再按 arg1 分派；被调 4018227=0x3D5033、4059061=0x3DEFB5、4090010=0x3E689A… 共 10 个子场景体；80 条指令、1 调用点",
-   "purpose_next": "global[896] 的取值来源（选择支？回想？）未定，下一步找 pushglobal 896 的写入者",
-   "purpose_confidence": "G"
+   "purpose": "**个别イベント（子场景）分派器**（1 参 = 子编号）：先置 `g833 = 1`，再按 `g896`（场景组 1..5）与 `arg1`（组内编号）调对应的剧情场景体 —— 组 1 → `0x3D5033`；组 2：1 → `0x3DEFB5`、2 → `0x3E689A`；组 3：1 → `0x3EB61A`、2 → `0x3F14E5`、3 → `0x3F709C`；组 4：1 → `0x3FBB12`、2 → `0x401314`；组 5：1 → `0x4068C4`、2 → `0x40E37E`",
+   "purpose_evidence": "initstack[1,0]；0x2A3B4 `popglobal 833`（1）。组 1：0x2A3BA `pushint8 1` + 0x2A3BC `eq` + 0x2A3BD `jmpcond 0x2A3CC` → 0x2A3C2 `call 0x3D5033`。组 2：0x2A3CF `pushint8 2` + 0x2A3D1 `eq` + 0x2A3D2 `jmpcond 0x2A3FF` → 0x2A3D9 `pushint8 1` + 0x2A3DC `jmpcond 0x2A3EB` → 0x2A3E1 `call 0x3DEFB5`；0x2A3ED `pushint8 2` + 0x2A3F0 `jmpcond 0x2A3FA` → 0x2A3F5 `call 0x3E689A`。组 3：0x2A402 `pushint8 3` + 0x2A404 `eq` + 0x2A405 `jmpcond 0x2A446` → 1 → 0x2A414 `call 0x3EB61A`；2 → 0x2A428 `call 0x3F14E5`；3 → 0x2A43C `call 0x3F709C`。组 4：0x2A449 `pushint8 4` + 0x2A44B `eq` + 0x2A44C `jmpcond 0x2A479` → 1 → 0x2A45B `call 0x3FBB12`；2 → 0x2A46F `call 0x401314`。组 5：0x2A47C `pushint8 5` + 0x2A47E `eq` + 0x2A47F `jmpcond 0x2A4A7` → 1 → 0x2A48E `call 0x4068C4`；2 → 0x2A4A2 `call 0x40E37E`；0x2A4A7 `ret`",
+   "purpose_next": "① **这条把 A 类「10 条剧情对白事件流」全部串起来了**：`0x3D5033`/`0x3DEFB5`/`0x3E689A`/`0x3EB61A`/`0x3F14E5`/`0x3F709C`/`0x3FBB12`/`0x401314`/`0x4068C4`/`0x40E37E` 正是 §`docs/remaining-g-types.md` 里那 10 条（46,913 条指令），所以「哪些场景属于哪一组」现在有地址级答案；② `g896`（场景组）与 `arg1`（组内编号）的调用侧来源未扫；③ 组 1 只有一个场景体（`0x3D5033` 7,465 条），是最大的一支",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x2A4A9",
@@ -46342,10 +46342,10 @@
    "immediates_n": 7,
    "strings": [],
    "sig": "DissolveWait|GraphLoad|PrimSetNull",
-   "purpose": "图元清空 + 图形装载（PrimSetNull×2、GraphLoad×2、DissolveWait×1；73 条指令）",
-   "purpose_evidence": "syscall 统计：PrimSetNull×2、GraphLoad×2、DissolveWait×1；1 个调用点；写全局 g74,g610",
-   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x235C9, 0x3EB50 与函数体",
-   "purpose_confidence": "G"
+   "purpose": "场景切换装配（8 参）：释放 prim 188/189、`g610 = 0`；`arg2` 归一（false → 1），为 0 时调 `0x4B189(false,false,false)`（立绘槽重算）；`g74` 在 −1 与 0 之间翻转；`arg5` 归一为 1 或 2 后：**1 ⇒ `PrimSetNull(190)` + `GraphLoad(191,false)`，2 ⇒ `PrimSetNull(191)` + `GraphLoad(191,false)`**；随后 `0x3EB50(arg5, arg4, arg7)`、`0x3EBB8(arg5)`；`g67 == false` 时 `DissolveWait(true)`",
+   "purpose_evidence": "initstack[8,0]；0x3EA9D `call 0x235C9`(188)、0x3EAA5 (189)（图元释放三连）→ 0x3EAAC `popglobal 610`（0）。arg2：0x3EAAF `pushstack 253` + 0x3EAB3 `jmpcond 0x3EABC` → 0x3EABA `copystack 253`（1）；0x3EABE `pushint8 0` + 0x3EAC1 `jmpcond 0x3EACE` → 0x3EAC9 `call 0x4B189`(false,false,false)。g74 翻转：0x3EAD1 `pushint8 1` + 0x3EAD4 `eq` + 0x3EAD5 `jmpcond 0x3EAE4` → 0x3EADC `popglobal 74`（1）或 0x3EAE6 `popglobal 74`（0）。arg5 归一：0x3EAEB `pushfalse` + 0x3EAEF `pushint8 1` + 0x3EAF2 `logor` + 0x3EAF3 `jmpcond 0x3EB01` → 0x3EAFA `copystack 248`（1）否则 0x3EB03 `copystack 248`（2）。变体重载：0x3EB09 `eq`（==1）+ 0x3EB0A `jmpcond 0x3EB21` → 0x3EB0F `pushint16 190` + 0x3EB12 `syscall 80`（PrimSetNull）+ 0x3EB15 `pushint16 191` + 0x3EB19 `syscall 22`（GraphLoad 191,false）；否则 0x3EB24 `syscall 80`（PrimSetNull 191）+ 0x3EB2B `syscall 22`（GraphLoad 191,false）。0x3EB32 `pushstack 254` + 0x3EB34 `call 0x3EB50`；0x3EB3B `call 0x3EBB8`；0x3EB43 `pushfalse` + 0x3EB44 `eq`（g67==false）+ 0x3EB45 `jmpcond 0x3EB4E` → 0x3EB4B `syscall 15`（DissolveWait true）；0x3EB4E `ret`",
+   "purpose_next": "① 与 §4.103 的 `0x3E0E5`（背景切换总装）是同一族的「场景切换」：本条管 188/189 释放 + 190/191 变体重载，`0x3E0E5` 管 186/187 —— 两条合起来才是完整切换；② `0x3EB50`（变体参数分发）与 `0x3EBB8` 未读；③ `arg2`/`arg4`（槽247）/`arg7`（槽254）的语义只到「传给下游」；④ `g74` 在 −1/0 之间翻转说明它是一个「奇偶标记」，用途未查",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x3EB50",
@@ -53558,10 +53558,10 @@
     ""
    ],
    "sig": "HistoryGet|PrimSetDraw|TextPrint",
-   "purpose": "图元可见性设置 + 文本打印（HistoryGet×3、PrimSetDraw×3、TextPrint×1；77 条指令）",
-   "purpose_evidence": "syscall 统计：HistoryGet×3、PrimSetDraw×3、TextPrint×1；1 个调用点；写全局 （无）",
-   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x291EB, 0x69AE8 与函数体",
-   "purpose_confidence": "G"
+   "purpose": "历史（回想）三行文字的刷新（2 参 = 行号 / 历史索引）：先 `0x69BDC(行号)`，再按行号取一组 prim 基址（`2510+行`、`20+行`、`26+行`、`2551+行`）；用 `HistoryGet(0/1/2, 历史索引)` 取三段文本；第一段非空时写 `garr[928][行]`、用 `0x291EB(prim, 空串, 第三段)` 算尺寸并 `0x69AE8(prim, 尺寸)`、把该图元设为可画；为空时 `0x69AE8(prim, false)` 并隐藏。第三段非 false 时写 `garr[927][行]` 并显示 `2510+行`；最后 `TextPrint(20+行, 第二段)`",
+   "purpose_evidence": "initstack[2,8]；0x69C33 `call 0x69BDC`(行号)。基址计算：0x69C38 `pushint16 2510` + 0x69C3D `add` + 0x69C3E `copystack 0`；0x69C40 `pushint8 20` + 0x69C44 `add` + 0x69C45 `copystack 1`；0x69C47 `pushint8 26` + 0x69C4B `add` + 0x69C4C `copystack 2`；0x69C4E `pushint16 2551` + 0x69C53 `add` + 0x69C54 `copystack 3`。取历史：0x69C5A `syscall 25`（HistoryGet 0,索引）+ 0x69C5E `copystack 4`；0x69C64（1）→ slot5；0x69C6E（2）→ slot6。第一段：0x69C76 `pushstring ''` + 0x69C79 `neq` + 0x69C7A `jmpcond 0x69CA9` → 非空时 0x69C83 `garr_write`（garr[928][行] = slot4）+ 0x69C8C `call 0x291EB`(slot3,slot4,slot6) + 0x69C92 `copystack 7` + 0x69C98 `call 0x69AE8`(slot3,slot7) + 0x69CA1 `syscall 79`（PrimSetDraw slot3,1）；空则 0x69CAA `copystack 7`（false）+ 0x69CB0 `call 0x69AE8`(slot3,false) + 0x69CB9 `syscall 79`（slot3,0）。第三段：0x69CBE `pushfalse` + 0x69CBF `neq` + 0x69CC0 `jmpcond 0x69CD3` → 0x69CC9 `garr_write`（garr[927][行] = slot6）+ 0x69CD0 `syscall 79`（slot0,1）。0x69CD7 `syscall 123`（TextPrint slot1, slot5）；0x69CDA `ret`",
+   "purpose_next": "① `0x69BDC`（行初始化）、`0x291EB`（文本尺寸计算）、`0x69AE8`（图元设置）三个下游未读；② prim 基址 `2510+行` / `20+行` / `26+行` / `2551+行` 的四组是「历史界面的四层」，但与 `docs/history*` 的版面表未核；③ `garr[927]`/`garr[928]` 两列分别存「第三段/第一段」，与回想表 `garr[1368]` 是不同数组，两套表的关系未查",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x69CDC",
@@ -54954,10 +54954,10 @@
    "immediates_n": 9,
    "strings": [],
    "sig": "SaveData",
-   "purpose": "存档写入（SaveData×2；74 条指令）",
-   "purpose_evidence": "syscall 统计：SaveData×2；1 个调用点；写全局 g1438,g1439,g1441,g3017",
-   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x415AE, 0x577C8 与函数体",
-   "purpose_confidence": "G"
+   "purpose": "保存到槽（1 参 = 槽号）：先 `SaveData(1, 槽, false)`；仅当结果 == true **且槽号不是 905/902 且 < 481**（普通存档槽）时，再 `if 0x577C8(6) != 1` → `SaveData(2, 槽, false)`、`g3017` 若等于该槽则置 −1、`g1439 = 槽`、`g1441 = true`、`g1438 = 0` 并遍历类型 4 的行把值清成 `g1438`；否则（失败或特殊槽）播 `0x415AE(5,false,false)`（SE 通道 19）",
+   "purpose_evidence": "initstack[1,1]；0x6FA4A `pushint8 1` + 0x6FA4E `pushfalse` + 0x6FA4F `syscall 95`（SaveData 1,槽,false）+ 0x6FA54 `eq`（结果==true）+ 0x6FA5A `neq`（槽 != 905）+ 0x6FA5B `logand` + 0x6FA61 `neq`（槽 != 902）+ 0x6FA62 `logand` + 0x6FA68 `lt`（槽 < 481）+ 0x6FA69 `logand` + 0x6FA6A `jmpcond 0x6FAE8` → 不满足则 0x6FAEC `call 0x415AE`(5,false,false)。0x6FA71 `call 0x577C8`(6) + 0x6FA79 `eq`（结果==1）+ 0x6FA7A `jmpcond 0x6FAE3` → 等于 1 时跳过。0x6FA7F `pushint8 2` + 0x6FA84 `syscall 95`（SaveData 2,槽,false）→ 0x6FA8C `eq`（g3017==槽）+ 0x6FA8D `jmpcond 0x6FA98` → 0x6FA95 `popglobal 3017`（−1）→ 0x6FA9A `popglobal 1439`（= 槽）→ 0x6FA9E `popglobal 1441`（true）→ 0x6FAA3 `copystack 0` + 0x6FAA7 `popglobal 1438`（0）→ 循环 0x6FAAF `lt` + 0x6FAB0 `jmpcond 0x6FADE`：0x6FAB7 `garr_read`（garr[1336]）+ 0x6FABC `eq`（类型 4）→ 0x6FAC7 `garr_write`（garr[1351] = g1438）+ 0x6FACD `call 0x6F220`(i,false)；0x6FAE3 `jmp 0x6FAF1`；0x6FAF1 `ret`",
+   "purpose_next": "① `SaveData(1,…)` 与 `SaveData(2,…)` 两次调用的区别（写文件 vs 写缩略图/索引？）未证 —— 需与 `docs/save-*` 的槽位文档核对；② `0x577C8(6)`（返回 1 时跳过第二次保存）未读，可能是「自动存档/快速存档」判定；③ 槽号 902/905 与 <481 的边界说明「系统槽与普通槽」的划分，但 481..901 的区间用途未查",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x6FAF3",

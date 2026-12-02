@@ -1,8 +1,8 @@
 {
  "schema": "fvp-remaining-g-types-v1",
  "note": "由 scripts/classify-remaining-g.py 生成：对 purpose_confidence == \"G\" 的函数按 opcode 画像机器分类，口径见脚本 docstring，可用 --check 复算校验。",
- "total_functions": 204,
- "total_instr": 119414,
+ "total_functions": 192,
+ "total_instr": 117902,
  "types": [
   {
    "key": "A",
@@ -75,8 +75,8 @@
   {
    "key": "L",
    "name": "图元装载/演出包装",
-   "count": 52,
-   "instr": 14644,
+   "count": 50,
+   "instr": 14494,
    "entries": [
     {
      "fn": "0x6478E",
@@ -326,16 +326,6 @@
     {
      "fn": "0x68C92",
      "instr": 84,
-     "callers": 1
-    },
-    {
-     "fn": "0x69C2E",
-     "instr": 77,
-     "callers": 1
-    },
-    {
-     "fn": "0x3EA97",
-     "instr": 73,
      "callers": 1
     }
    ]
@@ -798,8 +788,8 @@
   {
    "key": "Q",
    "name": "纯脚本逻辑(无 syscall)",
-   "count": 18,
-   "instr": 5212,
+   "count": 17,
+   "instr": 5132,
    "entries": [
     {
      "fn": "0x28312",
@@ -885,89 +875,6 @@
      "fn": "0x71985",
      "instr": 97,
      "callers": 11
-    },
-    {
-     "fn": "0x2A3AF",
-     "instr": 80,
-     "callers": 1
-    }
-   ]
-  },
-  {
-   "key": "P",
-   "name": "数据表(字符串为主)",
-   "count": 14,
-   "instr": 2606,
-   "entries": [
-    {
-     "fn": "0x75A96",
-     "instr": 459,
-     "callers": 1
-    },
-    {
-     "fn": "0x2977D",
-     "instr": 266,
-     "callers": 2
-    },
-    {
-     "fn": "0x74E9C",
-     "instr": 238,
-     "callers": 5
-    },
-    {
-     "fn": "0x11AD1",
-     "instr": 220,
-     "callers": 8
-    },
-    {
-     "fn": "0x2560A",
-     "instr": 182,
-     "callers": 1
-    },
-    {
-     "fn": "0x144A4",
-     "instr": 154,
-     "callers": 5
-    },
-    {
-     "fn": "0x1464D",
-     "instr": 154,
-     "callers": 3
-    },
-    {
-     "fn": "0x12FB3",
-     "instr": 149,
-     "callers": 3
-    },
-    {
-     "fn": "0x66A34",
-     "instr": 149,
-     "callers": 3
-    },
-    {
-     "fn": "0x10E72",
-     "instr": 145,
-     "callers": 2
-    },
-    {
-     "fn": "0x0F343",
-     "instr": 139,
-     "callers": 17
-    },
-    {
-     "fn": "0x13BB2",
-     "instr": 125,
-     "callers": 5
-    },
-    {
-     "fn": "0x0EB4C",
-     "instr": 122,
-     "callers": 14
-    },
-    {
-     "fn": "0x66CB3",
-     "instr": 104,
-     "callers": 2
     }
    ]
   },
@@ -1099,6 +1006,44 @@
    ]
   },
   {
+   "key": "P",
+   "name": "数据表(字符串为主)",
+   "count": 6,
+   "instr": 1398,
+   "entries": [
+    {
+     "fn": "0x75A96",
+     "instr": 459,
+     "callers": 1
+    },
+    {
+     "fn": "0x2977D",
+     "instr": 266,
+     "callers": 2
+    },
+    {
+     "fn": "0x74E9C",
+     "instr": 238,
+     "callers": 5
+    },
+    {
+     "fn": "0x2560A",
+     "instr": 182,
+     "callers": 1
+    },
+    {
+     "fn": "0x66A34",
+     "instr": 149,
+     "callers": 3
+    },
+    {
+     "fn": "0x66CB3",
+     "instr": 104,
+     "callers": 2
+    }
+   ]
+  },
+  {
    "key": "C",
    "name": "标题/开场画面",
    "count": 2,
@@ -1150,8 +1095,8 @@
   {
    "key": "M",
    "name": "存档界面/读写",
-   "count": 3,
-   "instr": 316,
+   "count": 2,
+   "instr": 242,
    "entries": [
     {
      "fn": "0x6F911",
@@ -1161,11 +1106,6 @@
     {
      "fn": "0x6F7F9",
      "instr": 113,
-     "callers": 1
-    },
-    {
-     "fn": "0x6FA47",
-     "instr": 74,
      "callers": 1
     }
    ]

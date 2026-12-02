@@ -25,8 +25,19 @@ CONST = os.path.join(ROOT, 'ref', 'script-bg-constants.json')
 OUT = os.path.join(ROOT, 'out', '_r310_data.json')
 GIT = r'C:\Users\Mechrevo\Documents\deepseek-harness\default-workspace\tools\mingit\cmd\git.exe'
 
-TARGETS = ['0x1495E', '0x12DAC', '0x128A0', '0x1168E', '0x142A1',
-           '0x13ED1', '0x11FD9', '0x0FCF1', '0x11D3D']
+DEFAULT_TARGETS = ['0x1495E', '0x12DAC', '0x128A0', '0x1168E', '0x142A1',
+                  '0x13ED1', '0x11FD9', '0x0FCF1', '0x11D3D']
+
+# CLI: gen-bg-records.py [ADDR ...] [--out PATH]; defaults = round-310 batch.
+argv = sys.argv[1:]
+OUT_OVERRIDE = None
+if '--out' in argv:
+    i = argv.index('--out')
+    OUT_OVERRIDE = argv[i + 1]
+    del argv[i:i + 2]
+TARGETS = argv or DEFAULT_TARGETS
+if OUT_OVERRIDE:
+    OUT = OUT_OVERRIDE
 
 
 def load_calls(by, fn):
