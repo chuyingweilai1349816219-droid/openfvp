@@ -44153,10 +44153,10 @@
    "immediates_n": 3,
    "strings": [],
    "sig": "MotionAlphaTest",
-   "purpose": "alpha 测试（等待）（MotionAlphaTest×2；41 条指令）",
-   "purpose_evidence": "syscall 统计：MotionAlphaTest×2；2 个调用点；写全局 g66,g120,g124",
-   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x23827, 0x374E8 与函数体",
-   "purpose_confidence": "G"
+   "purpose": "**切换显示模式并等 alpha 动画结束（1 参，41 条）**：`arg1 != -1` ⇒ `g120 = true`、`g124 = false`、`g66 = false` → `0x374E8(true, false, false)` → `0x37CF3(1, false)`；`arg1 == -1` ⇒ 只 `0x37CF3(0, false)`。随后**轮询** `MotionAlphaTest(35)`：仍为 `true`（动画未完）⇒ `ThreadNext()` 再测；为 `false` ⇒ `ret`。",
+   "purpose_evidence": "initstack[1,0]（args 槽 254 = arg1）；函数体 0x37404..0x37469（41 条）；0x37407 `arg1` + 0x37409 `pushint8 1` + 0x3740B `neg` + 0x3740C `neq` -> 0x3740D `jmpcond 0x3744A`；真支：0x37412 `pushtrue`->`popglobal 120`；0x37416 `pushfalse`->`popglobal 124`；0x3741A `pushfalse`->`popglobal 66`；0x37421 `call 0x374E8`；0x37429 `call 0x37CF3(1,false)`；轮询：0x37430 `syscall 44`（MotionAlphaTest, prim 35）-> 0x37434 `pushtrue` + 0x37435 `eq` -> 0x37436 `jmpcond 0x37445`（为 false 则 ret）；为 true 0x3743B `call 0x23827`（ThreadNext）-> 0x37440 `jmp 0x37430`；假支 0x3744D `call 0x37CF3(0,false)` -> 0x37452 起同样的轮询；`ret`。",
+   "purpose_next": "`g120`/`g124`/`g66` 语义未定（`g120` 与 §4.87 的 `0x3CB65` 共用）；`0x374E8`/`0x37CF3` 未读；prim 35 属于哪层未查",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x3746B",
@@ -44955,10 +44955,10 @@
    "immediates_n": 5,
    "strings": [],
    "sig": "TextSpeed",
-   "purpose": "文本速度（TextSpeed×1；41 条指令）",
-   "purpose_evidence": "syscall 统计：TextSpeed×1；4 个调用点；写全局 （无）",
-   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体",
-   "purpose_confidence": "G"
+   "purpose": "**文本速度档位换算（1 参，41 条）**：`local0 = 20`（基准）；`arg1 == false` ⇒ `arg1 = 0`；`arg1 >= 101` ⇒ `arg1 = 10`（上限截断）；然后 `arg1 == 0` ⇒ `local0 = 0`、`arg1 == -1` ⇒ `local0 = -1`、否则 `local0 = 20 × arg1` → `TextSpeed(0, local0)`（syscall 129）。",
+   "purpose_evidence": "initstack[1,1]（args 槽 254 = arg1）；函数体 0x3AA02..0x3AA5F（41 条）；0x3AA05 `pushint8 20` -> 0x3AA07 `copystack 0`；0x3AA0B `arg1 == false` -> 0x3AA0D `jmpcond 0x3AA1B`；真 0x3AA12 `0` -> 0x3AA14 `copystack 254` -> 0x3AA16 `jmp 0x3AA29`；0x3AA1B `arg1 >= 101` -> 0x3AA20 `jmpcond 0x3AA29`；真 0x3AA25 `pushint8 10` -> 0x3AA27 `copystack 254`；0x3AA2B `arg1 == 0` -> 0x3AA2E `jmpcond 0x3AA3C`；真 0x3AA33 `0` -> 0x3AA35 `copystack 0` -> 0x3AA37 `jmp 0x3AA51`；0x3AA3E `arg1 == -1` -> 0x3AA42 `jmpcond 0x3AA51`；真 0x3AA47 `-1` -> 0x3AA4A `copystack 0` -> 0x3AA4C `jmp 0x3AA51`；0x3AA51 `local0 × arg1` -> 0x3AA56 `copystack 0`；0x3AA58 `pushint8 0` + `local0` -> 0x3AA5C `syscall 129`（TextSpeed）；`ret`。",
+   "purpose_next": "**基准 20 与上限档位 10（即 101.. 截断成 10）是写死的**；`local0 = 20 × arg1` 使实际速度值 = 20×档位；`arg1 == -1` 返回 -1 的语义（「立即显示」？）未证；`TextSpeed` 首参 0 的含义未查",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x3AA6E",
@@ -45522,10 +45522,10 @@
    "immediates_n": 6,
    "strings": [],
    "sig": "(none)",
-   "purpose": "按钮状态切到 prim 61/62（切完调 `0x3CD9C`）",
-   "purpose_evidence": "`61 0/62 1 c0x23804`、`62 2 2 c0x35D14`、c0x23827；`g158 T eq` 分支 → c0x3CD9C",
-   "purpose_next": "按钮身份未定",
-   "purpose_confidence": "G"
+   "purpose": "**按钮「按下/复原」切换（prim 61/62，0 参，41 条）**：先 `0x23804(61,0)` + `0x23804(62,1)` + `0x35D14(62, 2, 2)` + `0x23890(25, −2)` → `ThreadNext()`；再按 **`g158 == true`** 分派：真 ⇒ `0x23804(61,1)` + `0x23804(62,0)` + `0x35D14(62,0,0)`；假 ⇒ `0x23804(61,0)` + `0x35D14(62,0,0)` → `0x3CD9C()`。",
+   "purpose_evidence": "initstack[0,0]；函数体 0x3CD26..0x3CD9A（41 条）；0x3CD2D `call 0x23804(61,0)`；0x3CD36 `call 0x23804(62,1)`；0x3CD41 `call 0x35D14(62,2,2)`；0x3CD4B `call 0x23890(25,-2)`；0x3CD50 `call 0x23827`（ThreadNext）；0x3CD55 `g158 == true` -> 0x3CD5A `jmpcond 0x3CD81`；真：0x3CD63 `0x23804(61,1)`、0x3CD6C `0x23804(62,0)`、0x3CD77 `0x35D14(62,0,0)` -> 0x3CD7C `jmp 0x3CD95`；假：0x3CD85 `0x23804(61,0)`、0x3CD90 `0x35D14(62,0,0)`；0x3CD95 `call 0x3CD9C`；`ret`。",
+   "purpose_next": "与 `0x3CB65`（§4.87，prim 52/53）是**同族**（同一模板、不同图元号）；`g158` 语义未定；`0x3CD9C` 未读",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x3CD9C",
@@ -46365,10 +46365,10 @@
    "immediates_n": 5,
    "strings": [],
    "sig": "(none)",
-   "purpose": "两组图元（190/191）状态设置：按 arg3 ∈ {false,1,2} 选组，调 `0x234A3`（装载）与 `0x234E5`",
-   "purpose_evidence": "`s252 F eq`/`s252 1 eq` → 本地 1/2；`190 s253 s254 c0x234A3`、`190 22 F c0x234E5`；另一支 `191 …`",
-   "purpose_next": "190/191 两组图元对应哪两个按钮未定",
-   "purpose_confidence": "G"
+   "purpose": "**按 arg1 选 prim 190/191 并装素材（3 参，41 条）**：`arg1 ∈ {false, 1}` ⇒ `arg1 = 1`；其它（含 2）⇒ `arg1 = 2`。然后 `arg1 == 1` ⇒ `0x234A3(190, arg2, arg3)` + `0x234E5(190, 22, false)`；`arg1 == 2` ⇒ `0x234A3(191, arg2, arg3)` + `0x234E5(191, 22, false)`。",
+   "purpose_evidence": "initstack[3,0]（args 槽 252..254 = arg1..arg3）；函数体 0x3EB50..0x3EBB6（41 条）；0x3EB53 `arg1 == false` 或 0x3EB57 `arg1 == 1` -> 0x3EB5C `logor` -> 0x3EB5D `jmpcond 0x3EB6B`；真支 0x3EB62 `pushint8 1` -> 0x3EB64 `copystack 252` -> 0x3EB66 `jmp 0x3EB6F`；否则 0x3EB6B `pushint8 2` -> 0x3EB6D `copystack 252`；0x3EB6F `arg1 == 1` -> 0x3EB74 `jmpcond 0x3EB95`；真：0x3EB80 `call 0x234A3(190, arg2, arg3)` -> 0x3EB8B `call 0x234E5(190, 22, false)` -> 0x3EB90 `jmp 0x3EBB6`；0x3EB95 `arg1 == 2` -> 0x3EB9A `jmpcond 0x3EBB6`；真：0x3EBA6 `call 0x234A3(191, arg2, arg3)` -> 0x3EBB1 `call 0x234E5(191, 22, false)`；`ret`。",
+   "purpose_next": "`0x234A3`（图形装载）/`0x234E5`（组加入）已在 §4.46 抬 A，本函数是它们的一层包装；`22` 是组号（与 §4.46 的 22 组一致）；为什么 `arg1` 只有 1/2 两态未证",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x3EBB8",
@@ -52494,10 +52494,10 @@
    "immediates_n": 3,
    "strings": [],
    "sig": "MotionAnimStop",
-   "purpose": "帧动画停止（MotionAnimStop×1；41 条指令）",
-   "purpose_evidence": "syscall 统计：MotionAnimStop×1；1 个调用点；写全局 g1409",
-   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x67FEA, 0x709B4 与函数体",
-   "purpose_confidence": "G"
+   "purpose": "**按 `g1409` 停掉同键行的行动画（0 参，41 条）**：扫 `local0 = 0 .. g1314 − 1`，对 `garr[1353][local0] == garr[1353][g1409]` 的行：`0x709B4(键, 0)`；若该行 **`garr[1336][local0] == 5`** 再 `MotionAnimStop(garr[1346][local0])`（syscall 46）+ `0x67FEA(local0, false)`；扫完 **`g1409 = false`**。",
+   "purpose_evidence": "initstack[0,1]；函数体 0x6783F..0x678A5（41 条）；0x67842 `pushint8 0` -> 0x67844 `copystack 0`；0x67846 `g1409 != false` -> 0x6784B `jmpcond 0x678A1`（结束）；0x67850 `local0 < g1314` -> 0x67856 `jmpcond 0x678A1`；0x6785D `garr_read 1353` + 0x67860 `g1409` + 0x67863 `garr_read 1353` + 0x67866 `eq` -> 0x67867 `jmpcond 0x67895`（继续）；命中：0x6786E `garr_read 1353` + 0x67871 `pushint8 0` -> 0x67873 `call 0x709B4`；0x6787A `garr_read 1336` + 0x6787D `pushint8 5` + 0x6787F `eq` -> 0x67880 `jmpcond 0x67895`；相等时 0x67887 `garr_read 1346` -> 0x6788A `syscall 46`（MotionAnimStop）；0x6788D `local0` + 0x6788F `pushfalse` -> 0x67890 `call 0x67FEA`；继续 0x67895 `local0 + 1` -> 0x6789A `copystack 0` -> 0x6789C `jmp 0x67846`；结束 0x678A1 `pushfalse` -> 0x678A2 `popglobal 1409`。",
+   "purpose_next": "与 `0x71749`/`0x743FF`（§4.81）同族（都是「按 g1409 扫同键行」），差别是这里额外停行动画；类型码 5 见 §4.80",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x678A7",
