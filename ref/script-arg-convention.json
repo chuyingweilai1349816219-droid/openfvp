@@ -6,14 +6,15 @@
   "script-zero-purposes.json",
   "script-purposes-generated.json",
   "script-purposes-wrappers.json",
-  "script-purposes-lifted.json"
+  "script-purposes-lifted.json",
+  "script-purposes-tables.json"
  ],
  "counts": {
-  "engine": 89,
+  "engine": 93,
   "callee_engine": 1,
   "old_marked": 0,
   "unmarked": 0
  },
- "pairs": 90,
+ "pairs": 94,
  "rows": []
 }

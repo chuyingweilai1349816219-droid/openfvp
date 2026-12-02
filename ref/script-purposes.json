@@ -615,10 +615,10 @@
    "next": null
   },
   "0x70707": {
-   "purpose": "图元初始化：`PrimSetSprt`/`PrimSetUV`/`PrimGroupIn` 等把图元配成 sprite（31 条指令）",
-   "evidence": "0x70707 31 条指令；syscall PrimGroupIn、PrimSetSprt、PrimSetUV、PrimSet*；32 调用点",
-   "confidence": "G",
-   "next": "实参顺序未定，下一步读 0x70707..0x70740"
+   "purpose": "**图元 sprite 配置器**（引擎 9 参，`initstack[9,0]`）：`PrimSetSprt(arg1=prim, arg2, false, false)`；**若 `arg3 != false`** → `PrimSetUV(arg1, arg3, arg4)` + `PrimSetWH(arg1, arg5, arg6)`；**无条件** `PrimSetXY(arg1, arg7, arg8)`；**若 `arg9 != false`** → `PrimGroupIn(arg1, arg9)`。",
+   "evidence": "initstack[9,0]（args 槽 246..254 = arg1..arg9）；函数体 0x70707..0x70748（31 条）。0x7070A `pushstack 246`（arg1=prim）+0x7070C `pushstack 247`（arg2）+`pushfalse`×2 → 0x70710 `syscall 85` PrimSetSprt（4 参）；0x70713 `pushstack 248`(arg3)+`pushfalse`+`neq` → 0x70717 `jmpcond 0x7072E`（arg3 == false 时跳过 UV/WH 两块，直接到 XY 块）；0x7071C `pushstack 246`+`pushstack 248`+`pushstack 249` → 0x70722 `syscall 88` PrimSetUV；0x70725 `pushstack 246`+`pushstack 250`+`pushstack 251` → 0x7072B `syscall 89` PrimSetWH；0x7072E `pushstack 246`+`pushstack 252`+`pushstack 253` → 0x70734 `syscall 90` PrimSetXY（无条件）；0x70737 `pushstack 254`(arg9)+`pushfalse`+`neq` → 0x7073B `jmpcond 0x70747`（=`ret`，arg9 == false 时跳过）；0x70740 `pushstack 246`+`pushstack 254` → 0x70744 `syscall 73` PrimGroupIn（2 参）；0x70747 `ret`。被 990 个调用点使用；本轮四个 `garr 索引转发包装`（`0x6741E`/`0x67453`/`0x6E3E7`/`0x70A66`）按 `garr[1337/1338/1341/1342/1343/1344/1339/1340][arg1]` + 常量 2501 调它，见 docs/script-map.md §11.17。",
+   "confidence": "A",
+   "next": null
   },
   "0x23FD1": {
    "purpose": "ControlMask 包装：`ControlMask(arg)`（与 0x23FDB 配对，跳过时屏蔽控制）",

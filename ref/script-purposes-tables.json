@@ -1,0 +1,110 @@
+{
+ "schema": "fvp-script-purposes-tables/1",
+ "source": "iroseka.hcb + ref/cmd_table.json（命令名/argc）+ ref/script-functions.json",
+ "rule": "only straight-line (no jmp/jmpcond) G functions: (1) syscall_table = no call, all syscall args literal & argc-consistent; (2) call_table = no syscall/garr, >=2 calls, all args literal & argc-consistent; (3) garr_fanout = (pushstack 254 + garr_read B)* + literals + call 0x70707 + ret",
+ "count": 16,
+ "by_kind": {
+  "syscall_table": 7,
+  "call_table": 5,
+  "garr_fanout": 4
+ },
+ "anomalies": [],
+ "purposes": {
+  "0x017EF": {
+   "purpose": "**引擎命令表（无分支）**：按序发出 35 条引擎命令 —— `ColorSet(1, 0, 0, 0, 255)`、`ColorSet(255, 255, 255, 255, 170)`、`ColorSet(5, 0, 0, 0, 255)`、`ColorSet(10, 255, 255, 255, 255)`、`ColorSet(11, 150, 150, 150, 200)`、`ColorSet(100, 0, 64, 64, 180)`、`ColorSet(23, 223, 223, 218, 255)`、`ColorSet(24, 68, 76, 128, 255)`…。",
+   "evidence": "0x017EF `initstack[0, 0]`；0x017FD `syscall 7 ColorSet`(1, 0, 0, 0, 255)；0x0180E `syscall 7 ColorSet`(255, 255, 255, 255, 170)；0x0181C `syscall 7 ColorSet`(5, 0, 0, 0, 255)；0x0182D `syscall 7 ColorSet`(10, 255, 255, 255, 255)；0x0183E `syscall 7 ColorSet`(11, 150, 150, 150, 200)；0x0184C `syscall 7 ColorSet`(100, 0, 64, 64, 180)；0x01866 `syscall 7 ColorSet`(23, 223, 223, 218, 255)；0x01875 `syscall 7 ColorSet`(24, 68, 76, 128, 255)；0x01882 `syscall 7 ColorSet`(25, 0, 80, 97, 78)；0x01893 `syscall 7 ColorSet`(41, 255, 255, 255, 255)；0x018A4 `syscall 7 ColorSet`(13, 255, 255, 255, 255)；0x018B5 `syscall 7 ColorSet`(15, 150, 175, 200, 255)；…共 35 条；0x01A1D `ret`。",
+   "confidence": "A",
+   "next": null
+  },
+  "0x2396C": {
+   "purpose": "**引擎命令表（无分支）**：按序发出 1 条引擎命令 —— `SaveWrite(902)`。",
+   "evidence": "0x2396C `initstack[0, 0]`；0x23972 `syscall 96 SaveWrite`(902)；0x23976 `ret`。",
+   "confidence": "A",
+   "next": null
+  },
+  "0x23C91": {
+   "purpose": "**引擎命令表（无分支）**：按序发出 1 条引擎命令 —— `SaveData(2, 900, 0)`。",
+   "evidence": "0x23C91 `initstack[0, 0]`；0x23C9A `syscall 95 SaveData`(2, 900, 0)；0x23C9E `ret`。",
+   "confidence": "A",
+   "next": null
+  },
+  "0x23C9F": {
+   "purpose": "**引擎命令表（无分支）**：按序发出 2 条引擎命令 —— `SaveData(2, 903, 0)`、`SaveData(2, 904, 0)`。",
+   "evidence": "0x23C9F `initstack[0, 0]`；0x23CA8 `syscall 95 SaveData`(2, 903, 0)；0x23CB1 `syscall 95 SaveData`(2, 904, 0)；0x23CB5 `ret`。",
+   "confidence": "A",
+   "next": null
+  },
+  "0x3FA19": {
+   "purpose": "**引擎命令表（无分支）**：按序发出 2 条引擎命令 —— `MotionAlphaStop(187)`、`V3DMotionStop()`。",
+   "evidence": "0x3FA19 `initstack[0, 0]`；0x3FA1F `syscall 43 MotionAlphaStop`(187)；0x3FA22 `syscall 144 V3DMotionStop`()；0x3FA26 `ret`。",
+   "confidence": "A",
+   "next": null
+  },
+  "0x71739": {
+   "purpose": "**引擎命令表（无分支）**：按序发出 1 条引擎命令 —— `PrimSetSprt(2505, 2500, 0, 0)`。",
+   "evidence": "0x71739 `initstack[0, 0]`；0x71744 `syscall 85 PrimSetSprt`(2505, 2500, 0, 0)；0x71748 `ret`。",
+   "confidence": "A",
+   "next": null
+  },
+  "0x735D8": {
+   "purpose": "**引擎命令表（无分支）**：按序发出 13 条引擎命令 —— `PrimSetDraw(2525, 0)`、`PrimSetDraw(2526, 0)`、`PrimSetDraw(2527, 0)`、`PrimSetDraw(2528, 0)`、`PrimSetDraw(2529, 0)`、`PrimSetDraw(2530, 0)`、`PrimSetDraw(2531, 0)`、`PrimSetDraw(2532, 0)`…。",
+   "evidence": "0x735D8 `initstack[0, 0]`；0x735E0 `syscall 79 PrimSetDraw`(2525, 0)；0x735E8 `syscall 79 PrimSetDraw`(2526, 0)；0x735F0 `syscall 79 PrimSetDraw`(2527, 0)；0x735F8 `syscall 79 PrimSetDraw`(2528, 0)；0x73600 `syscall 79 PrimSetDraw`(2529, 0)；0x73608 `syscall 79 PrimSetDraw`(2530, 0)；0x73610 `syscall 79 PrimSetDraw`(2531, 0)；0x73618 `syscall 79 PrimSetDraw`(2532, 0)；0x73620 `syscall 79 PrimSetDraw`(2533, 0)；0x73628 `syscall 79 PrimSetDraw`(2534, 0)；0x73634 `syscall 88 PrimSetUV`(2521, 305, 768)；0x73640 `syscall 88 PrimSetUV`(2522, 305, 800)；…共 13 条；0x73650 `ret`。",
+   "confidence": "A",
+   "next": null
+  },
+  "0x3645D": {
+   "purpose": "**直线调用表（无分支，2 次 call）**：`0x414BF()`、`0x4236E(0)` —— 即 `0x414BF`（音效装载（SoundLoad×13） + `0x4236E`（音量设置（AudioType×4、AudioVol×4） 的批量表。",
+   "evidence": "0x3645D `initstack[0, 0]`；0x36460 `call 0x414BF`()；0x36466 `call 0x4236E`(0)；0x3646C `ret`。全程无 `jmp/jmpcond`、无 `syscall`。",
+   "confidence": "A",
+   "next": null
+  },
+  "0x56C21": {
+   "purpose": "**直线调用表（无分支，24 次 call）**：`0x23804(141, 1)`、`0x23804(142, 0)`、`0x23804(143, 0)`、`0x23804(144, 1)`、`0x23804(145, 0)`、`0x23804(146, 0)`、`0x23804(147, 1)`、`0x23804(148, 0)`… —— 即 `0x23804`（PrimSetDraw 包装（引擎 2 参）） 的批量表。",
+   "evidence": "0x56C21 `initstack[0, 0]`；0x56C29 `call 0x23804`(141, 1)；0x56C33 `call 0x23804`(142, 0)；0x56C3D `call 0x23804`(143, 0)；0x56C47 `call 0x23804`(144, 1)；0x56C51 `call 0x23804`(145, 0)；0x56C5B `call 0x23804`(146, 0)；0x56C65 `call 0x23804`(147, 1)；0x56C6F `call 0x23804`(148, 0)；0x56C79 `call 0x23804`(149, 0)；0x56C83 `call 0x23804`(150, 1)；…共 24 次；0x56D15 `ret`。全程无 `jmp/jmpcond`、无 `syscall`。",
+   "confidence": "A",
+   "next": null
+  },
+  "0x7680D": {
+   "purpose": "**直线调用表（无分支，2 次 call）**：`0x3F436(481, 0, 0, 0, -25, 100, 3, 1, 1, 0)`、`0x3F436(481, 0, 0, 0, 0, 100, 3, 1, 1, 0)` —— 即 `0x3F436`（MotionMove 执行器（10 参）） 的批量表。",
+   "evidence": "0x7680D `initstack[0, 0]`；0x76821 `call 0x3F436`(481, 0, 0, 0, -25, 100, 3, 1, 1, 0)；0x76836 `call 0x3F436`(481, 0, 0, 0, 0, 100, 3, 1, 1, 0)；0x7683C `ret`。全程无 `jmp/jmpcond`、无 `syscall`。",
+   "confidence": "A",
+   "next": null
+  },
+  "0x76AA2": {
+   "purpose": "**直线调用表（无分支，2 次 call）**：`0x3F436(481, 0, 0, 0, -30, 200, 3, 1, 1, 0)`、`0x3F436(481, 0, 0, 0, 0, 200, 3, 1, 1, 0)` —— 即 `0x3F436`（MotionMove 执行器（10 参）） 的批量表。",
+   "evidence": "0x76AA2 `initstack[0, 0]`；0x76AB7 `call 0x3F436`(481, 0, 0, 0, -30, 200, 3, 1, 1, 0)；0x76ACD `call 0x3F436`(481, 0, 0, 0, 0, 200, 3, 1, 1, 0)；0x76AD3 `ret`。全程无 `jmp/jmpcond`、无 `syscall`。",
+   "confidence": "A",
+   "next": null
+  },
+  "0x777EC": {
+   "purpose": "**直线调用表（无分支，2 次 call）**：`0x3F436(480, 0, 0, 0, -30, 300, 3, 1, 1, 0)`、`0x3F436(480, 0, 0, 0, 0, 300, 3, 1, 1, 0)` —— 即 `0x3F436`（MotionMove 执行器（10 参）） 的批量表。",
+   "evidence": "0x777EC `initstack[0, 0]`；0x77801 `call 0x3F436`(480, 0, 0, 0, -30, 300, 3, 1, 1, 0)；0x77817 `call 0x3F436`(480, 0, 0, 0, 0, 300, 3, 1, 1, 0)；0x7781D `ret`。全程无 `jmp/jmpcond`、无 `syscall`。",
+   "confidence": "A",
+   "next": null
+  },
+  "0x6741E": {
+   "purpose": "**garr 索引转发包装**：以 `arg1` 为下标，从 `garr[1337]`、`garr[1338]`、`garr[1341]`、`garr[1342]`、`garr[1343]`、`garr[1344]`、`garr[1339]`、`garr[1340]` 各取 1 个值，再补常量 `2501`，凑成 9 个实参交给 `0x70707`（图元 sprite 配置器 9 参，A）。",
+   "evidence": "0x6741E `initstack[1, 0]`；`pushstack 254` + `garr_read 1337`；`pushstack 254` + `garr_read 1338`；`pushstack 254` + `garr_read 1341`；`pushstack 254` + `garr_read 1342`；`pushstack 254` + `garr_read 1343`；`pushstack 254` + `garr_read 1344`；`pushstack 254` + `garr_read 1339`；`pushstack 254` + `garr_read 1340`；0x67449 `pushint16 2501`；0x6744C `call 0x70707`（9 参：garr[1337][arg1], garr[1338][arg1], garr[1341][arg1], garr[1342][arg1], garr[1343][arg1], garr[1344][arg1], garr[1339][arg1], garr[1340][arg1], 2501）；0x67452 `ret`。",
+   "confidence": "A",
+   "next": null
+  },
+  "0x67453": {
+   "purpose": "**garr 索引转发包装**：以 `arg1` 为下标，从 `garr[1337]`、`garr[1338]`、`garr[1341]`、`garr[1342]`、`garr[1343]`、`garr[1344]`、`garr[1339]`、`garr[1340]` 各取 1 个值，再补常量 `2503`，凑成 9 个实参交给 `0x70707`（图元 sprite 配置器 9 参，A）。",
+   "evidence": "0x67453 `initstack[1, 0]`；`pushstack 254` + `garr_read 1337`；`pushstack 254` + `garr_read 1338`；`pushstack 254` + `garr_read 1341`；`pushstack 254` + `garr_read 1342`；`pushstack 254` + `garr_read 1343`；`pushstack 254` + `garr_read 1344`；`pushstack 254` + `garr_read 1339`；`pushstack 254` + `garr_read 1340`；0x6747E `pushint16 2503`；0x67481 `call 0x70707`（9 参：garr[1337][arg1], garr[1338][arg1], garr[1341][arg1], garr[1342][arg1], garr[1343][arg1], garr[1344][arg1], garr[1339][arg1], garr[1340][arg1], 2503）；0x67487 `ret`。",
+   "confidence": "A",
+   "next": null
+  },
+  "0x6E3E7": {
+   "purpose": "**garr 索引转发包装**：以 `arg1` 为下标，从 `garr[1337]`、`garr[1338]`、`garr[1341]`、`garr[1342]`、`garr[1343]`、`garr[1344]`、`garr[1339]`、`garr[1340]` 各取 1 个值，再补常量 `2503`，凑成 9 个实参交给 `0x70707`（图元 sprite 配置器 9 参，A）。",
+   "evidence": "0x6E3E7 `initstack[1, 0]`；`pushstack 254` + `garr_read 1337`；`pushstack 254` + `garr_read 1338`；`pushstack 254` + `garr_read 1341`；`pushstack 254` + `garr_read 1342`；`pushstack 254` + `garr_read 1343`；`pushstack 254` + `garr_read 1344`；`pushstack 254` + `garr_read 1339`；`pushstack 254` + `garr_read 1340`；0x6E412 `pushint16 2503`；0x6E415 `call 0x70707`（9 参：garr[1337][arg1], garr[1338][arg1], garr[1341][arg1], garr[1342][arg1], garr[1343][arg1], garr[1344][arg1], garr[1339][arg1], garr[1340][arg1], 2503）；0x6E41B `ret`。",
+   "confidence": "A",
+   "next": null
+  },
+  "0x70A66": {
+   "purpose": "**garr 索引转发包装**：以 `arg1` 为下标，从 `garr[1337]`、`garr[1338]`、`garr[1341]`、`garr[1342]`、`garr[1343]`、`garr[1344]`、`garr[1339]`、`garr[1340]` 各取 1 个值，再补常量 `2502`，凑成 9 个实参交给 `0x70707`（图元 sprite 配置器 9 参，A）。",
+   "evidence": "0x70A66 `initstack[1, 0]`；`pushstack 254` + `garr_read 1337`；`pushstack 254` + `garr_read 1338`；`pushstack 254` + `garr_read 1341`；`pushstack 254` + `garr_read 1342`；`pushstack 254` + `garr_read 1343`；`pushstack 254` + `garr_read 1344`；`pushstack 254` + `garr_read 1339`；`pushstack 254` + `garr_read 1340`；0x70A91 `pushint16 2502`；0x70A94 `call 0x70707`（9 参：garr[1337][arg1], garr[1338][arg1], garr[1341][arg1], garr[1342][arg1], garr[1343][arg1], garr[1344][arg1], garr[1339][arg1], garr[1340][arg1], 2502）；0x70A9A `ret`。",
+   "confidence": "A",
+   "next": null
+  }
+ }
+}

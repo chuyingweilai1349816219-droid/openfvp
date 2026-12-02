@@ -27,8 +27,9 @@ PURP = os.path.join(ROOT, 'ref', 'script-purposes.json')
 GEN = os.path.join(ROOT, 'ref', 'script-purposes-generated.json')
 GEN2 = os.path.join(ROOT, 'ref', 'script-purposes-wrappers.json')
 # 第 232 轮新增：按**自身立即数**解出来的 A 级结论（立绘显示语句包装 674 个）。
-# 优先级：人工结论 > LIFTED（A）> GEN/GEN2（G）。
+# 优先级：人工结论 > LIFTED（A）> TABLES（A，直线表）> GEN/GEN2（G）。
 LIFTED = os.path.join(ROOT, 'ref', 'script-purposes-lifted.json')
+TABLES = os.path.join(ROOT, 'ref', 'script-purposes-tables.json')
 
 
 def main():
@@ -37,22 +38,34 @@ def main():
     a = ap.parse_args()
     funcs = json.load(io.open(FUNCS, encoding='utf-8'))
     purp = json.load(io.open(PURP, encoding='utf-8'))
-    table = dict(purp['purposes'])
-    # 先铺 A 级的机检结论（按自身立即数解出的），再铺 G 级生成结论；
-    # 因为全程用 setdefault，先铺的优先，所以顺序不能反。
+    known = {r['fn'] for r in funcs['functions']}
+    # 优先级（setdefault 链，先铺的优先）：
+    #   人工 A > 机检 A（LIFTED / TABLES）> 人工 G/? > GEN/GEN2（G）
+    # 人工文件里既有 A 也有 G：G 级那批是早期的家族结论，本轮被机检 A（带精确实参表）覆盖是升级，
+    # 所以先把「人工 A」单独铺底，人工 G/? 留到最后兜底。
+    table = {k: v for k, v in purp['purposes'].items()
+             if v.get('confidence') == 'A'}
     gen_n = 0
-    for path in (LIFTED, GEN, GEN2):
+    for path in (LIFTED, TABLES, GEN, GEN2):
         if os.path.isfile(path):
             g = json.load(io.open(path, encoding='utf-8'))['purposes']
             gen_n += len(g)
             for k, v in g.items():
                 # LIFTED 里同时收零调用桶的成员（如 BGM 包装 0x22BC1/0x22F1E/0x22F33），
                 # 那些不属本索引，交给 apply-zero-purposes.py 处理。
-                if path == LIFTED and k not in {r['fn'] for r in funcs['functions']}:
+                if path in (LIFTED, TABLES) and k not in known:
                     continue
+                if path in (LIFTED, TABLES):
+                    table.setdefault(k, v)
+        # GEN/GEN2 放到人工 G 之后（见下），这里只累计数量
+    for k, v in purp['purposes'].items():
+        table.setdefault(k, v)
+    for path in (GEN, GEN2):
+        if os.path.isfile(path):
+            g = json.load(io.open(path, encoding='utf-8'))['purposes']
+            for k, v in g.items():
                 table.setdefault(k, v)
 
-    known = {r['fn'] for r in funcs['functions']}
     unknown = sorted(set(table) - known)
     if unknown:
         print('ERROR: purposes mention functions not in the index: %s' % ', '.join(unknown))

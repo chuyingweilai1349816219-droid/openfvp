@@ -1149,6 +1149,37 @@ pushstring 'a_sndt_0NN' / pushint8 0 / pushint8 <偏移> / pushfalse×3 / call 0
 （写 `true`），唯一的读点就是 `0x322B3` 的对应表项。**推断**（未证）：语义是「该曲已在音乐鉴赏里
 解锁（播放过一次）」；要定死得读表项构造器 `0x6E1BA` 的那 10 个形参，见 `next`。
 
+
+### 4.37 第 237 轮：`0x70707` = 图元 sprite 配置器（9 参，A 类）；三类「直线表」函数可整族抬 A
+
+#### 4.37.1 `0x70707`（`initstack[9,0]`，函数体 `0x70707..0x70748`，31 条，990 个调用点）
+
+| 引擎 argN | 槽 | 指令（地址） | 结论 |
+|---:|---:|---|---|
+| arg1 | 246 | `0x7070A pushstack 246` 反复作为各命令的 prim | **prim id** |
+| arg2 | 247 | `0x7070C` → `0x70710 syscall 85 PrimSetSprt(arg1, arg2, false, false)` | sprite 号 |
+| arg3 / arg4 | 248 / 249 | `0x70713 pushstack 248` + `pushfalse` + `neq` → `0x70717 jmpcond 0x7072E`（arg3 == false 时**跳过 UV/WH**）；`0x70722 syscall 88 PrimSetUV(arg1, arg3, arg4)` | UV 区（arg3 = UV 号，0 ⇒ 不设 UV） |
+| arg5 / arg6 | 250 / 251 | `0x7072B syscall 89 PrimSetWH(arg1, arg5, arg6)`（同一段门控内） | 宽高 |
+| arg7 / arg8 | 252 / 253 | `0x70734 syscall 90 PrimSetXY(arg1, arg7, arg8)`（**无条件**，arg3 分支直接落到这里） | 坐标 |
+| arg9 | 254 | `0x70737 pushstack 254` + `neq` → `0x7073B jmpcond 0x70747`（=`ret`）；否则 `0x70744 syscall 73 PrimGroupIn(arg1, arg9)` | 父组（组 = prim 号） |
+
+⇒ 一句话：**`PrimSetSprt` →（arg3≠0 时）`PrimSetUV`+`PrimSetWH` → `PrimSetXY` →（arg9≠0 时）`PrimGroupIn`**。
+
+#### 4.37.2 三类「直线表」函数（无分支 ⇒ 「依次执行」是精确描述）
+
+| 类 | 判据（全部可回字节码） | 条数 |
+|---|---|---:|
+| `syscall_table` | 直线、**无 `call`**、只发**字面量实参**的 `syscall`，且实参数 == `ref/cmd_table.json` 的 argc | 7 |
+| `call_table` | 直线、无 `syscall`/`garr`、**≥2 次 `call` 且实参全字面量**，实参数 == 被调函数 `initstack` 的 argc | 5 |
+| `garr_fanout` | 直线、`(pushstack 254 + garr_read B){n}` + 字面量 + `call 0x70707` | 4 |
+
+判据要求「除了压栈/取用/`ret`/`initstack` 之外不许有其它指令」；`neg`/`add`/`sub` 只在**两个操作数都是字面量整数**时精确折叠
+（这一步是必须的：`0x7680D` 的 `0x76816 pushint8 25` + `0x76818 neg` 传的是 **−25**，不折叠就会把实参写成 +25）。
+
+产出：`scripts/extract-straightline-tables.py` → `ref/script-purposes-tables.json`（**16 条 A 级**，
+`by_kind` = 7/5/4，`anomalies` 为空）；由 `scripts/apply-script-purposes.py` 作为第三来源接入，
+优先级 **人工 A > 机检 A（LIFTED / TABLES）> 人工 G/? > GEN/GEN2(G)**。
+
 ## 5. 生成包装器四族（第 144 轮，735 个）
 
 FVP 的脚本编译器给每个「立绘/音乐/置位」语句生成一个薄包装函数，所以这四族的字节码形状是
@@ -1798,3 +1829,17 @@ initstack[1,0] / pushtrue / popglobal G / pushint8 T / pushfalse /
   = A 2,743 / G 695 = A 占 79.8%**（第 230 轮 12.2% → 234 轮 78.5% → 本轮 79.8%）。
 - 门禁 `tests/verify_script_wrapper_lift.py` 同步：1,451 条 / A 1,567 / G 682 / BGM 45 条
   （曲目码集合 + 标记全局 1616..1660 + 每条都写出音乐鉴赏表项串名）。
+### 11.17 第 237 轮：**16 条直线表 + `0x70707` 抬 A**（主索引 A 1,567 → 1,584）
+
+- `0x70707`（G → **A**）：9 参槽位表见 §4.37.1（`PrimSetSprt` → `PrimSetUV`/`PrimSetWH` → `PrimSetXY` → `PrimGroupIn`）。
+- 16 条 G 按「直线表」三类抬 A（判据见 §4.37.2），每条都把**自己的实参表**写进结论：
+
+| 类 | 函数 → 实参表（节选） |
+|---|---|
+| `syscall_table`（7） | `0x2396C` `SaveWrite(902)`；`0x23C91` `SaveData(2,900,0)`；`0x23C9F` `SaveData(2,903,0)`+`SaveData(2,904,0)`；`0x3FA19` `MotionAlphaStop(187)`+`V3DMotionStop()`；`0x71739` `PrimSetSprt(2505,2500,0,0)`；`0x735D8` 13 条 `PrimSetDraw`（2525..）;`0x017EF` 35 条 `ColorSet` |
+| `call_table`（5） | `0x56C21` 24 次 `0x23804(prim, draw)`（prim 141 起，0/1 交错）；`0x3645D` `0x414BF()`+`0x4236E(0)`；`0x7680D`/`0x76AA2`/`0x777EC` 各 2 次 `0x3F436`（MotionMove 执行器），y 分量 **−25 / −30** 后归 0 |
+| `garr_fanout`（4） | `0x6741E`/`0x67453`/`0x6E3E7`/`0x70A66`：以 `arg1` 为下标取 `garr[1337/1338/1341/1342/1343/1344/1339/1340]` + 常量 **2501 / 2503 / 2503 / 2502** → `0x70707`（9 参） |
+
+- **全局 A/G：主索引 A 1,567 → 1,584（G 682 → 665）+ 零调用桶 A 1,176 / G 13
+  = A 2,760 / G 678 = A 占 80.3%**。
+- 门禁 `tests/verify_straightline_tables.py`（16 条 + 三类计数 + 8 个样本实参表 + 4 个 fanout 常量 + `0x70707` A）。

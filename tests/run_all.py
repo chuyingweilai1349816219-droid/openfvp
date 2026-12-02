@@ -759,6 +759,16 @@ def build_steps(args):
                            'wrappers (global/asset/pkg); three hand-read 0x474AD cases agree '
                            'exactly; main index A 1,524 / G 725'))
 
+    # 6.47992 直线表三类（第 237 轮：syscall 7 / call 5 / garr_fanout 4 = 16 条按自身立即数抬 A）
+    vst = os.path.join(HERE, 'verify_straightline_tables.py')
+    steps.append(Step('verify_straightline_tables.py',
+                      [PY, '-X', 'utf8', vst], 600,
+                      skip_reason=None,
+                      note='straight-line table gate: syscall_table 7 / call_table 5 / '
+                           'garr_fanout 4 = 16 G functions lifted to A from their own '
+                           'immediates (neg folded: -25 / -30); 0x70707 (9-arg sprite '
+                           'configurator) lifted too; main index A 1,584 / G 665'))
+
     # 6.47991 结论源的栈槽↔argN 口径（第 235 轮：44 处配对全扫，11 处未标注旧口径已改写）
     vac = os.path.join(HERE, 'verify_arg_convention.py')
     steps.append(Step('verify_arg_convention.py',

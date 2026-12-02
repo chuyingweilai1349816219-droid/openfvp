@@ -218,6 +218,24 @@
 **已办（第 219 轮）**：`ref/script-callgraph.json` 已按 `ThreadStart` 口径重冻结
 （线程入口 22→**19**、`never_only` 1,186→**1,189**），证据见 `docs/script-map.md` §10。
 
+### 第 237 轮小结（16 条「直线表」+ `0x70707` 抬 A；全局 A 80.3%）
+
+- **`0x70707`（图元 sprite 配置器，9 参）G → A**：`PrimSetSprt(arg1,arg2,false,false)` →
+  （`arg3 != false` 时）`PrimSetUV(arg1,arg3,arg4)` + `PrimSetWH(arg1,arg5,arg6)` →
+  **无条件** `PrimSetXY(arg1,arg7,arg8)` →（`arg9 != false` 时）`PrimGroupIn(arg1,arg9)`；
+  门控地址 `0x70713`→`0x7072E`、`0x70737`→`0x70747`。见 §4.37.1。
+- **16 条「直线表」函数抬 A**（无分支 ⇒「依次执行」精确）：`syscall_table` 7（`SaveWrite(902)`、
+  `SaveData(...)`、`MotionAlphaStop(187)`、`PrimSetSprt(2505,…)`、13 条 `PrimSetDraw`、35 条 `ColorSet`）、
+  `call_table` 5（24 次 `0x23804(prim,draw)`、3×2 次 `0x3F436` MotionMove）、`garr_fanout` 4
+  （`garr[1337…1340][arg1]` + 常量 2501/2503/2503/2502 → `0x70707`）。见 §4.37.2 / §11.17。
+- **方法修正（诚实记录）**：简化静态模拟只数压栈个数会把 `0x0184F..0x01866` 的 `sub`
+  误算成「argc 不符」；必须把 `neg/add/sub` 在字面量上**精确折叠**后才行。
+  折叠后 `0x7680D` 的第 5 个实参是 **−25**（不是 +25），`0x777EC` 是 **−30**。
+- **优先级调整**：`apply-script-purposes.py` 改为 **人工 A > 机检 A（LIFTED/TABLES）> 人工 G/? > GEN(G)**，
+  否则 16 条会被人工文件里的旧 G 条目挡住（本轮实际踩到）。
+- **全局 A/G：主索引 A 1,567 → 1,584（G 682 → 665）+ 零调用桶 1,176/13 = A 2,760 / G 678 = 80.3%**。
+- 门禁 `verify_straightline_tables.py`（16 条 / 三类计数 / 8 个样本实参表 / 4 个 fanout 常量 / `0x70707` A）。
+
 ### 第 236 轮小结（45 个 BGM 播放包装 + `0x41C24` 抬 A；全局 A 79.8%）
 
 - **`0x41C24`（BGM 装载/播放）抬 A**：手读 5 参槽位表 —— arg1/槽250 = 曲目码（58 读点 +

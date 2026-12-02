@@ -4,6 +4,26 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-02（三百七十六续）：16 条「直线表」+ `0x70707` 抬 A（全局 A 80.3%）
+
+第 237 轮。
+
+- **`0x70707`（图元 sprite 配置器）G → A**（9 参）：`PrimSetSprt` →（arg3≠false）`PrimSetUV` +
+  `PrimSetWH` → 无条件 `PrimSetXY` →（arg9≠false）`PrimGroupIn`；门控 `0x70713`→`0x7072E`、
+  `0x70737`→`0x70747`，990 个调用点。见 §4.37.1。
+- 新增 `scripts/extract-straightline-tables.py` → `ref/script-purposes-tables.json`：把三类
+  **无分支**函数按自身立即数抬 A —— `syscall_table` 7（引擎命令序列表，如 `SaveWrite(902)`、
+  35 条 `ColorSet`）、`call_table` 5（如 24 次 `0x23804(prim,draw)`）、`garr_fanout` 4
+  （`garr[1337…1340][arg1]` + 常量 → `0x70707`），共 **16 条**。
+- **方法要点**：`neg/add/sub` 在字面量上必须**精确折叠** —— 不折叠会把 `0x7680D` 的 `-25` 写成 `+25`，
+  也会把 `0x0184F` 那段的 `sub` 误报成「argc 不符」。
+- `scripts/apply-script-purposes.py` 的优先级改为 **人工 A > 机检 A（LIFTED/TABLES）> 人工 G/? > GEN(G)**
+  （旧版把人工文件里的 G 条目也当「人工优先」，会挡掉机检 A）。
+- **全局 A/G：主索引 A 1,567 → 1,584（G 682 → 665）+ 零调用桶 1,176/13 = A 2,760 / G 678 = 80.3%**。
+- 门禁新增 `tests/verify_straightline_tables.py` 并入 `run_all`（步骤 6.47992）；`verify_arg_convention`
+  更新到 94 处配对。
+- 过程台账：`work/REVERSE-NOTES.md` **§104**。
+
 ## [未发布] — 2026-12-02（三百七十五续）：45 个 BGM 播放包装 + `0x41C24` 抬 A（全局 A 79.8%）
 
 第 236 轮。
