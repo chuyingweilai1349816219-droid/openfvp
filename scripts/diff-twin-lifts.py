@@ -93,7 +93,7 @@ def main():
     # REPS = 手读成 A 的「族代表」；只有这些代表所属**骨架族**的成员才做孪生推导。
     # 这样 --check 可复现（族成员固定），也不会把「别的机检 A」（如 876 个立绘包装）当参照。
     REPS = ('0x10102', '0x0E827', '0x10280', '0x14BC3',
-            '0x0F1A0', '0x1504B', '0x0ECB7', '0x77464', '0x5DDD0')
+            '0x0F1A0', '0x1504B', '0x0ECB7', '0x77464', '0x5DDD0', '0x0FF39')
     all_by_key = {}
     for fn in list(live) + [r['fn'] for r in dead]:
         all_by_key.setdefault(key_of(int(fn, 16)), []).append(fn)

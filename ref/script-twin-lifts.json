@@ -2,7 +2,7 @@
  "schema": "fvp-script-twin-lifts/1",
  "source": "iroseka.hcb + ref/script-functions.json（活孪生必须 confidence=A）",
  "rule": "a zero-call G function lifts when: skeleton (opcode/call-target/global/slot/syscall, with pushint*/pushstring immediates blanked) equals exactly one live main-index function whose confidence is A, and every differing instruction is a pushint*/pushstring immediate",
- "count": 30,
+ "count": 32,
  "no_twin": [],
  "twin_not_a": [],
  "purposes": {
@@ -1524,6 +1524,149 @@
     }
    ]
   },
+  "0x126D1": {
+   "purpose": "**活孪生骨架的另一条语句（A：逐条比对）**：与活函数 `0x0FF39` 的指令骨架逐条同一（opcode 序列 / `call` 目标 / 全局号 / 槽号 / `syscall` 号全同，161 条指令一一对应），**只有 12 处立即数不同**（字符串 `アパートの外`、`BG047_000`、`BG047_000`、`BG047_000`、`BG047_010`、`BG047_030`、`BG047_020`）。⇒ 同一句型的另一条语句，语义随活孪生 `0x0FF39`：**背景装载（`寮門前`，K7 骨架：每个变体两支 `0x419B9`）**：`0x3AAEF('寮門前')` 设地点名",
+   "evidence": "活孪生 `0x0FF39`（161 条指令，confidence=A）；本条 `0x126D1`（161 条）。骨架键一致（pushint*/pushstring 立即数抹平后逐条相等）。逐条差异 12 处：0x126D4[pushstring] `pushstring ['アパートの外']` → 活侧 `['寮門前']`；0x12710[pushstring] `pushstring ['BG047_000']` → 活侧 `['BG015_000']`；0x12788[pushstring] `pushstring ['BG047_000']` → 活侧 `['BG015_000']`；0x1279C[pushint8] `pushint8 [23]` → 活侧 `[21]`；0x127B4[pushstring] `pushstring ['BG047_000']` → 活侧 `['BG015_000']`；0x127D3[pushint8] `pushint8 [27]` → 活侧 `[25]`；0x127DF[pushint8] `pushint8 [2]` → 活侧 `[5]`；0x127EB[pushstring] `pushstring ['BG047_010']` → 活侧 `['BG015_010']`；…共 12 处。",
+   "purpose_evidence": "活孪生 `0x0FF39`（161 条指令，confidence=A）；本条 `0x126D1`（161 条）。骨架键一致（pushint*/pushstring 立即数抹平后逐条相等）。逐条差异 12 处：0x126D4[pushstring] `pushstring ['アパートの外']` → 活侧 `['寮門前']`；0x12710[pushstring] `pushstring ['BG047_000']` → 活侧 `['BG015_000']`；0x12788[pushstring] `pushstring ['BG047_000']` → 活侧 `['BG015_000']`；0x1279C[pushint8] `pushint8 [23]` → 活侧 `[21]`；0x127B4[pushstring] `pushstring ['BG047_000']` → 活侧 `['BG015_000']`；0x127D3[pushint8] `pushint8 [27]` → 活侧 `[25]`；0x127DF[pushint8] `pushint8 [2]` → 活侧 `[5]`；0x127EB[pushstring] `pushstring ['BG047_010']` → 活侧 `['BG015_010']`；…共 12 处。",
+   "confidence": "A",
+   "purpose_confidence": "A",
+   "next": null,
+   "twin": "0x0FF39",
+   "diffs": [
+    {
+     "pc_dead": "0x126D4",
+     "pc_live": "0x0FF3C",
+     "op": "pushstring",
+     "dead": [
+      "アパートの外"
+     ],
+     "live": [
+      "寮門前"
+     ]
+    },
+    {
+     "pc_dead": "0x12710",
+     "pc_live": "0x0FF72",
+     "op": "pushstring",
+     "dead": [
+      "BG047_000"
+     ],
+     "live": [
+      "BG015_000"
+     ]
+    },
+    {
+     "pc_dead": "0x12788",
+     "pc_live": "0x0FFEA",
+     "op": "pushstring",
+     "dead": [
+      "BG047_000"
+     ],
+     "live": [
+      "BG015_000"
+     ]
+    },
+    {
+     "pc_dead": "0x1279C",
+     "pc_live": "0x0FFFE",
+     "op": "pushint8",
+     "dead": [
+      23
+     ],
+     "live": [
+      21
+     ]
+    },
+    {
+     "pc_dead": "0x127B4",
+     "pc_live": "0x10016",
+     "op": "pushstring",
+     "dead": [
+      "BG047_000"
+     ],
+     "live": [
+      "BG015_000"
+     ]
+    },
+    {
+     "pc_dead": "0x127D3",
+     "pc_live": "0x10035",
+     "op": "pushint8",
+     "dead": [
+      27
+     ],
+     "live": [
+      25
+     ]
+    },
+    {
+     "pc_dead": "0x127DF",
+     "pc_live": "0x10041",
+     "op": "pushint8",
+     "dead": [
+      2
+     ],
+     "live": [
+      5
+     ]
+    },
+    {
+     "pc_dead": "0x127EB",
+     "pc_live": "0x1004D",
+     "op": "pushstring",
+     "dead": [
+      "BG047_010"
+     ],
+     "live": [
+      "BG015_010"
+     ]
+    },
+    {
+     "pc_dead": "0x12816",
+     "pc_live": "0x10078",
+     "op": "pushint8",
+     "dead": [
+      30
+     ],
+     "live": [
+      29
+     ]
+    },
+    {
+     "pc_dead": "0x12822",
+     "pc_live": "0x10084",
+     "op": "pushint8",
+     "dead": [
+      51
+     ],
+     "live": [
+      7
+     ]
+    },
+    {
+     "pc_dead": "0x12838",
+     "pc_live": "0x1009A",
+     "op": "pushstring",
+     "dead": [
+      "BG047_030"
+     ],
+     "live": [
+      "BG015_030"
+     ]
+    },
+    {
+     "pc_dead": "0x1284C",
+     "pc_live": "0x100AE",
+     "op": "pushstring",
+     "dead": [
+      "BG047_020"
+     ],
+     "live": [
+      "BG015_020"
+     ]
+    }
+   ]
+  },
   "0x12C23": {
    "purpose": "**活孪生骨架的另一条语句（A：逐条比对）**：与活函数 `0x0E827` 的指令骨架逐条同一（opcode 序列 / `call` 目标 / 全局号 / 槽号 / `syscall` 号全同，125 条指令一一对应），**只有 8 处立即数不同**（字符串 `商店街・路地裏`、`BG049_000`、`BG049_000`、`BG049_000`、`BG049_010`、`BG049_030`、`BG049_020`）。⇒ 同一句型的另一条语句，语义随活孪生 `0x0E827`：**背景装载（`管理人室`，K2 骨架：多变体）**：`0x3AAEF('管理人室')` 设地点名 → `g862 = ",
    "evidence": "活孪生 `0x0E827`（125 条指令，confidence=A）；本条 `0x12C23`（125 条）。骨架键一致（pushint*/pushstring 立即数抹平后逐条相等）。逐条差异 8 处：0x12C26[pushstring] `pushstring ['商店街・路地裏']` → 活侧 `['管理人室']`；0x12C3C[pushint8] `pushint8 [0]` → 活侧 `[1]`；0x12C64[pushstring] `pushstring ['BG049_000']` → 活侧 `['BG001_000']`；0x12CDC[pushstring] `pushstring ['BG049_000']` → 活侧 `['BG001_000']`；0x12CF0[pushstring] `pushstring ['BG049_000']` → 活侧 `['BG001_000']`；0x12D0F[pushstring] `pushstring ['BG049_010']` → 活侧 `['BG001_010']`；0x12D44[pushstring] `pushstring ['BG049_030']` → 活侧 `['BG001_030']`；0x12D58[pushstring] `pushstring ['BG049_020']` → 活侧 `['BG001_020']`。",
@@ -1795,6 +1938,160 @@
      ],
      "live": [
       "BG001_020"
+     ]
+    }
+   ]
+  },
+  "0x134B0": {
+   "purpose": "**活孪生骨架的另一条语句（A：逐条比对）**：与活函数 `0x0FF39` 的指令骨架逐条同一（opcode 序列 / `call` 目标 / 全局号 / 槽号 / `syscall` 号全同，161 条指令一一对应），**只有 13 处立即数不同**（字符串 `公園`、`BG061_000`、`BG061_000`、`BG061_000`、`BG061_010`、`BG061_030`、`BG061_020`）。⇒ 同一句型的另一条语句，语义随活孪生 `0x0FF39`：**背景装载（`寮門前`，K7 骨架：每个变体两支 `0x419B9`）**：`0x3AAEF('寮門前')` 设地点名",
+   "evidence": "活孪生 `0x0FF39`（161 条指令，confidence=A）；本条 `0x134B0`（161 条）。骨架键一致（pushint*/pushstring 立即数抹平后逐条相等）。逐条差异 13 处：0x134B3[pushstring] `pushstring ['公園']` → 活侧 `['寮門前']`；0x134E7[pushstring] `pushstring ['BG061_000']` → 活侧 `['BG015_000']`；0x1355F[pushstring] `pushstring ['BG061_000']` → 活侧 `['BG015_000']`；0x13573[pushint8] `pushint8 [23]` → 活侧 `[21]`；0x1357F[pushint8] `pushint8 [106]` → 活侧 `[2]`；0x1358B[pushstring] `pushstring ['BG061_000']` → 活侧 `['BG015_000']`；0x135AA[pushint8] `pushint8 [27]` → 活侧 `[25]`；0x135B6[pushint8] `pushint8 [107]` → 活侧 `[5]`；…共 13 处。",
+   "purpose_evidence": "活孪生 `0x0FF39`（161 条指令，confidence=A）；本条 `0x134B0`（161 条）。骨架键一致（pushint*/pushstring 立即数抹平后逐条相等）。逐条差异 13 处：0x134B3[pushstring] `pushstring ['公園']` → 活侧 `['寮門前']`；0x134E7[pushstring] `pushstring ['BG061_000']` → 活侧 `['BG015_000']`；0x1355F[pushstring] `pushstring ['BG061_000']` → 活侧 `['BG015_000']`；0x13573[pushint8] `pushint8 [23]` → 活侧 `[21]`；0x1357F[pushint8] `pushint8 [106]` → 活侧 `[2]`；0x1358B[pushstring] `pushstring ['BG061_000']` → 活侧 `['BG015_000']`；0x135AA[pushint8] `pushint8 [27]` → 活侧 `[25]`；0x135B6[pushint8] `pushint8 [107]` → 活侧 `[5]`；…共 13 处。",
+   "confidence": "A",
+   "purpose_confidence": "A",
+   "next": null,
+   "twin": "0x0FF39",
+   "diffs": [
+    {
+     "pc_dead": "0x134B3",
+     "pc_live": "0x0FF3C",
+     "op": "pushstring",
+     "dead": [
+      "公園"
+     ],
+     "live": [
+      "寮門前"
+     ]
+    },
+    {
+     "pc_dead": "0x134E7",
+     "pc_live": "0x0FF72",
+     "op": "pushstring",
+     "dead": [
+      "BG061_000"
+     ],
+     "live": [
+      "BG015_000"
+     ]
+    },
+    {
+     "pc_dead": "0x1355F",
+     "pc_live": "0x0FFEA",
+     "op": "pushstring",
+     "dead": [
+      "BG061_000"
+     ],
+     "live": [
+      "BG015_000"
+     ]
+    },
+    {
+     "pc_dead": "0x13573",
+     "pc_live": "0x0FFFE",
+     "op": "pushint8",
+     "dead": [
+      23
+     ],
+     "live": [
+      21
+     ]
+    },
+    {
+     "pc_dead": "0x1357F",
+     "pc_live": "0x1000A",
+     "op": "pushint8",
+     "dead": [
+      106
+     ],
+     "live": [
+      2
+     ]
+    },
+    {
+     "pc_dead": "0x1358B",
+     "pc_live": "0x10016",
+     "op": "pushstring",
+     "dead": [
+      "BG061_000"
+     ],
+     "live": [
+      "BG015_000"
+     ]
+    },
+    {
+     "pc_dead": "0x135AA",
+     "pc_live": "0x10035",
+     "op": "pushint8",
+     "dead": [
+      27
+     ],
+     "live": [
+      25
+     ]
+    },
+    {
+     "pc_dead": "0x135B6",
+     "pc_live": "0x10041",
+     "op": "pushint8",
+     "dead": [
+      107
+     ],
+     "live": [
+      5
+     ]
+    },
+    {
+     "pc_dead": "0x135C2",
+     "pc_live": "0x1004D",
+     "op": "pushstring",
+     "dead": [
+      "BG061_010"
+     ],
+     "live": [
+      "BG015_010"
+     ]
+    },
+    {
+     "pc_dead": "0x135ED",
+     "pc_live": "0x10078",
+     "op": "pushint8",
+     "dead": [
+      31
+     ],
+     "live": [
+      29
+     ]
+    },
+    {
+     "pc_dead": "0x135F9",
+     "pc_live": "0x10084",
+     "op": "pushint8",
+     "dead": [
+      108
+     ],
+     "live": [
+      7
+     ]
+    },
+    {
+     "pc_dead": "0x1360F",
+     "pc_live": "0x1009A",
+     "op": "pushstring",
+     "dead": [
+      "BG061_030"
+     ],
+     "live": [
+      "BG015_030"
+     ]
+    },
+    {
+     "pc_dead": "0x13623",
+     "pc_live": "0x100AE",
+     "op": "pushstring",
+     "dead": [
+      "BG061_020"
+     ],
+     "live": [
+      "BG015_020"
      ]
     }
    ]
