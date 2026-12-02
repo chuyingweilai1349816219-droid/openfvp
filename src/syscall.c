@@ -1884,7 +1884,20 @@ void fvp_syscall(FvpVM *vm, FvpThread *t, uint16_t cid)
                * 的抬起边沿上保持一致 —— 两处各写一遍会错位。
                * 原版语义参照：InputGetDown 返回 engine+0x43C 的当帧位掩码
                * （0x437770 读、0x4310A4 test），位号由 test 的 (1<<b) 选取。 */
-        t->temp = fvp_make_int(fvp_vm_synth_click_mask(vm, 0));
+        /* 实验性桥接（默认关）：FVP_PULSE_CLICK=1 时把 ControlPulse 变成一次
+         * 脚本可见的按下边沿。⚠ 这是**外壳桥接模型**，不是原版语义：
+         * exe 的 pulse 由帧更新 0x43f600 段消费、喂给引擎 UI 派发层
+         * （0x43f6e7 neg %edi 后依次调 0x42d3b0 / 0x426780 / 0x426c10 / …），
+         * 脚本看不见它。默认关，避免在没有对应派发层时改变语义。 */
+        if (getenv("FVP_PULSE_CLICK") != NULL) {
+            int pulse_click = fvp_vm_take_pulse_click(vm);
+
+            t->temp = fvp_make_int(pulse_click
+                                       ? (fvp_vm_synth_click_mask(vm, 0) | 1)
+                                       : fvp_vm_synth_click_mask(vm, 0));
+        } else {
+            t->temp = fvp_make_int(fvp_vm_synth_click_mask(vm, 0));
+        }
         return;
     case 35: /* InputGetUp: 合成点击的「抬起」边沿（上一帧按下、本帧没按下）。
               * 掩码同样走 fvp_vm_synth_click_mask()，保持菜单键位模型一致。 */

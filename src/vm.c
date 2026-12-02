@@ -2519,6 +2519,21 @@ void fvp_vm_control_mask(FvpVM *vm, const FvpValue *arg)
     vm->control_mask_type = (arg != NULL) ? arg->type : 0xFFu;
 }
 
+/* ControlPulse(9) 的消费端（A 类证据：0x43f600 段的 0x43f6df/0x43f6e9 ——
+ * 帧更新把 engine+0xfd8 的 pulse 当成**一帧的"按下"**（0x43f6e7 neg %edi）后清零）。
+ * 本引擎没有那一层 UI 派发，标题/按钮的"命中"是脚本自己用 InputGetDown 判断的，
+ * 所以这里把 pulse 桥接成"脚本可见的一次按下边沿"：取用一次即清零。
+ * ⚠ 这是**外壳桥接模型**：exe 的 pulse 面向引擎 UI 派发，脚本并不直接看见它；
+ * 我们把它回灌给脚本，是为了在"脚本自绘 UI"的架构下复现同一效果。 */
+int fvp_vm_take_pulse_click(FvpVM *vm)
+{
+    if (vm != NULL && vm->pulse != 0u) {
+        vm->pulse = 0u;
+        return 1;
+    }
+    return 0;
+}
+
 void fvp_vm_control_pulse(FvpVM *vm)
 {
     if (vm == NULL) {
