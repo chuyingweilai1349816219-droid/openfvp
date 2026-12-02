@@ -317,6 +317,12 @@ def build_steps(args):
     steps.append(Step('verify_pctrace_hits.py', [PY, '-X', 'utf8', vph], 120,
                       note='single/range counts, --top, --require exit codes'))
 
+    # 4h6. title -> story handoff (click bit 2 / 0x0D; needs the game data)
+    vts = os.path.join(HERE, 'verify_title_start.py')
+    steps.append(Step('verify_title_start.py', [PY, '-X', 'utf8', vts], 900,
+                      note='typed-bool + click-mask 0x0D starts the story '
+                           '(g10/g74 cleared); 0x0B does not'))
+
     # 4i. animation tween core (Motion* timeline math, not wired to gfx yet)
     test_motion = tools['test_motion']
     if not os.path.isfile(test_motion):

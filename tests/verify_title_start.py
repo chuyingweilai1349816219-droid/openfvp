@@ -1,0 +1,118 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""verify_title_start.py —— 「点 New Game → 进正文」的门禁（7 项）。
+
+背景（地址级证据都写在 docs/ingame-menu.md 附五 §10–§16）：
+
+* 标题的"开始游戏"链需要 **`InputGetDown` 的位 2 或位 8**：
+  `0x59C5A..0x59C64` 是 `test 位2 | test 位8`，两者都没有就跳到 `0x59E43`（留在标题）；
+  有则落到 `0x59C6A` 的 `g101 == 1` 判定 → `0x59C86 jmp 0x59E48` → `MotionAlpha(264)` +
+  `ThreadExit(9)` → `0x59E91` 调 `0x58198(arg1 = 0)` → `0x584D8` 出口 B（清 `g10`/`g74`，
+  交棒给正文线程）。
+* 我们的合成点击默认是 `0x0B`（位 0/1/3），**没有位 2/8** ⇒ 标题永远不交棒。
+  实测：`--click-mask 0x0D`（位 0/2/3）→ 交棒发生、正文出字；`0x0F`（含位 1）反而不出字。
+
+本门禁用 headless 外壳跑真实脚本，断言：
+  1. `--typed-bool --click-mask 0x0D` 能出正文文本（≥2 行）；
+  2. 交棒确实发生：`--dump-globals` 里不再有非零的 `g10` / `g74`（出口 B 把它们清 0）；
+  3. 反证：同样的参数但 `--click-mask 0x0B`（旧默认）出 0 行 —— 钉住"位 2 是必需的"。
+若没有游戏数据（`iroseka.hcb` 不存在），整个门禁跳过（打印 SKIP，退出码 0）。
+"""
+import glob
+import io
+import os
+import subprocess
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+HEADLESS = os.path.join(ROOT, 'bin', 'fvp-headless.exe')
+OUT = os.path.join(ROOT, 'out')
+
+fails = []
+passes = 0
+
+
+def check(cond, msg):
+    global passes
+    if cond:
+        passes += 1
+    else:
+        fails.append(msg)
+
+
+def find_hcb():
+    for pat in (r'C:\Users\Mechrevo\Downloads\**\iroseka.hcb',):
+        hits = glob.glob(pat, recursive=True)
+        if hits:
+            return hits[0]
+    return None
+
+
+def run(hcb, mask, tag):
+    text = os.path.join(OUT, 'title-start-%s.txt' % tag)
+    glob = os.path.join(OUT, 'title-start-%s-globals.txt' % tag)
+    for p in (text, glob):
+        if os.path.exists(p):
+            os.unlink(p)
+    env = dict(os.environ)
+    env['FVP_CURSOR'] = '1600,530'
+    cmd = [HEADLESS, hcb, '--steps', '900000', '--typed-bool',
+           '--click', '2000', '--click-hold', '1500',
+           '--click-mask', mask, '--key-mask', '3', '--cursor-jitter',
+           '--text-out', text, '--dump-globals', glob, '--quiet']
+    p = subprocess.run(cmd, capture_output=True, text=True, env=env,
+                       encoding='utf-8', errors='replace', timeout=600)
+    lines = 0
+    if os.path.exists(text):
+        lines = sum(1 for _ in io.open(text, encoding='utf-8',
+                                       errors='replace'))
+    gl = {}
+    if os.path.exists(glob):
+        for ln in io.open(glob, encoding='utf-8', errors='replace'):
+            ln = ln.strip()
+            if not ln:
+                continue
+            k, _, v = ln.partition(' ')
+            gl[k] = v
+    return p.returncode, lines, gl, (p.stdout or '') + (p.stderr or '')
+
+
+def main():
+    if not os.path.isfile(HEADLESS):
+        print('SKIP: %s missing (build with: make headless)' % HEADLESS)
+        return 0
+    hcb = find_hcb()
+    if hcb is None:
+        print('SKIP: iroseka.hcb not found under Downloads')
+        return 0
+    if not os.path.isdir(OUT):
+        os.makedirs(OUT)
+
+    # 正向：位 0/2/3 的掩码能交棒并出字
+    rc, lines, gl, log = run(hcb, '0x0D', '0d')
+    check(lines >= 2, 'click-mask 0x0D 应出正文（实际 %d 行）\n%s'
+          % (lines, log[-800:]))
+    check('10' not in gl, '交棒后 g10 应被清 0（dump=%r）' % gl.get('10'))
+    check('74' not in gl, '交棒后 g74 应被清 0（dump=%r）' % gl.get('74'))
+    check(gl.get('237') == '1', 'g237 应为 1（dump=%r）' % gl.get('237'))
+
+    # 反证：旧默认掩码不交棒、不出字
+    rc, lines0, gl0, log0 = run(hcb, '0x0B', '0b')
+    check(lines0 == 0, 'click-mask 0x0B（旧默认）应不出正文（实际 %d 行）'
+          % lines0)
+    check(gl0.get('10') == '1', 'click-mask 0x0B 时 g10 应仍为 1（dump=%r）'
+          % gl0.get('10'))
+
+    # 掩码值本身：0x0D 含位 2、0x0B 不含
+    check((0x0D & 0x04) != 0 and (0x0B & 0x04) == 0,
+          '掩码常量应满足 0x0D 含位 2 / 0x0B 不含')
+
+    print('verify_title_start: %d passed, %d failed' % (passes, len(fails)))
+    for f in fails:
+        print('  FAIL:', f)
+    return 1 if fails else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
