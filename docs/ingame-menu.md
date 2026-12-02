@@ -2981,3 +2981,50 @@ step=50000 fnv=e0b7c85f640af4b4
 **踩到的坑（记录）**：门禁最初用 `tempfile.mkdtemp()` 写系统临时目录，被沙箱拒绝
 （`PermissionError` + `[sandbox: file access denied under workspace-write mode]`）。
 改为在工作区 `out/framemap-test/` 下建临时目录即可 —— 后续写这类测试都按此办理。
+
+### 35 第 369 轮（里程碑 + **更正上一轮**）：桌面外壳跑出**带人名板的对话**
+
+用 Win32 外壳自带的离线回归模式跑真实脚本：
+
+```powershell
+bin\fvp.exe --game <游戏目录> --run-seconds 45 --auto-click 400 `
+    --screenshot out\win369.bmp --log out\win369.log --no-audio
+```
+
+**结果（截图 `out/win369.bmp`，不入库）**：天台 CG 场景 + **人名板「真紅」** + 正文
+「屋上は、突然に始まった…あの日と同じ朝はう日は、もう来ない」——
+**人名板在桌面路径上是可见的**。日志同时给出：
+
+```
+text prims     2 drawn, 3 bound (PrimSetText 86; mode prim-driven)
+text out       layer 0: a=5 b=4 (TextOutSize)
+text out       layer 8: a=5 b=4 (TextOutSize)
+text out       layer 9: a=5 b=16 (TextOutSize)
+history        count=54 pos=53 filled=54 set=215
+unimpl cmds    none
+exit           run-seconds            steps=4478048
+```
+
+⇒ **更正第 367 轮的"人名板结案"**：那不是"本作不显示"，而是**我们的 headless 配置没走到显示它的状态**。
+桌面外壳（更接近实际游玩路径）证明脚本会把某个文本图元的 alpha 变成非 0（`PrimSetText(86)` 建图元时
+`0x43BDF5` 直接把 alpha 置 255，所以**不需要** `PrimSetAlpha` 也会可见）。
+
+`?` 仍未查清：为什么 headless（`--typed-bool` + 掩码轮播）在同一段剧情里 `tw=8` 的 alpha 恒 0。
+两条候选：① 两条路径的**场景不同**（桌面 45 s 走到对话，headless 12–20M 步停在别处）；
+② 桌面路径在某处**重建**了人名图元（`PrimSetText` 再调一次 → alpha 复位 255），而 headless 没走到那次调用。
+下一步：在桌面日志里加 `PrimSetText` 计数（或直接对比两侧的 `--dump-text-prims` 第一步出现 alpha>0 的 step）。
+
+**新门禁 `tests/verify_win32_shell.py`（9 项全过）**：跑一次真实脚本（约 45 s）并断言
+
+| 检查 | 实测 |
+|---|---|
+| 退出码 0 + `exit: code=0` | ✅ |
+| `exit  run-seconds` | ✅ |
+| 正文层 0 收到文本（a/b > 0） | a=5 b=4 |
+| **人名层 8 收到文本** | a=5 b=4 |
+| 回想历史 > 0 | count=54 |
+| 无未实现命令 | `unimpl cmds none` |
+| 截图 1920×1080 32 位 BMP（8,294,454 B） | ✅ |
+| 日志无 FATAL/FAIL | ✅ |
+
+已接入 `tests/run_all.py`（慢门禁，约 45 s；无游戏数据/未构建时 SKIP）。

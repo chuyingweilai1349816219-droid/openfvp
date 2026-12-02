@@ -4,6 +4,26 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-03（五百零四续）：桌面外壳跑出带人名板的对话（并更正上一轮结案）
+
+第 369 轮（实现阶段第 32 轮，**里程碑**）：
+
+- **桌面外壳端到端跑通**：`bin/fvp.exe --game <dir> --run-seconds 45 --auto-click 400 --screenshot
+  --log --no-audio` → 截图（不入库）为**天台 CG + 人名板「真紅」+ 正文「屋上は、突然に始まった…
+  あの日と同じ朝はう日は、もう来ない」**；日志：`text prims 2 drawn, 3 bound`、
+  `text out layer 0/8/9` 均有内容、`history count=54`、`unimpl cmds none`、45 s 跑 4,478,048 步、
+  `exit: code=0`。
+- **更正第 367 轮的"人名板结案"**：人名板**不是**"本作不显示"，而是我们的 headless 配置没走到显示它的状态。
+  桌面路径证明脚本会让文本图元可见 —— `PrimSetText(86)` 建图元时 `0x43BDF5` 就把 alpha 置 255，
+  因此**不需要** `PrimSetAlpha` 也能上屏。
+- `?` 仍未查清：headless（`--typed-bool` + 掩码轮播）在同一段剧情里 `tw=8` alpha 恒 0。
+  候选：①两条路径场景不同；②桌面路径在某处重新 `PrimSetText` 建了人名图元。下一步在桌面日志里
+  加 `PrimSetText` 计数，或对比两侧 `--dump-text-prims` 首个 alpha>0 的 step。
+- **新门禁 `tests/verify_win32_shell.py`（9 项全过，约 45 s）**：退出码/`exit run-seconds`/
+  正文层与人名层都收到文本/`history>0`/`unimpl cmds none`/截图尺寸 8,294,454 B/无 FATAL·FAIL。
+  已接入 `tests/run_all.py`；无游戏数据或未构建时 SKIP。
+- **回归**：`tests/compare.py` 仍 **PASS**。
+
 ## [未发布] — 2026-12-03（五百零三续）：确定性基线覆盖 12M + 帧对照表 `frame-map.py`
 
 第 368 轮（实现阶段第 31 轮）：

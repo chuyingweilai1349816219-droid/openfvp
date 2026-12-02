@@ -335,6 +335,12 @@ def build_steps(args):
                                'draw==0 skips; alpha==0 frame equals the '
                                'no-text frame byte for byte'))
 
+    # 4h11. Win32 desktop shell end-to-end (slow: ~45s; needs game data)
+    vws = os.path.join(HERE, 'verify_win32_shell.py')
+    steps.append(Step('verify_win32_shell.py', [PY, '-X', 'utf8', vws], 400,
+                      note='fvp.exe --run-seconds: text layers 0/8 receive text, '
+                           'history>0, no unimplemented commands, screenshot size'))
+
     # 4h10. frame-map.py tool gate (merge hash log + text-prim dump)
     vfm = os.path.join(HERE, 'verify_frame_map.py')
     steps.append(Step('verify_frame_map.py', [PY, '-X', 'utf8', vfm], 120,

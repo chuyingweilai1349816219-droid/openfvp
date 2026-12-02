@@ -746,3 +746,16 @@ MISSING              0
 - 新门禁 `verify_frame_map.py`（**7 项**，合成 sidecar；已接 run_all）。
 - 坑：测试不能用系统 temp（沙箱只允许写工作区），改用 `out/framemap-test/`。
 
+
+### 第 369 轮（里程碑 + 更正）：桌面外壳跑出带人名板的对话
+
+- `bin/fvp.exe --run-seconds 45 --auto-click 400 --screenshot --log --no-audio` 跑真实脚本：
+  截图 = 天台 CG + **人名板「真紅」** + 正文「屋上は、突然に始まった…」；日志
+  `text prims 2 drawn, 3 bound`、`text out layer 0/8/9` 都有内容、`history count=54`、`unimpl cmds none`、
+  4,478,048 步。
+- **更正第 367 轮**：人名板不是"本作不显示"，而是 headless 配置没走到该状态。`PrimSetText(86)`
+  建图元时 `0x43BDF5` 把 alpha 置 255，所以不依赖 `PrimSetAlpha` 也会可见。
+- `?` 待查：headless（typed_bool + 掩码轮播）为何在同一段剧情里 `tw=8` alpha 恒 0
+  （候选：场景不同 / 桌面路径重建了人名图元）。
+- 新门禁 `tests/verify_win32_shell.py`（**9 项全过**，约 45 s，需游戏数据）已接 `run_all`。
+
