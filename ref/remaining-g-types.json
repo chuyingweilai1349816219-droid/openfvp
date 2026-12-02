@@ -1,8 +1,8 @@
 {
  "schema": "fvp-remaining-g-types-v1",
  "note": "由 scripts/classify-remaining-g.py 生成：对 purpose_confidence == \"G\" 的函数按 opcode 画像机器分类，口径见脚本 docstring，可用 --check 复算校验。",
- "total_functions": 136,
- "total_instr": 105217,
+ "total_functions": 135,
+ "total_instr": 104840,
  "types": [
   {
    "key": "A",
@@ -93,8 +93,8 @@
   {
    "key": "L",
    "name": "图元装载/演出包装",
-   "count": 19,
-   "instr": 7984,
+   "count": 18,
+   "instr": 7607,
    "entries": [
     {
      "fn": "0x6478E",
@@ -125,11 +125,6 @@
      "fn": "0x34356",
      "instr": 383,
      "callers": 6
-    },
-    {
-     "fn": "0x686C0",
-     "instr": 377,
-     "callers": 1
     },
     {
      "fn": "0x7480A",
