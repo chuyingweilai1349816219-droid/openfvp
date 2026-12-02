@@ -4,6 +4,24 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-03（四百八十八续）：合成输入时间复用 `--click-masks` —— 正文从 2 行到 140 行
+
+第 353 轮（实现阶段第 16 轮，**突破**）：
+
+- **为什么单一掩码不够**：`0x5AAEC`（正文主循环）对 `InputGetState` 有 **25 处不同位**判定
+  （位 0/1/2/5/6/8/9/10/11/12/13/24，站点 `0x5AD16`..`0x5BD54`）。真实玩家是"这段时间按这个键，
+  那段时间按那个键"，所以外壳的合成输入必须**时间复用**。
+- **新模型**：`--click-masks A,B,C`（`FvpVM.click_masks[]` / `click_mask_n`，默认关）——
+  第 k 次点击用 `masks[k % n]`。
+- **实测**（`--typed-bool`，`FVP_CURSOR=1600,530`，`--click 2000 --click-hold 800 --key-mask 2 --cursor-jitter`）：
+  单一 `--click-mask 0x0D` → **2 行**；`--click-masks 0x0D,0x0B,0x0F,0x104` → **83 行（1.5M 步）/ 140 行（3M 步）**。
+  文本行是姓名/台词交替，说明**正文脚本已经在跑**。
+- **门禁**：`tests/verify_title_start.py` 扩到 **10 项**（新增「掩码轮播后正文 ≥50 行」；
+  该门禁需要游戏数据，缺失时自动 SKIP）。
+- **诚实负面**：画面仍是**黑底 + 底部快捷栏**（截图确认），文本图元没有被绘制；
+  `motion_active=0`。下一轮查文本窗口绘制路径（是等 `Dissolve`/`MotionAlphaTest`，
+  还是文本图元被 `PrimSetDraw(...,0)` 藏着），以及 140 行里为何大量是「姓名行 + 空台词」。
+
 ## [未发布] — 2026-12-03（四百八十七续）：推进/跳过判 `InputGetState` 位 1 + `--key-follow-click`
 
 第 352 轮（实现阶段第 15 轮）：

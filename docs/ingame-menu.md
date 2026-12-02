@@ -2495,3 +2495,40 @@ $env:FVP_DBG_PRIMHIT='1'
 
 **门禁**：`tests/verify_title_start.py` 扩到 **9 项**，新增：`--key-mask 0` 必须 0 行、`--key-mask 2`
 必须出正文 —— 把"state 位 1 必需"钉住。
+
+### 20 第 353 轮（突破）：合成输入必须**时间复用** —— `--click-masks` 轮播让正文跑起来
+
+**为什么单一掩码不够**：`0x5AAEC`（正文主循环）对 `InputGetState` 的 **25 处不同位**做判定：
+
+| 位 | 站点 |
+|---|---|
+| 0 | `0x5B277` |
+| 1 | `0x5AD16`、`0x5B092`、`0x5BD54` |
+| 2 | `0x5B07A`、`0x5B2C7` |
+| 5 | `0x5B283`、`0x5B519`、`0x5B656` |
+| 6 | `0x5B514`、`0x5B5AC`、`0x5B651`、`0x5B6DC` |
+| 8 | `0x5B080`、`0x5B2CD`、`0x5B3C2` |
+| 9 | `0x5B08C`、`0x5B1F5` |
+| 10 | `0x5B086` |
+| 11 | `0x5B1B1` |
+| 12 | `0x5B4C2` |
+| 13 | `0x5B24E`、`0x5B27D` |
+| 24 | `0x5B075`、`0x5B0CC` |
+
+真实玩家是"这段时间按这个键、那段时间按那个键"，所以**外壳的合成输入必须时间复用**。
+
+**新模型**：`--click-masks A,B,C`（`FvpVM.click_masks[]` + `click_mask_n`，默认关）——
+第 k 次点击用 `masks[k % n]`。实测（`--typed-bool`，`FVP_CURSOR=1600,530`，
+`--click 2000 --click-hold 800 --key-mask 2 --cursor-jitter`）：
+
+| 配置 | 正文行数 |
+|---|---:|
+| `--click-mask 0x0D`（单一） | 2 |
+| **`--click-masks 0x0D,0x0B,0x0F,0x104`** | **83（1.5M 步）/ 140（3M 步）** |
+
+⇒ 正文脚本**已经在跑**（文本行含姓名/台词交替）。画面仍是黑底 + 底部快捷栏：
+文本图元没有被画出来（`motion_active=0`、`primhit` 13985 次说明 UI 在动），
+`?` 下一轮：查文本窗口的绘制路径（是等 `Dissolve`/`MotionAlphaTest` 完成，还是文本图元被
+`PrimSetDraw(...,0)` 藏着）。
+
+**门禁**：`tests/verify_title_start.py` 扩到 **10 项**，新增「掩码轮播后正文 ≥50 行」。

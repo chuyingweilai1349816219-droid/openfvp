@@ -57,8 +57,8 @@ def run(hcb, mask, tag, key_mask='3', extra=()):
             os.unlink(p)
     env = dict(os.environ)
     env['FVP_CURSOR'] = '1600,530'
-    cmd = [HEADLESS, hcb, '--steps', '900000', '--typed-bool',
-           '--click', '2000', '--click-hold', '1500',
+    cmd = [HEADLESS, hcb, '--steps', '1500000', '--typed-bool',
+           '--click', '2000', '--click-hold', '800',
            '--click-mask', mask, '--key-mask', key_mask, '--cursor-jitter',
            '--text-out', text, '--dump-globals', glob, '--quiet'] + list(extra)
     p = subprocess.run(cmd, capture_output=True, text=True, env=env,
@@ -117,6 +117,16 @@ def main():
     rc, lines_k2, _gl, _log = run(hcb, '0x0D', 'k2', key_mask='2')
     check(lines_k2 >= 2,
           'key-mask 2（state 位 1）应出正文（实际 %d 行）' % lines_k2)
+
+    # 第 353 轮：脚本主循环判 InputGetState 的 25 处不同位（0x5AD16..0x5BD54），
+    # 单一掩码不可能同时满足 —— 外壳改用「掩码轮播」（--click-masks），
+    # 正文从 2 行涨到 80+ 行。这里钉住轮播配置的效果。
+    rc, lines_rot, _gl, log_rot = run(
+        hcb, '0x0D', 'rot', key_mask='2',
+        extra=['--click-masks', '0x0D,0x0B,0x0F,0x104'])
+    check(lines_rot >= 50,
+          '掩码轮播应让正文明显推进（期望 ≥50 行，实际 %d 行）\n%s'
+          % (lines_rot, log_rot[-600:]))
 
     print('verify_title_start: %d passed, %d failed' % (passes, len(fails)))
     for f in fails:

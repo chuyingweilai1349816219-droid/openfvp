@@ -336,6 +336,13 @@ typedef struct FvpVM {
      * 打开后 34 返回与 31 相同的合成掩码（按下窗口内非 0、窗口外 0），
      * 于是"按住/松开"就都有了。属**外壳输入模型**，默认 0。 */
     int key_follow_click;
+    /* 合成点击掩码轮播（外壳输入模型）：脚本主循环会判 `InputGetState` 的
+     * 位 0/1/2/5/6/8/9/10/11/12/13/24（0x5AD16..0x5BD54 共 25 处），
+     * 单一掩码不可能同时满足；真实玩家是一段时间按不同键。这里允许给一串
+     * 掩码，按点击次序轮换：第 k 次点击用 masks[k % n]。默认 n = 0（关）。 */
+    int click_masks[16];
+    int click_mask_n;
+    int key_follow_click2_unused; /* 占位，保持结构体对齐无忧 */
     int menu_every;
     /* ThreadNext(133) 的调用次数。一次 ThreadNext = 所有线程让出一次 = 原版的一帧；
      * 没有逐帧循环的外壳（headless）用它推算动画时钟该走多少毫秒。 */

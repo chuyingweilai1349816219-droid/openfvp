@@ -1275,6 +1275,7 @@ void fvp_vm_init(FvpVM *vm, FvpHcb *hcb, int quiet)
     vm->click_hold = 1;
     vm->click_mask_alt = -1;
     vm->key_follow_click = 0;
+    vm->click_mask_n = 0;
     vm->menu_every = 0;
     vm->typed_bool = 0;
     fvp_arena_init(&vm->arena);
@@ -2580,7 +2581,11 @@ int fvp_vm_synth_click_mask(FvpVM *vm, int release)
             unsigned long long idx =
                 vm->steps / (unsigned long long)vm->click_period;
 
-            if (vm->click_mask_alt >= 0 && (idx & 1ull) != 0ull) {
+            if (vm->click_mask_n > 0) {
+                int k = (int)(idx % (unsigned long long)vm->click_mask_n);
+
+                mask = vm->click_masks[k] > 0 ? vm->click_masks[k] : 1;
+            } else if (vm->click_mask_alt >= 0 && (idx & 1ull) != 0ull) {
                 mask = vm->click_mask_alt > 0 ? vm->click_mask_alt : 1;
             } else {
                 mask = vm->click_mask > 0 ? vm->click_mask : 1;

@@ -51,6 +51,7 @@ static void usage(FILE *f, const char *argv0)
     fprintf(f, "  --click N         synthetic click every N steps\n");
     fprintf(f, "  --seed-global N=V  set script global N to V before running "
                "(debug aid, repeatable)\n");
+    fprintf(f, "  --click-masks A,B,C  rotate the click bitmask over clicks\n");
     fprintf(f, "  --key-follow-click  InputGetState follows the synthetic "
                "click (gives press/release edges)\n");
     fprintf(f, "  --click-mask-alt N  alternate click bitmask every other "
@@ -245,6 +246,8 @@ int main(int argc, char **argv)
     int click_hold = 1;    /* --click-hold N：合成点击持续 N 步（模拟一帧宽度） */
     int click_mask_alt = -1; /* --click-mask-alt N：交替掩码（-1 = 关闭） */
     int key_follow_click = 0; /* --key-follow-click：InputGetState 跟随合成点击 */
+    int click_masks[16];
+    int click_mask_n = 0; /* --click-masks a,b,c：按点击轮播的掩码表 */
     /* --seed-global N=V（可重复）：在跑脚本之前给脚本全局赋值。
      * 纯调试用（与 --primhit-all / --skip-to-story 同类）：例如把标题的
      * "标题还在"标志清掉（第 348/349 轮已证交棒标志是 g10/g74），就能在
@@ -315,6 +318,24 @@ int main(int argc, char **argv)
             } else {
                 fprintf(stderr, "fvp-headless: bad --seed-global %s\n",
                         argv[i]);
+            }
+        } else if (strcmp(a, "--click-masks") == 0 && i + 1 < argc) {
+            const char *list = argv[++i];
+            const char *p = list;
+
+            click_mask_n = 0;
+            while (*p != '\0' && click_mask_n < 16) {
+                char *end = NULL;
+                long v = strtol(p, &end, 0);
+
+                if (end == p) {
+                    break;
+                }
+                click_masks[click_mask_n++] = (int)v;
+                p = end;
+                if (*p == ',') {
+                    ++p;
+                }
             }
         } else if (strcmp(a, "--key-follow-click") == 0) {
             key_follow_click = 1;
@@ -510,6 +531,14 @@ int main(int argc, char **argv)
     vm.click_hold = click_hold > 0 ? click_hold : 1;
     vm.click_mask_alt = click_mask_alt;
     vm.key_follow_click = key_follow_click;
+    vm.click_mask_n = click_mask_n;
+    {
+        int k;
+
+        for (k = 0; k < click_mask_n; ++k) {
+            vm.click_masks[k] = click_masks[k];
+        }
+    }
     vm.faithful_ops = faithful_ops;
     vm.cmp_matrix = cmp_matrix;
     vm.legacy_frames = legacy_frames;
