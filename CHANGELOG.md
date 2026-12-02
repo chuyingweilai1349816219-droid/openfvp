@@ -4,6 +4,24 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-02（四百零五续）：三只热包装抬 A（全局 A 87.1%）
+
+第 266 轮。
+
+- **`0x35D14`**（3 参，31 条，**150 调用点**）G → A：坐标设置包装 —— `arg2 != false` →
+  `FloatToInt(arg2 × pushfloat 0x3FF00000 = 1.875)`、`arg3 != false` →
+  `FloatToInt(arg3 × pushfloat 0x3FD80000 = 1.6875)` → `PrimSetXY(arg1, x, y)`（syscall 90）。
+  与 §4.47 的 `0x35BCC` 用同一对 float32 常数（互证）。
+- **`0x41BC7`**（1 参，35 条，**143 调用点**）G → A：`arg1` 缺省 **2000**（时长）→ 对 ch=0/1/2/3
+  各调 `0x419B9(false, ch, arg1, 0, false)`（停止支）→ **`g268 = true`**。这补齐了 `g268`
+  「全局 SE 关闭闸」的第三个写点（读点 `0x419B9`、false 写点 `0x41C1B`）。
+- **`0x415AE`**（3 参，37 条，**119 调用点**）G → A：音量 100；`arg2 == false → 1`；**`arg1 += 14`**
+  （通道偏移）；`arg2 != 0` → `SoundStop(ch,0)` → `SoundType(ch,4)` → `SoundVol(ch,100,false)` →
+  `SoundPlay(ch, arg3, false)`；否则只 `SoundStop(ch, 0)`。
+- 主索引 **A 1,803 → 1,806 / G 446 → 443**；零调用桶 A 1,189 / G 0；
+  合计 **A 2,995 / G 443 = 87.1%**；断言 11,820 → **11,833**（0 不一致）。
+- 过程台账：`work/REVERSE-NOTES.md` **§133**。
+
 ## [未发布] — 2026-12-02（四百零四续）：表行追加器 `0x6E1BA` 读通 + 修正 `garr_write` 栈序
 
 第 265 轮。

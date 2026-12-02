@@ -43325,10 +43325,10 @@
    "immediates_n": 0,
    "strings": [],
    "sig": "FloatToInt|PrimSetXY",
-   "purpose": "坐标设置包装：`FloatToInt` 换算后调 `PrimSetXY`",
-   "purpose_evidence": "0x35D14 31 条指令；syscall FloatToInt、PrimSetXY；150 个调用点",
-   "purpose_next": "实参顺序（prim/x/y）未定",
-   "purpose_confidence": "G"
+   "purpose": "**坐标设置包装（3 参，带 HD 缩放）**：`arg2 != false` 时 `local0 = FloatToInt(arg2 × float32(0x3FF00000 = **1.875**))`、`arg3 != false` 时 `local1 = FloatToInt(arg3 × float32(0x3FD80000 = **1.6875**))`（否则两者为 false）→ `PrimSetXY(arg1, local0, local1)`（syscall 90）。⇒ 「按 **x×1.875 / y×1.6875** 的 HD 比例把浮点坐标换成整数后设图元位置」。",
+   "purpose_evidence": "initstack[3,2]（args 槽 252..254 = arg1..arg3）；函数体 0x35D14..0x35D54（31 条）；0x35D17/0x35D18 `local0 = false`、0x35D1A/0x35D1B `local1 = false`；0x35D1D `arg2 != false` → 0x35D28 `pushfloat 0x3FF00000`（=1.875）+ 0x35D2D `mul` + 0x35D2E `syscall 20`（FloatToInt） + 0x35D32 `copystack 0`；0x35D34 `arg3 != false` → 0x35D3F `pushfloat 0x3FD80000`（=1.6875）+ 0x35D44 `mul` + 0x35D45 `syscall 20` + 0x35D49 `copystack 1`；0x35D4B..0x35D51 压 `arg1, local0, local1` → 0x35D51 `syscall 90`（PrimSetXY）；`ret`。",
+   "purpose_next": "`0x35BCC`（同族，sprite 配置）用同一对常数，两处互证；但「为什么 x 用 1.875、y 用 1.6875」（HD 1920×1080 相对 1024×640 的比例？）未与引擎侧分辨率核对",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x35D76",
@@ -47218,10 +47218,10 @@
    "immediates_n": 5,
    "strings": [],
    "sig": "SoundPlay|SoundStop|SoundType|SoundVol",
-   "purpose": "音频控制包装：`SoundPlay` / `SoundStop` / `SoundType` / `SoundTypeVol`",
-   "purpose_evidence": "0x415AE 37 条指令；syscall SoundPlay、SoundStop、SoundType、SoundTypeVol；119 个调用点",
-   "purpose_next": "通道与音量实参未定",
-   "purpose_confidence": "G"
+   "purpose": "**音频控制包装（3 参，通道 = arg1 + 14）**：`local0 = 100`（音量）→ `arg2 == false` 时置 1 → **`arg1 += 14`**（通道偏移）→ `arg2 != 0` 时：`SoundStop(ch, 0)` → `SoundType(ch, 4)` → `SoundVol(ch, 100, false)` → `SoundPlay(ch, arg3, false)`；`arg2 == 0` 时只 `SoundStop(ch, 0)`。",
+   "purpose_evidence": "initstack[3,1]（args 槽 252..254 = arg1..arg3）；函数体 0x415AE..0x415FD（37 条）；0x415B1 `pushint8 100` + `copystack 0`（音量 100）；0x415B5..0x415C0 `arg2 == false → arg2 = 1`；0x415C2..0x415C7 `arg1 += 14`（通道偏移）；播放支：0x415D7 `SoundStop(ch,0)`、0x415DE `SoundType(ch,4)`、0x415E6 `SoundVol(ch,100,false)`、0x415EE `SoundPlay(ch, arg3, false)`；停止支：0x415FA `SoundStop(ch, 0)`；`ret`。",
+   "purpose_next": "通道偏移 14 的来源未证（可能与 `0x419B9` 的 4..7 属不同声道组）；`SoundType(ch,4)` 的 4 与 `0x419B9` 的 3 有什么区别未读；`arg3` 只在 `SoundPlay` 第三实参出现，疑为循环开关",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x415FF",
@@ -47392,10 +47392,10 @@
    "immediates_n": 5,
    "strings": [],
    "sig": "(none)",
-   "purpose": "环境音（se_env）淡出/停止包装：时长缺省 2000 ms，转调 0x419B9",
-   "purpose_evidence": "0x41BCA 若 arg1==false → 0x41BD3 时长=2000；随后两次 `call 0x419B9`（se_env 播放器）；143 调用点",
-   "purpose_next": null,
-   "purpose_confidence": "G"
+   "purpose": "**环境音全通道停止 + 关闭 SE 闸（1 参）**：`arg1` 缺省 **2000**（时长）→ 对通道基准 0/1/2/3 各调一次 `0x419B9(false, ch, arg1, 0, false)`（`arg1 = false` ⇒ `0x419B9` 走停止支 ⇒ `SoundStop(4+ch, arg1)`）→ **`g268 = true`**（全局 SE 关闭闸；其反面写点 `0x41C1B` 是 `g268 = false`，132 调用点）。",
+   "purpose_evidence": "initstack[1,0]（args 槽 254 = arg1）；函数体 0x41BC7..0x41C10（35 条）；0x41BCA `arg1 == false` → 0x41BD3 `pushint16 2000` + `copystack 254`（时长缺省 2000）；四次停止调用：0x41BE0(ch=0)、0x41BED(ch=1)、0x41BFA(ch=2)、0x41C07(ch=3)，每次压 `false, ch, arg1, 0, false` → `call 0x419B9`；0x41C0C `pushtrue` → 0x41C0D `popglobal 268`；`ret`。",
+   "purpose_next": "`g268` 的语义已由 `0x419B9`（读闸）与这里（置 true）/ `0x41C1B`（置 false）三点互证为「全局 SE 关闭闸」；但「置 true 后谁来恢复」未查（`0x41C1B` 是 false，可能是恢复点）",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x41C1B",
