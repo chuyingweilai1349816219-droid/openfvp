@@ -42341,10 +42341,10 @@
    "immediates_n": 2,
    "strings": [],
    "sig": "(none)",
-   "purpose": "garr 表操作：读 garr[1372]",
-   "purpose_evidence": "0x2A7B5..0x2A7EC：garr_read=[1372]，garr_write=[]，call=[]",
-   "purpose_next": "这几列属于哪张表（OPTION 1336..1357 / CG 1368..1374 / 其它）未逐列定，下一步按列号对照",
-   "purpose_confidence": "G"
+   "purpose": "**检查表列前 `g910` 项是否全部同值（0 参，26 条）**：`local1 = garr[1372][0]`；扫 `local0 = 0 .. g910 − 1`：若发现 **`garr[1372][local0] != local1`** ⇒ **返回 `true`**；扫完仍相同 ⇒ 返回 `false`。",
+   "purpose_evidence": "initstack[0,2]；函数体 0x2A7B5..0x2A7EB（26 条）；0x2A7B8 `pushint8 0` -> 0x2A7BA `copystack 0`；0x2A7BC `local0` + 0x2A7BE `garr_read 1372` -> 0x2A7C1 `copystack 1`；0x2A7C3 `local0 < g910` -> 0x2A7C9 `jmpcond 0x2A7E9`（扫完）；0x2A7CE `local0` + 0x2A7D0 `garr_read 1372` + 0x2A7D3 `local1` + 0x2A7D5 `neq` -> 0x2A7D6 `jmpcond 0x2A7DD`（相等则进位）；不等：0x2A7DB `pushtrue` -> 0x2A7DC `ret2`；进位 0x2A7DD `local0 + 1` -> 0x2A7E2 `copystack 0` -> 0x2A7E4 `jmp 0x2A7C3`；0x2A7E9 `pushfalse` -> 0x2A7EA `ret2`。",
+   "purpose_next": "`garr[1372]`（第 8 列）语义未定；`g910`（比较长度）语义未定；函数名按行为定为「是否出现不同值」，调用者意图未查",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x2A7ED",
@@ -42406,10 +42406,10 @@
    "immediates_n": 1,
    "strings": [],
    "sig": "(none)",
-   "purpose": "章节完成判定：按 g1662..g1666 五个标志组合返回 true/false",
-   "purpose_evidence": "0x2A88D 26 条：连续 `g1662..g1666 == 1` 的 logand 链 → T ret2 / F ret2",
-   "purpose_next": "g1662..1666 与章节的对应未定，下一步找它们的写入者",
-   "purpose_confidence": "G"
+   "purpose": "**章节完成判定（0 参，26 条）**：`g1662`、`g1663`、`g1664`、`g1665`、`g1666` **全部 == 1** ⇒ 返回 `true`，否则 `false`。",
+   "purpose_evidence": "initstack[0,0]；函数体 0x2A88D..0x2A8C3（26 条）；0x2A890 `g1662 == 1` 与 0x2A896 `g1663 == 1` -> 0x2A89C `logand` -> 0x2A89D `jmpcond 0x2A8C1`；0x2A8A2 `g1664 == 1` 与 0x2A8A8 `g1665 == 1` -> 0x2A8AE `logand` -> 0x2A8AF `jmpcond 0x2A8C1`；0x2A8B4 `g1666 == 1` -> 0x2A8BA `jmpcond 0x2A8C1`；全真：0x2A8BF `pushtrue` -> 0x2A8C0 `ret2`；任一假：0x2A8C1 `pushfalse` -> 0x2A8C2 `ret2`。",
+   "purpose_next": "`g1662..g1666` 五个标志与「章节」的对应未定，下一步找它们的写入者（谁把它们置 1）",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x2A8C4",
@@ -43643,10 +43643,10 @@
    "immediates_n": 3,
    "strings": [],
    "sig": "FloatToInt",
-   "purpose": "浮点转整数（FloatToInt×2；25 条指令）",
-   "purpose_evidence": "syscall 统计：FloatToInt×2；3 个调用点；写全局 （无）",
-   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体",
-   "purpose_confidence": "G"
+   "purpose": "**按 arg1 分支算字号（2 参，25 条）**：`arg1 == 500` ⇒ 返回 **`FloatToInt(arg2 × 1.24) + 40`**；否则返回 **`FloatToInt(arg2 × 1.24) + 20`**。（末尾 `arg2 → ret2` 分支不可达。）",
+   "purpose_evidence": "initstack[2,0]（args 槽 253/254 = arg1/arg2）；函数体 0x36364..0x3639A（25 条）；0x36367 `arg1 == 500` -> 0x3636D `jmpcond 0x36387`；arg1 == 500 支：0x36372 `arg2` + 0x36374 `pushfloat 1067366482`（**float32 = 1.24**）+ 0x36379 `mul` -> 0x3637A `syscall 20`（FloatToInt）-> 0x3637E `pushint8 40` + 0x36380 `add` -> 0x36381 `ret2`；0x36382 `jmp 0x36397`；否则 0x36387 `arg2` + 0x36389 `pushfloat 1067366482` + 0x3638E `mul` -> 0x3638F `syscall 20` -> 0x36393 `pushint8 20` + 0x36395 `add` -> 0x36396 `ret2`；0x36397 `arg2` -> 0x36399 `ret2`（**不可达**）。",
+   "purpose_next": "`1.24` 是新出现的缩放常数（此前见 1.875/1.6875）；`arg1 == 500` 的语义（字号档位？）未定；`+40` / `+20` 是行高偏移，未证",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x3639B",
@@ -45947,10 +45947,10 @@
    "immediates_n": 1,
    "strings": [],
    "sig": "HistoryGet",
-   "purpose": "引擎命令组合（HistoryGet×1；25 条指令）",
-   "purpose_evidence": "syscall 统计：HistoryGet×1；1 个调用点；写全局 g282",
-   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x2977D, 0x423D1 与函数体",
-   "purpose_confidence": "G"
+   "purpose": "**历史/回放取数并累加（0 参，25 条）**：若 **`g280 == false`** ⇒ `ret`；否则 `HistoryGet(0, 0)`（syscall 25）→ `0x2977D(<ret>)` 得 `local0` → **`g282 = 0x6BCCD(local0)`** → `0x6C18E(g280, local0)` → 与 `g280` 相加 → `0x423D1(g281, 该和)`。",
+   "purpose_evidence": "initstack[0,1]；函数体 0x3D9EB..0x3DA27（25 条）；0x3D9EE `g280` + 0x3D9F1 `pushfalse` + 0x3D9F2 `neq` -> 0x3D9F3 `jmpcond 0x3DA27`（ret）；0x3D9F8 `pushint8 0` + 0x3D9FA `pushint8 0` -> 0x3D9FC `syscall 25`（HistoryGet）-> 0x3DA00 `call 0x2977D` -> 0x3DA06 `copystack 0`；0x3DA08 `local0` -> 0x3DA0A `call 0x6BCCD` -> 0x3DA10 `popglobal 282`；0x3DA13 `g280` + 0x3DA16 `local0` -> 0x3DA18 `call 0x6C18E` -> 0x3DA1E `add`；0x3DA1F `g281` + 和 -> 0x3DA22 `call 0x423D1`；`ret`。",
+   "purpose_next": "`g280`（门控，§4.75 也见）、`g281`、`g282` 语义未定；`0x2977D`/`0x6BCCD`/`0x6C18E`/`0x423D1` 四个被调函数未读；`HistoryGet(0,0)` 的形参语义未查",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x3DA2E",
@@ -53460,10 +53460,10 @@
    "immediates_n": 2,
    "strings": [],
    "sig": "PrimSetDraw|PrimSetSprt|PrimSetXY",
-   "purpose": "图元 sprite 配置：`PrimSetDraw`/`PrimSetSprt`/`PrimSet*`（27 条指令）",
-   "purpose_evidence": "syscall PrimSetDraw、PrimSetSprt、Prim*；7 调用点",
-   "purpose_next": null,
-   "purpose_confidence": "G"
+   "purpose": "**sprite 配置 + 条件显示 + 归零坐标（3 参，27 条）**：`PrimSetSprt(arg1, arg2, false, false)`（syscall 85）→ **`arg3 == false || arg3 == 0`** ⇒ `PrimSetDraw(arg1, 0)`（隐藏），否则 `PrimSetDraw(arg1, 1)`（显示）→ `PrimSetXY(arg1, 0, 0)`（syscall 90，坐标归零）。",
+   "purpose_evidence": "initstack[3,0]（args 槽 252..254 = arg1..arg3）；函数体 0x69B66..0x69B9D（27 条）；0x69B69 `arg1, arg2, false, false` -> 0x69B6F `syscall 85`（PrimSetSprt）；0x69B72 `arg3 == false` 与 0x69B76 `arg3 == 0` -> 0x69B7B `logor` -> 0x69B7C `jmpcond 0x69B8D`；为真：0x69B81 `arg1, 0` -> 0x69B85 `syscall 79`（PrimSetDraw，隐藏）；否则 0x69B8D `arg1, 1` -> 0x69B91 `syscall 79`（显示）；0x69B94 `arg1, 0, 0` -> 0x69B9A `syscall 90`（PrimSetXY）；`ret`。",
+   "purpose_next": "`arg3` 的三态（false/0/其它）为什么前两态都算「隐藏」未证；与 0x69B9F（§4.80）是同族（后者多了入组 + 查表设 XY）",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x69B9F",
@@ -54775,10 +54775,10 @@
    "immediates_n": 3,
    "strings": [],
    "sig": "(none)",
-   "purpose": "garr 表打包转发：读 garr[1336,1349] → 0x6E459",
-   "purpose_evidence": "0x6F461..0x6F4A6：garr_read=[1336, 1349]，garr_write=[]，call=['0x6E459']",
-   "purpose_next": "这几列属于哪张表（OPTION 1336..1357 / CG 1368..1374 / 其它）未逐列定，下一步按列号对照",
-   "purpose_confidence": "G"
+   "purpose": "**按类型 + 第 10 列找第一行并交给 `0x6E459`（1 参，27 条）**：扫 `local0 = 0 .. g1314 − 1`：首个满足 **`garr[1336][local0] == 5` 且 `garr[1349][local0] == arg1`** 的行 ⇒ 调 **`0x6E459(local0)`** 并退出；找不到则扫完返回。",
+   "purpose_evidence": "initstack[1,1]（args 槽 254 = arg1）；函数体 0x6F461..0x6F4A5（27 条）；0x6F464 `pushint8 0` -> 0x6F466 `copystack 0`；0x6F468 `local0 < g1314` -> 0x6F46E `jmpcond 0x6F4A5`（扫完 ret）；0x6F475 `garr_read 1336` + 0x6F478 `pushint8 5` + 0x6F47A `eq` -> 0x6F47B `jmpcond 0x6F499`（继续）；0x6F482 `garr_read 1349` + 0x6F485 `arg1` + 0x6F487 `eq` -> 0x6F488 `jmpcond 0x6F499`；命中：0x6F48D `local0` -> 0x6F48F `call 0x6E459` -> 0x6F494 `jmp 0x6F4A5`；继续 0x6F499 `local0 + 1` -> 0x6F49E `copystack 0` -> 0x6F4A0 `jmp 0x6F468`。",
+   "purpose_next": "与 0x6F416（§4.80）几乎同形，差别是命中后调 `0x6E459` 而不是 `PrimSetNull`；`0x6E459` 未读；类型码 5 与第 10 列（`garr[1349]`）的含义未定",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x6F4A7",
