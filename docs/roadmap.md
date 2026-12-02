@@ -603,3 +603,14 @@ MISSING              0
 - `PrimSetText` 行为已核：`alpha_after=255 draw_after=1`（对上 `0x43BDF5`）；末尾 alpha=0 是脚本自己写的。
 - `?` 下一步：① headless 加日文字体加载；② 输入模型在"推进/停住"间交替，让文本帧稳定可观察。
 
+
+### 第 356 轮（里程碑）：headless `--font` → 序章正文可读
+
+- `bin/fvp-headless.exe` 新增 `--font FILE`（可重复）：`gfx_font_load()` + `gfx_add_font()` 装载
+  GFXF 图集（`bin/gfx-font-NN.bin`，由 `scripts/make-font-atlas.py` 生成、不入库）。
+- 实测（900k 步、`--render-every 20000`）：`font ... glyphs=2764`、
+  **first text frame at step 700000**、`frames=47 texts_total=4`；
+  该帧 = 序章天空 + **`……夢を見ていた。`** + SKIP + 快捷栏 ⇒ 脚本/VM/渲染三层同时验证通过。
+- 门禁 `verify_title_start.py` 扩到 **12 项**（新增"确实有帧画出文本"与"字体被接受"；缺图集自动 SKIP）。
+- `?` 下一步：`texts_total=4` 偏少 ⇒ 输入模型加"阅读停顿"，采集连续可读帧，为逐帧像素对比做准备。
+

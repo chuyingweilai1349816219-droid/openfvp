@@ -4,6 +4,25 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-03（四百九十一续）：headless `--font` 里程碑 —— 序章正文可读
+
+第 356 轮（实现阶段第 19 轮，**里程碑**）：
+
+- **改动**：`bin/fvp-headless.exe` 新增 `--font FILE`（可重复，最多 8 个）—— 用 `gfx_font_load()` +
+  `gfx_add_font()` 装载 GFXF 位图字体图集（`bin/gfx-font-NN.bin`，由 `scripts/make-font-atlas.py`
+  生成，**不入库**）。
+- **实测**（`--typed-bool` + 掩码轮播 + `--render-every 20000`，900k 步）：
+  `font bin/gfx-font-34.bin size=34 glyphs=2764`、
+  `first text frame at step 700000 (texts=1 text_prims=1)`、`frames=47 texts_total=4`。
+- **画面**（截图不入库）：序章天空/云背景 + **`……夢を見ていた。`** + 底部 SKIP + 右侧快捷栏，
+  日文完全正常 ⇒ **脚本层（New Game→正文）、VM 层（TextPrint/文本窗口/PrimSetText 几何）、
+  渲染层（GFXF 图集上屏）三层同时验证通过**。
+- **门禁**：`tests/verify_title_start.py` 扩到 **12 项**，新增「确实有一帧画出文本」与「字体被
+  `gfx_add_font` 接受」（需要 `bin/gfx-font-34.bin`，缺失自动 SKIP）。
+- **回归**：`tests/compare.py` 仍 **PASS**（默认路径未动）；`test_clickmenu` 26 项全过。
+- `?` 下一轮：`texts_total=4` 仍偏少（脚本大部分时间在快速跳过）—— 给输入模型加"阅读停顿"，
+  采集连续可读帧，为逐帧像素对比打基础。
+
 ## [未发布] — 2026-12-03（四百九十续）：周期渲染/首个文本帧诊断 —— 渲染管线通了，字形是豆腐
 
 第 355 轮（实现阶段第 18 轮）：

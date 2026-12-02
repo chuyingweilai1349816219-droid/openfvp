@@ -2597,3 +2597,34 @@ headless: frames=42 texts_total=2 text_prims_total=2
 1. 给 headless 加**日文字体加载**（TTF/TTC 或游戏自带字体），让截图可读 —— 这样才能继续用画面验收；
 2. `texts_total=2` 太少：脚本多数时间在"跳过/快速推进"状态（`g80` 由 state 位 1 恒真驱动），
    需要让输入模型在"推进"与"停住阅读"之间交替，才能观察到稳定的文本帧。
+
+### 23 第 356 轮（里程碑）：headless 加载位图字体后，**序章正文可读**
+
+**改动**：`bin/fvp-headless.exe` 新增 `--font FILE`（可重复，最多 8 个）—— 用
+`gfx_font_load()` + `gfx_add_font()` 装载 GFXF 位图字体图集（`bin/gfx-font-NN.bin`，
+由 `scripts/make-font-atlas.py` 生成，**不入库**）。
+
+**实测**（`--typed-bool` + 掩码轮播 + `--render-every 20000`，900k 步）：
+
+```
+fvp-headless: font bin\gfx-font-34.bin size=34 glyphs=2764
+fvp-headless: first text frame at step 700000 (texts=1 text_prims=1) -> out\ft356.bmp
+headless: frames=47 texts_total=4 text_prims_total=4
+```
+
+画面（`out/ft356.bmp`，不入库）：序章**天空/云背景 + `……夢を見ていた。` + 底部 SKIP + 右侧快捷栏**，
+日文完全正常。这同时证明了：
+
+| 结论 | 依据 |
+|---|---|
+| 脚本层：New Game → 正文 的链路是通的 | 第 350 轮的门禁 + 本帧文本 |
+| VM 层：`TextPrint`/文本窗口（tw）/`PrimSetText` 几何都正确 | 文本出现在正确位置（图元绝对坐标 431,880 一带） |
+| 渲染层：GFXF 图集 + 文字上屏正常 | 本帧文字可读 |
+| 上一轮"豆腐块"结论正确 | 换字体即消失 |
+
+**门禁**：`tests/verify_title_start.py` 扩到 **12 项**，新增两条（需 `bin/gfx-font-34.bin`，缺失自动 SKIP）：
+①日志出现 `first text frame at step`（确实有帧画了文本）；②`glyphs=`（字体被 `gfx_add_font` 接受）。
+
+`?` 下一轮：`texts_total=4` 仍然偏少（脚本大部分时间在快速跳过），接下来让输入模型在
+"推进 / 停住阅读"之间交替（例如每 N 次点击插入无输入窗口），以便用 `--screenshot-on-text` 采集
+连续可读帧，为逐帧像素对比打基础。

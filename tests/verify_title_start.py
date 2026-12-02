@@ -128,6 +128,26 @@ def main():
           '掩码轮播应让正文明显推进（期望 ≥50 行，实际 %d 行）\n%s'
           % (lines_rot, log_rot[-600:]))
 
+    # 第 356 轮：headless 现在能加载 GFXF 位图字体（--font），配 --render-every +
+    # --screenshot-on-text 就能证明"引擎真的把文本画上屏了"（上一轮末尾帧统计的
+    # 误判就是没有周期渲染造成的）。字体图集缺失时跳过（它由 scripts/make-font-atlas.py
+    # 生成，不入库）。
+    font = os.path.join(ROOT, 'bin', 'gfx-font-34.bin')
+    if os.path.isfile(font):
+        rc, _lines_f, _gl_f, log_f = run(
+            hcb, '0x0D', 'font', key_mask='2',
+            extra=['--click-masks', '0x0D,0x0B,0x0F,0x104',
+                   '--render-every', '20000',
+                   '--screenshot-on-text',
+                   os.path.join(OUT, 'title-start-font.bmp'),
+                   '--font', font])
+        check('first text frame at step' in log_f,
+              '加载字体后应至少有一帧画出了文本：%s' % log_f[-500:])
+        check('glyphs=' in log_f, '字体应被 gfx_add_font 接受：%s'
+              % log_f[-500:])
+    else:
+        print('SKIP: %s missing (run scripts/make-font-atlas.py)' % font)
+
     print('verify_title_start: %d passed, %d failed' % (passes, len(fails)))
     for f in fails:
         print('  FAIL:', f)

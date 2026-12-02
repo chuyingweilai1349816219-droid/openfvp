@@ -51,6 +51,8 @@ static void usage(FILE *f, const char *argv0)
     fprintf(f, "  --click N         synthetic click every N steps\n");
     fprintf(f, "  --seed-global N=V  set script global N to V before running "
                "(debug aid, repeatable)\n");
+    fprintf(f, "  --font FILE       load a GFXF bitmap font atlas "
+               "(bin/gfx-font-NN.bin; repeatable)\n");
     fprintf(f, "  --render-every N  render one frame every N steps "
                "(text drawing diagnostics)\n");
     fprintf(f, "  --screenshot-on-text FILE  write a BMP at the first "
@@ -252,6 +254,8 @@ int main(int argc, char **argv)
     int key_follow_click = 0; /* --key-follow-click：InputGetState 跟随合成点击 */
     long render_every = 0;   /* --render-every N：每 N 步渲染一帧（诊断文本绘制） */
     const char *shot_on_text = NULL; /* --screenshot-on-text FILE */
+    const char *font_paths[8]; /* --font FILE（可重复）：GFXF 位图字体图集 */
+    int font_n = 0;
     int shot_on_text_done = 0;
     int click_masks[16];
     int click_mask_n = 0; /* --click-masks a,b,c：按点击轮播的掩码表 */
@@ -325,6 +329,12 @@ int main(int argc, char **argv)
             } else {
                 fprintf(stderr, "fvp-headless: bad --seed-global %s\n",
                         argv[i]);
+            }
+        } else if (strcmp(a, "--font") == 0 && i + 1 < argc) {
+            if (font_n < 8) {
+                font_paths[font_n++] = argv[++i];
+            } else {
+                ++i;
             }
         } else if (strcmp(a, "--render-every") == 0 && i + 1 < argc) {
             render_every = strtol(argv[++i], NULL, 0);
@@ -519,6 +529,28 @@ int main(int argc, char **argv)
     /* 落点语义必须和窗口一致，否则"离线帧 == 窗口帧"永远比不了：
      * 窗口默认 exe_leaf=1（叶子不叠加自身 x/y、超尺寸不居中），headless 不能停在
      * 旧版式上。`--legacy-frames` 时两边都切回旧版式。 */
+    {
+        int k;
+
+        for (k = 0; k < font_n; ++k) {
+            GfxFont *f = gfx_font_load(font_paths[k]);
+
+            if (f == NULL) {
+                fprintf(stderr, "fvp-headless: font load failed: %s\n",
+                        font_paths[k]);
+                continue;
+            }
+            if (gfx_add_font(gfx, f) == 0) {
+                fprintf(stderr, "fvp-headless: font %s size=%d glyphs=%d\n",
+                        font_paths[k], gfx_font_pixel_size(f),
+                        gfx_font_glyph_count(f));
+            } else {
+                fprintf(stderr, "fvp-headless: font rejected: %s\n",
+                        font_paths[k]);
+                gfx_font_free(f);
+            }
+        }
+    }
     gfx_set_exe_leaf(gfx, legacy_frames ? 0 : 1);
     if (primhit_all) {
         gfx_set_prim_hit_all(gfx, 1);
