@@ -1,8 +1,8 @@
 {
  "schema": "fvp-remaining-g-types-v1",
  "note": "由 scripts/classify-remaining-g.py 生成：对 purpose_confidence == \"G\" 的函数按 opcode 画像机器分类，口径见脚本 docstring，可用 --check 复算校验。",
- "total_functions": 216,
- "total_instr": 120220,
+ "total_functions": 210,
+ "total_instr": 119819,
  "types": [
   {
    "key": "A",
@@ -474,8 +474,8 @@
   {
    "key": "J",
    "name": "位移动画执行器",
-   "count": 38,
-   "instr": 8597,
+   "count": 37,
+   "instr": 8540,
    "entries": [
     {
      "fn": "0x3EC8C",
@@ -661,11 +661,6 @@
      "fn": "0x74B40",
      "instr": 72,
      "callers": 1
-    },
-    {
-     "fn": "0x3F25A",
-     "instr": 57,
-     "callers": 1
     }
    ]
   },
@@ -818,8 +813,8 @@
   {
    "key": "Q",
    "name": "纯脚本逻辑(无 syscall)",
-   "count": 22,
-   "instr": 5482,
+   "count": 19,
+   "instr": 5278,
    "entries": [
     {
      "fn": "0x28312",
@@ -912,23 +907,8 @@
      "callers": 1
     },
     {
-     "fn": "0x72ADB",
-     "instr": 78,
-     "callers": 1
-    },
-    {
-     "fn": "0x6F14D",
-     "instr": 74,
-     "callers": 2
-    },
-    {
      "fn": "0x3D4A4",
      "instr": 66,
-     "callers": 1
-    },
-    {
-     "fn": "0x33B33",
-     "instr": 52,
      "callers": 1
     }
    ]
@@ -1014,8 +994,8 @@
   {
    "key": "O",
    "name": "其它引擎 syscall",
-   "count": 11,
-   "instr": 2576,
+   "count": 10,
+   "instr": 2502,
    "entries": [
     {
      "fn": "0x6B4CC",
@@ -1066,11 +1046,6 @@
      "fn": "0x2A61F",
      "instr": 94,
      "callers": 4
-    },
-    {
-     "fn": "0x3D17D",
-     "instr": 74,
-     "callers": 1
     }
    ]
   },
@@ -1100,8 +1075,8 @@
   {
    "key": "G",
    "name": "纯状态机/标志计算",
-   "count": 7,
-   "instr": 2151,
+   "count": 6,
+   "instr": 2085,
    "entries": [
     {
      "fn": "0x69E2B",
@@ -1131,11 +1106,6 @@
     {
      "fn": "0x733A6",
      "instr": 81,
-     "callers": 1
-    },
-    {
-     "fn": "0x724E6",
-     "instr": 66,
      "callers": 1
     }
    ]

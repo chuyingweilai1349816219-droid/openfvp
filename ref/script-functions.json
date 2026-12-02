@@ -42710,10 +42710,10 @@
    "immediates_n": 8,
    "strings": [],
    "sig": "(none)",
-   "purpose": "分类器：按 arg2 ∈ {0,1,2,3,4,100} 返回/设置 g891/g892（代码区间分类）",
-   "purpose_evidence": "0x33B33 52 条：`s253 0..4/100 eq` 分支 → 2/3/4/1/5/6 G892、T G891；命中 3 时调 0x34356",
-   "purpose_next": "g891/g892 的读者与分类含义未定",
-   "purpose_confidence": "G"
+   "purpose": "代码区间分类器（2 参，只用 `arg1`）：`arg1 == 0` ⇒ `g892 = 2`；1 ⇒ 3；2 ⇒ 4；3 ⇒ 若 `1 == 1`（恒真）则 `g892 = 5`，否则调 `0x34356(false,false)`；4 ⇒ 6；100 ⇒ `g891 = true`。其它值不处理",
+   "purpose_evidence": "initstack[2,0]；0x33B3A `eq`（arg1==0）+ 0x33B3B `jmpcond 0x33B4A` → 0x33B42 `popglobal 892`（2）。1：0x33B4E `eq` + 0x33B4F `jmpcond 0x33B5E` → 0x33B56 `popglobal 892`（3）。2：0x33B62 `eq` + 0x33B63 `jmpcond 0x33B72` → 0x33B6A `popglobal 892`（4）。3：0x33B76 `eq` + 0x33B77 `jmpcond 0x33B9C` → 0x33B7E `pushint8 1` + 0x33B80 `eq`（1==1）+ 0x33B81 `jmpcond 0x33B92` → 0x33B88 `call 0x34356`(false,false) 否则 0x33B94 `popglobal 892`（5）。4：0x33BA0 `eq` + 0x33BA1 `jmpcond 0x33BB0` → 0x33BA8 `popglobal 892`（6）。100：0x33BB2 `pushint8 100` + 0x33BB4 `eq` + 0x33BB5 `jmpcond 0x33BBE` → 0x33BBB `popglobal 891`（true）；0x33BBE `ret`",
+   "purpose_next": "① `g892`（区间号 2..6）与 `g891`（一个开关）的语义未证 —— 名字只说明前者是「分类/区间」；② `arg1 == 3` 分支里 `pushint8 1; pushint8 1; eq` 是**恒真**常量比较（编译器/补丁痕迹），所以 `0x34356` 那支是死代码；③ `arg2`（槽254）未被读，保留签名位",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x33BC0",
@@ -45669,10 +45669,10 @@
    "immediates_n": 10,
    "strings": [],
    "sig": "ControlPulse",
-   "purpose": "控制脉冲（ControlPulse×1；74 条指令）",
-   "purpose_evidence": "syscall 统计：ControlPulse×1；1 个调用点；写全局 （无）",
-   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x23804, 0x23827 与函数体",
-   "purpose_confidence": "G"
+   "purpose": "「回到标题」按钮的按下流程（无参）：先 `0x23FD1(true)` 屏蔽控制 → SE 通道 17（`0x415AE(3,false,false)`）→ prim 73 隐藏 / 74 显示并偏移 (3,3) → 等 25ms → `ThreadNext` → 按 `g158` 二选一（true：73 显示、74 隐藏；false：73 隐藏、74 显示）→ 位置归零 → **等 `g55 == true`**（`ControlPulse` + `ThreadNext` 循环）→ 调 **`0x54C68()`**（标题确认子流程）→ 按 `g814` 把光标移到 (774,438) 或 (774,573) → `0x23FD1(false)` 解除屏蔽",
+   "purpose_evidence": "initstack[0,0]；0x3D181 `call 0x23FD1`(true)（ControlMask）→ 0x3D18A `call 0x415AE`(3,false,false)（SE 通道 17）→ 0x3D193 `call 0x23804`(73,0)、0x3D19C (74,1)、0x3D1A7 `call 0x35D14`(74,2,2) → 0x3D1B1 `call 0x23890`(25,−2) → 0x3D1B6 `call 0x23827`。0x3D1BF `eq`（g158==true）+ 0x3D1C0 `jmpcond 0x3D1E7` → 0x3D1C9 `call 0x23804`(73,1) + 0x3D1D2 (74,0) + 0x3D1DD `call 0x35D14`(74,0,0)；否则 0x3D1EB `call 0x23804`(73,0) + 0x3D1F2 (74,1) + 0x3D1FF `call 0x35D14`(74,0,0)。等待：0x3D208 `neq`（g55 != true）+ 0x3D209 `jmpcond 0x3D21B` → 0x3D20E `syscall 9`（ControlPulse）+ 0x3D211 `call 0x23827` + 0x3D216 `jmp 0x3D204`。子流程：0x3D21B `call 0x54C68`。光标：0x3D224 `neq`（g814 != true）+ 0x3D225 `jmpcond 0x3D23B` → 0x3D231 `call 0x35933`(774,438,false)，否则 0x3D246 `call 0x35933`(774,438+135,false)。解除：0x3D24C `call 0x23FD1`(false)；0x3D251 `ret`",
+   "purpose_next": "① `0x54C68`（2,757 条，G）是本函数调用的标题确认子流程 —— 下一轮优先读它，能一次解开系统菜单最大的一块；② `g55`（等待完成的标志，可能是「确认对话框已关」）、`g158`（选中分支）、`g814`（光标 y 分支）写入端未扫；③ 光标坐标 (774,438)/(774,573) 的 135 偏移与 `g814` 的关系未证；④ 该函数与 `0x3CC87`（按钮反馈 58/59）、`0x3CBD5`（存档按钮 55/56）是同一套「按钮按下」模板的不同按钮（73/74），可成组归纳",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x3D253",
@@ -46497,10 +46497,10 @@
    "immediates_n": 3,
    "strings": [],
    "sig": "MotionMoveRTest|MotionMoveTest|MotionMoveZTest",
-   "purpose": "位移测试（等待） + 位移 Z 测试（等待）（MotionMoveTest×2、MotionMoveZTest×2、MotionMoveRTest×2；57 条指令）",
-   "purpose_evidence": "syscall 统计：MotionMoveTest×2、MotionMoveZTest×2、MotionMoveRTest×2；1 个调用点；写全局 g14",
-   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x23827 与函数体",
-   "purpose_confidence": "G"
+   "purpose": "等待 prim 190/191 的三类动画全部结束（无参）：`g243 == true` 时整段跳过；否则依次用 `MotionMoveTest`/`MotionMoveZTest`/`MotionMoveRTest` 轮询 190 与 191（每轮未结束就 `ThreadNext` 让帧），全部结束后 `g14 = 0`",
+   "purpose_evidence": "initstack[0,0]；0x3F261 `neq`（g243 != true）+ 0x3F262 `jmpcond 0x3F2F7`（为真则直接跳到收尾）。0x3F26A `syscall 50`（MotionMoveTest 190）+ 0x3F26F `eq` + 0x3F270 `jmpcond 0x3F27F` → 0x3F275 `call 0x23827` + 0x3F27A `jmp 0x3F267`；0x3F282 `syscall 50`（191）同构 → 0x3F29A `syscall 59`（MotionMoveZTest 190）、0x3F2B2（191）、0x3F2CA `syscall 53`（MotionMoveRTest 190）、0x3F2E2（191）；每段都以 ThreadNext 回跳。收尾 0x3F2F9 `popglobal 14`（0）；0x3F2FC `ret`",
+   "purpose_next": "① `g243`（跳过等待的开关）与 `g14`（等待完成后清零的标志）写入端未扫；② 这条是「动画等待」清单里少有的**同时等 Move/Z/R 三类**的函数，可作为 `g1551/g245` 门控的对照样本（它自己不看 g1551/g245，只看 g243）；③ prim 190/191 与 0x42AE0（alpha 动画包装）里的 190/191 是同一对，二者配合关系未查",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x3F2FE",
@@ -54685,10 +54685,10 @@
    "immediates_n": 8,
    "strings": [],
    "sig": "(none)",
-   "purpose": "garr 表打包转发：读 garr[1336,1350] → 0x6E41C",
-   "purpose_evidence": "0x6F14D..0x6F21F：garr_read=[1336, 1350]，garr_write=[]，call=['0x6E41C', '0x6E41C', '0x6E41C']",
-   "purpose_next": "这几列属于哪张表（OPTION 1336..1357 / CG 1368..1374 / 其它）未逐列定，下一步按列号对照",
-   "purpose_confidence": "G"
+   "purpose": "OPTION 全表重建（无参）：遍历对象表 `g1314` 行，按行类型分派到 4 个行构建器 —— 类型 **3/2/4 → `0x6E41C`**、类型 **5 → `0x6E459`**、类型 **7/6 → `0x6E465`**、类型 **1 且 `garr[1350] == 1` → `0x6E3E7`**；其它类型不处理",
+   "purpose_evidence": "initstack[0,1]；0x6F150 `pushint8 0` + 0x6F152 `copystack 0`（i=0）→ 0x6F156 `pushglobal 1314` + 0x6F159 `lt` + 0x6F15A `jmpcond 0x6F21E`。分派：0x6F166 `eq`（类型 3）+ 0x6F167 `jmpcond 0x6F178` → 0x6F16E `call 0x6E41C`；0x6F17F `eq`（2）→ 0x6F187 `call 0x6E41C`；0x6F198 `eq`（4）→ 0x6F1A0 `call 0x6E41C`；0x6F1B1 `eq`（5）→ 0x6F1B9 `call 0x6E459`；0x6F1CA `eq`（7）→ 0x6F1D2 `call 0x6E465`；0x6F1E3 `eq`（6）→ 0x6F1EB `call 0x6E465`；0x6F1FC `eq`（1）+ 0x6F1FF `garr_read`（garr[1350]）+ 0x6F204 `eq`（==1）+ 0x6F205 `logand` + 0x6F206 `jmpcond 0x6F212` → 0x6F20D `call 0x6E3E7`。每支以 `jmp 0x6F212` 收口，0x6F214 `pushint8 1` + 0x6F216 `add` + 0x6F217 `copystack 0` + 0x6F219 `jmp 0x6F154`；0x6F21E `ret`",
+   "purpose_next": "① 四个行构建器 `0x6E41C`（滑条/数值行）、`0x6E459`（按钮行）、`0x6E465`（分隔行）、`0x6E3E7`（开关行）都未读 —— 读完这四条就能把 OPTION 的 7 类控件全部闭合；② 类型 10/13（图片/标签）在本函数里没有分支，说明它们不需要重建；③ 类型 1 只在「值 ==1」时重建，原因未查",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x6F220",
@@ -56340,10 +56340,10 @@
    "immediates_n": 6,
    "strings": [],
    "sig": "(none)",
-   "purpose": "garr 表操作：读 garr[1336,1350,1351,1352,1353]",
-   "purpose_evidence": "0x724E6..0x72577：garr_read=[1336, 1350, 1351, 1352, 1353]，garr_write=[]，call=[]",
-   "purpose_next": "这几列属于哪张表（OPTION 1336..1357 / CG 1368..1374 / 其它）未逐列定，下一步按列号对照",
-   "purpose_confidence": "G"
+   "purpose": "OPTION「当前项能否确认」的判定（无参，用 `ret2` 返回 bool）：当前项 `g1406` 的类型为 **6/7/10/13** ⇒ false；类型 **3 且值列 `garr[1350]` 为 0/false** ⇒ false；`garr[1353] != g1427` 或 `g1426 != true` ⇒ false；`garr[1351] == garr[1352]`（当前值已等于目标值）⇒ false；其余 true",
+   "purpose_evidence": "initstack[0,0]；类型排除：0x724F1 `eq`（6）+ 0x724FA `eq`（7）+ 0x724FB `logor` + 0x72504 `eq`（10）+ 0x72505 `logor` + 0x7250E `eq`（13）+ 0x7250F `logor` + 0x72510 `jmpcond 0x7251C` → 命中任一则 0x72515 `pushfalse` + 0x72516 `ret2`。类型 3 的值检查：0x72524 `eq`（garr[1350]==0）+ 0x7252C `eq`（garr[1350]==false）+ 0x7252D `logor` + 0x72536 `eq`（类型 3）+ 0x72537 `logand` + 0x72538 `jmpcond 0x72544` → 成立则 0x7253D `pushfalse` + 0x7253E `ret2`。门槛检查：0x72547 `garr_read`（garr[1353]）+ 0x7254D `eq`（== g1427）+ 0x72552 `eq`（g1426 == true）+ 0x72553 `logand` + 0x72554 `jmpcond 0x72560` → 不成立则 0x72559 `pushfalse` + 0x7255A `ret2`。值比较：0x72563 `garr_read`（garr[1351]）+ 0x72569 `garr_read`（garr[1352]）+ 0x7256C `eq` + 0x7256D `jmpcond 0x72574` → 不等时 0x72574 `pushtrue` + 0x72575 `ret2`，相等时 0x72572 `pushfalse` + 0x72573 `ret2`",
+   "purpose_next": "① 类型 6/7/10/13 都是「不可确认」项（分隔/标签/图片），但 10 与 13 分别是什么控件未查；② `g1427`（期望的 `garr[1353]` 值）与 `g1426`（是否启用该检查）两个全局写入端未扫 —— 这两条决定「哪些项在当前状态下可确认」，是关键玩法逻辑；③ 类型 3 的值列 `garr[1350]` 为 0 即不可确认 —— 需与 `docs/option-screen.md` 的范围/默认值表核对",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x72578",
@@ -56557,10 +56557,10 @@
    "immediates_n": 5,
    "strings": [],
    "sig": "(none)",
-   "purpose": "garr 表打包转发：读 garr[1337,1351,1352,1353] → 0x709B4",
-   "purpose_evidence": "0x72ADB..0x72BA2：garr_read=[1337, 1351, 1352, 1353]，garr_write=[]，call=['0x709B4', '0x72BFE', '0x72E04']",
-   "purpose_next": "这几列属于哪张表（OPTION 1336..1357 / CG 1368..1374 / 其它）未逐列定，下一步按列号对照",
-   "purpose_confidence": "G"
+   "purpose": "OPTION 数值项的左/右调节（1 参 = 行号）：`g1405 & 11` 时把该行值 `garr[1351]` **减一**（下限 0），`g1405 & 12` 时**加一**（上限 `garr[1352]`）；随后固定四连刷新 —— `0x709B4(garr[1353], 新值)`、`0x72BFE(行, false)`、`0x72E04(garr[1337]+3, 原值)`、`0x25E93(garr[1353], 原值)`",
+   "purpose_evidence": "initstack[1,1]；0x72AE1 `pushint8 11` + 0x72AE3 `test` + 0x72AE4 `jmpcond 0x72B3F` → 减支：0x72AEB `garr_read`（garr[1351][arg1]）+ 0x72AEE `copystack 0`；0x72AF2 `pushint8 1` + 0x72AF4 `sub` + 0x72AF5 `copystack 0`；0x72AF9 `pushint8 0` + 0x72AFB `lt` + 0x72AFC `jmpcond 0x72B05` → 0x72B03 `copystack 0`（下限 0）；0x72B0A `pushstack 0` + 0x72B0C `call 0x709B4`（garr[1353] 与 新值）；0x72B14 `call 0x72BFE`(arg1,false)；0x72B1B `garr_read`（garr[1337]）+ 0x72B1E `pushint8 3` + 0x72B20 `add` + 0x72B26 `call 0x72E04`（prim+3, garr[1351]）；0x72B35 `call 0x25E93`（garr[1353], garr[1351]）。加支：0x72B42 `pushint8 12` + 0x72B44 `test` + 0x72B45 `jmpcond 0x72BA1` → 0x72B4C `garr_read` + 0x72B55 `add`（+1）；0x72B5F `gt`（与 garr[1352] 比较）+ 0x72B60 `jmpcond 0x72B6C` → 0x72B6A `copystack 0`（上限）；之后同四连刷新（0x72B73/0x72B7B/0x72B8D/0x72B9C）；0x72BA1 `ret`",
+   "purpose_next": "① 掩码 `11`（bit0/1/3）与 `12`（bit2/3）同时含 bit3，说明方向键与某个修饰键的组合都能触发，具体键位未与输入表核对；② `0x709B4`/`0x72BFE`/`0x72E04`/`0x25E93` 四个下游只到「调了谁」；③ 「原值」在刷新时用的是加/减之前的 `garr[1351]`（不是新值）——这是原版行为还是漏写，需与 `0x72E04` 的参数含义核对",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x72BA3",
