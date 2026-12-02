@@ -669,3 +669,15 @@ MISSING              0
 - **工具**：`FVP_DBG_PRIM_SET=<id>` 现在打印 `steps=`（`vm.c` → weak `fvp_dbg_set_steps()` → gfx 诊断层）。
 - `?` 下一步：给 `ref/exe-text-draw.json` 的抽取脚本加"跳转目标"，读清 `0x42ae64` 的分支。
 
+
+### 第 362 轮：`alpha == 0` = 不画（A 类）—— 人名板不可见是忠实行为
+
+- 原版 `0x42AE40` 第二道门：`42ae64 cmpb $0x0,0x7(%edi)` → `42ae68 je 0x42b72e`，
+  而 `0x42B72E` 是 epilogue（`pop edi/esi/ebx; ret $0x10`）⇒ **alpha==0 完全不画**。
+- ⇒ 本引擎「alpha 乘进颜色」的近似在 alpha==0 与原版一致；人名图元 `prim=552` 因为脚本只写过
+  alpha 0（唯一站点 `0x36513`），所以默认路径下不显示 = **忠实行为**，不是渲染 bug。
+- 旧截图里的「真紅／悠馬」来自旧路径 `--text-fixed-layout`（按版面表画全部窗口、不看 alpha）。
+- 产物：`ref/exe-text-draw.json` 新增 `alpha` 段，关键指令校验 23 → **25 条**
+  （含 `0x42AE68 je 0x42b72e`、`0x42B72E pop %edi`），`--check` 通过。
+- `?` 仍未验证：有说话人的场景下是否会有文本图元 alpha>0（继续推进剧情 + `FVP_DBG_TEXTALPHA=1`）。
+

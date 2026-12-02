@@ -49,6 +49,11 @@ EXPECT = [
     (0x438C79, 'call   0x42ae40'),                # 透传父链累积的 (x,y)
     (0x42AE50, 'cmpb   $0x0,0x508(%ebx)'),        # surface 有效位
     (0x42AE64, 'cmpb   $0x0,0x7(%edi)'),          # prim alpha
+    # 第 362 轮：alpha 分支的方向 —— alpha==0 直接跳到**函数尾声**（0x42B72E 是
+    # `pop edi/esi/ebx; ret`），也就是原版对 alpha==0 的文本**完全不画**。
+    # 这证明本引擎「alpha 乘进文字」的近似在 alpha==0 时的行为与原版一致。
+    (0x42AE68, 'je     0x42b72e'),               # alpha==0 → epilogue
+    (0x42B72E, 'pop    %edi'),                   # epilogue 起点
     (0x42AEC8, 'testb  $0x1,0x6(%edi)'),          # WH 写过？
     (0x42AEF6, 'movswl 0x510(%ebx),%eax'),        # 没写过 → 用 surface 的宽
     (0x42AEFD, 'movswl 0x512(%ebx),%edx'),        # 没写过 → 用 surface 的高
@@ -141,6 +146,12 @@ def main(argv=None):
             'else': 'x = prim+0x14 + surf+0x518 + argx；'
                     'y = prim+0x16 + surf+0x51a + argy',
             'source_crop': 'surf+0x514 / surf+0x516 是**源裁剪原点**（缩放分支里被减掉，不是落点）',
+        },
+        'alpha': {
+            'rule': 'prim+0x07 == 0 ⇒ 0x42AE68 je 0x42B72E（函数尾声）⇒ **完全不画**',
+            'bss': '0x42B72E pop %edi / pop %esi / pop %ebx / ret $0x10',
+            'meaning': 'alpha 不是"0 = 不透明"，而是"0 = 不绘制"；'
+                       '本引擎把 alpha 乘进颜色的近似在 alpha==0 时给出同样结果',
         },
         'conclusion': '文本面板 1:1 画在 prim 的 (x,y) 上（surface 偏移默认 0），'
                       '尺寸 = TextBuff 建出来的面板尺寸；不缩放、没有版式偏移。'

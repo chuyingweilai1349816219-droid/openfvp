@@ -2786,3 +2786,27 @@ prim=553 tw=9 abs=165,590 draw=1 alpha=0 lines=1 size=64x32
 **本轮工具改进**：`FVP_DBG_PRIM_SET=<id>` 现在打印 `steps=`（`vm.c` 每步通过 weak 钩子
 `fvp_dbg_set_steps()` 把步数送进 gfx 诊断层），这样"图元字段被谁在何时改"能直接排成时间线。
 本轮就是靠它看出 `PrimSetDraw(552)` 一直闪 1/0。
+
+### 29 第 362 轮：**alpha==0 = 不画**（A 类），人名板不可见被判定为忠实行为
+
+上一轮留了两条可能，本轮读原版清单定案：
+
+```
+42ae64: cmpb   $0x0,0x7(%edi)      ; prim->alpha == 0 ?
+42ae68: je     0x42b72e            ;   是 → 0x42B72E（pop edi/esi/ebx; ret $0x10）= 函数尾声
+```
+
+⇒ **原版对 `alpha == 0` 的文本完全不画**（不是"0 = 不透明"）。因此：
+
+| 结论 | 依据 |
+|---|---|
+| 本引擎「alpha 乘进颜色」的近似在 `alpha == 0` 时与原版**一致** | 上面两行 + `0x42B72E` 是 epilogue |
+| 人名图元 `prim=552`（tw=8）默认路径下不显示 = **忠实行为** | 脚本对该图元 alpha 只写过 0（第 361 轮：全脚本唯一 `PrimSetAlpha(552,0)` 在 `0x36513`） |
+| 旧截图里的「真紅／悠馬」人名来自**旧路径 `--text-fixed-layout`** | 那条路径按版面表画全部窗口、不看图元 alpha（`docs/render-model.md` §旧路径）；用户 2026-11-26 要求"默认路径不用版面表"，所以现在不显示是预期 |
+
+**产物更新**：`ref/exe-text-draw.json` 新增 `alpha` 段（规则 + epilogue 地址 + 含义），
+关键指令校验从 23 条增到 **25 条**（新增 `0x42AE68 je 0x42b72e`、`0x42B72E pop %edi`，
+这就是"抽取脚本要记录跳转目标"的那一步）；`scripts/extract-exe-text-draw.py --check` 通过。
+
+`?` 仍未验证的：**有说话人的场景**下原版是否把某个文本图元 alpha 写到 >0。下一步继续往剧情里推进，
+用 `FVP_DBG_TEXTALPHA=1` 等第一次 `alpha>0` 的文本图元写入。

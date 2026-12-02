@@ -1,4 +1,9 @@
 {
+ "alpha": {
+  "bss": "0x42B72E pop %edi / pop %esi / pop %ebx / ret $0x10",
+  "meaning": "alpha 不是\"0 = 不透明\"，而是\"0 = 不绘制\"；本引擎把 alpha 乘进颜色的近似在 alpha==0 时给出同样结果",
+  "rule": "prim+0x07 == 0 ⇒ 0x42AE68 je 0x42B72E（函数尾声）⇒ **完全不画**"
+ },
  "call": {
   "args": [
    "this(renderer)",
@@ -52,6 +57,14 @@
   {
    "instr": "cmpb   $0x0,0x7(%edi)",
    "pc": "0x42ae64"
+  },
+  {
+   "instr": "je     0x42b72e",
+   "pc": "0x42ae68"
+  },
+  {
+   "instr": "pop    %edi",
+   "pc": "0x42b72e"
   },
   {
    "instr": "testb  $0x1,0x6(%edi)",
