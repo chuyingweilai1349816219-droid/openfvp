@@ -23115,10 +23115,10 @@
     "BG023_000"
    ],
    "sig": "(none)",
-   "purpose": "背景装载：賭博屋（默认素材 `BG023_000`）",
-   "purpose_evidence": "0x10771 pushstring '賭博屋' → call 0x3AAEF；默认背景写 global[62]；体内 BG 串 BG023_000",
-   "purpose_next": null,
-   "purpose_confidence": "G"
+   "purpose": "**K9 单素材背景装载**：`0x3AAEF(地点名)` → `g862 = 1` → `0x15486(false,false)` 清场 → `arg4`（槽 249）缺省 **640** → `arg8（槽 253）== -1` 时直接取素材；否则看 `g859 >= 1`，`g859 >= 1` 直接取素材、否则**先 `0x419B9(<编号>, 0, false, false, false)`（停止环境音通道 4，`arg4 = false` ⇒ 走停止支，编号在停止支被忽略）**再取素材 —— 三条路径的素材**相同** → `0x3DB1F(g62, false, 50, arg1..arg5, false)` → `g62 += 'b'` → `0x3DC4A(...)`。 本函数：地点名 **`賭博屋`**，素材 **`BG023_000`**，`0x419B9` 编号 **560**。",
+   "purpose_evidence": "initstack[9,0]；函数体 0x1076E..0x1082D（65 条）；0x10771 `pushstring '賭博屋'` → 0x1077A `call 0x3AAEF`；0x10781 `g862 = 1`；0x10786 `call 0x15486`；0x1078B..0x1079A `arg4` 缺省 640（1280/2）；0x1079C `arg8 == -1` → 0x107A7 `g62 = 'BG023_000'`；0x107BB `g859 >= 1` → 0x107C6 `g62 = 'BG023_000'`；否则 0x107DA..0x107E2 `0x419B9(560, 0, false×3)` → 0x107E7 `g62 = 'BG023_000'`；0x10807 `0x3DB1F(g62,false,50,arg1..arg5,false)` → 0x10814 `g62 += 'b'` → 0x10828 `0x3DC4A(...)`；`ret`。",
+   "purpose_next": "三条路径素材相同 —— 为什么要分 `g859 >= 1` 两支（只差别在是否停环境音）未证；`g859` 的语义仍未定（本族里只当条件用）",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x1082F",
@@ -23183,10 +23183,10 @@
     "BG025_000"
    ],
    "sig": "(none)",
-   "purpose": "背景装载：白の家（默认素材 `BG025_000`）",
-   "purpose_evidence": "0x10917 pushstring '白の家' → call 0x3AAEF；默认背景写 global[62]；体内 BG 串 BG025_000",
-   "purpose_next": null,
-   "purpose_confidence": "G"
+   "purpose": "**K9 单素材背景装载**：`0x3AAEF(地点名)` → `g862 = 1` → `0x15486(false,false)` 清场 → `arg4`（槽 249）缺省 **640** → `arg8（槽 253）== -1` 时直接取素材；否则看 `g859 >= 1`，`g859 >= 1` 直接取素材、否则**先 `0x419B9(<编号>, 0, false, false, false)`（停止环境音通道 4，`arg4 = false` ⇒ 走停止支，编号在停止支被忽略）**再取素材 —— 三条路径的素材**相同** → `0x3DB1F(g62, false, 50, arg1..arg5, false)` → `g62 += 'b'` → `0x3DC4A(...)`。 本函数：地点名 **`白の家`**，素材 **`BG025_000`**，`0x419B9` 编号 **580**。",
+   "purpose_evidence": "initstack[9,0]；函数体 0x10914..0x109D3（65 条，与 0x1076E **骨架完全相同**）；**与 0x1076E 逐条 diff** 只有 4 处差异（其余逐条相同）：；0x10917 房间名 `'白の家'`（原 `'賭博屋'`）；三处素材串 `'BG025_000'`（原 `'BG023_000'`）：0x1094D、0x1096C、0x1098D；`0x419B9` 编号 0x10980 `pushint16 580`（原 560）；其余（骨架、跳转结构、尾部 `0x3DB1F`/`'b'`/`0x3DC4A`）与 0x1076E 相同。",
+   "purpose_next": "同 0x1076E：`g859 >= 1` 两支只差「是否停环境音」，语义未证",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x109D5",
@@ -23249,10 +23249,10 @@
     "BG027_100"
    ],
    "sig": "(none)",
-   "purpose": "背景装载：白の家・玄関（默认素材 `BG027_000`，变体 BG027_000/BG027_100）",
-   "purpose_evidence": "0x10A9B pushstring '白の家・玄関' → call 0x3AAEF；默认背景写 global[62]；体内 BG 串 BG027_000/BG027_100",
-   "purpose_next": null,
-   "purpose_confidence": "G"
+   "purpose": "**K9 单素材背景装载**：`0x3AAEF(地点名)` → `g862 = 1` → `0x15486(false,false)` 清场 → `arg4`（槽 249）缺省 **640** → `arg8（槽 253）== -1` 时直接取素材；否则看 **`arg9（槽 254）== 1`**：为 1 直接取素材、否则**先 `0x419B9(<编号>, 0, false, false, false)`（停止环境音通道 4）**再取素材 —— 三条路径的素材**相同** → `0x3DB1F(g62, false, 50, arg1..arg5, false)` → `g62 += 'b'` → `0x3DC4A(...)`。 本函数：地点名 **`白の家・玄関`**，素材 **`BG027_000`**。",
+   "purpose_evidence": "initstack[9,0]；函数体 0x10A98..0x10B5F（66 条）；**与 0x1076E 用 difflib 对齐**（长度 66 vs 65）得到的关键替换：；房间名 `'白の家・玄関'`；三处素材串 `'BG027_000'`；判据替换：原 `pushglobal 859; pushint8 1; ge` → **`pushstack 254; pushint8 1; eq`**（即判 `arg9 == 1`）；其余（`arg8 == -1` 支、`0x419B9(...)` 停止支、尾部 `0x3DB1F`/`'b'`/`0x3DC4A`）与 0x1076E 同形。",
+   "purpose_next": "判据从 `g859 >= 1` 换成 `arg9 == 1` 的原因未证；`0x419B9` 的编号在本函数里是常数但未抄出数值（diff 显示为 pushint16，具体值需回字节读）；`arg9` 的语义仍同 K 族一样未定",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x10E72",
