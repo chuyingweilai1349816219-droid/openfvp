@@ -40427,10 +40427,10 @@
    "immediates_n": 0,
    "strings": [],
    "sig": "(none)",
-   "purpose": "转发包装：0 个实参 → `0x7DC5F`（章节调度器：按 global[106] 选择要播…）",
-   "purpose_evidence": "0x23376..0x2337F：initstack + 0 个压栈 + call 0x7DC5F + ret",
+   "purpose": "**直线转发（无分支，1 次 call）**：`0x7DC5F()` —— 即 `0x7DC5F`（章节调度器）。",
+   "purpose_evidence": "0x23376 `initstack[0, 0]`；0x23379 `call 0x7DC5F`()；0x2337F `ret`。全程无 `jmp/jmpcond`、无 `syscall`。",
    "purpose_next": null,
-   "purpose_confidence": "G"
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x23380",
@@ -46016,10 +46016,10 @@
    "immediates_n": 1,
    "strings": [],
    "sig": "(none)",
-   "purpose": "清场链 thunk（6 条指令）：被 `0x0E4ED`/`0x0E717` 最先调用",
-   "purpose_evidence": "0x3DB12 6 条指令；0x0E4F0/0x0E71F 都先 call 它；9 调用点",
-   "purpose_next": "目标函数未定，下一步读 0x3DB12 的 call 目标",
-   "purpose_confidence": "G"
+   "purpose": "**直线转发（无分支，1 次 call）**：`0x37217(0, 0)` —— 即 `0x37217`（UI 收起/展开动画（2 参））。",
+   "purpose_evidence": "0x3DB12 `initstack[0, 0]`；0x3DB18 `call 0x37217`(0, 0)；0x3DB1E `ret`。全程无 `jmp/jmpcond`、无 `syscall`。",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x3DB1F",
@@ -46545,10 +46545,10 @@
    "immediates_n": 0,
    "strings": [],
    "sig": "(none)",
-   "purpose": "转发包装：0 个实参 → `0x3F25A`（位移测试（等待） + 位移 Z 测试（等待）（M…）",
-   "purpose_evidence": "0x3F33C..0x3F345：initstack + 0 个压栈 + call 0x3F25A + ret",
+   "purpose": "**直线转发（无分支，1 次 call）**：`0x3F25A()` —— 即 `0x3F25A`（位移测试（等待） + 位移 Z 测试（等待）（MotionMoveTest×2、MotionMoveZTest×2、MotionMoveRT）。",
+   "purpose_evidence": "0x3F33C `initstack[0, 0]`；0x3F33F `call 0x3F25A`()；0x3F345 `ret`。全程无 `jmp/jmpcond`、无 `syscall`。",
    "purpose_next": null,
-   "purpose_confidence": "G"
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x3F389",
@@ -47527,10 +47527,10 @@
    "immediates_n": 1,
    "strings": [],
    "sig": "(none)",
-   "purpose": "转发包装：1 个实参 → `0x42255`（音乐淡出停止：两个通道 global[207]/…）",
-   "purpose_evidence": "0x4228F..0x4229A：initstack + 1 个压栈 + call 0x42255 + ret",
+   "purpose": "**直线转发（无分支，1 次 call）**：`0x42255(1)` —— 即 `0x42255`（音乐淡出停止）。",
+   "purpose_evidence": "0x4228F `initstack[0, 0]`；0x42294 `call 0x42255`(1)；0x4229A `ret`。全程无 `jmp/jmpcond`、无 `syscall`。",
    "purpose_next": null,
-   "purpose_confidence": "G"
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x422FC",
@@ -48796,10 +48796,10 @@
    "immediates_n": 0,
    "strings": [],
    "sig": "(none)",
-   "purpose": "存档创建入口 thunk：0 参 → 0x70698（内含 `SaveCreate`）",
-   "purpose_evidence": "0x4F8B4 call 0x70698 → ret；0x70698 = 22 条指令、syscall SaveCreate 1 次；210 个调用点",
+   "purpose": "**直线转发（无分支，1 次 call）**：`0x70698()` —— 即 `0x70698`（存档创建（SaveCreate×1）。",
+   "purpose_evidence": "0x4F8B1 `initstack[0, 0]`；0x4F8B4 `call 0x70698`()；0x4F8BA `ret`。全程无 `jmp/jmpcond`、无 `syscall`。",
    "purpose_next": null,
-   "purpose_confidence": "G"
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x4F8BB",
@@ -51746,10 +51746,10 @@
    "immediates_n": 0,
    "strings": [],
    "sig": "(none)",
-   "purpose": "转发包装：0 个实参 → `0x67542`（图形装载 + 图元加入父组（GraphLoad×…）",
-   "purpose_evidence": "0x66823..0x6682C：initstack + 0 个压栈 + call 0x67542 + ret",
+   "purpose": "**直线转发（无分支，1 次 call）**：`0x67542()` —— 即 `0x67542`（图形装载 + 图元加入父组（GraphLoad×11、PrimGroupIn×6、ThreadNext×1、InputGetRepeat×1）。",
+   "purpose_evidence": "0x66823 `initstack[0, 0]`；0x66826 `call 0x67542`()；0x6682C `ret`。全程无 `jmp/jmpcond`、无 `syscall`。",
    "purpose_next": null,
-   "purpose_confidence": "G"
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x6682D",
@@ -55318,10 +55318,10 @@
    "immediates_n": 1,
    "strings": [],
    "sig": "(none)",
-   "purpose": "转发包装：1 个实参 → `0x7076A`（调试输出 + 图元 alpha/淡入淡出设置（D…）",
-   "purpose_evidence": "0x70869..0x70874：initstack + 1 个压栈 + call 0x7076A + ret",
+   "purpose": "**直线转发（无分支，1 次 call）**：`0x7076A(1)` —— 即 `0x7076A`（调试输出 + 图元 alpha/淡入淡出设置（Debmess×1、PrimSetAlpha×1）。",
+   "purpose_evidence": "0x70869 `initstack[0, 0]`；0x7086E `call 0x7076A`(1)；0x70874 `ret`。全程无 `jmp/jmpcond`、无 `syscall`。",
    "purpose_next": null,
-   "purpose_confidence": "G"
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x70875",
@@ -55340,10 +55340,10 @@
    "immediates_n": 1,
    "strings": [],
    "sig": "(none)",
-   "purpose": "转发包装：1 个实参 → `0x7076A`（调试输出 + 图元 alpha/淡入淡出设置（D…）",
-   "purpose_evidence": "0x70875..0x70880：initstack + 1 个压栈 + call 0x7076A + ret",
+   "purpose": "**直线转发（无分支，1 次 call）**：`0x7076A(2)` —— 即 `0x7076A`（调试输出 + 图元 alpha/淡入淡出设置（Debmess×1、PrimSetAlpha×1）。",
+   "purpose_evidence": "0x70875 `initstack[0, 0]`；0x7087A `call 0x7076A`(2)；0x70880 `ret`。全程无 `jmp/jmpcond`、无 `syscall`。",
    "purpose_next": null,
-   "purpose_confidence": "G"
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x70881",
@@ -55362,10 +55362,10 @@
    "immediates_n": 1,
    "strings": [],
    "sig": "(none)",
-   "purpose": "转发包装：1 个实参 → `0x7076A`（调试输出 + 图元 alpha/淡入淡出设置（D…）",
-   "purpose_evidence": "0x70881..0x7088C：initstack + 1 个压栈 + call 0x7076A + ret",
+   "purpose": "**直线转发（无分支，1 次 call）**：`0x7076A(3)` —— 即 `0x7076A`（调试输出 + 图元 alpha/淡入淡出设置（Debmess×1、PrimSetAlpha×1）。",
+   "purpose_evidence": "0x70881 `initstack[0, 0]`；0x70886 `call 0x7076A`(3)；0x7088C `ret`。全程无 `jmp/jmpcond`、无 `syscall`。",
    "purpose_next": null,
-   "purpose_confidence": "G"
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x7088D",
@@ -56924,10 +56924,10 @@
    "immediates_n": 0,
    "strings": [],
    "sig": "(none)",
-   "purpose": "转发包装：0 个实参 → `0x5C001`（计时器读取 + 光标 X 读取（CursorSh…）",
-   "purpose_evidence": "0x7318C..0x73195：initstack + 0 个压栈 + call 0x5C001 + ret",
+   "purpose": "**直线转发（无分支，1 次 call）**：`0x5C001()` —— 即 `0x5C001`（计时器读取 + 光标 X 读取（CursorShow×4、TimerGet×3、InputGetCursX×1、InputGetCursY×）。",
+   "purpose_evidence": "0x7318C `initstack[0, 0]`；0x7318F `call 0x5C001`()；0x73195 `ret`。全程无 `jmp/jmpcond`、无 `syscall`。",
    "purpose_next": null,
-   "purpose_confidence": "G"
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x73196",

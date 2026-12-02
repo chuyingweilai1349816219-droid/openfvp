@@ -196,7 +196,7 @@ def main():
             continue
         if 'syscall' in names or 'garr_read' in names or 'garr_write' in names:
             continue
-        if names.count('call') < 2:
+        if names.count('call') < 1:
             continue
         ok, calls, stack = True, [], []
         for p in body:
@@ -233,9 +233,13 @@ def main():
             desc.append('`0x%05X`（%s）' % (t, first_sentence(r.get('purpose'))))
         shown = ['`0x%05X(%s)`' % (c[1], ', '.join(str(x) for x in c[2]))
                  for c in calls[:MAX_SHOW]]
-        purpose = ('**直线调用表（无分支，%d 次 call）**：%s%s —— 即 %s 的批量表。'
-                   % (len(calls), '、'.join(shown),
-                      '…' if len(calls) > MAX_SHOW else '', ' + '.join(desc)))
+        if len(calls) == 1:
+            purpose = ('**直线转发（无分支，1 次 call）**：%s —— 即 %s。'
+                       % (shown[0], ' + '.join(desc)))
+        else:
+            purpose = ('**直线调用表（无分支，%d 次 call）**：%s%s —— 即 %s 的批量表。'
+                       % (len(calls), '、'.join(shown),
+                          '…' if len(calls) > MAX_SHOW else '', ' + '.join(desc)))
         ev = ('0x%05X `initstack%s`；' % (f, ins[body[0]][2])
               + '；'.join('0x%05X `call 0x%05X`(%s)'
                           % (c[0], c[1], ', '.join(str(x) for x in c[2]))
@@ -294,7 +298,8 @@ def main():
     by_kind = {}
     for v in out.values():
         k = ('syscall_table' if v['purpose'].startswith('**引擎命令表')
-             else 'call_table' if v['purpose'].startswith('**直线调用表')
+             else 'call_table' if (v['purpose'].startswith('**直线调用表')
+                                   or v['purpose'].startswith('**直线转发'))
              else 'garr_fanout')
         by_kind[k] = by_kind.get(k, 0) + 1
     res = {

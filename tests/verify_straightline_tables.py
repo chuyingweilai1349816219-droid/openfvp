@@ -10,7 +10,8 @@
 
 本门禁锁死：
   1. `ref/script-purposes-tables.json` 与重算一致（`extract-straightline-tables.py --check`）；
-  2. 三类计数 = 7 / 5 / 4（共 16 条），anomalies 为空；
+  2. 三类计数 = 7 / 15 / 4（共 26 条），anomalies 为空；
+     其中 `call_table` 第 252 轮放宽到「1 次 call」也收（单调用转发，10 条新增）；
   3. 8 个样本的实参表逐项核对（含 `neg` 折叠出的负数：`0x7680D` 的 −25、`0x777EC` 的 −30）；
   4. 这 16 条在 `ref/script-functions.json` 里都是 confidence=A；
   5. `0x70707`（图元 sprite 配置器 9 参）本身是 A，且四个 fanout 都指向它。
@@ -33,8 +34,8 @@ EXTRACT = os.path.join(ROOT, 'scripts', 'extract-straightline-tables.py')
 HCB = os.path.join(r'C:\Users\Mechrevo\Downloads', '五彩斑斓的世界HD',
                    'iroseka.hcb')
 
-WANT_COUNT = 16
-WANT_KIND = {'syscall_table': 7, 'call_table': 5, 'garr_fanout': 4}
+WANT_COUNT = 26
+WANT_KIND = {'syscall_table': 7, 'call_table': 15, 'garr_fanout': 4}
 # 抽样核对：函数 → 必须出现在 purpose 里的实参片段
 CASES = {
     '0x2396C': ['SaveWrite(902)'],
@@ -87,7 +88,7 @@ def main():
     F = {r['fn']: r for r in
          json.load(io.open(FUNCS, encoding='utf-8'))['functions']}
     bad = [k for k in P if (F.get(k) or {}).get('purpose_confidence') != 'A']
-    check(not bad, '16 条在索引里都是 A（异常 %r）' % (bad[:5],))
+    check(not bad, '26 条在索引里都是 A（异常 %r）' % (bad[:5],))
     pur = json.load(io.open(PURPOSES, encoding='utf-8'))['purposes']
     w = pur.get('0x70707') or {}
     check(w.get('confidence') == 'A', '0x70707 的结论是 A（%r）'
@@ -101,7 +102,7 @@ def main():
                            capture_output=True, text=True)
         print('   extract-straightline-tables --check rc=%d %s'
               % (r.returncode, (r.stdout or '').strip()[:80]))
-        check(r.returncode == 0, '16 条与 HCB 重算一致')
+        check(r.returncode == 0, '26 条与 HCB 重算一致')
     else:
         print('SKIP: 缺 HCB 或 extract 脚本 -> 重算跳过')
 
@@ -110,7 +111,7 @@ def main():
         for f in fails:
             print('  -', f)
         return 1
-    print('OK: 直线表三类 16 条（syscall 7 / call 5 / garr_fanout 4）按自身立即数解出；'
+    print('OK: 直线表三类 26 条（syscall 7 / call 15 / garr_fanout 4）按自身立即数解出；'
           '含 neg 折叠的负数实参与 0x70707 九参表；全部 A 级')
     return 0
 

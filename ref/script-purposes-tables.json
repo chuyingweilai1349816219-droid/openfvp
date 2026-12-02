@@ -2,10 +2,10 @@
  "schema": "fvp-script-purposes-tables/1",
  "source": "iroseka.hcb + ref/cmd_table.json（命令名/argc）+ ref/script-functions.json",
  "rule": "only straight-line (no jmp/jmpcond) G functions: (1) syscall_table = no call, all syscall args literal & argc-consistent; (2) call_table = no syscall/garr, >=2 calls, all args literal & argc-consistent; (3) garr_fanout = (pushstack 254 + garr_read B)* + literals + call 0x70707 + ret",
- "count": 16,
+ "count": 26,
  "by_kind": {
   "syscall_table": 7,
-  "call_table": 5,
+  "call_table": 15,
   "garr_fanout": 4
  },
  "anomalies": [],
@@ -52,15 +52,75 @@
    "confidence": "A",
    "next": null
   },
+  "0x23376": {
+   "purpose": "**直线转发（无分支，1 次 call）**：`0x7DC5F()` —— 即 `0x7DC5F`（章节调度器）。",
+   "evidence": "0x23376 `initstack[0, 0]`；0x23379 `call 0x7DC5F`()；0x2337F `ret`。全程无 `jmp/jmpcond`、无 `syscall`。",
+   "confidence": "A",
+   "next": null
+  },
   "0x3645D": {
    "purpose": "**直线调用表（无分支，2 次 call）**：`0x414BF()`、`0x4236E(0)` —— 即 `0x414BF`（音效装载（SoundLoad×13） + `0x4236E`（音量设置（AudioType×4、AudioVol×4） 的批量表。",
    "evidence": "0x3645D `initstack[0, 0]`；0x36460 `call 0x414BF`()；0x36466 `call 0x4236E`(0)；0x3646C `ret`。全程无 `jmp/jmpcond`、无 `syscall`。",
    "confidence": "A",
    "next": null
   },
+  "0x3DB12": {
+   "purpose": "**直线转发（无分支，1 次 call）**：`0x37217(0, 0)` —— 即 `0x37217`（UI 收起/展开动画（2 参））。",
+   "evidence": "0x3DB12 `initstack[0, 0]`；0x3DB18 `call 0x37217`(0, 0)；0x3DB1E `ret`。全程无 `jmp/jmpcond`、无 `syscall`。",
+   "confidence": "A",
+   "next": null
+  },
+  "0x3F33C": {
+   "purpose": "**直线转发（无分支，1 次 call）**：`0x3F25A()` —— 即 `0x3F25A`（位移测试（等待） + 位移 Z 测试（等待）（MotionMoveTest×2、MotionMoveZTest×2、MotionMoveRT）。",
+   "evidence": "0x3F33C `initstack[0, 0]`；0x3F33F `call 0x3F25A`()；0x3F345 `ret`。全程无 `jmp/jmpcond`、无 `syscall`。",
+   "confidence": "A",
+   "next": null
+  },
+  "0x4228F": {
+   "purpose": "**直线转发（无分支，1 次 call）**：`0x42255(1)` —— 即 `0x42255`（音乐淡出停止）。",
+   "evidence": "0x4228F `initstack[0, 0]`；0x42294 `call 0x42255`(1)；0x4229A `ret`。全程无 `jmp/jmpcond`、无 `syscall`。",
+   "confidence": "A",
+   "next": null
+  },
+  "0x4F8B1": {
+   "purpose": "**直线转发（无分支，1 次 call）**：`0x70698()` —— 即 `0x70698`（存档创建（SaveCreate×1）。",
+   "evidence": "0x4F8B1 `initstack[0, 0]`；0x4F8B4 `call 0x70698`()；0x4F8BA `ret`。全程无 `jmp/jmpcond`、无 `syscall`。",
+   "confidence": "A",
+   "next": null
+  },
   "0x56C21": {
    "purpose": "**直线调用表（无分支，24 次 call）**：`0x23804(141, 1)`、`0x23804(142, 0)`、`0x23804(143, 0)`、`0x23804(144, 1)`、`0x23804(145, 0)`、`0x23804(146, 0)`、`0x23804(147, 1)`、`0x23804(148, 0)`… —— 即 `0x23804`（PrimSetDraw 包装（引擎 2 参）） 的批量表。",
    "evidence": "0x56C21 `initstack[0, 0]`；0x56C29 `call 0x23804`(141, 1)；0x56C33 `call 0x23804`(142, 0)；0x56C3D `call 0x23804`(143, 0)；0x56C47 `call 0x23804`(144, 1)；0x56C51 `call 0x23804`(145, 0)；0x56C5B `call 0x23804`(146, 0)；0x56C65 `call 0x23804`(147, 1)；0x56C6F `call 0x23804`(148, 0)；0x56C79 `call 0x23804`(149, 0)；0x56C83 `call 0x23804`(150, 1)；…共 24 次；0x56D15 `ret`。全程无 `jmp/jmpcond`、无 `syscall`。",
+   "confidence": "A",
+   "next": null
+  },
+  "0x66823": {
+   "purpose": "**直线转发（无分支，1 次 call）**：`0x67542()` —— 即 `0x67542`（图形装载 + 图元加入父组（GraphLoad×11、PrimGroupIn×6、ThreadNext×1、InputGetRepeat×1）。",
+   "evidence": "0x66823 `initstack[0, 0]`；0x66826 `call 0x67542`()；0x6682C `ret`。全程无 `jmp/jmpcond`、无 `syscall`。",
+   "confidence": "A",
+   "next": null
+  },
+  "0x70869": {
+   "purpose": "**直线转发（无分支，1 次 call）**：`0x7076A(1)` —— 即 `0x7076A`（调试输出 + 图元 alpha/淡入淡出设置（Debmess×1、PrimSetAlpha×1）。",
+   "evidence": "0x70869 `initstack[0, 0]`；0x7086E `call 0x7076A`(1)；0x70874 `ret`。全程无 `jmp/jmpcond`、无 `syscall`。",
+   "confidence": "A",
+   "next": null
+  },
+  "0x70875": {
+   "purpose": "**直线转发（无分支，1 次 call）**：`0x7076A(2)` —— 即 `0x7076A`（调试输出 + 图元 alpha/淡入淡出设置（Debmess×1、PrimSetAlpha×1）。",
+   "evidence": "0x70875 `initstack[0, 0]`；0x7087A `call 0x7076A`(2)；0x70880 `ret`。全程无 `jmp/jmpcond`、无 `syscall`。",
+   "confidence": "A",
+   "next": null
+  },
+  "0x70881": {
+   "purpose": "**直线转发（无分支，1 次 call）**：`0x7076A(3)` —— 即 `0x7076A`（调试输出 + 图元 alpha/淡入淡出设置（Debmess×1、PrimSetAlpha×1）。",
+   "evidence": "0x70881 `initstack[0, 0]`；0x70886 `call 0x7076A`(3)；0x7088C `ret`。全程无 `jmp/jmpcond`、无 `syscall`。",
+   "confidence": "A",
+   "next": null
+  },
+  "0x7318C": {
+   "purpose": "**直线转发（无分支，1 次 call）**：`0x5C001()` —— 即 `0x5C001`（计时器读取 + 光标 X 读取（CursorShow×4、TimerGet×3、InputGetCursX×1、InputGetCursY×）。",
+   "evidence": "0x7318C `initstack[0, 0]`；0x7318F `call 0x5C001`()；0x73195 `ret`。全程无 `jmp/jmpcond`、无 `syscall`。",
    "confidence": "A",
    "next": null
   },

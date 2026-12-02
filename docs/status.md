@@ -218,6 +218,15 @@
 **已办（第 219 轮）**：`ref/script-callgraph.json` 已按 `ThreadStart` 口径重冻结
 （线程入口 22→**19**、`never_only` 1,186→**1,189**），证据见 `docs/script-map.md` §10。
 
+### 第 252 轮小结（直线表放宽到 1 次 call：单调用转发 10 条；全局 A 84.6%）
+
+- `extract-straightline-tables.py` 的 `call_table` 门槛从「≥2 次 call」降到「≥1 次」，
+  新增 **10 条**单调用转发：`0x23376`(章节调度)、`0x4F8B1`(存档创建 thunk，210 调用点)、
+  `0x70869`/`0x70875`/`0x70881`（同一被调的常量 1/2/3）等。
+- 表族：`syscall_table` 7 / `call_table` **15** / `garr_fanout` 4 = **26 条**。
+- 顺带修 `by_kind` 统计 bug：单调用标题是「直线转发」，原分类器把 10 条错算进 `garr_fanout`。
+- 主索引 **A 1,711 → 1,721 / G 538 → 528**；零调用桶 A 1,189 / G 0；合计 **A 2,910 / G 528 = 84.6%**。
+
 ### 第 251 轮小结（主索引严格形状类 19 条抬 A；全局 A 84.4%）
 
 - 新增 `scripts/extract-main-shape-classes.py`：只收**完全匹配** 7 种「单动作」形状的主索引 G：
