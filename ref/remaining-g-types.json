@@ -1,8 +1,8 @@
 {
  "schema": "fvp-remaining-g-types-v1",
  "note": "由 scripts/classify-remaining-g.py 生成：对 purpose_confidence == \"G\" 的函数按 opcode 画像机器分类，口径见脚本 docstring，可用 --check 复算校验。",
- "total_functions": 252,
- "total_instr": 130763,
+ "total_functions": 250,
+ "total_instr": 129570,
  "types": [
   {
    "key": "A",
@@ -526,14 +526,9 @@
   {
    "key": "J",
    "name": "位移动画执行器",
-   "count": 44,
-   "instr": 9923,
+   "count": 43,
+   "instr": 9234,
    "entries": [
-    {
-     "fn": "0x4E555",
-     "instr": 689,
-     "callers": 59
-    },
     {
      "fn": "0x3EC8C",
      "instr": 641,
@@ -1296,10 +1291,23 @@
    ]
   },
   {
+   "key": "F",
+   "name": "背景帧序列数据表",
+   "count": 1,
+   "instr": 1893,
+   "entries": [
+    {
+     "fn": "0x328E5",
+     "instr": 1893,
+     "callers": 3
+    }
+   ]
+  },
+  {
    "key": "C",
    "name": "标题/开场画面",
-   "count": 4,
-   "instr": 2161,
+   "count": 3,
+   "instr": 1657,
    "entries": [
     {
      "fn": "0x584D8",
@@ -1312,27 +1320,9 @@
      "callers": 33
     },
     {
-     "fn": "0x38B22",
-     "instr": 504,
-     "callers": 167
-    },
-    {
      "fn": "0x57383",
      "instr": 345,
      "callers": 1
-    }
-   ]
-  },
-  {
-   "key": "F",
-   "name": "背景帧序列数据表",
-   "count": 1,
-   "instr": 1893,
-   "entries": [
-    {
-     "fn": "0x328E5",
-     "instr": 1893,
-     "callers": 3
     }
    ]
   },
