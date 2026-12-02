@@ -49,6 +49,8 @@ static void usage(FILE *f, const char *argv0)
     fprintf(f, "  --primhit-all     PrimHit always answers hit "
                "(diagnostic: push the script past the title menu)\n");
     fprintf(f, "  --click N         synthetic click every N steps\n");
+    fprintf(f, "  --seed-global N=V  set script global N to V before running "
+               "(debug aid, repeatable)\n");
     fprintf(f, "  --click-hold N    hold the synthetic click for N steps "
                "(a real frame is one mask; default 1)\n");
     fprintf(f, "  --click-mask N    synthetic click bitmask (default 0x0B)\n");
@@ -237,6 +239,12 @@ int main(int argc, char **argv)
     int cursor_jitter = 0; /* --cursor-jitter：每块 VM 后把光标 ±1px，模拟鼠标移动 */
     int jitter_x = 0;      /* 光标基准 x（jitter 用；在 FVP_CURSOR 解析后赋值） */
     int click_hold = 1;    /* --click-hold N：合成点击持续 N 步（模拟一帧宽度） */
+    /* --seed-global N=V（可重复）：在跑脚本之前给脚本全局赋值。
+     * 纯调试用（与 --primhit-all / --skip-to-story 同类）：例如把标题的
+     * "标题还在"标志清掉（第 348/349 轮已证交棒标志是 g10/g74），就能在
+     * 不点菜单的情况下直接跑到正文/回想界面去验证引擎。*/
+    int seed_globals[32][2];
+    int seed_global_n = 0;
     const char *dump_globals = NULL; /* --dump-globals FILE */
     int faithful_ops = 0; /* --faithful-ops：按 exe 字节执行 0x08/0x09 等（见 ref/exe-vm-ops.json） */
     int exe_frames = 0;  /* --exe-frames：单一栈帧模型（exe 0x44473D） */
@@ -289,6 +297,19 @@ int main(int argc, char **argv)
             text_fixed = 1;
         } else if (strcmp(a, "--primhit-all") == 0) {
             primhit_all = 1;
+        } else if (strcmp(a, "--seed-global") == 0 && i + 1 < argc) {
+            int idx = -1;
+            long long val = 0;
+
+            if (sscanf(argv[++i], "%d=%lld", &idx, &val) == 2 &&
+                idx >= 0 && idx < FVP_GLOBAL_COUNT && seed_global_n < 32) {
+                seed_globals[seed_global_n][0] = idx;
+                seed_globals[seed_global_n][1] = (int)val;
+                seed_global_n += 1;
+            } else {
+                fprintf(stderr, "fvp-headless: bad --seed-global %s\n",
+                        argv[i]);
+            }
         } else if (strcmp(a, "--click-hold") == 0 && i + 1 < argc) {
             click_hold = (int)strtol(argv[++i], NULL, 0);
         } else if (strcmp(a, "--cursor-jitter") == 0) {
@@ -462,6 +483,19 @@ int main(int argc, char **argv)
     }
     vm.bool_type = bool_type;
     vm.typed_bool = typed_bool;
+    {
+        int k;
+
+        for (k = 0; k < seed_global_n; ++k) {
+            int idx = seed_globals[k][0];
+
+            vm.globals[idx] = fvp_make_int((int64_t)seed_globals[k][1]);
+        }
+        if (seed_global_n > 0) {
+            fprintf(stderr, "fvp-headless: seeded %d global(s)\n",
+                    seed_global_n);
+        }
+    }
     vm.key_mask = key_mask;
     vm.click_hold = click_hold > 0 ? click_hold : 1;
     vm.faithful_ops = faithful_ops;
