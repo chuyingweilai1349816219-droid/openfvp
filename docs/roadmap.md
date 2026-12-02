@@ -580,3 +580,14 @@ MISSING              0
 - 画面仍是黑底 + 底部快捷栏：文本图元未绘制（`?` 下一步查文本窗口绘制路径 / `Dissolve`）。
 - 门禁 `verify_title_start.py` 扩到 **10 项**（新增"轮播后 ≥50 行"）。
 
+
+### 第 354 轮：黑屏定位到文本图元（alpha=0 / lines=0）
+
+- `FVP_DBG_RENDER=1` + `FVP_DEBUG_TEXT=1` 实测：文本图元**存在**（551 tw=0、552 tw=8、553 tw=9），
+  但 552/553 `alpha=0`（不可见）、551（正文）`lines=0`（没有文本行）。
+- 140 行文本全部落在层 **8/9**（人名/章节），只有 1 行到层 0 ⇒ 正文还没开始打。
+- prim 552 全程只收到 `cid=79 PrimSetDraw`，**从未收到 `PrimSetAlpha(0x07)`** ⇒ alpha 只能是
+  `PrimSetText` 创建时的初值（我们是 0，原版初值 `?`）。
+- `?` 下一轮：① 读 `PrimSetText` handler `0x43BDC0` 的 alpha 初值；② 查正文层 `TextPrint` 的触发条件
+  （`TextClear(111)` 目前是空实现）。
+

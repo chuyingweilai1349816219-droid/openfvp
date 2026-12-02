@@ -4,6 +4,23 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-03（四百八十九续）：黑屏定位到文本图元（alpha=0 / lines=0）
+
+第 354 轮（实现阶段第 17 轮）：
+
+- **诊断工具组合**：`FVP_DBG_RENDER=1` + `FVP_DEBUG_TEXT=1`，在 `--typed-bool` + 掩码轮播（1.5M 步）下：
+  `render done: ndraw=36 sprites=36 texts=0 textprims=0`；文本图元 **551（tw=0，正文）/552（tw=8，人名）/
+  553（tw=9，章节）** 都存在（type 5、有 tw/xy/parent）。
+- **两个具体问题**：
+  1. `552/553 alpha=0` ⇒ 不可见；它们全程**只收到 `cid=79 PrimSetDraw`，从未收到 `PrimSetAlpha(0x07)`**
+     ⇒ alpha 只能是 `PrimSetText` 创建时的初值（我们建成 0，原版初值 `?`）；
+  2. `551（正文）lines=0` ⇒ 正文窗口没有文本行；140 行文本全落在层 8/9，只有 1 行到层 0
+     ⇒ 脚本当前状态只打印人名/章节层。
+- **诚实负面**：本轮只有诊断、无代码改动（`?` 两个下一步已写进 `docs/ingame-menu.md` §21 与 roadmap：
+  读 `PrimSetText` handler `0x43BDC0` 的 alpha 初值；查正文层 `TextPrint` 的触发条件，注意 `TextClear(111)`
+  目前是空实现）。
+- **回归**：`tests/compare.py` 仍 **PASS**（无 VM 语义改动）。
+
 ## [未发布] — 2026-12-03（四百八十八续）：合成输入时间复用 `--click-masks` —— 正文从 2 行到 140 行
 
 第 353 轮（实现阶段第 16 轮，**突破**）：

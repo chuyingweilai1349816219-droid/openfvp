@@ -2532,3 +2532,34 @@ $env:FVP_DBG_PRIMHIT='1'
 `PrimSetDraw(...,0)` 藏着）。
 
 **门禁**：`tests/verify_title_start.py` 扩到 **10 项**，新增「掩码轮播后正文 ≥50 行」。
+
+### 21 第 354 轮：黑屏的原因定位到**文本图元本身**（prims 有了，但 alpha=0 / lines=0）
+
+用 `FVP_DBG_RENDER=1` 与 `FVP_DEBUG_TEXT=1` 看实际场景（`--typed-bool` + 掩码轮播，1.5M 步）：
+
+```
+render: bg=FF000000 px0=0,0,0,255 strict=0 p250.parent=-1
+render done: ndraw=36 sprites=36 texts=0 textprims=0 px0=113,202,249,255
+text prim 551: tw=0  draw=1 alpha=255 visible=0 lines=0 parent=767 xy=431,880 ...
+text prim 552: tw=8  draw=1 alpha=0   visible=1 lines=1 parent=790 xy=375,852 panel=1024x1024
+text prim 553: tw=9  draw=1 alpha=0   visible=1 lines=1 parent=0   xy=165,590 panel=1024x1024
+```
+
+| 观测 | 结论 |
+|---|---|
+| **文本图元存在**（551/552/553，type 5，已有 tw/xy/parent） | 渲染链不缺图元；`PrimSetText(86)` 有被执行 |
+| `552/553 alpha=0` | 两个窗口**不可见**（alpha 0） |
+| `551（tw=0，正文）lines=0` | **正文窗口没有文本行** |
+| 140 行文本的层号 | 全在 **8（人名）/9（章节）**，只有 1 行到 **0** |
+| prim 552 全跑动内的命令 | **只有 `cid=79`（`PrimSetDraw`，a1=1）**，从未出现 `PrimSetAlpha(0x07)` |
+
+⇒ 两个具体问题：
+1. **alpha 初值**：脚本从未给 552/553 设 alpha，所以它们的 alpha 只能是 `PrimSetText` 创建时的初值。
+   我们的引擎建成 0；原版是否有非 0 初值 **未证**（`?` 下一步读 handler `0x43BDC0` 里对 `+0x07`/`+0x1C`
+   的写，以及 `ref/exe-prim-setters.json` 的 0x07 覆盖）。
+2. **正文窗口没内容**：`tw=0` 的 `lines=0`，而文本只往 8/9 打 ⇒ 脚本当前状态只打印人名/章节层，
+   正文还没开始打。`?` 下一步查：正文层（0）的 `TextPrint` 在什么条件下发生
+   （很可能是 `TextClear(111)`/`TextBuff(110)` 之后，而我们的 `TextClear` 目前是空实现）。
+
+**工具说明**：`FVP_DEBUG_TEXT=1` 打印每个 type-5 图元的 tw/draw/alpha/visible/lines/parent/xy/panel，
+本轮定位全靠它；已写进本文档供后续复用。
