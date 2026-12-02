@@ -759,6 +759,15 @@ def build_steps(args):
                            'wrappers (global/asset/pkg); three hand-read 0x474AD cases agree '
                            'exactly; main index A 1,524 / G 725'))
 
+    # 6.47999 主索引严格形状类（第 251 轮：10 empty + 9 global_setter = 19 条）
+    vmsc = os.path.join(HERE, 'verify_main_shape_classes.py')
+    steps.append(Step('verify_main_shape_classes.py',
+                      [PY, '-X', 'utf8', vmsc], 600,
+                      skip_reason=None,
+                      note='main-index exact-shape gate: 19 functions (10 no-op, 9 global '
+                           'setters) lifted to A by exact instruction-shape match; main index '
+                           'A 1,711 / G 538'))
+
     # 6.47998 名前显示包装族（第 249 轮：18 条 / 60 个名字串按模板抬 A）
     vnw = os.path.join(HERE, 'verify_name_wrappers.py')
     steps.append(Step('verify_name_wrappers.py',

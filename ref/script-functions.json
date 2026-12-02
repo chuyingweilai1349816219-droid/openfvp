@@ -24547,10 +24547,10 @@
    "immediates_n": 0,
    "strings": [],
    "sig": "(none)",
-   "purpose": "全局置常量 setter：global[269] = true",
-   "purpose_evidence": "0x157E8：initstack[0,0] + pushtrue + popglobal 269 + ret",
+   "purpose": "**全局置常量**：无参数，把 `global[269]` 置为 `true`（`popglobal` + `ret`）。",
+   "purpose_evidence": "0x157E8 `initstack[0, 0]`；0x157EB `pushtrue []`；0x157EC `popglobal [269]`；0x157EF `ret []`；形状类 `global_setter`（第 251 轮严格匹配）。",
    "purpose_next": null,
-   "purpose_confidence": "G"
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x157F1",
@@ -24569,10 +24569,10 @@
    "immediates_n": 0,
    "strings": [],
    "sig": "(none)",
-   "purpose": "全局置常量 setter：global[269] = false",
-   "purpose_evidence": "0x157F1：initstack[0,0] + pushfalse + popglobal 269 + ret",
+   "purpose": "**全局置常量**：无参数，把 `global[269]` 置为 `false`（`popglobal` + `ret`）。",
+   "purpose_evidence": "0x157F1 `initstack[0, 0]`；0x157F4 `pushfalse []`；0x157F5 `popglobal [269]`；0x157F8 `ret []`；形状类 `global_setter`（第 251 轮严格匹配）。",
    "purpose_next": null,
-   "purpose_confidence": "G"
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x157FA",
@@ -42099,10 +42099,10 @@
    "immediates_n": 0,
    "strings": [],
    "sig": "(none)",
-   "purpose": "空函数占位（no-op）：只有 initstack + ret",
-   "purpose_evidence": "0x2A3A0：initstack[0,0] + ret",
+   "purpose": "**空函数（no-op）**：函数体只有 `initstack` + `ret`，调用它没有任何效果。",
+   "purpose_evidence": "0x2A3A0 `initstack[1, 0]`；0x2A3A3 `ret []`；形状类 `empty`（第 251 轮严格匹配）。",
    "purpose_next": null,
-   "purpose_confidence": "G"
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x2A3AA",
@@ -42119,10 +42119,10 @@
    "immediates_n": 0,
    "strings": [],
    "sig": "(none)",
-   "purpose": "空函数占位（no-op）：只有 initstack + ret",
-   "purpose_evidence": "0x2A3AA：initstack[0,0] + ret",
+   "purpose": "**空函数（no-op）**：函数体只有 `initstack` + `ret`，调用它没有任何效果。",
+   "purpose_evidence": "0x2A3AA `initstack[1, 0]`；0x2A3AD `ret []`；形状类 `empty`（第 251 轮严格匹配）。",
    "purpose_next": null,
-   "purpose_confidence": "G"
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x2A3AF",
@@ -43838,10 +43838,10 @@
    "immediates_n": 0,
    "strings": [],
    "sig": "(none)",
-   "purpose": "空函数占位（no-op）：只有 initstack + ret",
-   "purpose_evidence": "0x36959：initstack[0,0] + ret",
+   "purpose": "**空函数（no-op）**：函数体只有 `initstack` + `ret`，调用它没有任何效果。",
+   "purpose_evidence": "0x36959 `initstack[2, 0]`；0x3695C `ret []`；形状类 `empty`（第 251 轮严格匹配）。",
    "purpose_next": null,
-   "purpose_confidence": "G"
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x3695E",
@@ -46868,10 +46868,10 @@
    "immediates_n": 0,
    "strings": [],
    "sig": "(none)",
-   "purpose": "全局置常量 setter：global[75] = false",
-   "purpose_evidence": "0x3FA27：initstack[0,0] + pushfalse + popglobal 75 + ret",
+   "purpose": "**全局置常量**：无参数，把 `global[75]` 置为 `false`（`popglobal` + `ret`）。",
+   "purpose_evidence": "0x3FA27 `initstack[0, 0]`；0x3FA2A `pushfalse []`；0x3FA2B `popglobal [75]`；0x3FA2E `ret []`；形状类 `global_setter`（第 251 轮严格匹配）。",
    "purpose_next": null,
-   "purpose_confidence": "G"
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x3FA30",
@@ -46890,10 +46890,10 @@
    "immediates_n": 0,
    "strings": [],
    "sig": "(none)",
-   "purpose": "全局置常量 setter：global[75] = true",
-   "purpose_evidence": "0x3FA30：initstack[0,0] + pushtrue + popglobal 75 + ret",
+   "purpose": "**全局置常量**：无参数，把 `global[75]` 置为 `true`（`popglobal` + `ret`）。",
+   "purpose_evidence": "0x3FA30 `initstack[0, 0]`；0x3FA33 `pushtrue []`；0x3FA34 `popglobal [75]`；0x3FA37 `ret []`；形状类 `global_setter`（第 251 轮严格匹配）。",
    "purpose_next": null,
-   "purpose_confidence": "G"
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x3FA42",
@@ -46912,10 +46912,10 @@
    "immediates_n": 0,
    "strings": [],
    "sig": "(none)",
-   "purpose": "全局置常量 setter：global[247] = false",
-   "purpose_evidence": "0x3FA42：initstack[0,0] + pushfalse + popglobal 247 + ret",
+   "purpose": "**全局置常量**：无参数，把 `global[247]` 置为 `false`（`popglobal` + `ret`）。",
+   "purpose_evidence": "0x3FA42 `initstack[0, 0]`；0x3FA45 `pushfalse []`；0x3FA46 `popglobal [247]`；0x3FA49 `ret []`；形状类 `global_setter`（第 251 轮严格匹配）。",
    "purpose_next": null,
-   "purpose_confidence": "G"
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x3FA4B",
@@ -47138,10 +47138,10 @@
    "immediates_n": 0,
    "strings": [],
    "sig": "(none)",
-   "purpose": "全局置常量 setter：global[21] = true",
-   "purpose_evidence": "0x4148A：initstack[0,0] + pushtrue + popglobal 21 + ret",
+   "purpose": "**全局置常量**：无参数，把 `global[21]` 置为 `true`（`popglobal` + `ret`）。",
+   "purpose_evidence": "0x4148A `initstack[0, 0]`；0x4148D `pushtrue []`；0x4148E `popglobal [21]`；0x41491 `ret []`；形状类 `global_setter`（第 251 轮严格匹配）。",
    "purpose_next": null,
-   "purpose_confidence": "G"
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x41493",
@@ -47414,10 +47414,10 @@
    "immediates_n": 0,
    "strings": [],
    "sig": "(none)",
-   "purpose": "全局置常量 setter：global[268] = false",
-   "purpose_evidence": "0x41C1B：initstack[0,0] + pushfalse + popglobal 268 + ret",
+   "purpose": "**全局置常量**：无参数，把 `global[268]` 置为 `false`（`popglobal` + `ret`）。",
+   "purpose_evidence": "0x41C1B `initstack[0, 0]`；0x41C1E `pushfalse []`；0x41C1F `popglobal [268]`；0x41C22 `ret []`；形状类 `global_setter`（第 251 轮严格匹配）。",
    "purpose_next": null,
-   "purpose_confidence": "G"
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x41C24",
@@ -48007,10 +48007,10 @@
    "immediates_n": 0,
    "strings": [],
    "sig": "(none)",
-   "purpose": "空函数占位（no-op）：只有 initstack + ret",
-   "purpose_evidence": "0x43804：initstack[0,0] + ret",
+   "purpose": "**空函数（no-op）**：函数体只有 `initstack` + `ret`，调用它没有任何效果。",
+   "purpose_evidence": "0x43804 `initstack[2, 0]`；0x43807 `ret []`；形状类 `empty`（第 251 轮严格匹配）。",
    "purpose_next": null,
-   "purpose_confidence": "G"
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x43809",
@@ -49436,10 +49436,10 @@
    "immediates_n": 0,
    "strings": [],
    "sig": "(none)",
-   "purpose": "空函数占位（no-op）：只有 initstack + ret",
-   "purpose_evidence": "0x53797：initstack[0,0] + ret",
+   "purpose": "**空函数（no-op）**：函数体只有 `initstack` + `ret`，调用它没有任何效果。",
+   "purpose_evidence": "0x53797 `initstack[0, 4]`；0x5379A `ret []`；形状类 `empty`（第 251 轮严格匹配）。",
    "purpose_next": null,
-   "purpose_confidence": "G"
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x537A1",
@@ -49456,10 +49456,10 @@
    "immediates_n": 0,
    "strings": [],
    "sig": "(none)",
-   "purpose": "空函数占位（no-op）：只有 initstack + ret",
-   "purpose_evidence": "0x537A1：initstack[0,0] + ret",
+   "purpose": "**空函数（no-op）**：函数体只有 `initstack` + `ret`，调用它没有任何效果。",
+   "purpose_evidence": "0x537A1 `initstack[1, 1]`；0x537A4 `ret []`；形状类 `empty`（第 251 轮严格匹配）。",
    "purpose_next": null,
-   "purpose_confidence": "G"
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x537A6",
@@ -51410,10 +51410,10 @@
    "immediates_n": 0,
    "strings": [],
    "sig": "(none)",
-   "purpose": "空函数占位（no-op）：只有 initstack + ret",
-   "purpose_evidence": "0x5F59B：initstack[0,0] + ret",
+   "purpose": "**空函数（no-op）**：函数体只有 `initstack` + `ret`，调用它没有任何效果。",
+   "purpose_evidence": "0x5F59B `initstack[0, 0]`；0x5F59E `ret []`；形状类 `empty`（第 251 轮严格匹配）。",
    "purpose_next": null,
-   "purpose_confidence": "G"
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x5F5A0",
@@ -51640,10 +51640,10 @@
    "immediates_n": 0,
    "strings": [],
    "sig": "(none)",
-   "purpose": "空函数占位（no-op）：只有 initstack + ret",
-   "purpose_evidence": "0x64789：initstack[0,0] + ret",
+   "purpose": "**空函数（no-op）**：函数体只有 `initstack` + `ret`，调用它没有任何效果。",
+   "purpose_evidence": "0x64789 `initstack[0, 0]`；0x6478C `ret []`；形状类 `empty`（第 251 轮严格匹配）。",
    "purpose_next": null,
-   "purpose_confidence": "G"
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x6478E",
@@ -54468,10 +54468,10 @@
    "immediates_n": 0,
    "strings": [],
    "sig": "(none)",
-   "purpose": "空函数占位（no-op）：只有 initstack + ret",
-   "purpose_evidence": "0x6E465：initstack[0,0] + ret",
+   "purpose": "**空函数（no-op）**：函数体只有 `initstack` + `ret`，调用它没有任何效果。",
+   "purpose_evidence": "0x6E465 `initstack[1, 0]`；0x6E468 `ret []`；形状类 `empty`（第 251 轮严格匹配）。",
    "purpose_next": null,
-   "purpose_confidence": "G"
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x6E46B",
@@ -58264,10 +58264,10 @@
    "immediates_n": 0,
    "strings": [],
    "sig": "(none)",
-   "purpose": "全局置常量 setter：global[1452] = false",
-   "purpose_evidence": "0x756F0：initstack[0,0] + pushfalse + popglobal 1452 + ret",
+   "purpose": "**全局置常量**：无参数，把 `global[1452]` 置为 `false`（`popglobal` + `ret`）。",
+   "purpose_evidence": "0x756F0 `initstack[0, 0]`；0x756F3 `pushfalse []`；0x756F4 `popglobal [1452]`；0x756F7 `ret []`；形状类 `global_setter`（第 251 轮严格匹配）。",
    "purpose_next": null,
-   "purpose_confidence": "G"
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x756F9",
@@ -58286,10 +58286,10 @@
    "immediates_n": 0,
    "strings": [],
    "sig": "(none)",
-   "purpose": "全局置常量 setter：global[1452] = true",
-   "purpose_evidence": "0x756F9：initstack[0,0] + pushtrue + popglobal 1452 + ret",
+   "purpose": "**全局置常量**：无参数，把 `global[1452]` 置为 `true`（`popglobal` + `ret`）。",
+   "purpose_evidence": "0x756F9 `initstack[0, 0]`；0x756FC `pushtrue []`；0x756FD `popglobal [1452]`；0x75700 `ret []`；形状类 `global_setter`（第 251 轮严格匹配）。",
    "purpose_next": null,
-   "purpose_confidence": "G"
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x75702",
@@ -58421,10 +58421,10 @@
    "immediates_n": 0,
    "strings": [],
    "sig": "(none)",
-   "purpose": "空函数占位（no-op）：只有 initstack + ret",
-   "purpose_evidence": "0x7619B：initstack[0,0] + ret",
+   "purpose": "**空函数（no-op）**：函数体只有 `initstack` + `ret`，调用它没有任何效果。",
+   "purpose_evidence": "0x7619B `initstack[0, 0]`；0x7619E `ret []`；形状类 `empty`（第 251 轮严格匹配）。",
    "purpose_next": null,
-   "purpose_confidence": "G"
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x761A0",

@@ -218,6 +218,15 @@
 **已办（第 219 轮）**：`ref/script-callgraph.json` 已按 `ThreadStart` 口径重冻结
 （线程入口 22→**19**、`never_only` 1,186→**1,189**），证据见 `docs/script-map.md` §10。
 
+### 第 251 轮小结（主索引严格形状类 19 条抬 A；全局 A 84.4%）
+
+- 新增 `scripts/extract-main-shape-classes.py`：只收**完全匹配** 7 种「单动作」形状的主索引 G：
+  `empty`（10 条，`initstack`+`ret`）与 `global_setter`（9 条，`initstack`+字面量+`popglobal N`+`ret`）。
+- 9 个 setter：`g269←true/false`、`g75←true/false`、`g247←false`、`g21←true`、`g268←false`（132 调用点）、
+  `g1452←true/false`；10 个 empty 即第 223 轮「入口即 ret」那批的主索引成员，置信度正式抬到 A。
+- 主索引 **A 1,692 → 1,711 / G 557 → 538**；零调用桶 A 1,189 / G 0；合计 **A 2,900 / G 538 = 84.4%**。
+- 门禁 `verify_main_shape_classes.py` 并入 `run_all` 6.47999。
+
 ### 第 250 轮小结（名前包装的 `arg2` 映射补齐；说话者 id 表 18 条）
 
 - 解析每组名字串的**入口守卫** `pushstack 253 / pushint8 k [/ neg] / eq / jmpcond`，

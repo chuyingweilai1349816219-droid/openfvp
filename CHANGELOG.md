@@ -4,6 +4,23 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-02（三百九十续）：主索引严格形状类 19 条抬 A（全局 A 84.4%）
+
+第 251 轮。
+
+- 新增 `scripts/extract-main-shape-classes.py` → `ref/script-purposes-shapes-main.json`：
+  只收**完全匹配** 7 种「单动作」形状（`empty` / `const_return` / `global_getter` /
+  `global_setter` / `global_copy` / `pair_getter` / `arg_echo`）的主索引 G 函数。
+  本次命中 **19 条**：10 `empty`（`initstack`+`ret`）+ 9 `global_setter`
+  （`initstack`+字面量+`popglobal N`+`ret`）。
+- 9 个 setter：`g269←true/false`（`0x157E8`/`0x157F1`）、`g75←true/false`、`g247←false`、`g21←true`、
+  `g268←false`（`0x41C1B`，132 调用点）、`g1452←true/false`。
+- 10 个 empty 即第 223 轮「入口即 ret」被禁用函数里的主索引成员，置信度从 G 抬到 A。
+- 主索引 **A 1,692 → 1,711 / G 557 → 538**；零调用桶 A 1,189 / G 0；
+  合计 **A 2,900 / G 538 = 84.4%**。
+- 门禁 `tests/verify_main_shape_classes.py` 并入 `run_all`（步骤 6.47999）。
+- 过程台账：`work/REVERSE-NOTES.md` **§118**。
+
 ## [未发布] — 2026-12-02（三百八十九续）：名前包装的 `arg2` → 名字串映射补齐（说话者 id 表）
 
 第 250 轮。
