@@ -1,8 +1,8 @@
 {
  "schema": "fvp-remaining-g-types-v1",
  "note": "由 scripts/classify-remaining-g.py 生成：对 purpose_confidence == \"G\" 的函数按 opcode 画像机器分类，口径见脚本 docstring，可用 --check 复算校验。",
- "total_functions": 154,
- "total_instr": 107756,
+ "total_functions": 147,
+ "total_instr": 106881,
  "types": [
   {
    "key": "A",
@@ -221,8 +221,8 @@
   {
    "key": "H",
    "name": "输入驱动菜单/模态 UI",
-   "count": 19,
-   "instr": 7434,
+   "count": 17,
+   "instr": 7176,
    "entries": [
     {
      "fn": "0x59087",
@@ -300,19 +300,9 @@
      "callers": 1
     },
     {
-     "fn": "0x69CDC",
-     "instr": 147,
-     "callers": 10
-    },
-    {
      "fn": "0x71A91",
      "instr": 145,
      "callers": 1
-    },
-    {
-     "fn": "0x74090",
-     "instr": 111,
-     "callers": 9
     },
     {
      "fn": "0x73651",
@@ -505,8 +495,8 @@
   {
    "key": "I",
    "name": "输入轮询/光标包装",
-   "count": 17,
-   "instr": 5492,
+   "count": 16,
+   "instr": 5374,
    "entries": [
     {
      "fn": "0x3FBDC",
@@ -564,11 +554,6 @@
      "callers": 1
     },
     {
-     "fn": "0x68D79",
-     "instr": 118,
-     "callers": 1
-    },
-    {
      "fn": "0x729C4",
      "instr": 112,
      "callers": 1
@@ -598,8 +583,8 @@
   {
    "key": "Q",
    "name": "纯脚本逻辑(无 syscall)",
-   "count": 17,
-   "instr": 5132,
+   "count": 14,
+   "instr": 4732,
    "entries": [
     {
      "fn": "0x28312",
@@ -647,16 +632,6 @@
      "callers": 12
     },
     {
-     "fn": "0x6977B",
-     "instr": 164,
-     "callers": 10
-    },
-    {
-     "fn": "0x73E10",
-     "instr": 139,
-     "callers": 9
-    },
-    {
      "fn": "0x71821",
      "instr": 121,
      "callers": 8
@@ -680,11 +655,6 @@
      "fn": "0x3CFE0",
      "instr": 99,
      "callers": 3
-    },
-    {
-     "fn": "0x71985",
-     "instr": 97,
-     "callers": 11
     }
    ]
   },
@@ -767,8 +737,8 @@
   {
    "key": "G",
    "name": "纯状态机/标志计算",
-   "count": 6,
-   "instr": 2085,
+   "count": 5,
+   "instr": 1986,
    "entries": [
     {
      "fn": "0x69E2B",
@@ -789,11 +759,6 @@
      "fn": "0x3FA4B",
      "instr": 103,
      "callers": 7
-    },
-    {
-     "fn": "0x685E4",
-     "instr": 99,
-     "callers": 2
     },
     {
      "fn": "0x733A6",
