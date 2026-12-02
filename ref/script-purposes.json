@@ -1413,16 +1413,16 @@
    "next": "各变体的 local8/9/10/11 常量表与 bu_effect2_* 分支未逐条抄完：下一步读 0x443F9..0x44520"
   },
   "0x5AAEC": {
-   "purpose": "线程入口：场景进/出过渡线程（字符串 In/Out；InputGetCursX/Y、InputGetState 轮询）",
-   "evidence": "被 `0x363AC` 在 0x36439 作为线程入口压栈（initstack 入口，无任何 call 指向）；2046 条指令",
-   "confidence": "G",
-   "next": null
+   "purpose": "**主循环线程（0 参，2046 条）—— 每帧驱动**：帧头 `0x64082()` → `0x64408()` → `0x5C001()` → `0x23827()`（ThreadNext）→ 读 `InputGetCursX/Y` 存 **`g179`/`g180`**、`InputGetState`/`InputGetDown` 存 **`g118`/`g117`** → `g83 = 0` → 一串**早退链**（`g9`/`g10`/`g285`/`g11`/`g157` 若为 1 直接跳到帧尾 `0x5BD96`）→ 按 `g873..g877` 置 **`g1668` = 1..5**（模式码）→ 大段输入/界面分支（含 **`TextSkip(127)` 调用 0x5BB0F**、`PrimHit` 命中检测、`TimerGet` 计时、`Motion*Test` 轮询、`DissolveWait` 调用 0x5BD7B）→ 帧尾 `0x5BD96 ret` 前 `jmp 0x5AAF3` 回帧头。**范围声明**：本记录基于对帧头、早退链、帧尾与全部 `syscall`/`call` 站点的逐条核对（非全文逐条抄写）。",
+   "evidence": "initstack[0,4]；函数体 0x5AAEC..0x5BD96（**2046 条**）；帧头：0x5AAF3 `pushint8 0` -> 0x5AAF5 `jmpcond 0x5BD96`（int 0 永不跳）；0x5AAFA `call 0x64082`、0x5AAFF `call 0x64408`、0x5AB04 `call 0x5C001`、0x5AB09 `call 0x23827`；输入：0x5AB0E `syscall 29`（InputGetCursX）-> `popglobal 179`；0x5AB15 `syscall 30` -> `popglobal 180`；0x5AB1C `syscall 34`（InputGetState）-> `popglobal 118`；0x5AB22 `syscall 31`（InputGetDown）-> `popglobal 117`；0x5AB32 `pushint8 0` -> `popglobal 83`；早退链：0x5AB37..0x5AB81 五段（`g9`/`g10`/`g285`/`g11`/`g157` == 1 ⇒ `jmp 0x5BD96`）；模式码：0x5AB86..0x5ABEF 按 `g873`..`g877` 置 `g1668 = 1..5`，都不匹配则 `g1668 = 0`；关键 syscall 站点：0x5AC3C `MotionMoveTest(190)`、0x5AC5D `MotionAlpha(190,…)`、0x5AC7E `MotionMoveZTest(190)`、0x5AC9A `MotionMoveRTest(190)`、0x5AD50 `PrimHit(71,false)`、0x5AD D9 `InputGetWheel`、0x5AE23 `InputFlash`、0x5B0FE `MotionAlphaTest(52)`、0x5B25D `TextSpeed(0,0)`、0x5B2DD `MotionMoveTest(405)`、0x5B4AE `TimerGet`、0x5B534 `V3DMotionTest`、0x5B824 `SaveData(1,903,false)`、**0x5BB0F `TextSkip(0, false)`**、0x5BBE6/0x5BC15 `TimerGet(1,84)`、0x5BC30/0x5BC49 `PrimSetUV(92,1153,1047)`、0x5BC39/0x5BC52 `PrimSetWH(92,0,33)`、0x5BD7B `DissolveWait(false)`；帧尾：0x5BD91 `jmp 0x5AAF3`（回帧头）；0x5BD96 `ret`。",
+   "confidence": "A",
+   "next": "**未逐条抄写的部分**：中间约 1,900 条是「一串条件 + 动作」的 UI/输入逻辑（早退链、`g` 标志与子函数组合），已核对全部 syscall/call 站点，但每个分支的**触发条件全文**未抄；下一步可分段读（建议按 `jmp` 目标切成 20 段，逐段落 docs）。另外 `0x64082`/`0x64408`/`0x5C001` 三个帧头函数未读"
   },
   "0x5C079": {
-   "purpose": "线程入口：退出/脉冲线程：ControlPulse、ExitMode、InputGetDown",
-   "evidence": "被 `0x363AC` 在 0x36443 作为线程入口压栈（initstack 入口，无任何 call 指向）；551 条指令",
-   "confidence": "G",
-   "next": null
+   "purpose": "**第二循环线程（0 参，551 条）—— 位移动画驱动**：帧头 `0x5BD98()` → `0x5C001()`；若 **`g602 == false`**：`local0 = 0` → `ThreadNext()` → `g183 = g179`、`g184 = g180`；`g1566 == 1` 时 `ControlPulse()`；随后按 `ExitMode(0)`、`InputGetDown/GetState` 与一批 `g` 标志做「按键推进」逻辑（含 `TextPause`、`0x577C8(3)`、`0x23D43`、`0x24093`）；再按 `g290`/`g606`/`g607`/`g608`/`g609`/`g610` 等标志对图元 **100/101、108/109、186/187、188** 调 `0x35A37`（位移动画包装，§4.70）做「移入/移出」动画，用 `MotionMoveTest` 轮询。",
+   "evidence": "initstack[0,6]；函数体 0x5C079..0x5C52A（551 条）；帧头：0x5C094 `pushint8 0` -> 0x5C096 `jmpcond 0x5C52A`（永不跳）；0x5C09B `call 0x5BD98`、0x5C0A0 `call 0x5C001`；0x5C0A5 `g602 == false` -> 0x5C0AA `jmpcond 0x5C0B8`；真 0x5C0AF `local0 = 0`；0x5C0B3 `call 0x23827`（ThreadNext）；0x5C0B8 `g179` -> `popglobal 183`；0x5C0BE `g180` -> `popglobal 184`；0x5C0CA `g1566 == 1` -> 0x5C0CF `syscall 9`（ControlPulse）；按键推进：0x5C0D4 `syscall 17`（ExitMode(0)）、0x5C0F1 `InputGetDown & 1`、0x5C102 `InputGetState & 1`；0x5C11B `TextPause(0,1)`、0x5C120 `0x577C8(3)`、0x5C12E `call 0x23D43`、0x5C136 `0x24093(0,false)`；动画驱动：0x5C1B5/0x5C1CF `0x35A37(100|101, g459, false, g459, g460 ± 16, 1200, 3, true)`；0x5C265/0x5C27B `0x35A37(108|109, …)`；0x5C309/0x5C324/0x5C359/0x5C371 `0x35A37(188, …)`；0x5C3B4/0x5C3C9/0x5C3F6/0x5C40B `0x35A37(186|187, …)`；轮询用 0x5C194/0x5C1E3/0x5C248/0x5C28F/0x5C2E2/… 的 `MotionMoveTest(100|108|188|186…)`。",
+   "confidence": "A",
+   "next": "**范围声明**：551 条里已逐条核对帧头、`g602` 门控、按键推进段与全部 `0x35A37`/`MotionMoveTest` 站点；各分支的完整触发条件未逐条抄。`0x35A37`（§4.70，位移动画 + HD 缩放）是本线程的主力被调函数，说明这一线程负责「面板/立绘滑动进出」的动画推进"
   },
   "0x533C1": {
    "purpose": "线程入口：菜单选项动画线程：MotionMoveS2 + MotionMoveTest",
