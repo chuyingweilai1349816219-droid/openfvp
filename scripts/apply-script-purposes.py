@@ -35,6 +35,7 @@ TEXTWIN = os.path.join(ROOT, 'ref', 'script-purposes-textwindow.json')
 ASSETD = os.path.join(ROOT, 'ref', 'script-purposes-assetdispatch.json')
 MULTIST = os.path.join(ROOT, 'ref', 'script-purposes-multistate.json')
 TWIN = os.path.join(ROOT, 'ref', 'script-twin-lifts.json')
+NAMES = os.path.join(ROOT, 'ref', 'script-purposes-namewrappers.json')
 
 
 def main():
@@ -51,16 +52,16 @@ def main():
     table = {k: v for k, v in purp['purposes'].items()
              if v.get('confidence') == 'A'}
     gen_n = 0
-    for path in (LIFTED, TABLES, TEXTWIN, MULTIST, ASSETD, TWIN, GEN, GEN2):
+    for path in (LIFTED, TABLES, TEXTWIN, MULTIST, ASSETD, TWIN, NAMES, GEN, GEN2):
         if os.path.isfile(path):
             g = json.load(io.open(path, encoding='utf-8'))['purposes']
             gen_n += len(g)
             for k, v in g.items():
                 # LIFTED 里同时收零调用桶的成员（如 BGM 包装 0x22BC1/0x22F1E/0x22F33），
                 # 那些不属本索引，交给 apply-zero-purposes.py 处理。
-                if path in (LIFTED, TABLES, TEXTWIN, MULTIST, ASSETD, TWIN) and k not in known:
+                if path in (LIFTED, TABLES, TEXTWIN, MULTIST, ASSETD, TWIN, NAMES) and k not in known:
                     continue
-                if path in (LIFTED, TABLES, TEXTWIN, MULTIST, ASSETD, TWIN):
+                if path in (LIFTED, TABLES, TEXTWIN, MULTIST, ASSETD, TWIN, NAMES):
                     table.setdefault(k, v)
         # GEN/GEN2 放到人工 G 之后（见下），这里只累计数量
     for k, v in purp['purposes'].items():

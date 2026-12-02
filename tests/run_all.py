@@ -759,6 +759,16 @@ def build_steps(args):
                            'wrappers (global/asset/pkg); three hand-read 0x474AD cases agree '
                            'exactly; main index A 1,524 / G 725'))
 
+    # 6.47998 名前显示包装族（第 249 轮：18 条 / 60 个名字串按模板抬 A）
+    vnw = os.path.join(HERE, 'verify_name_wrappers.py')
+    steps.append(Step('verify_name_wrappers.py',
+                      [PY, '-X', 'utf8', vnw], 600,
+                      skip_reason=None,
+                      note='name-wrapper gate: 18 wrappers (callees include 0x6BCCD + 0x3A0A0) '
+                           'lifted to A with their 60 distinct name strings; each lists the '
+                           'string pairs and the 0x3A0A0 / 0x7618D call addresses; main index '
+                           'A 1,692 / G 557'))
+
     # 6.47997 证据地址可追溯（第 244 轮：11,670 条「地址+指令名」断言全部落到真实指令）
     vea = os.path.join(HERE, 'verify_evidence_addresses.py')
     steps.append(Step('verify_evidence_addresses.py',

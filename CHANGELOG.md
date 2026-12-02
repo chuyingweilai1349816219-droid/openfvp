@@ -4,6 +4,24 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-02（三百八十八续）：名前显示包装族 18 条按模板抬 A（全局 A 83.8%）
+
+第 249 轮。
+
+- 按第 248 轮 `0x00004` 的模板，把同族剩余 **18 条**（`callees` 含 `0x6BCCD` 表项 getter +
+  `0x3A0A0` 名前窗口文本设置）机械展开到 A：每条列出「`pushstring` 名字串（1~2 个）→
+  `call 0x3A0A0` → `call 0x7618D|0x7619B`」的**各组名字串与调用地址**。
+- 产出 **60 个互不相同的名字串**（`？？？`、`加奈`、`少女`、`加奈幼少`、`【鏡】`、`担任教師`、
+  `祖母`、`女１`、`とおる幼少`、`あゆむ猫` …）—— 实现「说话人名字显示」的直接数据。
+- 新增 `scripts/extract-name-wrappers.py` → `ref/script-purposes-namewrappers.json`；
+  作为第七个机检 A 源接入 `apply-script-purposes.py`；门禁 `tests/verify_name_wrappers.py`
+  并入 `run_all`（步骤 6.47998）。
+- **未定**：`arg2` 的取值 ↔ 名字串组的映射需读分派条件链（`pushstack 253 / pushint8 k / eq / jmpcond`），
+  已写进每条 `next`，不猜。
+- **主索引 A 1,674 → 1,692 / G 575 → 557**；零调用桶 A 1,189 / G 0；合计 **A 2,881 / G 557 = 83.8%**。
+- 证据断言仍 11,750 条 / 0 不一致。
+- 过程台账：`work/REVERSE-NOTES.md` **§116**。
+
 ## [未发布] — 2026-12-02（三百八十七续）：名前显示包装 `0x00004` + 两条高调用点转发（全局 A 83.3%）
 
 第 248 轮。
