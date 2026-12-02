@@ -1,8 +1,8 @@
 {
  "schema": "fvp-remaining-g-types-v1",
  "note": "由 scripts/classify-remaining-g.py 生成：对 purpose_confidence == \"G\" 的函数按 opcode 画像机器分类，口径见脚本 docstring，可用 --check 复算校验。",
- "total_functions": 135,
- "total_instr": 104840,
+ "total_functions": 132,
+ "total_instr": 104351,
  "types": [
   {
    "key": "A",
@@ -93,8 +93,8 @@
   {
    "key": "L",
    "name": "图元装载/演出包装",
-   "count": 18,
-   "instr": 7607,
+   "count": 17,
+   "instr": 7470,
    "entries": [
     {
      "fn": "0x6478E",
@@ -160,11 +160,6 @@
      "fn": "0x2363E",
      "instr": 160,
      "callers": 3
-    },
-    {
-     "fn": "0x73459",
-     "instr": 137,
-     "callers": 1
     },
     {
      "fn": "0x3E0E5",
@@ -455,8 +450,8 @@
   {
    "key": "I",
    "name": "输入轮询/光标包装",
-   "count": 15,
-   "instr": 5075,
+   "count": 14,
+   "instr": 4804,
    "entries": [
     {
      "fn": "0x3FBDC",
@@ -486,11 +481,6 @@
     {
      "fn": "0x64082",
      "instr": 273,
-     "callers": 1
-    },
-    {
-     "fn": "0x73750",
-     "instr": 271,
      "callers": 1
     },
     {
@@ -677,8 +667,8 @@
   {
    "key": "G",
    "name": "纯状态机/标志计算",
-   "count": 5,
-   "instr": 1986,
+   "count": 4,
+   "instr": 1905,
    "entries": [
     {
      "fn": "0x69E2B",
@@ -699,11 +689,6 @@
      "fn": "0x3FA4B",
      "instr": 103,
      "callers": 7
-    },
-    {
-     "fn": "0x733A6",
-     "instr": 81,
-     "callers": 1
     }
    ]
   },

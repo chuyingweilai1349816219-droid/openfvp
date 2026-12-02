@@ -2,22 +2,22 @@
  "schema": 1,
  "note": "由 scripts/assess-remaining-g.py 生成；口径见脚本 docstring，可用 --check 复算校验。",
  "total_functions": 2249,
- "remaining_g": 135,
- "remaining_g_instr": 104840,
+ "remaining_g": 132,
+ "remaining_g_instr": 104351,
  "by_size": {
-  "81-200": 47,
-  "201-600": 53,
+  "81-200": 45,
+  "201-600": 52,
   ">600": 35
  },
  "by_callers": {
   "2-5": 39,
-  "1": 77,
+  "1": 74,
   "6-20": 19
  },
- "engine_touching": 91,
- "no_syscall": 41,
+ "engine_touching": 89,
+ "no_syscall": 40,
  "other_syscall_only": 3,
- "engine_fraction": 67.41,
+ "engine_fraction": 67.42,
  "hot_g_21plus": [],
  "biggest_g": [
   [
