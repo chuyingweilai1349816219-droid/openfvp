@@ -41434,10 +41434,10 @@
     "[DB_CODE] not Found."
    ],
    "sig": "Debmess",
-   "purpose": "调试输出（Debmess×1；34 条指令）",
-   "purpose_evidence": "syscall 统计：Debmess×1；4 个调用点；写全局 g1422",
-   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x242D7, 0x2560A 与函数体",
-   "purpose_confidence": "G"
+   "purpose": "**按编号分派到三个实现（1 参，34 条）**：`arg1 ∈ {1, 0, false}` ⇒ `g1422 = 1` + `0x242D7()`；`arg1 == 2` ⇒ `0x2560A()`；`arg1 == 3` ⇒ `0x2578C()`；其它 ⇒ `Debmess('[DB_CODE] not Found.', arg1)`（syscall 13）。",
+   "purpose_evidence": "initstack[1,0]（args 槽 254 = arg1）；函数体 0x2426A..0x242D5（34 条）；0x2426D `arg1 == 1`、0x24272 `arg1 == 0`、0x24278 `arg1 == false` 三路 `logor` -> 0x2427D `jmpcond 0x24291`；真支：0x24282 `pushint8 1` -> 0x24284 `popglobal 1422`；0x24287 `call 0x242D7` -> 0x2428C `jmp 0x242D5`（ret）；0x24291 `arg1 == 2` -> 0x24296 `jmpcond 0x242A5`；真：0x2429B `call 0x2560A` -> 0x242A0 `jmp 0x242D5`；0x242A5 `arg1 == 3` -> 0x242AA `jmpcond 0x242B9`；真：0x242AF `call 0x2578C` -> 0x242B4 `jmp 0x242D5`；否则 0x242B9 `pushstring '[DB_CODE] not Found.'` + 0x242D0 `arg1` -> 0x242D2 `syscall 13`（Debmess）；`ret`。",
+   "purpose_next": "`g1422` 语义未定；`0x242D7`/`0x2560A`/`0x2578C` 三个实现未读；`'[DB_CODE] not Found.'` 是本作脚本里少见的**调试输出**，可作为「分派表有空洞」的证据",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x242D7",
@@ -47368,10 +47368,10 @@
    "immediates_n": 5,
    "strings": [],
    "sig": "(none)",
-   "purpose": "环境音（se_env）停止包装：转调 `0x419B9`（33 条指令）",
-   "purpose_evidence": "唯一 callee 0x419B9；10 调用点",
-   "purpose_next": null,
-   "purpose_confidence": "G"
+   "purpose": "**停掉四个环境音通道（1 参，33 条）**：`arg1` 缺省 **2000**（时长）→ 对通道基准 0/1/2/3 各调 `0x419B9(false, ch, arg1, 0, false)`（`arg1 = false` 走停止支 ⇒ `SoundStop(4+ch, arg1)`）。**与 `0x41BC7` 的区别：本函数不置 `g268 = true`**（不关全局 SE 闸）。",
+   "purpose_evidence": "initstack[1,0]（args 槽 254 = arg1）；函数体 0x41B80..0x41BC5（33 条）；0x41B83 `arg1 == false` -> 0x41B87 `jmpcond 0x41B91`；0x41B8C `pushint16 2000` -> 0x41B8F `copystack 254`；四次停止：0x41B99（ch=0）、0x41BA6（ch=1）、0x41BB3（ch=2）、0x41BC0（ch=3），每次压 `false, ch, arg1, 0, false` 后 `call 0x419B9`；`ret`（**没有** `g268 = true`）。",
+   "purpose_next": "与 0x41BC7 是「带关闸/不带关闸」的一对，为什么分开未证；`2000` 的语义（时长/淡出 ms）与 0x41BC7 相同但未核实",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x41BC7",
@@ -55938,10 +55938,10 @@
    "immediates_n": 2,
    "strings": [],
    "sig": "(none)",
-   "purpose": "garr 表操作：读 garr[1350,1352,1353]",
-   "purpose_evidence": "0x71141..0x7118F：garr_read=[1350, 1352, 1353]，garr_write=[]，call=[]",
-   "purpose_next": "这几列属于哪张表（OPTION 1336..1357 / CG 1368..1374 / 其它）未逐列定，下一步按列号对照",
-   "purpose_confidence": "G"
+   "purpose": "**按键列找可用行并记住它的值（1 参，33 条）**：从 `local0 = 0` 扫到 `g1314 − 1`：当 `garr[1353][local0] == arg1` **且** `garr[1350][local0] >= 1` **且** `garr[1350][local0] != false` 时，把 **`g1408 = garr[1352][local0]`** 并退出；否则继续扫。",
+   "purpose_evidence": "initstack[1,1]（args 槽 254 = arg1）；函数体 0x71141..0x7118E（33 条）；0x71144 `pushint8 0` -> 0x71146 `copystack 0`；0x71148 `local0 < g1314` -> 0x7114E `jmpcond 0x7118E`（扫完 ret）；0x71155 `garr_read 1353` + 0x71158 `arg1` + 0x7115A `eq` -> 0x7115B `jmpcond 0x71182`（继续）；0x71162 `garr_read 1350` + 0x71165 `pushint8 1` + 0x71167 `ge`、0x7116A `garr_read 1350` + 0x7116D `pushfalse` + 0x7116E `neq` -> 0x7116F `logand` -> 0x71170 `jmpcond 0x71182`；命中：0x71177 `garr_read 1352` -> 0x7117A `popglobal 1408` -> 0x7117D `jmp 0x7118E`；继续：0x71182 `local0 + 1` -> 0x71187 `copystack 0` -> 0x71189 `jmp 0x71148`。",
+   "purpose_next": "`garr[1350]`（第 4 列，类型/种类？）的 `>= 1` 与 `!= false` 两个条件为何都要，未证；`g1408` 语义未定；`garr[1352]` = 第 5 列",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x71190",
@@ -56122,10 +56122,10 @@
    "immediates_n": 2,
    "strings": [],
    "sig": "(none)",
-   "purpose": "garr 表打包转发：读 garr[1353] → 0x709B4",
-   "purpose_evidence": "0x71749..0x7179B：garr_read=[1353]，garr_write=[]，call=['0x709B4', '0x71985']",
-   "purpose_next": "这几列属于哪张表（OPTION 1336..1357 / CG 1368..1374 / 其它）未逐列定，下一步按列号对照",
-   "purpose_confidence": "G"
+   "purpose": "**按 `g1409` 指定的行批量复位同类行（0 参，33 条）**：`local0 = 0`；**while (`g1409 != false` 且 `local0 < g1314`)**：若 `garr[1353][local0] == garr[1353][g1409]` ⇒ `0x709B4(garr[1353][local0], 0)` 与 `0x71985(local0, false)`；`local0 += 1`；循环结束 **`g1409 = false`**。",
+   "purpose_evidence": "initstack[0,1]；函数体 0x71749..0x7179A（33 条）；0x7174C `pushint8 0` -> 0x7174E `copystack 0`；0x71750 `g1409 != false` -> 0x71755 `jmpcond 0x71796`（结束）；0x7175A `local0 < g1314` -> 0x71760 `jmpcond 0x71796`；0x71767 `garr_read 1353` + 0x7176A `g1409` + 0x7176D `garr_read 1353` + 0x71770 `eq` -> 0x71771 `jmpcond 0x7178A`（继续）；命中：0x71778 `garr_read 1353` + 0x7177B `pushint8 0` -> 0x7177D `call 0x709B4`；0x71782 `local0` + 0x71784 `pushfalse` -> 0x71785 `call 0x71985`；继续：0x7178A `local0 + 1` -> 0x7178F `copystack 0` -> 0x71791 `jmp 0x71750`；结束：0x71796 `g1409 = false`；`ret`。",
+   "purpose_next": "`0x709B4`/`0x71985` 的用途未读；`g1409` 是「当前选中行」，语义从用法可推但仍属推断",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x7179C",
@@ -57678,10 +57678,10 @@
    "immediates_n": 2,
    "strings": [],
    "sig": "(none)",
-   "purpose": "garr 表打包转发：读 garr[1353] → 0x709B4",
-   "purpose_evidence": "0x743FF..0x74451：garr_read=[1353]，garr_write=[]，call=['0x709B4', '0x74501']",
-   "purpose_next": "这几列属于哪张表（OPTION 1336..1357 / CG 1368..1374 / 其它）未逐列定，下一步按列号对照",
-   "purpose_confidence": "G"
+   "purpose": "**与 `0x71749` 同形，但每行调 `0x74501` 而不是 `0x71985`（0 参，33 条）**：`local0 = 0`；while (`g1409 != false` 且 `local0 < g1314`)：若 `garr[1353][local0] == garr[1353][g1409]` ⇒ `0x709B4(garr[1353][local0], 0)` 与 `0x74501(local0, false)`；`local0 += 1`；结束 `g1409 = false`。",
+   "purpose_evidence": "initstack[0,1]；函数体 0x743FF..0x74450（33 条）；0x74402 `pushint8 0` -> 0x74404 `copystack 0`；0x74406 `g1409 != false` -> 0x7440B `jmpcond 0x7444C`；0x74410 `local0 < g1314` -> 0x74416 `jmpcond 0x7444C`；0x7441D `garr_read 1353` + 0x74420 `g1409` + 0x74423 `garr_read 1353` + 0x74426 `eq` -> 0x74427 `jmpcond 0x74440`；命中：0x7442E `garr_read 1353` + 0x74431 `pushint8 0` -> 0x74433 `call 0x709B4`；0x74438 `local0` + 0x7443A `pushfalse` -> 0x7443B `call 0x74501`；继续：0x74440 `local0 + 1` -> 0x74445 `copystack 0` -> 0x74447 `jmp 0x74406`；结束：0x7444C `g1409 = false`。",
+   "purpose_next": "与 0x71749 只差一个被调函数（0x74501 vs 0x71985），说明「同一批行」有两种收尾方式；差别的语义条件未证",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x74452",
@@ -58009,10 +58009,10 @@
     "StayDestroy"
    ],
    "sig": "(none)",
-   "purpose": "场景内联片段：含台词『Hide』（33 条指令）",
-   "purpose_evidence": "体内 pushstring 0x74E17、0x74E24、0x74E39；无 syscall ⇒ 演出全部通过调用其它函数完成；1 个调用点",
-   "purpose_next": "所属章节/子场景未定：下一步沿调用者往上找（本章体或子场景体）",
-   "purpose_confidence": "G"
+   "purpose": "**把两个窗口状态机推进到销毁（0 参，33 条）**：`g1455 == false` 时直接 `ret`；否则对 `g1442`：`'Hide'` ⇒ `'Destroy'`、`'Stay'` ⇒ `'StayDestroy'`；对 `g1443` 同样处理。",
+   "purpose_evidence": "initstack[0,0]；函数体 0x74E07..0x74E9A（33 条）；0x74E0A `g1455 == false` -> 0x74E0F `jmpcond 0x74E9A`（ret）；0x74E14 `g1442 == 'Hide'` -> 0x74E1F `jmpcond 0x74E36`；为真：0x74E24 `'Destroy'` -> 0x74E2E `popglobal 1442` -> 0x74E31 `jmp 0x74E57`；否则 0x74E36 `g1442 == 'Stay'` -> 0x74E41 `jmpcond 0x74E57`；为真：0x74E46 `'StayDestroy'` -> 0x74E54 `popglobal 1442`；0x74E57 `g1443 == 'Hide'` -> 0x74E62 `jmpcond 0x74E79`；为真：0x74E67 `'Destroy'` -> 0x74E71 `popglobal 1443` -> 0x74E74 `jmp 0x74E9A`；否则 0x74E79 `g1443 == 'Stay'` -> 0x74E84 `jmpcond 0x74E9A`；为真：0x74E89 `'StayDestroy'` -> 0x74E97 `popglobal 1443`。",
+   "purpose_next": "`g1455` 门控语义未定；状态机共见 `'Hide'/'Stay'/'Destroy'/'StayDestroy'/'None'/'Out'` 六个值（由 0x74E07/0x752E4/0x755CF 共同推进），完整转移图仍缺「谁把它们设成 'Hide'/'Stay'」的写入点",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x74E9C",
@@ -58163,10 +58163,10 @@
     "None"
    ],
    "sig": "(none)",
-   "purpose": "界面销毁状态设置：按 `Destroy`/`None` 字符串写 `global[1442..1445]`（32 条指令）",
-   "purpose_evidence": "字符串 Destroy、None；写 g1442/g1443/g1444/g1445；10 调用点",
-   "purpose_next": "g1442..1445 语义未定，下一步读 0x755CF..0x75600",
-   "purpose_confidence": "G"
+   "purpose": "**把两个窗口状态从 'Destroy' 收尾成 'None'（0 参，32 条）**：若 `g1442 == 'Destroy'` ⇒ `g1444/g1445/g1446/g1447 = false` 且 `g1442 = 'None'`；若 `g1443 == 'Destroy'` ⇒ `g1448/g1449/g1450/g1451 = false` 且 `g1443 = 'None'`。两者各自判断、互不依赖。",
+   "purpose_evidence": "initstack[0,0]；函数体 0x755CF..0x75631（32 条）；0x755D2 `g1442 == 'Destroy'` -> 0x755E0 `jmpcond 0x75604`；为真：0x755E5/0x755E9/0x755ED/0x755F1 四个 `pushfalse` -> 0x755E6/0x755EA/0x755EE/0x755F2 分别 `popglobal 1444/1445/1446/1447`；0x755F5 `'None'` -> 0x755FC `popglobal 1442`；0x755FF `jmp 0x75631`（ret）；0x75604 `g1443 == 'Destroy'` -> 0x75612 `jmpcond 0x75631`；为真：0x75617/0x7561B/0x7561F/0x75623 四个 `pushfalse` -> `popglobal 1448/1449/1450/1451`；0x75627 `'None'` -> 0x7562E `popglobal 1443`；`ret`。",
+   "purpose_next": "`g1444..g1451` 八个标志的语义未定（形态像两个窗口各自的「已打开/已销毁/...」四位状态）；'Destroy'/'None' 状态机由 0x74E07/0x752E4 推进（可互参）",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x75633",
