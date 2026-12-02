@@ -43125,10 +43125,10 @@
    "immediates_n": 0,
    "strings": [],
    "sig": "FloatToInt|MotionMove",
-   "purpose": "位移动画包装：`FloatToInt` 换算后调 `MotionMove`",
-   "purpose_evidence": "0x35A37 60 条指令；syscall FloatToInt、MotionMove；162 个调用点",
-   "purpose_next": "实参换算（浮点→整数）的公式未定",
-   "purpose_confidence": "G"
+   "purpose": "**位移动画包装（8 参，带 HD 缩放）**：4 个坐标分别换算 —— `arg2 × 1.875`（`0x3FF00000`）、`arg3 × 1.6875`（`0x3FD80000`）、`arg4 × 1.875`、`arg5 × 1.6875`，各自 `FloatToInt` 后与 `arg1`（prim）/`arg6`/`arg7`/`arg8` 一起交给 `MotionMove`（syscall 48，8 参）：`MotionMove(arg1, x1, y1, x2, y2, arg6, arg7, arg8)`。",
+   "purpose_evidence": "initstack[8,4]（args 槽 247..254 = arg1..arg8）；函数体 0x35A37..0x35AB5（60 条）；0x35A3A..0x35A44 `local0..local3 = false`；四个坐标换算：0x35A46 `arg2!=false` → 0x35A51 `pushfloat 0x3FF00000`（1.875）+ `mul` + 0x35A57 `syscall 20`；0x35A5D `arg3` → 0x35A68 `pushfloat 0x3FD80000`（1.6875）；0x35A74 `arg4` → 0x35A7F `pushfloat 0x3FF00000`；0x35A8B `arg5` → 0x35A96 `pushfloat 0x3FD80000`；0x35AA2..0x35AB2 压 `arg1, local0, local1, local2, local3, arg6, arg7, arg8` → 0x35AB2 `syscall 48`（MotionMove）；`ret`。",
+   "purpose_next": "`arg6/arg7/arg8` 的名字未定（按 §4.21 的 MotionMove 表应含时长/模式/是否等待，但本记录不替它们命名）；为什么 x 用 1.875、y 用 1.6875 仍未与引擎分辨率核对（与 §4.66.1 同一疑问）",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x35AB7",
@@ -46988,10 +46988,10 @@
    "immediates_n": 2,
    "strings": [],
    "sig": "ThreadStart",
-   "purpose": "7 参参数包：实参依次写入 `global[800..806]`，随后在 `global[22]==1` 时启动线程",
-   "purpose_evidence": "0x3FB7E..0x3FB9E 连续 popglobal 800..806（值来自 arg7..arg1）；0x3FBA1 读 global[22]；sig 含 ThreadStart；144 调用点",
-   "purpose_next": "g800..806 与 g22 的语义未定，下一步找它们的读者（ThreadStart 的目标函数）",
-   "purpose_confidence": "G"
+   "purpose": "**7 参参数包（起线程或直调，7 参）**：把 `arg1..arg7` 依次写进 **`g800..g806`** → 若 `g22 == 1` 则 `ThreadCreate(5, 0x3FBDC)`（syscall 136，起线程跑 `0x3FBDC`），否则**直接** `call 0x3FBDC` → `0x3FBDC` 里：`g20 == 1` 时 `0x23827()`（ThreadNext 让出），最后 **`g22 = 1`**。",
+   "purpose_evidence": "initstack[7,0]（args 槽 248..254 = arg1..arg7）；函数体 0x3FB7B..0x3FBDA（34 条）；写包：0x3FB7E..0x3FB80 `g800 = arg1` … 0x3FB9C..0x3FB9E `g806 = arg7`；0x3FBA1 `g22 == 1` → 0x3FBAC `pushint8 5` + 0x3FBAE `pushint32 0x3FBDC` + 0x3FBB3 `syscall 136`（ThreadCreate）；否则 0x3FBBB `call 0x3FBDC`；`0x3FBDC`（同文件内的小函数）：0x3FBC0 `g20 == 1` → 0x3FBCB `call 0x23827`（ThreadNext）；0x3FBD5 `g22 = 1`；`ret`。",
+   "purpose_next": "`g800..g806` 的消费端未读（这 7 个全局是本函数的\"输出包\"）；`g22` 只证是「是否已起线程」的标志；`syscall 136` 的第 1 实参 5 是优先级还是栈大小未定",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x3FBDC",
