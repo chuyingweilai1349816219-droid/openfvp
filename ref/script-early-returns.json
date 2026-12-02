@@ -1,0 +1,322 @@
+{
+ "schema": "fvp-script-early-returns/1",
+ "source": "iroseka.hcb",
+ "rule": "a function is \"disabled\" when the instruction right after its initstack entry is ret/ret2; its remaining body is unreachable",
+ "count_all": 26,
+ "count_zero_call": 12,
+ "dead_instr_zero_call": 90,
+ "functions": [
+  {
+   "fn": "0x10769",
+   "initstack": [
+    9,
+    0
+   ],
+   "ret_at": "0x1076C",
+   "body_instr": 3,
+   "dead_instr": 1,
+   "callers": 0,
+   "thread_entry": false
+  },
+  {
+   "fn": "0x237FF",
+   "initstack": [
+    0,
+    0
+   ],
+   "ret_at": "0x23802",
+   "body_instr": 3,
+   "dead_instr": 1,
+   "callers": 0,
+   "thread_entry": false
+  },
+  {
+   "fn": "0x23955",
+   "initstack": [
+    4,
+    0
+   ],
+   "ret_at": "0x23958",
+   "body_instr": 3,
+   "dead_instr": 1,
+   "callers": 0,
+   "thread_entry": false
+  },
+  {
+   "fn": "0x29C1A",
+   "initstack": [
+    1,
+    0
+   ],
+   "ret_at": "0x29C1D",
+   "body_instr": 3,
+   "dead_instr": 1,
+   "callers": 0,
+   "thread_entry": false
+  },
+  {
+   "fn": "0x2A39B",
+   "initstack": [
+    1,
+    0
+   ],
+   "ret_at": "0x2A39E",
+   "body_instr": 3,
+   "dead_instr": 1,
+   "callers": 0,
+   "thread_entry": false
+  },
+  {
+   "fn": "0x2A3A0",
+   "initstack": [
+    1,
+    0
+   ],
+   "ret_at": "0x2A3A3",
+   "body_instr": 3,
+   "dead_instr": 1,
+   "callers": 1,
+   "thread_entry": false
+  },
+  {
+   "fn": "0x2A3A5",
+   "initstack": [
+    1,
+    0
+   ],
+   "ret_at": "0x2A3A8",
+   "body_instr": 3,
+   "dead_instr": 1,
+   "callers": 0,
+   "thread_entry": false
+  },
+  {
+   "fn": "0x2A3AA",
+   "initstack": [
+    1,
+    0
+   ],
+   "ret_at": "0x2A3AD",
+   "body_instr": 3,
+   "dead_instr": 1,
+   "callers": 1,
+   "thread_entry": false
+  },
+  {
+   "fn": "0x2B89C",
+   "initstack": [
+    0,
+    0
+   ],
+   "ret_at": "0x2B89F",
+   "body_instr": 267,
+   "dead_instr": 265,
+   "callers": 1,
+   "thread_entry": false
+  },
+  {
+   "fn": "0x360AE",
+   "initstack": [
+    3,
+    0
+   ],
+   "ret_at": "0x360B1",
+   "body_instr": 3,
+   "dead_instr": 1,
+   "callers": 0,
+   "thread_entry": false
+  },
+  {
+   "fn": "0x36959",
+   "initstack": [
+    2,
+    0
+   ],
+   "ret_at": "0x3695C",
+   "body_instr": 3,
+   "dead_instr": 1,
+   "callers": 11,
+   "thread_entry": false
+  },
+  {
+   "fn": "0x3DA29",
+   "initstack": [
+    1,
+    0
+   ],
+   "ret_at": "0x3DA2C",
+   "body_instr": 3,
+   "dead_instr": 1,
+   "callers": 0,
+   "thread_entry": false
+  },
+  {
+   "fn": "0x3DAB4",
+   "initstack": [
+    1,
+    0
+   ],
+   "ret_at": "0x3DAB7",
+   "body_instr": 40,
+   "dead_instr": 38,
+   "callers": 0,
+   "thread_entry": false
+  },
+  {
+   "fn": "0x4229B",
+   "initstack": [
+    1,
+    1
+   ],
+   "ret_at": "0x4229E",
+   "body_instr": 44,
+   "dead_instr": 42,
+   "callers": 0,
+   "thread_entry": false
+  },
+  {
+   "fn": "0x43804",
+   "initstack": [
+    2,
+    0
+   ],
+   "ret_at": "0x43807",
+   "body_instr": 3,
+   "dead_instr": 1,
+   "callers": 1,
+   "thread_entry": false
+  },
+  {
+   "fn": "0x4F92A",
+   "initstack": [
+    2,
+    0
+   ],
+   "ret_at": "0x4F92D",
+   "body_instr": 3,
+   "dead_instr": 1,
+   "callers": 0,
+   "thread_entry": false
+  },
+  {
+   "fn": "0x53797",
+   "initstack": [
+    0,
+    4
+   ],
+   "ret_at": "0x5379A",
+   "body_instr": 3,
+   "dead_instr": 1,
+   "callers": 1,
+   "thread_entry": false
+  },
+  {
+   "fn": "0x5379C",
+   "initstack": [
+    0,
+    0
+   ],
+   "ret_at": "0x5379F",
+   "body_instr": 3,
+   "dead_instr": 1,
+   "callers": 0,
+   "thread_entry": false
+  },
+  {
+   "fn": "0x537A1",
+   "initstack": [
+    1,
+    1
+   ],
+   "ret_at": "0x537A4",
+   "body_instr": 3,
+   "dead_instr": 1,
+   "callers": 2,
+   "thread_entry": false
+  },
+  {
+   "fn": "0x56FBA",
+   "initstack": [
+    1,
+    0
+   ],
+   "ret_at": "0x56FBD",
+   "body_instr": 139,
+   "dead_instr": 137,
+   "callers": 2,
+   "thread_entry": false
+  },
+  {
+   "fn": "0x5F59B",
+   "initstack": [
+    0,
+    0
+   ],
+   "ret_at": "0x5F59E",
+   "body_instr": 3,
+   "dead_instr": 1,
+   "callers": 25,
+   "thread_entry": false
+  },
+  {
+   "fn": "0x64082",
+   "initstack": [
+    0,
+    0
+   ],
+   "ret_at": "0x64085",
+   "body_instr": 273,
+   "dead_instr": 271,
+   "callers": 1,
+   "thread_entry": false
+  },
+  {
+   "fn": "0x64789",
+   "initstack": [
+    0,
+    0
+   ],
+   "ret_at": "0x6478C",
+   "body_instr": 3,
+   "dead_instr": 1,
+   "callers": 1,
+   "thread_entry": false
+  },
+  {
+   "fn": "0x69E20",
+   "initstack": [
+    0,
+    0
+   ],
+   "ret_at": "0x69E23",
+   "body_instr": 6,
+   "dead_instr": 4,
+   "callers": 1,
+   "thread_entry": false
+  },
+  {
+   "fn": "0x6E465",
+   "initstack": [
+    1,
+    0
+   ],
+   "ret_at": "0x6E468",
+   "body_instr": 4,
+   "dead_instr": 2,
+   "callers": 2,
+   "thread_entry": false
+  },
+  {
+   "fn": "0x7619B",
+   "initstack": [
+    0,
+    0
+   ],
+   "ret_at": "0x7619E",
+   "body_instr": 3,
+   "dead_instr": 1,
+   "callers": 8,
+   "thread_entry": false
+  }
+ ]
+}

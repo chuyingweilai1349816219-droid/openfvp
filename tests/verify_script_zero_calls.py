@@ -26,11 +26,11 @@ REF = os.path.join(ROOT, 'ref', 'script-zero-calls.json')
 HCB = os.path.join(r'C:\Users\Mechrevo\Downloads', '五彩斑斓的世界HD',
                    'iroseka.hcb')
 
-WANT_PURPOSES = 905
-WANT_A = 16
+WANT_PURPOSES = 922
+WANT_A = 33
 WANT_G = 889
 WANT_SHAPES = 901
-WANT_HUMAN = 6
+WANT_HUMAN = 23
 WANT_COUNT = 1189
 WANT_INSTR = 25630
 WANT_PROFILE = {'有 syscall': 47, '无 syscall 但写全局': 242,

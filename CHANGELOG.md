@@ -4,6 +4,33 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-02（三百六十二续）：零调用桶 922/1,189；发现 26 个「入口即 ret」的被禁用函数
+
+第 223 轮。
+
+- **零调用桶 905 → 922（77.5% 函数 / 63.7% 指令）**，A 级 33 / G 889，仍待做 **267**。
+  本轮人工新增 **17 条 A 级**：
+  - **被禁用函数**：`0x4229B`（44 条 body / 42 条死）与 `0x3DAB4`（40 / 38）；
+  - **单参包装族**：`0x235DE`(`PrimSetNull`)、`0x23612`(`PrimGroupIn(arg,0)`)、
+    `0x2362F`(`PrimGroupOut` + `0x2363E` 入父组)、`0x3AA61`(`TextFont(0,arg,false)`)、
+    `0x42B8F` 与 `0x437FB`（**两份逐条相同的 `DissolveWait(true)`**）、`0x017B4`（`AudioVol`）、
+    `0x35CD0`(`PrimSetUV`，UV = arg×常数取整)、`0x35D56`(`SaveThumbSize`)、
+    `0x3F346`(`GraphRGB`，prim 归一成 190/191)、`0x23582`（素材路径自动补 `graph/`）、
+    `0x42658`（停止+卸载 `g212`/`g213` 两通道）、`0x425DF`（`AudioPlay(g213, …)`）、
+    `0x66720`（雪特效开关）、`0x3A71B`（文本状态复位）。
+- **新发现（A 类，`ref/script-early-returns.json`）**：**26 个函数「入口的下一条指令就是 `ret`」**
+  ⇒ 函数体永远不执行；其中 **12 个**在零调用桶里，合计 **90 条死指令**。10 个 body 恰为
+  `initstack; ret; ret` 的，正好对应形状分类里的 `empty` 类 10 个（两套独立方法互相印证）。
+  ⇒ 对实现的意义：这 12 个**实现成空函数即与原版等价**；但另外 14 个（不在零调用桶）**确实被调用**，
+  调用方拿到的是「立即返回」。
+- 新增门禁 `tests/verify_script_early_return.py`（挂 `run_all.py` 6.4796），
+  `scan-script-early-return.py --check` 每次重算。
+- **诚实负面**：`0x35CD0`/`0x35D56` 里的 `pushfloat 0x3FF00000`/`0x3FD00000` 取决于
+  `pushfloat` 是「单精度 4 字节」还是「双精度高 32 位」——两种解释给出 1.875/1.5 或 1.0/0.25，
+  **语义不同**，本轮不下结论，已写进 `purpose_next`（下一步读 exe 侧 opcode 0x0c handler）。
+
+覆盖 2,249/2,249（A 117 / G 2,132 / ? 0）；`check-docs` PASS。
+
 ## [未发布] — 2026-12-02（三百六十一续）：零调用桶 905/1,189（76.1%）；发现 3 条命令是 exe 空实现
 
 第 222 轮。

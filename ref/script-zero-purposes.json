@@ -22,7 +22,7 @@
   },
   "0x23A16": {
    "purpose": "**存档写入 → 回读（槽 906）**，且多一道 `g833 != 1` 的 SaveWrite 分支（`initstack[0,0]`，20 条）：`SaveData(1, 906, false)` 成功 ⇒ 若 `g833 != 1` 则先 `0x23C56`（`SaveWrite(905)` + `ThreadNext` 轮询）→ `ThreadNext` → `Load(906)` → `ThreadNext`。**与活函数 `0x239BC`（槽 901，2 个调用点）骨架完全相同、只有槽号不同**；同族的活函数 `0x23A4C`（槽 906）被主循环 `0x2334F` 调用但**没有** `g833` 分支 ⇒ 本函数是「槽 906 + SaveWrite 分支」的**零调用变体**。",
-   "purpose_evidence": "0x23A19 `pushint8 1`、0x23A1B `pushint16 906`、0x23A1E `pushfalse`→0x23A1F `syscall 95 SaveData`；0x23A22 `pushtemp`→0x23A23 `pushtrue`→`eq`→0x23A25 `jmpcond 0x23A4A`（失败直接 ret）；0x23A2A `pushglobal 833`+`pushint8 1`→`neq`→0x23A30 `jmpcond 0x23A3F`；0x23A35 `call 0x23C56`（其 body：0x23C59 `pushint16 905`→`syscall 96 SaveWrite`→`syscall 133 ThreadNext`→`pushtemp`→`copystack 0`→循环→`call 0x23C56` 内 0x23C6E `call 0x239F2`? 实为 `0x23C6E call [146614]`）；0x23A3A `call 0x23827`；0x23A3F `pushint16 906`→0x23A42 `syscall 40 Load`；0x23A45 `call 0x23827`；0x23A4A `ret`。**对照 0x239BC**（活，槽 901）：0x239BF..0x239C5 同形（`pushint8 1`+`pushint16 901`+`pushfalse`+`SaveData`）、0x239D0 `g833`、0x239DB `call 0x23C56`、0x239E0 `call 0x23827`、0x239E5 `pushint16 901`→`Load`、0x239EB `call 0x23827`。**对照 0x23A4C**（活，槽 906，主循环 0x2334F 调用）：0x23A4F..0x23A55 `SaveData(1,906,false)`、0x23A60 `pushint16 906`→`Load`、0x23A66 `call 0x23827`，**无 g833 分支**。",
+   "purpose_evidence": "0x23A19 `pushint8 1`、0x23A1B `pushint16 906`、0x23A1E `pushfalse`→0x23A1F `syscall 95 SaveData`；0x23A22 `pushtemp`→0x23A23 `pushtrue`→`eq`→0x23A25 `jmpcond 0x23A4A`（失败直接 ret）；0x23A2A `pushglobal 833`+`pushint8 1`→`neq`→0x23A30 `jmpcond 0x23A3F`；0x23A35 `call 0x23C56`（其 body：0x23C59 `pushint16 905`→`syscall 96 SaveWrite`→`syscall 133 ThreadNext`→`pushtemp`→`copystack 0`→`pushstack 0/pushtrue/eq`→`jmpcond 0x23C73`→`call 0x23C6E?` 实为 `0x23C6E call [146614]`）；0x23A3A `call 0x23827`；0x23A3F `pushint16 906`→0x23A42 `syscall 40 Load`；0x23A45 `call 0x23827`；0x23A4A `ret`。**对照 0x239BC**（活，槽 901）：0x239BF..0x239C5 同形（`pushint8 1`+`pushint16 901`+`pushfalse`+`SaveData`）、0x239D0 `g833`、0x239DB `call 0x23C56`、0x239E0 `call 0x23827`、0x239E5 `pushint16 901`→`Load`、0x239EB `call 0x23827`。**对照 0x23A4C**（活，槽 906，主循环 0x2334F 调用）：0x23A4F..0x23A55 `SaveData(1,906,false)`、0x23A60 `pushint16 906`→`Load`、0x23A66 `call 0x23827`，**无 g833 分支**。",
    "purpose_confidence": "A",
    "purpose_next": "① `g833` 的语义（=「子场景/事件进行中」的标志，见 0x23AAF 里 `g200` 同族）；② 槽号 900/901/903..906 各自对应哪个系统存档（下一步读 exe handler 0x43D710 与 0x43A870）；③ 本函数是零调用 ⇒ 判定为开发期残留（同类活函数已有两版）。"
   },
@@ -37,6 +37,108 @@
    "purpose_evidence": "0x23C78 `pushint8 1`、0x23C7A `pushint16 900`、0x23C7D `pushfalse`→0x23C7E `syscall 95 SaveData`；0x23C81 `pushtemp`→0x23C82 `pushtrue`→`eq`→0x23C84 `jmpcond 0x23C8F`（失败 ret）；0x23C89 `pushint16 900`→0x23C8C `syscall 40 Load`；0x23C8F `ret`。对照活函数 `0x23C91`（2 个调用点）：0x23C94 `pushint8 2`、0x23C96 `pushint16 900`、0x23C99 `pushfalse`、0x23C9A `SaveData` —— **模式 2 与模式 1 的差别**即两函数的分野。",
    "purpose_confidence": "A",
    "purpose_next": "`SaveData` 实参 1 与 2 的差别（模式位：1 = 写+回读、2 = 只写），下一步读 exe handler 0x43D710 的 arg1 分支。"
+  },
+  "0x4229B": {
+   "purpose": "**被禁用的音量设置函数**（`initstack[1,1]`，44 条）：入口 `0x4229B` 的下一条指令 `0x4229E` 就是 `ret` ⇒ **函数体全部不可达（42 条死指令）**。体内原本是 `g207` 通道的三段音量逻辑：`arg1 ∈ [0,100]` 直接 `AudioVol(g207, arg1, false)`；`arg1 == -2` → `AudioVol(g207, g1559/10*7, false)`；`arg1 == -1` → `AudioVol(g207, g1559, false)`。",
+   "purpose_evidence": "0x4229B `initstack[1,1]`；**0x4229E `ret`**（紧跟入口）；其后 0x4229F..0x422F7：`pushstack 254`/`pushint8 0`/`ge` + `pushint8 100`/`le`/`logand`/`jmpcond 0x422BD` → `0x422B5 AudioVol`；0x422BD `arg1 == -2` → 0x422C8 `pushglobal 1559`→`copystack 0`→`pushstack 0`/`pushint8 10`/`div`/`pushint8 7`/`mul`→`copystack 0`→0x422DD `AudioVol(g207, local0, false)`；0x422E5 `arg1 == -1` → 0x422F7 `AudioVol(g207, g1559, false)`；0x422FA `ret`。",
+   "purpose_confidence": "A",
+   "purpose_next": "谁把本函数改成「入口即 ret」（原版是否本来就这样？）；下一步对比 `Hoshimemo_HD.hcb` 同地址附近是否有同样早退，若两作都有 ⇒ 原版即如此（不是汉化补丁改动）。"
+  },
+  "0x3DAB4": {
+   "purpose": "**被禁用的音频/跳过设置函数**（`initstack[1,0]`，40 条）：入口 `0x3DAB4` 的下一条指令 `0x3DAB7` 就是 `ret` ⇒ **函数体全部不可达（38 条死指令）**。体内原本：按 `arg1` 调 `0x415AE`（音频控制包装：`SoundPlay`/`SoundStop`）并写 `g263`/`g130`/`g133`，还调 `0x23FDB`（跳过/快进模式开关）。",
+   "purpose_evidence": "0x3DAB4 `initstack[1,0]`；**0x3DAB7 `ret`**；体内 40 条指令中 `popglobal 263`（0x3DAB4 之后的 `gwrite` 列表）、`g130`、`g133` 各一处，`call 0x415AE`（音频控制包装）、`call 0x23FDB`（跳过模式开关）；无 syscall、无字符串。",
+   "purpose_confidence": "A",
+   "purpose_next": "体内 0x3DAB4..0x3DAE4 的逐条读（本轮只读了调用/写全局的汇总）；以及「为何被禁用」的两作对比。"
+  },
+  "0x235DE": {
+   "purpose": "`PrimSetNull(arg1)` 的单参包装（`initstack[1,0]`，4 条）。",
+   "purpose_evidence": "0x235DE `initstack[1,0]`；0x235E1 `pushstack 254`（= arg1，槽位 = 254+1−1）；0x235E3 `syscall 80 PrimSetNull`；0x235E6 `ret`。",
+   "purpose_confidence": "A",
+   "purpose_next": null
+  },
+  "0x23612": {
+   "purpose": "`PrimGroupIn(arg1, 0)` 的包装：把图元 `arg1` 加入**组 0**（`initstack[1,0]`，5 条）。",
+   "purpose_evidence": "0x23612 `initstack[1,0]`；0x23615 `pushstack 254`（arg1）；0x23617 `pushint8 0`；0x23619 `syscall 73 PrimGroupIn`（argc=2，argv[0]=arg1、argv[1]=0）；0x2361C `ret`。",
+   "purpose_confidence": "A",
+   "purpose_next": null
+  },
+  "0x2362F": {
+   "purpose": "**把图元从当前组移出并加入父组**：先 `PrimGroupOut(arg1)`（syscall 75），再 `call 0x2363E`（图元加入父组，体内 `PrimGroupIn`×43）（`initstack[1,0]`，6 条）。",
+   "purpose_evidence": "0x2362F `initstack[1,0]`；0x23632 `pushstack 254`（arg1）；0x23634 `syscall 75 PrimGroupOut`；0x23637 `call 0x2363E`；0x2363C `ret`。目标 `0x2363E` = 「图元加入父组（`PrimGroupIn`×43；160 条指令）」（索引内已有用途）。",
+   "purpose_confidence": "A",
+   "purpose_next": null
+  },
+  "0x3AA61": {
+   "purpose": "`TextFont(0, arg1, false)` 的包装：把**字体槽 0** 的字体设为 `arg1`（`initstack[1,0]`，7 条）。",
+   "purpose_evidence": "0x3AA61 `initstack[1,0]`；0x3AA64 `pushint8 0`；0x3AA66 `pushstack 254`（arg1）；0x3AA68 `pushfalse`；0x3AA69 `syscall 113 TextFont`（argc=3）；0x3AA6C `ret`。",
+   "purpose_confidence": "A",
+   "purpose_next": null
+  },
+  "0x42B8F": {
+   "purpose": "`DissolveWait(true)` 的单语句包装（`initstack[0,0]`，5 条）。注意 **`0x437FB` 与本函数指令完全相同**（也是零调用），两个地址是同一段代码的两份拷贝。",
+   "purpose_evidence": "0x42B8F `initstack[0,0]`；0x42B92 `pushtrue`；0x42B93 `syscall 15 DissolveWait`（argc=1）；0x42B96 `ret`。重复体见 `0x437FB`（0x437FE `pushtrue`、0x437FF `syscall 15`、0x43802 `ret`）。",
+   "purpose_confidence": "A",
+   "purpose_next": null
+  },
+  "0x437FB": {
+   "purpose": "`DissolveWait(true)` 的单语句包装（`initstack[0,0]`，5 条）—— **与 `0x42B8F` 逐条相同**（两个零调用拷贝）。",
+   "purpose_evidence": "0x437FB `initstack[0,0]`；0x437FE `pushtrue`；0x437FF `syscall 15 DissolveWait`；0x43802 `ret`；与 `0x42B8F`（0x42B92 `pushtrue`/0x42B93 `syscall 15`/0x42B96 `ret`）逐条一致。",
+   "purpose_confidence": "A",
+   "purpose_next": null
+  },
+  "0x017B4": {
+   "purpose": "**通道 3 的音量设置包装**（`initstack[1,1]`，13 条）：`AudioVol(3, getter(arg1 − 1), false)`，其中 `call 0x6BCCD` 是表项 getter。",
+   "purpose_evidence": "0x017B4 `initstack[1,1]`；0x017B7 `pushstack 254`（arg1）→0x017B9 `pushint8 1`→`sub`；0x017BC `call 0x6BCCD`（表项 getter）→`pushtemp`→0x017C2 `copystack 0`；0x017C4 `pushint8 3`；0x017C6 `pushstack 0`；0x017C8 `pushfalse`；0x017C9 `syscall 6 AudioVol`（argc=3）；0x017CC `ret`。",
+   "purpose_confidence": "A",
+   "purpose_next": null
+  },
+  "0x35CD0": {
+   "purpose": "`PrimSetUV` 包装：UV 由 `arg2`/`arg3` 各乘一个浮点常数后 `FloatToInt` 取整（`initstack[3,0]`，15 条）。两个常数立即数是 `0x3FF00000` 与 `0x3FD00000`。",
+   "purpose_evidence": "0x35CD0 `initstack[3,0]`；0x35D3 `pushstack 252`(arg1) 保留在栈上；0x35D3..0x35CDD `pushstack 253`(arg2)×`pushfloat 0x3FF00000`→`mul`→`syscall 20 FloatToInt`→`pushtemp`；0x35CE1..0x35CE9 `pushstack 254`(arg3)×`pushfloat 0x3FD00000`→`mul`→`FloatToInt`→`pushtemp`；0x35CED `syscall 88 PrimSetUV`（argc=3）⇒ `PrimSetUV(arg1, int(arg2*K1), int(arg3*K2))`；0x35CF0 `ret`。",
+   "purpose_confidence": "A",
+   "purpose_next": "`pushfloat` 的立即数按 4 字节单精度解释（`ref/fvm_ref.py` 0x0c 分支 `struct.unpack('<f')`）时 K1 = 1.875、K2 = 1.5；若按「双精度高 32 位」解释则是 1.0 / 0.25。**两种解释会改变语义，必须先定死**：下一步读 exe 侧 opcode 0x0c 的 handler，确认是单精度还是双精度高字。"
+  },
+  "0x35D56": {
+   "purpose": "`SaveThumbSize` 包装：缩略图宽高由 `arg1`/`arg2` 各乘浮点常数后取整（`initstack[2,0]`，14 条）。常数同 `0x35CD0`：`0x3FF00000` / `0x3FD00000`。",
+   "purpose_evidence": "0x35D56 `initstack[2,0]`；0x35D59..0x35D61 `pushstack 253`(arg1)×`pushfloat 0x3FF00000`→`FloatToInt`→`pushtemp`；0x35D65..0x35D6D `pushstack 254`(arg2)×`pushfloat 0x3FD00000`→`FloatToInt`→`pushtemp`；0x35D71 `syscall 94 SaveThumbSize`（argc=2）；0x35D74 `ret`。",
+   "purpose_confidence": "A",
+   "purpose_next": "同 `0x35CD0`：先定死 `pushfloat` 的立即数解释（单精度 / 双精度高字）。"
+  },
+  "0x42658": {
+   "purpose": "**停止并卸载两条 BGM 通道**（`initstack[0,0]`，15 条）：对 `g212`、`g213` 两个通道各做 `AudioStop(通道, 2000)` → `AudioLoad(通道, false)`。",
+   "purpose_evidence": "0x42658 `initstack[0,0]`；0x4265B `pushglobal 212`+0x4265E `pushint16 2000`→0x42661 `syscall 4 AudioStop`；0x42664 `pushglobal 212`+0x42667 `pushfalse`→0x42668 `syscall 0 AudioLoad`；0x4266B/0x4266E/0x42671 对 `g213` 重复同样两步；0x4267B `ret`。",
+   "purpose_confidence": "A",
+   "purpose_next": null
+  },
+  "0x425DF": {
+   "purpose": "**BGM 播放包装（通道 `g213`）**（`initstack[1,0]`，18 条）：把 `arg1` 归一成 1/0（`false`→0；非 1 → `false`），然后 `AudioPlay(g213, arg1)`。",
+   "purpose_evidence": "0x425DF `initstack[1,0]`；0x425E2 `pushstack 254`/`pushfalse`/`eq`/`jmpcond 0x425EF` ⇒ `arg1 == false` 时 0x425ED `copystack 254` 写 0；0x425EF `arg1 != 1` 时 0x425FA `pushfalse`/`copystack 254`；0x425FC `pushglobal 213`+0x425FF `pushstack 254`→0x42601 `syscall 1 AudioPlay`（argc=2）；0x42604 `ret`。",
+   "purpose_confidence": "A",
+   "purpose_next": null
+  },
+  "0x66720": {
+   "purpose": "**雪特效开关包装**（`initstack[2,0]`，20 条）：`arg2` 归一成 0/1（`==1` → 1，否则 0）→ `call 0x6478E(arg1)`（图形装载 + 图元清空）→ `SnowStart(0, arg2)`、`SnowStart(1, arg2)`。",
+   "purpose_evidence": "0x66720 `initstack[2,0]`；0x66723 `pushstack 254`(arg2)/`pushint8 1`/`eq`/`jmpcond 0x66736` ⇒ 相等时 0x6672D `copystack 254`=1，否则 0x66736..0x66738 = 0；0x6673A `pushstack 253`(arg1)→0x6673C `call 0x6478E`；0x66741 `pushint8 0`+0x66743 `pushstack 254`→0x66745 `syscall 98 SnowStart`；0x66748 `pushint8 1`+0x6674A `pushstack 254`→0x6674C `syscall 98`；0x6674F `ret`。",
+   "purpose_confidence": "A",
+   "purpose_next": null
+  },
+  "0x3F346": {
+   "purpose": "`GraphRGB` 包装：把 prim 号**归一成 190/191**（`arg1` 为 false 或 0 → 191；`arg1 == 191` → 191；否则 → 190），再 `GraphRGB(prim, arg2, arg3, arg4)`（`initstack[4,0]`，28 条）。",
+   "purpose_evidence": "0x3F346 `initstack[4,0]`；0x3F349..0x3F353 `arg1 == false \\|\\| arg1 == 0` → 0x3F358 `pushint16 191`→`copystack 251`；0x3F362 `arg1 == 191` → 同样 191；否则 0x3F377 `pushint16 190`→`copystack 251`；0x3F37C..0x3F384 `pushstack 251/252/253/254`→`syscall 23 GraphRGB`（argc=4）；0x3F387 `ret`。",
+   "purpose_confidence": "A",
+   "purpose_next": null
+  },
+  "0x23582": {
+   "purpose": "**素材路径自动补 `graph/` 前缀的加载包装**（`initstack[4,1]`，32 条）：`local0 = 'graph/' + arg2` → `GraphLoad(arg1, local0)` → `0x35BCC(arg3, arg4, false, false)`（浮点转整数 + 图元 sprite 配置）→ 若 `arg4 != false && 0 <= arg4 <= 32` 则 `call 0x235BE`（图元组加入）。",
+   "purpose_evidence": "0x23582 `initstack[4,1]`；0x23585 `pushstring 'graph/'`→0x2358E `copystack 0`；0x23590..0x23595 `pushstack 0`+`pushstack 253`(arg2)+`add`→`copystack 0`；0x23597 `pushstack 252`(arg1)+`pushstack 0`→0x2359B `syscall 22 GraphLoad`；0x2359E..0x235A4 `pushstack 251`(arg3)/`252`(arg1)/`false`/`false`→`call 0x35BCC`；0x235A9..0x235B9 `arg4 != false && arg4 >= 0 && arg4 <= 32`；0x235BE `pushstack 251`+`pushstack 254`(arg4)→0x235C2 `call 0x2361E`（图元组加入包装）；0x235C7 `ret`。",
+   "purpose_confidence": "A",
+   "purpose_next": null
+  },
+  "0x3A71B": {
+   "purpose": "**文本状态复位**（`initstack[0,0]`，26 条）：两次 `TextClear` → 恢复文本速度（`call 0x3AA02`）→ 恢复说话者配色（`call 0x01476`）→ 设文本字（`call 0x3A900`）→ 设字号（`call 0x35FA0`）→ 再 `call 0x3AA02` → 两次 `TextPrint`。",
+   "purpose_evidence": "0x3A71B `initstack[0,0]`；`syscall 21?` 实为 `TextClear` 两处（0x3A72F、0x3A74F）与 `TextPrint` 两处（0x3A74A、0x3A757）；调用序列 `0x3AA02`（TextSpeed）→ `0x01476`（说话者配色）→ `0x3A900`（文本字模式）→ `0x35FA0`（TextSize 包装）→ `0x3AA02` 再次。",
+   "purpose_confidence": "A",
+   "purpose_next": "`TextClear`/`TextPrint` 四次调用的实参（本轮只拿到 syscall 集合与调用点，未逐参读）；下一步读 0x3A71B..0x3A75A 的压栈序列。"
   }
  }
 }

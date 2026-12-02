@@ -718,6 +718,16 @@ def build_steps(args):
                            '41 MenuMessSkip / 108 SysAtSkipName / 141 TitleMenu; all 6 '
                            'TitleMenu call sites pass pushfalse, so a no-op is exact'))
 
+    # 6.4796 被禁用函数（第 223 轮：入口即 ret ⇒ 函数体永不执行；26 个 / 零调用桶 12 个）
+    ver = os.path.join(HERE, 'verify_script_early_return.py')
+    steps.append(Step('verify_script_early_return.py',
+                      [PY, '-X', 'utf8', ver], 900,
+                      skip_reason=None,
+                      note='26 functions are disabled (instruction right after the '
+                           'initstack entry is ret/ret2); 12 of them sit in the '
+                           'zero-call bucket with 90 dead instructions; 0x4229B and '
+                           '0x3DAB4 keep their original bodies as unreachable code'))
+
     # 6.48 标题画面场景的脚本侧事实（素材/槽位/菜单项图元号；缺 HCB 时自己 SKIP）
     vts = os.path.join(HERE, 'verify_title_scene.py')
     steps.append(Step('verify_title_scene.py', [PY, '-X', 'utf8', vts], 900,

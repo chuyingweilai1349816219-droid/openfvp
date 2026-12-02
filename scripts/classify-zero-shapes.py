@@ -57,8 +57,8 @@ KEEP_ARG = ('call', 'pushglobal', 'popglobal', 'garr_read', 'garr_write',
 
 TEMPLATES = {
     'empty': {
-        'purpose': '空函数占位：函数体只有 `initstack` 与 `ret`，**无任何副作用**'
-                   '（不读写全局、不调 syscall、不压参数）。',
+        'purpose': '空函数/被禁用函数：函数体只有 `initstack` 与 `ret`（等价于入口即返回），'
+                   '**无任何副作用**（不读写全局、不调 syscall、不压参数）。',
         'evidence': '0x%(fn)05X `initstack`；0x%(ret)05X `ret`；body 共 %(n)d 条指令，'
                     '除这两条外无其它指令。',
         'confidence': 'A',
