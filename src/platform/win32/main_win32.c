@@ -154,6 +154,14 @@ typedef struct Options {
      * 4 / 8）。只影响 --title-bg-anim 的画面清晰度与帧率。 */
     int title_bg_div;
     double shot_at_ms; /* --shot-at N：跑到 N 毫秒时存一张截图（0 = 不存） */
+    /* --shot-at-step N：跑到 **VM 第 N 步**时存截图并退出。
+     * 与 --shot-at（墙钟毫秒）互补：步号是确定量，headless 的验收帧（如 2,280,000）
+     * 可以直接在桌面壳里复现同一时刻。 */
+    int shot_at_step;
+    /* --input-script FILE：按 VM 步号下发输入（与 headless 同格式）
+     * 每行 `step=N mask=0xM [key=0xK]`。桌面壳此前只有 --auto-click 的固定节拍，
+     * 剧情一旦进菜单就会卡住（第 395 轮记录）。 */
+    const wchar_t *input_script_path;
     /* --shot-every MS --shot-prefix P：一次运行里每隔 MS 毫秒抓一张
      * P-NNNN.bmp（做动画 demo/GIF 用；不是像素基线的一部分）。 */
     double shot_every_ms;
@@ -811,6 +819,8 @@ static void defaults(Options *o)
     o->no_input = 0;
     o->glyph_original = 0;
     o->shot_at_ms = 0.0;
+    o->shot_at_step = 0;
+    o->input_script_path = NULL;
     o->shot_every_ms = 0.0;
     o->dump_scene[0] = L'\0';
     o->dump_scene_at_ms = 0.0;
@@ -1060,6 +1070,10 @@ static int parse_args(int argc, wchar_t **argv, Options *o)
             int dv = _wtoi(argv[++i]);
 
             o->title_bg_div = dv < 1 ? 1 : (dv > 8 ? 8 : dv);
+        } else if (wcscmp(a, L"--shot-at-step") == 0 && i + 1 < argc) {
+            o->shot_at_step = _wtoi(argv[++i]);
+        } else if (wcscmp(a, L"--input-script") == 0 && i + 1 < argc) {
+            o->input_script_path = argv[++i];
         } else if (wcscmp(a, L"--shot-at") == 0 && i + 1 < argc) {
             o->shot_at_ms = wcstod(argv[++i], NULL);
         } else if (wcscmp(a, L"--shot-every") == 0 && i + 1 < argc) {
@@ -3966,6 +3980,45 @@ int WINAPI WinMain(HINSTANCE inst, HINSTANCE prev, LPSTR cmdline, int show)
     double text_hold_until = 0.0;
     int click_armed = 0;
     double click_armed_at = 0.0;
+
+    /* --input-script：按 VM 步号覆盖输入（与 headless 同格式）。 */
+    struct { uint64_t step; int mask; int key; } in_scr[4096];
+    int in_scr_n = 0;
+    int in_scr_idx = -1;
+
+    if (opts.input_script_path != NULL) {
+        FILE *cf = _wfopen(opts.input_script_path, L"rb");
+
+        if (cf != NULL) {
+            char line[256];
+
+            while (fgets(line, (int)sizeof line, cf) != NULL && in_scr_n < 4096) {
+                unsigned long long st = 0;
+                unsigned mk = 0;
+                unsigned kk = 0;
+                int have_key = (strstr(line, "key=") != NULL);
+
+                if (sscanf(line, "step=%llu mask=0x%x key=0x%x", &st, &mk, &kk) >= 2 ||
+                    sscanf(line, "step=%llu mask=%u key=%u", &st, &mk, &kk) >= 2) {
+                    in_scr[in_scr_n].step = (uint64_t)st;
+                    in_scr[in_scr_n].mask = (int)mk;
+                    in_scr[in_scr_n].key = have_key ? (int)kk : -1;
+                    in_scr_n += 1;
+                }
+            }
+            fclose(cf);
+        {
+            char u8p[PATH_CAP * 3];
+
+            fvp_logf("input-script: %s, %d entr%s",
+                     w2u(opts.input_script_path, u8p, sizeof(u8p)), in_scr_n,
+                     in_scr_n == 1 ? "y" : "ies");
+        }
+        } else {
+            fvp_logf("input-script: cannot read %ls", opts.input_script_path);
+        }
+    }
+
     double last_auto_click = 0.0;
     int click_flash = 0;
     int exit_auto = 0;
@@ -5492,6 +5545,27 @@ int WINAPI WinMain(HINSTANCE inst, HINSTANCE prev, LPSTR cmdline, int show)
              * （原版每帧 engine+0x43C 的位掩码）。旧实现只让"第一条被轮询到
              * 的 InputGetDown"看到按下，脚本"先推进对话、再分发 fc_* 快捷
              * 命令条"的顺序使后面的分发永远读不到点击。 */
+            /* 脚本化输入：命中"步号 <= 当前步"的最后一条就覆盖掩码/键状态。 */
+            if (in_scr_n > 0) {
+                int k;
+                int hit = -1;
+
+                for (k = 0; k < in_scr_n; ++k) {
+                    if (in_scr[k].step <= vm.steps) {
+                        hit = k;
+                    } else {
+                        break;
+                    }
+                }
+                if (hit >= 0 && hit != in_scr_idx) {
+                    in_scr_idx = hit;
+                    opts.click_mask = in_scr[hit].mask;
+                    opts.click_mask_n = 0;
+                    if (in_scr[hit].key >= 0) {
+                        vm.key_mask = in_scr[hit].key;
+                    }
+                }
+            }
             if (click_armed) {
                 if (opts.click_mask_n > 0) {
                     vm.click_mask =
@@ -5886,9 +5960,11 @@ int WINAPI WinMain(HINSTANCE inst, HINSTANCE prev, LPSTR cmdline, int show)
         {
             double p0 = now_sec();
         /* --shot-at N：跑到 N 毫秒时存一张（开场序列/淡入的中间态截图用） */
-        if (!shot_taken && opts.shot_at_ms > 0.0 && canvas != NULL &&
-            opts.screenshot[0] != L'\0' &&
-            (now - t_start) * 1000.0 >= opts.shot_at_ms) {
+        if (!shot_taken && canvas != NULL && opts.screenshot[0] != L'\0' &&
+            ((opts.shot_at_step > 0 &&
+              vm.steps >= (uint64_t)opts.shot_at_step) ||
+             (opts.shot_at_ms > 0.0 &&
+              (now - t_start) * 1000.0 >= opts.shot_at_ms))) {
             char u8s[PATH_CAP * 3];
 
             shot_taken = 1;

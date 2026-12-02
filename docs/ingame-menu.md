@@ -3851,3 +3851,34 @@ bin\fvp.exe --game <dir> --opening --title-menu --pick 0 --run-seconds 45 `
 两条外壳共用同一段渲染代码（`src/gfx.c` 的 `render_sprite`）与同一个默认值（`sprite_anchor = 4`）；
 桌面壳**只有**在显式传 `--sprite-anchor` 时才覆盖（全文件唯一调用点在 `gfx_set_exe_leaf` 之后，且 `>= 0` 才调用）。
 ⇒ 桌面壳的落点行为与 headless 的 `chain` **由代码路径保证一致**，只是"还没肉眼看到那张帧"。
+
+### 62 第 396 轮：桌面壳补 `--input-script` 与 `--shot-at-step`（**步号级**可控）
+
+**为什么需要**：第 395 轮记录「桌面壳自动化会卡在 OPTION 面板」，根因是桌面壳只有**墙钟节拍**的
+`--auto-click`，没有「按 VM 步号下发输入」的手段。本轮补上 headless 已有的两件套：
+
+| 选项 | 语义 |
+|---|---|
+| `--input-script FILE` | 每行 `step=N mask=0xM [key=0xK]`；命中「步号 ≤ 当前步」的最后一条就覆盖掩码/键状态 |
+| `--shot-at-step N` | 跑到 **VM 第 N 步**时写截图（日志会记 `at 0 ms (shot-at)`），随后照常运行 |
+
+**实测**（`--auto-click 120 --input-script out/in396.txt --shot-at-step 2280000`）：
+脚本解析 **1175 条**、截图在 **10.6 s** 触发（`screenshot: … 1920x1080 (8294400 bytes) ok`）。
+⇒ 两个选项**接线正确**（这是本轮能确认的部分）。
+
+**但"用脚本把桌面壳推到指定剧情点"仍没成功**（诚实负面，三种配置都试了）：
+
+| 配置 | 2.28M/4M/9M 步时画面 |
+|---|---|
+| `--input-script`（无 `--click-xy`） | 标题（FAVORITE/FVP 标） |
+| `--input-script` + `--click-xy 1600,530` | 标题 |
+| `--click-masks` 轮换 + `--click-xy`（对照组） | 标题 |
+| `--pick 0` + `--click-masks` + `--shot-at-step 9,000,000` | 日志有 `title: picked New Game (item 0 at 16 ms)`，**但 9M 步的截图仍是标题+菜单** |
+
+⇒ 桌面壳**在 4–9M 步这段仍在标题态**（与 headless 的步号节奏完全不同：headless 2.28M 已在天台剧情），
+`--shot-at-step` 触发时抓到的就是标题。**桌面壳的步号不能直接套用 headless 的验收步号** —— 这是本轮
+最重要的方法学结论（此前想当然地把 2,280,000 当成"两个壳都能到"的时刻，是错的）。
+
+`?` 下一步：①在桌面壳里先用 `--shot-at-step` 扫一串步号（1M/2M/3M…）建立**桌面自己的步号→画面表**；
+②再决定用哪一段步号复现站立立绘；③`--input-script` 的掩码覆盖是否真的进了 `frame_click_mask`
+（本节实测未反映出来，需要加一行 `FVP_DBG_CLICK` 诊断确认）。

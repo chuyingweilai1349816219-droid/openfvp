@@ -4,6 +4,24 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-03（五百三十一续）：桌面壳补 `--input-script` / `--shot-at-step`；桌面步号≠headless 步号
+
+第 396 轮（实现阶段第 59 轮）：
+
+- **新选项**（桌面壳）：`--input-script FILE`（每行 `step=N mask=0xM [key=0xK]`，按 VM 步号覆盖输入）
+  与 `--shot-at-step N`（跑到第 N 步写截图并记日志）。动机：第 395 轮发现桌面壳只有墙钟节拍的
+  `--auto-click`，一进菜单就卡死。
+- **接线验证成功**：1175 条脚本解析；`--shot-at-step 2280000` 在 **10.6 s** 正确触发截图
+  （日志 `screenshot: … 1920x1080 (8294400 bytes) ok`）。
+- **推到剧情失败（诚实负面，4 种配置）**：`--input-script`（±`--click-xy`）、`--click-masks` 轮换 + `--click-xy`、
+  `--pick 0` + `--click-masks` + `--shot-at-step 9,000,000` —— 2.28M/4M/9M 步时画面**都还是标题**；
+  带 `--pick 0` 时日志确有 `title: picked New Game (item 0 at 16 ms)`，但 9M 步截图仍是标题+菜单。
+- **方法学结论（重要）**：**桌面壳的 VM 步号不能直接套用 headless 的验收步号** —— headless 在 2.28M 步
+  已到天台剧情，桌面壳同一步数还在标题。此前把 2,280,000 当成"两壳都能到"的时刻是错的。
+- `?` 下一步：用 `--shot-at-step` 扫桌面壳自己的步号→画面表；并加 `FVP_DBG_CLICK` 确认
+  `--input-script` 的掩码覆盖是否真的进了 `frame_click_mask`。
+- **回归**：`tests/compare.py` **PASS**；`verify_win32_shell` **9/9**。
+
 ## [未发布] — 2026-12-03（五百三十续）：桌面自动化卡在 OPTION 面板；`--sprite-anchor` 进帮助与门禁
 
 第 395 轮（实现阶段第 58 轮）：
