@@ -789,10 +789,10 @@
    "next": "`g145`/`g146`/`g128` 三个标志的语义未定（形态上像「是否显示过 / 是否已触发」）；`0x37404(false)` 的用途未读"
   },
   "0x37492": {
-   "purpose": "`global[145]`/`[146]`/`[128]` 状态设置（37 条指令，与 0x3746B 同组）",
-   "evidence": "写 g128/g145/g146；0x37492 37 条指令；10 调用点",
-   "confidence": "G",
-   "next": "同 0x3746B"
+   "purpose": "**清场复位（0 参，37 条）**：`g128 = false` → `0x4B189(false, false, false)` → 若 `g200 == true` 则 `0x23804(90,0)`、`0x23804(91,0)`、`0x23804(92,0)`（隐藏三个图元）→ `0x37404(-1)` → 若 **`g145 == true && g146 != true`** 则 `g146 = true`、`g145 = false`。",
+   "evidence": "initstack[0,0]；函数体 0x37492..0x374E6（37 条）；0x37495 `pushfalse` -> 0x37496 `popglobal 128`；0x37499/0x3749A/0x3749B 三个 `pushfalse` -> 0x3749C `call 0x4B189`；0x374A1 `g200 == true` -> 0x374A6 `jmpcond 0x374CE`；0x374AF `call 0x23804(90,0)`；0x374B8 `call 0x23804(91,0)`；0x374C1 `call 0x23804(92,0)`；0x374C6 `pushint8 1` + 0x374C8 `neg` -> 0x374C9 `call 0x37404`；0x374CE `g145 == true` 且 0x374D3 `g146 != true` -> 0x374D8 `logand` -> 0x374D9 `jmpcond 0x374E6`；为真时 0x374DE `pushtrue` -> 0x374DF `popglobal 146`；0x374E2 `pushfalse` -> 0x374E3 `popglobal 145`；`ret`。",
+   "confidence": "A",
+   "next": "`g128`/`g200`/`g145`/`g146` 语义未定（145/146 与 §4.81 的「首次进入」三连置位是同一对全局）；`0x4B189`（立绘槽批量重载器）在这里传 false×3 的含义未读"
   },
   "0x361FA": {
    "purpose": "尺寸表 B 查询：id 1..10 → 返回 {600,768,960,1200,480,576,640,720,800,810}",
@@ -2463,10 +2463,10 @@
    "next": "具体作用的图元/界面未定：下一步读调用者 0x235C9 与函数体"
   },
   "0x4F8C5": {
-   "purpose": "图元清空 + 图形装载（PrimSetNull×4、GraphLoad×4；38 条指令）",
-   "evidence": "syscall 统计：PrimSetNull×4、GraphLoad×4；1 个调用点；写全局 g16",
-   "confidence": "G",
-   "next": "具体作用的图元/界面未定：下一步读调用者 0x4AFC8 与函数体"
+   "purpose": "**按 `g16` 切换两组背景图元（0 参，38 条）**：`g16 == 1` ⇒ `g16 = 1`（自身赋值）、`0x4AFC8(0)`、`PrimSetNull(186)` + `GraphLoad(186, false)`、`PrimSetNull(187)` + `GraphLoad(187, false)`；`g16 == 2` ⇒ `g16 = 0`、`PrimSetNull(190)` + `GraphLoad(191, false)`、`PrimSetNull(191)` + `GraphLoad(191, false)`。",
+   "evidence": "initstack[0,0]；函数体 0x4F8C5..0x4F928（38 条）；0x4F8C8 `g16 == 1` -> 0x4F8CE `jmpcond 0x4F8FE`；真支：0x4F8D3 `pushint8 1` -> 0x4F8D5 `popglobal 16`；0x4F8D8 `pushint8 0` -> 0x4F8DA `call 0x4AFC8`；0x4F8E2 `PrimSetNull(186)`、0x4F8E9 `GraphLoad(186,false)`、0x4F8EF `PrimSetNull(187)`、0x4F8F6 `GraphLoad(187,false)`；0x4F8F9 `jmp 0x4F928`（ret）；0x4F8FE `g16 == 2` -> 0x4F904 `jmpcond 0x4F928`；真支：0x4F909 `pushint8 0` -> 0x4F90B `popglobal 16`；0x4F911 `PrimSetNull(190)`、0x4F918 `GraphLoad(191,false)`、0x4F91E `PrimSetNull(191)`、0x4F925 `GraphLoad(191,false)`；`ret`。",
+   "confidence": "A",
+   "next": "第二支里先 `PrimSetNull(190)` 再 load 191 —— **190 与 191 不对称**（只有 191 被 load 两次），是否是脚本 bug 未证；`g16` 语义（当前背景组）未定"
   },
   "0x4F92F": {
    "purpose": "图元 OP（叠加）设置 + 图元文本设置（PrimSetOP×18、PrimSetText×6、TextFont×6、TextColor×6、TextSpeed×6、PrimSetZ×6；607 条指令）",
@@ -2529,10 +2529,10 @@
    "next": "具体作用的图元/界面未定：下一步读调用者 0x235C9 与函数体"
   },
   "0x572C9": {
-   "purpose": "图元 alpha/淡入淡出设置 + alpha 动画（PrimSetAlpha×1、MotionAlpha×1；39 条指令）",
-   "evidence": "syscall 统计：PrimSetAlpha×1、MotionAlpha×1；1 个调用点；写全局 （无）",
-   "confidence": "G",
-   "next": "具体作用的图元/界面未定：下一步读调用者 0x2361E, 0x35C54 与函数体"
+   "purpose": "**创建并淡入一个过场图元（0 参，39 条）**：`local0 = 400`；若 `g1589 == 1` ⇒ `local0 = 400 / 2 = 200`；若 `g1589 == 0` ⇒ `local0 = 1` → `0x35C54(33, 25, 0, 0, 1024, 640)` → `0x2361E(33, 19)`（挂组）→ `PrimSetAlpha(33, 0)` → `MotionAlpha(33, 0, 255, local0, false, false)`（淡入，时长 = local0）。",
+   "evidence": "initstack[0,1]；函数体 0x572C9..0x572C9+0x5A（39 条）即 0x572C9..0x57323；0x572CC `pushint16 400` -> 0x572CF `copystack 0`；0x572D1 `g1589 == 1` -> 0x572D7 `jmpcond 0x572E3`；真：0x572DC `local0 / 2` -> 0x572E1 `copystack 0`；0x572E3 `g1589 == 0` -> 0x572E9 `jmpcond 0x572F2`；真：0x572EE `pushint8 1` -> 0x572F0 `copystack 0`；0x572F2..0x57300 压 `33, 25, 0, 0, 1024, 640` -> 0x57300 `call 0x35C54`；0x57305 `33, 19` -> 0x57309 `call 0x2361E`；0x5730E `33, 0` -> 0x57312 `syscall 77`（PrimSetAlpha）；0x57315 `33, 0, 255, local0, false, false` -> 0x57320 `syscall 42`（MotionAlpha）；`ret`。",
+   "confidence": "A",
+   "next": "`g1589` 语义未定（本函数里它把时长从 400 改成 200 或 1，像「加速/跳过」开关）；`0x35C54` 的 6 个形参未读；prim 33 / 组 19 的用途未查"
   },
   "0x57325": {
    "purpose": "alpha 动画（MotionAlpha×1；40 条指令）",
@@ -2949,10 +2949,10 @@
    "next": "具体作用的图元/界面未定：下一步读调用者 0x2977D, 0x29C1F 与函数体"
   },
   "0x69919": {
-   "purpose": "图元可见性设置 + 图元坐标设置（PrimSetDraw×2、PrimSetXY×1；37 条指令）",
-   "evidence": "syscall 统计：PrimSetDraw×2、PrimSetXY×1；1 个调用点；写全局 （无）",
-   "confidence": "G",
-   "next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体"
+   "purpose": "**按表刷新 5 个图元（0 参，37 条）**：`local0 = 0`；**while (`local0 < 5`)**：若 `garr[925][local0] != false` ⇒ `PrimSetDraw(2530 + local0, 1)` + `PrimSetXY(2530 + local0, 0, garr[925][local0])`；否则 ⇒ `PrimSetDraw(2530 + local0, 0)`；`local0 += 1`。",
+   "evidence": "initstack[0,1]；函数体 0x69919..0x6996D（37 条）；0x6991C `pushint8 0` -> 0x6991E `copystack 0`；0x69920 `local0 < 5` -> 0x69925 `jmpcond 0x6996D`（结束）；0x6992A `local0` + 0x6992C `garr_read 925` + 0x6992F `pushfalse` + 0x69930 `neq` -> 0x69931 `jmpcond 0x69956`；非 false：0x69936 `pushint16 2530` + 0x69939 `local0` + 0x6993B `add` + 0x6993C `pushint8 1` -> 0x6993E `syscall 79`（PrimSetDraw）；0x69941 `2530 + local0` + 0x69947 `pushint8 0` + 0x69949 `garr[925][local0]` -> 0x6994E `syscall 90`（PrimSetXY）；0x69951 `jmp 0x69961`（进位）；false：0x69956 `2530 + local0` + 0x6995C `pushint8 0` -> 0x6995E `syscall 79`（PrimSetDraw）；进位 0x69961 `local0 + 1` -> 0x69966 `copystack 0` -> 0x69968 `jmp 0x69920`。",
+   "confidence": "A",
+   "next": "`garr[925]`（0..4 五个 X 坐标）的上游写入点未查；prim 基址 2530 与数量 5 写死"
   },
   "0x6996F": {
    "purpose": "**等待输入循环（0 参，16 条）**：循环体 `0x69CDC(0)` → `0x6977B()` → `InputGetUp()`，测试 `& 4`：**未按下时** `ThreadNext()` 让出并回到循环；**按下后** `ret`。（开头的 `pushint8 1 + jmpcond` 永不跳，是编译产物。）",
@@ -2991,10 +2991,10 @@
    "next": "g943..g947 的写点已定位：0x6CBF5/0x6CBFA（`0x6CBE6` 默认值 setter #1）、0x6CC5E/0x6CC63（`0x6CC4F` setter #3）、0x6CCA4（`0x6CC90` setter #5）；下一步读这三个 setter 的形参顺序"
   },
   "0x6D75B": {
-   "purpose": "引擎命令组合（TextFontCount×2、TextFontName×1；36 条指令）",
-   "evidence": "syscall 统计：TextFontCount×2、TextFontName×1；2 个调用点；写全局 （无）",
-   "confidence": "G",
-   "next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体"
+   "purpose": "**字体查找（0 参，36 条）**：仅当 `g954 == -6` 时进入搜索：`local0 = 0`，循环「若 `local0 >= TextFontCount()` 退出；若 `TextFontName(local0) == 'メイリオ'` 退出；否则 `local0 += 1`」；收尾时若 `local0 >= TextFontCount()` ⇒ 返回 `local0`，否则把 `local0 = -2` 并返回 **-2**。`g954 != -6` 时不搜索，只走收尾（返回 0 或 -2）。",
+   "evidence": "initstack[0,1]；函数体 0x6D75B..0x6D7B5（36 条）；0x6D75E `pushint8 0` -> 0x6D760 `copystack 0`；0x6D762 `g954` + 0x6D765 `pushint8 6` + 0x6D767 `neg` + 0x6D768 `eq` -> 0x6D769 `jmpcond 0x6D7A2`（不等 -6 则跳过搜索）；搜索循环：0x6D76E `local0` + 0x6D770 `syscall 114`（TextFontCount）+ 0x6D774 `lt` -> 0x6D775 `jmpcond 0x6D7A2`；0x6D77A `'メイリオ'` + 0x6D785 `local0` + 0x6D787 `syscall 116`（TextFontName）+ 0x6D78B `eq` -> 0x6D78C `jmpcond 0x6D796`；命中则 0x6D791 `jmp 0x6D7A2`；0x6D796 `local0 + 1` -> 0x6D79D `jmp 0x6D762`；收尾：0x6D7A2 `local0 >= TextFontCount()` -> 0x6D7A9 `jmpcond 0x6D7B3`；0x6D7AE `pushint8 2` + 0x6D7B0 `neg` -> 0x6D7B1 `copystack 0`；0x6D7B3 `local0` -> 0x6D7B5 `ret2`。",
+   "confidence": "A",
+   "next": "返回值语义**反常**：命中 'メイリオ' 时返回 **-2**、未命中时返回表长 —— 本记录只按指令直译，**不解释意图**；`g954 == -6` 这个条件（可能是「字体缺失」模式）未证；`'メイリオ'` 是 Windows 常见字体名，为什么硬编码未查"
   },
   "0x6E2E1": {
    "purpose": "图元加入父组 + 存档写入（PrimGroupIn×5、SaveData×1、PrimSetSprt×1；44 条指令）",
@@ -3555,10 +3555,10 @@
    "next": "这几列属于哪张表（OPTION 1336..1357 / CG 1368..1374 / 其它）未逐列定，下一步按列号对照"
   },
   "0x2A83B": {
-   "purpose": "garr 表操作：读 garr[1371]",
-   "evidence": "0x2A83B..0x2A88C：garr_read=[1371]，garr_write=[]，call=[]",
-   "confidence": "G",
-   "next": "这几列属于哪张表（OPTION 1336..1357 / CG 1368..1374 / 其它）未逐列定，下一步按列号对照"
+   "purpose": "**检查某个值在表列里是否出现两次以上（0 参，37 条）**：`local0 = g910`、`local1 = garr[1371][g907 + g910]`、`local2 = false`；扫 `local0 = g910` 到 `g1358 − 1`：遇到 `garr[1371][local0] == local1` 时，若 `local2` 已为 `true` ⇒ **返回 `true`**（第二次出现），否则 `local2 = true` 继续；扫完返回 `false`。",
+   "evidence": "initstack[0,3]；函数体 0x2A83B..0x2A88B（37 条）；0x2A83E `g910` -> 0x2A841 `copystack 0`；0x2A843 `g907` + 0x2A846 `g910` + 0x2A849 `add` -> 0x2A84A `garr_read 1371` -> 0x2A84D `copystack 1`；0x2A84F `pushfalse` -> 0x2A850 `copystack 2`；0x2A852 `local0 < g1358` -> 0x2A858 `jmpcond 0x2A889`（扫完 -> false）；0x2A85D `local0` + 0x2A85F `garr_read 1371` + 0x2A862 `local1` + 0x2A864 `eq` -> 0x2A865 `jmpcond 0x2A87D`（不等 -> 进位）；相等：0x2A86A `local2 == true` -> 0x2A86E `jmpcond 0x2A87A`；已为 true 时 0x2A873 `pushtrue` -> 0x2A874 `ret2`；否则 0x2A87A `pushtrue` -> 0x2A87B `copystack 2` -> 0x2A87D `local0 + 1` -> 0x2A882 `copystack 0` -> 0x2A884 `jmp 0x2A852`；扫完 0x2A889 `pushfalse` -> 0x2A88A `ret2`。",
+   "confidence": "A",
+   "next": "`g907`/`g910`（起始索引）语义未定；为什么用「第二次出现」而不是「第一次」判断（可能是查重复键）未证"
   },
   "0x2A88D": {
    "purpose": "章节完成判定：按 g1662..g1666 五个标志组合返回 true/false",
