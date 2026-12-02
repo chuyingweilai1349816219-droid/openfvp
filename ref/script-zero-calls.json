@@ -816,10 +816,10 @@
     "EF_e10_1",
     "EF_e10_2"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
-   "purpose_next": null
+   "purpose": "**特效 `EF_e10` 的双图元开关（3 参）**：prim **493** = `EF_e10_1`、prim **488** = `EF_e10_2`。`arg1 == 1` ⇒ 走关断分支（淡出 + 卸载）；否则开：`arg2 != -1` 时先装 493=`EF_e10_1` 并入组 11（`0x2361E(493,777,11)`），然后总是装 488=`EF_e10_2`（`0x2354B(488,EF_e10_2,arg3,false)`）；**`arg2 == -1`** 时对 488 做位移 + 旋转（`0x35A57(488,1024/2,300,false)` + `PrimSetRS2(488,false,2000,2000)`），`arg2 != -1` 时改为对 493 淡入；两枚最后都 `MotionAlpha(…, 0, 255, 500)` 淡入（`0x3F389`）。关断分支：488 先 `MotionAlpha(488,255,0,500)` 淡出，`arg2 != -1` 时再按 `arg3` 决定 493 是 `MotionAlpha(493,255,0,500,1)` 还是不带尾参版本，然后 `0x235C9` 释放。",
+   "purpose_evidence": "0x7BE92 `pushstack 252`+`pushint8 1`+`eq`→0x7BE97 `jmpcond 0x7BF41`（关断）；开：0x7BE9C `arg2 != -1` 时 0x7BEA7 `493`+0x7BEAA `pushstring 'EF_e10_1'`+`pushfalse`×2→0x7BEB7 `call 0x2354B`，0x7BEBC `493`+`777`+`11`→0x7BEC4 `call 0x2361E`；0x7BEC9 `488`+0x7BECC `pushstring 'EF_e10_2'`+`pushstack 254`(arg3)+`pushfalse`→0x7BEDA `call 0x2354B`；0x7BEDF `arg2 == -1` 时 0x7BEEA..0x7BEF7 `0x35A57(488,1024/2,300,false)`、0x7BEFC `488`+`false`+`2000`+`2000`→0x7BF06 `syscall 83 PrimSetRS2`；0x7BF09 `arg2 != -1` 时 0x7BF14..0x7BF23 `call 0x3F389(493,0,255,500,false,false,false,false)`；0x7BF28..0x7BF37 `call 0x3F389(488,0,255,500,…)`；关断 0x7BF41 `0x3F389(488,255,0,500,…)` → 0x7BF55 `arg2 != -1` → 0x7BF60 `arg3 == -1`？→ 0x7BFA4 `493`→0x7BFA7 `call 0x235C9`，0x7BFAC `arg2 != -1` 时再 `0x235C9(488)`；0x7BFBF `ret`。",
+   "purpose_confidence": "A",
+   "purpose_next": "① `arg3` 的具体语义（它被当作 `0x2354B` 的三号实参，同族里见过 `5`）；② 关断分支里 `arg3 == -1` / `!= -1` 两条 MotionAlpha 的差异（尾参 1 的含义）；③ prim 488/493 在屏幕上的位置。"
   },
   {
    "fn": "0x7AC24",
@@ -948,10 +948,10 @@
    "globals_read_n": 0,
    "garr": [],
    "strings": [],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
-   "purpose_next": null
+   "purpose": "**两枚图元（prim 235/236）的滑入滑出 + 淡入淡出**（`initstack[2,0]`，112 条）：`arg2`（时长，缺省 **300**）归一；`arg1 == 1` 走**进**分支 —— 对 235 调 `0x35C54(235,1,0,-48,800,48)`、对 236 调 `0x35C54(236,1,0,648,800,48)`，两者 `PrimSetAlpha(…,0)`、加入组 5（`0x2361E`），再各调 `0x35A57(…,arg2,3,true)` 起位移 + `MotionAlpha(…, 0, 255, arg2, false, false)` 淡入；`arg1 != 1` 走**出**分支（位移反向 + `MotionAlpha(…, 255, 0, arg2, …)` 淡出）。",
+   "purpose_evidence": "0x4F3BB..0x4F3C7 `arg2 == false` → 300；0x4F3C9 `pushstack 253`+`pushint8 1`+`eq`→0x4F3CE `jmpcond 0x4F46D`（出分支）；进分支：0x4F3D3..0x4F3E2 压 `235,1,0,-48,800,48` → `call 0x35C54`；0x4F3E7 `PrimSetAlpha(235,0)`（syscall 77）；0x4F3EF..0x4F401 压 `236,1,0,600+48,800,48` → `call 0x35C54`；0x4F406 `PrimSetAlpha(236,0)`；0x4F40E/0x4F418 `call 0x2361E(235|236, 5)`（入组 5）；0x4F422..0x4F42F 压 `235,false,false,false,0,arg2,3,true` → `call 0x35A57`；0x4F434..0x4F440 `syscall 42 MotionAlpha(235,0,255,arg2,false,false)`；0x4F443..0x4F454 对 236 压 `600-48` → `call 0x35A57`；0x4F459..0x4F465 `MotionAlpha(236,0,255,arg2,false,false)`；出分支从 0x4F46D 起同形反向。",
+   "purpose_confidence": "A",
+   "purpose_next": "① 出分支后半（0x4F492 之后）的完整步骤；② prim 235/236 对应屏幕上哪块 UI（下一步查 `0x3C6A0..0x3C7C0` 一带的 UI 面板绑定）。"
   },
   {
    "fn": "0x5A779",
@@ -1106,10 +1106,10 @@
    "globals_read_n": 2,
    "garr": [],
    "strings": [],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
-   "purpose_next": null
+   "purpose": "**「line」插入特效的等待与收尾**（`initstack[1,0]`，79 条）：**跳过门 = `arg1 == true && g1551 == 1`**（`g1551` = OPTION 键 2 的动画跳过开关）；门不成立时按 `g241` 状态播 `MotionAlpha(498, 0, 200, 200, true, false)`；门成立（或播完）直接进收尾：`g240 = false` → `MotionAlpha(498, 180, 0, 200, false, false)` → **循环 `MotionAlphaTest(498)` 直到为真**（`ThreadNext` 让出）→ `MotionAnimStop(499)` → `GraphLoad(498/499/500/501, false)` 逐个卸载 → `PrimSetNull(498)`。",
+   "purpose_evidence": "0x43DA7..0x43DB2 `(arg1 == true) && (g1551 == 1)` → `jmpcond 0x43E07`（为假走播放支）；0x43DB7..0x43DCF `g241 == 0` → `0x43DCF syscall 42 MotionAlpha(498,0,200,200,true,false)`；`g241 == 1/2/3` 的三支都是空（`jmp 0x43E02`）；0x43E02 `jmp 0x43E71`；**收尾 0x43E07**：0x43E07 `pushfalse`→0x43E08 `popglobal 240`；0x43E0B..0x43E18 `MotionAlpha(498,180,0,200,false,false)`；0x43E1B `pushint16 498`→0x43E1E `syscall 44 MotionAlphaTest`→`pushtemp`→`pushtrue`/`eq`→0x43E24 `jmpcond 0x43E33`（未完成则 0x43E29 `call 0x23827` ThreadNext → `jmp 0x43E1B`）；0x43E33 `pushint16 499`→`syscall 46 MotionAnimStop`；0x43E39..0x43E52 四次 `GraphLoad(498|499|500|501, false)`（syscall 22）；0x43E55 `pushint16 498`→`syscall 80 PrimSetNull`。",
+   "purpose_confidence": "A",
+   "purpose_next": "① `0x43E71` 之后（79 条里最后一段）的收尾细节；② `g240` 的读者；③ `g1551` 在此处的用法与 §4.26 的「动画跳过真开关」一致，可作为交叉验证点。"
   },
   {
    "fn": "0x23AAF",
@@ -1176,10 +1176,10 @@
     "line_b",
     "line_c"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
-   "purpose_next": null
+   "purpose": "**「line」插入特效的启动**（`initstack[1,0]`，72 条）：`arg1`（缺省 0）归一后 `g241 = arg1`、`g240 = true`；若 `g241 == 0` 则装载 prim **498**（`0x234E5`）→ `PrimSetAlpha(498,0)` → 把 `line_a`/`line_b`/`line_c` 分别装到 prim **499/500/501**（`0x2354B`）→ 三次 `MotionAnim(498, 499|500|501, 100, 1|false)`；最后把 498 加入组 11。",
+   "purpose_evidence": "0x43CD7..0x43CE2 `arg1 == false` → 0；0x43CE4 `pushstack 254`→0x43CE6 `popglobal 241`；0x43CE9 `pushtrue`→0x43CEA `popglobal 240`；0x43CF3 `g241 == 0` 才进装载段（`jmpcond 0x43D6D`）；0x43CF8 `pushint16 498`+`pushfalse`×2→0x43CFD `call 0x234E5`；0x43D02 `PrimSetAlpha(498,0)`（syscall 77）；0x43D0A `pushint16 499`+`pushstring 'line_a'`+`pushfalse`×2→0x43D18 `call 0x2354B`；0x43D1D/0x43D30 同形装 500=`line_b`、501=`line_c`；0x43D4D `syscall 45 MotionAnim(498,499,100,1)`；0x43D59 `MotionAnim(498,500,100,false)`；0x43D65 `MotionAnim(498,501,100,false)`；0x43D6D..0x43D93 是 `g241 ∈ {1,2,3}` 的空分支（都 `jmp 0x43D98`）；0x43D98 `pushint16 498`+`pushint8 11` → 入组。",
+   "purpose_confidence": "A",
+   "purpose_next": "`g241` 的四个状态（0/1/2/3）各自对应哪一段「line」演出未定；下一步读配对的 `0x43DA4`（等待/收尾）里 `g241` 的分支与 `line_*` 素材的实际内容。"
   },
   {
    "fn": "0x79EC6",
@@ -1788,10 +1788,10 @@
    "strings": [
     "　　 女１ 　"
    ],
-   "purpose": null,
-   "purpose_evidence": null,
-   "purpose_confidence": "?",
-   "purpose_next": null
+   "purpose": "**说话者「女１」（id 30）的名前面板函数**（`initstack[3,0]`，21 条）：`g222 = 30` → `call 0x1476`（TextColor 配色）→ 打印名字 `　女１　`（`0x3A0A0`）→ `g28 = 1`（名字面板正在显示）→ `call 0x7618D` → `g280 = arg1`、`g281 = arg3`、`g282 = 0x6BCCD(22)`。",
+   "purpose_evidence": "0x00E5D `pushint8 30`→0x00E5F `popglobal 222`；0x00E62 `pushglobal 222`→0x00E65 `call 0x1476`；0x00E6A `pushstring '　女１　'`；0x00E79 `pushfalse`→0x00E7A `call 0x3A0A0`（名前打印）；0x00E7F `pushint8 1`→0x00E81 `popglobal 28`；0x00E84 `call 0x7618D`；0x00E89 `pushstack 252`（arg1）→`popglobal 280`；0x00E8E `pushstack 254`（arg3）→`popglobal 281`；0x00E93 `pushint8 22`→0x00E95 `call 0x6BCCD`（表项 getter）→`popglobal 282`；0x00E9E `ret`。与 §4.13 的 19 个名前面板同族（id/名字只有这一个不同：id 30 + 串「　女１　」）。",
+   "purpose_confidence": "A",
+   "purpose_next": "speaker id 30「女１」在剧本里对应哪个具体角色（只有一次性路人名？）：下一步扫调用它的语句上下文（本函数零调用 ⇒ 与那套 674 个立绘包装一样是未引用副本）。"
   },
   {
    "fn": "0x01B6E",
