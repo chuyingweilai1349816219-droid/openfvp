@@ -4,6 +4,26 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-02（三百八十四续）：`0x3F6A0`（1035 调用点）+ `0x3DB1F` 手读抬 A（全局 A 83.0%）
+
+第 245 轮。
+
+- **`0x3F6A0` G → A**（4 参，**1035 个调用点**）：画面/演出参数设置 + **记忆** —— `g17 = true` 门控 →
+  `arg4` 缺省 1、`arg1/arg2/arg3` 缺省取 **`g797`/`g798`/`g799`**（上次的值）→
+  `g1575 == true && arg4 != 0` 时先 `0x3F8CA(arg3,false,false)`（图元 alpha/淡入）→
+  `0x36086(arg1,arg2,arg3,1,1,false)`（FloatToInt + V3DMotion）→ 回写三个全局 → `g17 = false`。
+- **`0x3DB1F` G → A**（prim 186，9 参，76 调用点）：背景图元装载器 —— 停 `MotionMove/Z/Alpha` 三类
+  motion → `0x36C84` → 9 参缺省化（`arg2`→0、`arg3`→90、`arg4`→2000、`arg5`→0、`arg6`→2100、
+  `arg7`→640(=1280/2)、`arg8`→410(=720/2+50)）→ `g161 = 0` → `0x235C9(186)` 释放三连 →
+  `0x3E0E5(arg1,1,false×5,arg9)` 装图 → 坐标换算（`0x3635D` 恒等 / `0x36364` FloatToInt /
+  `0x35AB7` 缩放 / `0x35D14` 坐标设置）→ `PrimSetZ(186,arg4)`、`PrimSetRS(186,arg5,arg6)`、
+  `PrimSetAlpha(186,255)` → `0x3F6A0(0,0,-200,false)` → `GraphRGB(186,g193,g194,g195)` → `g70 = 0`。
+- **主索引 A 1,663 → 1,665 / G 586 → 584**；零调用桶 A 1,189 / G 0；合计 **A 2,854 / G 584 = 83.0%**。
+- **第 244 轮的门禁当场生效**：本轮手算 hex 又错 3 处（`0x3DBEA/0x3DBF4/0x3DBFE`），
+  `check-evidence-addresses --check` 直接拦下并给出正确地址（`0x3DBEE/0x3DBF8/0x3DBFF`），已订正。
+  现在地址一律用 `'0x%05X' % 十进制` 生成，不再手算。
+- 过程台账：`work/REVERSE-NOTES.md` **§112**。
+
 ## [未发布] — 2026-12-02（三百八十三续）：证据地址机检 —— 852 条「地址+指令名」断言订正到 0 不一致
 
 第 244 轮。

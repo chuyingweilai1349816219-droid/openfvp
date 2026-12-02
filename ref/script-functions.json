@@ -46059,10 +46059,10 @@
    "immediates_n": 13,
    "strings": [],
    "sig": "GraphRGB|MotionAlphaStop|MotionMoveStop|MotionMoveZStop|PrimSetAlpha|PrimSetRS|PrimSetZ",
-   "purpose": "显示层复位：`GraphRGB` + `MotionAlphaStop`/`MotionMove*` 停掉图元动画并复位状态（g70/g116/g161）",
-   "purpose_evidence": "0x3DB1F 126 条指令；syscall GraphRGB、MotionAlphaStop、MotionMove*；写 global[70]/[116]/[161]；76 个调用点（含立绘三件套 0x0E4ED/0x0E717）",
-   "purpose_next": "g161 的含义（层号？）未定",
-   "purpose_confidence": "G"
+   "purpose": "**背景图元装载器（prim 186，9 参）**：`g116 = true` → 对 prim 186 停三类 motion（`MotionMoveStop`/`MotionMoveZStop`/`MotionAlphaStop`）并调 `0x36C84`（帧动画停止 + alpha 设置）→ **9 参缺省化**：`arg2`→0、`arg3`→90（否则 +90）、`arg4`→2000、`arg5`→0、`arg6`→2100、`arg7`→`1280/2 = 640`、`arg8`→`720/2 + 50 = 410` → `g161 = 0` → `0x235C9(186)`（释放三连）→ `0x3E0E5(arg1, 1, false×5, arg9)`（场景切换/装图 9 参）→ 坐标换算 `0x3635D`(恒等) / `0x36364`(FloatToInt) / `0x35AB7`(坐标缩放) → `0x35D14(186, arg2, arg3)`（坐标设置）→ `PrimSetZ(186, arg4)` / `PrimSetRS(186, arg5, arg6)` / `PrimSetAlpha(186, 255)` → `0x3F6A0(0, 0, -200, false)`（画面参数）→ `GraphRGB(186, g193, g194, g195)` → `g70 = 0`。",
+   "purpose_evidence": "initstack[9,2]（args 槽 246..254 = arg1..arg9）；函数体 0x3DB1F..0x3DC48（126 条）。0x3DB22 `g116 = true`；0x3DB26 `PrimSetAlpha`? 次序：0x3DB29 `syscall 49` MotionMoveStop(186)、0x3DB2F `syscall 58` MotionMoveZStop(186)、0x3DB35 `syscall 43` MotionAlphaStop(186)，随后 0x3DB38 `call 0x36C84`；0x3DB3D `pushint16 186` + `copystack 1`（local1 = 186）。缺省化：0x3DB42 `arg2 == false` → 0（0x3DB5A/`arg7 == 600` 两支都置 0）；0x3DB63 `arg3 == false` → 90，否则 0x3DB78 `arg3 += 90`；0x3DB7F `arg4 == false` → 2000；0x3DB8D `arg5 == false` → 0；0x3DB9A `arg6 == false` → 2100；0x3DBA8 `arg7 == false` → `1280/2`（0x3DBB6 `div`）；0x3DBB9 `arg8 == false` → `720/2 + 50`（0x3DBC7 `div` + 0x3DBCA `add`）。0x3DBCD `g161 = 0`；0x3DBD5 `call 0x235C9`（图元 186 释放三连）；0x3DBDA..0x3DBE3 `arg1, 1, false×5, arg9` → 0x3DBE5 `call 0x3E0E5`；0x3DBEE `call 0x3635D`(local1, arg7) / 0x3DBF8 `call 0x36364`(local1, arg8) → 各 `pushtemp`；0x3DBFF `call 0x35AB7`(local1, arg2, false)；0x3DC0A `call 0x35D14`(local1, arg2, arg3)；0x3DC13 `PrimSetZ(186, arg4)` / 0x3DC1C `PrimSetRS(186, arg5, arg6)` / 0x3DC24 `PrimSetAlpha(186, 255)`；0x3DC27..0x3DC2F `0, 0, 200, neg, false` → 0x3DC30 `call 0x3F6A0`；0x3DC40 `GraphRGB(186, g193, g194, g195)`；0x3DC45 `g70 = 0`；`ret`。",
+   "purpose_next": "9 个形参的\"名字\"仍未定（只有缺省值与用法：arg4→PrimSetZ、arg5/arg6→PrimSetRS、arg7/arg8→坐标→0x35D14、arg3→+90、arg2→PrimSetXY 第二参）；`0x3E0E5`（场景切换/装图 9 参）与 `0x36C84` 的形参未读；`syscall 49/58/43` 三个 stop 的返回值被丢弃这点没深究",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x3DC4A",
@@ -46731,10 +46731,10 @@
    "immediates_n": 2,
    "strings": [],
    "sig": "(none)",
-   "purpose": "演出参数设置：置 global[17]=true 作门控，缺省化 arg1/arg3 后写 global[798]/[799]，结束清 global[17]",
-   "purpose_evidence": "0x3F6A3 global[17]=true；0x3F6B0 arg1 缺省 1；0x3F6BD global[797] 作 arg3 缺省；0x3F712 global[798]=arg2、0x3F717 global[799]=arg3；0x3F71A global[17]=false；56 条指令、1,035 调用点",
-   "purpose_next": "global[797]/[798]/[799] 的读者未定，下一步找 pushglobal 797/798/799",
-   "purpose_confidence": "G"
+   "purpose": "**画面/演出参数设置（4 参，带记忆）**：`g17 = true`（门控）→ 缺省化：`arg4`（第 4 参）false→`1`、`arg1`/`arg2`/`arg3` false→`g797`/`g798`/`g799`（**上次的值，即\"记忆\"**）→ 若 `g1575 == true && arg4 != 0` 先调 `0x3F8CA(arg3, false, false)`（图元 alpha/淡入设置）→ 调 `0x36086(arg1, arg2, arg3, 1, 1, false)`（浮点转整数 + V3DMotion 的包装）→ 把 `arg1`/`arg2`/`arg3` 写回 **`g797`/`g798`/`g799`** → `g17 = false`。被 **1035 个调用点**使用，是本引擎\"画面参数\"的总闸。",
+   "purpose_evidence": "initstack[4,0]（args 槽 251..254 = arg1..arg4）；函数体 0x3F6A0..0x3F71E（56 条）。0x3F6A3 `pushtrue` → 0x3F6A4 `popglobal 17`；0x3F6A7..0x3F6AB：`arg4 == false` → 0x3F6B0 `pushint8 1` + `copystack 254`（缺省 1）；0x3F6B4..0x3F6B8：`arg1 == false` → 0x3F6BD `pushglobal 797` + `copystack 251`；0x3F6C2..0x3F6C6：`arg2 == false` → 0x3F6CB `pushglobal 798` + `copystack 252`；0x3F6D0..0x3F6D4：`arg3 == false` → 0x3F6D9 `pushglobal 799` + `copystack 253`；门控 0x3F6DE `pushglobal 1575` + `pushtrue` + `eq` + `jmpcond`，0x3F6E8 `arg4 != 0` 再与一次 → 为真时 0x3F6F2..0x3F6F6 `arg3, false, false` → 0x3F6F6 `call 0x3F8CA`；无条件 0x3F6FB..0x3F705 压 `arg1, arg2, arg3, 1, 1, false` → 0x3F706 `call 0x36086`；回写 0x3F70B `arg1→g797` / 0x3F710 `arg2→g798` / 0x3F715 `arg3→g799`；0x3F71B `g17 = false`；`ret`。",
+   "purpose_next": "`g1575` 的语义（只在本函数里当门控，写点未查）；`0x3F8CA`（alpha/淡入）与 `0x36086`（FloatToInt + V3DMotion）的形参表未读；`g797/g798/g799` 三个\"记忆\"全局的其它读写点未查（本函数是它们唯一的写点之一）",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x3F720",
