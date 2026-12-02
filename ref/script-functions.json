@@ -42032,10 +42032,10 @@
    "immediates_n": 3,
    "strings": [],
    "sig": "(none)",
-   "purpose": "CG/回想表操作（`garr[1368]/[1370]`，68 条指令）",
-   "purpose_evidence": "garr 1368/1370；9 调用点",
-   "purpose_next": null,
-   "purpose_confidence": "G"
+   "purpose": "CG/回想表的进度统计（1 参）：把 `arg1`（false 或 0 时用 `g894`）当作类别 id，遍历长度 `g1358` 的 `garr[1368]`，统计该 id 出现的次数与其中 `garr[1370]` 为 true 的次数，返回「已看百分比」（`已看×100 / 出现次数`，整数除；出现 0 次返回 0）—— 用 `ret2` 带返回值",
+   "purpose_evidence": "initstack[1,4]；0x2A0E9/0x2A0ED/0x2A0F1 三个计数器清零（slot1/2/3）。id 归一：0x2A0F8 `eq`（arg1 == false）+ 0x2A0FC `eq` + 0x2A0FD `logor` + 0x2A102 `eq` + 0x2A103 `logor` + 0x2A104 `jmpcond 0x2A113`（任一成立 → 0x2A109 `pushglobal 894` + 0x2A10C `copystack 0`；否则 0x2A113 `pushstack 254` + 0x2A115 `copystack 0`）。循环：0x2A119 `pushglobal 1358` + 0x2A11C `lt` + 0x2A11D `jmpcond 0x2A155`；0x2A124 `garr_read`（garr[1368][i] == id）→ 0x2A12A `jmpcond 0x2A149`，命中 0x2A133 `add` + 0x2A134 `copystack 2`；再 0x2A138 `garr_read`（garr[1370][i] == true）→ 0x2A13D `jmpcond 0x2A149`，命中 0x2A147 `copystack 3`；0x2A14B `pushint8 1` + 0x2A14D `add` + 0x2A14E `copystack 1` + 0x2A150 `jmp 0x2A117`。结果：0x2A159 `eq`（计数为 0）→ 0x2A15F `pushint8 0` + 0x2A161 `copystack 0`；否则 0x2A16A `pushint8 100` + 0x2A16C `mul` + 0x2A16D `pushstack 2` + 0x2A16F `div` + 0x2A170 `copystack 0`；0x2A172 `pushstack 0` + 0x2A174 `ret2`",
+   "purpose_next": "① `g894`（默认类别）的语义未查；② `garr[1368]`（类别 id 列）与 `garr[1370]`（已看标志列）的其余列（1369/1371…）未读，整张回想表的列定义还缺；③ 调用方如何用这个百分比（画进度条还是解锁判定）未查",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x2A1ED",
@@ -47617,10 +47617,10 @@
     "voice/"
    ],
    "sig": "AudioLoad|AudioPlay|AudioStop|AudioVol|IntToText",
-   "purpose": "语音播放包装：`voice/` + `AudioLoad`/`AudioPlay`/`AudioStop`，状态写 `global[282]`",
-   "purpose_evidence": "syscall AudioLoad、AudioPlay、AudioStop；字符串 voice/；写 g282；9 调用点",
-   "purpose_next": null,
-   "purpose_confidence": "G"
+   "purpose": "语音播放器（2 参）：`g5 != true` 直接返回；`arg1 == false` ⇒ 只 `AudioStop(g212, arg2)` 后返回；否则把 `arg1` 格式化成 **8 位补零** 接在 `voice/` 后，用通道 `g212`、音量 `g282`（≤0 视作 0）先 `AudioStop(g212,2000)` 再 `AudioLoad`、最后按需 `AudioPlay`；**跳过模式**（`g1566==1` 且菜单态 `g200 != true`）时只加载不播放；`g1558 == 0` 时整段跳过",
+   "purpose_evidence": "initstack[2,6]；0x423D4 `pushglobal 5` + 0x423D9 `jmpcond 0x423DF` → 0x423DE `ret`。0x423E0 `copystack 3`（local3=false）；0x423E2 `pushstack 253` + 0x423E5 `eq`（arg1==false）+ 0x423E6 `jmpcond 0x423F4` → 0x423EE `pushstack 254` + 0x423F0 `syscall 4`（AudioStop g212,arg2）+ ret。0x423F8 `neq`（arg2 != 1）+ 0x423F9 `jmpcond 0x42401` → 0x423FF `copystack 254`（=false）。跳过判定：0x42406 `eq`（g1566==1）+ 0x4240B `neq`（g200 != true）+ 0x4240C `logand` + 0x4240D `jmpcond 0x42415` → 0x42412 `pushtrue` + 0x42413 `copystack 3`。主体门槛：0x42418 `pushint8 0` + 0x4241A `neq` + 0x4241B `jmpcond 0x42478`（g1558==0 直接 ret）→ 0x42426 `syscall 4`（AudioStop g212,2000）→ 0x42429 `pushstring` 'voice/' + 0x42432 `copystack 0` → 0x42436 拼接 + 0x4243A `syscall 24`（IntToText arg1,8）+ 0x4243E `add` + 0x4243F `copystack 0` → 0x42441 `pushglobal 282` + 0x42444 `copystack 5`；0x4244B `le`（g282<=0）→ 0x42453 `popglobal 282`（=0）→ 0x4245C `syscall 6`（AudioVol g212,local5,false）→ 0x42464 `syscall 0`（AudioLoad g212,local0）→ 0x4246A `neq`（local3 != true）+ 0x4246B `jmpcond 0x42478` → 0x42475 `syscall 1`（AudioPlay g212,arg2）；0x42478 `ret`",
+   "purpose_next": "① `g5`（语音总开关）与 `g1558`（语音功能开关）语义未证；② `g282` 是音量百分比（0..100？）还是档位未证（只证「≤0 时钳到 0」）；③ `arg2` 作为 AudioPlay 的第二参（循环/淡入标记）含义未定；④ 通道号 `g212` 与三套音频寻址的对应（voice 专用通道）需与 §音频文档核对",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x4247A",
@@ -50357,10 +50357,10 @@
    "immediates_n": 10,
    "strings": [],
    "sig": "MotionAnim",
-   "purpose": "动画包装：`MotionAnim` + 写 `global[847]`",
-   "purpose_evidence": "syscall MotionAnim；写 g847；51 条指令；6 调用点",
-   "purpose_next": null,
-   "purpose_confidence": "G"
+   "purpose": "动画组（prim 1521 及其子图元 1523/1524/1525/1526/1527，1 参）：`arg1 == 0` ⇒ 复位 `g847 = 0`；`arg1 == 2` ⇒ 只发一帧 `MotionAnim(1521,1523,1,2)`；其它值且 `g847 != 1` ⇒ 五连 30ms 动画（1524 带 loop=2，1525/1526/1527/1523 无 loop）后 `g847 = 1`（防重入）",
+   "purpose_evidence": "initstack[1,0]；0x5A9EB `pushstack 254` + 0x5A9EF `eq`（==0）+ 0x5A9F0 `jmpcond 0x5A9FF` → 0x5A9F5 `pushint8 0` + 0x5A9F7 `popglobal 847` + 0x5A9FA `jmp 0x5AA68`。==2：0x5AA03 `eq` + 0x5AA04 `jmpcond 0x5AA1B` → 0x5AA09 `pushint16 1521` + 0x5AA0C `pushint16 1523` + 0x5AA13 `syscall 45`（MotionAnim 1,2）+ 0x5AA16 `jmp 0x5AA68`。其它：0x5AA1E `pushint8 1` + 0x5AA20 `neq` + 0x5AA21 `jmpcond 0x5AA68`（g847==1 时直接返回）→ 0x5AA30 `syscall 45`（1521,1524,30,2）→ 0x5AA3C `syscall 45`（1521,1525,30,false）→ 0x5AA48（1521,1526,30,false）→ 0x5AA54（1521,1527,30,false）→ 0x5AA60（1521,1523,30,false）→ 0x5AA63 `pushint8 1` + 0x5AA65 `popglobal 847`；0x5AA68 `ret`",
+   "purpose_next": "① 与 `0x5A862`/`0x5A8E4`/`0x5A966`（prim 1500/1507/1514 的动画组）同模板，唯独本条是 5 连且首帧带 loop=2；`g847` 是该组的防重入标志，消费端未扫；② 组内子图元 1523..1527 对应哪个面板（从 0x59F13 的按钮对 1522/1521 推，可能是第 4 个按钮）未证",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x5AA6A",
@@ -52546,10 +52546,10 @@
    "immediates_n": 9,
    "strings": [],
    "sig": "(none)",
-   "purpose": "garr 表行读取/写入（`garr[1336]`，77 条指令，20 调用点）",
-   "purpose_evidence": "garr 1336；0x678BC 77 条指令；20 调用点",
-   "purpose_next": "与 OPTION 定义表（garr 1336..1357）的关系未定，下一步读 0x678BC..0x67900",
-   "purpose_confidence": "G"
+   "purpose": "图形对象表的逐行播放器：按长度 `g1314` 遍历对象表 `garr[1336]`，每行取类型码分派到 5 个处理器 —— 1/2/3/4 → `0x67313`、5 → `0x67350`、10 → `0x6741E`、11 → `0x67488`、12 → `0x67453`（后三者分别把常量 2501/250x/2503 作为 sprite 类型号）；处理器从 `garr[1337]~garr[1344]` 取该行参数去配置图元",
+   "purpose_evidence": "initstack[0,1]；0x678BF `pushint8 0` + 0x678C1 `copystack 0`（i=0）→ 0x678C5 `pushglobal 1314` + 0x678C8 `lt` + 0x678C9 `jmpcond 0x6799D`（循环上界）→ 0x678D0 `garr_read`（garr[1336][i]）与 1 比较 0x678D5 `eq` + 0x678D6 `jmpcond 0x678E7`，命中 0x678DD `call 0x67313`；2（0x678EE `eq`）→ 0x678F6 `call 0x67313`；5（0x67907 `eq`）→ 0x6790F `call 0x67350`；3（0x67920 `eq`）→ 0x67928 `call 0x67313`；4（0x67939 `eq`）→ 0x67941 `call 0x67313`；10（0x67952 `eq`）→ 0x6795A `call 0x6741E`；11（0x6796B `eq`）→ 0x67973 `call 0x67488`；12（0x67984 `eq`）→ 0x6798C `call 0x67453`；每支都以 `jmp 0x67991` 收口；0x67991 `pushstack 0` + 0x67993 `pushint8 1` + 0x67995 `add` + 0x67996 `copystack 0`（i += 1）+ 0x67998 `jmp 0x678C3`；0x6799D `ret`",
+   "purpose_next": "① `0x67350`（类型 5 的处理器，85 条）仍是 G，未读；② 类型 6..9 在本函数里没有分支（落到无操作），这四种类型是否存在、由谁处理未查；③ 各类型码的语义（1/2/3/4 共用 `0x67313` 说明类型只影响 2500 段常量）未与素材表核对",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x6799F",
@@ -55108,10 +55108,10 @@
    "immediates_n": 9,
    "strings": [],
    "sig": "PrimSetSprt|PrimSetUV|PrimSetWH",
-   "purpose": "图元 sprite 配置：按 arg2==99999 取特殊值 12，再 `PrimSetSprt`/`PrimSetUV`/`PrimSet*`",
-   "purpose_evidence": "0x70548 arg2==99999 → 0x70555 本地=12；0x7055E 本地=arg2；0x70562 arg1==1 分支；syscall PrimSetSprt、PrimSetUV、PrimSet*；18 调用点",
-   "purpose_next": "99999 特殊值含义未定，下一步读 0x7056C..0x70600",
-   "purpose_confidence": "G"
+   "purpose": "图标/立绘 sprite 的 UV 切片器（4 参）：`arg3`（槽 253）为项号，等于 99999 时取 12；`arg4`（槽 254）==1 时按「28×20 格、UV 基址 778、步长 28」切，否则按「16×19 格、UV 基址 760、步长 16」切；两种版面都先 `PrimSetSprt(arg1, arg2, false, false)`",
+   "purpose_evidence": "initstack[4,1]；0x70548 `pushstack 253` + 0x7054A `pushint32 99999` + 0x7054F `eq` + 0x70550 `jmpcond 0x7055E`：不等时 0x70555 `pushint8 12` + 0x70557 `copystack 0`，否则 0x7055E `pushstack 253` + 0x70560 `copystack 0`。版面 A（arg4==1）：0x70567 `jmpcond 0x70593`（为真走 0x7056C 支）→ 0x70572 `syscall 85`（PrimSetSprt 槽251,槽252,false,false）→ 0x70579 `pushint8 28` + 0x7057D `mul` + 0x7057E `add`（=28×项号）+ 0x7057F `pushint16 778`（UV 基址）→ 0x70582 `syscall 88`（PrimSetUV）→ 0x7058B `syscall 89`（PrimSetWH 28,20）；版面 B：0x70599 `syscall 85` → 0x705A0 `pushint8 16` + 0x705A4 `mul`（=16×项号）+ 0x705A6 `pushint16 760` → 0x705A9 `syscall 88` → 0x705B2 `syscall 89`（16,19）；0x705B5 `ret`",
+   "purpose_next": "① 两套 UV 基址/步长（778/28/28×20 与 760/16/16×19）对应的图集是哪两张（图标集 vs 立绘集）未查，需结合 `0x234A3` 的装载记录；② 项号 99999 → 12 的语义（「无图/空白格」还是「特殊项」）未证；③ `arg2`（槽252）传给 PrimSetSprt 的是 graphSlot，其来源未追",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x705B7",
@@ -61284,10 +61284,10 @@
     "EF_syouki"
    ],
    "sig": "MotionMoveStop|PrimSetAlpha|PrimSetBlend|PrimSetZ|ThreadExit|ThreadStart",
-   "purpose": "立绘差分/特效包装：显示素材 `EF_syouki`",
-   "purpose_evidence": "体内 pushstring 'EF_syouki'；同族形状（素材名 + 图元设置 + 显示）",
-   "purpose_next": null,
-   "purpose_confidence": "G"
+   "purpose": "特效 `EF_syouki` 的开关（1 参）：`arg1 == 1` ⇒ 把 prim 453（素材组 11，alpha 128）与 prim 452（素材组 5，alpha 196）装到 (700,437)、Z=300、blend=1，并启动线程 13/14；`arg1 != 1` ⇒ 结束线程 13/14、停两个 prim 的位移、调 `0x4F4B6(0)` 收尾",
+   "purpose_evidence": "initstack[1,0]；0x7C0E7 `pushstack 254` + 0x7C0EB `eq 1` + 0x7C0EC `jmpcond 0x7C196`（开/关分派）。开：0x7C103 `call 0x2354B`(453,'EF_syouki',11,false) → 0x7C10E `syscall 77`（PrimSetAlpha 453,128）→ 0x7C114 `pushint16 1400` + 0x7C117 `pushint8 2` + 0x7C119 `div`（700）+ 0x7C11A `pushint16 875` + 0x7C11F `div`（437）→ 0x7C121 `call 0x35AB7`(453,700,437,false) → 0x7C12C `syscall 91`（PrimSetZ 453,300）→ 0x7C134 `syscall 78`（PrimSetBlend 453,1）；0x7C149 `call 0x2354B`(452,'EF_syouki',5,false) → 0x7C154 `PrimSetAlpha 452,196` → 0x7C167 `call 0x35AB7`(452,700,437) → 0x7C172 `PrimSetZ 452,300` → 0x7C17A `PrimSetBlend 452,1` → 0x7C184 `syscall 136`（ThreadStart 13, 508341=0x7C1B5）→ 0x7C18E `syscall 136`（ThreadStart 14, 508455=0x7C227）。关：0x7C198 `syscall 132`（ThreadExit 13）、0x7C19D `ThreadExit 14`、0x7C1A3 `syscall 49`（MotionMoveStop 452）、0x7C1A9（453）、0x7C1AE `call 0x4F4B6`(0)；0x7C1B3 `ret`",
+   "purpose_next": "① 两个线程 0x7C1B5 / 0x7C227 本体未读（它们是 `EF_syouki` 的帧动画/抖动驱动）；② `EF_syouki` 是哪个特效（「生气」还是「阴影」）未与素材表核对，命名只作线索；③ `0x4F4B6`（118 条，G）是位移停止四连，未读",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x7C1B5",

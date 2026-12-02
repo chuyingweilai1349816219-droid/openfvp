@@ -1,8 +1,8 @@
 {
  "schema": "fvp-remaining-g-types-v1",
  "note": "由 scripts/classify-remaining-g.py 生成：对 purpose_confidence == \"G\" 的函数按 opcode 画像机器分类，口径见脚本 docstring，可用 --check 复算校验。",
- "total_functions": 242,
- "total_instr": 122272,
+ "total_functions": 236,
+ "total_instr": 121883,
  "types": [
   {
    "key": "A",
@@ -75,8 +75,8 @@
   {
    "key": "L",
    "name": "图元装载/演出包装",
-   "count": 61,
-   "instr": 15206,
+   "count": 60,
+   "instr": 15155,
    "entries": [
     {
      "fn": "0x6478E",
@@ -377,11 +377,6 @@
      "fn": "0x78EF2",
      "instr": 52,
      "callers": 2
-    },
-    {
-     "fn": "0x70545",
-     "instr": 51,
-     "callers": 18
     }
    ]
   },
@@ -524,8 +519,8 @@
   {
    "key": "J",
    "name": "位移动画执行器",
-   "count": 42,
-   "instr": 8839,
+   "count": 40,
+   "instr": 8718,
    "entries": [
     {
      "fn": "0x3EC8C",
@@ -718,19 +713,9 @@
      "callers": 2
     },
     {
-     "fn": "0x7C0E4",
-     "instr": 70,
-     "callers": 10
-    },
-    {
      "fn": "0x3F25A",
      "instr": 57,
      "callers": 1
-    },
-    {
-     "fn": "0x5A9E8",
-     "instr": 51,
-     "callers": 6
     },
     {
      "fn": "0x5AA6A",
@@ -908,8 +893,8 @@
   {
    "key": "Q",
    "name": "纯脚本逻辑(无 syscall)",
-   "count": 24,
-   "instr": 5618,
+   "count": 23,
+   "instr": 5541,
    "entries": [
     {
      "fn": "0x28312",
@@ -1005,11 +990,6 @@
      "fn": "0x72ADB",
      "instr": 78,
      "callers": 1
-    },
-    {
-     "fn": "0x678BC",
-     "instr": 77,
-     "callers": 20
     },
     {
      "fn": "0x6F14D",
@@ -1192,8 +1172,8 @@
   {
    "key": "K",
    "name": "音频设置/播放控制",
-   "count": 4,
-   "instr": 2346,
+   "count": 3,
+   "instr": 2274,
    "entries": [
     {
      "fn": "0x26A63",
@@ -1206,11 +1186,6 @@
      "callers": 1
     },
     {
-     "fn": "0x423D1",
-     "instr": 72,
-     "callers": 9
-    },
-    {
      "fn": "0x3B180",
      "instr": 61,
      "callers": 1
@@ -1220,8 +1195,8 @@
   {
    "key": "G",
    "name": "纯状态机/标志计算",
-   "count": 8,
-   "instr": 2219,
+   "count": 7,
+   "instr": 2151,
    "entries": [
     {
      "fn": "0x69E2B",
@@ -1252,11 +1227,6 @@
      "fn": "0x733A6",
      "instr": 81,
      "callers": 1
-    },
-    {
-     "fn": "0x2A0E6",
-     "instr": 68,
-     "callers": 9
     },
     {
      "fn": "0x724E6",
