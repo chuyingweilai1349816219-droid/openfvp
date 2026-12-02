@@ -18,6 +18,11 @@
 - ⇒ **忠实语义第一次在桌面壳走到脚本侧 UI**（此前一直停在 FAVORITE splash）。
 - **两个待查（`?`）**：① 右侧标题菜单未收起，叠在 OPTION 界面上；② 选项值大量空白
   （层 12..19 收到文本，但 `2 drawn / 5 bound`，多数绑定图元未被画出）。
+- **顺带修的统计 bug**：桌面日志出现 `unimpl cmds 1 distinct: 147`，但 `WindowMode(147)` 明明已实现
+  （模式 0/1 返回值、2 查询、−1/3..6 只记录）—— 原因是 `case 147` 在"不返回值"的分支里 `break` 掉，
+  落到帧尾的未实现统计。修法：`argc >= 1` 时一律 `return`（仅在 `fvp_vm_window_mode` 返回 1 时写 `temp`）。
+  修后 `verify_win32_shell` 恢复 **9/9**，`test_windowmode` 23 项、`tests/compare.py` 仍全过。
+
 - **诚实负面**：这两个问题都可能让界面"看起来不对"，目前还不能判断是脚本行为还是渲染缺口。
 - **回归**：`tests/compare.py` 仍 **PASS**；`verify_win32_shell` 9 项全过。
 

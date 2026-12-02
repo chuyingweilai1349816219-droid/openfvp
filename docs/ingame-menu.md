@@ -3083,3 +3083,10 @@ exit           code=0 steps=2353786
 2. **选项值大量空白**：日志显示层 12..19 都收到了文本（`a=3 b=16`），但
    `text prims 2 drawn, 5 bound` —— 这些文本窗口绑定的图元只有 2 个被画出来。
    可能是这些值本来就由脚本用图片/滑条绘制（文本只是辅助），也可能是它们的图元 draw/alpha 还是 0。
+
+**本轮顺带修掉一个统计 bug**：桌面日志里出现 `unimpl cmds 1 distinct: 147` —— 但 `WindowMode(147)`
+明明是**已实现**的（模式 0/1 返回值、2 查询、−1/3..6 只记录）。原因是 `case 147` 在"不返回值的分支"
+里 `break` 掉了，落到帧尾的"未实现命令"统计。修法：`argc >= 1` 时无论哪条分支都 `return`
+（把 `fvp_vm_window_mode` 的返回值写进 `temp` 只在它返回 1 时做）。修后
+`verify_win32_shell` 的「无未实现命令」一项恢复通过（9/9），`test_windowmode` 23 项仍全过、
+`tests/compare.py` 仍 PASS。

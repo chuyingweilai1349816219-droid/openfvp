@@ -2688,11 +2688,17 @@ void fvp_syscall(FvpVM *vm, FvpThread *t, uint16_t cid)
         break;
     case 147: {
         FvpValue out;
-        if (argc >= 1 && fvp_vm_window_mode(vm, &args[0], &out)) {
-            t->temp = out;   /* 模式 0/1 返回该值；模式 2 返回当前值 */
-            return;
+
+        /* WindowMode 是**已实现**命令：模式 0/1 返回该值、模式 2 返回当前值（当前=2 时 −1）；
+         * 模式 −1 / 3..6 只记录、不写返回值；越界/非 int 整条忽略（连记录也不做）。
+         * 无论哪条分支都必须 `return` —— 否则会被算进"未实现命令"统计
+         * （2026-12-03 桌面壳日志里 `unimpl cmds 147` 就是这么来的，而它其实已实现）。 */
+        if (argc >= 1) {
+            if (fvp_vm_window_mode(vm, &args[0], &out)) {
+                t->temp = out;
+            }
         }
-        break;
+        return;
     }
     case 17:
         if (argc >= 1) {
