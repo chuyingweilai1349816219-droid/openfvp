@@ -2029,10 +2029,10 @@ static void render_sprite(Gfx *g, GfxPrim *p, const GfxXf *xf)
         rh = py_round((double)ch * scy);
         if (getenv("FVP_DBG_SPRITE") != NULL) {
             fprintf(stderr,
-                    "sprite step=%llu name=%s img_xy=%d,%d prim_xy=%d,%d "
+                    "sprite step=%llu id=%d name=%s img_xy=%d,%d prim_xy=%d,%d "
                     "img_wh=%dx%d scale=%.4f,%.4f rw,rh=%d,%d "
                     "gx,gy=%.1f,%.1f anchor=%d alpha=%d z=%d\n",
-                    (unsigned long long)g_dbg_steps, s->name,
+                    (unsigned long long)g_dbg_steps, (int)p->id, s->name,
                     s->tex->img.x, s->tex->img.y, p->x, p->y, cw, ch, scx,
                     scy, rw, rh, gx, gy, g->sprite_anchor,
                     (int)p->alpha, (int)p->z);
