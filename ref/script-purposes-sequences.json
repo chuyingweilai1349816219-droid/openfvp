@@ -2,7 +2,7 @@
  "schema": "fvp-script-purposes-sequences/1",
  "source": "iroseka.hcb（完全没有 jmp/jmpcond 的 G 函数）",
  "rule": "no jmp/jmpcond at all; operands limited to literals / pushglobal / pushstack(args) / arithmetic; garr_*/pushtemp/copystack/pushfloat/poplocal excluded",
- "count": 44,
+ "count": 63,
  "functions": [
   "0x004CE",
   "0x0E4ED",
@@ -10,16 +10,22 @@
   "0x0E75B",
   "0x2382F",
   "0x23B9A",
+  "0x23BEA",
   "0x269E3",
+  "0x29C66",
   "0x2A8C4",
   "0x321EA",
   "0x322B3",
+  "0x35CF2",
+  "0x36086",
+  "0x360B3",
   "0x3646D",
   "0x3695E",
   "0x36F72",
   "0x37084",
   "0x3AA78",
   "0x3EC40",
+  "0x3F2FE",
   "0x414BF",
   "0x4236E",
   "0x42606",
@@ -37,15 +43,28 @@
   "0x669A4",
   "0x66C05",
   "0x66F0A",
+  "0x67313",
+  "0x67488",
   "0x678A7",
   "0x699A0",
   "0x69A3E",
   "0x6D7B7",
   "0x6DF5C",
+  "0x6E1BA",
+  "0x6E41C",
   "0x6E459",
   "0x70993",
+  "0x70B27",
+  "0x70D5F",
+  "0x70E50",
+  "0x72BCC",
+  "0x73196",
+  "0x731EE",
+  "0x73F9E",
+  "0x73FC2",
   "0x74036",
   "0x74185",
+  "0x741E0",
   "0x756E2",
   "0x76467"
  ],
@@ -344,6 +363,50 @@
     ]
    ]
   },
+  "0x23BEA": {
+   "purpose": "**直序调用序列（无分支，13 条指令 / 2 次调用）**：1) `SaveCreate(0, g863)`；2) `slot0 = <ret>`；3) `SaveCreate(2, g227)`；4) `slot0 = <ret>`。",
+   "evidence": "0x23BEA `initstack[0, 1]`；函数体 0x23BEA..0x23C04（13 条，**无 jmp/jmpcond**）；逐条：0x23BF2 `SaveCreate(0, g863)`；0x23BF6 `slot0 = <ret>`；0x23BFD `SaveCreate(2, g227)`；0x23C01 `slot0 = <ret>`；`ret`。",
+   "confidence": "A",
+   "next": null,
+   "instr": 13,
+   "calls": 2,
+   "steps": [
+    [
+     "0x23BF2",
+     "syscall",
+     "SaveCreate",
+     [
+      "0",
+      "g863"
+     ]
+    ],
+    [
+     "0x23BF6",
+     "store",
+     "slot0",
+     [
+      "<ret>"
+     ]
+    ],
+    [
+     "0x23BFD",
+     "syscall",
+     "SaveCreate",
+     [
+      "2",
+      "g227"
+     ]
+    ],
+    [
+     "0x23C01",
+     "store",
+     "slot0",
+     [
+      "<ret>"
+     ]
+    ]
+   ]
+  },
   "0x269E3": {
    "purpose": "**直序调用序列（无分支，5 条指令 / 1 次调用）**：1) `0x73060(arg1)`。",
    "evidence": "0x269E3 `initstack[1, 0]`；函数体 0x269E3..0x269EE（5 条，**无 jmp/jmpcond**）；逐条：0x269E8 `0x73060(arg1)`；`ret`。",
@@ -358,6 +421,591 @@
      "0x73060",
      [
       "arg1"
+     ]
+    ]
+   ]
+  },
+  "0x29C66": {
+   "purpose": "**直序调用序列（无分支，446 条指令 / 20 次调用）**：1) `slot0 = 1`；2) `0x6D830(false)`；3) `g1436 = 2600`；4) `0x24124(9, 0, 2501, 40, 90, 0, 0, 900, 180, false, false, false, false, false, 1, 0, 1, 101, false, false, false, false)`；5) `0x24124(9, 0, 2501, 40, 285, 0, 540, 900, 180, false, false, false, false, false, 1, 0, 1, 102, false, false, false, false)`；6) `0x24124(9, 0, 2501, 40, 480, 900, 0, 900, 180, false, false, false, false, false, 1, 0, 1, 103, false, false, false, false)`；7) `0x24124(9, 0, 2501, 40, 675, 900, 540, 900, 180, false, false, false, false, false, 1, 0, 1, 104, false, false, false, false)`；8) `0x24124(9, 0, 2502, 40, 870, 0, 0, 900, 180, false, false, false, false, false, 1, 0, 1, 105, false, false, false, false)`；9) `0x24124(9, 0, 2502, 980, 90, 0, 540, 900, 60, false, false, false, false, false, 1, 0, 1, 100, false, false, false, false)`；10) `0x24124(9, 0, 2503, 980, 165, 0, 0, 900, 60, false, false, false, false, false, 1, 0, 1, 1, false, false, false, false)`；11) `0x24124(9, 0, 2503, 980, 240, 0, 180, 900, 60, false, false, false, false, false, 1, 0, 1, 2, false, false, false, false)`；12) `0x24124(9, 0, 2503, 980, 315, 0, 360, 900, 60, false, false, false, false, false, 1, 0, 1, 3, false, false, false, false)`；13) `0x24124(9, 0, 2503, 980, 390, 0, 540, 900, 60, false, false, false, false, false, 1, 0, 1, 4, false, false, false, false)`；14) `0x24124(9, 0, 2503, 980, 465, 0, 720, 900, 60, false, false, false, false, false, 1, 0, 1, 5, false, false, false, false)`；15) `0x24124(9, 0, 2503, 980, 540, 0, 900, 900, 60, false, false, false, false, false, 1, 0, 1, 6, false, false, false, false)`；16) `0x24124(9, 0, 2503, 980, 615, 900, 0, 900, 60, false, false, false, false, false, 1, 0, 1, 7, false, false, false, false)`；17) `0x24124(9, 0, 2503, 980, 690, 900, 180, 900, 60, false, false, false, false, false, 1, 0, 1, 8, false, false, false, false)`；18) `0x24124(9, 0, 2503, 980, 765, 900, 360, 900, 60, false, false, false, false, false, 1, 0, 1, 9, false, false, false, false)`；19) `0x24124(9, 0, 2503, 980, 840, 900, 540, 900, 60, false, false, false, false, false, 1, 0, 1, 10, false, false, false, false)`；20) `0x24124(9, 0, 2503, 980, 915, 900, 720, 900, 60, false, false, false, false, false, 1, 0, 1, 11, false, false, false, false)`；21) `0x24124(9, 0, 2503, 980, 990, 900, 900, 900, 60, false, false, false, false, false, 1, 0, 1, 12, false, false, false, false)`；22) `0x24124(12, 0, 2502, 1700, 20, 900, 0, 180, 40, false, false, false, true, false, 1, 0, 1, 65535, false, false, false, false)`。",
+   "evidence": "0x29C66 `initstack[0, 1]`；函数体 0x29C66..0x29FD4（446 条，**无 jmp/jmpcond**）；逐条：0x29C6B `slot0 = 1`；0x29C6E `0x6D830(false)`；0x29C76 `g1436 = 2600`；0x29C9F `0x24124(9, 0, 2501, 40, 90, 0, 0, 900, 180, false, false, false, false, false, 1, 0, 1, 101, false, false, false, false)`；0x29CCC `0x24124(9, 0, 2501, 40, 285, 0, 540, 900, 180, false, false, false, false, false, 1, 0, 1, 102, false, false, false, false)`；0x29CF9 `0x24124(9, 0, 2501, 40, 480, 900, 0, 900, 180, false, false, false, false, false, 1, 0, 1, 103, false, false, false, false)`；0x29D27 `0x24124(9, 0, 2501, 40, 675, 900, 540, 900, 180, false, false, false, false, false, 1, 0, 1, 104, false, false, false, false)`；0x29D53 `0x24124(9, 0, 2502, 40, 870, 0, 0, 900, 180, false, false, false, false, false, 1, 0, 1, 105, false, false, false, false)`；0x29D7F `0x24124(9, 0, 2502, 980, 90, 0, 540, 900, 60, false, false, false, false, false, 1, 0, 1, 100, false, false, false, false)`；0x29DAB `0x24124(9, 0, 2503, 980, 165, 0, 0, 900, 60, false, false, false, false, false, 1, 0, 1, 1, false, false, false, false)`；0x29DD8 `0x24124(9, 0, 2503, 980, 240, 0, 180, 900, 60, false, false, false, false, false, 1, 0, 1, 2, false, false, false, false)`；0x29E05 `0x24124(9, 0, 2503, 980, 315, 0, 360, 900, 60, false, false, false, false, false, 1, 0, 1, 3, false, false, false, false)`；0x29E32 `0x24124(9, 0, 2503, 980, 390, 0, 540, 900, 60, false, false, false, false, false, 1, 0, 1, 4, false, false, false, false)`；0x29E5F `0x24124(9, 0, 2503, 980, 465, 0, 720, 900, 60, false, false, false, false, false, 1, 0, 1, 5, false, false, false, false)`；0x29E8C `0x24124(9, 0, 2503, 980, 540, 0, 900, 900, 60, false, false, false, false, false, 1, 0, 1, 6, false, false, false, false)`；0x29EB9 `0x24124(9, 0, 2503, 980, 615, 900, 0, 900, 60, false, false, false, false, false, 1, 0, 1, 7, false, false, false, false)`；0x29EE7 `0x24124(9, 0, 2503, 980, 690, 900, 180, 900, 60, false, false, false, false, false, 1, 0, 1, 8, false, false, false, false)`；0x29F15 `0x24124(9, 0, 2503, 980, 765, 900, 360, 900, 60, false, false, false, false, false, 1, 0, 1, 9, false, false, false, false)`；0x29F43 `0x24124(9, 0, 2503, 980, 840, 900, 540, 900, 60, false, false, false, false, false, 1, 0, 1, 10, false, false, false, false)`；0x29F71 `0x24124(9, 0, 2503, 980, 915, 900, 720, 900, 60, false, false, false, false, false, 1, 0, 1, 11, false, false, false, false)`；0x29F9F `0x24124(9, 0, 2503, 980, 990, 900, 900, 900, 60, false, false, false, false, false, 1, 0, 1, 12, false, false, false, false)`；0x29FCE `0x24124(12, 0, 2502, 1700, 20, 900, 0, 180, 40, false, false, false, true, false, 1, 0, 1, 65535, false, false, false, false)`；`ret`。",
+   "confidence": "A",
+   "next": null,
+   "instr": 446,
+   "calls": 20,
+   "steps": [
+    [
+     "0x29C6B",
+     "store",
+     "slot0",
+     [
+      "1"
+     ]
+    ],
+    [
+     "0x29C6E",
+     "call",
+     "0x6D830",
+     [
+      "false"
+     ]
+    ],
+    [
+     "0x29C76",
+     "store",
+     "g1436",
+     [
+      "2600"
+     ]
+    ],
+    [
+     "0x29C9F",
+     "call",
+     "0x24124",
+     [
+      "9",
+      "0",
+      "2501",
+      "40",
+      "90",
+      "0",
+      "0",
+      "900",
+      "180",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "1",
+      "0",
+      "1",
+      "101",
+      "false",
+      "false",
+      "false",
+      "false"
+     ]
+    ],
+    [
+     "0x29CCC",
+     "call",
+     "0x24124",
+     [
+      "9",
+      "0",
+      "2501",
+      "40",
+      "285",
+      "0",
+      "540",
+      "900",
+      "180",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "1",
+      "0",
+      "1",
+      "102",
+      "false",
+      "false",
+      "false",
+      "false"
+     ]
+    ],
+    [
+     "0x29CF9",
+     "call",
+     "0x24124",
+     [
+      "9",
+      "0",
+      "2501",
+      "40",
+      "480",
+      "900",
+      "0",
+      "900",
+      "180",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "1",
+      "0",
+      "1",
+      "103",
+      "false",
+      "false",
+      "false",
+      "false"
+     ]
+    ],
+    [
+     "0x29D27",
+     "call",
+     "0x24124",
+     [
+      "9",
+      "0",
+      "2501",
+      "40",
+      "675",
+      "900",
+      "540",
+      "900",
+      "180",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "1",
+      "0",
+      "1",
+      "104",
+      "false",
+      "false",
+      "false",
+      "false"
+     ]
+    ],
+    [
+     "0x29D53",
+     "call",
+     "0x24124",
+     [
+      "9",
+      "0",
+      "2502",
+      "40",
+      "870",
+      "0",
+      "0",
+      "900",
+      "180",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "1",
+      "0",
+      "1",
+      "105",
+      "false",
+      "false",
+      "false",
+      "false"
+     ]
+    ],
+    [
+     "0x29D7F",
+     "call",
+     "0x24124",
+     [
+      "9",
+      "0",
+      "2502",
+      "980",
+      "90",
+      "0",
+      "540",
+      "900",
+      "60",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "1",
+      "0",
+      "1",
+      "100",
+      "false",
+      "false",
+      "false",
+      "false"
+     ]
+    ],
+    [
+     "0x29DAB",
+     "call",
+     "0x24124",
+     [
+      "9",
+      "0",
+      "2503",
+      "980",
+      "165",
+      "0",
+      "0",
+      "900",
+      "60",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "1",
+      "0",
+      "1",
+      "1",
+      "false",
+      "false",
+      "false",
+      "false"
+     ]
+    ],
+    [
+     "0x29DD8",
+     "call",
+     "0x24124",
+     [
+      "9",
+      "0",
+      "2503",
+      "980",
+      "240",
+      "0",
+      "180",
+      "900",
+      "60",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "1",
+      "0",
+      "1",
+      "2",
+      "false",
+      "false",
+      "false",
+      "false"
+     ]
+    ],
+    [
+     "0x29E05",
+     "call",
+     "0x24124",
+     [
+      "9",
+      "0",
+      "2503",
+      "980",
+      "315",
+      "0",
+      "360",
+      "900",
+      "60",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "1",
+      "0",
+      "1",
+      "3",
+      "false",
+      "false",
+      "false",
+      "false"
+     ]
+    ],
+    [
+     "0x29E32",
+     "call",
+     "0x24124",
+     [
+      "9",
+      "0",
+      "2503",
+      "980",
+      "390",
+      "0",
+      "540",
+      "900",
+      "60",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "1",
+      "0",
+      "1",
+      "4",
+      "false",
+      "false",
+      "false",
+      "false"
+     ]
+    ],
+    [
+     "0x29E5F",
+     "call",
+     "0x24124",
+     [
+      "9",
+      "0",
+      "2503",
+      "980",
+      "465",
+      "0",
+      "720",
+      "900",
+      "60",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "1",
+      "0",
+      "1",
+      "5",
+      "false",
+      "false",
+      "false",
+      "false"
+     ]
+    ],
+    [
+     "0x29E8C",
+     "call",
+     "0x24124",
+     [
+      "9",
+      "0",
+      "2503",
+      "980",
+      "540",
+      "0",
+      "900",
+      "900",
+      "60",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "1",
+      "0",
+      "1",
+      "6",
+      "false",
+      "false",
+      "false",
+      "false"
+     ]
+    ],
+    [
+     "0x29EB9",
+     "call",
+     "0x24124",
+     [
+      "9",
+      "0",
+      "2503",
+      "980",
+      "615",
+      "900",
+      "0",
+      "900",
+      "60",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "1",
+      "0",
+      "1",
+      "7",
+      "false",
+      "false",
+      "false",
+      "false"
+     ]
+    ],
+    [
+     "0x29EE7",
+     "call",
+     "0x24124",
+     [
+      "9",
+      "0",
+      "2503",
+      "980",
+      "690",
+      "900",
+      "180",
+      "900",
+      "60",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "1",
+      "0",
+      "1",
+      "8",
+      "false",
+      "false",
+      "false",
+      "false"
+     ]
+    ],
+    [
+     "0x29F15",
+     "call",
+     "0x24124",
+     [
+      "9",
+      "0",
+      "2503",
+      "980",
+      "765",
+      "900",
+      "360",
+      "900",
+      "60",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "1",
+      "0",
+      "1",
+      "9",
+      "false",
+      "false",
+      "false",
+      "false"
+     ]
+    ],
+    [
+     "0x29F43",
+     "call",
+     "0x24124",
+     [
+      "9",
+      "0",
+      "2503",
+      "980",
+      "840",
+      "900",
+      "540",
+      "900",
+      "60",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "1",
+      "0",
+      "1",
+      "10",
+      "false",
+      "false",
+      "false",
+      "false"
+     ]
+    ],
+    [
+     "0x29F71",
+     "call",
+     "0x24124",
+     [
+      "9",
+      "0",
+      "2503",
+      "980",
+      "915",
+      "900",
+      "720",
+      "900",
+      "60",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "1",
+      "0",
+      "1",
+      "11",
+      "false",
+      "false",
+      "false",
+      "false"
+     ]
+    ],
+    [
+     "0x29F9F",
+     "call",
+     "0x24124",
+     [
+      "9",
+      "0",
+      "2503",
+      "980",
+      "990",
+      "900",
+      "900",
+      "900",
+      "60",
+      "false",
+      "false",
+      "false",
+      "false",
+      "false",
+      "1",
+      "0",
+      "1",
+      "12",
+      "false",
+      "false",
+      "false",
+      "false"
+     ]
+    ],
+    [
+     "0x29FCE",
+     "call",
+     "0x24124",
+     [
+      "12",
+      "0",
+      "2502",
+      "1700",
+      "20",
+      "900",
+      "0",
+      "180",
+      "40",
+      "false",
+      "false",
+      "false",
+      "true",
+      "false",
+      "1",
+      "0",
+      "1",
+      "65535",
+      "false",
+      "false",
+      "false",
+      "false"
      ]
     ]
    ]
@@ -1542,6 +2190,113 @@
     ]
    ]
   },
+  "0x35CF2": {
+   "purpose": "**直序调用序列（无分支，15 条指令 / 3 次调用）**：1) `FloatToInt((arg2 * float(1.875)))`；2) `FloatToInt((arg3 * float(1.6875)))`；3) `PrimSetWH(<ret>)`。",
+   "evidence": "0x35CF2 `initstack[3, 0]`；函数体 0x35CF2..0x35D13（15 条，**无 jmp/jmpcond**）；逐条：0x35CFF `FloatToInt((arg2 * float(1.875)))`；0x35D0B `FloatToInt((arg3 * float(1.6875)))`；0x35D0F `PrimSetWH(<ret>)`；`ret`。",
+   "confidence": "A",
+   "next": null,
+   "instr": 15,
+   "calls": 3,
+   "steps": [
+    [
+     "0x35CFF",
+     "syscall",
+     "FloatToInt",
+     [
+      "(arg2 * float(1.875))"
+     ]
+    ],
+    [
+     "0x35D0B",
+     "syscall",
+     "FloatToInt",
+     [
+      "(arg3 * float(1.6875))"
+     ]
+    ],
+    [
+     "0x35D0F",
+     "syscall",
+     "PrimSetWH",
+     [
+      "<ret>"
+     ]
+    ]
+   ]
+  },
+  "0x36086": {
+   "purpose": "**直序调用序列（无分支，18 条指令 / 3 次调用）**：1) `FloatToInt((arg1 * float(1.875)))`；2) `FloatToInt((arg2 * float(1.6875)))`；3) `V3DMotion(<ret>, arg3, arg4, arg5, arg6)`。",
+   "evidence": "0x36086 `initstack[6, 0]`；函数体 0x36086..0x360AD（18 条，**无 jmp/jmpcond**）；逐条：0x36091 `FloatToInt((arg1 * float(1.875)))`；0x3609D `FloatToInt((arg2 * float(1.6875)))`；0x360A9 `V3DMotion(<ret>, arg3, arg4, arg5, arg6)`；`ret`。",
+   "confidence": "A",
+   "next": null,
+   "instr": 18,
+   "calls": 3,
+   "steps": [
+    [
+     "0x36091",
+     "syscall",
+     "FloatToInt",
+     [
+      "(arg1 * float(1.875))"
+     ]
+    ],
+    [
+     "0x3609D",
+     "syscall",
+     "FloatToInt",
+     [
+      "(arg2 * float(1.6875))"
+     ]
+    ],
+    [
+     "0x360A9",
+     "syscall",
+     "V3DMotion",
+     [
+      "<ret>",
+      "arg3",
+      "arg4",
+      "arg5",
+      "arg6"
+     ]
+    ]
+   ]
+  },
+  "0x360B3": {
+   "purpose": "**直序调用序列（无分支，15 条指令 / 3 次调用）**：1) `FloatToInt((arg1 * float(1.875)))`；2) `FloatToInt((arg2 * float(1.6875)))`；3) `V3DSet(<ret>, arg3)`。",
+   "evidence": "0x360B3 `initstack[3, 0]`；函数体 0x360B3..0x360D4（15 条，**无 jmp/jmpcond**）；逐条：0x360BE `FloatToInt((arg1 * float(1.875)))`；0x360CA `FloatToInt((arg2 * float(1.6875)))`；0x360D0 `V3DSet(<ret>, arg3)`；`ret`。",
+   "confidence": "A",
+   "next": null,
+   "instr": 15,
+   "calls": 3,
+   "steps": [
+    [
+     "0x360BE",
+     "syscall",
+     "FloatToInt",
+     [
+      "(arg1 * float(1.875))"
+     ]
+    ],
+    [
+     "0x360CA",
+     "syscall",
+     "FloatToInt",
+     [
+      "(arg2 * float(1.6875))"
+     ]
+    ],
+    [
+     "0x360D0",
+     "syscall",
+     "V3DSet",
+     [
+      "<ret>",
+      "arg3"
+     ]
+    ]
+   ]
+  },
   "0x3646D": {
    "purpose": "**直序调用序列（无分支，115 条指令 / 25 次调用）**：1) `0x2354B(36, 'main_window_mask', false, false)`；2) `0x35AB7(35, 400, 507, false)`；3) `PrimSetAlpha(35, 0)`；4) `0x35AB7(36, 400, 507, false)`；5) `PrimSetAlpha(36, 0)`；6) `g1312 = false`；7) `0x235E8(36, 787, 4)`；8) `0x235E8(35, 787, 4)`；9) `PrimGroupIn(404, 4)`；10) `0x235E8(514, 790, 4)`；11) `0x23804(790, 0)`；12) `0x35C10(552, 8, 200, 505)`；13) `g52 = 505`；14) `0x235E8(552, 790, false)`；15) `PrimSetAlpha(552, 0)`；16) `0x35D76(8, (23 * 10), (32 * 3))`；17) `TextFont(8, (-1), false)`；18) `TextColor(8, 10, 11, 100)`；19) `0x35FA0(8, 28, false)`；20) `0x35F1A(8, 4, 3)`；21) `0x35F78(8, 4)`；22) `TextSpeed(8, 1)`；23) `0x35DC0(8, (-1), false, false, false, false, false)`；24) `0x35AB7(552, false, 100, false)`…（共 27 步，全量见 JSON 的 `steps`）",
    "evidence": "0x3646D `initstack[0, 0]`；函数体 0x3646D..0x365AB（115 条，**无 jmp/jmpcond**）；逐条：0x36487 `0x2354B(36, 'main_window_mask', false, false)`；0x36495 `0x35AB7(35, 400, 507, false)`；0x3649E `PrimSetAlpha(35, 0)`；0x364AA `0x35AB7(36, 400, 507, false)`；0x364B3 `PrimSetAlpha(36, 0)`；0x364B7 `g1312 = false`；0x364C1 `0x235E8(36, 787, 4)`；0x364CD `0x235E8(35, 787, 4)`；0x364D7 `PrimGroupIn(404, 4)`；0x364E2 `0x235E8(514, 790, 4)`；0x364EC `0x23804(790, 0)`；0x364FC `0x35C10(552, 8, 200, 505)`；0x36504 `g52 = 505`；0x3650E `0x235E8(552, 790, false)`；0x36518 `PrimSetAlpha(552, 0)`；0x36527 `0x35D76(8, (23 * 10), (32 * 3))`；0x36532 `TextFont(8, (-1), false)`；0x3653D `TextColor(8, 10, 11, 100)`；0x36545 `0x35FA0(8, 28, false)`；0x36550 `0x35F1A(8, 4, 3)`；0x36559 `0x35F78(8, 4)`；0x36562 `TextSpeed(8, 1)`；0x3656F `0x35DC0(8, (-1), false, false, false, false, false)`；0x3657B `0x35AB7(552, false, 100, false)`；0x36593 `0x2354B(246, 'sidewindow', 14, false)`；0x3659D `PrimSetAlpha(246, 0)`；0x365A5 `0x23804(246, 0)`；`ret`。",
@@ -2549,6 +3304,75 @@
      "g16",
      [
       "0"
+     ]
+    ]
+   ]
+  },
+  "0x3F2FE": {
+   "purpose": "**直序调用序列（无分支，26 条指令 / 4 次调用）**：1) `0x3639B(arg1)`；2) `0x3EC8C(<ret>, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10, arg11, arg12)`；3) `0x3639B(arg1)`；4) `g166 = <ret>`；5) `0x3639B(arg1)`；6) `g170 = <ret>`。",
+   "evidence": "0x3F2FE `initstack[12, 0]`；函数体 0x3F2FE..0x3F33B（26 条，**无 jmp/jmpcond**）；逐条：0x3F303 `0x3639B(arg1)`；0x3F31F `0x3EC8C(<ret>, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10, arg11, arg12)`；0x3F326 `0x3639B(arg1)`；0x3F32C `g166 = <ret>`；0x3F331 `0x3639B(arg1)`；0x3F337 `g170 = <ret>`；`ret`。",
+   "confidence": "A",
+   "next": null,
+   "instr": 26,
+   "calls": 4,
+   "steps": [
+    [
+     "0x3F303",
+     "call",
+     "0x3639B",
+     [
+      "arg1"
+     ]
+    ],
+    [
+     "0x3F31F",
+     "call",
+     "0x3EC8C",
+     [
+      "<ret>",
+      "arg2",
+      "arg3",
+      "arg4",
+      "arg5",
+      "arg6",
+      "arg7",
+      "arg8",
+      "arg9",
+      "arg10",
+      "arg11",
+      "arg12"
+     ]
+    ],
+    [
+     "0x3F326",
+     "call",
+     "0x3639B",
+     [
+      "arg1"
+     ]
+    ],
+    [
+     "0x3F32C",
+     "store",
+     "g166",
+     [
+      "<ret>"
+     ]
+    ],
+    [
+     "0x3F331",
+     "call",
+     "0x3639B",
+     [
+      "arg1"
+     ]
+    ],
+    [
+     "0x3F337",
+     "store",
+     "g170",
+     [
+      "<ret>"
      ]
     ]
    ]
@@ -4285,6 +5109,115 @@
     ]
    ]
   },
+  "0x67313": {
+   "purpose": "**直序调用序列（无分支，24 条指令 / 2 次调用）**：1) `0x70707(garr[1337][arg1], garr[1338][arg1], garr[1341][arg1], garr[1342][arg1], garr[1343][arg1], garr[1344][arg1], garr[1339][arg1], garr[1340][arg1], 2502)`；2) `0x68073(arg1, false)`。",
+   "evidence": "0x67313 `initstack[1, 0]`；函数体 0x67313..0x6734F（24 条，**无 jmp/jmpcond**）；逐条：0x67341 `0x70707(garr[1337][arg1], garr[1338][arg1], garr[1341][arg1], garr[1342][arg1], garr[1343][arg1], garr[1344][arg1], garr[1339][arg1], garr[1340][arg1], 2502)`；0x67349 `0x68073(arg1, false)`；`ret`。",
+   "confidence": "A",
+   "next": null,
+   "instr": 24,
+   "calls": 2,
+   "steps": [
+    [
+     "0x67341",
+     "call",
+     "0x70707",
+     [
+      "garr[1337][arg1]",
+      "garr[1338][arg1]",
+      "garr[1341][arg1]",
+      "garr[1342][arg1]",
+      "garr[1343][arg1]",
+      "garr[1344][arg1]",
+      "garr[1339][arg1]",
+      "garr[1340][arg1]",
+      "2502"
+     ]
+    ],
+    [
+     "0x67349",
+     "call",
+     "0x68073",
+     [
+      "arg1",
+      "false"
+     ]
+    ]
+   ]
+  },
+  "0x67488": {
+   "purpose": "**直序调用序列（无分支，74 条指令 / 5 次调用）**：1) `0x70707(garr[1337][arg1], garr[1338][arg1], garr[1341][arg1], garr[1342][arg1], garr[1343][arg1], garr[1344][arg1], garr[1339][arg1], garr[1340][arg1], 2501)`；2) `0x70707((garr[1337][arg1] + 1), garr[1338][arg1], garr[1341][arg1], garr[1342][arg1], garr[1343][arg1], garr[1344][arg1], (garr[1339][arg1] + garr[1343][arg1]), garr[1340][arg1], 2501)`；3) `0x70707((garr[1337][arg1] + 2), garr[1338][arg1], garr[1341][arg1], garr[1342][arg1], garr[1343][arg1], garr[1344][arg1], (garr[1339][arg1] + (garr[1343][arg1] * 2)), garr[1340][arg1], 2501)`；4) `0x2A0E6(g894)`；5) `0x68471(<ret>)`。",
+   "evidence": "0x67488 `initstack[1, 0]`；函数体 0x67488..0x67541（74 条，**无 jmp/jmpcond**）；逐条：0x674B6 `0x70707(garr[1337][arg1], garr[1338][arg1], garr[1341][arg1], garr[1342][arg1], garr[1343][arg1], garr[1344][arg1], garr[1339][arg1], garr[1340][arg1], 2501)`；0x674EF `0x70707((garr[1337][arg1] + 1), garr[1338][arg1], garr[1341][arg1], garr[1342][arg1], garr[1343][arg1], garr[1344][arg1], (garr[1339][arg1] + garr[1343][arg1]), garr[1340][arg1], 2501)`；0x6752B `0x70707((garr[1337][arg1] + 2), garr[1338][arg1], garr[1341][arg1], garr[1342][arg1], garr[1343][arg1], garr[1344][arg1], (garr[1339][arg1] + (garr[1343][arg1] * 2)), garr[1340][arg1], 2501)`；0x67535 `0x2A0E6(g894)`；0x6753B `0x68471(<ret>)`；`ret`。",
+   "confidence": "A",
+   "next": null,
+   "instr": 74,
+   "calls": 5,
+   "steps": [
+    [
+     "0x674B6",
+     "call",
+     "0x70707",
+     [
+      "garr[1337][arg1]",
+      "garr[1338][arg1]",
+      "garr[1341][arg1]",
+      "garr[1342][arg1]",
+      "garr[1343][arg1]",
+      "garr[1344][arg1]",
+      "garr[1339][arg1]",
+      "garr[1340][arg1]",
+      "2501"
+     ]
+    ],
+    [
+     "0x674EF",
+     "call",
+     "0x70707",
+     [
+      "(garr[1337][arg1] + 1)",
+      "garr[1338][arg1]",
+      "garr[1341][arg1]",
+      "garr[1342][arg1]",
+      "garr[1343][arg1]",
+      "garr[1344][arg1]",
+      "(garr[1339][arg1] + garr[1343][arg1])",
+      "garr[1340][arg1]",
+      "2501"
+     ]
+    ],
+    [
+     "0x6752B",
+     "call",
+     "0x70707",
+     [
+      "(garr[1337][arg1] + 2)",
+      "garr[1338][arg1]",
+      "garr[1341][arg1]",
+      "garr[1342][arg1]",
+      "garr[1343][arg1]",
+      "garr[1344][arg1]",
+      "(garr[1339][arg1] + (garr[1343][arg1] * 2))",
+      "garr[1340][arg1]",
+      "2501"
+     ]
+    ],
+    [
+     "0x67535",
+     "call",
+     "0x2A0E6",
+     [
+      "g894"
+     ]
+    ],
+    [
+     "0x6753B",
+     "call",
+     "0x68471",
+     [
+      "<ret>"
+     ]
+    ]
+   ]
+  },
   "0x678A7": {
    "purpose": "**直序调用序列（无分支，11 条指令 / 0 次调用）**：1) `g1407 = (-1)`；2) `g1406 = (-1)`；3) `g1409 = false`。",
    "evidence": "0x678A7 `initstack[0, 0]`；函数体 0x678A7..0x678BB（11 条，**无 jmp/jmpcond**）；逐条：0x678AD `g1407 = (-1)`；0x678B3 `g1406 = (-1)`；0x678B7 `g1409 = false`；`ret`。",
@@ -4804,6 +5737,291 @@
     ]
    ]
   },
+  "0x6E1BA": {
+   "purpose": "**直序调用序列（无分支，123 条指令 / 0 次调用）**：1) `garr[1368][arg1] = g1358`；2) `garr[1369][arg2] = g1359`；3) `garr[1370][arg3] = g1360`；4) `garr[1371][arg4] = g1361`；5) `garr[1372][arg5] = g1362`；6) `garr[1373][arg6] = g1363`；7) `garr[1374][arg7] = g1364`；8) `garr[1375][arg8] = g1365`；9) `garr[1376][arg9] = g1366`；10) `garr[1377][arg10] = g1367`；11) `garr[1368][255] = (g1358 + 1)`；12) `garr[1369][255] = (g1359 + 1)`；13) `garr[1370][255] = (g1360 + 1)`；14) `garr[1371][255] = (g1361 + 1)`；15) `garr[1372][255] = (g1362 + 1)`；16) `garr[1373][255] = (g1363 + 1)`；17) `garr[1374][255] = (g1364 + 1)`；18) `garr[1375][255] = (g1365 + 1)`；19) `garr[1376][255] = (g1366 + 1)`；20) `garr[1377][255] = (g1367 + 1)`；21) `g1358 = (g1358 + 1)`；22) `g1359 = (g1359 + 1)`；23) `g1360 = (g1360 + 1)`；24) `g1361 = (g1361 + 1)`…（共 30 步，全量见 JSON 的 `steps`）",
+   "evidence": "0x6E1BA `initstack[10, 0]`；函数体 0x6E1BA..0x6E2E0（123 条，**无 jmp/jmpcond**）；逐条：0x6E1C2 `garr[1368][arg1] = g1358`；0x6E1CA `garr[1369][arg2] = g1359`；0x6E1D2 `garr[1370][arg3] = g1360`；0x6E1DA `garr[1371][arg4] = g1361`；0x6E1E2 `garr[1372][arg5] = g1362`；0x6E1EA `garr[1373][arg6] = g1363`；0x6E1F2 `garr[1374][arg7] = g1364`；0x6E1FA `garr[1375][arg8] = g1365`；0x6E202 `garr[1376][arg9] = g1366`；0x6E20A `garr[1377][arg10] = g1367`；0x6E216 `garr[1368][255] = (g1358 + 1)`；0x6E222 `garr[1369][255] = (g1359 + 1)`；0x6E22E `garr[1370][255] = (g1360 + 1)`；0x6E23A `garr[1371][255] = (g1361 + 1)`；0x6E246 `garr[1372][255] = (g1362 + 1)`；0x6E252 `garr[1373][255] = (g1363 + 1)`；0x6E25E `garr[1374][255] = (g1364 + 1)`；0x6E26A `garr[1375][255] = (g1365 + 1)`；0x6E276 `garr[1376][255] = (g1366 + 1)`；0x6E282 `garr[1377][255] = (g1367 + 1)`；0x6E28B `g1358 = (g1358 + 1)`；0x6E294 `g1359 = (g1359 + 1)`；0x6E29D `g1360 = (g1360 + 1)`；0x6E2A6 `g1361 = (g1361 + 1)`；0x6E2AF `g1362 = (g1362 + 1)`；0x6E2B8 `g1363 = (g1363 + 1)`；0x6E2C1 `g1364 = (g1364 + 1)`；0x6E2CA `g1365 = (g1365 + 1)`；0x6E2D3 `g1366 = (g1366 + 1)`；0x6E2DC `g1367 = (g1367 + 1)`；`ret`。",
+   "confidence": "A",
+   "next": null,
+   "instr": 123,
+   "calls": 0,
+   "steps": [
+    [
+     "0x6E1C2",
+     "store",
+     "garr[1368][arg1]",
+     [
+      "g1358"
+     ]
+    ],
+    [
+     "0x6E1CA",
+     "store",
+     "garr[1369][arg2]",
+     [
+      "g1359"
+     ]
+    ],
+    [
+     "0x6E1D2",
+     "store",
+     "garr[1370][arg3]",
+     [
+      "g1360"
+     ]
+    ],
+    [
+     "0x6E1DA",
+     "store",
+     "garr[1371][arg4]",
+     [
+      "g1361"
+     ]
+    ],
+    [
+     "0x6E1E2",
+     "store",
+     "garr[1372][arg5]",
+     [
+      "g1362"
+     ]
+    ],
+    [
+     "0x6E1EA",
+     "store",
+     "garr[1373][arg6]",
+     [
+      "g1363"
+     ]
+    ],
+    [
+     "0x6E1F2",
+     "store",
+     "garr[1374][arg7]",
+     [
+      "g1364"
+     ]
+    ],
+    [
+     "0x6E1FA",
+     "store",
+     "garr[1375][arg8]",
+     [
+      "g1365"
+     ]
+    ],
+    [
+     "0x6E202",
+     "store",
+     "garr[1376][arg9]",
+     [
+      "g1366"
+     ]
+    ],
+    [
+     "0x6E20A",
+     "store",
+     "garr[1377][arg10]",
+     [
+      "g1367"
+     ]
+    ],
+    [
+     "0x6E216",
+     "store",
+     "garr[1368][255]",
+     [
+      "(g1358 + 1)"
+     ]
+    ],
+    [
+     "0x6E222",
+     "store",
+     "garr[1369][255]",
+     [
+      "(g1359 + 1)"
+     ]
+    ],
+    [
+     "0x6E22E",
+     "store",
+     "garr[1370][255]",
+     [
+      "(g1360 + 1)"
+     ]
+    ],
+    [
+     "0x6E23A",
+     "store",
+     "garr[1371][255]",
+     [
+      "(g1361 + 1)"
+     ]
+    ],
+    [
+     "0x6E246",
+     "store",
+     "garr[1372][255]",
+     [
+      "(g1362 + 1)"
+     ]
+    ],
+    [
+     "0x6E252",
+     "store",
+     "garr[1373][255]",
+     [
+      "(g1363 + 1)"
+     ]
+    ],
+    [
+     "0x6E25E",
+     "store",
+     "garr[1374][255]",
+     [
+      "(g1364 + 1)"
+     ]
+    ],
+    [
+     "0x6E26A",
+     "store",
+     "garr[1375][255]",
+     [
+      "(g1365 + 1)"
+     ]
+    ],
+    [
+     "0x6E276",
+     "store",
+     "garr[1376][255]",
+     [
+      "(g1366 + 1)"
+     ]
+    ],
+    [
+     "0x6E282",
+     "store",
+     "garr[1377][255]",
+     [
+      "(g1367 + 1)"
+     ]
+    ],
+    [
+     "0x6E28B",
+     "store",
+     "g1358",
+     [
+      "(g1358 + 1)"
+     ]
+    ],
+    [
+     "0x6E294",
+     "store",
+     "g1359",
+     [
+      "(g1359 + 1)"
+     ]
+    ],
+    [
+     "0x6E29D",
+     "store",
+     "g1360",
+     [
+      "(g1360 + 1)"
+     ]
+    ],
+    [
+     "0x6E2A6",
+     "store",
+     "g1361",
+     [
+      "(g1361 + 1)"
+     ]
+    ],
+    [
+     "0x6E2AF",
+     "store",
+     "g1362",
+     [
+      "(g1362 + 1)"
+     ]
+    ],
+    [
+     "0x6E2B8",
+     "store",
+     "g1363",
+     [
+      "(g1363 + 1)"
+     ]
+    ],
+    [
+     "0x6E2C1",
+     "store",
+     "g1364",
+     [
+      "(g1364 + 1)"
+     ]
+    ],
+    [
+     "0x6E2CA",
+     "store",
+     "g1365",
+     [
+      "(g1365 + 1)"
+     ]
+    ],
+    [
+     "0x6E2D3",
+     "store",
+     "g1366",
+     [
+      "(g1366 + 1)"
+     ]
+    ],
+    [
+     "0x6E2DC",
+     "store",
+     "g1367",
+     [
+      "(g1367 + 1)"
+     ]
+    ]
+   ]
+  },
+  "0x6E41C": {
+   "purpose": "**直序调用序列（无分支，24 条指令 / 2 次调用）**：1) `0x70707(garr[1337][arg1], garr[1338][arg1], garr[1341][arg1], garr[1342][arg1], garr[1343][arg1], garr[1344][arg1], garr[1339][arg1], garr[1340][arg1], 2503)`；2) `0x6F220(arg1, false)`。",
+   "evidence": "0x6E41C `initstack[1, 0]`；函数体 0x6E41C..0x6E458（24 条，**无 jmp/jmpcond**）；逐条：0x6E44A `0x70707(garr[1337][arg1], garr[1338][arg1], garr[1341][arg1], garr[1342][arg1], garr[1343][arg1], garr[1344][arg1], garr[1339][arg1], garr[1340][arg1], 2503)`；0x6E452 `0x6F220(arg1, false)`；`ret`。",
+   "confidence": "A",
+   "next": null,
+   "instr": 24,
+   "calls": 2,
+   "steps": [
+    [
+     "0x6E44A",
+     "call",
+     "0x70707",
+     [
+      "garr[1337][arg1]",
+      "garr[1338][arg1]",
+      "garr[1341][arg1]",
+      "garr[1342][arg1]",
+      "garr[1343][arg1]",
+      "garr[1344][arg1]",
+      "garr[1339][arg1]",
+      "garr[1340][arg1]",
+      "2503"
+     ]
+    ],
+    [
+     "0x6E452",
+     "call",
+     "0x6F220",
+     [
+      "arg1",
+      "false"
+     ]
+    ]
+   ]
+  },
   "0x6E459": {
    "purpose": "**直序调用序列（无分支，5 条指令 / 1 次调用）**：1) `0x6FBA3(arg1)`。",
    "evidence": "0x6E459 `initstack[1, 0]`；函数体 0x6E459..0x6E464（5 条，**无 jmp/jmpcond**）；逐条：0x6E45E `0x6FBA3(arg1)`；`ret`。",
@@ -4868,6 +6086,618 @@
      "g1407",
      [
       "(-1)"
+     ]
+    ]
+   ]
+  },
+  "0x70B27": {
+   "purpose": "**直序调用序列（无分支，49 条指令 / 3 次调用）**：1) `0x70707(garr[1337][arg1], garr[1338][arg1], garr[1341][arg1], garr[1342][arg1], garr[1343][arg1], garr[1344][arg1], garr[1339][arg1], garr[1340][arg1], 2502)`；2) `0x70707((garr[1337][arg1] + 1), garr[1338][arg1], (garr[1341][arg1] + (garr[1343][arg1] * 2)), garr[1342][arg1], garr[1343][arg1], garr[1344][arg1], garr[1339][arg1], garr[1340][arg1], 2502)`；3) `0x7291D(arg1, false)`。",
+   "evidence": "0x70B27 `initstack[1, 0]`；函数体 0x70B27..0x70B9F（49 条，**无 jmp/jmpcond**）；逐条：0x70B55 `0x70707(garr[1337][arg1], garr[1338][arg1], garr[1341][arg1], garr[1342][arg1], garr[1343][arg1], garr[1344][arg1], garr[1339][arg1], garr[1340][arg1], 2502)`；0x70B91 `0x70707((garr[1337][arg1] + 1), garr[1338][arg1], (garr[1341][arg1] + (garr[1343][arg1] * 2)), garr[1342][arg1], garr[1343][arg1], garr[1344][arg1], garr[1339][arg1], garr[1340][arg1], 2502)`；0x70B99 `0x7291D(arg1, false)`；`ret`。",
+   "confidence": "A",
+   "next": null,
+   "instr": 49,
+   "calls": 3,
+   "steps": [
+    [
+     "0x70B55",
+     "call",
+     "0x70707",
+     [
+      "garr[1337][arg1]",
+      "garr[1338][arg1]",
+      "garr[1341][arg1]",
+      "garr[1342][arg1]",
+      "garr[1343][arg1]",
+      "garr[1344][arg1]",
+      "garr[1339][arg1]",
+      "garr[1340][arg1]",
+      "2502"
+     ]
+    ],
+    [
+     "0x70B91",
+     "call",
+     "0x70707",
+     [
+      "(garr[1337][arg1] + 1)",
+      "garr[1338][arg1]",
+      "(garr[1341][arg1] + (garr[1343][arg1] * 2))",
+      "garr[1342][arg1]",
+      "garr[1343][arg1]",
+      "garr[1344][arg1]",
+      "garr[1339][arg1]",
+      "garr[1340][arg1]",
+      "2502"
+     ]
+    ],
+    [
+     "0x70B99",
+     "call",
+     "0x7291D",
+     [
+      "arg1",
+      "false"
+     ]
+    ]
+   ]
+  },
+  "0x70D5F": {
+   "purpose": "**直序调用序列（无分支，101 条指令 / 17 次调用）**：1) `0x70707(garr[1337][arg1], garr[1338][arg1], garr[1341][arg1], garr[1342][arg1], garr[1343][arg1], garr[1344][arg1], garr[1339][arg1], garr[1340][arg1], 2501)`；2) `PrimSetText((garr[1337][arg1] + 1), garr[1345][arg1], (garr[1339][arg1] + garr[1346][arg1]), (garr[1340][arg1] + garr[1347][arg1]))`；3) `TextBuff(garr[1345][arg1], garr[1348][arg1], garr[1349][arg1])`；4) `TextFontGet(garr[1345][arg1])`；5) `TextFont(<ret>, false)`；6) `TextColor(garr[1345][arg1], 223, 224, 225)`；7) `TextSize(garr[1345][arg1], 22, false)`；8) `TextOutSize(garr[1345][arg1], 2, false)`；9) `TextSpeed(garr[1345][arg1], 0)`；10) `TextSpace(garr[1345][arg1], (-2), 5)`；11) `TextShadowDist(garr[1345][arg1], 3)`；12) `PrimSetZ(garr[1345][arg1], false)`；13) `TextClear(garr[1345][arg1])`；14) `TextFontGet(garr[1345][arg1])`；15) `TextFontName(<ret>)`；16) `TextPrint(<ret>)`；17) `PrimGroupIn((garr[1337][arg1] + 1), 2502)`。",
+   "evidence": "0x70D5F `initstack[1, 0]`；函数体 0x70D5F..0x70E4F（101 条，**无 jmp/jmpcond**）；逐条：0x70D8D `0x70707(garr[1337][arg1], garr[1338][arg1], garr[1341][arg1], garr[1342][arg1], garr[1343][arg1], garr[1344][arg1], garr[1339][arg1], garr[1340][arg1], 2501)`；0x70DB5 `PrimSetText((garr[1337][arg1] + 1), garr[1345][arg1], (garr[1339][arg1] + garr[1346][arg1]), (garr[1340][arg1] + garr[1347][arg1]))`；0x70DC7 `TextBuff(garr[1345][arg1], garr[1348][arg1], garr[1349][arg1])`；0x70DCF `TextFontGet(garr[1345][arg1])`；0x70DD4 `TextFont(<ret>, false)`；0x70DE5 `TextColor(garr[1345][arg1], 223, 224, 225)`；0x70DF0 `TextSize(garr[1345][arg1], 22, false)`；0x70DFB `TextOutSize(garr[1345][arg1], 2, false)`；0x70E05 `TextSpeed(garr[1345][arg1], 0)`；0x70E12 `TextSpace(garr[1345][arg1], (-2), 5)`；0x70E1C `TextShadowDist(garr[1345][arg1], 3)`；0x70E25 `PrimSetZ(garr[1345][arg1], false)`；0x70E2D `TextClear(garr[1345][arg1])`；0x70E35 `TextFontGet(garr[1345][arg1])`；0x70E39 `TextFontName(<ret>)`；0x70E3D `TextPrint(<ret>)`；0x70E4B `PrimGroupIn((garr[1337][arg1] + 1), 2502)`；`ret`。",
+   "confidence": "A",
+   "next": null,
+   "instr": 101,
+   "calls": 17,
+   "steps": [
+    [
+     "0x70D8D",
+     "call",
+     "0x70707",
+     [
+      "garr[1337][arg1]",
+      "garr[1338][arg1]",
+      "garr[1341][arg1]",
+      "garr[1342][arg1]",
+      "garr[1343][arg1]",
+      "garr[1344][arg1]",
+      "garr[1339][arg1]",
+      "garr[1340][arg1]",
+      "2501"
+     ]
+    ],
+    [
+     "0x70DB5",
+     "syscall",
+     "PrimSetText",
+     [
+      "(garr[1337][arg1] + 1)",
+      "garr[1345][arg1]",
+      "(garr[1339][arg1] + garr[1346][arg1])",
+      "(garr[1340][arg1] + garr[1347][arg1])"
+     ]
+    ],
+    [
+     "0x70DC7",
+     "syscall",
+     "TextBuff",
+     [
+      "garr[1345][arg1]",
+      "garr[1348][arg1]",
+      "garr[1349][arg1]"
+     ]
+    ],
+    [
+     "0x70DCF",
+     "syscall",
+     "TextFontGet",
+     [
+      "garr[1345][arg1]"
+     ]
+    ],
+    [
+     "0x70DD4",
+     "syscall",
+     "TextFont",
+     [
+      "<ret>",
+      "false"
+     ]
+    ],
+    [
+     "0x70DE5",
+     "syscall",
+     "TextColor",
+     [
+      "garr[1345][arg1]",
+      "223",
+      "224",
+      "225"
+     ]
+    ],
+    [
+     "0x70DF0",
+     "syscall",
+     "TextSize",
+     [
+      "garr[1345][arg1]",
+      "22",
+      "false"
+     ]
+    ],
+    [
+     "0x70DFB",
+     "syscall",
+     "TextOutSize",
+     [
+      "garr[1345][arg1]",
+      "2",
+      "false"
+     ]
+    ],
+    [
+     "0x70E05",
+     "syscall",
+     "TextSpeed",
+     [
+      "garr[1345][arg1]",
+      "0"
+     ]
+    ],
+    [
+     "0x70E12",
+     "syscall",
+     "TextSpace",
+     [
+      "garr[1345][arg1]",
+      "(-2)",
+      "5"
+     ]
+    ],
+    [
+     "0x70E1C",
+     "syscall",
+     "TextShadowDist",
+     [
+      "garr[1345][arg1]",
+      "3"
+     ]
+    ],
+    [
+     "0x70E25",
+     "syscall",
+     "PrimSetZ",
+     [
+      "garr[1345][arg1]",
+      "false"
+     ]
+    ],
+    [
+     "0x70E2D",
+     "syscall",
+     "TextClear",
+     [
+      "garr[1345][arg1]"
+     ]
+    ],
+    [
+     "0x70E35",
+     "syscall",
+     "TextFontGet",
+     [
+      "garr[1345][arg1]"
+     ]
+    ],
+    [
+     "0x70E39",
+     "syscall",
+     "TextFontName",
+     [
+      "<ret>"
+     ]
+    ],
+    [
+     "0x70E3D",
+     "syscall",
+     "TextPrint",
+     [
+      "<ret>"
+     ]
+    ],
+    [
+     "0x70E4B",
+     "syscall",
+     "PrimGroupIn",
+     [
+      "(garr[1337][arg1] + 1)",
+      "2502"
+     ]
+    ]
+   ]
+  },
+  "0x70E50": {
+   "purpose": "**直序调用序列（无分支，44 条指令 / 4 次调用）**：1) `PrimSetTile(garr[1337][arg1], garr[1343][arg1], garr[1339][arg1], garr[1340][arg1], garr[1341][arg1], garr[1342][arg1])`；2) `PrimGroupIn(garr[1337][arg1], 2501)`；3) `0x70707((garr[1337][arg1] + 1), garr[1338][arg1], garr[1346][arg1], garr[1347][arg1], garr[1348][arg1], garr[1349][arg1], garr[1350][arg1], garr[1351][arg1], 2502)`；4) `0x25E93(garr[1352][arg1], 65535)`。",
+   "evidence": "0x70E50 `initstack[1, 0]`；函数体 0x70E50..0x70EC2（44 条，**无 jmp/jmpcond**）；逐条：0x70E71 `PrimSetTile(garr[1337][arg1], garr[1343][arg1], garr[1339][arg1], garr[1340][arg1], garr[1341][arg1], garr[1342][arg1])`；0x70E7C `PrimGroupIn(garr[1337][arg1], 2501)`；0x70EAD `0x70707((garr[1337][arg1] + 1), garr[1338][arg1], garr[1346][arg1], garr[1347][arg1], garr[1348][arg1], garr[1349][arg1], garr[1350][arg1], garr[1351][arg1], 2502)`；0x70EBC `0x25E93(garr[1352][arg1], 65535)`；`ret`。",
+   "confidence": "A",
+   "next": null,
+   "instr": 44,
+   "calls": 4,
+   "steps": [
+    [
+     "0x70E71",
+     "syscall",
+     "PrimSetTile",
+     [
+      "garr[1337][arg1]",
+      "garr[1343][arg1]",
+      "garr[1339][arg1]",
+      "garr[1340][arg1]",
+      "garr[1341][arg1]",
+      "garr[1342][arg1]"
+     ]
+    ],
+    [
+     "0x70E7C",
+     "syscall",
+     "PrimGroupIn",
+     [
+      "garr[1337][arg1]",
+      "2501"
+     ]
+    ],
+    [
+     "0x70EAD",
+     "call",
+     "0x70707",
+     [
+      "(garr[1337][arg1] + 1)",
+      "garr[1338][arg1]",
+      "garr[1346][arg1]",
+      "garr[1347][arg1]",
+      "garr[1348][arg1]",
+      "garr[1349][arg1]",
+      "garr[1350][arg1]",
+      "garr[1351][arg1]",
+      "2502"
+     ]
+    ],
+    [
+     "0x70EBC",
+     "call",
+     "0x25E93",
+     [
+      "garr[1352][arg1]",
+      "65535"
+     ]
+    ]
+   ]
+  },
+  "0x72BCC": {
+   "purpose": "**直序调用序列（无分支，24 条指令 / 1 次调用）**：1) `0x72EF3(garr[1345][arg1])`；2) `slot0 = garr[1344][arg1]`；3) `slot1 = g1417`；4) `slot2 = (slot1 - slot0)`；5) `slot2 = (slot2 / 2)`。",
+   "evidence": "0x72BCC `initstack[1, 3]`；函数体 0x72BCC..0x72BFD（24 条，**无 jmp/jmpcond**）；逐条：0x72BD4 `0x72EF3(garr[1345][arg1])`；0x72BDE `slot0 = garr[1344][arg1]`；0x72BE3 `slot1 = g1417`；0x72BEA `slot2 = (slot1 - slot0)`；0x72BF1 `slot2 = (slot2 / 2)`；`ret`。",
+   "confidence": "A",
+   "next": null,
+   "instr": 24,
+   "calls": 1,
+   "steps": [
+    [
+     "0x72BD4",
+     "call",
+     "0x72EF3",
+     [
+      "garr[1345][arg1]"
+     ]
+    ],
+    [
+     "0x72BDE",
+     "store",
+     "slot0",
+     [
+      "garr[1344][arg1]"
+     ]
+    ],
+    [
+     "0x72BE3",
+     "store",
+     "slot1",
+     [
+      "g1417"
+     ]
+    ],
+    [
+     "0x72BEA",
+     "store",
+     "slot2",
+     [
+      "(slot1 - slot0)"
+     ]
+    ],
+    [
+     "0x72BF1",
+     "store",
+     "slot2",
+     [
+      "(slot2 / 2)"
+     ]
+    ]
+   ]
+  },
+  "0x73196": {
+   "purpose": "**直序调用序列（无分支，13 条指令 / 2 次调用）**：1) `g183 = g179`；2) `g184 = g180`；3) `InputGetCursX()`；4) `g179 = <ret>`；5) `InputGetCursY()`；6) `g180 = <ret>`。",
+   "evidence": "0x73196 `initstack[0, 0]`；函数体 0x73196..0x731B4（13 条，**无 jmp/jmpcond**）；逐条：0x7319C `g183 = g179`；0x731A2 `g184 = g180`；0x731A5 `InputGetCursX()`；0x731A9 `g179 = <ret>`；0x731AC `InputGetCursY()`；0x731B0 `g180 = <ret>`；`ret`。",
+   "confidence": "A",
+   "next": null,
+   "instr": 13,
+   "calls": 2,
+   "steps": [
+    [
+     "0x7319C",
+     "store",
+     "g183",
+     [
+      "g179"
+     ]
+    ],
+    [
+     "0x731A2",
+     "store",
+     "g184",
+     [
+      "g180"
+     ]
+    ],
+    [
+     "0x731A5",
+     "syscall",
+     "InputGetCursX",
+     []
+    ],
+    [
+     "0x731A9",
+     "store",
+     "g179",
+     [
+      "<ret>"
+     ]
+    ],
+    [
+     "0x731AC",
+     "syscall",
+     "InputGetCursY",
+     []
+    ],
+    [
+     "0x731B0",
+     "store",
+     "g180",
+     [
+      "<ret>"
+     ]
+    ]
+   ]
+  },
+  "0x731EE": {
+   "purpose": "**直序调用序列（无分支，34 条指令 / 12 次调用）**：1) `slot0 = 0`；2) `TextFontGet(0, garr[1345][g1406])`；3) `TextFont(<ret>, false)`；4) `TextClear(garr[1345][g1406])`；5) `TextFontGet(garr[1345][g1406])`；6) `TextFontName(<ret>)`；7) `TextPrint(<ret>)`；8) `ThreadExit(15)`；9) `TextFontGet(g1429)`；10) `TextFont(<ret>, false)`；11) `TextClear(g1429)`；12) `TextRepaint()`；13) `ThreadStart(15, 470999)`。",
+   "evidence": "0x731EE `initstack[0, 1]`；函数体 0x731EE..0x73241（34 条，**无 jmp/jmpcond**）；逐条：0x731F3 `slot0 = 0`；0x731FB `TextFontGet(0, garr[1345][g1406])`；0x73200 `TextFont(<ret>, false)`；0x73209 `TextClear(garr[1345][g1406])`；0x73212 `TextFontGet(garr[1345][g1406])`；0x73216 `TextFontName(<ret>)`；0x7321A `TextPrint(<ret>)`；0x7321F `ThreadExit(15)`；0x73225 `TextFontGet(g1429)`；0x7322A `TextFont(<ret>, false)`；0x73230 `TextClear(g1429)`；0x73233 `TextRepaint()`；0x7323D `ThreadStart(15, 470999)`；`ret`。",
+   "confidence": "A",
+   "next": null,
+   "instr": 34,
+   "calls": 12,
+   "steps": [
+    [
+     "0x731F3",
+     "store",
+     "slot0",
+     [
+      "0"
+     ]
+    ],
+    [
+     "0x731FB",
+     "syscall",
+     "TextFontGet",
+     [
+      "0",
+      "garr[1345][g1406]"
+     ]
+    ],
+    [
+     "0x73200",
+     "syscall",
+     "TextFont",
+     [
+      "<ret>",
+      "false"
+     ]
+    ],
+    [
+     "0x73209",
+     "syscall",
+     "TextClear",
+     [
+      "garr[1345][g1406]"
+     ]
+    ],
+    [
+     "0x73212",
+     "syscall",
+     "TextFontGet",
+     [
+      "garr[1345][g1406]"
+     ]
+    ],
+    [
+     "0x73216",
+     "syscall",
+     "TextFontName",
+     [
+      "<ret>"
+     ]
+    ],
+    [
+     "0x7321A",
+     "syscall",
+     "TextPrint",
+     [
+      "<ret>"
+     ]
+    ],
+    [
+     "0x7321F",
+     "syscall",
+     "ThreadExit",
+     [
+      "15"
+     ]
+    ],
+    [
+     "0x73225",
+     "syscall",
+     "TextFontGet",
+     [
+      "g1429"
+     ]
+    ],
+    [
+     "0x7322A",
+     "syscall",
+     "TextFont",
+     [
+      "<ret>",
+      "false"
+     ]
+    ],
+    [
+     "0x73230",
+     "syscall",
+     "TextClear",
+     [
+      "g1429"
+     ]
+    ],
+    [
+     "0x73233",
+     "syscall",
+     "TextRepaint",
+     []
+    ],
+    [
+     "0x7323D",
+     "syscall",
+     "ThreadStart",
+     [
+      "15",
+      "470999"
+     ]
+    ]
+   ]
+  },
+  "0x73F9E": {
+   "purpose": "**直序调用序列（无分支，18 条指令 / 1 次调用）**：1) `slot0 = (21 + arg1)`；2) `garr[1396][0] = arg1`；3) `garr[1395][false] = arg1`；4) `garr[1394][false] = arg1`；5) `TextClear(slot0)`。",
+   "evidence": "0x73F9E `initstack[1, 1]`；函数体 0x73F9E..0x73FC1（18 条，**无 jmp/jmpcond**）；逐条：0x73FA6 `slot0 = (21 + arg1)`；0x73FAC `garr[1396][0] = arg1`；0x73FB2 `garr[1395][false] = arg1`；0x73FB8 `garr[1394][false] = arg1`；0x73FBD `TextClear(slot0)`；`ret`。",
+   "confidence": "A",
+   "next": null,
+   "instr": 18,
+   "calls": 1,
+   "steps": [
+    [
+     "0x73FA6",
+     "store",
+     "slot0",
+     [
+      "(21 + arg1)"
+     ]
+    ],
+    [
+     "0x73FAC",
+     "store",
+     "garr[1396][0]",
+     [
+      "arg1"
+     ]
+    ],
+    [
+     "0x73FB2",
+     "store",
+     "garr[1395][false]",
+     [
+      "arg1"
+     ]
+    ],
+    [
+     "0x73FB8",
+     "store",
+     "garr[1394][false]",
+     [
+      "arg1"
+     ]
+    ],
+    [
+     "0x73FBD",
+     "syscall",
+     "TextClear",
+     [
+      "slot0"
+     ]
+    ]
+   ]
+  },
+  "0x73FC2": {
+   "purpose": "**直序调用序列（无分支，20 条指令 / 4 次调用）**：1) `0x73F9E(arg1)`；2) `slot0 = (21 + arg1)`；3) `TextFontName(arg2)`；4) `slot1 = <ret>`；5) `TextFont(slot0, arg2, false)`；6) `TextPrint(slot0, slot1)`。",
+   "evidence": "0x73FC2 `initstack[2, 2]`；函数体 0x73FC2..0x73FEB（20 条，**无 jmp/jmpcond**）；逐条：0x73FC7 `0x73F9E(arg1)`；0x73FD1 `slot0 = (21 + arg1)`；0x73FD5 `TextFontName(arg2)`；0x73FD9 `slot1 = <ret>`；0x73FE0 `TextFont(slot0, arg2, false)`；0x73FE7 `TextPrint(slot0, slot1)`；`ret`。",
+   "confidence": "A",
+   "next": null,
+   "instr": 20,
+   "calls": 4,
+   "steps": [
+    [
+     "0x73FC7",
+     "call",
+     "0x73F9E",
+     [
+      "arg1"
+     ]
+    ],
+    [
+     "0x73FD1",
+     "store",
+     "slot0",
+     [
+      "(21 + arg1)"
+     ]
+    ],
+    [
+     "0x73FD5",
+     "syscall",
+     "TextFontName",
+     [
+      "arg2"
+     ]
+    ],
+    [
+     "0x73FD9",
+     "store",
+     "slot1",
+     [
+      "<ret>"
+     ]
+    ],
+    [
+     "0x73FE0",
+     "syscall",
+     "TextFont",
+     [
+      "slot0",
+      "arg2",
+      "false"
+     ]
+    ],
+    [
+     "0x73FE7",
+     "syscall",
+     "TextPrint",
+     [
+      "slot0",
+      "slot1"
      ]
     ]
    ]
@@ -5000,6 +6830,41 @@
      "call",
      "0x7421D",
      []
+    ]
+   ]
+  },
+  "0x741E0": {
+   "purpose": "**直序调用序列（无分支，24 条指令 / 2 次调用）**：1) `0x70707(garr[1337][arg1], garr[1338][arg1], garr[1341][arg1], garr[1342][arg1], garr[1343][arg1], garr[1344][arg1], garr[1339][arg1], garr[1340][arg1], 2502)`；2) `0x7480A(arg1, false)`。",
+   "evidence": "0x741E0 `initstack[1, 0]`；函数体 0x741E0..0x7421C（24 条，**无 jmp/jmpcond**）；逐条：0x7420E `0x70707(garr[1337][arg1], garr[1338][arg1], garr[1341][arg1], garr[1342][arg1], garr[1343][arg1], garr[1344][arg1], garr[1339][arg1], garr[1340][arg1], 2502)`；0x74216 `0x7480A(arg1, false)`；`ret`。",
+   "confidence": "A",
+   "next": null,
+   "instr": 24,
+   "calls": 2,
+   "steps": [
+    [
+     "0x7420E",
+     "call",
+     "0x70707",
+     [
+      "garr[1337][arg1]",
+      "garr[1338][arg1]",
+      "garr[1341][arg1]",
+      "garr[1342][arg1]",
+      "garr[1343][arg1]",
+      "garr[1344][arg1]",
+      "garr[1339][arg1]",
+      "garr[1340][arg1]",
+      "2502"
+     ]
+    ],
+    [
+     "0x74216",
+     "call",
+     "0x7480A",
+     [
+      "arg1",
+      "false"
+     ]
     ]
    ]
   },

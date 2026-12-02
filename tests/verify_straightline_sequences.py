@@ -29,12 +29,16 @@ EXTRACT = os.path.join(ROOT, 'scripts', 'extract-straightline-sequences.py')
 HCB = os.path.join(r'C:\Users\Mechrevo\Downloads', '五彩斑斓的世界HD',
                    'iroseka.hcb')
 
-WANT = 44
+WANT = 63
 CASES = {
     '0x0E4ED': ['0x3DB12()', '0x3793D(false, false, false, false)', '0x23827()',
                 '0x157A1()', '0x150CD()', 'g79 = 0'],
     '0x004CE': ['0x00318(arg1, 11, arg3)'],
     '0x0E717': ['g862 = 1', '0x3EC40(false)'],
+    # 第 261 轮扩展操作数模型后新增的两条（float 字面量 / 返回值 / garr 索引）
+    '0x36086': ['FloatToInt((arg1 * float(1.875)))',
+                'FloatToInt((arg2 * float(1.6875)))', 'V3DMotion(<ret>'],
+    '0x23BEA': ['SaveCreate(0, g863)', 'slot0 = <ret>'],
 }
 
 fails = []
@@ -64,13 +68,13 @@ def main():
         for nd in needles:
             if nd not in rec['purpose']:
                 bad.append((k, nd))
-    check(not bad, '3 条样本的序列内容全对（异常 %r）' % (bad[:3],))
+    check(not bad, '4 条样本的序列内容全对（异常 %r）' % (bad[:3],))
     check('0x2C08A' in (T.get('skip') or []), '巨型直序函数 0x2C08A 在 skip 名单里')
 
     F = {r['fn']: r for r in
          json.load(io.open(FUNCS, encoding='utf-8'))['functions']}
     bad2 = [k for k in P if (F.get(k) or {}).get('purpose_confidence') != 'A']
-    check(not bad2, '44 条在索引里都是 A（异常 %r）' % (bad2[:5],))
+    check(not bad2, '63 条在索引里都是 A（异常 %r）' % (bad2[:5],))
 
     if os.path.isfile(HCB):
         sys.path.insert(0, os.path.join(ROOT, 'ref'))
@@ -89,7 +93,7 @@ def main():
                 body.append(p)
             if any(ins[p][1] in ('jmp', 'jmpcond') for p in body):
                 viol.append(k)
-        check(not viol, '44 条全部真的没有 jmp/jmpcond（异常 %r）' % (viol[:5],))
+        check(not viol, '63 条全部真的没有 jmp/jmpcond（异常 %r）' % (viol[:5],))
     else:
         print('SKIP: 缺 HCB -> 无分支复核跳过')
 
@@ -98,7 +102,7 @@ def main():
                            capture_output=True, text=True)
         print('   extract-straightline-sequences --check rc=%d %s'
               % (r.returncode, (r.stdout or '').strip()[:90]))
-        check(r.returncode == 0, '44 条与 HCB 重算逐条一致')
+        check(r.returncode == 0, '63 条与 HCB 重算逐条一致')
     else:
         print('SKIP: 缺 HCB 或 extract 脚本 -> 重算跳过')
 
@@ -107,7 +111,7 @@ def main():
         for f in fails:
             print('  -', f)
         return 1
-    print('OK: 直序调用序列 44 条（无分支 = 指令序列即语义）全部 A 级，逐条与 HCB 一致')
+    print('OK: 直序调用序列 63 条（无分支 = 指令序列即语义）全部 A 级，逐条与 HCB 一致')
     return 0
 
 

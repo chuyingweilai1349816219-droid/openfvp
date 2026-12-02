@@ -764,9 +764,9 @@ def build_steps(args):
     steps.append(Step('verify_straightline_sequences.py',
                       [PY, '-X', 'utf8', vss], 600,
                       skip_reason=None,
-                      note='straight-line sequence gate: 44 functions with no jmp/jmpcond at all '
+                      note='straight-line sequence gate: 63 functions with no jmp/jmpcond at all '
                            'are translated call-by-call (operands: literals / gN / argK) to A; '
-                           'main index A 1,783 / G 466'))
+                           'main index A 1,802 / G 447'))
 
     # 6.47999 主索引严格形状类（第 251 轮：10 empty + 9 global_setter = 19 条）
     vmsc = os.path.join(HERE, 'verify_main_shape_classes.py')

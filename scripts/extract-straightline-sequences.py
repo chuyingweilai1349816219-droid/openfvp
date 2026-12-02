@@ -25,6 +25,7 @@ import bisect
 import io
 import json
 import os
+import struct
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -40,10 +41,10 @@ PURPOSES = os.path.join(ROOT, 'ref', 'script-purposes.json')
 ZPURP = os.path.join(ROOT, 'ref', 'script-zero-purposes.json')
 OUT = os.path.join(ROOT, 'ref', 'script-purposes-sequences.json')
 
-BAD = {'garr_read', 'garr_write', 'pushtemp', 'copystack', 'pushfloat', 'poplocal'}
+BAD = set()
 MAX_SHOW = 24
 MAX_INSTR = 4000
-SKIP = {'0x2C08A'}   # 8,508 条 / 774 次 call 的巨型直序函数：单独留作「巨型表」专项
+SKIP = {'0x2C08A'}   # 8,508 条 / 774 次 call 的巨型直序函数：超 MAX_INSTR，留作「巨型表」专项
 
 
 def hx(n):
@@ -71,7 +72,7 @@ def show(v):
     return "'%s'" % val
 
 
-def translate(body, ins, cmds, argc):
+def translate(body, ins, cmds, argc, argc_of_call):
     base = 254 - argc
     steps = []
     stack = []
@@ -95,15 +96,39 @@ def translate(body, ins, cmds, argc):
             op = {'add': '+', 'sub': '-', 'mul': '*', 'div': '/'}[n]
             stack.append(('expr', '(%s %s %s)' % (show(x), op, show(b))))
         elif n == 'call':
-            steps.append((p, 'call', hx(a[0]), [show(v) for v in stack]))
+            want = argc_of_call(a[0])
+            argv = [show(v) for v in (stack[-want:] if want else stack)]
+            steps.append((p, 'call', hx(a[0]), argv))
             stack = []
         elif n == 'syscall':
-            nm = (cmds.get(a[0]) or {}).get('name') or ('id%d' % a[0])
-            steps.append((p, 'syscall', nm, [show(v) for v in stack]))
+            c = cmds.get(a[0]) or {}
+            nm = c.get('name') or ('id%d' % a[0])
+            want = c.get('argc')
+            argv = [show(v) for v in (stack[-want:] if want else stack)]
+            steps.append((p, 'syscall', nm, argv))
             stack = []
         elif n == 'popglobal':
             steps.append((p, 'store', 'g%d' % a[0], [show(v) for v in stack]))
             stack = []
+        elif n == 'pushtemp':
+            stack.append(('expr', '<ret>'))
+        elif n == 'copystack':
+            steps.append((p, 'store', 'slot%d' % a[0],
+                          [show(stack[-1])] if stack else []))
+        elif n == 'poplocal':
+            v = stack.pop() if stack else ('expr', '?')
+            steps.append((p, 'store', 'slot%d' % a[0], [show(v)]))
+        elif n == 'pushfloat':
+            val = struct.unpack('<f', struct.pack('<I', a[0] & 0xFFFFFFFF))[0]
+            stack.append(('expr', 'float(%.6g)' % val))
+        elif n == 'garr_read':
+            idx = stack.pop() if stack else ('expr', '?')
+            stack.append(('expr', 'garr[%d][%s]' % (a[0], show(idx))))
+        elif n == 'garr_write':
+            idx = stack.pop() if stack else ('expr', '?')
+            val = stack.pop() if stack else ('expr', '?')
+            steps.append((p, 'store', 'garr[%d][%s]' % (a[0], show(idx)),
+                          [show(val)]))
         elif n in ('initstack', 'ret', 'ret2'):
             continue
         else:
@@ -143,12 +168,31 @@ def main():
                 if v.get('confidence') == 'A'}
 
     old = None
-    if a.check and os.path.isfile(OUT):
+    prev_keys = []
+    if os.path.isfile(OUT):
         old = json.load(io.open(OUT, encoding='utf-8'))
-        pool = [known[k] for k in (old.get('functions') or []) if k in known]
+        prev_keys = [k for k in (old.get('functions') or []) if k in known]
+    # 其它机检源的已收录键：本提取器不覆盖它们（那些源的结论更具体）
+    other = set()
+    for name in ('script-purposes-lifted.json', 'script-purposes-tables.json',
+                 'script-purposes-textwindow.json',
+                 'script-purposes-assetdispatch.json',
+                 'script-purposes-multistate.json', 'script-twin-lifts.json',
+                 'script-purposes-namewrappers.json',
+                 'script-purposes-shapes-main.json'):
+        fp = os.path.join(ROOT, 'ref', name)
+        if os.path.isfile(fp):
+            try:
+                other |= set((json.load(io.open(fp, encoding='utf-8'))
+                              .get('purposes') or {}).keys())
+            except ValueError:
+                pass
+    if a.check and old is not None:
+        pool = [known[k] for k in prev_keys]
     else:
+        # 结构判据：无 jmp/jmpcond 的全部候选（跳过人工 A 与其它机检源已收录的）
         pool = [r for r in known.values()
-                if r.get('purpose_confidence') == 'G']
+                if r['fn'] not in human_a and r['fn'] not in other]
 
     out = {}
     for rec in pool:
@@ -164,7 +208,12 @@ def main():
         if any(ins[p][1] in BAD for p in body):
             continue
         argc = ins[body[0]][2][0] if ins[body[0]][2] else 0
-        steps = translate(body, ins, cmds, argc)
+        def argc_of_call(t):
+            tb = bodies.get(t)
+            if tb and ins[tb[0]][1] == 'initstack' and ins[tb[0]][2]:
+                return ins[tb[0]][2][0]
+            return None
+        steps = translate(body, ins, cmds, argc, argc_of_call)
         if steps is None or not steps:
             continue
         ncall = sum(1 for s in steps if s[1] in ('call', 'syscall'))

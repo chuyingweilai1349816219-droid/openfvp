@@ -218,6 +218,17 @@
 **已办（第 219 轮）**：`ref/script-callgraph.json` 已按 `ThreadStart` 口径重冻结
 （线程入口 22→**19**、`never_only` 1,186→**1,189**），证据见 `docs/script-map.md` §10。
 
+### 第 261 轮小结（直序调用序列 44 → 63 条；操作数模型扩展；**A 87.0%**）
+
+- 直序序列提取器扩展四种操作数：`pushtemp` → `<ret>`、`copystack`/`poplocal` → `slotN = …`、
+  `pushfloat` → float32 解码值、`garr_read/write` → `garr[N][idx]`；并修正**实参截取**
+  （按被调 argc 取栈顶 N 个，避免多列实参）。
+- 新增 19 条，其中 `0x36086` = `FloatToInt((arg1 × 1.875))` → `FloatToInt((arg2 × 1.6875))` →
+  `V3DMotion(<ret>, …)`，把 §4.34 的 float32 常数落到了**实参层面**。
+- 池子改为「结构判据 − 人工 A − 其它机检源」，`--check` 稳定（冻结列表 + 逐条内容比对）。
+- 主索引 **A 1,783 → 1,802 / G 466 → 447**；零调用桶 A 1,189 / G 0；合计 **A 2,991 / G 447 = 87.0%**。
+- `0x2C08A`（8,508 条 / 774 调用）仍跳过，留作「巨型表」专项。
+
 ### 第 260 轮小结（直序调用序列 44 条一次抬 A；全局 A 86.4%）
 
 - 新增 `scripts/extract-straightline-sequences.py`：判据是**结构性**的 —— 函数体完全没有

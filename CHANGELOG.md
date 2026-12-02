@@ -4,6 +4,24 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-02（四百续）：直序调用序列 44 → 63 条（操作数模型扩展；全局 A 87.0%）
+
+第 261 轮。
+
+- `extract-straightline-sequences.py` 扩展操作数模型：`pushtemp` → `<ret>`（上一步返回值）、
+  `copystack N` / `poplocal N` → `slotN = …`、`pushfloat B` → float32 解码值、
+  `garr_read/write N` → `garr[N][idx]`。
+- **修正实参渲染**：`call`/`syscall` 的实参按「被调函数 `initstack` argc / `cmd_table` argc」
+  取**栈顶 N 个**，避免出现 `FloatToInt(arg1, (arg2 * 1.875))` 这种多一个实参的假象。
+- 序列数 **44 → 63**（新增 19 条），其中 `0x36086` = `FloatToInt((arg1 × 1.875))` →
+  `FloatToInt((arg2 × 1.6875))` → `V3DMotion(<ret>, …)`，把 §4.34 的 float32 常数落到实参层面。
+- 池子改为「结构判据 − 人工 A − 其它机检源已收录」，`--check` 用冻结列表 + 逐条内容比对
+  （彻底避开第 241/249/251 轮的「抬 A 后算 0 条」坑）。
+- 主索引 **A 1,783 → 1,802 / G 466 → 447**；零调用桶 A 1,189 / G 0；
+  合计 **A 2,991 / G 447 = 87.0%**。
+- `0x2C08A`（8,508 条 / 774 调用）仍写进 `skip`，留作「巨型表」专项。
+- 过程台账：`work/REVERSE-NOTES.md` **§128**。
+
 ## [未发布] — 2026-12-02（三百九十九续）：直序调用序列 44 条一次抬 A（全局 A 86.4%）
 
 第 260 轮。

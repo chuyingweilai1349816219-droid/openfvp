@@ -41063,10 +41063,10 @@
    "immediates_n": 2,
    "strings": [],
    "sig": "SaveCreate",
-   "purpose": "存档创建（SaveCreate×2；13 条指令）",
-   "purpose_evidence": "syscall 统计：SaveCreate×2；3 个调用点；写全局 （无）",
-   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体",
-   "purpose_confidence": "G"
+   "purpose": "**直序调用序列（无分支，13 条指令 / 2 次调用）**：1) `SaveCreate(0, g863)`；2) `slot0 = <ret>`；3) `SaveCreate(2, g227)`；4) `slot0 = <ret>`。",
+   "purpose_evidence": "0x23BEA `initstack[0, 1]`；函数体 0x23BEA..0x23C04（13 条，**无 jmp/jmpcond**）；逐条：0x23BF2 `SaveCreate(0, g863)`；0x23BF6 `slot0 = <ret>`；0x23BFD `SaveCreate(2, g227)`；0x23C01 `slot0 = <ret>`；`ret`。",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x23C05",
@@ -41892,10 +41892,10 @@
    "immediates_n": 49,
    "strings": [],
    "sig": "(none)",
-   "purpose": "界面构建（446 条）：清表后按行画 4 个色块（`2501 40 90/285/480/675`），每行 `0x24124` 检查 prim 数",
-   "purpose_evidence": "0x29C66：`c0x6D830`、`2600 G1436`；`9 0 2501 40 90 … c0x24124`；`40 285`…`40 675`",
-   "purpose_next": "该界面（CG 一览？）未定，下一步读调用者",
-   "purpose_confidence": "G"
+   "purpose": "**直序调用序列（无分支，446 条指令 / 20 次调用）**：1) `slot0 = 1`；2) `0x6D830(false)`；3) `g1436 = 2600`；4) `0x24124(9, 0, 2501, 40, 90, 0, 0, 900, 180, false, false, false, false, false, 1, 0, 1, 101, false, false, false, false)`；5) `0x24124(9, 0, 2501, 40, 285, 0, 540, 900, 180, false, false, false, false, false, 1, 0, 1, 102, false, false, false, false)`；6) `0x24124(9, 0, 2501, 40, 480, 900, 0, 900, 180, false, false, false, false, false, 1, 0, 1, 103, false, false, false, false)`；7) `0x24124(9, 0, 2501, 40, 675, 900, 540, 900, 180, false, false, false, false, false, 1, 0, 1, 104, false, false, false, false)`；8) `0x24124(9, 0, 2502, 40, 870, 0, 0, 900, 180, false, false, false, false, false, 1, 0, 1, 105, false, false, false, false)`；9) `0x24124(9, 0, 2502, 980, 90, 0, 540, 900, 60, false, false, false, false, false, 1, 0, 1, 100, false, false, false, false)`；10) `0x24124(9, 0, 2503, 980, 165, 0, 0, 900, 60, false, false, false, false, false, 1, 0, 1, 1, false, false, false, false)`；11) `0x24124(9, 0, 2503, 980, 240, 0, 180, 900, 60, false, false, false, false, false, 1, 0, 1, 2, false, false, false, false)`；12) `0x24124(9, 0, 2503, 980, 315, 0, 360, 900, 60, false, false, false, false, false, 1, 0, 1, 3, false, false, false, false)`；13) `0x24124(9, 0, 2503, 980, 390, 0, 540, 900, 60, false, false, false, false, false, 1, 0, 1, 4, false, false, false, false)`；14) `0x24124(9, 0, 2503, 980, 465, 0, 720, 900, 60, false, false, false, false, false, 1, 0, 1, 5, false, false, false, false)`；15) `0x24124(9, 0, 2503, 980, 540, 0, 900, 900, 60, false, false, false, false, false, 1, 0, 1, 6, false, false, false, false)`；16) `0x24124(9, 0, 2503, 980, 615, 900, 0, 900, 60, false, false, false, false, false, 1, 0, 1, 7, false, false, false, false)`；17) `0x24124(9, 0, 2503, 980, 690, 900, 180, 900, 60, false, false, false, false, false, 1, 0, 1, 8, false, false, false, false)`；18) `0x24124(9, 0, 2503, 980, 765, 900, 360, 900, 60, false, false, false, false, false, 1, 0, 1, 9, false, false, false, false)`；19) `0x24124(9, 0, 2503, 980, 840, 900, 540, 900, 60, false, false, false, false, false, 1, 0, 1, 10, false, false, false, false)`；20) `0x24124(9, 0, 2503, 980, 915, 900, 720, 900, 60, false, false, false, false, false, 1, 0, 1, 11, false, false, false, false)`；21) `0x24124(9, 0, 2503, 980, 990, 900, 900, 900, 60, false, false, false, false, false, 1, 0, 1, 12, false, false, false, false)`；22) `0x24124(12, 0, 2502, 1700, 20, 900, 0, 180, 40, false, false, false, true, false, 1, 0, 1, 65535, false, false, false, false)`。",
+   "purpose_evidence": "0x29C66 `initstack[0, 1]`；函数体 0x29C66..0x29FD4（446 条，**无 jmp/jmpcond**）；逐条：0x29C6B `slot0 = 1`；0x29C6E `0x6D830(false)`；0x29C76 `g1436 = 2600`；0x29C9F `0x24124(9, 0, 2501, 40, 90, 0, 0, 900, 180, false, false, false, false, false, 1, 0, 1, 101, false, false, false, false)`；0x29CCC `0x24124(9, 0, 2501, 40, 285, 0, 540, 900, 180, false, false, false, false, false, 1, 0, 1, 102, false, false, false, false)`；0x29CF9 `0x24124(9, 0, 2501, 40, 480, 900, 0, 900, 180, false, false, false, false, false, 1, 0, 1, 103, false, false, false, false)`；0x29D27 `0x24124(9, 0, 2501, 40, 675, 900, 540, 900, 180, false, false, false, false, false, 1, 0, 1, 104, false, false, false, false)`；0x29D53 `0x24124(9, 0, 2502, 40, 870, 0, 0, 900, 180, false, false, false, false, false, 1, 0, 1, 105, false, false, false, false)`；0x29D7F `0x24124(9, 0, 2502, 980, 90, 0, 540, 900, 60, false, false, false, false, false, 1, 0, 1, 100, false, false, false, false)`；0x29DAB `0x24124(9, 0, 2503, 980, 165, 0, 0, 900, 60, false, false, false, false, false, 1, 0, 1, 1, false, false, false, false)`；0x29DD8 `0x24124(9, 0, 2503, 980, 240, 0, 180, 900, 60, false, false, false, false, false, 1, 0, 1, 2, false, false, false, false)`；0x29E05 `0x24124(9, 0, 2503, 980, 315, 0, 360, 900, 60, false, false, false, false, false, 1, 0, 1, 3, false, false, false, false)`；0x29E32 `0x24124(9, 0, 2503, 980, 390, 0, 540, 900, 60, false, false, false, false, false, 1, 0, 1, 4, false, false, false, false)`；0x29E5F `0x24124(9, 0, 2503, 980, 465, 0, 720, 900, 60, false, false, false, false, false, 1, 0, 1, 5, false, false, false, false)`；0x29E8C `0x24124(9, 0, 2503, 980, 540, 0, 900, 900, 60, false, false, false, false, false, 1, 0, 1, 6, false, false, false, false)`；0x29EB9 `0x24124(9, 0, 2503, 980, 615, 900, 0, 900, 60, false, false, false, false, false, 1, 0, 1, 7, false, false, false, false)`；0x29EE7 `0x24124(9, 0, 2503, 980, 690, 900, 180, 900, 60, false, false, false, false, false, 1, 0, 1, 8, false, false, false, false)`；0x29F15 `0x24124(9, 0, 2503, 980, 765, 900, 360, 900, 60, false, false, false, false, false, 1, 0, 1, 9, false, false, false, false)`；0x29F43 `0x24124(9, 0, 2503, 980, 840, 900, 540, 900, 60, false, false, false, false, false, 1, 0, 1, 10, false, false, false, false)`；0x29F71 `0x24124(9, 0, 2503, 980, 915, 900, 720, 900, 60, false, false, false, false, false, 1, 0, 1, 11, false, false, false, false)`；0x29F9F `0x24124(9, 0, 2503, 980, 990, 900, 900, 900, 60, false, false, false, false, false, 1, 0, 1, 12, false, false, false, false)`；0x29FCE `0x24124(12, 0, 2502, 1700, 20, 900, 0, 180, 40, false, false, false, true, false, 1, 0, 1, 65535, false, false, false, false)`；`ret`。",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x29FD5",
@@ -43300,10 +43300,10 @@
    "immediates_n": 0,
    "strings": [],
    "sig": "FloatToInt|PrimSetWH",
-   "purpose": "浮点转整数 + 图元宽高设置（FloatToInt×2、PrimSetWH×1；15 条指令）",
-   "purpose_evidence": "syscall 统计：FloatToInt×2、PrimSetWH×1；4 个调用点；写全局 （无）",
-   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体",
-   "purpose_confidence": "G"
+   "purpose": "**直序调用序列（无分支，15 条指令 / 3 次调用）**：1) `FloatToInt((arg2 * float(1.875)))`；2) `FloatToInt((arg3 * float(1.6875)))`；3) `PrimSetWH(<ret>)`。",
+   "purpose_evidence": "0x35CF2 `initstack[3, 0]`；函数体 0x35CF2..0x35D13（15 条，**无 jmp/jmpcond**）；逐条：0x35CFF `FloatToInt((arg2 * float(1.875)))`；0x35D0B `FloatToInt((arg3 * float(1.6875)))`；0x35D0F `PrimSetWH(<ret>)`；`ret`。",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x35D14",
@@ -43494,10 +43494,10 @@
    "immediates_n": 0,
    "strings": [],
    "sig": "FloatToInt|V3DMotion",
-   "purpose": "浮点转整数（FloatToInt×2、V3DMotion×1；18 条指令）",
-   "purpose_evidence": "syscall 统计：FloatToInt×2、V3DMotion×1；2 个调用点；写全局 （无）",
-   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体",
-   "purpose_confidence": "G"
+   "purpose": "**直序调用序列（无分支，18 条指令 / 3 次调用）**：1) `FloatToInt((arg1 * float(1.875)))`；2) `FloatToInt((arg2 * float(1.6875)))`；3) `V3DMotion(<ret>, arg3, arg4, arg5, arg6)`。",
+   "purpose_evidence": "0x36086 `initstack[6, 0]`；函数体 0x36086..0x360AD（18 条，**无 jmp/jmpcond**）；逐条：0x36091 `FloatToInt((arg1 * float(1.875)))`；0x3609D `FloatToInt((arg2 * float(1.6875)))`；0x360A9 `V3DMotion(<ret>, arg3, arg4, arg5, arg6)`；`ret`。",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x360B3",
@@ -43517,10 +43517,10 @@
    "immediates_n": 0,
    "strings": [],
    "sig": "FloatToInt|V3DSet",
-   "purpose": "浮点转整数（FloatToInt×2、V3DSet×1；15 条指令）",
-   "purpose_evidence": "syscall 统计：FloatToInt×2、V3DSet×1；2 个调用点；写全局 （无）",
-   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体",
-   "purpose_confidence": "G"
+   "purpose": "**直序调用序列（无分支，15 条指令 / 3 次调用）**：1) `FloatToInt((arg1 * float(1.875)))`；2) `FloatToInt((arg2 * float(1.6875)))`；3) `V3DSet(<ret>, arg3)`。",
+   "purpose_evidence": "0x360B3 `initstack[3, 0]`；函数体 0x360B3..0x360D4（15 条，**无 jmp/jmpcond**）；逐条：0x360BE `FloatToInt((arg1 * float(1.875)))`；0x360CA `FloatToInt((arg2 * float(1.6875)))`；0x360D0 `V3DSet(<ret>, arg3)`；`ret`。",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x360D5",
@@ -46523,10 +46523,10 @@
    "immediates_n": 0,
    "strings": [],
    "sig": "(none)",
-   "purpose": "12 参调用包装：arg12 先经 0x3639B（FloatToInt）换算，再连同 arg11..arg1 调 0x3EC6C，结果写 global[166]",
-   "purpose_evidence": "0x3F301 pushstack 243 → call 0x3639B；0x3F309..0x3F31D pushstack 244..254（11 个）+ 前一个结果 → 0x3F31F call 0x3EC6C；0x3F32C popglobal 166；447 个调用点",
-   "purpose_next": "0x3EC6C 不在 2,249 索引内（只被此处调用），下一步读 0x3EC6C",
-   "purpose_confidence": "G"
+   "purpose": "**直序调用序列（无分支，26 条指令 / 4 次调用）**：1) `0x3639B(arg1)`；2) `0x3EC8C(<ret>, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10, arg11, arg12)`；3) `0x3639B(arg1)`；4) `g166 = <ret>`；5) `0x3639B(arg1)`；6) `g170 = <ret>`。",
+   "purpose_evidence": "0x3F2FE `initstack[12, 0]`；函数体 0x3F2FE..0x3F33B（26 条，**无 jmp/jmpcond**）；逐条：0x3F303 `0x3639B(arg1)`；0x3F31F `0x3EC8C(<ret>, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10, arg11, arg12)`；0x3F326 `0x3639B(arg1)`；0x3F32C `g166 = <ret>`；0x3F331 `0x3639B(arg1)`；0x3F337 `g170 = <ret>`；`ret`。",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x3F33C",
@@ -52270,10 +52270,10 @@
    "immediates_n": 1,
    "strings": [],
    "sig": "(none)",
-   "purpose": "garr 表打包转发：读 garr[1337,1338,1339,1340,1341,1342,1343,1344] → 0x70707",
-   "purpose_evidence": "0x67313..0x6734F：garr_read=[1337, 1338, 1339, 1340, 1341, 1342, 1343, 1344]，garr_write=[]，call=['0x70707', '0x68073']",
-   "purpose_next": "这几列属于哪张表（OPTION 1336..1357 / CG 1368..1374 / 其它）未逐列定，下一步按列号对照",
-   "purpose_confidence": "G"
+   "purpose": "**直序调用序列（无分支，24 条指令 / 2 次调用）**：1) `0x70707(garr[1337][arg1], garr[1338][arg1], garr[1341][arg1], garr[1342][arg1], garr[1343][arg1], garr[1344][arg1], garr[1339][arg1], garr[1340][arg1], 2502)`；2) `0x68073(arg1, false)`。",
+   "purpose_evidence": "0x67313 `initstack[1, 0]`；函数体 0x67313..0x6734F（24 条，**无 jmp/jmpcond**）；逐条：0x67341 `0x70707(garr[1337][arg1], garr[1338][arg1], garr[1341][arg1], garr[1342][arg1], garr[1343][arg1], garr[1344][arg1], garr[1339][arg1], garr[1340][arg1], 2502)`；0x67349 `0x68073(arg1, false)`；`ret`。",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x67350",
@@ -52406,10 +52406,10 @@
    "immediates_n": 3,
    "strings": [],
    "sig": "(none)",
-   "purpose": "garr 表打包转发：读 garr[1337,1338,1339,1340,1341,1342,1343,1344] → 0x70707",
-   "purpose_evidence": "0x67488..0x67541：garr_read=[1337, 1338, 1339, 1340, 1341, 1342, 1343, 1344]，garr_write=[]，call=['0x70707', '0x70707', '0x70707']",
-   "purpose_next": "这几列属于哪张表（OPTION 1336..1357 / CG 1368..1374 / 其它）未逐列定，下一步按列号对照",
-   "purpose_confidence": "G"
+   "purpose": "**直序调用序列（无分支，74 条指令 / 5 次调用）**：1) `0x70707(garr[1337][arg1], garr[1338][arg1], garr[1341][arg1], garr[1342][arg1], garr[1343][arg1], garr[1344][arg1], garr[1339][arg1], garr[1340][arg1], 2501)`；2) `0x70707((garr[1337][arg1] + 1), garr[1338][arg1], garr[1341][arg1], garr[1342][arg1], garr[1343][arg1], garr[1344][arg1], (garr[1339][arg1] + garr[1343][arg1]), garr[1340][arg1], 2501)`；3) `0x70707((garr[1337][arg1] + 2), garr[1338][arg1], garr[1341][arg1], garr[1342][arg1], garr[1343][arg1], garr[1344][arg1], (garr[1339][arg1] + (garr[1343][arg1] * 2)), garr[1340][arg1], 2501)`；4) `0x2A0E6(g894)`；5) `0x68471(<ret>)`。",
+   "purpose_evidence": "0x67488 `initstack[1, 0]`；函数体 0x67488..0x67541（74 条，**无 jmp/jmpcond**）；逐条：0x674B6 `0x70707(garr[1337][arg1], garr[1338][arg1], garr[1341][arg1], garr[1342][arg1], garr[1343][arg1], garr[1344][arg1], garr[1339][arg1], garr[1340][arg1], 2501)`；0x674EF `0x70707((garr[1337][arg1] + 1), garr[1338][arg1], garr[1341][arg1], garr[1342][arg1], garr[1343][arg1], garr[1344][arg1], (garr[1339][arg1] + garr[1343][arg1]), garr[1340][arg1], 2501)`；0x6752B `0x70707((garr[1337][arg1] + 2), garr[1338][arg1], garr[1341][arg1], garr[1342][arg1], garr[1343][arg1], garr[1344][arg1], (garr[1339][arg1] + (garr[1343][arg1] * 2)), garr[1340][arg1], 2501)`；0x67535 `0x2A0E6(g894)`；0x6753B `0x68471(<ret>)`；`ret`。",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x67542",
@@ -54302,10 +54302,10 @@
    "immediates_n": 2,
    "strings": [],
    "sig": "(none)",
-   "purpose": "表行追加：把 global[1358..1362] 的 5 个值 + 10 个实参写入 garr[1368..1372]，并递增 global[1366]/[1367]",
-   "purpose_evidence": "0x6E1BD .. 0x6E1E2 依次 garr_write 1368/1369/1370/1371/1372（值来自 global[1358..1362]）；0x6E2D3 global[1366]+=、0x6E2DC global[1367]+=；initstack[10,0]；990 个调用点",
-   "purpose_next": "这 5 列属于哪张表/哪个界面（与 OPTION 的 garr[1336..1357] 是不同区段），下一步找 g1366 的读者",
-   "purpose_confidence": "G"
+   "purpose": "**直序调用序列（无分支，123 条指令 / 0 次调用）**：1) `garr[1368][arg1] = g1358`；2) `garr[1369][arg2] = g1359`；3) `garr[1370][arg3] = g1360`；4) `garr[1371][arg4] = g1361`；5) `garr[1372][arg5] = g1362`；6) `garr[1373][arg6] = g1363`；7) `garr[1374][arg7] = g1364`；8) `garr[1375][arg8] = g1365`；9) `garr[1376][arg9] = g1366`；10) `garr[1377][arg10] = g1367`；11) `garr[1368][255] = (g1358 + 1)`；12) `garr[1369][255] = (g1359 + 1)`；13) `garr[1370][255] = (g1360 + 1)`；14) `garr[1371][255] = (g1361 + 1)`；15) `garr[1372][255] = (g1362 + 1)`；16) `garr[1373][255] = (g1363 + 1)`；17) `garr[1374][255] = (g1364 + 1)`；18) `garr[1375][255] = (g1365 + 1)`；19) `garr[1376][255] = (g1366 + 1)`；20) `garr[1377][255] = (g1367 + 1)`；21) `g1358 = (g1358 + 1)`；22) `g1359 = (g1359 + 1)`；23) `g1360 = (g1360 + 1)`；24) `g1361 = (g1361 + 1)`…（共 30 步，全量见 JSON 的 `steps`）",
+   "purpose_evidence": "0x6E1BA `initstack[10, 0]`；函数体 0x6E1BA..0x6E2E0（123 条，**无 jmp/jmpcond**）；逐条：0x6E1C2 `garr[1368][arg1] = g1358`；0x6E1CA `garr[1369][arg2] = g1359`；0x6E1D2 `garr[1370][arg3] = g1360`；0x6E1DA `garr[1371][arg4] = g1361`；0x6E1E2 `garr[1372][arg5] = g1362`；0x6E1EA `garr[1373][arg6] = g1363`；0x6E1F2 `garr[1374][arg7] = g1364`；0x6E1FA `garr[1375][arg8] = g1365`；0x6E202 `garr[1376][arg9] = g1366`；0x6E20A `garr[1377][arg10] = g1367`；0x6E216 `garr[1368][255] = (g1358 + 1)`；0x6E222 `garr[1369][255] = (g1359 + 1)`；0x6E22E `garr[1370][255] = (g1360 + 1)`；0x6E23A `garr[1371][255] = (g1361 + 1)`；0x6E246 `garr[1372][255] = (g1362 + 1)`；0x6E252 `garr[1373][255] = (g1363 + 1)`；0x6E25E `garr[1374][255] = (g1364 + 1)`；0x6E26A `garr[1375][255] = (g1365 + 1)`；0x6E276 `garr[1376][255] = (g1366 + 1)`；0x6E282 `garr[1377][255] = (g1367 + 1)`；0x6E28B `g1358 = (g1358 + 1)`；0x6E294 `g1359 = (g1359 + 1)`；0x6E29D `g1360 = (g1360 + 1)`；0x6E2A6 `g1361 = (g1361 + 1)`；0x6E2AF `g1362 = (g1362 + 1)`；0x6E2B8 `g1363 = (g1363 + 1)`；0x6E2C1 `g1364 = (g1364 + 1)`；0x6E2CA `g1365 = (g1365 + 1)`；0x6E2D3 `g1366 = (g1366 + 1)`；0x6E2DC `g1367 = (g1367 + 1)`；`ret`。",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x6E2E1",
@@ -54426,10 +54426,10 @@
    "immediates_n": 1,
    "strings": [],
    "sig": "(none)",
-   "purpose": "garr 表打包转发：读 garr[1337,1338,1339,1340,1341,1342,1343,1344] → 0x70707",
-   "purpose_evidence": "0x6E41C..0x6E458：garr_read=[1337, 1338, 1339, 1340, 1341, 1342, 1343, 1344]，garr_write=[]，call=['0x70707', '0x6F220']",
-   "purpose_next": "这几列属于哪张表（OPTION 1336..1357 / CG 1368..1374 / 其它）未逐列定，下一步按列号对照",
-   "purpose_confidence": "G"
+   "purpose": "**直序调用序列（无分支，24 条指令 / 2 次调用）**：1) `0x70707(garr[1337][arg1], garr[1338][arg1], garr[1341][arg1], garr[1342][arg1], garr[1343][arg1], garr[1344][arg1], garr[1339][arg1], garr[1340][arg1], 2503)`；2) `0x6F220(arg1, false)`。",
+   "purpose_evidence": "0x6E41C `initstack[1, 0]`；函数体 0x6E41C..0x6E458（24 条，**无 jmp/jmpcond**）；逐条：0x6E44A `0x70707(garr[1337][arg1], garr[1338][arg1], garr[1341][arg1], garr[1342][arg1], garr[1343][arg1], garr[1344][arg1], garr[1339][arg1], garr[1340][arg1], 2503)`；0x6E452 `0x6F220(arg1, false)`；`ret`。",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x6E459",
@@ -55623,10 +55623,10 @@
    "immediates_n": 3,
    "strings": [],
    "sig": "(none)",
-   "purpose": "garr 表打包转发：读 garr[1337,1338,1339,1340,1341,1342,1343,1344] → 0x70707",
-   "purpose_evidence": "0x70B27..0x70B9F：garr_read=[1337, 1338, 1339, 1340, 1341, 1342, 1343, 1344]，garr_write=[]，call=['0x70707', '0x70707', '0x7291D']",
-   "purpose_next": "这几列属于哪张表（OPTION 1336..1357 / CG 1368..1374 / 其它）未逐列定，下一步按列号对照",
-   "purpose_confidence": "G"
+   "purpose": "**直序调用序列（无分支，49 条指令 / 3 次调用）**：1) `0x70707(garr[1337][arg1], garr[1338][arg1], garr[1341][arg1], garr[1342][arg1], garr[1343][arg1], garr[1344][arg1], garr[1339][arg1], garr[1340][arg1], 2502)`；2) `0x70707((garr[1337][arg1] + 1), garr[1338][arg1], (garr[1341][arg1] + (garr[1343][arg1] * 2)), garr[1342][arg1], garr[1343][arg1], garr[1344][arg1], garr[1339][arg1], garr[1340][arg1], 2502)`；3) `0x7291D(arg1, false)`。",
+   "purpose_evidence": "0x70B27 `initstack[1, 0]`；函数体 0x70B27..0x70B9F（49 条，**无 jmp/jmpcond**）；逐条：0x70B55 `0x70707(garr[1337][arg1], garr[1338][arg1], garr[1341][arg1], garr[1342][arg1], garr[1343][arg1], garr[1344][arg1], garr[1339][arg1], garr[1340][arg1], 2502)`；0x70B91 `0x70707((garr[1337][arg1] + 1), garr[1338][arg1], (garr[1341][arg1] + (garr[1343][arg1] * 2)), garr[1342][arg1], garr[1343][arg1], garr[1344][arg1], garr[1339][arg1], garr[1340][arg1], 2502)`；0x70B99 `0x7291D(arg1, false)`；`ret`。",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x70BA0",
@@ -55723,10 +55723,10 @@
    "immediates_n": 11,
    "strings": [],
    "sig": "PrimGroupIn|PrimSetText|PrimSetZ|TextBuff|TextClear|TextColor|TextFont|TextFontGet|TextFontName|TextOutSize|TextPrint|TextShadowDist|TextSize|TextSpace|TextSpeed",
-   "purpose": "图元文本设置 + 文本缓冲（TextFontGet×2、PrimSetText×1、TextBuff×1、TextFont×1、TextColor×1、TextSize×1；101 条指令）",
-   "purpose_evidence": "syscall 统计：TextFontGet×2、PrimSetText×1、TextBuff×1、TextFont×1、TextColor×1、TextSize×1；1 个调用点；写全局 （无）",
-   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x70707 与函数体",
-   "purpose_confidence": "G"
+   "purpose": "**直序调用序列（无分支，101 条指令 / 17 次调用）**：1) `0x70707(garr[1337][arg1], garr[1338][arg1], garr[1341][arg1], garr[1342][arg1], garr[1343][arg1], garr[1344][arg1], garr[1339][arg1], garr[1340][arg1], 2501)`；2) `PrimSetText((garr[1337][arg1] + 1), garr[1345][arg1], (garr[1339][arg1] + garr[1346][arg1]), (garr[1340][arg1] + garr[1347][arg1]))`；3) `TextBuff(garr[1345][arg1], garr[1348][arg1], garr[1349][arg1])`；4) `TextFontGet(garr[1345][arg1])`；5) `TextFont(<ret>, false)`；6) `TextColor(garr[1345][arg1], 223, 224, 225)`；7) `TextSize(garr[1345][arg1], 22, false)`；8) `TextOutSize(garr[1345][arg1], 2, false)`；9) `TextSpeed(garr[1345][arg1], 0)`；10) `TextSpace(garr[1345][arg1], (-2), 5)`；11) `TextShadowDist(garr[1345][arg1], 3)`；12) `PrimSetZ(garr[1345][arg1], false)`；13) `TextClear(garr[1345][arg1])`；14) `TextFontGet(garr[1345][arg1])`；15) `TextFontName(<ret>)`；16) `TextPrint(<ret>)`；17) `PrimGroupIn((garr[1337][arg1] + 1), 2502)`。",
+   "purpose_evidence": "0x70D5F `initstack[1, 0]`；函数体 0x70D5F..0x70E4F（101 条，**无 jmp/jmpcond**）；逐条：0x70D8D `0x70707(garr[1337][arg1], garr[1338][arg1], garr[1341][arg1], garr[1342][arg1], garr[1343][arg1], garr[1344][arg1], garr[1339][arg1], garr[1340][arg1], 2501)`；0x70DB5 `PrimSetText((garr[1337][arg1] + 1), garr[1345][arg1], (garr[1339][arg1] + garr[1346][arg1]), (garr[1340][arg1] + garr[1347][arg1]))`；0x70DC7 `TextBuff(garr[1345][arg1], garr[1348][arg1], garr[1349][arg1])`；0x70DCF `TextFontGet(garr[1345][arg1])`；0x70DD4 `TextFont(<ret>, false)`；0x70DE5 `TextColor(garr[1345][arg1], 223, 224, 225)`；0x70DF0 `TextSize(garr[1345][arg1], 22, false)`；0x70DFB `TextOutSize(garr[1345][arg1], 2, false)`；0x70E05 `TextSpeed(garr[1345][arg1], 0)`；0x70E12 `TextSpace(garr[1345][arg1], (-2), 5)`；0x70E1C `TextShadowDist(garr[1345][arg1], 3)`；0x70E25 `PrimSetZ(garr[1345][arg1], false)`；0x70E2D `TextClear(garr[1345][arg1])`；0x70E35 `TextFontGet(garr[1345][arg1])`；0x70E39 `TextFontName(<ret>)`；0x70E3D `TextPrint(<ret>)`；0x70E4B `PrimGroupIn((garr[1337][arg1] + 1), 2502)`；`ret`。",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x70E50",
@@ -55766,10 +55766,10 @@
    "immediates_n": 3,
    "strings": [],
    "sig": "PrimGroupIn|PrimSetTile",
-   "purpose": "图元 tile（背景）配置 + 图元加入父组（PrimSetTile×1、PrimGroupIn×1；44 条指令）",
-   "purpose_evidence": "syscall 统计：PrimSetTile×1、PrimGroupIn×1；1 个调用点；写全局 （无）",
-   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x25E93, 0x70707 与函数体",
-   "purpose_confidence": "G"
+   "purpose": "**直序调用序列（无分支，44 条指令 / 4 次调用）**：1) `PrimSetTile(garr[1337][arg1], garr[1343][arg1], garr[1339][arg1], garr[1340][arg1], garr[1341][arg1], garr[1342][arg1])`；2) `PrimGroupIn(garr[1337][arg1], 2501)`；3) `0x70707((garr[1337][arg1] + 1), garr[1338][arg1], garr[1346][arg1], garr[1347][arg1], garr[1348][arg1], garr[1349][arg1], garr[1350][arg1], garr[1351][arg1], 2502)`；4) `0x25E93(garr[1352][arg1], 65535)`。",
+   "purpose_evidence": "0x70E50 `initstack[1, 0]`；函数体 0x70E50..0x70EC2（44 条，**无 jmp/jmpcond**）；逐条：0x70E71 `PrimSetTile(garr[1337][arg1], garr[1343][arg1], garr[1339][arg1], garr[1340][arg1], garr[1341][arg1], garr[1342][arg1])`；0x70E7C `PrimGroupIn(garr[1337][arg1], 2501)`；0x70EAD `0x70707((garr[1337][arg1] + 1), garr[1338][arg1], garr[1346][arg1], garr[1347][arg1], garr[1348][arg1], garr[1349][arg1], garr[1350][arg1], garr[1351][arg1], 2502)`；0x70EBC `0x25E93(garr[1352][arg1], 65535)`；`ret`。",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x70EC3",
@@ -56625,10 +56625,10 @@
    "immediates_n": 1,
    "strings": [],
    "sig": "(none)",
-   "purpose": "garr 表打包转发：读 garr[1340,1344,1345] → 0x72EF3",
-   "purpose_evidence": "0x72BCC..0x72BFD：garr_read=[1340, 1344, 1345]，garr_write=[]，call=['0x72EF3']",
-   "purpose_next": "这几列属于哪张表（OPTION 1336..1357 / CG 1368..1374 / 其它）未逐列定，下一步按列号对照",
-   "purpose_confidence": "G"
+   "purpose": "**直序调用序列（无分支，24 条指令 / 1 次调用）**：1) `0x72EF3(garr[1345][arg1])`；2) `slot0 = garr[1344][arg1]`；3) `slot1 = g1417`；4) `slot2 = (slot1 - slot0)`；5) `slot2 = (slot2 / 2)`。",
+   "purpose_evidence": "0x72BCC `initstack[1, 3]`；函数体 0x72BCC..0x72BFD（24 条，**无 jmp/jmpcond**）；逐条：0x72BD4 `0x72EF3(garr[1345][arg1])`；0x72BDE `slot0 = garr[1344][arg1]`；0x72BE3 `slot1 = g1417`；0x72BEA `slot2 = (slot1 - slot0)`；0x72BF1 `slot2 = (slot2 / 2)`；`ret`。",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x72BFE",
@@ -56954,10 +56954,10 @@
    "immediates_n": 0,
    "strings": [],
    "sig": "InputGetCursX|InputGetCursY",
-   "purpose": "光标 X 读取 + 光标 Y 读取（InputGetCursX×1、InputGetCursY×1；13 条指令）",
-   "purpose_evidence": "syscall 统计：InputGetCursX×1、InputGetCursY×1；4 个调用点；写全局 g179,g180,g183,g184",
-   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体",
-   "purpose_confidence": "G"
+   "purpose": "**直序调用序列（无分支，13 条指令 / 2 次调用）**：1) `g183 = g179`；2) `g184 = g180`；3) `InputGetCursX()`；4) `g179 = <ret>`；5) `InputGetCursY()`；6) `g180 = <ret>`。",
+   "purpose_evidence": "0x73196 `initstack[0, 0]`；函数体 0x73196..0x731B4（13 条，**无 jmp/jmpcond**）；逐条：0x7319C `g183 = g179`；0x731A2 `g184 = g180`；0x731A5 `InputGetCursX()`；0x731A9 `g179 = <ret>`；0x731AC `InputGetCursY()`；0x731B0 `g180 = <ret>`；`ret`。",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x731B5",
@@ -57017,10 +57017,10 @@
    "immediates_n": 2,
    "strings": [],
    "sig": "TextClear|TextFont|TextFontGet|TextFontName|TextPrint|TextRepaint|ThreadExit|ThreadStart",
-   "purpose": "文本字体 + 文本清空（TextFontGet×3、TextFont×2、TextClear×2、TextFontName×1、TextPrint×1、ThreadExit×1；34 条指令）",
-   "purpose_evidence": "syscall 统计：TextFontGet×3、TextFont×2、TextClear×2、TextFontName×1、TextPrint×1、ThreadExit×1；2 个调用点；写全局 （无）",
-   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体",
-   "purpose_confidence": "G"
+   "purpose": "**直序调用序列（无分支，34 条指令 / 12 次调用）**：1) `slot0 = 0`；2) `TextFontGet(0, garr[1345][g1406])`；3) `TextFont(<ret>, false)`；4) `TextClear(garr[1345][g1406])`；5) `TextFontGet(garr[1345][g1406])`；6) `TextFontName(<ret>)`；7) `TextPrint(<ret>)`；8) `ThreadExit(15)`；9) `TextFontGet(g1429)`；10) `TextFont(<ret>, false)`；11) `TextClear(g1429)`；12) `TextRepaint()`；13) `ThreadStart(15, 470999)`。",
+   "purpose_evidence": "0x731EE `initstack[0, 1]`；函数体 0x731EE..0x73241（34 条，**无 jmp/jmpcond**）；逐条：0x731F3 `slot0 = 0`；0x731FB `TextFontGet(0, garr[1345][g1406])`；0x73200 `TextFont(<ret>, false)`；0x73209 `TextClear(garr[1345][g1406])`；0x73212 `TextFontGet(garr[1345][g1406])`；0x73216 `TextFontName(<ret>)`；0x7321A `TextPrint(<ret>)`；0x7321F `ThreadExit(15)`；0x73225 `TextFontGet(g1429)`；0x7322A `TextFont(<ret>, false)`；0x73230 `TextClear(g1429)`；0x73233 `TextRepaint()`；0x7323D `ThreadStart(15, 470999)`；`ret`。",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x73242",
@@ -57395,10 +57395,10 @@
    "immediates_n": 2,
    "strings": [],
    "sig": "TextClear",
-   "purpose": "文本清空（TextClear×1；18 条指令）",
-   "purpose_evidence": "syscall 统计：TextClear×1；2 个调用点；写全局 （无）",
-   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体",
-   "purpose_confidence": "G"
+   "purpose": "**直序调用序列（无分支，18 条指令 / 1 次调用）**：1) `slot0 = (21 + arg1)`；2) `garr[1396][0] = arg1`；3) `garr[1395][false] = arg1`；4) `garr[1394][false] = arg1`；5) `TextClear(slot0)`。",
+   "purpose_evidence": "0x73F9E `initstack[1, 1]`；函数体 0x73F9E..0x73FC1（18 条，**无 jmp/jmpcond**）；逐条：0x73FA6 `slot0 = (21 + arg1)`；0x73FAC `garr[1396][0] = arg1`；0x73FB2 `garr[1395][false] = arg1`；0x73FB8 `garr[1394][false] = arg1`；0x73FBD `TextClear(slot0)`；`ret`。",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x73FC2",
@@ -57423,10 +57423,10 @@
    "immediates_n": 1,
    "strings": [],
    "sig": "TextFont|TextFontName|TextPrint",
-   "purpose": "文本字体 + 文本打印（TextFontName×1、TextFont×1、TextPrint×1；20 条指令）",
-   "purpose_evidence": "syscall 统计：TextFontName×1、TextFont×1、TextPrint×1；1 个调用点；写全局 （无）",
-   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x73F9E 与函数体",
-   "purpose_confidence": "G"
+   "purpose": "**直序调用序列（无分支，20 条指令 / 4 次调用）**：1) `0x73F9E(arg1)`；2) `slot0 = (21 + arg1)`；3) `TextFontName(arg2)`；4) `slot1 = <ret>`；5) `TextFont(slot0, arg2, false)`；6) `TextPrint(slot0, slot1)`。",
+   "purpose_evidence": "0x73FC2 `initstack[2, 2]`；函数体 0x73FC2..0x73FEB（20 条，**无 jmp/jmpcond**）；逐条：0x73FC7 `0x73F9E(arg1)`；0x73FD1 `slot0 = (21 + arg1)`；0x73FD5 `TextFontName(arg2)`；0x73FD9 `slot1 = <ret>`；0x73FE0 `TextFont(slot0, arg2, false)`；0x73FE7 `TextPrint(slot0, slot1)`；`ret`。",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x73FEC",
@@ -57595,10 +57595,10 @@
    "immediates_n": 1,
    "strings": [],
    "sig": "(none)",
-   "purpose": "garr 表打包转发：读 garr[1337,1338,1339,1340,1341,1342,1343,1344] → 0x70707",
-   "purpose_evidence": "0x741E0..0x7421C：garr_read=[1337, 1338, 1339, 1340, 1341, 1342, 1343, 1344]，garr_write=[]，call=['0x70707', '0x7480A']",
-   "purpose_next": "这几列属于哪张表（OPTION 1336..1357 / CG 1368..1374 / 其它）未逐列定，下一步按列号对照",
-   "purpose_confidence": "G"
+   "purpose": "**直序调用序列（无分支，24 条指令 / 2 次调用）**：1) `0x70707(garr[1337][arg1], garr[1338][arg1], garr[1341][arg1], garr[1342][arg1], garr[1343][arg1], garr[1344][arg1], garr[1339][arg1], garr[1340][arg1], 2502)`；2) `0x7480A(arg1, false)`。",
+   "purpose_evidence": "0x741E0 `initstack[1, 0]`；函数体 0x741E0..0x7421C（24 条，**无 jmp/jmpcond**）；逐条：0x7420E `0x70707(garr[1337][arg1], garr[1338][arg1], garr[1341][arg1], garr[1342][arg1], garr[1343][arg1], garr[1344][arg1], garr[1339][arg1], garr[1340][arg1], 2502)`；0x74216 `0x7480A(arg1, false)`；`ret`。",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x7421D",
