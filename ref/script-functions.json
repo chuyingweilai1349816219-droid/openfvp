@@ -43275,10 +43275,10 @@
    "immediates_n": 0,
    "strings": [],
    "sig": "FloatToInt|PrimSetTile",
-   "purpose": "tile 坐标换算包装：`FloatToInt` 后 `PrimSetTile`（58 条指令）",
-   "purpose_evidence": "syscall FloatToInt、PrimSetTile；8 调用点",
-   "purpose_next": null,
-   "purpose_confidence": "G"
+   "purpose": "**`PrimSetTile` 平铺图元设置（6 参，58 条，四个维度都缩放）**：`w1 = FloatToInt(arg3 × 1.875)`、`h1 = FloatToInt(arg4 × 1.6875)`、`w2 = FloatToInt(arg5 × 1.875)`、`h2 = FloatToInt(arg6 × 1.6875)` → `PrimSetTile(arg1, arg2, w1, h1, w2, h2)`（syscall 87，6 参）。",
+   "purpose_evidence": "initstack[6,4]（args 槽 249..254 = arg1..arg6）；函数体 0x35C54..0x35CCE（58 条）；四次缩放：0x35C63 `arg3 != false` -> 0x35C67 `jmpcond 0x35C7A`，为真 0x35C73 `arg3 × 1.875` -> 0x35C78 `copystack 0`；0x35C7A `arg4 != false` -> 0x35C7E `jmpcond 0x35C91`，0x35C8A `arg4 × 1.6875` -> 0x35C8F `copystack 1`；0x35C91 `arg5 != false` -> 0x35C95，0x35CA1 `arg5 × 1.875` -> 0x35CA6 `copystack 2`；0x35CA8 `arg6 != false` -> 0x35CAC，0x35CB8 `arg6 × 1.6875` -> 0x35CBD `copystack 3`；0x35CBF..0x35CCB 压 `arg1, arg2, local0..3` -> 0x35CCB `syscall 87`（PrimSetTile）；`ret`。",
+   "purpose_next": "本函数是 §4.82 `0x572C9` 里 `0x35C54(33, 25, 0, 0, 1024, 640)` 的被调者 —— 那句「1024×640」原来就是**平铺尺寸**；`PrimSetTile` 的 6 形参语义（prim/贴图/宽高1/宽高2）未与引擎核对",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x35CF2",
@@ -49926,10 +49926,10 @@
    "immediates_n": 6,
    "strings": [],
    "sig": "InputFlash",
-   "purpose": "输入闪烁（InputFlash×1；58 条指令）",
-   "purpose_evidence": "syscall 统计：InputFlash×1；2 个调用点；写全局 （无）",
-   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x3F436 与函数体",
-   "purpose_confidence": "G"
+   "purpose": "**按键反馈动画（1 参，58 条）**：`arg1 == 1` ⇒ `0x3F436(96, F, F, 3, 3, 75, 3, F, 1, F)`、`0x3F436(98, F, F, 3, 3, 75, 3, F, 1, F)`；否则 ⇒ 同样两个 prim，但第 4/5 实参从 **3/3** 换成 **0/0**；最后 `InputFlash()`（syscall 27）。",
+   "purpose_evidence": "initstack[1,0]（args 槽 254 = arg1）；函数体 0x57FAC..0x58024（58 条）；0x57FB1 `arg1 == 1` -> 0x57FB4 `jmpcond 0x57FD3`；真支：0x57FC9 `call 0x3F436`（96, F, F, 3, 3, 75, 3, F, 1, F）；0x57FCE `jmp 0x57FE8`；假支：0x57FE3 `call 0x3F436`（98, F, F, 3, 3, 75, 3, F, 1, F）；0x57FEA `arg1 == 1` -> 0x57FED `jmpcond 0x5800C`；真：0x58002 `call 0x3F436`（96, F, F, **0**, **0**, 75, 3, F, 1, F）-> 0x58007 `jmp 0x58021`；假：0x5801C `call 0x3F436`（98, …, 0, 0, …）；0x58021 `syscall 27`（InputFlash）；`ret`。",
+   "purpose_next": "**控制流有点绕**：`arg1 == 1` 时先对 96 发一段、再对 96 发第二段（两个分支都含 96）—— 按指令直译；0/0 与 3/3 的语义（循环次数？）未证；`InputFlash` 的用途（输入闪屏反馈）来自名字，未与引擎核对",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x58026",
@@ -52051,10 +52051,10 @@
     "a_snd_cp1"
    ],
    "sig": "PrimGroupIn|PrimSetDraw|PrimSetSprt",
-   "purpose": "图元可见性设置 + 图元 sprite 配置（PrimSetDraw×2、PrimSetSprt×1、PrimGroupIn×1；58 条指令）",
-   "purpose_evidence": "syscall 统计：PrimSetDraw×2、PrimSetSprt×1、PrimGroupIn×1；1 个调用点；写全局 （无）",
-   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x2A5EE, 0x2A787 与函数体",
-   "purpose_confidence": "G"
+   "purpose": "**OPTION 界面初始化（0 参，58 条）**：装载 6 个素材 —— `0x706CB(2500, 'a_mas_p1', false)`、`(2511, 'a_snd_s1', false)`、`(2502, 'opt_parts', false)`、`(2505, 'a_snd_cp1', false)`、`(2506, 'a_snd_cp2', false)`、`(2507, 'a_snd_cp3', false)`；`PrimSetSprt(2511, 2511, F, F)`；`PrimGroupIn(2505, 768)`；`PrimSetDraw(769, 0)`、`PrimSetDraw(768, 1)` → 五个调用（`0x322B3`、`0x2B4FA`、`0x678BC`、`0x2A5EE`）→ 若 **`g900 == true`** ⇒ `0x2A787(false)`，否则 ⇒ `0x2A787(garr[1372][g899 − 1])` → `0x678A7()`。",
+   "purpose_evidence": "initstack[0,0]；函数体 0x66E29..0x66F08（58 条）；六次装载：0x66E3B `call 0x706CB`(2500,'a_mas_p1',false)、0x66E4F (2511,'a_snd_s1')、0x66E64 (2502,'opt_parts')、0x66E84 (2505,'a_snd_cp1')、0x66E99 (2506,'a_snd_cp2')、0x66EAE (2507,'a_snd_cp3')；0x66E71 `syscall 85`（PrimSetSprt 2511）；0x66EB9 `syscall 73`（PrimGroupIn 2505→768）；0x66EC1 `PrimSetDraw(769,0)`；0x66EC9 `PrimSetDraw(768,1)`；0x66ECC `call 0x322B3`；0x66ED1 `call 0x2B4FA`；0x66ED6 `call 0x678BC`；0x66EDB `call 0x2A5EE`；0x66EE0 `g900 == true` -> 0x66EE5 `jmpcond 0x66EF5`；真 0x66EEB `call 0x2A787`(false)；假 0x66EF5 `g899 − 1` -> 0x66EFB `garr_read 1372` -> 0x66EFE `call 0x2A787`；0x66F03 `call 0x678A7`。",
+   "purpose_next": "六个素材名里 `a_mas_*`/`a_snd_*`/`opt_parts` 是 OPTION 界面的图素（名字可读但用途仍属推断）；`g900`/`g899` 语义未定；`0x2B4FA`/`0x322B3`/`0x678A7` 未读",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x66F0A",
@@ -59458,10 +59458,10 @@
     "cut_e05_10"
    ],
    "sig": "PrimSetAlpha",
-   "purpose": "素材包装（显示/播放）：`cut_e05_10`（57 条指令）",
-   "purpose_evidence": "体内 pushstring：0x789EE 'cut_e05_10'；syscall：PrimSetAlpha×1；2 个调用点",
-   "purpose_next": null,
-   "purpose_confidence": "G"
+   "purpose": "**过场图 `cut_e05_10` 淡入淡出（1 参，57 条）**：`arg1 == 1` ⇒ `0x2354B(480, 'cut_e05_10', 5, false)` → `PrimSetAlpha(480, 0)` → `0x35AB7(480, 1024/2, 300, false)`（居中，Y=300）→ `0x3F389(480, 0, 255, 400, F, F, F, F)`（alpha 0→255，400ms）→ `0x3F436(480, false, 50, false, 0, 400, 3, false, 1, false)`（位移）；否则 ⇒ `0x37913(F×4)` + `0x3F389(480, 255, 0, 400, F, F, F, F)`（淡出）。",
+   "purpose_evidence": "initstack[1,0]（args 槽 254 = arg1）；函数体 0x789DE..0x78A6A（57 条）；0x789E3 `arg1 == 1` -> 0x789E6 `jmpcond 0x78A4D`；真支：0x789FE `call 0x2354B`（480, 'cut_e05_10', 5, false）；0x78A08 `syscall 77`（PrimSetAlpha(480,0)）；0x78A0B..0x78A18 压 `480, 1024/2, 300, false` -> 0x78A18 `call 0x35AB7`；0x78A2C `call 0x3F389`（480, 0, 255, 400, F×4）；0x78A43 `call 0x3F436`（480, false, 50, false, 0, 400, 3, false, 1, false）；假支：0x78A51 `call 0x37913`(F×4)；0x78A65 `call 0x3F389`（480, 255, 0, 400, F×4）。",
+   "purpose_next": "与 `0x7B5FD`（cut_e406_10）是**同模板不同素材/时长**的一对；`0x35AB7`（坐标/缩放）与 `0x3F436`（MotionMoveS2）已在 §4.34/§4.21 抬 A，可互参",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x78A6C",
@@ -60996,10 +60996,10 @@
     "cut_e406_10"
    ],
    "sig": "PrimSetAlpha",
-   "purpose": "素材包装（显示/播放）：`cut_e406_10`（57 条指令）",
-   "purpose_evidence": "体内 pushstring：0x7B60D 'cut_e406_10'；syscall：PrimSetAlpha×1；2 个调用点",
-   "purpose_next": null,
-   "purpose_confidence": "G"
+   "purpose": "**过场图 `cut_e406_10` 淡入淡出（1 参，57 条）**：与 `0x789DE` 逐条同形，只换素材名（`cut_e406_10`）与两处时长（`0x3F389` 的 400→**1100**、收尾淡出的 400→**900**）。",
+   "purpose_evidence": "initstack[1,0]；函数体 0x7B5FD..0x7B68B（57 条）；0x7B604 `arg1 == 1` -> 0x7B605 `jmpcond 0x7B66D`；真支：0x7B61E `call 0x2354B`（480, 'cut_e406_10', 5, false）；0x7B628 `syscall 77`；0x7B638 `call 0x35AB7`（480, 1024/2, 300, false）；0x7B64C `call 0x3F389`（480, 0, 255, **1100**, F×4）；0x7B663 `call 0x3F436`（480, F, 50, F, 0, **1100**, 3, F, 1, F）；假支：0x7B671 `call 0x37913`(F×4)；0x7B686 `call 0x3F389`（480, 255, 0, **900**, …）。",
+   "purpose_next": "与 `0x789DE` 的差异：素材名 + 三处时长（1100/1100/900 vs 400/400/400）；两个过场用不同时长说明**时长是逐脚本手写的，不能按素材统一**",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x7B68D",
