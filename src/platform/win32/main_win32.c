@@ -158,6 +158,10 @@ typedef struct Options {
      * 与 --shot-at（墙钟毫秒）互补：步号是确定量，headless 的验收帧（如 2,280,000）
      * 可以直接在桌面壳里复现同一时刻。 */
     int shot_at_step;
+    /* --shot-on-text N：等到**第 N 次正文出现**时截图并退出。
+     * 桌面壳每帧 burst 4 万步、标题空转也涨步号（第 397 轮），所以定位剧情点
+     * 必须挂在**状态**上：正文出现才是"进了剧情"。 */
+    int shot_on_text;
     /* --input-script FILE：按 VM 步号下发输入（与 headless 同格式）
      * 每行 `step=N mask=0xM [key=0xK]`。桌面壳此前只有 --auto-click 的固定节拍，
      * 剧情一旦进菜单就会卡住（第 395 轮记录）。 */
@@ -820,6 +824,7 @@ static void defaults(Options *o)
     o->glyph_original = 0;
     o->shot_at_ms = 0.0;
     o->shot_at_step = 0;
+    o->shot_on_text = 0;
     o->input_script_path = NULL;
     o->shot_every_ms = 0.0;
     o->dump_scene[0] = L'\0';
@@ -1070,6 +1075,10 @@ static int parse_args(int argc, wchar_t **argv, Options *o)
             int dv = _wtoi(argv[++i]);
 
             o->title_bg_div = dv < 1 ? 1 : (dv > 8 ? 8 : dv);
+        } else if (wcscmp(a, L"--shot-on-text") == 0 && i + 1 < argc) {
+            int n = _wtoi(argv[++i]);
+
+            o->shot_on_text = n < 1 ? 1 : n;
         } else if (wcscmp(a, L"--shot-at-step") == 0 && i + 1 < argc) {
             o->shot_at_step = _wtoi(argv[++i]);
         } else if (wcscmp(a, L"--input-script") == 0 && i + 1 < argc) {
@@ -3980,6 +3989,9 @@ int WINAPI WinMain(HINSTANCE inst, HINSTANCE prev, LPSTR cmdline, int show)
     double text_hold_until = 0.0;
     int click_armed = 0;
     double click_armed_at = 0.0;
+    int shot_text_count = 0;   /* --shot-on-text 计数 */
+    int last_ntext = 0;
+    int shot_quit = 0;
 
 
     double last_auto_click = 0.0;
@@ -4801,7 +4813,7 @@ int WINAPI WinMain(HINSTANCE inst, HINSTANCE prev, LPSTR cmdline, int show)
 
     t_start = now_sec();
     menu_t0 = t_start; /* --menu-at 的计时基准：外壳主循环起点 */
-    while (!win.quit) {
+    while (!win.quit && !shot_quit) {
         FvpWin32Input *in = &win.input;
         double now;
         double frame_dt;
@@ -5969,14 +5981,23 @@ int WINAPI WinMain(HINSTANCE inst, HINSTANCE prev, LPSTR cmdline, int show)
         {
             double p0 = now_sec();
         /* --shot-at N：跑到 N 毫秒时存一张（开场序列/淡入的中间态截图用） */
+        /* --shot-on-text：数"正文出现的帧"，到第 N 次就截并退出。 */
+        if (opts.shot_on_text > 0 && vm.ntext > 0 && vm.ntext != last_ntext) {
+            shot_text_count += 1;
+            last_ntext = vm.ntext;
+        }
         if (!shot_taken && canvas != NULL && opts.screenshot[0] != L'\0' &&
-            ((opts.shot_at_step > 0 &&
+            ((opts.shot_on_text > 0 && shot_text_count >= opts.shot_on_text) ||
+             (opts.shot_at_step > 0 &&
               vm.steps >= (uint64_t)opts.shot_at_step) ||
              (opts.shot_at_ms > 0.0 &&
               (now - t_start) * 1000.0 >= opts.shot_at_ms))) {
             char u8s[PATH_CAP * 3];
 
             shot_taken = 1;
+            if (opts.shot_on_text > 0) {
+                shot_quit = 1; /* 状态触发：截完就退，避免继续空转 */
+            }
             if (write_bmp32(opts.screenshot, canvas, cw, ch)) {
                 if (opening_active) {
                     /* 开场期间把"开场时间轴上的时刻"一并写进日志：--shot-at 是

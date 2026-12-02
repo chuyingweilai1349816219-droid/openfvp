@@ -3917,3 +3917,40 @@ bin\fvp.exe --game <dir> --opening --title-menu --pick 0 --run-seconds 45 `
 
 `?` 下一步：给桌面壳加 `--shot-on-text`（`vm.ntext > 0` 且历史增长时截图并退出），
 然后用它去撞"有立绘的那一句"，再检验 `chain` 默认的肉眼效果。
+
+### 64 第 398 轮：桌面壳加 `--shot-on-text`（状态触发）；并发现**剧情在跑、标题菜单仍盖在上面**
+
+**一、新选项 `--shot-on-text N`**
+
+语义：数"正文出现的帧"（`vm.ntext` 变化），到第 N 次就截图并**退出循环**（`shot_quit`）。
+目的是用**状态**而非步号/墙钟定位剧情点（第 397 轮的教训）。
+
+实现：`Options.shot_on_text`、解析分支、计数器 `shot_text_count/last_ntext/shot_quit`、
+主循环条件 `while (!win.quit && !shot_quit)`、触发块与 `--shot-at-step`/`--shot-at` 并列。
+`build.ps1 -B win32` 通过；`verify_win32_shell` **9/9**。
+
+**二、但它没有按预期触发（`?`）**
+
+`--shot-on-text 1` 跑 120 s：截图**没有**提前触发（只有收尾的 run-seconds 截图），且日志里
+`vm: all threads exited (script finished at steps=0)` 与正常跑一致。
+⇒ `vm.ntext` 的语义与我假设的不同（注释里早写过"开场 logo 动画时 ntext 也会涨"），
+**需要改成"层 0 正文 + 历史增长"的组合条件**。`?` 下一步读 `vm.ntext` 的实际更新点（`src/vm.c` 的 TextPrint/TextOut 路径）。
+
+**三、顺带确认了一个更关键的事实：剧情确实在跑，只是标题菜单盖在上面**
+
+同一组参数（`--opening --title-menu --pick 0 --run-seconds 45 --auto-click 300`，重建后的二进制）：
+
+```
+[ 3.892] title: picked New Game (item 0 at 16 ms)
+[ ... ]  text out  layer 0: a=5 b=4  (TextOutSize)      ← 正文层确实在出文本
+[ ... ]  text out  layer 8: a=5 b=4  (TextOutSize)      ← 人名层也出了
+截图：仍是"天空背景 + New Game/Continue/Album/Option/Exit"
+```
+
+⇒ **正文在流，但脚本标题菜单（prim 1501/1508/1515…）仍被画在最上层**。
+这与第 375/376 轮的结论对上了：标题菜单靠 `0x5A50D` 的 `MotionAlpha(255→0)` 淡出，
+而那条链只在"脚本打开菜单"时执行；`--pick 0` 走的是引擎侧捷径，**没有触发脚本的淡出链**。
+
+⇒ **这解释了为什么桌面壳一直"看起来停在标题"**：不是没进剧情，而是标题菜单没被淡出。
+`?` 下一步：让引擎侧 `--pick N` 在选完后**主动模拟脚本的淡出**（或直接调用脚本对应函数），
+否则桌面壳永远看不到干净的剧情画面。
