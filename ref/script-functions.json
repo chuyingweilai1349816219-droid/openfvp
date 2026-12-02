@@ -23047,10 +23047,10 @@
     "BG020_001"
    ],
    "sig": "(none)",
-   "purpose": "背景装载：商人の町・裏路地（默认素材 `BG020_000`，变体 BG020_000/BG020_001）",
-   "purpose_evidence": "0x1054C pushstring '商人の町・裏路地' → call 0x3AAEF；默认背景写 global[62]；体内 BG 串 BG020_000/BG020_001",
-   "purpose_next": null,
-   "purpose_confidence": "G"
+   "purpose": "**背景装载（`商人の町・裏路地`，K10 变体）**：**`arg6`（槽 251）缺省 1** → `0x3AAEF(地点名)` → **`g862 = 0`** → `0x15486(false,false)` 清场 → `arg4`（槽 249）缺省 **640** → `arg8（槽 253）== -1` → `BG020_000`；否则若 `g859 >= 1` → `BG020_000`；否则 **先 `0x419B9(700, 0, false, false, false)`（停环境音通道 4）**，再 **`arg6 == 1` → `BG020_001`**，否则 `BG020_000` → `0x3DB1F` → `g62 += 'b'` → `0x3DC4A(...)`。",
+   "purpose_evidence": "initstack[9,0]；函数体 0x1053C..0x10620（78 条）；**arg6 缺省**：0x1053F `arg6(251) == false` → 0x1054A 0x10548 `pushint8 1` + 0x1054A `copystack 251`；0x1054C `pushstring '商人の町・裏路地'` → 0x1055F `call 0x3AAEF`；0x10566 `g862 = 0`；0x1056B `call 0x15486`；0x10570..0x1057F `arg4` 缺省 640；0x10581 `arg8 == -1` → 0x1058C `g62 = 'BG020_000'`；0x105A0 `g859 >= 1` → 0x105AB `g62 = 'BG020_000'`；0x105BF..0x105C7 `0x419B9(700, 0, false×3)` → 0x105D1 `arg6 == 1` → 0x105D6 `g62 = 'BG020_001'`；否则 0x105EA `g62 = 'BG020_000'`；尾部 `0x3DB1F(g62,false,50,arg1..arg5,false)` → `g62 += 'b'` → `0x3DC4A(...)`；`ret`。",
+   "purpose_next": "`arg6` 缺省 1 的语义未定（本族里它决定 _001 变体）；`g859 >= 1` 分支与「停环境音」分支的关系（本函数两者串联）未与 K9 统一解释",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x10632",
@@ -23317,10 +23317,10 @@
     "BG033_000"
    ],
    "sig": "(none)",
-   "purpose": "背景装载：とある名もないふたりの話・丘（默认素材 `BG033_000`，变体 BG033_000/BG033_001）",
-   "purpose_evidence": "0x1120D pushstring 'とある名もないふたりの話・丘' → call 0x3AAEF；默认背景写 global[62]；体内 BG 串 BG033_000/BG033_001",
-   "purpose_next": null,
-   "purpose_confidence": "G"
+   "purpose": "**背景装载（`とある名もないふたりの話・丘`，K10 变体）**：`0x3AAEF(地点名)` → **`g862 = 0`** → `0x15486(false,false)` 清场 → `arg4`（槽 249）缺省 **640** → **`arg5`（槽 250）缺省 `1200 − 60 = 1140`** → `arg8（槽 253）== -1` → `BG033_000`；否则 **先 `0x419B9(650, 0, false, false, false)`（停环境音通道 4，编号在停止支被忽略）**，再 **`arg9（槽 254）== 1` → `BG033_001`**，否则 `BG033_000` → `0x3DB1F` → `g62 += 'b'` → `0x3DC4A(...)`。",
+   "purpose_evidence": "initstack[9,0]；函数体 0x1120A..0x112EF（73 条）；0x1120D `pushstring 'とある名もないふたりの話・丘'` → 0x1122C `call 0x3AAEF`；0x11233 `g862 = 0`；0x11238 `call 0x15486`；0x1123D..0x1124C `arg4` 缺省 640；**多一段 arg5 缺省**：0x1124E `arg5 == false` → 0x11257 `pushint16 1200` + 0x1125A `pushint8 60` + 0x1125C `sub` → 0x1125D `copystack 250`（=1140）；0x1125F `arg8 == -1` → 0x1126A `g62 = 'BG033_000'`；0x1127E..0x11286 `0x419B9(650, 0, false×3)`（停环境音）→ 0x1128F `arg9 == 1` → 0x11295 `g62 = 'BG033_001'`；否则 0x112A9 `g62 = 'BG033_000'`；尾部 0x112C9 `0x3DB1F(g62,false,50,arg1..arg5,false)` → 0x112D6 `g62 += 'b'` → 0x112EA `0x3DC4A(...)`；`ret`。",
+   "purpose_next": "`arg5 = 1200 − 60 = 1140`、`0x115C1` 的 `1800 − 150 = 1650`、`0x14E2D` 的 `1300 − 110 = 1190` —— 三个「A − B」缺省值的语义（Y 偏移/视口高度？）未定；`0x419B9` 编号 650 在停止支被忽略（同 §4.56）",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x115C1",
