@@ -783,7 +783,7 @@ def build_steps(args):
     steps.append(Step('verify_evidence_addresses.py',
                       [PY, '-X', 'utf8', vea], 600,
                       skip_reason=None,
-                      note='evidence-address gate: 11,816 address+mnemonic claims across 8 '
+                      note='evidence-address gate: 11,819 address+mnemonic claims across 8 '
                            'purpose sources are resolved against HCB instruction starts with '
                            'matching opcodes; 0 mismatches (852 were fixed this round)'))
 
