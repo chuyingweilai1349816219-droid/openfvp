@@ -1,8 +1,8 @@
 {
  "schema": "fvp-remaining-g-types-v1",
  "note": "由 scripts/classify-remaining-g.py 生成：对 purpose_confidence == \"G\" 的函数按 opcode 画像机器分类，口径见脚本 docstring，可用 --check 复算校验。",
- "total_functions": 248,
- "total_instr": 128590,
+ "total_functions": 245,
+ "total_instr": 127316,
  "types": [
   {
    "key": "A",
@@ -75,8 +75,8 @@
   {
    "key": "L",
    "name": "图元装载/演出包装",
-   "count": 63,
-   "instr": 16108,
+   "count": 62,
+   "instr": 15742,
    "entries": [
     {
      "fn": "0x6478E",
@@ -132,11 +132,6 @@
      "fn": "0x686C0",
      "instr": 377,
      "callers": 1
-    },
-    {
-     "fn": "0x59F13",
-     "instr": 366,
-     "callers": 53
     },
     {
      "fn": "0x7480A",
@@ -1299,24 +1294,6 @@
    ]
   },
   {
-   "key": "D",
-   "name": "选择肢/角色选择画面",
-   "count": 2,
-   "instr": 1360,
-   "entries": [
-    {
-     "fn": "0x5004D",
-     "instr": 753,
-     "callers": 46
-    },
-    {
-     "fn": "0x4F92F",
-     "instr": 607,
-     "callers": 3
-    }
-   ]
-  },
-  {
    "key": "C",
    "name": "标题/开场画面",
    "count": 2,
@@ -1335,10 +1312,23 @@
    ]
   },
   {
+   "key": "D",
+   "name": "选择肢/角色选择画面",
+   "count": 1,
+   "instr": 607,
+   "entries": [
+    {
+     "fn": "0x4F92F",
+     "instr": 607,
+     "callers": 3
+    }
+   ]
+  },
+  {
    "key": "N",
    "name": "文本排版/显示控制",
-   "count": 4,
-   "instr": 593,
+   "count": 3,
+   "instr": 438,
    "entries": [
     {
      "fn": "0x64408",
@@ -1349,11 +1339,6 @@
      "fn": "0x35DC0",
      "instr": 155,
      "callers": 3
-    },
-    {
-     "fn": "0x39F27",
-     "instr": 155,
-     "callers": 6
     },
     {
      "fn": "0x35FFE",

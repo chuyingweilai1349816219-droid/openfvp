@@ -44713,10 +44713,10 @@
     "“”。、？！」』☆）　"
    ],
    "sig": "TextColor|TextFont|TextFunction|TextSkip|TextSpeed|TextSuspendChr",
-   "purpose": "文本禁则/格式处理：`TextColor`/`TextFont`/`TextFunction` + 行首禁则字符集 `“”。、？！」』☆）`",
-   "purpose_evidence": "syscall TextColor、TextFont、TextFunction 等；字符串 '“”。、？！」』☆）　'；写 g51/g222/g223/g225；6 调用点",
-   "purpose_next": "禁则规则的具体作用（行首/行尾禁止）未定，下一步读 0x39F27..0x39FA0",
-   "purpose_confidence": "G"
+   "purpose": "文本窗初始化/重设：设台词窗图元 prim 551 的 `PrimSetText` 位置 (arg1,arg2)（默认 230/522）与 `TextBuff` 缓冲尺寸 (arg3,arg4)（默认 736/120），再统一设字体 −1、颜色 (10,11)、`TextFunction(2,2)`、`TextSize(28,14)`、`TextOutSize(4,3)`、阴影距离 4、`TextSpeed(−1)`、`TextSkip(3)`、`TextFormat(−3,−1,10,20,−3,−3)`、行首禁则集 `“”。、？！」』☆）　`，并把 `g225/g222/g223` 清零、`g51 = arg2`；**`g249 == false` 时**才做 551 的几何、且当 `g0==true || g4==true` 时再设副窗（prim 558 → tw 10、`TextBuff(800,600)`、字号 20、速度 0）；**`g249 == true` 时**转而调 `0x3A76D`（控制脉冲 + alpha 淡入组）",
+   "purpose_evidence": "initstack[5,0]（arg1=槽250 … arg5=槽254）。缺省：0x39F2E `jmpcond 0x39F38`（arg1 false → 230）、0x39F3C `jmpcond 0x39F46`（arg2 false → 522）、0x39F4A `jmpcond 0x39F66`（arg3 false → 0x39F4F 起 800−(26+2+30)*2+26*2 = 736）、0x39F6A `jmpcond 0x39F73`（arg4 false → 120）；arg5 在函数体内未被读。0x39F75 `popglobal 51`（= arg2）。0x39F7D `jmpcond 0x39F9B`（**g249 == false 时才执行**）：0x39F8B `call 0x35C10`(551,0,arg1,arg2)（PrimSetText）、0x39F96 `call 0x35D76`(0,arg3,arg4)（TextBuff）。随后无条件：0x39FA1 `syscall 113`（TextFont 0,−1）、0x39FAC `syscall 112`（TextColor 0,10,11,100）、0x39FB7 `syscall 119`（TextFunction 0,1,2,2）、0x39FC0 `call 0x35FA0`(0,28,14)（TextSize）、0x39FCB `call 0x35F1A`(0,4,3)（TextOutSize）、0x39FD4 `call 0x35F78`(0,4)（阴影距离）、0x39FDE `syscall 129`（TextSpeed 0,−1）、0x39FE5 `syscall 127`（TextSkip 0,3）、0x39FFA `call 0x35DC0`(0,−3,−1,10,20,−3,−3)（TextFormat）、0x3A01A `syscall 130`（TextSuspendChr 0, '“”。、？！」』☆）　'）。0x3A01F/0x3A024/0x3A029 `popglobal 225`/`222`/`223`（= 0）。0x3A031 `jmpcond 0x3A08F`（g249 == false 且 (g0==true || g4==true) 才进副窗支）：0x3A04F `call 0x35C10`(558,10,0,0)、0x3A05C `call 0x35D76`(10,800,600)、0x3A067 `syscall 113`（TextFont 10,−1）、0x3A06F `call 0x35F1A`(10,4,false)、0x3A07B `syscall 112`（TextColor 10,10,1,false）、0x3A083 `call 0x35FA0`(10,20,false)、0x3A08C `syscall 129`（TextSpeed 10,0）。0x3A094 `jmpcond 0x3A09E`（g249 == true → 0x3A099 `call 0x3A76D`）；0x3A09E `ret`",
+   "purpose_next": "① `g249` 是「角色台词窗 vs 菜单/系统窗」的分支键，语义未查（下一步扫写者）；② `g0`/`g4` 两个门控（副窗 prim 558 是否启用）语义未查，可能是「窗口模式/显示模式」；③ `0x35DC0`（155 条，G）是 TextFormat 的 7 参换算器，参数含义未定；④ `0x3A76D`（168 条，G）是控制脉冲 + alpha 淡入组，g249==true 时被调用，目的未定；⑤ arg5（槽254）未被读，保留签名位",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x3A0A0",
@@ -48941,10 +48941,10 @@
     "sel_chr2_b"
    ],
    "sig": "PrimSetOP|TextPrint",
-   "purpose": "角色选择画面：`sel_chr1_a`/`sel_chr1_b` 素材 + `PrimSetOP`/`TextPrint`，状态写 `global[94..96]`",
-   "purpose_evidence": "0x5004D 753 条指令；syscall PrimSetOP、TextPrint；字符串 sel_chr1_a/sel_chr1_b；写 g94/g95/g96；46 调用点",
-   "purpose_next": "选择项与 g94..96 的对应未定，下一步读 0x5004D..0x50100",
-   "purpose_confidence": "G"
+   "purpose": "角色选择画面的逐项装配器（每次调用装一项，装完 `g94 += 1`）：`g94 == -1` 时先 `0x4F92F(0)` 并把 `g94` 归 0；第 `g94`（0..5）次调用把**文本 id `arg1`** 打到文本窗 `g94+1` 并存进 `g95..g100`，同时把**角色 id `arg3`**（1/2/3/4/5/8 → `sel_chr1..5`/`sel_chr7`）的立绘 `_a`/`_b` 装到图元对 `(305+7*g94, 306+7*g94)`、挂组 `307+7*g94`、并设 `PrimSetOP(base, 500, 80)`；`arg3` 为 false 时只打文本不装立绘；`arg2` 换算成 `g103 = g104 = (arg2==false ? −1 : arg2) × 4` 后再用",
+   "purpose_evidence": "initstack[3,0]（arg1=槽252、arg2=槽253、arg3=槽254）。初始化：0x50056 `eq`（g94==−1）、0x50057 `jmpcond 0x50068` → 0x5005E `call 0x4F92F`(0) + 0x50065 `popglobal 94`（= 0）。首项（g94==0）：0x5006E `jmpcond 0x50097`，0x50073 `pushstack 253` + 0x50075 `popglobal 103`；0x5007C `eq`（g103==false）→ 0x50082 `pushint8 1` + 0x50085 `popglobal 103`（= −1）；0x5008B `pushint8 4` + 0x5008D `mul` + 0x5008E `popglobal 103`；0x50091/0x50094 复制到 g104。文本：0x5009D `jmpcond`（g94==0）→ 0x500A4 `popglobal 95` + 0x500AC `syscall 123`（TextPrint 1, arg1）；g94==1..5 同构（0x500C1→g96/TextPrint 2、0x500DE→g97/3、0x500FB→g98/4、0x50118→g99/5、0x50135→g100/6）。面板：按 g94 分 6 段，均以 0x5014E/0x50306 … `neq`（arg3 != false）为门；第 0 段 0x5015E `pushint16 305` + 0x50161 `pushstring` 'sel_chr1_a' + 0x5016F `call 0x234A3`、0x50174 `pushint16 306` + 0x50177 'sel_chr1_b' + 0x50185 `call 0x234A3`；角色分支 0x50159(1)/0x50194(2)/0x501CF(3)/0x5020A(4)/0x50245(5)/0x50280(8 → 'sel_chr7_a'/'sel_chr7_b')；第 1 段图元对换成 0x50316 `pushint16 312`/0x5032C 313，第 2 段 319/320（0x504C4 起）、第 3 段 326/327、第 4 段 333/334、第 5 段 340/341（0x50B1D/0x50B33）。每段收尾同构：0x502B6 `call 0x234E5`(305,false,false)、0x502C0 (306,false,false)（sprite 配置）、0x502CC `call 0x235E8`(305,307,false)、0x502D8 (306,307,false)（组加入）、0x502E5 `syscall 81`（PrimSetOP 305,500,80）、0x502F0（306,500,80）；各组号 = 307/314/321/328/335/342（0x502C8、0x50490、0x5065C、0x50828、0x509F4、0x50B60）。收尾：0x50B8E `pushint8 1` + 0x50B90 `add` + 0x50B91 `popglobal 94`（g94 += 1）+ 0x50B94 `ret`",
+   "purpose_next": "① `arg2` 换算出的 `g103`/`g104` 在本函数内不再被读，它们的消费端未查（下一步扫 `pushglobal 103`/`104`）；② `0x4F92F(0)`（G，607 条）是选择画面的初始化/项数设定器，语义未读；③ 角色 id 8 → `sel_chr7` 的编号错位（6/7 未使用）原因未查，可能是素材命名沿用旧编号；④ 6 项的图元对固定步长 7（305/312/319/326/333/340），第 7 个图元（组号位）是空位，用途未定",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x50B96",
@@ -50168,10 +50168,10 @@
    "immediates_n": 21,
    "strings": [],
    "sig": "PrimHit",
-   "purpose": "点击命中判定：用 `PrimHit` 检测指针落在哪个图元上，结果写 `global[101]/[102]`",
-   "purpose_evidence": "0x59F13 366 条指令；syscall PrimHit；写 g101/g102；53 调用点",
-   "purpose_next": "g101/g102 的语义（命中 prim/是否命中）未定，下一步读 0x59F13..0x59F80",
-   "purpose_confidence": "G"
+   "purpose": "菜单 5 行的选中态切换器：每行两个 prim（高亮态 1501/1508/1515/1522/1529、选中态 1500/1507/1514/1521/1528）；`arg1` = 目标行（`-1` = 全部回高亮、`0` = 初始化、`1..5` = 选中该行），选中时把该行切到选中 sprite、其余保持高亮，可选把鼠标光标移到该行预设 y（`885, 366+48*(k-1)`，第 4/5 行在 `g3==1` 时再 −48）并播一次 SE（通道 21），同时用 `g102 = g101` / `g101 = arg1` 记录「上一项/当前项」",
+   "purpose_evidence": "initstack[4,0]（arg1=槽251、arg2=槽252、arg3=槽253、arg4=槽254）。分派：0x59F1B `jmpcond 0x5A002`（arg1==0 的支路）、0x5A007 `jmpcond 0x5A069`（1）、0x5A06E `jmpcond 0x5A0D3`（2）、0x5A0D8 `jmpcond 0x5A14B`（3）、0x5A150 `jmpcond 0x5A1DD`（4）、0x5A1E2 `jmpcond 0x5A26F`（5）。arg1==0（初始化支）：0x59F24/0x59F3A/0x59F50/0x59F66/0x59F7C `syscall 76`（PrimHit 1501/1508/1515/1522/1529，第二实参 true），命中则 0x59F31/0x59F47/0x59F5D/0x59F73/0x59F89 `call 0x5A862`/`0x5A8E4`/`0x5A966`/`0x5A9E8`/`0x5AA6A`(0)（清该行动画组）；随后 0x59F93/0x59FA7/0x59FBB/0x59FCF/0x59FE3 `call 0x23804` 把 1501/1508/1515/1522/1529 设为可画、0x59F9D/0x59FB1/0x59FC5/0x59FD9/0x59FED 把 1500/1507/1514/1521/1528 设为不可画；0x59FF5 `popglobal 102`（= 旧 g101）、0x59FFA `popglobal 101`（= 0）。arg1==1..5 各支同构（以第 1 行为例）：0x5A00E `call 0x5A862`(1) 起动画 → 0x5A018 `call 0x23804`(1501,0)、0x5A022 (1500,1)；0x5A02D `jmpcond 0x5A059`（g102 != 1 才播 SE）、0x5A03B `pushint8 6` + 0x5A03F `call 0x415AE`(6,false,false)（SE 通道 21）；0x5A048 `jmpcond 0x5A059`（arg2==true 才移光标）、0x5A054 `call 0x35933`(885,366,false)；0x5A05C `popglobal 102`、0x5A061 `popglobal 101`（= 1）。第 2 行 y=0x5A0B7 365+48=413；第 3 行 0x5A12C 365+48*2=461，且 SE 额外要求 0x5A108 `neq`（arg3 != −1）与 0x5A10E（arg4 != true）；第 4 行 0x5A1A7 365+48*3=509，若 0x5A19B `eq`（g3==1）则 0x5A1AD `pushint8 48` + 0x5A1AF `sub` 再减 48；第 5 行 0x5A239 365+48*4=557，同样受 g3 影响。arg1==−1 支：0x5A275 `jmpcond 0x5A301`（arg1==−1 才执行）、0x5A27C/0x5A297/0x5A2B2/0x5A2CD/0x5A2E8 `call 0x5A862`/`0x5A8E4`/`0x5A966`/`0x5A9E8`/`0x5AA6A`(0) 清动画，0x5A286/0x5A2A1/0x5A2BC/0x5A2D7/0x5A2F2 `call 0x23804` 把高亮态置可画、0x5A290/0x5A2AB/0x5A2C6/0x5A2E1/0x5A2FC 把选中态置不可画（不写 g101）；0x5A301 `ret`",
+   "purpose_next": "① `arg3`（槽253）只被第 3 行用来抑制 SE，`arg4`（槽254）是全局静音；两者在调用侧的语义（哪个菜单传什么）未查，下一步扫 53 个调用点的实参；② `g3` 只影响第 4/5 行的光标 y（`==1` 时 −48），它控制的是「菜单项数量少一项」还是「分辨率/版面」，未证；③ 行 prim 对 1500/1501 等与 `0x5A862` 族（子图元 1502..1506）的图层关系需要图元表才能确认，当前只证到「一对显隐 + 动画组」",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x5A303",
