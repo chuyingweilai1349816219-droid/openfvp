@@ -1497,10 +1497,10 @@
    "next": null
   },
   "0x77464": {
-   "purpose": "线程入口：立绘差分附带的动画线程（25 条指令）",
-   "evidence": "被 `0x772F3` 在 0x7736B 作为线程入口压栈（initstack 入口，无任何 call 指向）；25 条指令",
-   "confidence": "G",
-   "next": null
+   "purpose": "**让出一帧 + 对 prim 482 设两段 MotionAlpha（25 条）**：`pushint8 0` + `jmpcond`（这条件永不成立，只是编译产物）→ `0x23827()`（ThreadNext，让出一帧）→ `0x3F389(482, false, 0, 400, 1, false, true, false)`（MotionAlpha 执行器：prim 482 alpha 0→400?）→ `0x3F389(482, false, 255, 400, 1, false, true, false)`（第二段）。0x784ED 与本函数**逐条一致（重复代码）**；0x77A8D 只差 prim/时长两个立即数（484 / 300）。",
+   "evidence": "initstack[0,0]；函数体 0x77464..0x7749F（25 条）。0x77467 `pushint8 0` → 0x77469 `jmpcond 0x7749F`（int 0 的类型字节不是 false，**永不跳**）；0x7746E `call 0x23827`（ThreadNext）；0x77473..0x77480 压 `482, false, 0, 400, 1, false, true, false` → 0x77481 `call 0x3F389`；0x77486..0x77495 压 `482, false, 255, 400, 1, false, true, false` → 0x77495 `call 0x3F389`；0x7749A `jmp 0x7749F`；`ret`。",
+   "confidence": "A",
+   "next": "`0x3F389` 的 8 个形参里第 3/4 形参（0/400 与 255/400）语义按执行器表是「alpha 从 / 到 + 时长」，但本函数 400 同时出现在两处、含义待与 §4.21 表核对；`pushint8 0 + jmpcond` 这种「永不跳」的模式是编译器产物，不是逻辑分支"
   },
   "0x77A8D": {
    "purpose": "线程入口：立绘差分附带的动画线程（25 条指令）",
@@ -4267,6 +4267,12 @@
    "evidence": "initstack[3,0]（args 槽 252..254 = arg1..arg3）；函数体 0x00004..0x00115（86 条）。0x00007 `pushint8 1` → 0x00009 `popglobal 222`；0x0000C `pushglobal 222` → 0x0000F `call 0x1476`；状态机一：0x00014..0x0002F 判 `g1602 ∈ {0,2,4,6}`（三处 `eq` + 两次 `logor`），为真 → 0x00034 `g1602 += 1`；**分派**：0x0003D `pushstack 253`(arg2) `== -1` → 0x00048 `pushstring '　 ？？？ 　'` + 0x00057 `pushstring '　？真紅　　'` → 0x00066 `call 0x3A0A0` → 0x0006F `0x7618D(g222, true)`；0x00079 `pushstack 253 == 1` → 0x00083 `' 真紅／悠馬 '` + 0x00092 `'　　真紅　　'` → 0x000A1 `call 0x3A0A0`；否则 0x000B4 `'　　真紅　　'` + `pushfalse` → 0x000C4 `call 0x3A0A0`；状态机二：0x000D2..0x000ED 判 `g1602 ∈ {0,1,4,5}`，为真 → 0x000F2 `g1602 += 2`；尾部：0x000FB `g28 = 1`、0x00100 `g280 = arg1`、0x00105 `g281 = arg3`、0x0010A `pushint8 1` → 0x0010C `call 0x6BCCD` → `pushtemp` → 0x00112 `popglobal 282`；`ret`。",
    "confidence": "A",
    "next": "`arg1`/`arg3` 只被写进 `g280`/`g281`，语义未定；`0x6BCCD(1)` 的返回存 `g282`，含义（当前对话者 id？）未证；同族另外 21 个「名前包装」有各自的字符串对，可用本条的模板逐个展开"
+  },
+  "0x0ECB7": {
+   "purpose": "**背景装载（`廊下`，K6 骨架：比 K2 多一次 `0x419B9` 预处理）**：`0x3AAEF('廊下')` 设地点名 → `g862 = 1` → `0x15486(false,false)` 清场 → **arg4 缺省 = 1280/2 = 640** → 按 `arg8`/`arg7`/`arg9`/`g859`/`g860` 选背景素材写 **`g62`**（本房间素材：`BG004_000` / `BG004_010` / `BG004_020` / `BG004_030`），**每个变体分支先调一次 `0x419B9(<24|28|32>, 0, false, false, false)`**（K2 没有这一步）→ `0x3DB1F(g62, false, 50, arg1..arg5, false)` 载入 → `g62 += 'b'` → `0x3DC4A(g62, false, 50, arg1..arg5, false)` 载第二层。",
+   "evidence": "initstack[9,0]（args 槽 246..254）；函数体 0x0ECB7..0x0EE58（143 条）；0x0ECBA `pushstring 廊下` → 0x0ECC1 `call 0x3AAEF`；0x0ECC8 `g862 = 1`；0x0ECCD `call 0x15486`；0x0ECD2..0x0ECE1 `arg4` 缺省 640（1280/2）；0x0ECE3 `arg8 == -1` → 0x0ECEE `g62 = BG004_000`；`arg7 == 1` → 0x0ED7A..0x0ED81 `0x419B9(24, 0, false×3)` → 0x0ED86 `g62 = BG004_000`；`arg7 == 2` → 0x0EDA5..0x0EDAC `0x419B9(28, 0, false×3)` → 0x0EDB1 `g62 = BG004_010` + 0x0EDC7 `call 0x4F0B9(1, -1, 253, false, false)`；`arg7 == 3` → 0x0EDDC..0x0EDE3 `0x419B9(32, 0, false×3)` → 0x0EDE8 `arg9 == 1` ? `g62 = BG004_030` : `g62 = BG004_020` + 0x0EE1C `call 0x4F0B9(1, -1, 252, …)`；其它/false → 0x0ED42 起的 `(g860 == 254) || (g860 == 253 && g859 >= 1)` 链 → `BG004_000`；**尾部**：0x0EE32 `0x3DB1F(g62, false, 50, arg1..arg5, false)` → 0x0EE3F `g62 += b` → 0x0EE53 `0x3DC4A(g62, …)` → `ret`。",
+   "confidence": "A",
+   "next": "K6 相比 K2 多出的 `0x419B9(<24|28|32>, 0, false×3)` 的语义未读（24/28/32 三个码对应三种界面层？）；`0x419B9` 仍是 G"
   }
  }
 }

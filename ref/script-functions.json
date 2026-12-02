@@ -22532,10 +22532,10 @@
     "BG004_000"
    ],
    "sig": "(none)",
-   "purpose": "背景装载：廊下（默认素材 `BG004_000`，变体 BG004_000/BG004_010/BG004_020/BG004_030）",
-   "purpose_evidence": "0x0ECBA pushstring '廊下' → call 0x3AAEF；默认背景写 global[62]；体内 BG 串 BG004_000/BG004_010/BG004_020/BG004_030",
-   "purpose_next": null,
-   "purpose_confidence": "G"
+   "purpose": "**背景装载（`廊下`，K6 骨架：比 K2 多一次 `0x419B9` 预处理）**：`0x3AAEF('廊下')` 设地点名 → `g862 = 1` → `0x15486(false,false)` 清场 → **arg4 缺省 = 1280/2 = 640** → 按 `arg8`/`arg7`/`arg9`/`g859`/`g860` 选背景素材写 **`g62`**（本房间素材：`BG004_000` / `BG004_010` / `BG004_020` / `BG004_030`），**每个变体分支先调一次 `0x419B9(<24|28|32>, 0, false, false, false)`**（K2 没有这一步）→ `0x3DB1F(g62, false, 50, arg1..arg5, false)` 载入 → `g62 += 'b'` → `0x3DC4A(g62, false, 50, arg1..arg5, false)` 载第二层。",
+   "purpose_evidence": "initstack[9,0]（args 槽 246..254）；函数体 0x0ECB7..0x0EE58（143 条）；0x0ECBA `pushstring 廊下` → 0x0ECC1 `call 0x3AAEF`；0x0ECC8 `g862 = 1`；0x0ECCD `call 0x15486`；0x0ECD2..0x0ECE1 `arg4` 缺省 640（1280/2）；0x0ECE3 `arg8 == -1` → 0x0ECEE `g62 = BG004_000`；`arg7 == 1` → 0x0ED7A..0x0ED81 `0x419B9(24, 0, false×3)` → 0x0ED86 `g62 = BG004_000`；`arg7 == 2` → 0x0EDA5..0x0EDAC `0x419B9(28, 0, false×3)` → 0x0EDB1 `g62 = BG004_010` + 0x0EDC7 `call 0x4F0B9(1, -1, 253, false, false)`；`arg7 == 3` → 0x0EDDC..0x0EDE3 `0x419B9(32, 0, false×3)` → 0x0EDE8 `arg9 == 1` ? `g62 = BG004_030` : `g62 = BG004_020` + 0x0EE1C `call 0x4F0B9(1, -1, 252, …)`；其它/false → 0x0ED42 起的 `(g860 == 254) || (g860 == 253 && g859 >= 1)` 链 → `BG004_000`；**尾部**：0x0EE32 `0x3DB1F(g62, false, 50, arg1..arg5, false)` → 0x0EE3F `g62 += b` → 0x0EE53 `0x3DC4A(g62, …)` → `ret`。",
+   "purpose_next": "K6 相比 K2 多出的 `0x419B9(<24|28|32>, 0, false×3)` 的语义未读（24/28/32 三个码对应三种界面层？）；`0x419B9` 仍是 G",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x0EE5A",
@@ -22567,10 +22567,10 @@
     "BG004_100"
    ],
    "sig": "(none)",
-   "purpose": "背景装载：廊下（默认素材 `BG004_100`，变体 BG004_100/BG004_110/BG004_120/BG004_130）",
-   "purpose_evidence": "0x0EE5D pushstring '廊下' → call 0x3AAEF；默认背景写 global[62]；体内 BG 串 BG004_100/BG004_110/BG004_120/BG004_130",
+   "purpose": "**活孪生骨架的另一条语句（A：逐条比对）**：与活函数 `0x0ECB7` 的指令骨架逐条同一（opcode 序列 / `call` 目标 / 全局号 / 槽号 / `syscall` 号全同，143 条指令一一对应），**只有 6 处立即数不同**（字符串 `BG004_100`、`BG004_100`、`BG004_100`、`BG004_110`、`BG004_130`、`BG004_120`）。⇒ 同一句型的另一条语句，语义随活孪生 `0x0ECB7`：**背景装载（`廊下`，K6 骨架：比 K2 多一次 `0x419B9` 预处理）**：`0x3AAEF('廊下')` ",
+   "purpose_evidence": "活孪生 `0x0ECB7`（143 条指令，confidence=A）；本条 `0x0EE5A`（143 条）。骨架键一致（pushint*/pushstring 立即数抹平后逐条相等）。逐条差异 6 处：0x0EE91[pushstring] `pushstring ['BG004_100']` → 活侧 `['BG004_000']`；0x0EF09[pushstring] `pushstring ['BG004_100']` → 活侧 `['BG004_000']`；0x0EF29[pushstring] `pushstring ['BG004_100']` → 活侧 `['BG004_000']`；0x0EF54[pushstring] `pushstring ['BG004_110']` → 活侧 `['BG004_010']`；0x0EF95[pushstring] `pushstring ['BG004_130']` → 活侧 `['BG004_030']`；0x0EFA9[pushstring] `pushstring ['BG004_120']` → 活侧 `['BG004_020']`。",
    "purpose_next": null,
-   "purpose_confidence": "G"
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x0EFFD",
@@ -22602,10 +22602,10 @@
     "BG004_200"
    ],
    "sig": "(none)",
-   "purpose": "背景装载：廊下（默认素材 `BG004_200`，变体 BG004_200/BG004_210/BG004_220/BG004_230）",
-   "purpose_evidence": "0x0F000 pushstring '廊下' → call 0x3AAEF；默认背景写 global[62]；体内 BG 串 BG004_200/BG004_210/BG004_220/BG004_230",
+   "purpose": "**活孪生骨架的另一条语句（A：逐条比对）**：与活函数 `0x0ECB7` 的指令骨架逐条同一（opcode 序列 / `call` 目标 / 全局号 / 槽号 / `syscall` 号全同，143 条指令一一对应），**只有 6 处立即数不同**（字符串 `BG004_200`、`BG004_200`、`BG004_200`、`BG004_210`、`BG004_230`、`BG004_220`）。⇒ 同一句型的另一条语句，语义随活孪生 `0x0ECB7`：**背景装载（`廊下`，K6 骨架：比 K2 多一次 `0x419B9` 预处理）**：`0x3AAEF('廊下')` ",
+   "purpose_evidence": "活孪生 `0x0ECB7`（143 条指令，confidence=A）；本条 `0x0EFFD`（143 条）。骨架键一致（pushint*/pushstring 立即数抹平后逐条相等）。逐条差异 6 处：0x0F034[pushstring] `pushstring ['BG004_200']` → 活侧 `['BG004_000']`；0x0F0AC[pushstring] `pushstring ['BG004_200']` → 活侧 `['BG004_000']`；0x0F0CC[pushstring] `pushstring ['BG004_200']` → 活侧 `['BG004_000']`；0x0F0F7[pushstring] `pushstring ['BG004_210']` → 活侧 `['BG004_010']`；0x0F138[pushstring] `pushstring ['BG004_230']` → 活侧 `['BG004_030']`；0x0F14C[pushstring] `pushstring ['BG004_220']` → 活侧 `['BG004_020']`。",
    "purpose_next": null,
-   "purpose_confidence": "G"
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x0F1A0",
@@ -23906,10 +23906,10 @@
     "BG063_025"
    ],
    "sig": "(none)",
-   "purpose": "背景装载：空（默认素材 `BG063_025`，变体 BG063_025/BG063_030）",
-   "purpose_evidence": "0x13D33 pushstring '空' → call 0x3AAEF；默认背景写 global[62]；体内 BG 串 BG063_025/BG063_030",
+   "purpose": "**活孪生骨架的另一条语句（A：逐条比对）**：与活函数 `0x0ECB7` 的指令骨架逐条同一（opcode 序列 / `call` 目标 / 全局号 / 槽号 / `syscall` 号全同，143 条指令一一对应），**只有 14 处立即数不同**（字符串 `空`、`BG063_025`、`BG063_025`、`BG063_025`、`BG063_025`、`BG063_030`、`BG063_025`）。⇒ 同一句型的另一条语句，语义随活孪生 `0x0ECB7`：**背景装载（`廊下`，K6 骨架：比 K2 多一次 `0x419B9` 预处理）**：`0x3AAEF('廊下')` ",
+   "purpose_evidence": "活孪生 `0x0ECB7`（143 条指令，confidence=A）；本条 `0x13D30`（143 条）。骨架键一致（pushint*/pushstring 立即数抹平后逐条相等）。逐条差异 14 处：0x13D33[pushstring] `pushstring ['空']` → 活侧 `['廊下']`；0x13D3D[pushint8] `pushint8 [0]` → 活侧 `[1]`；0x13D65[pushstring] `pushstring ['BG063_025']` → 活侧 `['BG004_000']`；0x13DDD[pushstring] `pushstring ['BG063_025']` → 活侧 `['BG004_000']`；0x13DF1[pushint8] `pushint8 [53]` → 活侧 `[24]`；0x13DF3[pushint8] `pushint8 [3]` → 活侧 `[0]`；0x13DFD[pushstring] `pushstring ['BG063_025']` → 活侧 `['BG004_000']`；0x13E1C[pushint8] `pushint8 [53]` → 活侧 `[28]`；…共 14 处。",
    "purpose_next": null,
-   "purpose_confidence": "G"
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x13ED1",
@@ -58950,10 +58950,10 @@
    "immediates_n": 5,
    "strings": [],
    "sig": "(none)",
-   "purpose": "线程入口：立绘差分附带的动画线程（25 条指令）",
-   "purpose_evidence": "被 `0x772F3` 在 0x7736B 作为线程入口压栈（initstack 入口，无任何 call 指向）；25 条指令",
-   "purpose_next": null,
-   "purpose_confidence": "G"
+   "purpose": "**让出一帧 + 对 prim 482 设两段 MotionAlpha（25 条）**：`pushint8 0` + `jmpcond`（这条件永不成立，只是编译产物）→ `0x23827()`（ThreadNext，让出一帧）→ `0x3F389(482, false, 0, 400, 1, false, true, false)`（MotionAlpha 执行器：prim 482 alpha 0→400?）→ `0x3F389(482, false, 255, 400, 1, false, true, false)`（第二段）。0x784ED 与本函数**逐条一致（重复代码）**；0x77A8D 只差 prim/时长两个立即数（484 / 300）。",
+   "purpose_evidence": "initstack[0,0]；函数体 0x77464..0x7749F（25 条）。0x77467 `pushint8 0` → 0x77469 `jmpcond 0x7749F`（int 0 的类型字节不是 false，**永不跳**）；0x7746E `call 0x23827`（ThreadNext）；0x77473..0x77480 压 `482, false, 0, 400, 1, false, true, false` → 0x77481 `call 0x3F389`；0x77486..0x77495 压 `482, false, 255, 400, 1, false, true, false` → 0x77495 `call 0x3F389`；0x7749A `jmp 0x7749F`；`ret`。",
+   "purpose_next": "`0x3F389` 的 8 个形参里第 3/4 形参（0/400 与 255/400）语义按执行器表是「alpha 从 / 到 + 时长」，但本函数 400 同时出现在两处、含义待与 §4.21 表核对；`pushint8 0 + jmpcond` 这种「永不跳」的模式是编译器产物，不是逻辑分支",
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x774A1",
@@ -59083,10 +59083,10 @@
    "immediates_n": 5,
    "strings": [],
    "sig": "(none)",
-   "purpose": "线程入口：立绘差分附带的动画线程（25 条指令）",
-   "purpose_evidence": "被 `0x7781E` 在 0x778EB 作为线程入口压栈（initstack 入口，无任何 call 指向）；25 条指令",
+   "purpose": "**活孪生骨架的另一条语句（A：逐条比对）**：与活函数 `0x77464` 的指令骨架逐条同一（opcode 序列 / `call` 目标 / 全局号 / 槽号 / `syscall` 号全同，25 条指令一一对应），**只有 4 处立即数不同**。⇒ 同一句型的另一条语句，语义随活孪生 `0x77464`：**让出一帧 + 对 prim 482 设两段 MotionAlpha（25 条）**：`pushint8 0` + `",
+   "purpose_evidence": "活孪生 `0x77464`（25 条指令，confidence=A）；本条 `0x77A8D`（25 条）。骨架键一致（pushint*/pushstring 立即数抹平后逐条相等）。逐条差异 4 处：0x77A9C[pushint16] `pushint16 [484]` → 活侧 `[482]`；0x77AA2[pushint16] `pushint16 [300]` → 活侧 `[400]`；0x77AAF[pushint16] `pushint16 [484]` → 活侧 `[482]`；0x77AB6[pushint16] `pushint16 [300]` → 活侧 `[400]`。",
    "purpose_next": null,
-   "purpose_confidence": "G"
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x77ACA",
@@ -59294,10 +59294,10 @@
    "immediates_n": 5,
    "strings": [],
    "sig": "(none)",
-   "purpose": "线程入口：立绘差分附带的动画线程（25 条指令）",
-   "purpose_evidence": "被 `0x78212` 在 0x78323 作为线程入口压栈（initstack 入口，无任何 call 指向）；25 条指令",
+   "purpose": "**与活函数 `0x77464` 完全相同的重复函数（A：逐条比对）**：25 条指令逐条一致（含全部立即数），是同一段代码的第二份拷贝；语义 = `0x77464`：**让出一帧 + 对 prim 482 设两段 MotionAlpha（25 条）**：`pushint8 0` + `",
+   "purpose_evidence": "活孪生 `0x77464`（25 条指令，confidence=A）；本条 `0x784ED`（25 条）。骨架键一致（pushint*/pushstring 立即数抹平后逐条相等）。逐条差异 0 处：。",
    "purpose_next": null,
-   "purpose_confidence": "G"
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x7852A",
