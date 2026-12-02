@@ -1085,10 +1085,10 @@
    "immediates_n": 1,
    "strings": [],
    "sig": "(none)",
-   "purpose": "转发包装：3 个实参 → `0x00318`（说话者「澪」名前面板（global[222]=3…）",
-   "purpose_evidence": "0x004CE..0x004DD：initstack + 3 个压栈 + call 0x00318 + ret",
+   "purpose": "**直序调用序列（无分支，7 条指令 / 1 次调用）**：1) `0x00318(arg1, 11, arg3)`。",
+   "purpose_evidence": "0x004CE `initstack[3, 0]`；函数体 0x004CE..0x004DD（7 条，**无 jmp/jmpcond**）；逐条：0x004D7 `0x00318(arg1, 11, arg3)`；`ret`。",
    "purpose_next": null,
-   "purpose_confidence": "G"
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x004DE",
@@ -22242,10 +22242,10 @@
    "immediates_n": 1,
    "strings": [],
    "sig": "(none)",
-   "purpose": "立绘差分包装族第一步「清场」：依次复位 motion/prims/text，最后 global[79]=0",
-   "purpose_evidence": "0x0E4F0 call 0x3DB12 → 0x0E4F5..0x0E4F9 四个 false + call 0x3F53E → 0x0E4FE call 0x2374C → 0x0E503 call 0x157A1 → 0x0E508 call 0x150CD → 0x0E50D global[79]=0；被 946 处调用",
-   "purpose_next": "被调的 0x3DB12/0x3F53E/0x2374C/0x157A1/0x150CD 各自职责未定",
-   "purpose_confidence": "G"
+   "purpose": "**直序调用序列（无分支，14 条指令 / 5 次调用）**：1) `0x3DB12()`；2) `0x3793D(false, false, false, false)`；3) `0x23827()`；4) `0x157A1()`；5) `0x150CD()`；6) `g79 = 0`。",
+   "purpose_evidence": "0x0E4ED `initstack[0, 0]`；函数体 0x0E4ED..0x0E513（14 条，**无 jmp/jmpcond**）；逐条：0x0E4F0 `0x3DB12()`；0x0E4F9 `0x3793D(false, false, false, false)`；0x0E4FE `0x23827()`；0x0E503 `0x157A1()`；0x0E508 `0x150CD()`；0x0E50F `g79 = 0`；`ret`。",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x0E514",
@@ -22301,10 +22301,10 @@
    "immediates_n": 2,
    "strings": [],
    "sig": "(none)",
-   "purpose": "场景清场重绘（变体 A，0 参）：global[862]=1 后复位 motion/prims/text，末尾按 -1 重设文本",
-   "purpose_evidence": "0x0E71A global[862]=1 → 0x0E71F call 0x3DB12 → 0x0E728 call 0x3F53E → 0x0E72D call 0x2374C → 0x0E733 call 0x3EC40 → 0x0E738 call 0x157A1 → 0x0E73F call 0x4AFB8 → 0x0E744 call 0x150CD → 0x0E74A arg=-1 调 0x3E0E5；627 个调用点",
-   "purpose_next": "-1 与 0x0E75B 的 -2 分别代表什么（文本通道？）下一步读 0x3E0E5",
-   "purpose_confidence": "G"
+   "purpose": "**直序调用序列（无分支，28 条指令 / 8 次调用）**：1) `g862 = 1`；2) `0x3DB12()`；3) `0x3793D(false, false, false, false)`；4) `0x23827()`；5) `0x3EC40(false)`；6) `0x157A1()`；7) `0x4AFC8(0)`；8) `0x150CD()`；9) `0x3E0E5(false, 1, (-1), false, false, false, false, false)`。",
+   "purpose_evidence": "0x0E717 `initstack[0, 0]`；函数体 0x0E717..0x0E75A（28 条，**无 jmp/jmpcond**）；逐条：0x0E71C `g862 = 1`；0x0E71F `0x3DB12()`；0x0E728 `0x3793D(false, false, false, false)`；0x0E72D `0x23827()`；0x0E733 `0x3EC40(false)`；0x0E738 `0x157A1()`；0x0E73F `0x4AFC8(0)`；0x0E744 `0x150CD()`；0x0E754 `0x3E0E5(false, 1, (-1), false, false, false, false, false)`；`ret`。",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x0E75B",
@@ -22332,10 +22332,10 @@
    "immediates_n": 3,
    "strings": [],
    "sig": "(none)",
-   "purpose": "场景清场重绘（变体 B，0 参）：与 0x0E717 同体，仅末尾传 -2 给 0x3E0E5",
-   "purpose_evidence": "0x0E75B..0x0E798 与 0x0E717..0x0E754 逐条同构，唯一差异在 0x0E790 pushint8 2 / neg（-2）；482 个调用点",
-   "purpose_next": "同 0x0E717",
-   "purpose_confidence": "G"
+   "purpose": "**直序调用序列（无分支，28 条指令 / 8 次调用）**：1) `g862 = 1`；2) `0x3DB12()`；3) `0x3793D(false, false, false, false)`；4) `0x23827()`；5) `0x3EC40(false)`；6) `0x157A1()`；7) `0x4AFC8(0)`；8) `0x150CD()`；9) `0x3E0E5(false, 1, (-2), false, false, false, false, false)`。",
+   "purpose_evidence": "0x0E75B `initstack[0, 0]`；函数体 0x0E75B..0x0E79E（28 条，**无 jmp/jmpcond**）；逐条：0x0E760 `g862 = 1`；0x0E763 `0x3DB12()`；0x0E76C `0x3793D(false, false, false, false)`；0x0E771 `0x23827()`；0x0E777 `0x3EC40(false)`；0x0E77C `0x157A1()`；0x0E783 `0x4AFC8(0)`；0x0E788 `0x150CD()`；0x0E798 `0x3E0E5(false, 1, (-2), false, false, false, false, false)`；`ret`。",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x0E79F",
@@ -40718,10 +40718,10 @@
    "immediates_n": 0,
    "strings": [],
    "sig": "ThreadNext",
-   "purpose": "线程让出（ThreadNext×1；5 条指令）",
-   "purpose_evidence": "syscall 统计：ThreadNext×1；2 个调用点；写全局 （无）",
-   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x2363E 与函数体",
-   "purpose_confidence": "G"
+   "purpose": "**直序调用序列（无分支，5 条指令 / 2 次调用）**：1) `0x2363E()`；2) `ThreadNext()`。",
+   "purpose_evidence": "0x2382F `initstack[0, 0]`；函数体 0x2382F..0x2383B（5 条，**无 jmp/jmpcond**）；逐条：0x23832 `0x2363E()`；0x23837 `ThreadNext()`；`ret`。",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x2383C",
@@ -40986,10 +40986,10 @@
    "immediates_n": 3,
    "strings": [],
    "sig": "SaveData",
-   "purpose": "存档写入（SaveData×1；9 条指令）",
-   "purpose_evidence": "syscall 统计：SaveData×1；1 个调用点；写全局 g1580",
-   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体",
-   "purpose_confidence": "G"
+   "purpose": "**直序调用序列（无分支，9 条指令 / 1 次调用）**：1) `g1580 = false`；2) `SaveData(3, 904, 903)`。",
+   "purpose_evidence": "0x23B9A `initstack[0, 1]`；函数体 0x23B9A..0x23BAD（9 条，**无 jmp/jmpcond**）；逐条：0x23B9E `g1580 = false`；0x23BA9 `SaveData(3, 904, 903)`；`ret`。",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x23BAE",
@@ -41647,10 +41647,10 @@
    "immediates_n": 0,
    "strings": [],
    "sig": "(none)",
-   "purpose": "转发包装：1 个实参 → `0x73060`（图元 sprite 配置 + 图元加入父组（Pr…）",
-   "purpose_evidence": "0x269E3..0x269EE：initstack + 1 个压栈 + call 0x73060 + ret",
+   "purpose": "**直序调用序列（无分支，5 条指令 / 1 次调用）**：1) `0x73060(arg1)`。",
+   "purpose_evidence": "0x269E3 `initstack[1, 0]`；函数体 0x269E3..0x269EE（5 条，**无 jmp/jmpcond**）；逐条：0x269E8 `0x73060(arg1)`；`ret`。",
    "purpose_next": null,
-   "purpose_confidence": "G"
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x269EF",
@@ -42430,10 +42430,10 @@
    "immediates_n": 46,
    "strings": [],
    "sig": "(none)",
-   "purpose": "界面构建：清表（`0x6D830`）→ 释放图元（`0x70A1C`）→ 逐项 `0x6DCD9` 追加（prim 2600.. / 2601..）",
-   "purpose_evidence": "0x2A8C4 146 条：F c0x6D830；`2600 3499` c0x70A1C；随后多组 `2600/2601/… 2500 … c0x6DCD9`",
-   "purpose_next": "这是哪个界面（OPTION？回想？）未定，下一步读调用者",
-   "purpose_confidence": "G"
+   "purpose": "**直序调用序列（无分支，146 条指令 / 8 次调用）**：1) `0x6D830(false)`；2) `0x70A1C(2600, 3499)`；3) `0x6DCD9(5, 2600, 2500, 1460, 185, 0, 0, 325, 92, true, 2601, 6, 30, 2, g886, 0, 1, 0, false, false, false, false)`；4) `0x6DCD9(5, 2620, 2500, 1265, 285, 325, 0, 520, 92, true, 2621, 6, 30, 2, g887, 0, 1, 1, false, false, false, false)`；5) `0x6DCD9(5, 2640, 2500, 1320, 385, 845, 0, 465, 92, true, 2641, 6, 30, 2, g888, 0, 1, 2, false, false, false, false)`；6) `0x6DCD9(5, 2660, 2500, 1335, 485, 1310, 0, 450, 92, true, 2661, 6, 30, 2, g889, 0, 1, 3, false, false, false, false)`；7) `0x6DCD9(5, 2680, 2501, 1215, 585, 0, 0, 570, 92, true, 2681, 6, 30, 2, g890, 0, 1, 4, false, false, false, false)`；8) `0x6DCD9(5, 2700, 2501, 1580, 685, 570, 0, 205, 91, true, 2701, 6, 30, 2, 1, 0, 1, 100, false, false, false, false)`。",
+   "purpose_evidence": "0x2A8C4 `initstack[0, 0]`；函数体 0x2A8C4..0x2AA0E（146 条，**无 jmp/jmpcond**）；逐条：0x2A8C8 `0x6D830(false)`；0x2A8D3 `0x70A1C(2600, 3499)`；0x2A906 `0x6DCD9(5, 2600, 2500, 1460, 185, 0, 0, 325, 92, true, 2601, 6, 30, 2, g886, 0, 1, 0, false, false, false, false)`；0x2A93A `0x6DCD9(5, 2620, 2500, 1265, 285, 325, 0, 520, 92, true, 2621, 6, 30, 2, g887, 0, 1, 1, false, false, false, false)`；0x2A96E `0x6DCD9(5, 2640, 2500, 1320, 385, 845, 0, 465, 92, true, 2641, 6, 30, 2, g888, 0, 1, 2, false, false, false, false)`；0x2A9A2 `0x6DCD9(5, 2660, 2500, 1335, 485, 1310, 0, 450, 92, true, 2661, 6, 30, 2, g889, 0, 1, 3, false, false, false, false)`；0x2A9D5 `0x6DCD9(5, 2680, 2501, 1215, 585, 0, 0, 570, 92, true, 2681, 6, 30, 2, g890, 0, 1, 4, false, false, false, false)`；0x2AA08 `0x6DCD9(5, 2700, 2501, 1580, 685, 570, 0, 205, 91, true, 2701, 6, 30, 2, 1, 0, 1, 100, false, false, false, false)`；`ret`。",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x2AA0F",
@@ -42625,10 +42625,10 @@
    "immediates_n": 5,
    "strings": [],
    "sig": "(none)",
-   "purpose": "OPTION/表批量追加：`0x6DF99` 置参数后连续 `0x6E1BA` 追加多行（g2615..g2623 作行号）",
-   "purpose_evidence": "0x321EA 115 条：`c0x6DF99`；随后 `1 F g2615 … c0x6E1BA`、`2 F g2616 …` 等成组调用",
-   "purpose_next": "g2615..g2623 是行号还是键未定",
-   "purpose_confidence": "G"
+   "purpose": "**直序调用序列（无分支，115 条指令 / 11 次调用）**：1) `0x6DF99(false)`；2) `0x6E1BA(1, false, g2615, 1, false, false, false, false, false, false)`；3) `0x6E1BA(2, false, g2616, 1, false, false, false, false, false, false)`；4) `0x6E1BA(2, false, g2617, 2, false, false, false, false, false, false)`；5) `0x6E1BA(3, false, g2618, 1, false, false, false, false, false, false)`；6) `0x6E1BA(3, false, g2619, 2, false, false, false, false, false, false)`；7) `0x6E1BA(3, false, g2620, 3, false, false, false, false, false, false)`；8) `0x6E1BA(4, false, g2621, 1, false, false, false, false, false, false)`；9) `0x6E1BA(4, false, g2622, 2, false, false, false, false, false, false)`；10) `0x6E1BA(5, false, g2623, 1, false, false, false, false, false, false)`；11) `0x6E1BA(5, false, g2624, 2, false, false, false, false, false, false)`。",
+   "purpose_evidence": "0x321EA `initstack[0, 0]`；函数体 0x321EA..0x322B2（115 条，**无 jmp/jmpcond**）；逐条：0x321EE `0x6DF99(false)`；0x32201 `0x6E1BA(1, false, g2615, 1, false, false, false, false, false, false)`；0x32214 `0x6E1BA(2, false, g2616, 1, false, false, false, false, false, false)`；0x32227 `0x6E1BA(2, false, g2617, 2, false, false, false, false, false, false)`；0x3223A `0x6E1BA(3, false, g2618, 1, false, false, false, false, false, false)`；0x3224D `0x6E1BA(3, false, g2619, 2, false, false, false, false, false, false)`；0x32260 `0x6E1BA(3, false, g2620, 3, false, false, false, false, false, false)`；0x32273 `0x6E1BA(4, false, g2621, 1, false, false, false, false, false, false)`；0x32286 `0x6E1BA(4, false, g2622, 2, false, false, false, false, false, false)`；0x32299 `0x6E1BA(5, false, g2623, 1, false, false, false, false, false, false)`；0x322AC `0x6E1BA(5, false, g2624, 2, false, false, false, false, false, false)`；`ret`。",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x322B3",
@@ -42655,10 +42655,10 @@
     "a_sndt_004"
    ],
    "sig": "(none)",
-   "purpose": "声音测试/音效名表（`a_sndt_001`/`a_sndt_002`），状态写 `global[898]`",
-   "purpose_evidence": "字符串 a_sndt_001/a_sndt_002；写 g898；502 条指令；7 调用点",
-   "purpose_next": "sndt = sound test？下一步读 0x322B3..0x322F0",
-   "purpose_confidence": "G"
+   "purpose": "**直序调用序列（无分支，502 条指令 / 46 次调用）**：1) `0x6DF99(false)`；2) `0x6E1BA(false, 1, g1616, 2505, 'a_sndt_001', 0, 0, false, false, false)`；3) `0x6E1BA(false, 2, g1617, 2505, 'a_sndt_002', 0, 46, false, false, false)`；4) `0x6E1BA(false, 3, g1618, 2505, 'a_sndt_003', 0, 92, false, false, false)`；5) `0x6E1BA(false, 4, g1619, 2505, 'a_sndt_004', 0, 138, false, false, false)`；6) `0x6E1BA(false, 5, g1620, 2505, 'a_sndt_005', 0, 184, false, false, false)`；7) `0x6E1BA(false, 6, g1621, 2505, 'a_sndt_006', 0, 230, false, false, false)`；8) `0x6E1BA(false, 7, g1622, 2505, 'a_sndt_007', 0, 276, false, false, false)`；9) `0x6E1BA(false, 8, g1623, 2505, 'a_sndt_008', 0, 322, false, false, false)`；10) `0x6E1BA(false, 34, g1649, 2505, 'a_sndt_009', 0, 368, false, false, false)`；11) `0x6E1BA(false, 35, g1650, 2505, 'a_sndt_010', 0, 414, false, false, false)`；12) `0x6E1BA(false, 33, g1648, 2505, 'a_sndt_011', 0, 460, false, false, false)`；13) `0x6E1BA(false, 9, g1624, 2505, 'a_sndt_012', 0, 506, false, false, false)`；14) `0x6E1BA(false, 10, g1625, 2505, 'a_sndt_013', 0, 552, false, false, false)`；15) `0x6E1BA(false, 11, g1626, 2505, 'a_sndt_014', 0, 598, false, false, false)`；16) `0x6E1BA(false, 45, g1657, 2505, 'a_sndt_015', 0, 644, false, false, false)`；17) `0x6E1BA(false, 46, g1658, 2505, 'a_sndt_016', 0, 690, false, false, false)`；18) `0x6E1BA(false, 12, g1627, 2505, 'a_sndt_017', 0, 736, false, false, false)`；19) `0x6E1BA(false, 13, g1628, 2505, 'a_sndt_018', 0, 782, false, false, false)`；20) `0x6E1BA(false, 36, g1651, 2505, 'a_sndt_019', 0, 828, false, false, false)`；21) `0x6E1BA(false, 14, g1629, 2505, 'a_sndt_020', 0, 874, false, false, false)`；22) `0x6E1BA(false, 15, g1630, 2505, 'a_sndt_021', 0, 920, false, false, false)`；23) `0x6E1BA(false, 16, g1631, 2505, 'a_sndt_022', 0, 966, false, false, false)`；24) `0x6E1BA(false, 17, g1632, 2505, 'a_sndt_023', 0, 1012, false, false, false)`…（共 47 步，全量见 JSON 的 `steps`）",
+   "purpose_evidence": "0x322B3 `initstack[0, 0]`；函数体 0x322B3..0x328E4（502 条，**无 jmp/jmpcond**）；逐条：0x322B7 `0x6DF99(false)`；0x322D9 `0x6E1BA(false, 1, g1616, 2505, 'a_sndt_001', 0, 0, false, false, false)`；0x322FB `0x6E1BA(false, 2, g1617, 2505, 'a_sndt_002', 0, 46, false, false, false)`；0x3231D `0x6E1BA(false, 3, g1618, 2505, 'a_sndt_003', 0, 92, false, false, false)`；0x32340 `0x6E1BA(false, 4, g1619, 2505, 'a_sndt_004', 0, 138, false, false, false)`；0x32363 `0x6E1BA(false, 5, g1620, 2505, 'a_sndt_005', 0, 184, false, false, false)`；0x32386 `0x6E1BA(false, 6, g1621, 2505, 'a_sndt_006', 0, 230, false, false, false)`；0x323A9 `0x6E1BA(false, 7, g1622, 2505, 'a_sndt_007', 0, 276, false, false, false)`；0x323CC `0x6E1BA(false, 8, g1623, 2505, 'a_sndt_008', 0, 322, false, false, false)`；0x323EF `0x6E1BA(false, 34, g1649, 2505, 'a_sndt_009', 0, 368, false, false, false)`；0x32412 `0x6E1BA(false, 35, g1650, 2505, 'a_sndt_010', 0, 414, false, false, false)`；0x32435 `0x6E1BA(false, 33, g1648, 2505, 'a_sndt_011', 0, 460, false, false, false)`；0x32458 `0x6E1BA(false, 9, g1624, 2505, 'a_sndt_012', 0, 506, false, false, false)`；0x3247B `0x6E1BA(false, 10, g1625, 2505, 'a_sndt_013', 0, 552, false, false, false)`；0x3249E `0x6E1BA(false, 11, g1626, 2505, 'a_sndt_014', 0, 598, false, false, false)`；0x324C1 `0x6E1BA(false, 45, g1657, 2505, 'a_sndt_015', 0, 644, false, false, false)`；0x324E4 `0x6E1BA(false, 46, g1658, 2505, 'a_sndt_016', 0, 690, false, false, false)`；0x32507 `0x6E1BA(false, 12, g1627, 2505, 'a_sndt_017', 0, 736, false, false, false)`；0x3252A `0x6E1BA(false, 13, g1628, 2505, 'a_sndt_018', 0, 782, false, false, false)`；0x3254D `0x6E1BA(false, 36, g1651, 2505, 'a_sndt_019', 0, 828, false, false, false)`；0x32570 `0x6E1BA(false, 14, g1629, 2505, 'a_sndt_020', 0, 874, false, false, false)`；0x32593 `0x6E1BA(false, 15, g1630, 2505, 'a_sndt_021', 0, 920, false, false, false)`；0x325B6 `0x6E1BA(false, 16, g1631, 2505, 'a_sndt_022', 0, 966, false, false, false)`；0x325D9 `0x6E1BA(false, 17, g1632, 2505, 'a_sndt_023', 0, 1012, false, false, false)`；0x325FB `0x6E1BA(false, 18, g1633, 2506, 'a_sndt_024', 0, 0, false, false, false)`；0x3261D `0x6E1BA(false, 19, g1634, 2506, 'a_sndt_025', 0, 46, false, false, false)`；0x3263F `0x6E1BA(false, 20, g1635, 2506, 'a_sndt_026', 0, 92, false, false, false)`；0x32662 `0x6E1BA(false, 21, g1636, 2506, 'a_sndt_027', 0, 138, false, false, false)`；0x32685 `0x6E1BA(false, 22, g1637, 2506, 'a_sndt_028', 0, 184, false, false, false)`；0x326A8 `0x6E1BA(false, 23, g1638, 2506, 'a_sndt_029', 0, 230, false, false, false)`；0x326CB `0x6E1BA(false, 24, g1639, 2506, 'a_sndt_030', 0, 276, false, false, false)`；0x326EE `0x6E1BA(false, 25, g1640, 2506, 'a_sndt_031', 0, 322, false, false, false)`；0x32711 `0x6E1BA(false, 26, g1641, 2506, 'a_sndt_032', 0, 368, false, false, false)`；0x32734 `0x6E1BA(false, 27, g1642, 2506, 'a_sndt_033', 0, 414, false, false, false)`；0x32757 `0x6E1BA(false, 28, g1643, 2506, 'a_sndt_034', 0, 460, false, false, false)`；0x3277A `0x6E1BA(false, 29, g1644, 2506, 'a_sndt_035', 0, 506, false, false, false)`；0x3279D `0x6E1BA(false, 30, g1645, 2506, 'a_sndt_036', 0, 552, false, false, false)`；0x327C0 `0x6E1BA(false, 38, g1653, 2506, 'a_sndt_037', 0, 598, false, false, false)`；0x327E3 `0x6E1BA(false, 31, g1646, 2506, 'a_sndt_038', 0, 644, false, false, false)`；0x32806 `0x6E1BA(false, 32, g1647, 2506, 'a_sndt_039', 0, 690, false, false, false)`；0x32829 `0x6E1BA(false, 37, g1652, 2506, 'a_sndt_040', 0, 736, false, false, false)`；0x3284C `0x6E1BA(false, 40, g1654, 2506, 'a_sndt_041', 0, 782, false, false, false)`；0x3286F `0x6E1BA(false, 41, g1655, 2506, 'a_sndt_042', 0, 828, false, false, false)`；0x32892 `0x6E1BA(false, 42, g1656, 2506, 'a_sndt_043', 0, 874, false, false, false)`；0x328B5 `0x6E1BA(false, 50, g1659, 2506, 'a_sndt_044', 0, 920, false, false, false)`；0x328D8 `0x6E1BA(false, 51, g1660, 2506, 'a_sndt_045', 0, 966, false, false, false)`；0x328E0 `g898 = g1358`；`ret`。",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x328E5",
@@ -43774,10 +43774,10 @@
     "sidewindow"
    ],
    "sig": "PrimGroupIn|PrimSetAlpha|TextColor|TextFont|TextSpeed",
-   "purpose": "图元 alpha/淡入淡出设置 + 图元加入父组（PrimSetAlpha×4、PrimGroupIn×1、TextFont×1、TextColor×1、TextSpeed×1；115 条指令）",
-   "purpose_evidence": "syscall 统计：PrimSetAlpha×4、PrimGroupIn×1、TextFont×1、TextColor×1、TextSpeed×1；1 个调用点；写全局 g52,g1312",
-   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x2354B, 0x235E8 与函数体",
-   "purpose_confidence": "G"
+   "purpose": "**直序调用序列（无分支，115 条指令 / 25 次调用）**：1) `0x2354B(36, 'main_window_mask', false, false)`；2) `0x35AB7(35, 400, 507, false)`；3) `PrimSetAlpha(35, 0)`；4) `0x35AB7(36, 400, 507, false)`；5) `PrimSetAlpha(36, 0)`；6) `g1312 = false`；7) `0x235E8(36, 787, 4)`；8) `0x235E8(35, 787, 4)`；9) `PrimGroupIn(404, 4)`；10) `0x235E8(514, 790, 4)`；11) `0x23804(790, 0)`；12) `0x35C10(552, 8, 200, 505)`；13) `g52 = 505`；14) `0x235E8(552, 790, false)`；15) `PrimSetAlpha(552, 0)`；16) `0x35D76(8, (23 * 10), (32 * 3))`；17) `TextFont(8, (-1), false)`；18) `TextColor(8, 10, 11, 100)`；19) `0x35FA0(8, 28, false)`；20) `0x35F1A(8, 4, 3)`；21) `0x35F78(8, 4)`；22) `TextSpeed(8, 1)`；23) `0x35DC0(8, (-1), false, false, false, false, false)`；24) `0x35AB7(552, false, 100, false)`…（共 27 步，全量见 JSON 的 `steps`）",
+   "purpose_evidence": "0x3646D `initstack[0, 0]`；函数体 0x3646D..0x365AB（115 条，**无 jmp/jmpcond**）；逐条：0x36487 `0x2354B(36, 'main_window_mask', false, false)`；0x36495 `0x35AB7(35, 400, 507, false)`；0x3649E `PrimSetAlpha(35, 0)`；0x364AA `0x35AB7(36, 400, 507, false)`；0x364B3 `PrimSetAlpha(36, 0)`；0x364B7 `g1312 = false`；0x364C1 `0x235E8(36, 787, 4)`；0x364CD `0x235E8(35, 787, 4)`；0x364D7 `PrimGroupIn(404, 4)`；0x364E2 `0x235E8(514, 790, 4)`；0x364EC `0x23804(790, 0)`；0x364FC `0x35C10(552, 8, 200, 505)`；0x36504 `g52 = 505`；0x3650E `0x235E8(552, 790, false)`；0x36518 `PrimSetAlpha(552, 0)`；0x36527 `0x35D76(8, (23 * 10), (32 * 3))`；0x36532 `TextFont(8, (-1), false)`；0x3653D `TextColor(8, 10, 11, 100)`；0x36545 `0x35FA0(8, 28, false)`；0x36550 `0x35F1A(8, 4, 3)`；0x36559 `0x35F78(8, 4)`；0x36562 `TextSpeed(8, 1)`；0x3656F `0x35DC0(8, (-1), false, false, false, false, false)`；0x3657B `0x35AB7(552, false, 100, false)`；0x36593 `0x2354B(246, 'sidewindow', 14, false)`；0x3659D `PrimSetAlpha(246, 0)`；0x365A5 `0x23804(246, 0)`；`ret`。",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x365AC",
@@ -43869,10 +43869,10 @@
     "prompt3"
    ],
    "sig": "(none)",
-   "purpose": "场景内联片段：含台词『prompt1』（126 条指令）",
-   "purpose_evidence": "体内 pushstring 0x36964、0x3698D、0x369A1；无 syscall ⇒ 演出全部通过调用其它函数完成；1 个调用点",
-   "purpose_next": "所属章节/子场景未定：下一步沿调用者往上找（本章体或子场景体）",
-   "purpose_confidence": "G"
+   "purpose": "**直序调用序列（无分支，126 条指令 / 25 次调用）**：1) `0x2354B(210, 'prompt1', false, false)`；2) `0x2361E(210, 788)`；3) `0x23804(788, 0)`；4) `0x2354B(211, 'prompt1', false, false)`；5) `0x2354B(212, 'prompt2', false, false)`；6) `0x2354B(213, 'prompt3', false, false)`；7) `0x2354B(214, 'prompt4', false, false)`；8) `0x2354B(215, 'prompt5', false, false)`；9) `0x2354B(216, 'prompt6', false, false)`；10) `0x2354B(217, 'prompt7', false, false)`；11) `0x2354B(218, 'prompt8', false, false)`；12) `0x2354B(219, 'prompt9', false, false)`；13) `0x2354B(220, 'prompt10', false, false)`；14) `0x2354B(221, 'prompt11', false, false)`；15) `0x2354B(222, 'prompt12', false, false)`；16) `0x2354B(223, 'prompt13', false, false)`；17) `0x2354B(224, 'prompt14', false, false)`；18) `0x2354B(225, 'prompt15', false, false)`；19) `0x2354B(226, 'prompt16', false, false)`；20) `0x2354B(227, 'prompt17', false, false)`；21) `0x2354B(228, 'prompt18', false, false)`；22) `0x2354B(229, 'prompt19', false, false)`；23) `0x2354B(230, 'prompt20', false, false)`；24) `0x2354B(231, 'prompt21', false, false)`…（共 26 步，全量见 JSON 的 `steps`）",
+   "purpose_evidence": "0x3695E `initstack[0, 0]`；函数体 0x3695E..0x36B55（126 条，**无 jmp/jmpcond**）；逐条：0x36970 `0x2354B(210, 'prompt1', false, false)`；0x3697B `0x2361E(210, 788)`；0x36985 `0x23804(788, 0)`；0x36999 `0x2354B(211, 'prompt1', false, false)`；0x369AD `0x2354B(212, 'prompt2', false, false)`；0x369C1 `0x2354B(213, 'prompt3', false, false)`；0x369D5 `0x2354B(214, 'prompt4', false, false)`；0x369E9 `0x2354B(215, 'prompt5', false, false)`；0x369FD `0x2354B(216, 'prompt6', false, false)`；0x36A11 `0x2354B(217, 'prompt7', false, false)`；0x36A25 `0x2354B(218, 'prompt8', false, false)`；0x36A39 `0x2354B(219, 'prompt9', false, false)`；0x36A4E `0x2354B(220, 'prompt10', false, false)`；0x36A63 `0x2354B(221, 'prompt11', false, false)`；0x36A78 `0x2354B(222, 'prompt12', false, false)`；0x36A8D `0x2354B(223, 'prompt13', false, false)`；0x36AA2 `0x2354B(224, 'prompt14', false, false)`；0x36AB7 `0x2354B(225, 'prompt15', false, false)`；0x36ACC `0x2354B(226, 'prompt16', false, false)`；0x36AE1 `0x2354B(227, 'prompt17', false, false)`；0x36AF6 `0x2354B(228, 'prompt18', false, false)`；0x36B0B `0x2354B(229, 'prompt19', false, false)`；0x36B20 `0x2354B(230, 'prompt20', false, false)`；0x36B35 `0x2354B(231, 'prompt21', false, false)`；0x36B4A `0x2354B(232, 'prompt22', false, false)`；0x36B51 `g119 = 0`；`ret`。",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x36B56",
@@ -44041,10 +44041,10 @@
    "immediates_n": 5,
    "strings": [],
    "sig": "MotionAnim",
-   "purpose": "动画包装：`MotionAnim`（36 条指令）",
-   "purpose_evidence": "syscall MotionAnim；8 调用点",
+   "purpose": "**直序调用序列（无分支，36 条指令 / 7 次调用）**：1) `0x23804(192, 1)`；2) `MotionAnim(192, arg1, 400, 0)`；3) `MotionAnim(192, 193, 400, false)`；4) `MotionAnim(192, arg1, 400, false)`；5) `MotionAnim(192, 193, 400, false)`；6) `MotionAnim(192, arg1, 400, false)`；7) `MotionAnim(192, 193, 400, false)`。",
+   "purpose_evidence": "0x36F72 `initstack[1, 0]`；函数体 0x36F72..0x36FCC（36 条，**无 jmp/jmpcond**）；逐条：0x36F7A `0x23804(192, 1)`；0x36F89 `MotionAnim(192, arg1, 400, 0)`；0x36F96 `MotionAnim(192, 193, 400, false)`；0x36FA2 `MotionAnim(192, arg1, 400, false)`；0x36FAF `MotionAnim(192, 193, 400, false)`；0x36FBB `MotionAnim(192, arg1, 400, false)`；0x36FC8 `MotionAnim(192, 193, 400, false)`；`ret`。",
    "purpose_next": null,
-   "purpose_confidence": "G"
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x36FCD",
@@ -44094,10 +44094,10 @@
     "graph/gaiji_ase"
    ],
    "sig": "(none)",
-   "purpose": "场景内联片段：含台词『怒』（51 条指令）",
-   "purpose_evidence": "体内 pushstring 0x37087、0x3708E、0x370A7；无 syscall ⇒ 演出全部通过调用其它函数完成；1 个调用点",
-   "purpose_next": "所属章节/子场景未定：下一步沿调用者往上找（本章体或子场景体）",
-   "purpose_confidence": "G"
+   "purpose": "**直序调用序列（无分支，51 条指令 / 12 次调用）**：1) `0x35A0D('怒', 28, 'graph/gaiji_ikari')`；2) `0x35A0D('汗', 28, 'graph/gaiji_ase')`；3) `0x35A0D('汁', 28, 'graph/gaiji_shiru')`；4) `0x35A0D('ハ', 28, 'graph/gaiji_heart')`；5) `0x35A0D('怒', 39, 'graph/gaiji_ikari156')`；6) `0x35A0D('汗', 39, 'graph/gaiji_ase156')`；7) `0x35A0D('汁', 39, 'graph/gaiji_shiru156')`；8) `0x35A0D('ハ', 39, 'graph/gaiji_heart156')`；9) `0x35A0D('怒', 17, 'graph/gaiji_ikari68')`；10) `0x35A0D('汗', 17, 'graph/gaiji_ase68')`；11) `0x35A0D('汁', 17, 'graph/gaiji_shiru68')`；12) `0x35A0D('ハ', 17, 'graph/gaiji_heart68')`。",
+   "purpose_evidence": "0x37084 `initstack[0, 0]`；函数体 0x37084..0x37216（51 条，**无 jmp/jmpcond**）；逐条：0x370A2 `0x35A0D('怒', 28, 'graph/gaiji_ikari')`；0x370C0 `0x35A0D('汗', 28, 'graph/gaiji_ase')`；0x370E0 `0x35A0D('汁', 28, 'graph/gaiji_shiru')`；0x37100 `0x35A0D('ハ', 28, 'graph/gaiji_heart')`；0x37123 `0x35A0D('怒', 39, 'graph/gaiji_ikari156')`；0x37144 `0x35A0D('汗', 39, 'graph/gaiji_ase156')`；0x37167 `0x35A0D('汁', 39, 'graph/gaiji_shiru156')`；0x3718A `0x35A0D('ハ', 39, 'graph/gaiji_heart156')`；0x371AC `0x35A0D('怒', 17, 'graph/gaiji_ikari68')`；0x371CC `0x35A0D('汗', 17, 'graph/gaiji_ase68')`；0x371EE `0x35A0D('汁', 17, 'graph/gaiji_shiru68')`；0x37210 `0x35A0D('ハ', 17, 'graph/gaiji_heart68')`；`ret`。",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x37217",
@@ -45012,10 +45012,10 @@
    "immediates_n": 16,
    "strings": [],
    "sig": "PrimSetAlpha|TextColor|TextFont|TextSpeed",
-   "purpose": "图元 alpha/淡入淡出设置 + 文本字体（PrimSetAlpha×1、TextFont×1、TextColor×1、TextSpeed×1；52 条指令）",
-   "purpose_evidence": "syscall 统计：PrimSetAlpha×1、TextFont×1、TextColor×1、TextSpeed×1；1 个调用点；写全局 （无）",
-   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x35C10, 0x35D76 与函数体",
-   "purpose_confidence": "G"
+   "purpose": "**直序调用序列（无分支，52 条指令 / 10 次调用）**：1) `0x35C10(553, 9, 88, ((344 + 4) + 2))`；2) `PrimSetAlpha(553, 0)`；3) `0x35D76(9, (176 - 20), (32 - 12))`；4) `TextFont(9, (-2), false)`；5) `TextColor(9, 17, 18, 100)`；6) `0x35FA0(9, 22, false)`；7) `0x35F1A(9, 4, false)`；8) `0x35F78(9, 4)`；9) `TextSpeed(9, 1)`；10) `0x35FFE(9, (-2), false)`。",
+   "purpose_evidence": "0x3AA78 `initstack[0, 0]`；函数体 0x3AA78..0x3AAEE（52 条，**无 jmp/jmpcond**）；逐条：0x3AA8B `0x35C10(553, 9, 88, ((344 + 4) + 2))`；0x3AA95 `PrimSetAlpha(553, 0)`；0x3AAA5 `0x35D76(9, (176 - 20), (32 - 12))`；0x3AAB0 `TextFont(9, (-2), false)`；0x3AABB `TextColor(9, 17, 18, 100)`；0x3AAC3 `0x35FA0(9, 22, false)`；0x3AACD `0x35F1A(9, 4, false)`；0x3AAD6 `0x35F78(9, 4)`；0x3AADF `TextSpeed(9, 1)`；0x3AAE8 `0x35FFE(9, (-2), false)`；`ret`。",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x3AAEF",
@@ -46424,10 +46424,10 @@
    "immediates_n": 2,
    "strings": [],
    "sig": "(none)",
-   "purpose": "场景状态复位：写 `global[16]/[75]/[76]/[163]`（30 条指令）",
-   "purpose_evidence": "写 g16/g75/g76/g163；被 0x0E717 调用；6 调用点",
+   "purpose": "**直序调用序列（无分支，30 条指令 / 2 次调用）**：1) `g242 = false`；2) `g75 = false`；3) `g163 = 2000`；4) `g165 = 0`；5) `g166 = 0`；6) `g167 = 0`；7) `g168 = 2000`；8) `g169 = 0`；9) `g170 = 0`；10) `g171 = 0`；11) `g76 = 0`；12) `0x3FA42()`；13) `0x4F3AE(false)`；14) `g16 = 0`。",
+   "purpose_evidence": "0x3EC40 `initstack[1, 0]`；函数体 0x3EC40..0x3EC8B（30 条，**无 jmp/jmpcond**）；逐条：0x3EC44 `g242 = false`；0x3EC48 `g75 = false`；0x3EC4E `g163 = 2000`；0x3EC53 `g165 = 0`；0x3EC58 `g166 = 0`；0x3EC5D `g167 = 0`；0x3EC63 `g168 = 2000`；0x3EC68 `g169 = 0`；0x3EC6D `g170 = 0`；0x3EC72 `g171 = 0`；0x3EC77 `g76 = 0`；0x3EC7A `0x3FA42()`；0x3EC80 `0x4F3AE(false)`；0x3EC87 `g16 = 0`；`ret`。",
    "purpose_next": null,
-   "purpose_confidence": "G"
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x3EC8C",
@@ -47191,10 +47191,10 @@
     "se_sys/004"
    ],
    "sig": "SoundLoad",
-   "purpose": "音效装载（SoundLoad×13；42 条指令）",
-   "purpose_evidence": "syscall 统计：SoundLoad×13；1 个调用点；写全局 （无）",
-   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体",
-   "purpose_confidence": "G"
+   "purpose": "**直序调用序列（无分支，42 条指令 / 13 次调用）**：1) `SoundLoad(15, 'se_sys/001')`；2) `SoundLoad(16, 'se_sys/002')`；3) `SoundLoad(17, 'se_sys/003')`；4) `SoundLoad(18, 'se_sys/004')`；5) `SoundLoad(19, 'se_sys/005')`；6) `SoundLoad(20, 'se_sys/006')`；7) `SoundLoad(21, 'se_sys/007')`；8) `SoundLoad(22, 'se_sys/008')`；9) `SoundLoad(23, 'se_sys/009')`；10) `SoundLoad(24, 'se_sys/010')`；11) `SoundLoad(25, 'se_sys/011')`；12) `SoundLoad(26, 'se_sys/012')`；13) `SoundLoad(27, 'se_sys/013')`。",
+   "purpose_evidence": "0x414BF `initstack[0, 0]`；函数体 0x414BF..0x415AD（42 条，**无 jmp/jmpcond**）；逐条：0x414D1 `SoundLoad(15, 'se_sys/001')`；0x414E3 `SoundLoad(16, 'se_sys/002')`；0x414F5 `SoundLoad(17, 'se_sys/003')`；0x41507 `SoundLoad(18, 'se_sys/004')`；0x41519 `SoundLoad(19, 'se_sys/005')`；0x4152B `SoundLoad(20, 'se_sys/006')`；0x4153D `SoundLoad(21, 'se_sys/007')`；0x4154F `SoundLoad(22, 'se_sys/008')`；0x41561 `SoundLoad(23, 'se_sys/009')`；0x41573 `SoundLoad(24, 'se_sys/010')`；0x41585 `SoundLoad(25, 'se_sys/011')`；0x41597 `SoundLoad(26, 'se_sys/012')`；0x415A9 `SoundLoad(27, 'se_sys/013')`；`ret`。",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x415AE",
@@ -47585,10 +47585,10 @@
    "immediates_n": 5,
    "strings": [],
    "sig": "AudioType|AudioVol",
-   "purpose": "音量设置（AudioType×4、AudioVol×4；43 条指令）",
-   "purpose_evidence": "syscall 统计：AudioType×4、AudioVol×4；1 个调用点；写全局 g207,g209,g211,g212",
-   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体",
-   "purpose_confidence": "G"
+   "purpose": "**直序调用序列（无分支，43 条指令 / 8 次调用）**：1) `AudioType(0, 1)`；2) `AudioType(1, 1)`；3) `g207 = 0`；4) `g209 = 0`；5) `g211 = 0`；6) `AudioVol(0, 100, false)`；7) `AudioVol(1, 100, false)`；8) `g213 = 2`；9) `g212 = 3`；10) `AudioType(g213, 0)`；11) `AudioVol(g213, 100, false)`；12) `AudioType(g212, 0)`；13) `AudioVol(g212, 100, false)`；14) `g281 = 0`。",
+   "purpose_evidence": "0x4236E `initstack[1, 0]`；函数体 0x4236E..0x423D0（43 条，**无 jmp/jmpcond**）；逐条：0x42375 `AudioType(0, 1)`；0x4237C `AudioType(1, 1)`；0x42381 `g207 = 0`；0x42386 `g209 = 0`；0x4238B `g211 = 0`；0x42393 `AudioVol(0, 100, false)`；0x4239B `AudioVol(1, 100, false)`；0x423A0 `g213 = 2`；0x423A5 `g212 = 3`；0x423AD `AudioType(g213, 0)`；0x423B6 `AudioVol(g213, 100, false)`；0x423BE `AudioType(g212, 0)`；0x423C7 `AudioVol(g212, 100, false)`；0x423CC `g281 = 0`；`ret`。",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x423D1",
@@ -47679,10 +47679,10 @@
    "immediates_n": 1,
    "strings": [],
    "sig": "AudioLoad|AudioStop|AudioVol",
-   "purpose": "音量设置 + 音频停止（AudioVol×2、AudioStop×2、AudioLoad×2；23 条指令）",
-   "purpose_evidence": "syscall 统计：AudioVol×2、AudioStop×2、AudioLoad×2；1 个调用点；写全局 （无）",
-   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体",
-   "purpose_confidence": "G"
+   "purpose": "**直序调用序列（无分支，23 条指令 / 6 次调用）**：1) `AudioVol(g212, 0, false)`；2) `AudioStop(g212, 0)`；3) `AudioLoad(g212, false)`；4) `AudioVol(g213, 0, false)`；5) `AudioStop(g213, 0)`；6) `AudioLoad(g213, false)`。",
+   "purpose_evidence": "0x42606 `initstack[0, 0]`；函数体 0x42606..0x4263A（23 条，**无 jmp/jmpcond**）；逐条：0x4260F `AudioVol(g212, 0, false)`；0x42617 `AudioStop(g212, 0)`；0x4261E `AudioLoad(g212, false)`；0x42627 `AudioVol(g213, 0, false)`；0x4262F `AudioStop(g213, 0)`；0x42636 `AudioLoad(g213, false)`；`ret`。",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x4263B",
@@ -47727,10 +47727,10 @@
    "immediates_n": 1,
    "strings": [],
    "sig": "AudioStop",
-   "purpose": "音频停止（AudioStop×2；9 条指令）",
-   "purpose_evidence": "syscall 统计：AudioStop×2；2 个调用点；写全局 （无）",
-   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体",
-   "purpose_confidence": "G"
+   "purpose": "**直序调用序列（无分支，9 条指令 / 2 次调用）**：1) `AudioStop(g212, 2000)`；2) `AudioStop(g213, 2000)`。",
+   "purpose_evidence": "0x4267D `initstack[0, 0]`；函数体 0x4267D..0x42693（9 条，**无 jmp/jmpcond**）；逐条：0x42686 `AudioStop(g212, 2000)`；0x4268F `AudioStop(g213, 2000)`；`ret`。",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x42694",
@@ -47751,10 +47751,10 @@
    "immediates_n": 0,
    "strings": [],
    "sig": "AudioLoad",
-   "purpose": "音频装载（AudioLoad×2；9 条指令）",
-   "purpose_evidence": "syscall 统计：AudioLoad×2；2 个调用点；写全局 （无）",
-   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体",
-   "purpose_confidence": "G"
+   "purpose": "**直序调用序列（无分支，9 条指令 / 2 次调用）**：1) `AudioLoad(g212, false)`；2) `AudioLoad(g213, false)`。",
+   "purpose_evidence": "0x42694 `initstack[0, 0]`；函数体 0x42694..0x426A6（9 条，**无 jmp/jmpcond**）；逐条：0x4269B `AudioLoad(g212, false)`；0x426A2 `AudioLoad(g213, false)`；`ret`。",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x426A7",
@@ -47823,10 +47823,10 @@
    "immediates_n": 0,
    "strings": [],
    "sig": "DissolveWait",
-   "purpose": "转场等待包装：`DissolveWait` 后维护 `global[23]`（12 条指令）",
-   "purpose_evidence": "0x42AC6 12 条指令；syscall DissolveWait；写 global[23]；49 调用点",
+   "purpose": "**直序调用序列（无分支，12 条指令 / 2 次调用）**：1) `g23 = true`；2) `0x42AE0(arg1, arg2)`；3) `DissolveWait(true)`；4) `g23 = false`。",
+   "purpose_evidence": "0x42AC6 `initstack[2, 0]`；函数体 0x42AC6..0x42ADF（12 条，**无 jmp/jmpcond**）；逐条：0x42ACA `g23 = true`；0x42AD1 `0x42AE0(arg1, arg2)`；0x42AD7 `DissolveWait(true)`；0x42ADB `g23 = false`；`ret`。",
    "purpose_next": null,
-   "purpose_confidence": "G"
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x42AE0",
@@ -48086,10 +48086,10 @@
    "immediates_n": 7,
    "strings": [],
    "sig": "ThreadExit|ThreadStart",
-   "purpose": "线程退出 + 线程启动（ThreadExit×1、ThreadStart×1；30 条指令）",
-   "purpose_evidence": "syscall 统计：ThreadExit×1、ThreadStart×1；1 个调用点；写全局 g839,g840,g841,g842",
-   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x235C9 与函数体",
-   "purpose_confidence": "G"
+   "purpose": "**直序调用序列（无分支，30 条指令 / 7 次调用）**：1) `ThreadExit(11)`；2) `g843 = 0`；3) `g839 = arg1`；4) `g840 = arg2`；5) `g841 = arg3`；6) `g843 = arg4`；7) `g842 = false`；8) `0x235C9(505)`；9) `0x235C9(506)`；10) `0x235C9(507)`；11) `0x235C9(508)`；12) `0x235C9(509)`；13) `ThreadStart(11, 278238)`。",
+   "purpose_evidence": "0x43E73 `initstack[4, 0]`；函数体 0x43E73..0x43ECB（30 条，**无 jmp/jmpcond**）；逐条：0x43E78 `ThreadExit(11)`；0x43E7D `g843 = 0`；0x43E82 `g839 = arg1`；0x43E87 `g840 = arg2`；0x43E8C `g841 = arg3`；0x43E91 `g843 = arg4`；0x43E95 `g842 = false`；0x43E9B `0x235C9(505)`；0x43EA3 `0x235C9(506)`；0x43EAB `0x235C9(507)`；0x43EB3 `0x235C9(508)`；0x43EBB `0x235C9(509)`；0x43EC7 `ThreadStart(11, 278238)`；`ret`。",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x43ECC",
@@ -48108,10 +48108,10 @@
    "immediates_n": 0,
    "strings": [],
    "sig": "(none)",
-   "purpose": "线程启动 thunk：4 实参 → 0x43E73（ThreadStart/ThreadExit）",
-   "purpose_evidence": "0x43ECF pushstack 251..254 → 0x43ED7 call 0x43E73 → ret；0x43E73 = 30 条指令、ThreadStart/ThreadExit 各 1；131 个调用点",
+   "purpose": "**直序调用序列（无分支，8 条指令 / 1 次调用）**：1) `0x43E73(arg1, arg2, arg3, arg4)`。",
+   "purpose_evidence": "0x43ECC `initstack[4, 0]`；函数体 0x43ECC..0x43EDD（8 条，**无 jmp/jmpcond**）；逐条：0x43ED7 `0x43E73(arg1, arg2, arg3, arg4)`；`ret`。",
    "purpose_next": null,
-   "purpose_confidence": "G"
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x43EDE",
@@ -48198,10 +48198,10 @@
    "immediates_n": 0,
    "strings": [],
    "sig": "(none)",
-   "purpose": "线程退出/启动 thunk：1 实参 → 0x47385（ThreadExit）",
-   "purpose_evidence": "0x47434 pushstack 254 → 0x47436 call 0x47385 → ret；0x47385 = 71 条指令、ThreadExit 1 次；127 个调用点",
+   "purpose": "**直序调用序列（无分支，5 条指令 / 1 次调用）**：1) `0x47385(arg1)`。",
+   "purpose_evidence": "0x47431 `initstack[1, 0]`；函数体 0x47431..0x4743C（5 条，**无 jmp/jmpcond**）；逐条：0x47436 `0x47385(arg1)`；`ret`。",
    "purpose_next": null,
-   "purpose_confidence": "G"
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x4743D",
@@ -49632,10 +49632,10 @@
    "immediates_n": 32,
    "strings": [],
    "sig": "PrimSetAlpha",
-   "purpose": "图元 alpha/淡入淡出设置（PrimSetAlpha×1；66 条指令）",
-   "purpose_evidence": "syscall 统计：PrimSetAlpha×1；4 个调用点；写全局 （无）",
-   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x235C9 与函数体",
-   "purpose_confidence": "G"
+   "purpose": "**直序调用序列（无分支，66 条指令 / 31 次调用）**：1) `0x235C9(141)`；2) `0x235C9(142)`；3) `0x235C9(143)`；4) `0x235C9(144)`；5) `0x235C9(145)`；6) `0x235C9(146)`；7) `0x235C9(147)`；8) `0x235C9(148)`；9) `0x235C9(149)`；10) `0x235C9(150)`；11) `0x235C9(151)`；12) `0x235C9(152)`；13) `0x235C9(153)`；14) `0x235C9(154)`；15) `0x235C9(155)`；16) `0x235C9(156)`；17) `0x235C9(157)`；18) `0x235C9(158)`；19) `0x235C9(159)`；20) `0x235C9(160)`；21) `0x235C9(161)`；22) `0x235C9(162)`；23) `0x235C9(163)`；24) `0x235C9(164)`…（共 31 步，全量见 JSON 的 `steps`）",
+   "purpose_evidence": "0x56903 `initstack[0, 0]`；函数体 0x56903..0x569FE（66 条，**无 jmp/jmpcond**）；逐条：0x56909 `0x235C9(141)`；0x56911 `0x235C9(142)`；0x56919 `0x235C9(143)`；0x56921 `0x235C9(144)`；0x56929 `0x235C9(145)`；0x56931 `0x235C9(146)`；0x56939 `0x235C9(147)`；0x56941 `0x235C9(148)`；0x56949 `0x235C9(149)`；0x56951 `0x235C9(150)`；0x56959 `0x235C9(151)`；0x56961 `0x235C9(152)`；0x56969 `0x235C9(153)`；0x56971 `0x235C9(154)`；0x56979 `0x235C9(155)`；0x56981 `0x235C9(156)`；0x56989 `0x235C9(157)`；0x56991 `0x235C9(158)`；0x56999 `0x235C9(159)`；0x569A1 `0x235C9(160)`；0x569A9 `0x235C9(161)`；0x569B1 `0x235C9(162)`；0x569B9 `0x235C9(163)`；0x569C1 `0x235C9(164)`；0x569C9 `0x235C9(171)`；0x569D1 `0x235C9(172)`；0x569D8 `0x235C9(33)`；0x569E0 `0x235C9(420)`；0x569E8 `0x235C9(421)`；0x569F0 `0x235C9(422)`；0x569FA `PrimSetAlpha(553, 0)`；`ret`。",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x569FF",
@@ -50225,10 +50225,10 @@
    "immediates_n": 41,
    "strings": [],
    "sig": "MotionAlpha|MotionAlphaStop|ThreadExit",
-   "purpose": "alpha 动画 + alpha 动画停止（MotionAlpha×32、MotionAlphaStop×1、ThreadExit×1；232 条指令）",
-   "purpose_evidence": "syscall 统计：MotionAlpha×32、MotionAlphaStop×1、ThreadExit×1；1 个调用点；写全局 （无）",
-   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x23827 与函数体",
-   "purpose_confidence": "G"
+   "purpose": "**直序调用序列（无分支，232 条指令 / 35 次调用）**：1) `MotionAlphaStop(264)`；2) `ThreadExit(9)`；3) `0x23827()`；4) `MotionAlpha(1501, 255, 0, 1200, false, false)`；5) `MotionAlpha(1502, 255, 0, 1200, false, false)`；6) `MotionAlpha(1503, 255, 0, 1200, false, false)`；7) `MotionAlpha(1504, 255, 0, 1200, false, false)`；8) `MotionAlpha(1505, 255, 0, 1200, false, false)`；9) `MotionAlpha(1506, 255, 0, 1200, false, false)`；10) `MotionAlpha(1508, 255, 0, 1300, false, false)`；11) `MotionAlpha(1509, 255, 0, 1300, false, false)`；12) `MotionAlpha(1510, 255, 0, 1300, false, false)`；13) `MotionAlpha(1511, 255, 0, 1300, false, false)`；14) `MotionAlpha(1512, 255, 0, 1300, false, false)`；15) `MotionAlpha(1513, 255, 0, 1300, false, false)`；16) `MotionAlpha(1515, 255, 0, 1400, false, false)`；17) `MotionAlpha(1516, 255, 0, 1400, false, false)`；18) `MotionAlpha(1517, 255, 0, 1400, false, false)`；19) `MotionAlpha(1518, 255, 0, 1400, false, false)`；20) `MotionAlpha(1519, 255, 0, 1400, false, false)`；21) `MotionAlpha(1520, 255, 0, 1400, false, false)`；22) `MotionAlpha(1522, 255, 0, 1500, false, false)`；23) `MotionAlpha(1523, 255, 0, 1500, false, false)`；24) `MotionAlpha(1524, 255, 0, 1500, false, false)`…（共 35 步，全量见 JSON 的 `steps`）",
+   "purpose_evidence": "0x5A50D `initstack[0, 0]`；函数体 0x5A50D..0x5A721（232 条，**无 jmp/jmpcond**）；逐条：0x5A513 `MotionAlphaStop(264)`；0x5A518 `ThreadExit(9)`；0x5A51B `0x23827()`；0x5A52D `MotionAlpha(1501, 255, 0, 1200, false, false)`；0x5A53D `MotionAlpha(1502, 255, 0, 1200, false, false)`；0x5A54D `MotionAlpha(1503, 255, 0, 1200, false, false)`；0x5A55D `MotionAlpha(1504, 255, 0, 1200, false, false)`；0x5A56D `MotionAlpha(1505, 255, 0, 1200, false, false)`；0x5A57D `MotionAlpha(1506, 255, 0, 1200, false, false)`；0x5A58D `MotionAlpha(1508, 255, 0, 1300, false, false)`；0x5A59D `MotionAlpha(1509, 255, 0, 1300, false, false)`；0x5A5AD `MotionAlpha(1510, 255, 0, 1300, false, false)`；0x5A5BD `MotionAlpha(1511, 255, 0, 1300, false, false)`；0x5A5CD `MotionAlpha(1512, 255, 0, 1300, false, false)`；0x5A5DD `MotionAlpha(1513, 255, 0, 1300, false, false)`；0x5A5ED `MotionAlpha(1515, 255, 0, 1400, false, false)`；0x5A5FD `MotionAlpha(1516, 255, 0, 1400, false, false)`；0x5A60D `MotionAlpha(1517, 255, 0, 1400, false, false)`；0x5A61D `MotionAlpha(1518, 255, 0, 1400, false, false)`；0x5A62D `MotionAlpha(1519, 255, 0, 1400, false, false)`；0x5A63D `MotionAlpha(1520, 255, 0, 1400, false, false)`；0x5A64D `MotionAlpha(1522, 255, 0, 1500, false, false)`；0x5A65D `MotionAlpha(1523, 255, 0, 1500, false, false)`；0x5A66D `MotionAlpha(1524, 255, 0, 1500, false, false)`；0x5A67D `MotionAlpha(1525, 255, 0, 1500, false, false)`；0x5A68D `MotionAlpha(1526, 255, 0, 1500, false, false)`；0x5A69D `MotionAlpha(1527, 255, 0, 1500, false, false)`；0x5A6AD `MotionAlpha(1529, 255, 0, 1600, false, false)`；0x5A6BD `MotionAlpha(1530, 255, 0, 1600, false, false)`；0x5A6CD `MotionAlpha(1531, 255, 0, 1600, false, false)`；0x5A6DD `MotionAlpha(1532, 255, 0, 1600, false, false)`；0x5A6ED `MotionAlpha(1533, 255, 0, 1600, false, false)`；0x5A6FD `MotionAlpha(1534, 255, 0, 1600, false, false)`；0x5A70D `MotionAlpha(278, 255, 0, 1200, false, false)`；0x5A71D `MotionAlpha(276, 255, 0, 1200, false, false)`；`ret`。",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x5A722",
@@ -50253,10 +50253,10 @@
     "taiken_start"
    ],
    "sig": "(none)",
-   "purpose": "场景内联片段：含台词『taiken_start』（32 条指令）",
-   "purpose_evidence": "体内 pushstring 0x5A736；无 syscall ⇒ 演出全部通过调用其它函数完成；1 个调用点",
-   "purpose_next": "所属章节/子场景未定：下一步沿调用者往上找（本章体或子场景体）",
-   "purpose_confidence": "G"
+   "purpose": "**直序调用序列（无分支，32 条指令 / 6 次调用）**：1) `0x42B98(500, false, false, false, false, false, false)`；2) `0x2354B(250, 'taiken_start', 7, false)`；3) `0x42AC6(2000, 1)`；4) `0x23890(3000, false)`；5) `0x42B98(2000, false, false, false, false, 1, false)`；6) `0x235C9(250)`。",
+   "purpose_evidence": "0x5A722 `initstack[0, 0]`；函数体 0x5A722..0x5A778（32 条，**无 jmp/jmpcond**）；逐条：0x5A72E `0x42B98(500, false, false, false, false, false, false)`；0x5A748 `0x2354B(250, 'taiken_start', 7, false)`；0x5A752 `0x42AC6(2000, 1)`；0x5A75B `0x23890(3000, false)`；0x5A76A `0x42B98(2000, false, false, false, false, 1, false)`；0x5A772 `0x235C9(250)`；`ret`。",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x5A862",
@@ -51390,10 +51390,10 @@
    "immediates_n": 0,
    "strings": [],
    "sig": "(none)",
-   "purpose": "Staff Roll 启动 thunk：4 实参 → 0x5F2E7（11 条 ThreadStart，属 0x5F5A0 staff_bg* 组）",
-   "purpose_evidence": "0x5F58C pushstack 251..254 → 0x5F594 call 0x5F2E7 → ret；0x5F2E7 = 237 条指令、ThreadStart×11；389 个调用点",
+   "purpose": "**直序调用序列（无分支，8 条指令 / 1 次调用）**：1) `0x5F2E7(arg1, arg2, arg3, arg4)`。",
+   "purpose_evidence": "0x5F589 `initstack[4, 0]`；函数体 0x5F589..0x5F59A（8 条，**无 jmp/jmpcond**）；逐条：0x5F594 `0x5F2E7(arg1, arg2, arg3, arg4)`；`ret`。",
    "purpose_next": null,
-   "purpose_confidence": "G"
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x5F59B",
@@ -51768,10 +51768,10 @@
    "immediates_n": 1,
    "strings": [],
    "sig": "(none)",
-   "purpose": "置位包装：写 `global[1423]`（6 条指令）",
-   "purpose_evidence": "写 g1423；7 调用点",
+   "purpose": "**直序调用序列（无分支，6 条指令 / 0 次调用）**：1) `g1423 = (-1)`。",
+   "purpose_evidence": "0x6682D `initstack[0, 0]`；函数体 0x6682D..0x66837（6 条，**无 jmp/jmpcond**）；逐条：0x66833 `g1423 = (-1)`；`ret`。",
    "purpose_next": null,
-   "purpose_confidence": "G"
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x66838",
@@ -51910,10 +51910,10 @@
     "a_cg_s1"
    ],
    "sig": "PrimGroupIn|PrimSetAlpha|PrimSetDraw|PrimSetSprt",
-   "purpose": "图元 sprite 配置 + 图元加入父组（PrimSetSprt×2、PrimGroupIn×1、PrimSetDraw×1、PrimSetAlpha×1；41 条指令）",
-   "purpose_evidence": "syscall 统计：PrimSetSprt×2、PrimGroupIn×1、PrimSetDraw×1、PrimSetAlpha×1；1 个调用点；写全局 （无）",
-   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x2C08A, 0x66A34 与函数体",
-   "purpose_confidence": "G"
+   "purpose": "**直序调用序列（无分支，41 条指令 / 12 次调用）**：1) `0x706CB(2500, 'a_mas_p1', false)`；2) `0x706CB(2501, 'a_cg_p2', false)`；3) `0x706CB(2502, 'a_cg_p3', false)`；4) `0x706CB(2511, 'a_cg_s1', false)`；5) `PrimSetSprt(2511, 2511, false, false)`；6) `PrimGroupIn(2505, 768)`；7) `PrimSetDraw(769, 0)`；8) `PrimSetSprt(2540, 2502, false, false)`；9) `PrimSetAlpha(2540, 0)`；10) `0x2C08A()`；11) `0x66A34()`；12) `0x678BC()`。",
+   "purpose_evidence": "0x669A4 `initstack[0, 0]`；函数体 0x669A4..0x66A33（41 条，**无 jmp/jmpcond**）；逐条：0x669B6 `0x706CB(2500, 'a_mas_p1', false)`；0x669C9 `0x706CB(2501, 'a_cg_p2', false)`；0x669DC `0x706CB(2502, 'a_cg_p3', false)`；0x669EF `0x706CB(2511, 'a_cg_s1', false)`；0x669FC `PrimSetSprt(2511, 2511, false, false)`；0x66A05 `PrimGroupIn(2505, 768)`；0x66A0D `PrimSetDraw(769, 0)`；0x66A18 `PrimSetSprt(2540, 2502, false, false)`；0x66A20 `PrimSetAlpha(2540, 0)`；0x66A23 `0x2C08A()`；0x66A28 `0x66A34()`；0x66A2D `0x678BC()`；`ret`。",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x66A34",
@@ -51978,10 +51978,10 @@
     "a_mas_mcp1"
    ],
    "sig": "PrimGroupIn|PrimSetDraw|PrimSetSprt",
-   "purpose": "图元 sprite 配置 + 图元加入父组（PrimSetSprt×1、PrimGroupIn×1、PrimSetDraw×1；41 条指令）",
-   "purpose_evidence": "syscall 统计：PrimSetSprt×1、PrimGroupIn×1、PrimSetDraw×1；1 个调用点；写全局 （无）",
-   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x321EA, 0x66CB3 与函数体",
-   "purpose_confidence": "G"
+   "purpose": "**直序调用序列（无分支，41 条指令 / 12 次调用）**：1) `0x706CB(2500, 'a_mas_p1', false)`；2) `0x706CB(2503, 'a_mem_p2', false)`；3) `0x706CB(2511, 'a_mem_s1', false)`；4) `PrimSetSprt(2511, 2511, false, false)`；5) `0x706CB(2505, 'a_mas_mcp1', false)`；6) `0x706CB(2506, 'a_mas_mcp2', false)`；7) `0x706CB(2507, 'a_mas_mcp3', false)`；8) `PrimGroupIn(2505, 768)`；9) `PrimSetDraw(769, 0)`；10) `0x321EA()`；11) `0x66CB3()`；12) `0x678BC()`。",
+   "purpose_evidence": "0x66C05 `initstack[0, 0]`；函数体 0x66C05..0x66CB2（41 条，**无 jmp/jmpcond**）；逐条：0x66C17 `0x706CB(2500, 'a_mas_p1', false)`；0x66C2B `0x706CB(2503, 'a_mem_p2', false)`；0x66C3F `0x706CB(2511, 'a_mem_s1', false)`；0x66C4C `PrimSetSprt(2511, 2511, false, false)`；0x66C60 `0x706CB(2505, 'a_mas_mcp1', false)`；0x66C76 `0x706CB(2506, 'a_mas_mcp2', false)`；0x66C8C `0x706CB(2507, 'a_mas_mcp3', false)`；0x66C97 `PrimGroupIn(2505, 768)`；0x66C9F `PrimSetDraw(769, 0)`；0x66CA2 `0x321EA()`；0x66CA7 `0x66CB3()`；0x66CAC `0x678BC()`；`ret`。",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x66CB3",
@@ -52087,10 +52087,10 @@
     "a_mov_s1"
    ],
    "sig": "PrimGroupIn|PrimSetDraw|PrimSetSprt",
-   "purpose": "图元 sprite 配置 + 图元加入父组（PrimSetSprt×1、PrimGroupIn×1、PrimSetDraw×1；33 条指令）",
-   "purpose_evidence": "syscall 统计：PrimSetSprt×1、PrimGroupIn×1、PrimSetDraw×1；1 个调用点；写全局 （无）",
-   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x2B89C, 0x678A7 与函数体",
-   "purpose_confidence": "G"
+   "purpose": "**直序调用序列（无分支，33 条指令 / 10 次调用）**：1) `0x706CB(2500, 'a_mas_p1', false)`；2) `0x706CB(2501, 'a_mov_thum', false)`；3) `0x706CB(2502, 'a_mov_cp1', false)`；4) `0x706CB(2511, 'a_mov_s1', false)`；5) `PrimSetSprt(2511, 2511, false, false)`；6) `PrimGroupIn(2505, 768)`；7) `PrimSetDraw(769, 0)`；8) `0x2B89C()`；9) `0x678BC()`；10) `0x678A7()`。",
+   "purpose_evidence": "0x66F0A `initstack[0, 0]`；函数体 0x66F0A..0x66F8C（33 条，**无 jmp/jmpcond**）；逐条：0x66F1C `0x706CB(2500, 'a_mas_p1', false)`；0x66F32 `0x706CB(2501, 'a_mov_thum', false)`；0x66F47 `0x706CB(2502, 'a_mov_cp1', false)`；0x66F5B `0x706CB(2511, 'a_mov_s1', false)`；0x66F68 `PrimSetSprt(2511, 2511, false, false)`；0x66F71 `PrimGroupIn(2505, 768)`；0x66F79 `PrimSetDraw(769, 0)`；0x66F7C `0x2B89C()`；0x66F81 `0x678BC()`；0x66F86 `0x678A7()`；`ret`。",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x66F8D",
@@ -52518,10 +52518,10 @@
    "immediates_n": 1,
    "strings": [],
    "sig": "(none)",
-   "purpose": "OPTION 状态设置：写 `global[1406]/[1407]/[1409]`（11 条指令）",
-   "purpose_evidence": "写 g1406/g1407/g1409；9 调用点",
+   "purpose": "**直序调用序列（无分支，11 条指令 / 0 次调用）**：1) `g1407 = (-1)`；2) `g1406 = (-1)`；3) `g1409 = false`。",
+   "purpose_evidence": "0x678A7 `initstack[0, 0]`；函数体 0x678A7..0x678BB（11 条，**无 jmp/jmpcond**）；逐条：0x678AD `g1407 = (-1)`；0x678B3 `g1406 = (-1)`；0x678B7 `g1409 = false`；`ret`。",
    "purpose_next": null,
-   "purpose_confidence": "G"
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x678BC",
@@ -53359,10 +53359,10 @@
     "“”。、？！」』☆）…　"
    ],
    "sig": "PrimSetText|PrimSetZ|TextColor|TextFont|TextFunction|TextSpeed|TextSuspendChr",
-   "purpose": "图元文本设置 + 文本字体（PrimSetText×1、TextFont×1、TextColor×1、TextSpeed×1、TextSuspendChr×1、TextFunction×1；58 条指令）",
-   "purpose_evidence": "syscall 统计：PrimSetText×1、TextFont×1、TextColor×1、TextSpeed×1、TextSuspendChr×1、TextFunction×1；5 个调用点；写全局 （无）",
-   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 0x35D76, 0x35DC0 与函数体",
-   "purpose_confidence": "G"
+   "purpose": "**直序调用序列（无分支，58 条指令 / 12 次调用）**：1) `PrimSetText(arg1, arg2, arg3, arg4)`；2) `0x35D76(arg2, 1024, 600)`；3) `TextFont(arg2, (-1), false)`；4) `TextColor(arg2, 10, 11, 100)`；5) `0x35FA0(arg2, 28, 14)`；6) `0x35F1A(arg2, 4, 3)`；7) `0x35F78(arg2, 4)`；8) `TextSpeed(arg2, 0)`；9) `TextSuspendChr(arg2, '“”。、？！」』☆）…　')`；10) `0x35DC0(arg2, (-3), 0, 10, 20, (-3), (-3))`；11) `TextFunction(arg2, 0, 2, 2)`；12) `PrimSetZ(arg1, false)`。",
+   "purpose_evidence": "0x699A0 `initstack[4, 0]`；函数体 0x699A0..0x69A3D（58 条，**无 jmp/jmpcond**）；逐条：0x699AB `PrimSetText(arg1, arg2, arg3, arg4)`；0x699B6 `0x35D76(arg2, 1024, 600)`；0x699C1 `TextFont(arg2, (-1), false)`；0x699CC `TextColor(arg2, 10, 11, 100)`；0x699D5 `0x35FA0(arg2, 28, 14)`；0x699E0 `0x35F1A(arg2, 4, 3)`；0x699E9 `0x35F78(arg2, 4)`；0x699F2 `TextSpeed(arg2, 0)`；0x69A12 `TextSuspendChr(arg2, '“”。、？！」』☆）…　')`；0x69A26 `0x35DC0(arg2, (-3), 0, 10, 20, (-3), (-3))`；0x69A33 `TextFunction(arg2, 0, 2, 2)`；0x69A39 `PrimSetZ(arg1, false)`；`ret`。",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x69A3E",
@@ -53387,10 +53387,10 @@
    "immediates_n": 2,
    "strings": [],
    "sig": "PrimSetDraw|PrimSetSprt|PrimSetUV|PrimSetWH|PrimSetXY",
-   "purpose": "图元 sprite 配置（23 条指令，与 0x69B66 同组）",
-   "purpose_evidence": "syscall PrimSetDraw、PrimSetSprt、Prim*；6 调用点",
+   "purpose": "**直序调用序列（无分支，23 条指令 / 5 次调用）**：1) `PrimSetSprt(arg1, arg2, false, false)`；2) `PrimSetXY(arg1, arg4, arg5)`；3) `PrimSetDraw(arg1, 0)`；4) `PrimSetUV(arg1, 0, 0)`；5) `PrimSetWH(arg1, 200, 200)`。",
+   "purpose_evidence": "0x69A3E `initstack[5, 0]`；函数体 0x69A3E..0x69A6F（23 条，**无 jmp/jmpcond**）；逐条：0x69A47 `PrimSetSprt(arg1, arg2, false, false)`；0x69A50 `PrimSetXY(arg1, arg4, arg5)`；0x69A57 `PrimSetDraw(arg1, 0)`；0x69A60 `PrimSetUV(arg1, 0, 0)`；0x69A6B `PrimSetWH(arg1, 200, 200)`；`ret`。",
    "purpose_next": null,
-   "purpose_confidence": "G"
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x69A70",
@@ -54073,10 +54073,10 @@
    "immediates_n": 1,
    "strings": [],
    "sig": "(none)",
-   "purpose": "转发包装：23 个实参 → `0x6D830`（OPTION 定义表清空/初始化：写 `glob…）",
-   "purpose_evidence": "0x6D7B7..0x6D82F：initstack + 23 个压栈 + call 0x6D830 + ret",
+   "purpose": "**直序调用序列（无分支，49 条指令 / 1 次调用）**：1) `g1314 = 1`；2) `g1315 = 1`；3) `g1316 = 1`；4) `g1317 = 1`；5) `g1318 = 1`；6) `g1319 = 1`；7) `g1320 = 1`；8) `g1321 = 1`；9) `g1322 = 1`；10) `g1323 = 1`；11) `g1324 = 1`；12) `g1325 = 1`；13) `g1326 = 1`；14) `g1327 = 1`；15) `g1328 = 1`；16) `g1329 = 1`；17) `g1330 = 1`；18) `g1331 = 1`；19) `g1332 = 1`；20) `g1333 = 1`；21) `g1334 = 1`；22) `g1335 = 1`；23) `0x6D830(false)`。",
+   "purpose_evidence": "0x6D7B7 `initstack[0, 0]`；函数体 0x6D7B7..0x6D82F（49 条，**无 jmp/jmpcond**）；逐条：0x6D7BC `g1314 = 1`；0x6D7C1 `g1315 = 1`；0x6D7C6 `g1316 = 1`；0x6D7CB `g1317 = 1`；0x6D7D0 `g1318 = 1`；0x6D7D5 `g1319 = 1`；0x6D7DA `g1320 = 1`；0x6D7DF `g1321 = 1`；0x6D7E4 `g1322 = 1`；0x6D7E9 `g1323 = 1`；0x6D7EE `g1324 = 1`；0x6D7F3 `g1325 = 1`；0x6D7F8 `g1326 = 1`；0x6D7FD `g1327 = 1`；0x6D802 `g1328 = 1`；0x6D807 `g1329 = 1`；0x6D80C `g1330 = 1`；0x6D811 `g1331 = 1`；0x6D816 `g1332 = 1`；0x6D81B `g1333 = 1`；0x6D820 `g1334 = 1`；0x6D825 `g1335 = 1`；0x6D829 `0x6D830(false)`；`ret`。",
    "purpose_next": null,
-   "purpose_confidence": "G"
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x6D830",
@@ -54218,10 +54218,10 @@
    "immediates_n": 1,
    "strings": [],
    "sig": "(none)",
-   "purpose": "转发包装：11 个实参 → `0x6DF99`（OPTION 定义表「当前行参数」设置：把实参写…）",
-   "purpose_evidence": "0x6DF5C..0x6DF98：initstack + 11 个压栈 + call 0x6DF99 + ret",
+   "purpose": "**直序调用序列（无分支，25 条指令 / 1 次调用）**：1) `g1358 = 1`；2) `g1359 = 1`；3) `g1360 = 1`；4) `g1361 = 1`；5) `g1362 = 1`；6) `g1363 = 1`；7) `g1364 = 1`；8) `g1365 = 1`；9) `g1366 = 1`；10) `g1367 = 1`；11) `0x6DF99(false)`。",
+   "purpose_evidence": "0x6DF5C `initstack[0, 0]`；函数体 0x6DF5C..0x6DF98（25 条，**无 jmp/jmpcond**）；逐条：0x6DF61 `g1358 = 1`；0x6DF66 `g1359 = 1`；0x6DF6B `g1360 = 1`；0x6DF70 `g1361 = 1`；0x6DF75 `g1362 = 1`；0x6DF7A `g1363 = 1`；0x6DF7F `g1364 = 1`；0x6DF84 `g1365 = 1`；0x6DF89 `g1366 = 1`；0x6DF8E `g1367 = 1`；0x6DF92 `0x6DF99(false)`；`ret`。",
    "purpose_next": null,
-   "purpose_confidence": "G"
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x6DF99",
@@ -54448,10 +54448,10 @@
    "immediates_n": 0,
    "strings": [],
    "sig": "(none)",
-   "purpose": "转发包装：1 个实参 → `0x6FBA3`（图元加入父组 + 图元坐标设置（PrimGrou…）",
-   "purpose_evidence": "0x6E459..0x6E464：initstack + 1 个压栈 + call 0x6FBA3 + ret",
+   "purpose": "**直序调用序列（无分支，5 条指令 / 1 次调用）**：1) `0x6FBA3(arg1)`。",
+   "purpose_evidence": "0x6E459 `initstack[1, 0]`；函数体 0x6E459..0x6E464（5 条，**无 jmp/jmpcond**）；逐条：0x6E45E `0x6FBA3(arg1)`；`ret`。",
    "purpose_next": null,
-   "purpose_confidence": "G"
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x6E465",
@@ -55449,10 +55449,10 @@
    "immediates_n": 1,
    "strings": [],
    "sig": "(none)",
-   "purpose": "OPTION 状态三连写：`global[1406]/[1407]/[1423]/[1424]`",
-   "purpose_evidence": "写 g1406/g1407/g1423/g1424；17 条指令；6 调用点",
+   "purpose": "**直序调用序列（无分支，17 条指令 / 0 次调用）**：1) `g1425 = false`；2) `g1423 = (-1)`；3) `g1424 = (-1)`；4) `g1406 = (-1)`；5) `g1407 = (-1)`。",
+   "purpose_evidence": "0x70993 `initstack[0, 0]`；函数体 0x70993..0x709B3（17 条，**无 jmp/jmpcond**）；逐条：0x70997 `g1425 = false`；0x7099D `g1423 = (-1)`；0x709A3 `g1424 = (-1)`；0x709A9 `g1406 = (-1)`；0x709AF `g1407 = (-1)`；`ret`。",
    "purpose_next": null,
-   "purpose_confidence": "G"
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x709B4",
@@ -57484,10 +57484,10 @@
    "immediates_n": 11,
    "strings": [],
    "sig": "PrimSetText|PrimSetZ|TextBuff|TextClear|TextColor|TextOutSize|TextShadowDist|TextSize|TextSpace|TextSpeed",
-   "purpose": "文本窗口一次性配置：`PrimSetText`/`PrimSetZ`/`TextBuff`/`TextClear`/`TextColor`/`TextOutSize`/`TextShadowDist`/`TextSize`/`TextSpace`/`TextSpeed` 全套（41 条指令）",
-   "purpose_evidence": "体内 10 种文本类 syscall；10 调用点",
-   "purpose_next": "各实参（窗口/颜色/速度/间距）未定，下一步读 0x74036..0x74060",
-   "purpose_confidence": "G"
+   "purpose": "**直序调用序列（无分支，41 条指令 / 10 次调用）**：1) `PrimSetText(arg1, arg2, arg3, false)`；2) `TextBuff(arg2, 220, 24)`；3) `TextColor(arg2, 223, 224, 225)`；4) `TextSize(arg2, 23, false)`；5) `TextOutSize(arg2, 2, false)`；6) `TextSpeed(arg2, 0)`；7) `TextSpace(arg2, (-1), 5)`；8) `TextShadowDist(arg2, 3)`；9) `PrimSetZ(arg1, false)`；10) `TextClear(arg2)`。",
+   "purpose_evidence": "0x74036 `initstack[3, 0]`；函数体 0x74036..0x7408F（41 条，**无 jmp/jmpcond**）；逐条：0x74040 `PrimSetText(arg1, arg2, arg3, false)`；0x7404A `TextBuff(arg2, 220, 24)`；0x74058 `TextColor(arg2, 223, 224, 225)`；0x74060 `TextSize(arg2, 23, false)`；0x74068 `TextOutSize(arg2, 2, false)`；0x7406F `TextSpeed(arg2, 0)`；0x74079 `TextSpace(arg2, (-1), 5)`；0x74080 `TextShadowDist(arg2, 3)`；0x74086 `PrimSetZ(arg1, false)`；0x7408B `TextClear(arg2)`；`ret`。",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x74090",
@@ -57538,10 +57538,10 @@
    "immediates_n": 0,
    "strings": [],
    "sig": "(none)",
-   "purpose": "转发包装：2 个实参 → `0x7421D`（图形装载 + 图元加入父组（GraphLoad×…）",
-   "purpose_evidence": "0x74185..0x74195：initstack + 2 个压栈 + call 0x7421D + ret",
+   "purpose": "**直序调用序列（无分支，7 条指令 / 1 次调用）**：1) `g1411 = false`；2) `0x7421D()`。",
+   "purpose_evidence": "0x74185 `initstack[0, 0]`；函数体 0x74185..0x74195（7 条，**无 jmp/jmpcond**）；逐条：0x74189 `g1411 = false`；0x7418C `0x7421D()`；`ret`。",
    "purpose_next": null,
-   "purpose_confidence": "G"
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x74196",
@@ -58242,10 +58242,10 @@
    "immediates_n": 0,
    "strings": [],
    "sig": "PartsMotion",
-   "purpose": "角色部件动画（PartsMotion×1；7 条指令）",
-   "purpose_evidence": "syscall 统计：PartsMotion×1；4 个调用点；写全局 （无）",
-   "purpose_next": "具体作用的图元/界面未定：下一步读调用者 — 与函数体",
-   "purpose_confidence": "G"
+   "purpose": "**直序调用序列（无分支，7 条指令 / 1 次调用）**：1) `PartsMotion(arg1, arg2, arg3)`。",
+   "purpose_evidence": "0x756E2 `initstack[3, 0]`；函数体 0x756E2..0x756EF（7 条，**无 jmp/jmpcond**）；逐条：0x756EB `PartsMotion(arg1, arg2, arg3)`；`ret`。",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x756F0",
@@ -58489,10 +58489,10 @@
    "immediates_n": 3,
    "strings": [],
    "sig": "(none)",
-   "purpose": "转场模板 -2：先调 `0x37913`（输入+motion 推进），再 `0x42E14(600, -2, …)`",
-   "purpose_evidence": "0x7646A 四个 false + call 0x37913；0x76473 pushint16 600 + (-2) + 五个 false → call 0x42E14；17 调用点",
-   "purpose_next": "-2 与 0x0E75B 的 -2 是否同一含义，下一步读 0x42E14 的 arg2 用法",
-   "purpose_confidence": "G"
+   "purpose": "**直序调用序列（无分支，22 条指令 / 3 次调用）**：1) `0x37913(false, false, false, false)`；2) `0x42E14(600, (-2), false, false, false, false, false)`；3) `0x23890(400, false)`；4) `g837 = true`。",
+   "purpose_evidence": "0x76467 `initstack[0, 0]`；函数体 0x76467..0x76491（22 条，**无 jmp/jmpcond**）；逐条：0x7646E `0x37913(false, false, false, false)`；0x7647E `0x42E14(600, (-2), false, false, false, false, false)`；0x76487 `0x23890(400, false)`；0x7648D `g837 = true`；`ret`。",
+   "purpose_next": null,
+   "purpose_confidence": "A"
   },
   {
    "fn": "0x76492",

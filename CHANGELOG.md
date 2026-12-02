@@ -4,6 +4,24 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-02（三百九十九续）：直序调用序列 44 条一次抬 A（全局 A 86.4%）
+
+第 260 轮。
+
+- 新增 `scripts/extract-straightline-sequences.py` → `ref/script-purposes-sequences.json`：
+  判据是**结构性**的 —— 函数体**完全没有 `jmp`/`jmpcond`**，操作数只来自「字面量 / `pushglobal`
+  （→`gN`）/ `pushstack`（→`argK`）/ 字面量算术」。这类函数没有控制流，**指令序列就是语义**，
+  可以逐条直译（每条都能追到地址）。
+- 收到 **44 条**（另有 19 条因 `garr_*`/`pushtemp`/`copystack`/`pushfloat`/`poplocal` 整条跳过）。
+  例：`0x0E4ED` = `0x3DB12()` → `0x3793D(false×4)` → `0x23827()` → `0x157A1()` → `0x150CD()` →
+  `g79 = 0`（清场从「一句话」升级为可核对序列）；`0x004CE` = `0x00318(arg1, 11, arg3)`。
+- 巨型直序函数 `0x2C08A`（**8,508 条指令 / 774 次调用**）**刻意写进 skip 名单**，留作「巨型表」专项。
+- 主索引 **A 1,739 → 1,783 / G 510 → 466**；零调用桶 A 1,189 / G 0；
+  合计 **A 2,972 / G 466 = 86.4%**。
+- 门禁 `tests/verify_straightline_sequences.py`（44 条逐条内容一致 + 全部真的无分支 + skip 断言）
+  并入 `run_all`（步骤 6.48000）。
+- 过程台账：`work/REVERSE-NOTES.md` **§127**。
+
 ## [未发布] — 2026-12-02（三百九十八续）：`0x4F0B9` 槽组三元组写入器抬 A（92 调用点；全局 A 85.2%）
 
 第 259 轮。
