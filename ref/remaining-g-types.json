@@ -1,8 +1,8 @@
 {
  "schema": "fvp-remaining-g-types-v1",
  "note": "由 scripts/classify-remaining-g.py 生成：对 purpose_confidence == \"G\" 的函数按 opcode 画像机器分类，口径见脚本 docstring，可用 --check 复算校验。",
- "total_functions": 250,
- "total_instr": 129570,
+ "total_functions": 248,
+ "total_instr": 128590,
  "types": [
   {
    "key": "A",
@@ -524,10 +524,28 @@
    ]
   },
   {
+   "key": "B",
+   "name": "スタッフロール",
+   "count": 2,
+   "instr": 8852,
+   "entries": [
+    {
+     "fn": "0x6134C",
+     "instr": 5474,
+     "callers": 1
+    },
+    {
+     "fn": "0x5F5A0",
+     "instr": 3378,
+     "callers": 4
+    }
+   ]
+  },
+  {
    "key": "J",
    "name": "位移动画执行器",
-   "count": 43,
-   "instr": 9234,
+   "count": 42,
+   "instr": 8839,
    "entries": [
     {
      "fn": "0x3EC8C",
@@ -558,11 +576,6 @@
      "fn": "0x3793D",
      "instr": 403,
      "callers": 11
-    },
-    {
-     "fn": "0x365AC",
-     "instr": 395,
-     "callers": 69
     },
     {
      "fn": "0x68073",
@@ -743,24 +756,6 @@
      "fn": "0x5AA6A",
      "instr": 51,
      "callers": 6
-    }
-   ]
-  },
-  {
-   "key": "B",
-   "name": "スタッフロール",
-   "count": 2,
-   "instr": 8852,
-   "entries": [
-    {
-     "fn": "0x6134C",
-     "instr": 5474,
-     "callers": 1
-    },
-    {
-     "fn": "0x5F5A0",
-     "instr": 3378,
-     "callers": 4
     }
    ]
   },
@@ -1304,29 +1299,6 @@
    ]
   },
   {
-   "key": "C",
-   "name": "标题/开场画面",
-   "count": 3,
-   "instr": 1657,
-   "entries": [
-    {
-     "fn": "0x584D8",
-     "instr": 727,
-     "callers": 4
-    },
-    {
-     "fn": "0x39254",
-     "instr": 585,
-     "callers": 33
-    },
-    {
-     "fn": "0x57383",
-     "instr": 345,
-     "callers": 1
-    }
-   ]
-  },
-  {
    "key": "D",
    "name": "选择肢/角色选择画面",
    "count": 2,
@@ -1341,6 +1313,24 @@
      "fn": "0x4F92F",
      "instr": 607,
      "callers": 3
+    }
+   ]
+  },
+  {
+   "key": "C",
+   "name": "标题/开场画面",
+   "count": 2,
+   "instr": 1072,
+   "entries": [
+    {
+     "fn": "0x584D8",
+     "instr": 727,
+     "callers": 4
+    },
+    {
+     "fn": "0x57383",
+     "instr": 345,
+     "callers": 1
     }
    ]
   },
