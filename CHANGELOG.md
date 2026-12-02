@@ -4,6 +4,25 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-02（四百八十一续）：点击窗口宽度 `click_hold` + `--cursor-jitter`（确认体终于看到点击）
+
+第 346 轮（实现阶段第 9 轮）：
+
+- **缺陷 1（核心）**：合成点击原来只持续**一条指令**（`steps % click_period == 0`），而原版
+  `InputGetDown` 返回的是**本帧**的 `engine+0x43C` 掩码 —— 整帧内所有查询都该看得到。
+  脚本稍晚一步轮询就完全看不到点击：实测标题确认体 `0x59485` 只求值 1 次且判成"没点"
+  （走 `0x59492` 无点击支）。修法：新增 `FvpVM.click_hold`（默认 1 = 旧行为，冻结基线不受影响），
+  `(steps % period) < click_hold` 期间都算按下；headless/fvm 新增 `--click-hold N`。
+- **缺陷 2**：headless 光标固定 ⇒ 标题 hover（`0x59767` 比较本帧/上一帧 `cx/cy`）只算一次。
+  修法：headless 新增 `--cursor-jitter`，每块 VM 后把光标在基准 x 与 x+1 间来回挪。
+- **实测（`--typed-bool`，`FVP_CURSOR=1600,530`，300k 步，`--click 2000 --click-hold 1500 --cursor-jitter`）**：
+  `0x5948A`（点击支 `ControlPulse`）**0 → 1**、`0x59492`（无点击支）**1 → 0**
+  ⇒ 点击终于被标题确认体看到并按"按下"路径走。
+- **门禁**：`tests/test_clickmenu.c` 增 5 条 `click_hold` 断言（**26 项全过**）；
+  `tests/compare.py` 仍 **PASS**；`test_typedbool` 23、`test_windowmode` 23 全过。
+- **诚实负面**：仍然没有启动正文 —— 确认支之后跳回 `0x5949A`（下一菜单项的 hover 块），
+  真正"激活"的代码另有其处（`?` 下一步读 `0x5949A..0x59520` 与 `0x592ED/0x59319` 的分派）。
+
 ## [未发布] — 2026-12-02（四百八十续）：`g236/g237/g238` 写入端全表 + 一处极性更正
 
 第 345 轮（实现阶段第 8 轮）：

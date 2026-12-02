@@ -49,10 +49,14 @@ static void usage(FILE *f, const char *argv0)
     fprintf(f, "  --primhit-all     PrimHit always answers hit "
                "(diagnostic: push the script past the title menu)\n");
     fprintf(f, "  --click N         synthetic click every N steps\n");
+    fprintf(f, "  --click-hold N    hold the synthetic click for N steps "
+               "(a real frame is one mask; default 1)\n");
     fprintf(f, "  --click-mask N    synthetic click bitmask (default 0x0B)\n");
     fprintf(f, "  --menu-mask N     bitmask for every menu_every-th click\n"
                "                    (default 0x200 = bit 9, script menu key)\n");
     fprintf(f, "  --menu-every N    inject the menu mask every N clicks (0 = off)\n");
+    fprintf(f, "  --cursor-jitter    nudge the synthetic cursor by 1px every VM "
+               "slice (the script only re-checks hover when the cursor moves)\n");
     fprintf(f, "  --key-mask N      fix InputGetState(34) to N\n");
     fprintf(f, "  --dump-globals FILE  write \"index value\" lines for set globals\n");
     fprintf(f, "  --exe-frames      single-stack frame model (exe 0x44473D: sp = marker - A)\n");
@@ -230,6 +234,9 @@ int main(int argc, char **argv)
     int typed_bool = 0;   /* --typed-bool：比较压 FVP_BOOL，jmpcond 只看类型 */ /* --bool-type：原版的“类型即真假”语义（默认关，影响冻结基线） */ /* --primhit-all：诊断用，PrimHit 一律命中 */
     int cmp_matrix = 0; /* --cmp-matrix：只换 0x22..0x27 的类型对矩阵 */
     int64_t key_mask = 0; /* --key-mask：InputGetState(34) 的固定掩码 */
+    int cursor_jitter = 0; /* --cursor-jitter：每块 VM 后把光标 ±1px，模拟鼠标移动 */
+    int jitter_x = 0;      /* 光标基准 x（jitter 用；在 FVP_CURSOR 解析后赋值） */
+    int click_hold = 1;    /* --click-hold N：合成点击持续 N 步（模拟一帧宽度） */
     const char *dump_globals = NULL; /* --dump-globals FILE */
     int faithful_ops = 0; /* --faithful-ops：按 exe 字节执行 0x08/0x09 等（见 ref/exe-vm-ops.json） */
     int exe_frames = 0;  /* --exe-frames：单一栈帧模型（exe 0x44473D） */
@@ -282,6 +289,10 @@ int main(int argc, char **argv)
             text_fixed = 1;
         } else if (strcmp(a, "--primhit-all") == 0) {
             primhit_all = 1;
+        } else if (strcmp(a, "--click-hold") == 0 && i + 1 < argc) {
+            click_hold = (int)strtol(argv[++i], NULL, 0);
+        } else if (strcmp(a, "--cursor-jitter") == 0) {
+            cursor_jitter = 1;
         } else if (strcmp(a, "--dump-globals") == 0 && i + 1 < argc) {
             dump_globals = argv[++i];
         } else if (strcmp(a, "--key-mask") == 0 && i + 1 < argc) {
@@ -376,6 +387,7 @@ int main(int argc, char **argv)
             vm.cx = cx0;
             vm.cy = cy0;
             fprintf(stderr, "fvp-headless: cursor=%d,%d\n", cx0, cy0);
+        jitter_x = cx0;
         }
     }
 
@@ -451,6 +463,7 @@ int main(int argc, char **argv)
     vm.bool_type = bool_type;
     vm.typed_bool = typed_bool;
     vm.key_mask = key_mask;
+    vm.click_hold = click_hold > 0 ? click_hold : 1;
     vm.faithful_ops = faithful_ops;
     vm.cmp_matrix = cmp_matrix;
     vm.legacy_frames = legacy_frames;
@@ -509,6 +522,15 @@ int main(int argc, char **argv)
                 target = steps;
             }
             (void)fvp_vm_run(&vm, target);
+            if (cursor_jitter) {
+                /* 原版每帧都收到鼠标移动消息，脚本的 hover 判定（0x59767 处比较
+                 * cx/cy）才每帧重算一次。headless 的光标是固定的，脚本就只在
+                 * 第一帧算一次 hover —— 于是"点 New Game"只会命中一次、
+                 * 且常常落在非点击帧（实测 0x5948A ControlPulse 0 次、
+                 * 0x59492 无点击分支 1 次）。这里每块 VM 之后把光标在 ±1px
+                 * 之间来回挪，模拟"鼠标在动"，属于**外壳输入模型**。 */
+                vm.cx = jitter_x + (int)((vm.steps / 2000u) & 1u);
+            }
             if (vm.thread_next_calls != prev_next) {
                 uint64_t d = vm.thread_next_calls - prev_next;
 

@@ -318,6 +318,13 @@ typedef struct FvpVM {
      *   - menu_every == 0（默认）=> 不注入，保持旧行为（冻结基线不受影响）。
      * 这只影响"外壳怎么按键"，不改变脚本/引擎语义。 */
     int menu_mask;
+    /* 合成点击的**持续宽度**（步数）。原版 InputGetDown 返回的是"本帧"的
+     * engine+0x43C 掩码 —— 一整帧内所有查询都看得到；而 step 周期模型只在
+     * `steps % click_period == 0` 那**一条指令**上为按下，脚本稍晚一步轮询就
+     * 完全看不到点击（实测：标题确认体 0x59485 只被测到 1 次且当时无点击）。
+     * click_hold > 1 时把"按下"铺开成 `(steps % click_period) < click_hold`，
+     * 模拟一帧的宽度；默认 1 = 旧行为（冻结基线不受影响）。 */
+    int click_hold;
     int menu_every;
     /* ThreadNext(133) 的调用次数。一次 ThreadNext = 所有线程让出一次 = 原版的一帧；
      * 没有逐帧循环的外壳（headless）用它推算动画时钟该走多少毫秒。 */

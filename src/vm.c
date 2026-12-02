@@ -1272,6 +1272,7 @@ void fvp_vm_init(FvpVM *vm, FvpHcb *hcb, int quiet)
      * 点击把掩码换成 menu_mask。位 9 = 0x200 是脚本 0x3AF6B 处认定的菜单键
      * （见 src/vm.h 的字段注释与 docs/ingame-menu.md）。 */
     vm->menu_mask = 0x200;
+    vm->click_hold = 1;
     vm->menu_every = 0;
     vm->typed_bool = 0;
     fvp_arena_init(&vm->arena);
@@ -2572,7 +2573,8 @@ int fvp_vm_synth_click_mask(FvpVM *vm, int release)
             return vm->frame_click_mask;
         }
         if (vm->click_period > 0 &&
-            (vm->steps % (uint64_t)vm->click_period) == 0u) {
+            (vm->steps % (uint64_t)vm->click_period) <
+                (uint64_t)(vm->click_hold > 0 ? vm->click_hold : 1)) {
             mask = vm->click_mask > 0 ? vm->click_mask : 1;
         } else {
             return 0;

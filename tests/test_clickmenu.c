@@ -108,7 +108,29 @@ int main(void)
     vm.steps = 4000;
     CHECK(fvp_vm_synth_click_mask(&vm, 0) == 0x40, "menu_every=1 hits every click");
 
-    /* 6) NULL 安全。 */
+    /* 6) click_hold：把"按下"铺开成一帧的宽度（默认 1 = 旧行为）。
+     * 依据：原版 InputGetDown 返回的是**本帧**的 engine+0x43C 掩码，整帧内所有
+     * 查询都看得到；只有一条指令窗口时，脚本稍晚一步轮询就完全看不到点击
+     * （实测标题确认体 0x59485 只被测到 1 次且当时无点击）。
+     * 第 346 轮：--click-hold 1500 后 0x5948A（ControlPulse 点击支）执行 1 次、
+     * 0x59492（无点击支）0 次 —— 点击终于被确认体看到。 */
+    vm.menu_every = 0;
+    vm.click_period = 2000;
+    vm.click_mask = 0x0B;
+    vm.click_hold = 1;
+    vm.steps = 1;
+    CHECK(fvp_vm_synth_click_mask(&vm, 0) == 0, "hold=1: step 1 is not clicked");
+    vm.click_hold = 1500;
+    CHECK(fvp_vm_synth_click_mask(&vm, 0) == 0x0B,
+          "hold=1500: step 1 is still inside the click window");
+    vm.steps = 1499;
+    CHECK(fvp_vm_synth_click_mask(&vm, 0) == 0x0B, "hold=1500: step 1499 clicks");
+    vm.steps = 1500;
+    CHECK(fvp_vm_synth_click_mask(&vm, 0) == 0, "hold=1500: step 1500 is released");
+    vm.steps = 2000;
+    CHECK(fvp_vm_synth_click_mask(&vm, 0) == 0x0B, "hold=1500: next period clicks");
+
+    /* 7) NULL 安全。 */
     CHECK(fvp_vm_synth_click_mask(NULL, 0) == 0, "NULL vm (down)");
     CHECK(fvp_vm_synth_click_mask(NULL, 1) == 0, "NULL vm (up)");
 
