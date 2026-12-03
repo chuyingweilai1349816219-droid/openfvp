@@ -1,0 +1,111 @@
+{
+  "_doc": "FVP 引擎输入位映射（A 级证据文件）：键→位号表、字段语义、Input* 命令与窗口消息映射。由 scripts/audit-input-mask.py 的反证 + 2026-12-03 第 442 轮定点补读得出；每个条目给 pc。",
+  "_round": 442,
+  "_date": "2026-12-03",
+  "input_object": {
+    "base": "global_app[0x481368] + 0x120",
+    "evidence": [
+      "0x437784 mov 0x481368,%ecx / 0x43778a add $0x120,%ecx / 0x437790 call 0x441640",
+      "0x442f9f add $0x120,%ecx / 0x442fa5 call 0x442e10 (mouse L down)",
+      "0x443206 lea 0x120(%esi),%ecx / 0x443208 call 0x442400 (focus reset)"
+    ]
+  },
+  "keymap": {
+    "offset": "input+0x00",
+    "type": "int8[256]",
+    "default": -1,
+    "init": "0x442492 push $0x100; 0x442499 push $0xffffffff; 0x44249b push %esi; 0x44249c call 0x447b70 (memset -1)",
+    "lookup": "0x441610 movsbl (%ecx,%eax,1),%ecx ; 0x44161a cmp $0xffffffff (no bit)",
+    "entries": [
+      {"vk": "0x10", "key": "SHIFT",    "bit": 0,  "pc": "0x4424b5 mov %bl,0x10(%esi) (bl=0)"},
+      {"vk": "0x11", "key": "CONTROL",  "bit": 1,  "pc": "0x4424a1 mov $1,%al / 0x4424a6 mov %al,0x11(%esi)"},
+      {"vk": "0x1b", "key": "ESCAPE",   "bit": 6,  "pc": "0x4424bd movb $6,0x1b(%esi)"},
+      {"vk": "0x0d", "key": "RETURN",   "bit": 7,  "pc": "0x4424c1 movb $7,0x0d(%esi)"},
+      {"vk": "0x20", "key": "SPACE",    "bit": 8,  "pc": "0x4424c5 movb $8,0x20(%esi)"},
+      {"vk": "0x26", "key": "UP",       "bit": 9,  "pc": "0x4424c9 movb $9,0x26(%esi)"},
+      {"vk": "0x28", "key": "DOWN",     "bit": 10, "pc": "0x4424cd movb $10,0x28(%esi)"},
+      {"vk": "0x25", "key": "LEFT",     "bit": 11, "pc": "0x4424d1 movb $11,0x25(%esi)"},
+      {"vk": "0x27", "key": "RIGHT",    "bit": 12, "pc": "0x4424d5 movb $12,0x27(%esi)"},
+      {"vk": "0x09", "key": "TAB",      "bit": 25, "pc": "0x4424d9 movb $25,0x09(%esi)"},
+      {"vk": "0x70", "key": "F1",  "bit": 13, "pc": "0x4424dd"},
+      {"vk": "0x71", "key": "F2",  "bit": 14, "pc": "0x4424e1"},
+      {"vk": "0x72", "key": "F3",  "bit": 15, "pc": "0x4424e5"},
+      {"vk": "0x73", "key": "F4",  "bit": 16, "pc": "0x4424e9"},
+      {"vk": "0x74", "key": "F5",  "bit": 17, "pc": "0x4424ed"},
+      {"vk": "0x75", "key": "F6",  "bit": 18, "pc": "0x4424f1"},
+      {"vk": "0x76", "key": "F7",  "bit": 19, "pc": "0x4424f5"},
+      {"vk": "0x77", "key": "F8",  "bit": 20, "pc": "0x4424f9"},
+      {"vk": "0x78", "key": "F9",  "bit": 21, "pc": "0x4424fd"},
+      {"vk": "0x79", "key": "F10", "bit": 22, "pc": "0x442501"},
+      {"vk": "0x7a", "key": "F11", "bit": 23, "pc": "0x442505"},
+      {"vk": "0x7b", "key": "F12", "bit": 24, "pc": "0x442509"}
+    ]
+  },
+  "non_keymap_bits": [
+    {"bit": 4, "name": "MOUSE_LEFT",  "pc": "0x442f8f push $4; call 0x442e10 (0x201 WM_LBUTTONDOWN)"},
+    {"bit": 5, "name": "MOUSE_RIGHT", "pc": "0x442fd7 push $5; call 0x442e10 (0x204 WM_RBUTTONDOWN)"}
+  ],
+  "derived_bits": [
+    {"bit": 2, "name": "CONFIRM", "from": ["bit4", "bit7"], "pc": "0x44169e test $0x90,%al ; 0x4416a2 or $0x4,%eax"},
+    {"bit": 3, "name": "CANCEL",  "from": ["bit5", "bit6"], "pc": "0x4416b1 test $0x60,%al ; 0x4416b5 or $0x8,%eax"}
+  ],
+  "fields": {
+    "0x308": "raw key mask (set by 0x442d87 / 0x442e1e, cleared by 0x44246f / 0x441628)",
+    "0x30c": "previous frame 0x324 (0x44168c)",
+    "0x31c": "pressed edges = (0x30c^0x324)&0x324 (0x4416ef)",
+    "0x320": "released edges = (0x30c^0x324)&~0x324 (0x4416e4)",
+    "0x324": "normalized state mask: 0x308 | bit2(if 0x90) | bit3(if 0x60), bit1 cleared when 0x338==0",
+    "0x328": "cumulative held mask (0x442d9c / 0x442d96)",
+    "0x32c": "cursor-inside-window flag (u8, from 0x4415a0 return)",
+    "0x32e": "cursor x (u16)",
+    "0x330": "cursor y (u16)",
+    "0x334": "wheel accumulator (INT, monotonic; only cleared in ctor 0x442513)",
+    "0x338": "input enabled flag",
+    "0x318": "coordinate-edge selector: 1 => record on press, 0 => record on release"
+  },
+  "commands": [
+    {"id": 27, "name": "InputFlash",     "handler": "0x4376a0", "reads": "call 0x442400 (Input::Reset)", "input_field": null,    "note": "resets 0x304..0x308,0x31c,0x320,0x324,0x328; NOT 0x334"},
+    {"id": 28, "name": "InputGetCursIn", "handler": "0x4376c0", "reads": "cmpb $0,0x44c(app)",        "input_field": "0x32c", "type": "bool"},
+    {"id": 29, "name": "InputGetCursX",  "handler": "0x4376f0", "reads": "movswl 0x44e(app)",         "input_field": "0x32e", "type": "int"},
+    {"id": 30, "name": "InputGetCursY",  "handler": "0x437720", "reads": "movswl 0x450(app)",         "input_field": "0x330", "type": "int"},
+    {"id": 31, "name": "InputGetDown",   "handler": "0x437750", "reads": "mov 0x43c(app)",            "input_field": "0x31c", "type": "int"},
+    {"id": 32, "name": "InputGetEvent",  "handler": "0x437780", "reads": "call 0x441640 (pop event)", "input_field": "0x100 queue", "type": "struct"},
+    {"id": 33, "name": "InputGetRepeat", "handler": "0x437860", "reads": "mov 0x448(app)",            "input_field": "0x328", "type": "int"},
+    {"id": 34, "name": "InputGetState",  "handler": "0x437890", "reads": "mov 0x444(app)",            "input_field": "0x324", "type": "int"},
+    {"id": 35, "name": "InputGetUp",     "handler": "0x4378c0", "reads": "mov 0x440(app)",            "input_field": "0x320", "type": "int"},
+    {"id": 36, "name": "InputGetWheel",  "handler": "0x4378f0", "reads": "mov 0x454(app)",            "input_field": "0x334", "type": "int"},
+    {"id": 37, "name": "InputSetClick",  "handler": "0x437920", "writes": "mov %eax,0x438(app)",      "input_field": "0x318", "range": [0, 1]}
+  ],
+  "event_queue": {
+    "offset": "input+0x100",
+    "entry": "8 bytes {u8 bitnum; u8 inside; u16 pad; u16 x; u16 y}",
+    "capacity": 64,
+    "write_cursor": "0x304", "read_cursor": "0x305",
+    "mutex": "0x300",
+    "push": "0x442340", "pop": "0x441640",
+    "coord_transform": "0x4415a0 (x*0x60/0x68, y*0x64/0x6c)"
+  },
+  "window_messages": {
+    "0x100": "WM_KEYDOWN -> 0x442d60(input, vk, lParam)",
+    "0x101": "WM_KEYUP -> 0x441610(input, vk, 0) clears the keymap bit",
+    "0x111": "WM_COMMAND",
+    "0x112": "WM_SYSCOMMAND (wParam 0xf030 SC_MAXIMIZE -> device+0x1fc=1)",
+    "0x20a": "WM_MOUSEWHEEL -> add (int16)(wParam>>16) to app+0x454",
+    "0x400": "WM_USER -> device release/rebuild",
+    "0x201": "WM_LBUTTONDOWN -> press bit4 (+coords)",
+    "0x202": "WM_LBUTTONUP -> release bit4",
+    "0x204": "WM_RBUTTONDOWN -> press bit5",
+    "0x205": "WM_RBUTTONUP -> release bit5",
+    "0x203": "WM_LBUTTONDBLCLK -> DefWindowProc",
+    "0x2a3": "WM_MOUSELEAVE -> app+0x84 = 0",
+    "0x200": "WM_MOUSEMOVE -> app+0x84 = 1 + TrackMouseEvent"
+  },
+  "open_questions": [
+    "keymap 是否被运行期改写（构造 0x442490 唯一调用者 0x444043，未排除其它写点）",
+    "0x338 除 0x4424a9 外还有哪些写点",
+    "0x4415a0 的 0x60/0x64/0x68/0x6c 四个字段语义未逐字段确认",
+    "IAT 函数名为形状推定，未反解导入表",
+    "InputGetEvent 返回结构未逐字段读完",
+    "脚本侧如何对单调滚轮量做差分（0x692e3 的 g929）"
+  ]
+}
