@@ -4,6 +4,25 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-04（五百八十二续）：`PrimExitGroup` / `PrimGroupMove` 定死，prim 链表补两条
+
+第 452 轮：
+
+- **`PrimExitGroup(72)`** handler `0x43B960`：参数必须是 int 且 `0..0xFFF`，动作就一句
+  `engine[0x651D64] = id`（无返回值）。该字段没有别的写点，而 `0x43B90E` 会拿父组 id 与它
+  比较来判"命中链有效" ⇒ **它就是 `PrimHit` 的组边界**。命名是"ExitGroup"、实际动作是
+  "设置边界"，名字与行为不完全对应，照实记录。
+- **`PrimGroupMove(74)`** handler `0x43B980`：两个参数都要求 int 且 `1..0xFFF`，
+  然后 `0x438E20(arg2, arg1)`。
+- **prim 结构补两条链**（从 `0x439BF0` = prim 重置/改类型读出）：**`+0x10` = 下一兄弟 id**
+  （`0x439C2B movswl 0x61dd74(child*0x34)`）、**`+0x2A` = 首个子图元 id**
+  （`0x439C16`，`-1` 终止；`0x439C4C` 在改回 type 1 时清成 −1）。
+  加上原有的 `+0x0A` 父组，prim 的链表三件套齐了。
+- **仍未定死**：`prim+0x0C`（`PrimHit` 判定前会沿它走到 0xFFFF）。本轮从"立即数写 `+0x0C`"
+  和"prim 重置函数"两头找都没命中 —— `0x439BF0` 只碰 `+0x04/+0x05/+0x10/+0x2A`。
+- **诚实负面**：`prim+0x0C` 仍是 `?`；`0x438E20`（PrimGroupMove 的实际动作）未读；
+  `0x437290`（解链）只按旧结论引用；本轮未改 `src/`。
+
 ## [未发布] — 2026-12-04（五百八十一续）：`PrimHit` 判定链读完（0x43B8D0 + 0x43B5F0）
 
 第 451 轮：
