@@ -230,6 +230,10 @@ typedef struct Options {
      * 到不了那条链（第 400–405 轮证据），没有它无法截图验证立绘。
      * ⚠ 不是原版行为，只在截图/验证时使用。 */
     int start_story;
+    /* --key-follow-click：InputGetState(34) 跟随合成点击（headless 早有此开关，桌面壳一直没有）。
+     * 脚本的等待循环用 `syscall 34 / test` 判断"按下"；桌面壳 key_mask 是常量，状态永远同一值。
+     * 外壳模型：只在命令行显式打开时生效。 */
+    int key_follow_click;
     /* --auto-click MS：每 MS 毫秒注入一次合成点击（与 --no-input 一起用，
      * 让"推进对话"这件事可确定性复现）。 */
     int auto_click_ms;
@@ -812,6 +816,7 @@ static void defaults(Options *o)
     o->typed_bool = 0;
     o->sprite_anchor = -1;
     o->start_story = 0;
+    o->key_follow_click = 0;
     o->click_mask = 0;
     o->click_mask_n = 0;
     o->click_mask_idx = 0;
@@ -5649,6 +5654,10 @@ int WINAPI WinMain(HINSTANCE inst, HINSTANCE prev, LPSTR cmdline, int show)
                     vm.click_mask |= 0x4;
                 }
                 vm.frame_click_mask = vm.click_mask > 0 ? vm.click_mask : 1;
+                if (opts.key_follow_click) {
+                    /* 外壳模型：InputGetState 跟随合成点击（默认关）。 */
+                    vm.key_follow_click = 1;
+                }
                 click_hold_until = vm.steps +
                                   (uint64_t)opts.click_hold_steps;
                 /* 诊断 FVP_DBG_CLICK=1：每次"点击武装"时把当前掩码打出来，
