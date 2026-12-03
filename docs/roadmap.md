@@ -1295,3 +1295,15 @@ MISSING              0
 - 嫌疑点：exe_leaf 的"转组时 x/y 归零"（PrimGroupIn = 命令 73，handler `0x43d6fd` → `0x43d640`）。
 - `?` 下一步：读 `0x43D640` 确认是否真的清零 x/y。
 
+
+### 第 422 轮（更正第 421 轮）：`--legacy-frames` A/B 不成立；PrimGroupIn 不清 x/y
+
+- **更正**：legacy 那一跑 `--steps 3100000 --legacy-frames` 实际 **正文 0 行、`0x68D79`=0**（停在开场），
+  它的"亮天空"是标题/开场，不是回想 ⇒ 第 421 轮"黑屏=exe_leaf 缺陷"**不成立**。
+- `0x43D640`（PrimGroupIn）读完：`call 0x439BF0(child, 1)` 把 child 重置为 type=1（这一步才清 x/y）、
+  `call 0x437290` 挂子表、写 `child+0x0A = group`、首子时写 `group+0x2A/+0x2C`。
+  ⇒ **"转组 x/y 归零"是 exe 行为，我们的方向没错**。
+- 当前证据：同一步导出状态在桌面渲染出**天台背景**（z=2000），回想面板 z=1000 ⇒ 疑似 **z 排序**问题；
+  且第 374 轮桌面壳曾截到完整 BACKLOG（说明引擎能画）。
+- `?` 下一步：拿第 374 轮那张 BACKLOG 帧的图元状态与本轮 headless dump 对比。
+
