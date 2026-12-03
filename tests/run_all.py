@@ -348,6 +348,13 @@ def build_steps(args):
                       note='step intersection, fnv/geometry mapping, summary '
                            'counts, --min-step / --max-frames'))
 
+    # 4h10z. BACKLOG interaction: injecting input bit 3 changes the recall UI
+    #        state global g117 (3 vs 11) - the first machine-checkable
+    #        evidence that the recall screen reacts to input.
+    steps.append(Step('verify_backlog_interaction.py',
+                      [PY, os.path.join(HERE, 'verify_backlog_interaction.py')],
+                      1800, note='input bit 3 -> g117 3/11'))
+
     # 4h11a. BACKLOG render: the root-prim-as-group fix (round 423) makes the
     #        recall screen actually appear in headless frames
     steps.append(Step('verify_backlog_render.py',
