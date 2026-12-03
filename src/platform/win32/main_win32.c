@@ -221,6 +221,12 @@ typedef struct Options {
     int typed_bool;
     /* --sprite-anchor centre|exe|head|bottom|chain：站立立绘落点模型（-1 = 引擎默认 chain）。 */
     int sprite_anchor;
+    /* --start-story：**调试通道（外壳模型）**。选完 New Game 后把 pc 落在
+     * 标题函数区间 [0x59087, 0x5A50D) 的线程标记结束，等价脚本自己在
+     * 0x59C86 → 0x59E48 → 0x58198 链里的 ThreadExit(9)。桌面壳的合成点击
+     * 到不了那条链（第 400–405 轮证据），没有它无法截图验证立绘。
+     * ⚠ 不是原版行为，只在截图/验证时使用。 */
+    int start_story;
     /* --auto-click MS：每 MS 毫秒注入一次合成点击（与 --no-input 一起用，
      * 让"推进对话"这件事可确定性复现）。 */
     int auto_click_ms;
@@ -802,6 +808,7 @@ static void defaults(Options *o)
     o->auto_click_ms = 0;
     o->typed_bool = 0;
     o->sprite_anchor = -1;
+    o->start_story = 0;
     o->click_mask = 0;
     o->click_mask_n = 0;
     o->click_mask_idx = 0;
@@ -5102,6 +5109,18 @@ int WINAPI WinMain(HINSTANCE inst, HINSTANCE prev, LPSTR cmdline, int show)
             if (pick >= 0) {
                 title_picked = pick;
                 title_active = 0;
+
+                /* ⚠ 已知问题（第 406 轮实测）：按区间杀线程后进程会**卡死**
+                 * （日志 0 字节、无 TextPrint），原因待查。为避免默认路径踩坑，
+                 * 该调试通道额外要求环境变量 FVP_START_STORY=1。 */
+                if (opts.start_story && getenv("FVP_START_STORY") != NULL) {
+                    /* 外壳模型：结束标题线程（见 Options.start_story 注释）。 */
+                    int killed = fvp_vm_kill_threads_in_range(&vm, 0x59087u,
+                                                              0x5A50Du);
+
+                    fvp_logf("start-story: killed %d title thread(s) "
+                             "(shell model, not original behaviour)", killed);
+                }
                 /* Continue 只是打开读档列表，标题还归外壳；其余选择
                  * （New Game / Exit）都表示"标题用完了"，之后任何路径都
                  * 不允许再把标题菜单浮回来。 */

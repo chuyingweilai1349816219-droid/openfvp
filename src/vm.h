@@ -878,6 +878,9 @@ int fvp_vm_stalled(const FvpVM *vm);
  * 状态记录下来对外可见（与 TextFont 等一样：有证据的部分落库，不猜下游行为）。 */
 void fvp_vm_control_mask(FvpVM *vm, const FvpValue *arg);
 void fvp_vm_control_pulse(FvpVM *vm);
+/* 调试通道：把 pc 落在 [lo,hi) 的线程标记为结束（桌面壳 --start-story 用；
+ * ⚠ 外壳模型：模拟脚本 New Game 链里的 ThreadExit(9)，不是原版引擎行为）。 */
+int fvp_vm_kill_threads_in_range(FvpVM *vm, uint32_t lo, uint32_t hi);
 /* 取用一次 ControlPulse（外壳桥接：pulse → 脚本可见的一次按下边沿），取到返回 1。 */
 int fvp_vm_take_pulse_click(FvpVM *vm);
 int fvp_vm_cursor_change(FvpVM *vm, const FvpValue *arg);

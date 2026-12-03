@@ -2534,6 +2534,31 @@ int fvp_vm_take_pulse_click(FvpVM *vm)
     return 0;
 }
 
+/* 调试通道（外壳模型）：结束 pc 落在指定区间的线程。
+ * 用来复现原版脚本在 New Game 链（0x59C86 → 0x59E48 → 0x58198）里自己做的
+ * ThreadExit(9)：桌面壳的合成点击走不到那条链，只能由引擎侧补这一步。 */
+int fvp_vm_kill_threads_in_range(FvpVM *vm, uint32_t lo, uint32_t hi)
+{
+    size_t i;
+    int killed = 0;
+
+    if (vm == NULL) {
+        return 0;
+    }
+    for (i = 0; i < vm->nthreads; ++i) {
+        FvpThread *t = vm->threads[i];
+
+        if (t == NULL || !t->alive) {
+            continue;
+        }
+        if (t->pc >= lo && t->pc < hi) {
+            t->alive = 0;
+            killed += 1;
+        }
+    }
+    return killed;
+}
+
 void fvp_vm_control_pulse(FvpVM *vm)
 {
     if (vm == NULL) {
