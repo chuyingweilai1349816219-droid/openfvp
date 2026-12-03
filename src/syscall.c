@@ -409,10 +409,26 @@ static int fvp_sys_gfx(FvpVM *vm, FvpThread *t, const FvpValue *a,
               * 解出字符串才加载（type 4/5 在引擎侧解析成串）；
               * 其它类型忽略；加载失败保留原图。 */
         if (g != NULL && argc > 1) {
+            /* 诊断 FVP_DBG_GRAPH=1：把每次 GraphLoad 的槽号与名字打出来
+             * （回想/槽位号 >=2400 时尤其有用：能回答"面板到底加载没有"）。 */
+            const int dbg_graph = getenv("FVP_DBG_GRAPH") != NULL;
+
             if (fvp_value_is_null(&a[1])) {
+                if (dbg_graph) {
+                    fprintf(stderr, "graphload step=%llu slot=%d free\n",
+                            (unsigned long long)vm->steps, id);
+                }
                 (void)gfx_graph_load(g, id, NULL);
             } else if (a[1].type == (uint8_t)FVP_STR) {
+                if (dbg_graph) {
+                    fprintf(stderr, "graphload step=%llu slot=%d name=%s\n",
+                            (unsigned long long)vm->steps, id,
+                            a[1].str->data);
+                }
                 (void)gfx_graph_load(g, id, a[1].str->data);
+            } else if (dbg_graph) {
+                fprintf(stderr, "graphload slot=%d type=%d (ignored)\n", id,
+                        (int)a[1].type);
             }
         }
         break;

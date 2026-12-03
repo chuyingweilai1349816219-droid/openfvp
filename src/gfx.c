@@ -3532,13 +3532,51 @@ int gfx_stats_snapshot(unsigned long long *frames, unsigned long long *texts,
  *       alpha=<a> z=<z> wh=<w>x<h>
  * 只有状态，不含素材内容。用途：回答"某个界面到底由哪些图元组成"
  * （例如人名板是不是 tw=8 之外的某个图元）。 */
+/* 诊断：按**绘制顺序**（walk 顺序）收集图元 id。
+ * 用来回答"同一 z 的两个图元谁后画"（第 418 轮留下的 ?）。 */
+static int gfx_collect_draw_order(const Gfx *g, int pid, int *order, int n,
+                                  int cap, int depth)
+{
+    const GfxPrim *p;
+    int i;
+
+    if (g == NULL || order == NULL || depth > 32 || pid < 0 ||
+        pid >= GFX_PRIM_MAX) {
+        return n;
+    }
+    p = &g->prim[pid];
+    if (!p->draw) {
+        return n;
+    }
+    if (n < cap) {
+        order[n] = pid;
+        n += 1;
+    }
+    for (i = 0; i < p->nchildren && n < cap; i++) {
+        n = gfx_collect_draw_order(g, p->children[i], order, n, cap, depth + 1);
+    }
+    return n;
+}
+
 int gfx_dump_prims(const Gfx *g, FILE *f)
 {
     int i;
     int n = 0;
+    int rank[GFX_PRIM_MAX];
+    int order[GFX_PRIM_MAX];
+    int nord;
 
     if (g == NULL || f == NULL) {
         return 0;
+    }
+    for (i = 0; i < GFX_PRIM_MAX; i++) {
+        rank[i] = -1;
+    }
+    nord = gfx_collect_draw_order(g, 0, order, 0, GFX_PRIM_MAX, 0);
+    for (i = 0; i < nord; i++) {
+        if (order[i] >= 0 && order[i] < GFX_PRIM_MAX) {
+            rank[order[i]] = i;
+        }
     }
     for (i = 0; i < GFX_PRIM_MAX; i++) {
         const GfxPrim *p = &g->prim[i];
@@ -3547,10 +3585,10 @@ int gfx_dump_prims(const Gfx *g, FILE *f)
             continue; /* 从未用过的图元 */
         }
         fprintf(f,
-                "id=%d type=%u graph=%d tw=%d parent=%d xy=%d,%d draw=%d "
+                "id=%d ord=%d type=%u graph=%d tw=%d parent=%d xy=%d,%d draw=%d "
                 "alpha=%d z=%u wh=%ux%u\n",
-                i, (unsigned)p->type, p->graph, p->tw, p->parent, p->x, p->y,
-                p->draw, p->alpha, (unsigned)p->z, (unsigned)p->w,
+                i, rank[i], (unsigned)p->type, p->graph, p->tw, p->parent,
+                p->x, p->y, p->draw, p->alpha, (unsigned)p->z, (unsigned)p->w,
                 (unsigned)p->h);
         n += 1;
     }
