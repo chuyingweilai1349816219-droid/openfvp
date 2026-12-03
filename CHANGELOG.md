@@ -4,6 +4,22 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-03（五百四十五续）：跳过态像素级门禁在 C 单测里做不了（缺字体图集）
+
+第 410 轮（实现阶段第 73 轮）：
+
+- **试做**：`tests/test_textskip.c` 里建 type-5 图元绑窗口 4、`gfx_text_set_buff(200,60)`、
+  `gfx_text_append("ABC…X")`、typewriter 打开、`skip_mode=0x1`，在"无输入"与"输入含 0x90"
+  两种状态各 `gfx_render()` 并逐字节比较画布。
+- **结果**：`canvas_same=1` —— **两种状态画布完全相同**，`FAIL`。原因不是语义错，而是
+  `gfx_create(320,180,NULL)` **没有加载 `bin/gfx-font-*.bin`**，`draw_text_window()` 没有字形可画，
+  两种状态都"没画字"；另外"非零像素数"也不可用（背景填充本身就非 0，两者都是 57600=全画布）。
+- **处置（不做假绿）**：把该段像素比较**从单测删除**，并在测试文件里写明原因；单测保持 **11 项**
+  （状态级）全绿；`run_all --only test_textskip` **PASS**。
+- `?` 正确挂法：**headless + `--font bin/gfx-font-*.bin` + `--typewriter` + `--frame-hash-log`**，
+  比较"掩码含 0x90"与"不含"两种输入下的帧指纹（属于门禁脚本，不需要新代码）。
+- **回归**：`tests/compare.py` **PASS**；`verify_sprite_anchor` **16/16**；`verify_win32_shell` **9/9**。
+
 ## [未发布] — 2026-12-03（五百四十四续）：TextSkip 跳过态接入绘制路径（单测 11 项）
 
 第 409 轮（实现阶段第 72 轮）：

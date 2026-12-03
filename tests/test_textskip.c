@@ -12,6 +12,7 @@
  *   gfx_text_set_skip_mode() / gfx_set_input_mask() / gfx_text_skip_active()。
  */
 #include <stdio.h>
+#include <string.h>
 
 #include "gfx.h"
 
@@ -82,6 +83,10 @@ int main(void)
     /* 7) 输入掩码读取 */
     gfx_set_input_mask(g, 0x1234u);
     check(gfx_input_mask(g) == 0x1234u, "gfx_input_mask 往返一致");
+
+    /* 像素级验证（"跳过态让画布变化"）没有放进本单测：gfx_create(NULL host)
+     * 没有加载字体图集，文本不会被真正画出来（两种状态画布逐字节相同）。
+     * ⇒ 像素级门禁要挂在 headless + bin/gfx-font-*.bin 上，见 docs 里的 ? 项。 */
 
     gfx_destroy(g);
     printf("test_textskip: %d passed, %d failed\n", passes, fails);

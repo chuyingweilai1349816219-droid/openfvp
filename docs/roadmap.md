@@ -1163,3 +1163,11 @@ MISSING              0
   `verify_sprite_anchor` 16/16、`verify_win32_shell` 9/9。
 - `?` 仍缺：`--typewriter` 下"按住跳过 → 瞬间全显"的像素级门禁（现仅状态级单测）。
 
+
+### 第 410 轮：跳过态像素级门禁在 C 单测里做不了（缺字体），改挂 headless
+
+- 试了 type-5 图元 + `gfx_text_buff` + typewriter + 两种输入掩码 → **画布逐字节相同**；
+  原因是 `gfx_create(320,180,NULL)` 没加载 `bin/gfx-font-*.bin`，没有字形可画（非零像素计数也不可用）。
+- 处置：删掉该段像素比较并在测试里写明原因；单测保持 **11 项**全绿；`run_all --only test_textskip` PASS。
+- `?` 正确做法：headless + `--font` + `--typewriter` + `--frame-hash-log` 比较两种输入下的帧指纹。
+

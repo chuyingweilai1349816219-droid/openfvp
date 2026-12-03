@@ -4370,3 +4370,35 @@ test_textskip: 11 passed, 0 failed
 `verify_win32_shell` **9/9**、`run_all --only test_textskip` **PASS**。
 
 `?` 仍缺：`--typewriter` 下的"按住跳过 → 文本瞬间全显"还没有**像素级**对比门禁（现在只有状态级单测）。
+
+### 76 第 410 轮：跳过态的**像素级门禁做不了**（缺字体图集），如实降级
+
+第 409 轮留的 `?` 是"加 `--typewriter` 下按住跳过 → 瞬间全显的**像素级**门禁"。本轮试了，结论是
+**在 C 单测环境里做不了**，理由是指令级可验证的：
+
+**一、试的做法**
+
+在 `tests/test_textskip.c` 里：建 type-5 图元绑窗口 4、`gfx_text_set_buff(200,60)`、
+`gfx_text_append("ABC…X")`、`gfx_typewriter_set_enabled(1)`、`gfx_text_set_skip_mode(4, 0x1)`，
+然后分别在"无输入"与"输入含 0x90"下 `gfx_render()`，逐字节比较画布。
+
+**二、结果：两种状态画布**逐字节相同**
+
+```
+info canvas_same=1
+FAIL 跳过态改变了画布（typewriter 下应全显）
+```
+
+原因不是语义错，而是**测试环境没有字体图集**：`gfx_create(320, 180, NULL)` 不加载
+`bin/gfx-font-*.bin`，`draw_text_window()` 没有字形可画 ⇒ 两种状态都"没画出字"，
+画布自然一样（非零像素 57600 = 整个画布，因为背景填充本身就非 0，这个计数也不可用）。
+
+**三、处置**
+
+- 把那段像素比较**从单测里删掉**，并在测试文件里写明原因（避免以后有人再踩）；
+- 单测保持 **11 项**（状态级：模式位映射、相交判定、shown/total 语义），`11/11 PASS`；
+- `run_all --only test_textskip` **PASS**。
+
+`?` 像素级门禁的正确挂法是 **headless + 字体图集**：
+`bin/fvp-headless.exe --font bin/gfx-font-*.bin --typewriter` + `FVP_DBG_TEXTGATE`/`--frame-hash-log`
+在"掩码含 0x90"与"不含"两种输入下比帧指纹。下一轮做这个（属于门禁脚本，不需要新代码）。
