@@ -855,6 +855,11 @@ int main(int argc, char **argv)
                         vm.steps >= wheel_at[wi].step) {
                         fvp_vm_wheel_add(&vm, wheel_at[wi].delta);
                         wheel_at[wi].done = 1;
+                        if (getenv("FVP_DBG_WHEEL") != NULL) {
+                            fprintf(stderr, "wheel-at: step=%llu delta=%d\n",
+                                    (unsigned long long)vm.steps,
+                                    wheel_at[wi].delta);
+                        }
                     }
                 }
             }
