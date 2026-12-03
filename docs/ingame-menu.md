@@ -4284,3 +4284,41 @@ FVP_DEBUG_TEXT 的 textprint 计数：0
 
 `?` 补 UI 派发层的工作量与风险都不小（`0x426780` 一族 + `0x43f600` 段），下一轮我会先在
 `docs/` 里列出它的最小可行范围（只覆盖"标题确认"这一条动作），再决定是否值得做。
+
+### 74 第 408 轮：读完 `TextSkip(127)` 的**消费端**并实现（A 类，含 8 项单测）
+
+**一、UI 派发层评估结论：暂不做（按第 407 轮承诺）**
+
+读 `0x42d3b0`（`0x43f600` 段调用的第一个 UI 层之一）：它是**把事件追加进引擎列表**的辅助
+（`movzwl 0x90(%ecx)` 是计数、`inc` 后写回、按 0x10 元素步长搬数据），不是"命中派发"。
+再往外是 `0x4264c0`、`0x426780` 一族（各管 256 项池）。**要把它补成能复现标题确认，是跨多函数的工程**，
+超出"每轮 ≤1 个函数"的规矩 ⇒ **明确暂不做**，继续以 headless 为验收路径。
+
+**二、转而补掉一个已登记的缺口：`TextSkip(127)` 的消费端**
+
+之前在 `syscall.c` 里只写了 `tw+0x5D7`（模式位），消费点没实现。本轮读完 exe：
+
+```
+0x431084  mov 0x5d7(%esi),%cl            ; 模式位（TextSkip 写的）
+0x43108c  test $0x1,%cl ; je +  mov $0x90,%edx    ; bit0 → 输入位 {0x90}（位 4/7）
+0x431096  test $0x2,%cl ; je +  or $0x60,%edx     ; bit1 → 输入位 {0x60}（位 5/6）
+0x4310a4  test %edx,0x43c(%ecx)          ; 与当前输入位掩码相交？
+0x4310ac  movb $0x1,0x5d8(%esi)          ; → 进入"跳过"态 tw+0x5D8 = 1
+```
+
+**实现**（`src/gfx.c` / `src/gfx.h` / `src/syscall.c`）：
+
+| 新增 | 作用 |
+|---|---|
+| `gfx_text_set_skip_mode(g, layer, mode)` | `TextSkip(127)` 的处理里同步写进 gfx 的窗口状态 |
+| `gfx_set_input_mask(g, mask)` / `gfx_input_mask(g)` | 每帧喂入当前输入位掩码（对应 `engine+0x43c`） |
+| `gfx_text_skip_active(g, layer)` | 按上表做交运算，返回该层是否处于跳过态 |
+
+**三、门禁：`tests/test_textskip.c`（8 项）+ 接入 `run_all`**
+
+覆盖：默认不跳过；bit0 只认 {0x90}（0x10/0x80 触发、0x20 不触发）；bit1 只认 {0x60}；
+两位都开取并集；越界层号安全；`gfx_input_mask` 往返一致。实测 **8/8 PASS**，
+`run_all --only test_textskip` **PASS**。
+
+`?` 仍未做：跳过态在**绘制路径**上的效果（正文瞬间全显）——当前 typewriter 默认关闭，
+效果等价"已全显"，所以先只做状态与门禁；等 `--typewriter` 打开时再接进 `draw_text_window` 的裁剪预算。

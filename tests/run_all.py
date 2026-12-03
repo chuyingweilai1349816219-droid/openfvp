@@ -215,6 +215,7 @@ def build_steps(args):
 
     # 4d. global flag bitmap (FlagGet/FlagSet storage + save.bin seeding)
     test_flags = tools['test_flags']
+    TSKIP = tools['test_textskip']
     if not os.path.isfile(test_flags):
         steps.append(Step('test_flags (selftest)', None, 0,
                           skip_reason='bin/test_flags.exe missing '
@@ -346,6 +347,10 @@ def build_steps(args):
     steps.append(Step('verify_frame_map.py', [PY, '-X', 'utf8', vfm], 120,
                       note='step intersection, fnv/geometry mapping, summary '
                            'counts, --min-step / --max-frames'))
+
+    # 4h11b. TextSkip(127) consumer: mode bits -> input bits {0x90}/{0x60} (0x431084..0x4310AC)
+    steps.append(Step('test_textskip', [TSKIP, ], 120,
+                      note='skip-mode bit0/bit1 vs input mask 0x90/0x60'))
 
     # 4h12. standing-sprite placement baseline (--sprite-anchor bottom, two settled frames)
     vsa = os.path.join(HERE, 'verify_sprite_anchor.py')

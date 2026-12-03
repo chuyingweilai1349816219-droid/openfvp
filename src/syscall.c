@@ -42,6 +42,7 @@
 #pragma weak gfx_set_prim
 #pragma weak gfx_text_append
 #pragma weak gfx_text_clear
+#pragma weak gfx_text_set_skip_mode
 #pragma weak gfx_text_set_color
 #pragma weak gfx_text_set_out_size
 #pragma weak gfx_text_set_buff
@@ -2176,6 +2177,12 @@ void fvp_syscall(FvpVM *vm, FvpThread *t, uint16_t cid)
             args[1].type == (uint8_t)FVP_INT) {
             fvp_textattr_set_skip(vm->textattr, FVP_TEXT_WINDOWS,
                                   (int)args[0].i, (int)args[1].i);
+            /* 消费端语义（A 类 0x431084..0x4310AC）：把模式位也交给 gfx，
+             * 由 gfx_text_skip_active() 与每帧输入位掩码做交运算。 */
+            if (vm->gfx_bridge != NULL && gfx_text_set_skip_mode != NULL) {
+                gfx_text_set_skip_mode(vm->gfx_bridge->gfx, (int)args[0].i,
+                                       (int)args[1].i);
+            }
         }
         return;
     case 15:  /* DissolveWait(arg)：原版 handler 0x437520（ref/exe-dissolve.json 的

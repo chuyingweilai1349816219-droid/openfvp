@@ -500,6 +500,8 @@ typedef struct GfxTextWin {
      * 面板，再由 type-5 图元把面板贴到图元 x/y 上）；旧路径（--text-fixed-layout）
      * 不读它，冻结基线不变。 */
     int panel_w, panel_h;
+    /* TextSkip(127)：模式位（bit0/bit1）。消费端语义见 gfx.h 里的说明。 */
+    int skip_mode;
     int panel_set;
     GfxTextLayout lay;
     int lay_custom;
@@ -571,7 +573,9 @@ struct Gfx {
     int sprite_anchor;
     /* 场景回放专用：兜底只画"不在根链上"的孤儿精灵（冻结基线走旧规则） */
     int scene_strict;
-    int typewriter_on; /* 逐字显示总开关（外壳 --typewriter，默认关） */
+    int typewriter_on;
+    /* 当前帧输入位掩码（TextSkip 消费端用，A 类 0x4310A4）。 */
+    unsigned input_mask; /* 逐字显示总开关（外壳 --typewriter，默认关） */
     /* 诊断开关：1 = PrimHit 一律答"命中"。给
      * headless 用：它没有真光标，PrimHit 永远 0 会让脚本卡在
      * 标题菜单，而"把引擎推到正文"是导出帧的前提。 */
@@ -5537,6 +5541,56 @@ void gfx_text_append(Gfx *g, int layer, const char *utf8)
 void gfx_draw_text(Gfx *g, int layer, const char *utf8)
 {
     gfx_text_append(g, layer, utf8);
+}
+
+void gfx_text_set_skip_mode(Gfx *g, int layer, int mode)
+{
+    if (g != NULL && layer >= 0 && layer < GFX_TEXT_MAX) {
+        g->tw[layer].skip_mode = mode;
+    }
+}
+
+int gfx_text_skip_mode(const Gfx *g, int layer)
+{
+    if (g == NULL || layer < 0 || layer >= GFX_TEXT_MAX) {
+        return 0;
+    }
+    return g->tw[layer].skip_mode;
+}
+
+void gfx_set_input_mask(Gfx *g, unsigned mask)
+{
+    if (g != NULL) {
+        g->input_mask = mask;
+    }
+}
+
+unsigned gfx_input_mask(const Gfx *g)
+{
+    return (g != NULL) ? g->input_mask : 0u;
+}
+
+/* exe 0x431084..0x4310AC：bit0 → 0x90（位 4/7），bit1 → 0x60（位 5/6）；
+ * 与当前输入掩码相交即"跳过态"。 */
+int gfx_text_skip_active(const Gfx *g, int layer)
+{
+    const GfxTextWin *tw;
+    unsigned probe = 0u;
+
+    if (g == NULL || layer < 0 || layer >= GFX_TEXT_MAX) {
+        return 0;
+    }
+    tw = &g->tw[layer];
+    if ((tw->skip_mode & 0x1) != 0) {
+        probe |= 0x90u;
+    }
+    if ((tw->skip_mode & 0x2) != 0) {
+        probe |= 0x60u;
+    }
+    if (probe == 0u) {
+        return 0;
+    }
+    return (probe & g->input_mask) != 0u;
 }
 
 void gfx_text_clear(Gfx *g, int layer)

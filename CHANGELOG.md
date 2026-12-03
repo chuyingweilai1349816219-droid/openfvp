@@ -4,6 +4,24 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-03（五百四十三续）：TextSkip(127) 消费端实现（8 项单测）；UI 派发层评估后暂不做
+
+第 408 轮（实现阶段第 71 轮）：
+
+- **UI 派发层：评估后明确暂不做**（按第 407 轮承诺）。读 `0x42d3b0`：它是"把事件追加进引擎列表"的
+  辅助（`movzwl 0x90(%ecx)` 计数、`inc` 写回、0x10 步长搬运），不是命中派发；真正派发在
+  `0x4264c0` / `0x426780` 一族（各 256 项池）。**跨多函数，超出每轮 ≤1 函数的上限** ⇒ 暂不做，
+  桌面壳交互继续登记为已知限制，验收以 headless 为准。
+- **补掉 `TextSkip(127)` 消费端缺口**（A 类证据 `0x431084..0x4310AC`）：
+  `0x5D7` 模式位 bit0 → 输入位 `{0x90}`、bit1 → `{0x60}`；与 `engine+0x43c` 相交 → `tw+0x5D8 = 1`。
+  实现：`gfx_text_set_skip_mode()` / `gfx_set_input_mask()` / `gfx_input_mask()` /
+  `gfx_text_skip_active()`，并在 `syscall.c` 的 `TextSkip(127)` 处理里同步写进 gfx。
+- **新门禁** `tests/test_textskip.c`（**8 项**）：默认不跳过、bit0 只认 {0x90}、bit1 只认 {0x60}、
+  两位取并集、越界层号安全、输入掩码往返一致 —— **8/8 PASS**；已接入 `tests/run_all.py`
+  （`--only test_textskip` PASS）。
+- `?` 待办：跳过态接进 `draw_text_window` 的逐字预算（typewriter 默认关闭，当前无差别）。
+- **回归**：`tests/compare.py` **PASS**；`verify_win32_shell` **9/9**。
+
 ## [未发布] — 2026-12-03（五百四十二续）：更正 New Game 调用地址（0x584D8）；桌面壳阻塞登记为已知限制
 
 第 407 轮（实现阶段第 70 轮）：

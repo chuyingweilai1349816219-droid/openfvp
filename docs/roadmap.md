@@ -1143,3 +1143,14 @@ MISSING              0
   本引擎没有该层 ⇒ 桌面壳停标题；立绘验收改以 headless 为准（`verify_sprite_anchor` 16 项）。
 - `?` 下一轮：评估"只覆盖标题确认"的最小 UI 派发实现范围，再决定是否做。
 
+
+### 第 408 轮：TextSkip(127) 消费端实现（8 项单测）；UI 派发层评估后暂不做
+
+- **UI 派发层：暂不做**。`0x42d3b0` 是"事件追加进引擎列表"的辅助（`0x90` 计数 + 0x10 步长搬运），
+  真正派发在 `0x4264c0` / `0x426780` 一族（各 256 项池），跨多函数，超出每轮 1 函数的上限。
+- **补掉 TextSkip 缺口**（A 类 `0x431084..0x4310AC`）：bit0 → 输入位 {0x90}、bit1 → {0x60}，
+  与 `engine+0x43c` 相交 → `tw+0x5D8 = 1`。实现了 `gfx_text_set_skip_mode/gfx_set_input_mask/
+  gfx_text_skip_active` 并在 `TextSkip(127)` 处理里同步写 gfx。
+- 新门禁 `tests/test_textskip.c`（8 项）已接入 `run_all`，`--only test_textskip` PASS。
+- `?` 待办：跳过态接进 `draw_text_window` 的逐字预算（typewriter 关闭时无差别）。
+

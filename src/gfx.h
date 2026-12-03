@@ -504,6 +504,17 @@ int gfx_text_get_out_size(const Gfx *g, int layer, int *a, int *b);
  * 所以用面板尺寸当排版宽度/行数上限。旧路径（--text-fixed-layout）不读它。
  * 返回 1 = 生效，0 = 参数越界/层号非法。 */
 int gfx_text_set_buff(Gfx *g, int layer, int w, int h);
+
+/* TextSkip(127) 的消费端语义（A 类，exe 0x431084..0x4310AC）：
+ *   tw+0x5D7 = 模式位（bit0/bit1），分别映射到输入位 {0x90} / {0x60}；
+ *   若当前输入位掩码与之相交 → 置 tw+0x5D8 = 1（跳过态）。
+ * 本引擎用 gfx_set_input_mask() 每帧喂入位掩码。 */
+void gfx_text_set_skip_mode(Gfx *g, int layer, int mode);
+int gfx_text_skip_mode(const Gfx *g, int layer);
+void gfx_set_input_mask(Gfx *g, unsigned mask);
+unsigned gfx_input_mask(const Gfx *g);
+/* 该层当前是否处于"跳过"态（模式位与输入位相交）。 */
+int gfx_text_skip_active(const Gfx *g, int layer);
 /* 读回面板尺寸；返回 1 = TextBuff 作用过该层。NULL 安全。 */
 int gfx_text_get_buff(const Gfx *g, int layer, int *w, int *h);
 

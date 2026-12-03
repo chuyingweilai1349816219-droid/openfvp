@@ -381,6 +381,12 @@ test_textalpha: $(TEXTALPHA_TEST)
 $(TEXTALPHA_TEST): tests/test_textalpha.c src/gfx.h $(GFX_OBJ) | bin
 	$(CC) $(CFLAGS) -Isrc -o $@ tests/test_textalpha.c $(GFX_OBJ) $(LDFLAGS) -lm
 
+# TextSkip(127) 消费端：模式位 bit0/bit1 → 输入位 {0x90}/{0x60}，相交即跳过（0x431084..0x4310AC）
+TEXTSKIP_TEST = bin/test_textskip$(EXE)
+test_textskip: $(TEXTSKIP_TEST)
+$(TEXTSKIP_TEST): tests/test_textskip.c src/gfx.h $(GFX_OBJ) | bin
+	$(CC) $(CFLAGS) -Isrc -o $@ tests/test_textskip.c $(GFX_OBJ) $(LDFLAGS) -lm
+
 clean-gfx-motion:
 	-rm -f $(GFX_MOTION_TEST)
 
