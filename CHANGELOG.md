@@ -6,6 +6,9 @@
 
 ## [未发布] — 2026-12-03（五百五十九续）：底板不是纯黑，而是 5 张同样的纸叠在同一点
 
+
+- **端到端回归（第 423 轮修复后）**：`tests/run_all.py` → **183 passed, 0 failed, 4 skipped（1626.9 s）**，
+  `OVERALL: PASS`（比修复前多 1 项：新增的 `verify_backlog_render.py`）。
 - **静态扫描（补充）**：脚本在 `0x689D9 / 0x689E6 / 0x689F3 / 0x68A00 / 0x68A0D` 对
   2520/2519/2518/2517/2516 调 `syscall 90 = PrimSetXY(primId, x, y)`，写入 **x=0, y=0..4**；
   我们的 dump 里这 5 个图元是 `xy=0,0` ⇒ 可疑点：`PrimSetXY` 没写进去（或写了被覆盖）。
