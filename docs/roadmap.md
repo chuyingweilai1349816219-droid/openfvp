@@ -1285,3 +1285,13 @@ MISSING              0
 - ⇒ 之前所有"黑屏"都归到 **headless 渲染路径**这一个点：`?` 下一步查
   `gfx_canvas()` 与 `gfx_render()` 是否同一块画布 / headless 是否在导出后又清屏。
 
+
+### 第 421 轮：黑屏锁定到 exe_leaf 路径
+
+- 同一步 A/B：默认（exe_leaf=1）平均亮度 **7.57**（215/1080 非黑）；`--legacy-frames`（exe_leaf=0）
+  **158.96**（1080/1080 非黑，天空整屏正常）⇒ 缺陷在 **exe_leaf 落点语义**。
+- 桌面 `--scene` 在装载期间显式 `gfx_set_exe_leaf(gfx, 0)`（注释：否则 group_in 会改坏已烘焙坐标）
+  ⇒ 桌面 `--scene` 亮、headless 默认黑，两边由此对齐。
+- 嫌疑点：exe_leaf 的"转组时 x/y 归零"（PrimGroupIn = 命令 73，handler `0x43d6fd` → `0x43d640`）。
+- `?` 下一步：读 `0x43D640` 确认是否真的清零 x/y。
+
