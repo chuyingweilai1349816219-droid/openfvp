@@ -192,6 +192,9 @@ typedef struct Options {
     /* --dump-scene-prim ID[:ALPHA]：按状态触发导出（该图元 type-5 且
      * alpha >= ALPHA 的第一帧），而不是按墙钟。墙钟在负载下会抖。 */
     int dump_scene_prim;
+    /* --dump-scene-still：只在没有活动补间时导出（FVPS 不导出补间状态，
+     * 补间进行中的帧回放必有细微差异；验收帧必须是静止帧）。 */
+    int dump_scene_still;
     int dump_scene_prim_alpha;
     /* --dump-scene-xy X,Y：配合 --dump-scene-prim，要求图元自身 xy 正好是这个值
      * （用来等"脚本把这层窗口挪到浮游旁白位置"的那一帧）。 */
@@ -842,6 +845,7 @@ static void defaults(Options *o)
     o->dump_scene[0] = L'\0';
     o->dump_scene_at_ms = 0.0;
     o->dump_scene_prim = 0;
+    o->dump_scene_still = 0;
     o->dump_scene_prim_alpha = 255;
     o->dump_scene_xy_set = 0;
     o->dump_scene_x = 0;
@@ -1208,6 +1212,8 @@ static int parse_args(int argc, wchar_t **argv, Options *o)
             o->dump_scene[PATH_CAP - 1] = L'\0';
         } else if (wcscmp(a, L"--dump-scene-at") == 0 && i + 1 < argc) {
             o->dump_scene_at_ms = wcstod(argv[++i], NULL);
+        } else if (wcscmp(a, L"--dump-scene-still") == 0) {
+            o->dump_scene_still = 1;
         } else if (wcscmp(a, L"--dump-scene-prim") == 0 && i + 1 < argc) {
             /* 形式：ID 或 ID:ALPHA（ALPHA 缺省 255）。 */
             wchar_t *spec = argv[++i];
@@ -6086,7 +6092,10 @@ int WINAPI WinMain(HINSTANCE inst, HINSTANCE prev, LPSTR cmdline, int show)
                         gfx_get_prim(gfx, opts.dump_scene_prim, GFX_F_TW,
                                      &ptw) == 0 && ptw >= 0 &&
                         gfx_text_total_chars(gfx, ptw) > 0 &&
-                        el >= opts.dump_scene_at_ms) {
+                        el >= opts.dump_scene_at_ms &&
+                        (!opts.dump_scene_still ||
+                         (gfx_motion_active != NULL &&
+                          gfx_motion_active(gfx) == 0))) {
                         if (opts.dump_scene_xy_set) {
                             int px = 0;
                             int py = 0;

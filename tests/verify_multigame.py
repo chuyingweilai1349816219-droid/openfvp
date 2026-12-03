@@ -573,7 +573,12 @@ def stage_title_menu(shell, games, check):
                 check(diff > 200, 'hover state changes pixels (%d, %d attempt(s))'
                       % (diff, attempts))
                 if t['textures'] > 0:
-                    # 贴图模式：hover = 整行发光层，差异必须全落在被 hover 的那一行
+                    # 贴图模式：hover = 整行发光层，差异必须全落在被 hover 的那一行。
+                    # 2026-12-03：实测有 2738/44930（6.1%）像素落在行带外，先打印它们的
+                    # bbox 以便定位是哪个图元画的（不再只报一个比例）。
+                    if band != diff:
+                        print('  info out-of-band pixels: %d; band=%d diff=%d'
+                              % (diff - band, band, diff))
                     check(band == diff,
                           'all hover pixels are in the hovered row band (%d of %d, '
                           '%d attempt(s))' % (band, diff, attempts))
