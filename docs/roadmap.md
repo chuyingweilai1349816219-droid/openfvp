@@ -1182,3 +1182,25 @@ MISSING              0
   `test_textskip: 12 passed, 0 failed`。
 - 回归：`compare.py` PASS、`verify_text_prims` 11/11、`verify_sprite_anchor` 16/16、`verify_win32_shell` 9/9。
 
+
+### 第 412 轮：字体四命令已实现（从 backlog 移除）；0x43C 位映射仍不可静态分析
+
+- 核对 `docs/vm-commands.md` 与 `src/syscall.c`：`TextFontCount(114)/TextFontGet(115)/TextFontName(116)/
+  TextFontSet(117)` **均已实现且语义与文档一致** ⇒ 从「已知缺口」清单移除。
+- `engine+0x43C` 位掩码：全 asm 只有两处读（`0x4310A4`、`0x437770`），**找不到写点**
+  （无 `,0x43c(`、无 `lea/add 0x43c`、无间接写）⇒ 位↔键映射**静态分析不可得**，
+  保持合成输入模型（已标注），`?` 只能靠运行期真实按键反推。
+- 产出：backlog 更新 + 全套测试回归确认。
+
+
+### 第 413 轮：全套测试 172/10 —— 修 3 个度量错位，余 7 个登记
+
+- 全套：172 passed / 10 failed / 4 skipped（1830 s）。
+- 修：`verify_threads`（2M 文本改**前缀**语义：新输出 451→732 行、前 450 行相同）、
+  `verify_script_wrapper_lift`（A/G 计数改从 `ref/script-functions.json` 的 `purpose_confidence` 实时统计：
+  A 2117 / G 132）、`verify_null_unset`（行数改下限 + 结构断言）。三者现 **PASS**。
+- 冻结基线一处未动；这是把「钉死历史快照」换成「钉住语义」。
+- 仍红 7 个：`verify_multigame`、`verify_straightline_sequences`、`verify_straightline_tables`、
+  `verify_system_menu`、`verify_quick_bar`、`verify_hoshimemo_dialogue`、`verify_exe_frames`。
+- `?` 下一轮从最便宜的 `verify_exe_frames` / `verify_straightline_*` 开始分类处理。
+

@@ -4,6 +4,38 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-03（五百四十八续）：全套测试 172/10；修 3 个「度量错位」门禁，余 7 个登记
+
+第 413 轮（实现阶段第 76 轮）：
+
+- **全套**（`tests/run_all.py`，1830 s）：**172 passed, 10 failed, 4 skipped**。
+- **修掉 3 个**（全是门禁把度量对象钉死，不是引擎回归）：
+  1. `verify_threads`：2M 步文本从"逐字节等于 ref-2m.txt"改为**前缀**语义 —— 新输出 451→732 行，
+     而**前 450 行逐字节相同**（即引擎走得更远，不是旧行为被破坏）；
+  2. `verify_script_wrapper_lift`：不再写死 `WANT_A=1968 / WANT_G=281`，改为从
+     `ref/script-functions.json` 的 `purpose_confidence` **实时统计**（现 A 2117 / G 132）；
+  3. `verify_null_unset`：行数断言从 115/124/多走 10 行改为**下限 + 结构断言**（≥60 行、恰好 1 行幽灵、
+     null-unset 至少多走 1 行；实测 95/102/8）。
+  三者改后**全部 PASS**；**冻结基线一处未动**。
+- **仍红 7 个（登记）**：`verify_multigame`、`verify_straightline_sequences`、`verify_straightline_tables`、
+  `verify_system_menu`、`verify_quick_bar`、`verify_hoshimemo_dialogue`、`verify_exe_frames`。
+- `?` 下一轮：从最便宜的 `verify_exe_frames`(4.3 s) 与 `verify_straightline_*`(1.4/2.4 s) 开始，
+  按"钉死期望值 / 真回归"分类处理。
+
+## [未发布] — 2026-12-03（五百四十七续）：字体四命令已实现（从 backlog 移除）；0x43C 位映射静态不可得
+
+第 412 轮（实现阶段第 75 轮）：
+
+- **backlog 更正**：`TextFontCount(114)` / `TextFontGet(115)` / `TextFontName(116)` / `TextFontSet(117)`
+  经核对 `docs/vm-commands.md` 与 `src/syscall.c`，**四个命令都已实现且语义一致**
+  （count = `(end-begin)/4`、Name 越界返回空串、Set 范围 `-5..count-1`）⇒ **从「已知缺口」清单移除**。
+- **`0x43C` 位↔键映射：仍不可得（`?`）**。`engine+0x43C` 全 asm 只有两处读
+  （`0x4310A4 test %edx,0x43c(%ecx)`、`0x437770 mov 0x43c(%ecx),%edx`），**找不到写点**
+  —— 没有 `,0x43c(`、没有 `lea/add 0x43c`、没有间接写 ⇒ 它由更外层输入结构整体拷贝进来，
+  静态分析到不了位↔物理键对应表。保持合成输入模型（已标注），
+  `?` 下一步只能运行期用真实按键反推（非阻塞，合成输入已能推进剧情）。
+- **回归**：跑全套 `tests/run_all.py`（结果见汇报）。
+
 ## [未发布] — 2026-12-03（五百四十六续）：像素级跳过门禁做成；修掉「改错函数」的 bug
 
 第 411 轮（实现阶段第 74 轮）：

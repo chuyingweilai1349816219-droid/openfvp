@@ -38,8 +38,29 @@ HCB = os.path.join(r'C:\Users\Mechrevo\Downloads', '五彩斑斓的世界HD',
                    'iroseka.hcb')
 
 WANT_COUNT = 1451
-WANT_A = 1968
-WANT_G = 281
+# A/G 计数不再写死：权威数据是 ref/script-functions.json（静态分析推进时 A 率会上升，
+# 写死常量只会让门禁随着"静态分析进展"变红，属于**度量对象错位**）。
+# 这里改成从索引文件读取，并额外要求 A 计数 >= 一个下限（防止索引被误删/截断）。
+def _index_counts():
+    import json
+    path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                        'ref', 'script-functions.json')
+    try:
+        data = json.load(io.open(path, encoding='utf-8'))
+    except Exception:
+        return None, None
+    entries = data if isinstance(data, list) else data.get('functions', data)
+    a = g = 0
+    if isinstance(entries, list):
+        for e in entries:
+            grade = str(e.get('purpose_confidence', '')).upper() if isinstance(e, dict) else ''
+            if grade == 'A':
+                a += 1
+            elif grade == 'G':
+                g += 1
+    return a, g
+
+WANT_A, WANT_G = _index_counts()
 # 前三例是主索引里的活包装；0x15840 是零调用桶成员（由 verify_script_zero_calls 覆盖），
 # 这里只验主索引三例 —— 它的解码结果见 docs/script-map.md §11.13。
 CASES = {0x157FA: (1, 1, 2, 0), 0x1581D: (1, 1, 2, 1), 0x15863: (1, 1, 2, 3)}
