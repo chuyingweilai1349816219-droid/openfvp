@@ -317,6 +317,11 @@ int main(int argc, char **argv)
      * 这里只用于验证"脚本侧滚轮分支"是否能被驱动（回想界面滚动）。 */
     struct { unsigned long long step; int delta; int done; } wheel_at[8];
     int wheel_at_n = 0;
+    /* --wheel-burst STEP:DELTA:PERIOD:COUNT：从 STEP 起每 PERIOD 步注入一次 DELTA，共 COUNT 次。
+     * 为什么要连发：滚轮是**取走语义**且被 16 处轮询（剧情分发器/菜单门控先取走），
+     * 单次注入到不了回想执行器（第 434 轮实测）。仍是**外壳模型**。 */
+    struct { unsigned long long step, period; int delta, count, sent, idx; } wheel_burst[4];
+    int wheel_burst_n = 0;
     const char *globals_log = NULL;
     unsigned long long globals_log_every = 10000;
     int faithful_ops = 0; /* --faithful-ops：按 exe 字节执行 0x08/0x09 等（见 ref/exe-vm-ops.json） */
@@ -451,6 +456,24 @@ int main(int argc, char **argv)
             click_hold = (int)strtol(argv[++i], NULL, 0);
         } else if (strcmp(a, "--cursor-jitter") == 0) {
             cursor_jitter = 1;
+        } else if (strcmp(a, "--wheel-burst") == 0 && i + 1 < argc &&
+                   wheel_burst_n < 4) {
+            unsigned long long st = 0, period = 0;
+            int delta = 0, count = 0;
+
+            if (sscanf(argv[++i], "%llu:%d:%llu:%d", &st, &delta, &period,
+                       &count) == 4) {
+                if (period == 0) {
+                    period = 1;
+                }
+                wheel_burst[wheel_burst_n].step = st;
+                wheel_burst[wheel_burst_n].delta = delta;
+                wheel_burst[wheel_burst_n].period = period;
+                wheel_burst[wheel_burst_n].count = count;
+                wheel_burst[wheel_burst_n].sent = 0;
+                wheel_burst[wheel_burst_n].idx = 0;
+                wheel_burst_n += 1;
+            }
         } else if (strcmp(a, "--wheel-at") == 0 && i + 1 < argc) {
             if (wheel_at_n < 8) {
                 const char *spec = argv[++i];
@@ -850,6 +873,25 @@ int main(int argc, char **argv)
             {
                 int wi;
 
+                int wb;
+
+                for (wb = 0; wb < wheel_burst_n; ++wb) {
+                    while (wheel_burst[wb].sent < wheel_burst[wb].count &&
+                           vm.steps >= wheel_burst[wb].step +
+                                        (unsigned long long)
+                                            wheel_burst[wb].sent *
+                                            wheel_burst[wb].period) {
+                        fvp_vm_wheel_add(&vm, wheel_burst[wb].delta);
+                        wheel_burst[wb].sent += 1;
+                        if (getenv("FVP_DBG_WHEEL") != NULL) {
+                            fprintf(stderr,
+                                    "wheel-burst: step=%llu delta=%d (#%d)\n",
+                                    (unsigned long long)vm.steps,
+                                    wheel_burst[wb].delta,
+                                    wheel_burst[wb].sent);
+                        }
+                    }
+                }
                 for (wi = 0; wi < wheel_at_n; ++wi) {
                     if (!wheel_at[wi].done &&
                         vm.steps >= wheel_at[wi].step) {
