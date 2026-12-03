@@ -144,6 +144,35 @@ def main():
             check(frac >= MIN_NONBLACK,
                   'in-window non-black rows >= %.0f%%' % (100 * MIN_NONBLACK))
 
+    # 纸区（台词纸）：坐标取自图元 dump（bl_sheet 1460x200 @ (360,20)），
+    # 断言"有内容"——①不是纯黑（平均亮度 > 5）；②纸上有浅色文字像素（亮度 > 100 至少 100 个）。
+    if mean is not None:
+        import struct
+
+        data = io.open(shot_in, 'rb').read()
+        off = int.from_bytes(data[10:14], 'little')
+        w = int.from_bytes(data[18:22], 'little', signed=True)
+        bpp = int.from_bytes(data[28:30], 'little')
+        h = abs(int.from_bytes(data[22:26], 'little', signed=True))
+        stride = ((w * bpp + 31) // 32) * 4
+        px = bpp // 8
+        tot = 0
+        bright = 0
+        n = 0
+        for y in range(20, min(220, h)):
+            base = off + y * stride + 360 * px
+            row = data[base:base + min(1460, w - 360) * px]
+            for x in range(0, len(row), px):
+                r, g, b = row[x], row[x + 1], row[x + 2]
+                tot += r + g + b
+                n += 1
+                if (r + g + b) / 3.0 > 100.0:
+                    bright += 1
+        sheet_mean = tot / (3.0 * max(1, n))
+        print('  info sheet area mean=%.1f bright_px=%d' % (sheet_mean, bright))
+        check(sheet_mean > 5.0, 'sheet area is not pure black')
+        check(bright >= 100, 'sheet area has light text pixels (>=100)')
+
     err2 = run_shell(BEFORE, shot_before)
     check(err2 is None, 'pre-window run exit 0 (%s)' % (err2 or 'ok'))
     if err is None and err2 is None and os.path.isfile(shot_in) and \
