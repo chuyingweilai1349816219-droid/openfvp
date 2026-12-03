@@ -4402,3 +4402,54 @@ FAIL 跳过态改变了画布（typewriter 下应全显）
 `?` 像素级门禁的正确挂法是 **headless + 字体图集**：
 `bin/fvp-headless.exe --font bin/gfx-font-*.bin --typewriter` + `FVP_DBG_TEXTGATE`/`--frame-hash-log`
 在"掩码含 0x90"与"不含"两种输入下比帧指纹。下一轮做这个（属于门禁脚本，不需要新代码）。
+
+### 77 第 411 轮：**像素级跳过门禁做成了**（真实字体 + 修正一处「改错地方」的 bug）
+
+第 410 轮说"C 单测里做不了像素级"，本轮把它做成了。过程里**又抓到一个真 bug**。
+
+**一、真正的 bug：改的是新函数，生效的是旧函数**
+
+`gfx.c` 里**早就存在** `gfx_text_shown_chars()`（返回 `tw->shown_chars`）。第 409 轮我以为它不存在、
+按"不存在才插入"的逻辑写了新版本 —— 结果**新版本被跳过**（因为旧函数已存在），而**绘制路径改为调用它**，
+于是"跳过态全显"根本没生效。诊断直接暴露：
+
+```
+info shown=0 total=20 skip_mode=1 input=0x10 active=1      ← active 为 1，shown 却是 0
+```
+
+修法：**就地修改旧函数**，加入跳过分支：
+
+```c
+if (gfx_text_skip_active(g, layer)) {
+    return (int)g->tw[layer].total_chars;   /* 跳过态 → 全显 */
+}
+return g->tw[layer].shown_chars;
+```
+
+修后同一条诊断变成 `shown=20 total=20`。
+
+**二、像素级验证成立（12 项全绿）**
+
+`tests/test_textskip.c` 新增第 12 项，用**真实字体图集** `bin/gfx-font-30.bin`：
+
+| 步骤 | 设置 |
+|---|---|
+| 图元 | type-5 图元 901 绑窗口 5（(8,8)、draw=1、alpha=255、挂根组） |
+| 窗口 | `gfx_text_set_buff(5,300,80)` + `gfx_text_set_size(5,30,30)` + `gfx_text_set_font(5,0,0)` |
+| 顺序 | **先** `gfx_typewriter_set_enabled(1)`、**再** `gfx_text_append("ABC…T")`（否则 append 直接把 shown 设成 total） |
+| 版面 | `gfx_set_text_fixed_layout(g, 0)` —— 默认是固定版面模式，不走图元驱动绘制 |
+
+两种输入掩码各渲染一次，**画布逐字节不同**：
+
+```
+info shown=20 total=20 stats_texts=1 text_prims=2 same=0
+ok   跳过态改变画布（真实字体下全显）
+test_textskip: 12 passed, 0 failed
+```
+
+**三、回归**
+
+`tests/compare.py` **PASS**（冻结基线未动）、`verify_text_prims` **11/11**、
+`verify_sprite_anchor` **16/16**、`verify_win32_shell` **9/9**、`run_all --only test_textskip` **PASS**。
+
+`?` 无（这一项闭环）。下一步回到 backlog 的单函数条目。

@@ -6504,6 +6504,10 @@ int gfx_text_shown_chars(const Gfx *g, int layer)
     if (g == NULL || layer < 0 || layer >= GFX_TEXT_MAX) {
         return 0;
     }
+    /* 跳过态（TextSkip 模式位 ∩ 输入位，A 类 0x431084..0x4310AC）→ 直接全显。 */
+    if (gfx_text_skip_active(g, layer)) {
+        return (int)g->tw[layer].total_chars;
+    }
     return g->tw[layer].shown_chars;
 }
 

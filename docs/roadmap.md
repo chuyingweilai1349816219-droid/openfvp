@@ -1171,3 +1171,14 @@ MISSING              0
 - 处置：删掉该段像素比较并在测试里写明原因；单测保持 **11 项**全绿；`run_all --only test_textskip` PASS。
 - `?` 正确做法：headless + `--font` + `--typewriter` + `--frame-hash-log` 比较两种输入下的帧指纹。
 
+
+### 第 411 轮：像素级跳过门禁做成（并修掉「改错函数」的 bug）
+
+- **真 bug**：`gfx_text_shown_chars()` 本已存在；第 409 轮按"不存在才插入"写的新版被跳过，
+  绘制路径却已改为调用它 ⇒ 跳过态全显没生效。诊断 `shown=0 total=20 active=1` 直接暴露。
+  就地修改旧函数（加 skip 分支）后 `shown=20`。
+- **像素级门禁**：`test_textskip` 第 12 项用真实字体 `bin/gfx-font-30.bin` + type-5 图元 +
+  `gfx_set_text_fixed_layout(0)` + 先开 typewriter 再 append；两种输入掩码下画布**逐字节不同**。
+  `test_textskip: 12 passed, 0 failed`。
+- 回归：`compare.py` PASS、`verify_text_prims` 11/11、`verify_sprite_anchor` 16/16、`verify_win32_shell` 9/9。
+

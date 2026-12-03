@@ -4,6 +4,24 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-03（五百四十六续）：像素级跳过门禁做成；修掉「改错函数」的 bug
+
+第 411 轮（实现阶段第 74 轮）：
+
+- **真 bug（第 409 轮引入）**：`gfx.c` 里**早已存在** `gfx_text_shown_chars()`；第 409 轮我按
+  "不存在才插入"的逻辑写了新版本，结果**旧函数仍在、新版本被跳过**，而绘制路径已改为调用旧函数
+  ⇒ "跳过态全显"压根没生效。诊断 `info shown=0 total=20 skip_mode=1 input=0x10 active=1` 直接暴露。
+  **就地修改旧函数**加入跳过分支后 `shown=20 total=20`。
+- **像素级门禁（C 单测，12 项）**：`tests/test_textskip.c` 第 12 项用**真实字体图集**
+  `bin/gfx-font-30.bin`：type-5 图元 901 绑窗口 5、`gfx_text_set_buff(5,300,80)`、
+  `gfx_text_set_size(5,30,30)`、`gfx_text_set_font(5,0,0)`、`gfx_set_text_fixed_layout(g,0)`、
+  **先开 typewriter 再 append**；两种输入掩码各渲染一次，**画布逐字节不同**（`same=0`）。
+- 期间还定位了两个"为什么画不出来"的坑：①默认固定版面模式不走图元驱动绘制；②typewriter 若在
+  append 之后才开，append 会把 `shown_chars` 直接设成 `total`，两种状态就一样了。
+- **回归**：`tests/compare.py` **PASS**（冻结基线未动）；`verify_text_prims` **11/11**；
+  `verify_sprite_anchor` **16/16**；`verify_win32_shell` **9/9**；`run_all --only test_textskip` **PASS**。
+- **诚实负面**：第 410 轮"做不了"的结论是错的（是我自己改错函数导致的），本轮已纠正并记录。
+
 ## [未发布] — 2026-12-03（五百四十五续）：跳过态像素级门禁在 C 单测里做不了（缺字体图集）
 
 第 410 轮（实现阶段第 73 轮）：
