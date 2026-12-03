@@ -99,6 +99,9 @@ static void usage(FILE *f, const char *argv0)
 /* 把非零的 int 全局变量写成 "index value" 行（与 bin/fvm.exe --dump-globals 同格式）。
  * 用途：脚本侧 UI 的门控大量依赖 global（标题确认分支 0x5946B 判 `g236 == 1`、
  * 菜单入口 0x3AF5C 判 `g124`），没有全局快照就只能猜。 */
+/* --globals-log 的"上一次采样区间"游标（0 = 还没采过）。 */
+static unsigned long long gl_last_bucket = 0;
+
 static int headless_dump_globals(const char *path, const FvpVM *vm)
 {
     FILE *f;
@@ -306,6 +309,11 @@ int main(int argc, char **argv)
     int seed_globals[32][2];
     int seed_global_n = 0;
     const char *dump_globals = NULL; /* --dump-globals FILE */
+    /* --globals-log FILE [--globals-log-every N]：每 N 步把**有变化的**全局量
+     * 写一行 "step=N gINDEX=value"。用途：回答"回想界面里的滚动/悬停到底
+     * 存在哪个 global 上"（第 429 轮）。 */
+    const char *globals_log = NULL;
+    unsigned long long globals_log_every = 10000;
     int faithful_ops = 0; /* --faithful-ops：按 exe 字节执行 0x08/0x09 等（见 ref/exe-vm-ops.json） */
     int exe_frames = 0;  /* --exe-frames：单一栈帧模型（exe 0x44473D） */
     int exe_cmp = 0;     /* --exe-cmp：0x25/0x27 按 exe 极性 */
@@ -438,6 +446,13 @@ int main(int argc, char **argv)
             click_hold = (int)strtol(argv[++i], NULL, 0);
         } else if (strcmp(a, "--cursor-jitter") == 0) {
             cursor_jitter = 1;
+        } else if (strcmp(a, "--globals-log") == 0 && i + 1 < argc) {
+            globals_log = argv[++i];
+        } else if (strcmp(a, "--globals-log-every") == 0 && i + 1 < argc) {
+            globals_log_every = strtoull(argv[++i], NULL, 0);
+            if (globals_log_every == 0) {
+                globals_log_every = 10000;
+            }
         } else if (strcmp(a, "--dump-globals") == 0 && i + 1 < argc) {
             dump_globals = argv[++i];
         } else if (strcmp(a, "--key-mask") == 0 && i + 1 < argc) {
@@ -814,6 +829,37 @@ int main(int argc, char **argv)
                 }
             }
             (void)fvp_vm_run(&vm, target);
+            /* --globals-log：每 N 步把**变化了的**全局量写一行（第 429 轮新增）。
+             * 只记变化，才能在一大段运行里看出"哪个 global 在被 UI 改"。 */
+            if (globals_log != NULL &&
+                vm.steps / globals_log_every != gl_last_bucket) {
+                static FvpValue gl_prev[FVP_GLOBAL_COUNT];
+                static int gl_init = 0;
+                FILE *gf;
+                int gi;
+
+                gl_last_bucket = vm.steps / globals_log_every;
+                gf = fopen(globals_log, gl_init ? "ab" : "wb");
+                if (gf != NULL) {
+                    for (gi = 0; gi < FVP_GLOBAL_COUNT; ++gi) {
+                        const FvpValue *cur = &vm.globals[gi];
+
+                        if (cur->type != (uint8_t)FVP_INT) {
+                            continue;
+                        }
+                        if (gl_init && gl_prev[gi].type == (uint8_t)FVP_INT &&
+                            gl_prev[gi].i == cur->i) {
+                            continue;
+                        }
+                        fprintf(gf, "step=%llu g%d=%lld\n",
+                                (unsigned long long)vm.steps, gi,
+                                (long long)cur->i);
+                        gl_prev[gi] = *cur;
+                    }
+                    fclose(gf);
+                    gl_init = 1;
+                }
+            }
             /* TextSkip 消费端：把当前输入位掩码喂给 gfx（A 类 0x4310A4）。 */
             if (gfx != NULL && gfx_set_input_mask != NULL) {
                 gfx_set_input_mask(gfx, (unsigned)fvp_vm_synth_click_mask(&vm, 0));

@@ -1620,3 +1620,39 @@ handler `0x43A340`（两部作品合计 454 次）：
 门禁 `tests/verify_sprite_anchor.py`（15 项）同时钉住 `chain`（默认）、`bottom`（旧拟合）与
 「默认 == chain」的检查。三张验收帧：2,280,000（澪，alpha=255）、6,420,000（真紅，alpha=255）、
 1,860,000（真紅淡入，prim.y=464）。
+
+### §2.3 2026-12-03 第 431 轮：默认落点改回 `bottom`（用户实测：chain 把立绘画到窗口外）
+
+**报障**：用户实测「立绘落点仍然不对，现在立绘的落点在窗口外」。
+
+**复现（headless，step 2,280,000，`FVP_DBG_RENDER=1`）**
+
+```
+sprite prim=104 name=graph_bs/CHR_澪_基_夏制服L xy=0,0 wh=750,1183
+```
+
+`chain` 模型的落点是 `父链 + prim`，而这一帧 prim x/y = (0,0)、父链也是 (0,0)
+⇒ 立绘被画在**画布左上角**，可见部分全在窗口外沿。四种模型在同一帧的对照（`out/anc431_grid.png`）：
+
+| 模型 | 结果 |
+|---|---|
+| `chain`（原默认） | 贴左上角、左半被裁 —— **与报障一致** |
+| `exe`（图头+prim） | 偏到右下、人物很小 |
+| `head`（图头当中心） | 人物居中偏左，站立完整 |
+| **`bottom`（脚贴画布底 + 图头水平居中）** | **人物居中、双脚落在画布底，构图正确** |
+| `centre`（旧底边中点锚） | 只剩上半身 |
+
+**处置**
+
+- `src/gfx.c` 默认由 `4`（chain）改为 **`3`（bottom）**，注释写明报障与对照结果；
+- `tests/verify_sprite_anchor.py` 的"默认 == ?"断言同步改为 **default == bottom**（16 项全绿）；
+- `chain` 保留为诊断选项：它仍是「blit 只加实参 (x,y)」这条指令证据的直接推论，
+  但还缺"记录的 x/y 从哪来"这一环，**未闭环前不能当默认**；
+- `tests/render-hash-baseline.json` 因落点变化重建（61 帧、帧数不变）。
+
+**回归**：`compare.py` PASS、`verify_text_prims` 11/11、`verify_frame_map` 7/7、
+`verify_render_determinism` 6/6、`verify_sprite_anchor` 16/16、`verify_win32_shell` 9/9、
+`verify_backlog_render` PASS、`verify_ingame_menu` PASS。
+
+`?` 仍未闭环：`0x42AE40` 的 dest 只加实参，但**记录里的 x/y 从哪来**（图头？装载器？）没有证据；
+拿到原版站立立绘截图后，可用 `bottom` 与 `chain` 的差异反推。

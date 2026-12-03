@@ -4,6 +4,25 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-03（五百六十三续）：立绘落点默认改回 bottom（用户报"落点在窗口外"）
+
+第 431 轮（实现阶段第 92 轮，**用户报障修复**）：
+
+- **报障**：用户实测「立绘落点仍然不对，**现在立绘的落点在窗口外**」。
+- **复现**（headless step 2,280,000，`FVP_DBG_RENDER=1`）：
+  `sprite prim=104 name=graph_bs/CHR_澪_基_夏制服L xy=0,0 wh=750,1183` ——
+  `chain` 的落点是「父链 + prim」，而该帧两者都是 (0,0) ⇒ 立绘被画到**画布左上角**、可见部分全在窗口外。
+- **同帧五模型对照**：`chain` 贴左上被裁（与报障一致）；`exe` 偏右下且很小；`head` 居中偏左；
+  **`bottom`（脚贴画布底 + 图头水平居中）构图正确**；`centre` 只剩上半身。
+- **处置**：`src/gfx.c` 默认 `4(chain)` → **`3(bottom)`**；`verify_sprite_anchor` 的"默认 == ?"断言
+  改为 **default == bottom**（16 项全绿）；`chain` 保留为诊断选项（其指令证据还缺"记录的 x/y 从哪来"一环，未闭环）。
+- **基线**：`tests/render-hash-baseline.json` 因落点变化重建（61 帧、帧数不变）。
+- **回归**：`compare.py` PASS、`verify_text_prims` 11/11、`verify_frame_map` 7/7、
+  `verify_render_determinism` 6/6、`verify_sprite_anchor` 16/16、`verify_win32_shell` 9/9、
+  `verify_backlog_render` PASS、`verify_ingame_menu` PASS。
+- `?` 未闭环：`0x42AE40` 的 dest 只加实参，但**记录里的 x/y 从哪来**（图头/装载器）仍无证据；
+  拿到原版站立立绘截图后可用 bottom 与 chain 的差异反推。
+
 ## [未发布] — 2026-12-03（五百六十二续）：棋盘格定位到 bl_mask 几何图案；转向交互验证
 
 第 428 轮（实现阶段第 91 轮）：

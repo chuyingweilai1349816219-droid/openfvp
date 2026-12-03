@@ -139,14 +139,17 @@ def main(argv=None):
     else:
         print('SKIP: no %s yet (run with --write-baseline)' % BASELINE)
 
-    # 默认（不传 --sprite-anchor）必须等于 chain：2026-12-03 第 392 轮把默认模型改成
-    # chain（图头不参与落点），这条检查防止悄悄改回 centre。
+    # 默认（不传 --sprite-anchor）必须等于 bottom：2026-12-03 用户实测报
+    # 「立绘的落点在窗口外」—— chain（父链 + prim，图头不参与）在多数帧把立绘画到
+    # 画布左上角外沿；默认改回 bottom（脚贴画布底 + 图头居中，第 385 轮两帧都成立）。
+    # 这条检查既钉住新默认，也防止哪天又悄悄改回 chain。
     if '--write-baseline' not in argv and os.path.isfile(BASELINE):
         for tag, steps, _desc in FRAMES:
             dflt, _ = render(hcb, steps, 'default', tag)
-            chain_sha, _ = render(hcb, steps, 'chain', tag)
-            check(dflt is not None and dflt == chain_sha,
-                  '%s: 默认落点模型应等于 chain（engine 默认 = chain，第 392 轮）' % tag)
+            bottom_sha, _ = render(hcb, steps, 'bottom', tag)
+            check(dflt is not None and dflt == bottom_sha,
+                  '%s: 默认落点模型应等于 bottom（engine 默认 = bottom，第 431 轮）'
+                  % tag)
 
     print('verify_sprite_anchor: %d passed, %d failed' % (passes, len(fails)))
     for f in fails:
