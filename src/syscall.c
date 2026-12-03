@@ -1921,7 +1921,15 @@ void fvp_syscall(FvpVM *vm, FvpThread *t, uint16_t cid)
         t->temp = fvp_make_int(fvp_vm_synth_click_mask(vm, 1));
         return;
     case 36: /* InputGetWheel: 取走外壳累计的滚轮增量（120 = 一格） */
-        t->temp = fvp_make_int(fvp_vm_wheel_take(vm));
+        {
+            int wv = fvp_vm_wheel_take(vm);
+
+            if (wv != 0 && getenv("FVP_DBG_WHEEL") != NULL) {
+                fprintf(stderr, "wheel-take: step=%llu value=%d\n",
+                        (unsigned long long)vm->steps, wv);
+            }
+            t->temp = fvp_make_int(wv);
+        }
         return;
     case 29: /* InputGetCursX */
         t->temp = fvp_make_int(vm->cx);

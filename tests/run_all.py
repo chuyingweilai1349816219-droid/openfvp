@@ -355,6 +355,13 @@ def build_steps(args):
                       [PY, os.path.join(HERE, 'verify_backlog_interaction.py')],
                       1800, note='input bit 3 -> g117 3/11'))
 
+    # 4h11a2. wheel delivery: the synthetic InputGetWheel delta really reaches the
+    #         script (FVP_DBG_WHEEL shows a non-zero take); scrolling itself is
+    #         gated by the script's own bounds branch.
+    steps.append(Step('verify_wheel_delivery.py',
+                      [PY, os.path.join(HERE, 'verify_wheel_delivery.py')], 900,
+                      note='InputGetWheel delta reaches the script'))
+
     # 4h11a. BACKLOG render: the root-prim-as-group fix (round 423) makes the
     #        recall screen actually appear in headless frames
     steps.append(Step('verify_backlog_render.py',

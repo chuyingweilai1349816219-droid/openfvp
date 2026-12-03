@@ -830,6 +830,35 @@ int main(int argc, char **argv)
             if (target > steps) {
                 target = steps;
             }
+            /* 有 --wheel-at/--wheel-burst 待发时，把**片尾**压到那个步号上：
+             * 滚轮是取走语义、且被 16 处轮询（第 434 轮），若片比轮询间隔粗，
+             * 注入值会先被别的函数取走。压到目标步 = 让注入恰好发生在目标前一步。 */
+            {
+                int wi2;
+                unsigned long long cut = target;
+
+                for (wi2 = 0; wi2 < wheel_at_n; ++wi2) {
+                    if (!wheel_at[wi2].done &&
+                        wheel_at[wi2].step > vm.steps &&
+                        wheel_at[wi2].step < cut) {
+                        cut = wheel_at[wi2].step;
+                    }
+                }
+                for (wi2 = 0; wi2 < wheel_burst_n; ++wi2) {
+                    unsigned long long nxt;
+
+                    if (wheel_burst[wi2].sent >= wheel_burst[wi2].count) {
+                        continue;
+                    }
+                    nxt = wheel_burst[wi2].step +
+                          (unsigned long long)wheel_burst[wi2].sent *
+                              wheel_burst[wi2].period;
+                    if (nxt > vm.steps && nxt < cut) {
+                        cut = nxt;
+                    }
+                }
+                target = cut;
+            }
             /* 脚本化输入（按周期覆盖）：若某个条目的 step 落在**当前周期**内，
              * 就用它的掩码替换轮换表；否则恢复 CLI 的轮换表。
              * 这样按下/释放边沿仍由 click_period/click_hold 统一给出，语义一致。 */
