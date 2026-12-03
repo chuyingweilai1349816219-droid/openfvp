@@ -5650,8 +5650,11 @@ int WINAPI WinMain(HINSTANCE inst, HINSTANCE prev, LPSTR cmdline, int show)
                     vm.click_mask = (vm.click_mask > 0 ? vm.click_mask : 1) | 0x200;
                 }
                 if (vm.steps < title_confirm_until) {
-                    /* 外壳模型：把标题"选中位"（bit2）并进本帧掩码。 */
-                    vm.click_mask |= 0x4;
+                    /* 外壳模型：注入**鼠标左键**这个原始位（bit4），由原版 0x441680
+                     * 的归一化（0x44169E test $0x90 → 0x4416A2 or $0x4）变成脚本
+                     * 认的确认位 bit2。以前直接喂派生位 0x4，相当于跳过了引擎那一步；
+                     * 2026-12-03 第 443 轮起改成喂原始位（见 ref/exe-key-bits.json）。 */
+                    vm.click_mask |= 0x10;
                 }
                 vm.frame_click_mask = vm.click_mask > 0 ? vm.click_mask : 1;
                 if (opts.key_follow_click) {

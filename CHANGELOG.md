@@ -4,6 +4,33 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-03（五百七十三续）：输入位归一化落地，鼠标左键第一次能进正文
+
+第 443 轮：
+
+- **实现** `fvp_input_normalize()` / `fvp_input_edges()`（`src/vm.c`，声明在 `src/vm.h`），
+  逐指令对应原版 `0x441680`(Input::Update)：`0x44169E test $0x90 → 0x4416A2 or $0x4`
+  （bit4|bit7 → bit2 确认）、`0x4416B1 test $0x60 → 0x4416B5 or $0x8`（bit5|bit6 → bit3 取消）、
+  `0x4416BE cmpb $0,0x338 + 0x4416C7 andl $0xFFFFFFFD`（禁用清 bit1）；
+  边沿按 `0x4416DA..0x4416E4`（down = `(prev^cur)&cur`、up = `(prev^cur)&~cur`）。
+- **接线**：`InputGetDown(31)` / `InputGetState(34)` / `InputGetUp(35)` 统一过归一化。
+  `--key-mask` 的语义**改为"原始键位掩码"**（原版 `0x437890` 读的 app+0x444 = 输入 +0x324
+  是归一化后的值，不是原始 +0x308）。
+- **新单测 `tests/test_inputbits.c`**（26 条断言，`make test_inputbits`，已接入 `run_all`）：
+  别名规则、派生位不再派生、`0x338` 门槛、位 25 直通、幂等、四种边沿、NULL 安全 —— 全过。
+- **新实测（可复算）**：`--input-script` 在 500,000 步注入单个**原始**位、跑到 900,000 步——
+  **bit4（鼠标左）→ `g101=1` + 2 行正文**，**bit7（回车）→ 同样**；bit5（右键）/bit6（ESC）
+  别名成取消位后不选中；bit1（CTRL）只设 `g101` 不进正文。
+  ⇒ **第一次用"鼠标左键"这个真实输入跑通「标题 → 选中项 1 → 正文」**，不再靠直接喂 bit2。
+- **更正旧断言**：`tests/verify_title_advance.py` 原先把 bit4/bit7 钉成"无效"，那是外壳
+  未归一化造成的假象，本轮按其自身"钉语义不钉快照"的规则改成原始掩码语义（9 例）。
+- **诚实负面**：`InputGetWheel(36)` 仍是 take/清零的外壳模型，没按单调累计改（脚本侧
+  `g930 += wheel` 会失控，原版差分方式未读）；`InputGetDown/Up` 是"每次轮询现算"的边沿，
+  与原版"每帧算一次、全帧恒定"的闩锁语义**跨帧不等价**；`enabled` 恒传 1；桌面壳尚未
+  改成注入 raw bit4；`0x4415A0` 坐标换算仍未确认。
+- 门禁：`compare.py` **PASS**（冻结基线字节前缀一致）、`verify_key_mask` PASS、
+  `verify_title_advance` 27 项全过、`test_inputbits` 26/26。
+
 ## [未发布] — 2026-12-03（五百七十二续）：输入位映射定死（M1-a 第一步）
 
 第 442 轮：

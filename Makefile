@@ -710,6 +710,23 @@ clean-clickmenu:
 .PHONY: test_clickmenu clean-clickmenu
 
 # ---------------------------------------------------------------------------
+#   make test_inputbits   （输入位归一化 / 边沿 = 原版 0x441680 的别名规则）
+#   bin/test_inputbits.exe
+# 位号表与地址见 ref/exe-key-bits.json。
+# ---------------------------------------------------------------------------
+INPUTBITS_TEST = bin/test_inputbits$(EXE)
+
+test_inputbits: $(INPUTBITS_TEST)
+
+$(INPUTBITS_TEST): tests/test_inputbits.c src/vm.c src/vm.h $(OBJ) | bin
+	$(CC) $(CFLAGS) -Isrc -o $@ tests/test_inputbits.c $(filter-out src/main.o,$(OBJ)) $(LDFLAGS) -lm
+
+clean-inputbits:
+	-rm -f $(INPUTBITS_TEST)
+
+.PHONY: test_inputbits clean-inputbits
+
+# ---------------------------------------------------------------------------
 # typed_bool：比较结果表示 + jmpcond 判假（原版 0x445A30 的等价物）
 #   make test_typedbool
 # ---------------------------------------------------------------------------

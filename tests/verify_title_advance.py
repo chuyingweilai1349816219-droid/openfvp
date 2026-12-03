@@ -14,20 +14,29 @@
 在标题阶段（第 500,000 步起按住 2,000 步）分别注入单个位，跑到 900,000 步后看
 `g101` 与正文行数：
 
-| 注入位 | 期望 |
+| 注入位（**原始**掩码） | 期望 |
 |---|---|
 | 无（对照） | `g101` 未设置、正文 0 行 |
-| **bit2 (0x004)** | **`g101 = 1`、正文 ≥1 行**（进入剧情） |
-| **bit8 (0x100)** | **`g101 = 1`、正文 ≥1 行** |
-| bit3/bit4/bit5/bit6/bit7 | `g101` 未设置、正文 0 行 |
+| **bit2 (0x004)** 确认（派生位本身） | **`g101 = 1`、正文 ≥1 行**（进入剧情） |
+| **bit8 (0x100)** 空格 | **`g101 = 1`、正文 ≥1 行** |
+| **bit4 (0x010)** 鼠标左键 | **`g101 = 1`、正文 ≥1 行**（经 `0x44169E test $0x90 → or $0x4` 别名成 bit2） |
+| **bit7 (0x080)** 回车 | **`g101 = 1`、正文 ≥1 行**（同上） |
+| bit5 (0x020) 鼠标右 / bit6 (0x040) ESC | `g101` 未设置（经 `0x4416B1` 别名成 bit3 = 取消，标题的选择分支不认） |
+| bit3 (0x008) 取消 | `g101` 未设置 |
+| bit1 (0x002) CTRL | **`g101 = 1` 但正文 0 行** —— 走的是非剧情分支（这就是旧笔记里 `test 位1 ×12` 的那条路） |
 | bit9 (0x200) | `g101 = 1`（系统菜单路径），正文仍是 0 行 |
 
 可复算
 ------
 python tests/verify_title_advance.py
 
-注意：这是**外壳模型**下的探针（合成点击 + 合成位），用于确定"位 → 选中"的对应；
-原版里这个位是由**引擎 UI 派发层**根据点击命中的菜单项生成的，那一层我们还没有。
+2026-12-03（第 442 轮）变更说明
+------------------------------
+`--key-mask` 现在表示**原始**键位掩码，`InputGetState(34)` 会按原版 `0x441680`
+（Input::Update）做归一化：`0x44169E test $0x90 → 0x4416A2 or $0x4`（bit4|bit7 → bit2）、
+`0x4416B1 test $0x60 → 0x4416B5 or $0x8`（bit5|bit6 → bit3）。
+所以**鼠标左键 / 回车也能选中标题项**了。旧版本把 bit4/bit7 记成"无效"，那是外壳
+没有归一化造成的假象（`ref/exe-key-bits.json` 里的位号表已定死）。
 """
 import io
 import os
@@ -50,14 +59,16 @@ BASE_MASK = '0x00B'   # 位 0/1/3：普通点击（不变）
 
 # 位 → 期望（None = g101 不应被设置）
 CASES = (
-    ('none', None, False),
-    ('bit2', '0x004', True),
-    ('bit8', '0x100', True),
-    ('bit3', '0x008', False),
-    ('bit4', '0x010', False),
-    ('bit5', '0x020', False),
-    ('bit6', '0x040', False),
-    ('bit7', '0x080', False),
+    # name, mask, kind: 'story' = 进正文 / 'menu' = g101 被设但 0 行正文 / 'none'
+    ('none', None, 'none'),
+    ('confirm', '0x004', 'story'),       # bit2：派生位本身
+    ('space', '0x100', 'story'),         # bit8
+    ('cancel', '0x008', 'none'),         # bit3
+    ('mouse-left', '0x010', 'story'),    # bit4：0x44169E test $0x90 -> or $0x4
+    ('return', '0x080', 'story'),        # bit7：同上
+    ('mouse-right', '0x020', 'none'),    # bit5：0x4416B1 -> bit3（取消）
+    ('escape', '0x040', 'none'),         # bit6：同上
+    ('ctrl', '0x002', 'menu'),           # bit1：g101 被设但 0 行正文（实测）
 )
 
 fails = []
@@ -126,27 +137,33 @@ def main():
         return 0
 
     results = {}
-    for name, mask, _expect in CASES:
+    for name, mask, _kind in CASES:
         g101, nlines, err = run_case(name, mask)
         results[name] = (g101, nlines)
-        print('  info %-5s mask=%-6s g101=%-5s text_lines=%d%s'
+        print('  info %-11s mask=%-6s g101=%-5s text_lines=%d%s'
               % (name, mask or '-', g101, nlines,
                  '' if err is None else ' (%s)' % err))
         check(err is None, '%s: headless exit 0' % name)
 
-    for name, mask, expect_advance in CASES:
+    for name, mask, kind in CASES:
         g101, nlines = results[name]
-        if expect_advance:
+        if kind == 'story':
             check(g101 == 1, '%s (%s): g101 == 1（项被选中）' % (name, mask))
             check(nlines > 0, '%s (%s): 进入剧情（正文 > 0 行）' % (name, mask))
+        elif kind == 'menu':
+            check(g101 == 1, '%s (%s): g101 == 1（走了非剧情分支）' % (name, mask))
+            check(nlines == 0, '%s (%s): 正文仍是 0 行（实际 %d）'
+                  % (name, mask, nlines))
         else:
             check(g101 != 1, '%s (%s): g101 未被设成 1' % (name, mask or '无位'))
 
     if fails:
         print('\nFAIL: %d 项不满足' % len(fails))
         return 1
-    print('\nOK: 只有 bit2 / bit8 能让标题进入「选中项 1 → 剧情」；'
-          'bit9 只走系统菜单路径；其余位无效')
+    print('\nOK: bit2 / bit8 / bit4(鼠标左) / bit7(回车) 都能让标题进入'
+          '「选中项 1 → 剧情」（后两者靠原版 0x441680 的别名规则）；'
+          'bit5/bit6 别名成取消位后不选中；bit3 无效；bit1(CTRL) 只设 g101 不进正文；'
+          'bit9 只走系统菜单路径')
     return 0
 
 

@@ -1906,19 +1906,26 @@ void fvp_syscall(FvpVM *vm, FvpThread *t, uint16_t cid)
          * exe 的 pulse 由帧更新 0x43f600 段消费、喂给引擎 UI 派发层
          * （0x43f6e7 neg %edi 后依次调 0x42d3b0 / 0x426780 / 0x426c10 / …），
          * 脚本看不见它。默认关，避免在没有对应派发层时改变语义。 */
+        /* 2026-12-03（第 442 轮）：`fvp_input_normalize()` 把外壳给的**原始**掩码
+         * 按原版 0x441680 归一化（bit4/bit7 → bit2、bit5/bit6 → bit3、禁用清 bit1）。
+         * 这样外壳只要喂"真实按了什么"（鼠标左 = bit4），脚本侧就能看到确认位。 */
         if (getenv("FVP_PULSE_CLICK") != NULL) {
             int pulse_click = fvp_vm_take_pulse_click(vm);
 
-            t->temp = fvp_make_int(pulse_click
-                                       ? (fvp_vm_synth_click_mask(vm, 0) | 1)
-                                       : fvp_vm_synth_click_mask(vm, 0));
+            t->temp = fvp_make_int((int64_t)fvp_input_normalize(
+                (unsigned)(pulse_click ? (fvp_vm_synth_click_mask(vm, 0) | 1)
+                                       : fvp_vm_synth_click_mask(vm, 0)),
+                1));
         } else {
-            t->temp = fvp_make_int(fvp_vm_synth_click_mask(vm, 0));
+            t->temp = fvp_make_int((int64_t)fvp_input_normalize(
+                (unsigned)fvp_vm_synth_click_mask(vm, 0), 1));
         }
         return;
     case 35: /* InputGetUp: 合成点击的「抬起」边沿（上一帧按下、本帧没按下）。
-              * 掩码同样走 fvp_vm_synth_click_mask()，保持菜单键位模型一致。 */
-        t->temp = fvp_make_int(fvp_vm_synth_click_mask(vm, 1));
+              * 掩码同样走 fvp_vm_synth_click_mask()，保持菜单键位模型一致；
+              * 再经 fvp_input_normalize() 归一化（原版 0x441680 的别名规则）。 */
+        t->temp = fvp_make_int((int64_t)fvp_input_normalize(
+            (unsigned)fvp_vm_synth_click_mask(vm, 1), 1));
         return;
     case 36: /* InputGetWheel: 取走外壳累计的滚轮增量（120 = 一格） */
         {
@@ -1937,18 +1944,24 @@ void fvp_syscall(FvpVM *vm, FvpThread *t, uint16_t cid)
     case 30: /* InputGetCursY */
         t->temp = fvp_make_int(vm->cy);
         return;
-    case 34: /* InputGetState */
+    case 34: { /* InputGetState：原版 0x437890 读 app+0x444 = 输入对象 +0x324，即
+              * **归一化后**的掩码（不是原始 0x308）。所以这里先取外壳给的原始掩码
+              * （key_mask 的语义自本轮起就是"原始键位"），再过 0x441680 的别名规则。 */
+        unsigned in_raw;
+
         if (vm->key_follow_click) {
             /* 外壳模型：状态跟随合成点击（按下窗口内 = 当前掩码、窗口外 = 0），
              * 这样"按住→松开"的边沿才有；恒定 key_mask 没有边沿。 */
-            t->temp = fvp_make_int(fvp_vm_synth_click_mask(vm, 0));
+            in_raw = (unsigned)fvp_vm_synth_click_mask(vm, 0);
         } else if (vm->pause_every > 0 && vm->pause_len > 0 &&
                    (int)(vm->steps % (uint64_t)vm->pause_every) < vm->pause_len) {
-            t->temp = fvp_make_int(0); /* 阅读停顿：状态也归零 */
+            in_raw = 0u; /* 阅读停顿：状态也归零 */
         } else {
-            t->temp = fvp_make_int(vm->key_mask);
+            in_raw = (unsigned)vm->key_mask;
         }
+        t->temp = fvp_make_int((int64_t)fvp_input_normalize(in_raw, 1));
         return;
+    }
     case 32: /* InputGetEvent */
         t->temp = fvp_make_int(0);
         return;

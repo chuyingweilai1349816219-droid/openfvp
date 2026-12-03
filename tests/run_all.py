@@ -290,6 +290,20 @@ def build_steps(args):
                                'values; menu_every>0 injects bit 9 on the '
                                '0/N/2N-th click (down and up edges)'))
 
+    # 4h2b. input bit normalization + edges (fvp_input_normalize / fvp_input_edges)
+    #      = 原版 0x441680 的别名规则：bit4|bit7 -> bit2（确认）、bit5|bit6 -> bit3（取消）、
+    #        禁用清 bit1；位号表见 ref/exe-key-bits.json。
+    test_inputbits = tools.get('test_inputbits')
+    if not test_inputbits or not os.path.isfile(test_inputbits):
+        steps.append(Step('test_inputbits', None, 0,
+                          skip_reason='bin/test_inputbits.exe missing '
+                                      '(run: make test_inputbits)'))
+    else:
+        steps.append(Step('test_inputbits', [test_inputbits], 120,
+                          note='input bit normalization (0x441680 aliases: '
+                               'bit4|bit7->bit2, bit5|bit6->bit3, disabled '
+                               'clears bit1), press/release edges, bit25 passthru'))
+
     # 4h3. typed_bool: comparison representation + jmpcond false test
     test_typedbool = tools.get('test_typedbool')
     if not test_typedbool or not os.path.isfile(test_typedbool):

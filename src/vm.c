@@ -2633,6 +2633,46 @@ int fvp_vm_wheel_take(FvpVM *vm)
     return v;
 }
 
+/* 输入位归一化：原版 `0x441680`(Input::Update) 的别名规则，纯函数。
+ * 逐条对应见 vm.h 的声明注释；这里只重复关键的三条指令。 */
+unsigned fvp_input_normalize(unsigned raw, int enabled)
+{
+    unsigned m = raw;
+
+    /* 0x44169E test $0x90,%al  →  0x4416A2 or $0x4,%eax */
+    if ((m & ((1u << FVP_IN_BIT_MOUSE_L) | (1u << FVP_IN_BIT_RETURN))) != 0u) {
+        m |= 1u << FVP_IN_BIT_CONFIRM;
+    }
+    /* 0x4416B1 test $0x60,%al  →  0x4416B5 or $0x8,%eax */
+    if ((m & ((1u << FVP_IN_BIT_MOUSE_R) | (1u << FVP_IN_BIT_ESCAPE))) != 0u) {
+        m |= 1u << FVP_IN_BIT_CANCEL;
+    }
+    /* 0x4416BE cmpb $0x0,0x338(%esi)  →  0x4416C7 andl $0xfffffffd,0x324(%esi) */
+    if (!enabled) {
+        m &= ~(1u << FVP_IN_BIT_CTRL);
+    }
+    return m;
+}
+
+/* 按下 / 抬起边沿：原版 `0x4416D4..0x4416E4`。
+ *   0x4416DA xor %eax,%ecx      （ecx = 0x30C ^ 0x324）
+ *   0x4416DE and %eax,%edx      （edx &= 0x324 ⇒ down）
+ *   0x4416E0 not %eax
+ *   0x4416E2 and %ecx,%eax      （eax &= ~0x324 ⇒ up）
+ *   0x4416E4 mov %eax,0x320(%esi) / 0x4416EF mov %edx,0x31C(%esi) */
+void fvp_input_edges(unsigned prev_norm, unsigned cur_norm, unsigned *down,
+                     unsigned *up)
+{
+    unsigned x = prev_norm ^ cur_norm;
+
+    if (down != NULL) {
+        *down = x & cur_norm;
+    }
+    if (up != NULL) {
+        *up = x & ~cur_norm;
+    }
+}
+
 /* 合成输入掩码：见 vm.h 的声明注释。InputGetDown(31) / InputGetUp(35) 都走它，
  * 这样「菜单键位模型」只有一处实现，单测（tests/test_clickmenu.c）可以直接覆盖。 */
 int fvp_vm_synth_click_mask(FvpVM *vm, int release)

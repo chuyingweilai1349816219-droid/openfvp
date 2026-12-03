@@ -901,6 +901,43 @@ int fvp_vm_wheel_take(FvpVM *vm);
  * 该函数只决定「外壳按了哪个位」，不改变脚本或引擎语义。 */
 int fvp_vm_synth_click_mask(FvpVM *vm, int release);
 
+/* ── 输入位归一化（原版 `0x441680` = Input::Update 的别名规则） ─────────────
+ *
+ * 原版输入对象（= 全局 app[0x481368] + 0x120，见 0x43778A / 0x442F9F / 0x443206）
+ * 里有两张量：
+ *   输入对象 +0x308 = 原始键位掩码（物理键 / 鼠标键直接置位）
+ *   输入对象 +0x324 = 归一化掩码，InputGetState(34) 读的就是它（app+0x444）
+ * 归一化是两条别名规则 + 一条门槛，逐条对应指令：
+ *   0x44169E `test $0x90,%al` → 0x4416A2 `or $0x4`   ⇒ bit4(鼠标左)|bit7(回车) → bit2(确认)
+ *   0x4416B1 `test $0x60,%al` → 0x4416B5 `or $0x8`   ⇒ bit5(鼠标右)|bit6(ESC)  → bit3(取消)
+ *   0x4416BE `cmpb $0,0x338`   → 0x4416C7 `andl $0xFFFFFFFD` ⇒ 输入禁用时清 bit1(CTRL)
+ *
+ * 位号表（22 条 keyboard + 2 鼠标 + 2 派生）见 ref/exe-key-bits.json。
+ * 该函数是纯函数：raw 进、归一化后的掩码出，没有状态、不改 vm。 */
+#define FVP_IN_BIT_SHIFT     0u   /* VK_SHIFT      */
+#define FVP_IN_BIT_CTRL      1u   /* VK_CONTROL    */
+#define FVP_IN_BIT_CONFIRM   2u   /* 派生：bit4|bit7 */
+#define FVP_IN_BIT_CANCEL    3u   /* 派生：bit5|bit6 */
+#define FVP_IN_BIT_MOUSE_L   4u   /* 鼠标左键      */
+#define FVP_IN_BIT_MOUSE_R   5u   /* 鼠标右键      */
+#define FVP_IN_BIT_ESCAPE    6u   /* VK_ESCAPE     */
+#define FVP_IN_BIT_RETURN    7u   /* VK_RETURN     */
+#define FVP_IN_BIT_SPACE     8u   /* VK_SPACE      */
+#define FVP_IN_BIT_UP        9u
+#define FVP_IN_BIT_DOWN     10u
+#define FVP_IN_BIT_LEFT     11u
+#define FVP_IN_BIT_RIGHT    12u
+
+unsigned fvp_input_normalize(unsigned raw, int enabled);
+
+/* 按下 / 抬起边沿（原版 `0x4416DA..0x4416E4`）：
+ *   0x30C = 上一帧 0x324，0x324 = 本帧归一化掩码
+ *   down = (prev ^ cur) & cur      → 原版写入输入对象 +0x31C（= InputGetDown 的 app+0x43C）
+ *   up   = (prev ^ cur) & ~cur     → 原版写入输入对象 +0x320（= InputGetUp 的 app+0x440）
+ * 纯函数：prev/cur 都传归一化掩码（即本文件 fvp_input_normalize 的返回值）。 */
+void fvp_input_edges(unsigned prev_norm, unsigned cur_norm, unsigned *down,
+                     unsigned *up);
+
 /* 布尔表示与 jmpcond 判假的**唯一实现**（vm.c），单独暴露便于单测覆盖
  * typed_bool 模式（tests/test_typedbool.c）：
  *   fvp_vm_make_bool(vm, b)  -> 比较/逻辑/位测试的结果值

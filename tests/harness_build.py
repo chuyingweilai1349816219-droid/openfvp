@@ -140,6 +140,8 @@ def public_tools():
         'test_wheel': os.path.join(FVP, 'bin', 'test_wheel.exe'),
         'test_clickmenu': os.path.join(FVP, 'bin',
                                         'test_clickmenu.exe'),
+        'test_inputbits': os.path.join(FVP, 'bin',
+                                        'test_inputbits.exe'),
         'test_typedbool': os.path.join(FVP, 'bin',
                                         'test_typedbool.exe'),
         'test_windowmode': os.path.join(FVP, 'bin',
