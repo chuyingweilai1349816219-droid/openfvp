@@ -288,6 +288,9 @@ int main(int argc, char **argv)
     int in_n = 0;
     int in_idx = 0;
     int shot_text_max = 12;
+    /* --shot-text-from-step N：只在第 N 步之后才存"每帧文本截图"。
+     * 用途：回想（BACKLOG）这类界面在 3M 步之后才出现，前面的对话帧会先把上限吃光。 */
+    unsigned long long shot_text_from = 0;
     int shot_text_n = 0;
     /* -1 = 用引擎默认（chain），>=0 = 显式覆盖（0..4）。 */
     int sprite_anchor = -1; /* --sprite-anchor centre|exe|head|bottom|chain */
@@ -381,6 +384,8 @@ int main(int argc, char **argv)
             pause_len = strtol(argv[++i], NULL, 0);
         } else if (strcmp(a, "--screenshot-text-dir") == 0 && i + 1 < argc) {
             shot_text_dir = argv[++i];
+        } else if (strcmp(a, "--shot-text-from-step") == 0 && i + 1 < argc) {
+            shot_text_from = strtoull(argv[++i], NULL, 0);
         } else if (strcmp(a, "--screenshot-text-max") == 0 && i + 1 < argc) {
             shot_text_max = (int)strtol(argv[++i], NULL, 0);
         } else if (strcmp(a, "--sprite-anchor") == 0 && i + 1 < argc) {
@@ -871,7 +876,8 @@ int main(int argc, char **argv)
                     if (shot_text_dir != NULL && shot_text_n < shot_text_max) {
                         unsigned long long fr2 = 0, tx2 = 0, tp2 = 0;
 
-                        if (gfx_stats_snapshot(&fr2, &tx2, &tp2) && tx2 > 0) {
+                        if (gfx_stats_snapshot(&fr2, &tx2, &tp2) && tx2 > 0 &&
+                            vm.steps >= shot_text_from) {
                             int cw3 = 0;
                             int ch3 = 0;
                             const uint32_t *px3 =
