@@ -4025,6 +4025,13 @@ int WINAPI WinMain(HINSTANCE inst, HINSTANCE prev, LPSTR cmdline, int show)
     int exit_script = 0;
     FvpTitleMenu title;
     int title_active = 0;
+    /* 外壳模型（第 438 轮）：点了标题项后，要在接下来若干帧里把"选中位"喂给脚本。
+     * 依据：脚本没有菜单 API（TitleMenu(141) 在 0x437950 就是 `ret $0x4`），
+     * 它靠输入位判断选中（`0x59C5A..0x59C65` 的 test(2) / test(8)），
+     * 实测只有 bit2(0x4) / bit8(0x100) 能让标题进入"选中项 1 → 剧情"
+     * （tests/verify_title_advance.py）。原版是引擎 UI 派发层按命中项给不同的位，
+     * 目前我们只知道项 1 的位，故只映射 New Game。 */
+    uint64_t title_confirm_until = 0;
     int title_picked = -1;
     int title_hover = -1;
     const FvpTitleProfile *title_profile = NULL;
@@ -5133,6 +5140,14 @@ int WINAPI WinMain(HINSTANCE inst, HINSTANCE prev, LPSTR cmdline, int show)
                 if (pick != FVP_TITLE_CONTINUE) {
                     title_done = 1;
                 }
+                if (pick == FVP_TITLE_NEW_GAME) {
+                    /* 给脚本喂"选中项 1"的输入位（外壳模型，见变量注释）。
+                     * 用 script_mask/script_until 这条**已验证**的通道（headless
+                     * 的 --input-script 走的就是它）：frame_click_mask 只在"点击
+                     * 武装"窗口内被 synth 读取，实测喂不进去（第 438 轮）。 */
+                    vm.script_mask = 0x4;
+                    vm.script_until = vm.steps + 400000u;
+                }
                 fvp_logf("title: picked %s (item %d at %d ms)",
                          fvp_title_label(pick), pick,
                          (int)((now - title_shown_at) * 1000.0));
@@ -5629,6 +5644,10 @@ int WINAPI WinMain(HINSTANCE inst, HINSTANCE prev, LPSTR cmdline, int show)
                     opts.click_index % opts.menu_every == 0) {
                     vm.click_mask = (vm.click_mask > 0 ? vm.click_mask : 1) | 0x200;
                 }
+                if (vm.steps < title_confirm_until) {
+                    /* 外壳模型：把标题"选中位"（bit2）并进本帧掩码。 */
+                    vm.click_mask |= 0x4;
+                }
                 vm.frame_click_mask = vm.click_mask > 0 ? vm.click_mask : 1;
                 click_hold_until = vm.steps +
                                   (uint64_t)opts.click_hold_steps;
@@ -5688,6 +5707,9 @@ int WINAPI WinMain(HINSTANCE inst, HINSTANCE prev, LPSTR cmdline, int show)
             /* --click-hold-steps：在保持窗口内继续让脚本看到按下（跨帧）。 */
             if (vm.steps < click_hold_until) {
                 vm.frame_click_mask = vm.click_mask > 0 ? vm.click_mask : 1;
+            }
+            if (vm.steps < title_confirm_until) {
+                /* 旧路径保留（script_until 覆盖时这里不生效，见上）。 */
             }
             if (click_polled) {
                 click_armed = 0;

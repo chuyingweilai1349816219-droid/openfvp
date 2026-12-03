@@ -362,6 +362,12 @@ def build_steps(args):
                       [PY, os.path.join(HERE, 'verify_wheel_delivery.py')], 900,
                       note='InputGetWheel delta reaches the script'))
 
+    # 4h10y. title advance: which input bit makes the title menu select item 1
+    #        (bit2/bit8 do; bit3..bit7 do not; bit9 opens the system menu)
+    steps.append(Step('verify_title_advance.py',
+                      [PY, os.path.join(HERE, 'verify_title_advance.py')], 1200,
+                      note='bit2/bit8 -> g101=1 + story text'))
+
     # 4h11a. BACKLOG render: the root-prim-as-group fix (round 423) makes the
     #        recall screen actually appear in headless frames
     steps.append(Step('verify_backlog_render.py',
