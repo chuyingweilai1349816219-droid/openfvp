@@ -4,6 +4,25 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-03（五百四十续）：桌面壳 0 次 TextPrint vs headless 41 次
+
+第 405 轮（实现阶段第 68 轮）：
+
+- **决定性对照**：同一脚本、同一掩码语义下
+  | 环境 | `gfx_text_append` | `TextPrint(123)` |
+  |---|---:|---:|
+  | headless 900k 步 | **41 次** | 有（层 0 出正文） |
+  | 桌面壳 20 s | **0 次** | **0 次** |
+  ⇒ 桌面画面空**不是渲染层 bug**：`text_visible(层 0)=0` 只是因为**脚本没走到发文本那一步**（停在标题）。
+- **试了 step 级按住**（新选项 `--click-hold-steps N`，默认 800；`click_hold_until` 跨帧保持
+  `frame_click_mask`）：`--click-hold-steps 2000` 下 `TextPrint` **仍为 0** ⇒ 不是"按住时间不够"。
+- **结论**：阻塞点仍是**标题选择** —— 脚本用 `InputGetDown(位3|位1) → ControlPulse(9)`，
+  而 pulse 需要引擎 UI 派发层（exe `0x43f6df` 段），我们没有（第 401/402 轮）。
+- `?` 下一步：放弃"让桌面壳自己点"的路线，改用**明确标注的调试通道** `--start-story`
+  （选完后由引擎对 pc 落在标题函数区间的线程发 `ThreadExit`，等价脚本 `0x59C86→0x59E48→0x58198`
+  链里的 `ThreadExit(9)`；文档标为**外壳模型**）。
+- **回归**：`tests/compare.py` **PASS**；`verify_win32_shell` **9/9**（新选项默认值不改变既有行为）。
+
 ## [未发布] — 2026-12-03（五百三十九续）：卡在 `text_visible(层 0)==0`，图元本身没问题
 
 第 404 轮（实现阶段第 67 轮）：

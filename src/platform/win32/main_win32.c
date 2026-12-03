@@ -239,6 +239,10 @@ typedef struct Options {
     int menu_at_ms;
     int menu_every;
     int click_index;
+    /* --click-hold-steps N：合成点击的掩码在 VM 里保持 N 步（默认 800）。
+     * 桌面壳原来只在"武装"的那一帧给 frame_click_mask，脚本的 12 个 InputGetState
+     * 位轮询很难在同一帧里都看到位；headless 用 step 级 hold（800/2000）才跑通剧情。 */
+    int click_hold_steps;
     /* --key-mask N：把 InputGetState(34) 的位掩码固定成 N（诊断用）。
      * 原版引擎把输入子系统采到的键位掩码交给脚本；脚本用它判断"右键/菜单键
      * 有没有按下"（系统菜单打开点在 0x5B596：`InputGetState` 与 `InputGetDown`
@@ -804,6 +808,7 @@ static void defaults(Options *o)
     o->menu_at_ms = 0;
     o->menu_every = 4;
     o->click_index = 0;
+    o->click_hold_steps = 800;
     o->key_mask = 0;
     o->skip_to_story = 0;
     o->click_xy_set = 0;
@@ -1120,6 +1125,10 @@ static int parse_args(int argc, wchar_t **argv, Options *o)
             int ms = _wtoi(argv[++i]);
 
             o->auto_click_ms = ms < 50 ? 50 : (ms > 60000 ? 60000 : ms);
+        } else if (wcscmp(a, L"--click-hold-steps") == 0 && i + 1 < argc) {
+            int n = _wtoi(argv[++i]);
+
+            o->click_hold_steps = n < 1 ? 1 : n;
         } else if (wcscmp(a, L"--menu-at-ms") == 0 && i + 1 < argc) {
             o->menu_at_ms = _wtoi(argv[++i]);
         } else if (wcscmp(a, L"--menu-every") == 0 && i + 1 < argc) {
@@ -3989,6 +3998,7 @@ int WINAPI WinMain(HINSTANCE inst, HINSTANCE prev, LPSTR cmdline, int show)
     double text_hold_until = 0.0;
     int click_armed = 0;
     double click_armed_at = 0.0;
+    uint64_t click_hold_until = 0; /* --click-hold-steps：掩码保持到该步 */
     int shot_text_count = 0;   /* --shot-on-text 计数 */
     int last_ntext = 0;
     int shot_quit = 0;
@@ -5595,6 +5605,8 @@ int WINAPI WinMain(HINSTANCE inst, HINSTANCE prev, LPSTR cmdline, int show)
                     vm.click_mask = (vm.click_mask > 0 ? vm.click_mask : 1) | 0x200;
                 }
                 vm.frame_click_mask = vm.click_mask > 0 ? vm.click_mask : 1;
+                click_hold_until = vm.steps +
+                                  (uint64_t)opts.click_hold_steps;
                 /* 诊断 FVP_DBG_CLICK=1：每次"点击武装"时把当前掩码打出来，
                  * 回答"--input-script 的掩码到底有没有进 frame_click_mask"。 */
                 if (getenv("FVP_DBG_CLICK") != NULL) {
@@ -5648,6 +5660,10 @@ int WINAPI WinMain(HINSTANCE inst, HINSTANCE prev, LPSTR cmdline, int show)
             }
             vm.prev_frame_click_mask = vm.frame_click_mask;
             vm.frame_click_mask = 0;
+            /* --click-hold-steps：在保持窗口内继续让脚本看到按下（跨帧）。 */
+            if (vm.steps < click_hold_until) {
+                vm.frame_click_mask = vm.click_mask > 0 ? vm.click_mask : 1;
+            }
             if (click_polled) {
                 click_armed = 0;
                 fvp_logf("input: click consumed by InputGetDown at steps=%llu",

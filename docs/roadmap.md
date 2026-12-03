@@ -1112,3 +1112,14 @@ MISSING              0
   实际图元正常、窗口内容为空。
 - `?` 下一步：读 `text_visible()` 判据与 `TextPrint/TextOut` 写入路径，查 `TextOutSize(a=5,b=4)` 后窗口为何仍空。
 
+
+### 第 405 轮：桌面壳 0 次 TextPrint vs headless 41 次（阻塞点确实是标题选择）
+
+- 对照：headless 900k 步 → `gfx_text_append` **41 次**（层 0 有正文）；桌面壳 20 s → **0 次**。
+  ⇒ 桌面画面空**不是渲染 bug**，是脚本没走到发文本那一步（停在标题选择）。
+- 试了 step 级按住 `--click-hold-steps`（默认 800，跨帧保持 `frame_click_mask`）：
+  `--click-hold-steps 2000` 下 `TextPrint` 仍 0 ⇒ 不是"按住不够久"。
+- 结论：阻塞点仍是标题选择 = `ControlPulse` 缺引擎 UI 派发层（第 401/402 轮）。
+- `?` 下一步：改用**明确标注的调试通道** `--start-story`（选完同时结束标题线程，按第 399 轮证据
+  `ThreadExit(9)`），让桌面壳进入正文；文档标明是外壳模型。
+

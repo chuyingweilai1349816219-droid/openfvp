@@ -5519,6 +5519,10 @@ void gfx_text_append(Gfx *g, int layer, const char *utf8)
     }
     tw->lines[tw->nlines] = body;
     tw->nlines++;
+    if (getenv("FVP_DBG_TEXTPRINT") != NULL) {
+        fprintf(stderr, "textappend layer=%d len=%d nlines=%d used=%d text=\"%.40s\"\n",
+                layer, (int)strlen(body), (int)tw->nlines, (int)tw->used, body);
+    }
     /* 逐字显示：新的一行从"尚未显示"的状态开始，等 gfx_text_advance() 推进。
      * total_chars 统计的是**整个窗口**的字符数（历史行也算），这样裁剪预算
      * 能按行顺序正确扣减。关闭时（默认）shown 直接跟上 total，绘制逻辑不看
