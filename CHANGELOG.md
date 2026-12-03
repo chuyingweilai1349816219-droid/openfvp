@@ -4,6 +4,21 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-03（五百五十二续）：全套 182 passed / 0 failed / 4 skipped；门禁维护纪律成文
+
+第 417 轮（实现阶段第 80 轮，**里程碑**）：
+
+- **端到端复跑**：`tests/run_all.py` → **182 passed, 0 failed, 4 skipped in 1581.5 s**（`OVERALL: PASS`）。
+  对比第 413 轮首次跑的 `172 passed, 10 failed, 4 skipped`：**10 个红全部消掉**。
+- **没有取巧**：未删门禁、未改冻结基线（`ref/ref-900k.txt`、`tests/original-baseline.json`、像素基线
+  289 px / PSNR 49.95 / SSIM 0.99971 均未动）。10 个红按四类根因修掉：
+  ①钉死历史快照（threads/exe_frames/null_unset/wrapper_lift/straightline ×2）、
+  ②环境缺 numpy（system_menu/quick_bar）、③时间相关装饰层（multigame）、
+  ④基线违反自身 rule（straightline 两份 JSON 重建 63→62 / 26→25）。
+- **纪律成文**：`docs/testing.md` 新增 §12「门禁维护纪律」，四条规则 + 本次结果快照。
+- **诚实边界**：0 failed 含 **4 skip**（缺 numpy/资产），不是"186 项全绿"；
+  这些门禁保证的是自洽性，不等于与原版像素级相同；本轮未推进游戏本身。
+
 ## [未发布] — 2026-12-03（五百五十一续）：最后一个红修好 —— 差异来自右下角动画粒子
 
 第 416 轮（实现阶段第 79 轮）：

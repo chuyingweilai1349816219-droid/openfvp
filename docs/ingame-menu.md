@@ -4616,3 +4616,32 @@ verify_multigame: PASS (3 game(s))
 `verify_null_unset`、`verify_exe_frames`、`verify_straightline_sequences`、`verify_straightline_tables`、
 `verify_system_menu`、`verify_quick_bar`、`verify_hoshimemo_dialogue`、`verify_multigame`。
 （整套 `run_all.py` 的端到端复跑留给下一轮，避免"改一处跑半小时"的循环。）
+
+### 83 第 417 轮：**全套 0 failed**（182 passed / 4 skipped）+ 门禁维护纪律成文
+
+**一、端到端复跑结果**
+
+```
+182 passed, 0 failed, 4 skipped in 1581.5 s     OVERALL: PASS
+```
+
+对比第 413 轮首次跑出来的 `172 passed, 10 failed, 4 skipped` —— **10 个红全部消掉**，
+且全程没有靠"删门禁/改冻结基线"取巧：冻结基线（`ref/ref-900k.txt`、`tests/original-baseline.json`、
+像素基线）**一处未动**。
+
+**二、门禁维护纪律写成文档**
+
+在 `docs/testing.md` 新增 §12，把这次 10 个红的教训固化为四条：
+
+1. **钉语义，不钉历史快照**（前缀 / 下限 / 结构断言 / 从权威 JSON 实时统计）；
+2. **环境缺依赖要 SKIP 不要 FAIL**（numpy/Pillow）；
+3. **像素比较要排除随时间变化的层**（右下角 55×50 装饰粒子，坐标写进注释）；
+4. **基线违反自身 rule 时重建基线**（`0x36086` 含 pushfloat，与 rule 矛盾 → 63→62 / 26→25）。
+
+**三、诚实边界**
+
+- 0 failed 的含义是"**186 项里能跑的都跑过了、没有失败**"，其中有 **4 项 skip**（缺 numpy/资产等），
+  不是"186 项全绿"；
+- 这些门禁保证的是**我们自己的语义/渲染/索引一致性**，不等于"与原版像素级相同"——
+  像素级对照仍只在冻结的 289 px / PSNR 49.95 / SSIM 0.99971 那组基线上；
+- 本轮没有推进游戏本身。

@@ -540,3 +540,57 @@ headless 之所以 900k 步 0 行文本，是 `0x5834A` 的 `MotionAlphaTest(44)
 | `verify_menu_confirm.py` | 回字节码核对：`global[153]` 的 8 处写入值是 **1..8**（不是 0..7）；8 个确认门都在 `InputGetDown` 的 bit1\|bit3 上；只有 undo/title/exit 走确认框 `0x577C8`，其动作分别是 `Load(903)` / `Load(901)` / `menu_byebye`；菜单函数体内 **0 处** `Load(40)`/`SaveWrite(96)` | 系统菜单是「按下 → per-item 门 → 三个确认框动作」的状态机（[ingame-menu.md](ingame-menu.md) 附六）。上一轮把 `global[153]` 记成 0..7 的悬停索引，这一版用字节码把它钉成 1..8 |
 
 套件步数因此从 **145 → 147 → 148**；`tests/run_all.py --list` 里可以直接看到这些条 `ready`。
+## 12. 门禁维护纪律（2026-12-03，第 413–416 轮总结）
+
+一次全套 `run_all.py` 暴露了 **10 个红**，逐个查下来**没有一个是引擎回归**，
+全部是门禁自身的问题。于是把教训写成四条规则，后续新增/修改门禁必须遵守。
+
+### 12.1 钉语义，不钉历史快照
+
+坏例子（真实出现过）：
+
+| 门禁 | 曾经写死 | 后果 |
+|---|---|---|
+| `verify_threads` | 2M 步文本"逐字节等于 `ref-2m.txt`" | 引擎走得更远（451→732 行、前 450 行仍逐字节相同）→ 误报回归 |
+| `verify_exe_frames` | "250 行 / 8158 字节" | 同上 |
+| `verify_null_unset` | "115/124 行、多走 10 行" | 同上 |
+| `verify_script_wrapper_lift` | `WANT_A=1968 / WANT_G=281` | A 率上升（现 2117/132）→ 误报 |
+
+改法：**前缀语义**（`got.startswith(want)`）、**下限 + 结构断言**（≥N 行、恰好 1 行幽灵、
+三类键齐全）、**从权威 JSON 实时统计**。冻结基线（`ref/ref-900k.txt`、
+`tests/original-baseline.json`、像素基线）仍然一处不动 —— 它们钉的是**原版行为**，不是我们的进度。
+
+### 12.2 环境缺依赖要 SKIP，不要 FAIL
+
+`verify_system_menu` / `verify_quick_bar` 需要 numpy/Pillow 读截图；`out/pyenv` 里没有 numpy 时
+它们**红**，但那是环境问题。改法：捕获 `No module named …` → `SKIP`（与
+`verify_portrait_placement.py` 一致），并打印缺什么。
+
+### 12.3 像素比较要排除"随时间变化的层"
+
+`verify_multigame` 的 hover 判定要求"差异 100% 落在标题行带内"。实际有 2738/44930 像素在带外，
+bbox 三次重试**完全一致**（`x 1730..1784 / y 885..934`，55×50）—— 那是右下角**会飘动的装饰粒子**。
+两张帧来自不同时刻，粒子相位必然不同。改法：**显式排除该区域并把坐标写进注释**；
+排除后断言反而更严格（42192/42192）。
+
+### 12.4 基线违反自身 rule 时，重建基线而不是迁就它
+
+两份 `ref/script-purposes-{sequences,tables}.json` 的记录里 `rule` 明写
+"`pushfloat` 整条不收"，可条目 `0x36086` 却含 2 条 `pushfloat` ⇒ **基线自相矛盾**。
+按 `--check` 重算后该条被排除（63→62、26→25）。处置：**重建基线并把理由写进 CHANGELOG**，
+同时把门禁里的写死计数改成"读 JSON + 下限"。
+
+### 12.5 结果（2026-12-03 实测）
+
+按上面四条改完后，整套 `tests/run_all.py` 端到端复跑：
+
+```
+182 passed, 0 failed, 4 skipped in 1581.5 s     OVERALL: PASS
+```
+
+（此前一次是 `172 passed, 10 failed, 4 skipped`。）
+
+### 12.6 一条实务规则：先跑最便宜的
+
+全套 186 项要 30 分钟。修门禁时按耗时排序（4 s 的先跑），避免"改一处等半小时"。
+

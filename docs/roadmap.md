@@ -1233,3 +1233,11 @@ MISSING              0
   `all hover pixels are in the hovered row band (42192 of 42192)` ⇒ `verify_multigame: PASS (3 game(s))`。
 - 自 413 轮起修的 10 个门禁现已全部通过；整套 `run_all` 端到端复跑留待下一轮。
 
+
+### 第 417 轮：全套 182 passed / 0 failed / 4 skipped（pass）
+
+- 端到端 `run_all.py`：**182 passed, 0 failed, 4 skipped**（1581.5 s），对比第 413 轮的 172/10/4。
+- 没有删门禁、没有改冻结基线；10 个红全部按"度量错位 / 环境缺依赖 / 时间相关层 / 基线自相矛盾"四类修掉。
+- `docs/testing.md` 新增 §12「门禁维护纪律」把四条规则成文，并记录本次结果快照。
+- 诚实边界：0 failed 含 4 skip；保证的是自洽性，不等于与原版像素级相同。
+
