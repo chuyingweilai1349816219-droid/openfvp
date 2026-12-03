@@ -1275,3 +1275,13 @@ MISSING              0
 - 但截图**仍然全黑** ⇒ 问题在 **gfx 合成**这一段：`?` 下一步打印 `stats.sprites`
   区分"图元被跳过"（sprites==0）与"blit 出黑图"（sprites>0）。
 
+
+### 第 420 轮：同一 FVPS 两壳渲染不同（矛盾定到 headless 渲染路径）
+
+- 新诊断 `FVP_DBG_SPRITES=1`：3,029,000 步 headless 渲染 `sprites=23 compo_builds=23`
+  ⇒ 合成发生了，不是"图元被跳过"。
+- 决定性对照（同一份 `bl419c.fvps`）：桌面 `--scene` 平均亮度 **139.91**（1080 行全非黑，天台背景完整）；
+  headless 同步状态 **7.57**（只有底部一条）⇒ **两壳渲染结果不同，场景数据无问题**。
+- ⇒ 之前所有"黑屏"都归到 **headless 渲染路径**这一个点：`?` 下一步查
+  `gfx_canvas()` 与 `gfx_render()` 是否同一块画布 / headless 是否在导出后又清屏。
+

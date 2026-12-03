@@ -4779,3 +4779,38 @@ ord=59      id=850 (type=1 组)
 `?` 下一步（很具体）：在 `gfx_render()` 之后打印 `stats.sprites`（本帧实际合成的 sprite 数）：
 - 若 `sprites == 0` ⇒ 落在"图元被跳过"的分支（读 `render_sprite` 的 early-return 条件）；
 - 若 `sprites > 0` ⇒ 落在"blit 出黑图"（查 `graph/bl_sheet` 的解码/帧号）。
+
+### 87 第 420 轮：**两个壳对同一份 FVPS 渲染结果不同** —— 矛盾定到"headless 渲染路径"
+
+**一、先量 sprite 合成数（新诊断）**
+
+`FVP_DBG_SPRITES=1` 在 headless 收尾打印 `gfx_stats()`：
+
+```
+stats: sprites=23 texts=0 ndraw=0 image_loads=154 cache_hits=94 compo_builds=23 resize_hits=0
+```
+
+⇒ 渲染确实合成了 **23 个 sprite**（不是"图元被跳过"）。
+
+**二、决定性对照：同一份 FVPS 给两个壳**
+
+用 3,029,000 步导出的 `out/bl419c.fvps`：
+
+| 渲染方式 | 平均亮度 | 非黑行数 | 画面 |
+|---|---:|---:|---|
+| **桌面壳** `fvp.exe --scene out/bl419c.fvps` | **139.91** | **1080 / 1080** | 天台背景（云 + 栏杆 + 地面）整屏可见 |
+| **headless**（同一步状态） | **7.57** | 215 / 1080 | 几乎全黑，只有底部一条装饰 |
+
+⇒ **同一份场景数据，两个壳画出来完全不同**。场景数据没问题（桌面壳能画出天台背景），
+问题在 **headless 的渲染路径**。
+
+**三、这解释了之前所有的"黑屏"**
+
+- 第 418 轮以为"回想界面没画"：其实是 headless 连**背景**都没画（桌面壳同状态能画）；
+- 第 419 轮以为"面板图槽为空"：窗口外采样 + headless 渲染问题叠加。
+
+`?` 下一步（缩短到一处）：对比两个壳的渲染入口 ——
+桌面 `--scene` 路径会**先按名字重新加载所有图槽**再渲染；headless 是**跑 VM 途中渲染**。
+重点查 headless 里 `gfx_render()` 前的状态：①`gfx_stats` 里 `sprites=23` 说明走了合成，
+②但画布近乎全黑，怀疑 `gfx_canvas()` 拿到的画布与 `gfx_render()` 写的不是同一块，
+或 headless 的 `gfx_scene_export` 之后又做了一次清屏。

@@ -945,6 +945,17 @@ int main(int argc, char **argv)
                     dump_scene);
         }
     }
+    if (gfx != NULL && getenv("FVP_DBG_SPRITES") != NULL) {
+        const GfxStats *st = gfx_stats(gfx);
+
+        if (st != NULL) {
+            fprintf(stderr,
+                    "stats: sprites=%d texts=%d ndraw=%d image_loads=%d "
+                    "cache_hits=%d compo_builds=%d resize_hits=%d\n",
+                    st->sprites, st->texts, (int)0, st->image_loads,
+                    st->cache_hits, st->compo_builds, st->resize_cache_hits);
+        }
+    }
     printf("headless: primhit=%llu/%llu threadnext=%llu motion_active=%d "
            "steps=%llu in %.1f ms\n",
            (unsigned long long)vm.prim_hit_calls,
