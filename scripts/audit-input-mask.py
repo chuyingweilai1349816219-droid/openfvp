@@ -109,15 +109,42 @@ def audit(rows):
             'fields_touched': '0x308（不是 0x43C）',
         },
         'question': 'engine+0x43C 的每一位对应哪个按键？',
-        'answer': '本 exe 的 .text 里**没有**对 0x43C 的写点（只有 2 个读点：'
-                  '0x4310A4 的 TextSkip 测试、0x437770 的输入查询 handler）。'
-                  '键→位机制本身在 0x441610 家族里，但它操作的是 engine+0x308，'
-                  '不是 0x43C。所以 **0x43C 的值来自 exe 之外**（原版外壳/加载器/'
-                  '外部钩子），静态分析拿不到"位 ↔ 按键"的映射。',
-        'impact': 'TextSkip(127) 的消费者（0x431084）在语义上已经清楚，但要真正'
-                  '实现"操作上一样"，需要这个位映射；目前只能把它记为"已逆清、'
-                  '缺映射、未实现"。本引擎的合成输入掩码 click_mask=0x0B 因此继续'
-                  '是一个**显式的引擎侧输入模型**，不是从原版抄来的常量。',
+        'answer': '【2026-12-03 第 442 轮更正】上面"值来自 exe 之外"的结论是错的：'
+                  '0x43C **有**写点。0x43C 是全局 app[0x481368] 的绝对偏移，等于'
+                  '输入子对象（app+0x120）的相对偏移 +0x31C；写入在 `0x4416EF '
+                  'mov %edx,0x31C(%esi)`（esi = app+0x120），由每帧 Input::Update()'
+                  '（`0x441680`，调用点 `0x43F62E`）算成"按下边沿"掩码。'
+                  '本审计只按字面量 0x43c 搜，所以"直接写点 = 0"这一条是对的，'
+                  '但由它推出的"值来自 exe 之外"不成立。'
+                  '键↔位映射表在输入对象 +0x00（int8[256]，默认 -1，构造点 '
+                  '`0x442490`，查询 `0x441610`），完整表见 ref/exe-key-bits.json。',
+        'correction': {
+            'round': 442,
+            'why_old_was_wrong': '审计按字面量 0x43c 搜读写点；真正的写入用了相对基址 '
+                                 '0x31C（基址 = app+0x120，见 0x43778A / 0x442F9F）',
+            'evidence': [
+                '0x437784 mov 0x481368,%ecx / 0x43778a add $0x120,%ecx / '
+                '0x437790 call 0x441640',
+                '0x441686 mov 0x324(%esi),%eax / 0x44168c mov %eax,0x30c(%esi)',
+                '0x441692 mov 0x308(%esi),%eax / 0x441698 mov %eax,0x324(%esi)',
+                '0x4416da xor %eax,%ecx / 0x4416de and %eax,%edx / '
+                '0x4416ef mov %edx,0x31c(%esi)',
+                '0x437770 mov 0x43c(%ecx),%edx  =>  0x43c - 0x120 = 0x31c',
+            ],
+            'field_map': {
+                'app+0x43c': 'input+0x31c pressed edges (InputGetDown 31)',
+                'app+0x440': 'input+0x320 released edges (InputGetUp 35)',
+                'app+0x444': 'input+0x324 normalized state (InputGetState 34)',
+                'app+0x448': 'input+0x328 cumulative held (InputGetRepeat 33)',
+                'app+0x454': 'input+0x334 wheel accumulator (InputGetWheel 36)',
+            },
+        },
+        'impact': 'TextSkip(127) 的消费者（0x431084）在语义上已经清楚；"位 ↔ 按键"的'
+                  '映射也已在第 442 轮定死（见 correction 与 ref/exe-key-bits.json）。'
+                  '本引擎的合成输入掩码 click_mask 现在可以判定：0x0B 这个默认值是'
+                  '语义不对的自造常量（按 keymap 表 = SHIFT + CTRL + "取消"位，不含确认位）；'
+                  '真实点击是 bit4（鼠标左）/ bit7（回车），由 `0x441680` 归一化成 bit2。'
+                  'C 侧的归一化已在第 443 轮落地（fvp_input_normalize）。',
         'side_facts': [
             'FVPKernel.dll 只 import KERNEL32（console/file/heap），且 iroseka_HD.exe '
             '不 import 它 —— 它不是输入/渲染内核，与本模型无关',

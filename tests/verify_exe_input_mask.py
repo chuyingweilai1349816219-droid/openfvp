@@ -7,12 +7,18 @@
 本门禁断言这个问题的**证据状态**：
 
   1. 重新审计 == 基线（逐字节）；
-  2. `engine+0x43C` 在 .text 里**只有 2 个读点、0 个写点**（0x4310A4 / 0x437770）；
+  2. `engine+0x43C` 在 .text 里**只有 2 个字面量读点、0 个字面量写点**
+     （0x4310A4 / 0x437770）；
   3. 键→位机制本身存在（`0x441610` 家族：读映射表 → `shl %cl,%edx` → `and/not`
-     结构字段），但它操作的是 `engine+0x308`，不是 `0x43C`；
-  4. 由此结论冻结为"0x43C 的值来自 exe 之外，位映射静态拿不到"，
-     所以本引擎的合成输入掩码 `click_mask` 是**显式的引擎侧输入模型**；
-  5. C 侧：`vm.click_mask` 字段仍然存在（门禁防止有人把它当成从原版抄来的常量）。
+     结构字段），它操作的是 `engine+0x308`（原始掩码）；
+  4. **2026-12-03 第 442 轮更正**：0x43C 并不是"来自 exe 之外"——它是全局
+     `app[0x481368]` 的绝对偏移，等于输入子对象（`app+0x120`）的 `+0x31C`，
+     写入在 `0x4416EF mov %edx,0x31C(%esi)`（相对基址写入，所以按字面量搜不到）。
+     本门禁现在断言**更正后的结论**：correction 证据、field_map 五条换算；
+  5. 位号表落成数据 `ref/exe-key-bits.json`（22 条 keymap + 鼠标 bit4/bit5 +
+     别名 bit2/bit3），门禁逐条核对；
+  6. C 侧：归一化已落地（`fvp_input_normalize` / `fvp_input_edges` 在
+     `src/vm.h` 有声明），`click_mask` 不再是"没有依据的自造常量"。
 
 缺 `work/iroseka_HD.asm` 时 SKIP 并返回 0。
 
@@ -83,24 +89,54 @@ def main():
     check('0x308' in (kb.get('fields_touched') or ''),
           'keybit 写明作用字段是 0x308')
 
-    print('== 4. 结论冻结为"0x43C 来自 exe 之外" ==')
+    print('== 4. 更正后的结论：0x43C 就是输入对象 +0x31C ==')
     ans = ref.get('answer') or ''
-    check('没有' in ans and '0x43C' in ans, 'answer 写明 exe 里对 0x43C 没有写点')
-    check('exe 之外' in ans, 'answer 写明值来自 exe 之外')
+    check('有' in ans and '0x4416EF' in ans, 'answer 写明 0x43C 的写点是 0x4416EF')
+    check('0x120' in ans, 'answer 写明基址是 app+0x120')
+    corr = ref.get('correction') or {}
+    ev = ' '.join(corr.get('evidence') or [])
+    check('0x4416ef' in ev.lower(), 'correction 证据里列出 0x4416EF（相对基址写入）')
+    fmap = corr.get('field_map') or {}
+    check(fmap.get('app+0x43c', '').find('0x31c') >= 0,
+          'field_map 写明 app+0x43C = input+0x31C')
+    check(len(fmap) >= 5, 'field_map 至少 5 条（Down/Up/State/Repeat/Wheel）')
     imp = ref.get('impact') or ''
     check('click_mask' in imp, 'impact 提到本引擎的合成 click_mask')
+    check('bit4' in imp or '0x10' in imp, 'impact 写明真实点击是 bit4/bit7')
     side = ' '.join(ref.get('side_facts') or [])
     check('FVPKernel.dll' in side, '记录 FVPKernel.dll 与输入模型无关')
     check('GetAsyncKeyState' in side, '记录 exe 不直接轮询键盘（无 GetAsyncKeyState）')
 
-    print('== 5. C 侧：click_mask 仍是显式输入模型 ==')
+    print('== 5. 位号表落成 ref/exe-key-bits.json（22 条 + 鼠标 + 别名） ==')
+    keybits_path = os.path.join(FVP, 'ref', 'exe-key-bits.json')
+    check(os.path.isfile(keybits_path), 'ref/exe-key-bits.json 存在')
+    if os.path.isfile(keybits_path):
+        kbj = json.loads(io.open(keybits_path, encoding='utf-8').read())
+        ent = (kbj.get('keymap') or {}).get('entries') or []
+        check(len(ent) == 22, 'keymap 条目 22 条（实际 %d）' % len(ent))
+        bits = sorted(e['bit'] for e in ent)
+        check(bits == sorted(set(bits)) and bits[0] == 0 and bits[-1] == 25,
+              '位号覆盖 0..25 且不重复（实际 %r）' % (bits,))
+        nk = {e['bit'] for e in kbj.get('non_keymap_bits') or []}
+        check(nk == {4, 5}, '鼠标直置位是 bit4/bit5（实际 %r）' % (sorted(nk),))
+        dv = {e['bit']: e['from'] for e in kbj.get('derived_bits') or []}
+        check(dv.get(2) == ['bit4', 'bit7'], 'bit2(确认) 来自 bit4|bit7（实际 %r）'
+              % (dv.get(2),))
+        check(dv.get(3) == ['bit5', 'bit6'], 'bit3(取消) 来自 bit5|bit6（实际 %r）'
+              % (dv.get(3),))
+
+    print('== 6. C 侧：归一化已落地（第 443 轮） ==')
     vmh = io.open(VM_H, encoding='utf-8', errors='replace').read()
     check('click_mask' in vmh, 'src/vm.h 里有 click_mask 字段')
+    check('fvp_input_normalize' in vmh, 'src/vm.h 声明 fvp_input_normalize')
+    check('fvp_input_edges' in vmh, 'src/vm.h 声明 fvp_input_edges')
 
     if fails:
         print('\nFAIL: %d 项不满足' % len(fails))
         return 1
-    print('\nOK: engine+0x43C 的引用点审计（2 读 0 写）与"位映射来自 exe 之外"的结论已冻结')
+    print('\nOK: 0x43C = 输入对象 +0x31C（直接写点 0 个、相对基址写点 0x4416EF）；'
+          '位号表 22 条 + 鼠标 bit4/bit5 + 别名 bit2/bit3 已冻结为数据；'
+          'C 侧归一化已实现')
     return 0
 
 

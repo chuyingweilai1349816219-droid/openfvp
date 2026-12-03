@@ -1,15 +1,12 @@
 {
- "answer": "【2026-12-03 更正】上面的结论是错的：**0x43C 有写点**。0x43C 是全局 app[0x481368] 的绝对偏移，等于输入子对象（app+0x120）的相对偏移 +0x31C；写入在 `0x4416EF mov %edx,0x31C(%esi)`（esi = app+0x120），由每帧 Input::Update()（`0x441680`，调用点 `0x43F62E`）算成\"按下边沿\"掩码。原审计只搜了字面量 `0x43c`，所以漏掉这条\"以输入对象为基的相对偏移\"。键↔位的映射表在输入对象的 +0x00（`int8[256]`，默认 -1，构造点 `0x442490`；查询 `0x441610`），既不是 0x43C 也不是 exe 外部。",
+ "answer": "【2026-12-03 第 442 轮更正】上面\"值来自 exe 之外\"的结论是错的：0x43C **有**写点。0x43C 是全局 app[0x481368] 的绝对偏移，等于输入子对象（app+0x120）的相对偏移 +0x31C；写入在 `0x4416EF mov %edx,0x31C(%esi)`（esi = app+0x120），由每帧 Input::Update()（`0x441680`，调用点 `0x43F62E`）算成\"按下边沿\"掩码。本审计只按字面量 0x43c 搜，所以\"直接写点 = 0\"这一条是对的，但由它推出的\"值来自 exe 之外\"不成立。键↔位映射表在输入对象 +0x00（int8[256]，默认 -1，构造点 `0x442490`，查询 `0x441610`），完整表见 ref/exe-key-bits.json。",
  "correction": {
-  "date": "2026-12-03",
-  "round": 442,
-  "why_old_was_wrong": "审计按字面量 0x43c 搜读写点；真正的写在 0x4416EF 用了相对基址 0x31C（基址 = app+0x120，见 0x43778A / 0x442F9F 的 add $0x120）",
   "evidence": [
-   "0x437784 mov 0x481368,%ecx ; 0x43778a add $0x120,%ecx ; 0x437790 call 0x441640",
-   "0x441686 mov 0x324(%esi),%eax ; 0x44168c mov %eax,0x30c(%esi)",
-   "0x441692 mov 0x308(%esi),%eax ; 0x441698 mov %eax,0x324(%esi)",
-   "0x4416da xor %eax,%ecx ; 0x4416de and %eax,%edx ; 0x4416ef mov %edx,0x31c(%esi)",
-   "0x437770 mov 0x43c(%ecx),%edx  => 0x43c - 0x120 = 0x31c"
+   "0x437784 mov 0x481368,%ecx / 0x43778a add $0x120,%ecx / 0x437790 call 0x441640",
+   "0x441686 mov 0x324(%esi),%eax / 0x44168c mov %eax,0x30c(%esi)",
+   "0x441692 mov 0x308(%esi),%eax / 0x441698 mov %eax,0x324(%esi)",
+   "0x4416da xor %eax,%ecx / 0x4416de and %eax,%edx / 0x4416ef mov %edx,0x31c(%esi)",
+   "0x437770 mov 0x43c(%ecx),%edx  =>  0x43c - 0x120 = 0x31c"
   ],
   "field_map": {
    "app+0x43c": "input+0x31c pressed edges (InputGetDown 31)",
@@ -17,7 +14,9 @@
    "app+0x444": "input+0x324 normalized state (InputGetState 34)",
    "app+0x448": "input+0x328 cumulative held (InputGetRepeat 33)",
    "app+0x454": "input+0x334 wheel accumulator (InputGetWheel 36)"
-  }
+  },
+  "round": 442,
+  "why_old_was_wrong": "审计按字面量 0x43c 搜读写点；真正的写入用了相对基址 0x31C（基址 = app+0x120，见 0x43778A / 0x442F9F）"
  },
  "fields": {
   "0x308": {
@@ -29,7 +28,7 @@
    "writes": 0
   }
  },
- "impact": "TextSkip(127) 的消费者（0x431084）在语义上已经清楚；\"位 ↔ 按键\"的映射也已在 2026-12-03 定死（见 correction）。本引擎的合成输入掩码 click_mask=0x0B 现在可以判定为**语义不对**的自造常量：按 keymap 表，0x0B = SHIFT + CTRL + \"取消\"位，不含确认位；真实点击是 bit4（鼠标左）/ bit7（回车），由 0x441680 归一化成 bit2。修正计划见内部静态分析记录（不入公开仓库）。",
+ "impact": "TextSkip(127) 的消费者（0x431084）在语义上已经清楚；\"位 ↔ 按键\"的映射也已在第 442 轮定死（见 correction 与 ref/exe-key-bits.json）。本引擎的合成输入掩码 click_mask 现在可以判定：0x0B 这个默认值是语义不对的自造常量（按 keymap 表 = SHIFT + CTRL + \"取消\"位，不含确认位）；真实点击是 bit4（鼠标左）/ bit7（回车），由 `0x441680` 归一化成 bit2。C 侧的归一化已在第 443 轮落地（fvp_input_normalize）。",
  "keybit": {
   "fields_touched": "0x308（不是 0x43C）",
   "helper": "0x441610（键 → 位号 → 掩码；映射表按 this 索引）",
