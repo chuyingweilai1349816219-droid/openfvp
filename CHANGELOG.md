@@ -4,6 +4,26 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-04（五百七十六续）：主循环 / 消息泵 / 帧函数三层结构（M1-b 收尾，纯分析）
+
+第 446 轮：
+
+- **主循环 = 消息泵 `0x442651`**：`PeekMessageA(&msg, NULL, 0, 0, PM_REMOVE)`（`0x442680`）循环 →
+  非 `WM_QUIT`（0x12）就 `TranslateMessage`（`0x4426A5`）/ `DispatchMessageA`（`0x4426B0`）；
+  队列空时（`0x4426B8`）**若 `app+0x118 == 0` 则 `Sleep(10)`**（`0x4426DD`，`0x45d068 = Sleep`），
+  否则调用 **`0x43F570` = Frame()**（`app+0x45C`）。
+- **`Frame()` = `0x43F570`**（函数入口 `sub $0x10c,%esp` + 栈 cookie）：内含
+  `0x43F62E Input::Update`（`0x441680`）、`0x43F6A0..0x43F6B7` 的 32 个文本窗口更新、
+  以及 `0x43F886 → 0x43EE90` 渲染循环（§204 的 timeGetTime + delta 链）。
+- **"一帧"的定义**：消息队列空一轮 = 调用一次 `Frame()`。消息多时先抽完再画；没消息时立即画，
+  **没有 sleep、没有固定帧率** —— 唯一的 `Sleep(10)` 在"不在前台"分支，帧率上限来自 D3D Present 的 vsync。
+- **线程唤醒用 Win32 事件**：线程对象 `+0x5C` 是事件句柄，`0x41A64F call *0x45d098 = SetEvent`
+  （14 个调用点），`0x45d094 = CreateEventA`（创建点 `0x43649D`）。原版的 ThreadNext/ThreadRaise
+  是"每线程一个事件 + SetEvent"，不是轮转数组。
+- **诚实负面**：`Frame()` 里 `0x43F6C0..0x43F880` 段未逐条读；消息泵的 `call *%ebp` /
+  `call *%ebx` 两个函数指针未解析；`app+0x118` 的写点未定位；线程事件 `+0x5C` 的**等待端**
+  （ThreadNext 的真正阻塞点）未读；本轮仍未改 `src/`。
+
 ## [未发布] — 2026-12-04（五百七十五续）：帧循环与帧间隔（delta）语义（M1-b 后半，纯分析）
 
 第 445 轮：
