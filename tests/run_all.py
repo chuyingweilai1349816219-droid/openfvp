@@ -327,6 +327,13 @@ def build_steps(args):
                                'it (-1 when the state is 2); script 0x5BDA5 '
                                'needs the return value'))
 
+    # 4h4b. bytecode dispatcher table (0x4815E0, 40 opcodes registered at 0x4463E0)
+    veo = os.path.join(HERE, 'verify_exe_vm_opcodes.py')
+    steps.append(Step('verify_exe_vm_opcodes.py', [PY, '-X', 'utf8', veo], 300,
+                      note='opcode table 0x4815E0: exactly 40 entries (0x00..0x27), '
+                           '40 distinct handlers, 0x28..0xFF never registered; '
+                           'matches src/hcb.c fvp_opname[40]'))
+
     # 4h5. pctrace-hits.py tool gate (pc histogram over a --pctrace file)
     vph = os.path.join(HERE, 'verify_pctrace_hits.py')
     steps.append(Step('verify_pctrace_hits.py', [PY, '-X', 'utf8', vph], 120,
