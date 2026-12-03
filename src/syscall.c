@@ -65,6 +65,7 @@
 /* 动画补间（src/motion.c + gfx 侧）：只有链接了 gfx.c 的程序才有这些符号。 */
 #pragma weak gfx_get_prim
 #pragma weak gfx_prim_hit
+#pragma weak gfx_prim_group_move
 #pragma weak gfx_motion_add
 #pragma weak gfx_motion_cancel
 #pragma weak gfx_motion_test
@@ -2568,7 +2569,17 @@ void fvp_syscall(FvpVM *vm, FvpThread *t, uint16_t cid)
         break;
     case 74:
         if (argc >= 2) {
-            (void)fvp_vm_prim_group_move(vm, &args[0], &args[1]);
+            /* 先记录（fvm.exe 没有 gfx 上下文时保持旧行为）…… */
+            int rec = fvp_vm_prim_group_move(vm, &args[0], &args[1]);
+
+            /* ……再落到渲染树：0x438E20(a,b) = 把 b 插到同组里 a 的紧后面。
+             * 只有 gfx 上下文在时才动树；返回值不影响脚本可见状态。 */
+            if (rec && vm->gfx_bridge != NULL && gfx_prim_group_move != NULL &&
+                args[0].type == (uint8_t)FVP_INT &&
+                args[1].type == (uint8_t)FVP_INT) {
+                (void)gfx_prim_group_move(vm->gfx_bridge->gfx,
+                                          (int)args[0].i, (int)args[1].i);
+            }
             return;
         }
         break;

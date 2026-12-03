@@ -4,6 +4,28 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-04（五百八十四续）：`PrimGroupMove` 落地进 `src/`（带门禁）
+
+第 454 轮：
+
+- **实现 `gfx_prim_group_move()`**（`src/gfx.c`，声明在 `src/gfx.h`）：照原版 `0x438E20(a,b)`
+  的四步 —— ① `prim_detach(child)`（解链，`0x438E2A call 0x437290`）；② `a` 无父则只解链并返回
+  （`0x438E47`）；③ `child->parent = a->parent`（**不是 a 自己**，`0x438E59`）；
+  ④ 复用 `prim_append_child()` 追加后把 child 挪到 `a` 的下一位（等价 `0x438E6B/6F/94` 的兄弟链插入）。
+  差异：原版是 int16 兄弟链（`+0x0A/+0x0E/+0x10/+0x2A/+0x2C`），我们用 `children[]` + `parent`；
+  原版末尾的 `orb $0x40` 脏标记我们每帧重算，故不落。
+- **接线**：`#pragma weak gfx_prim_group_move`；`syscall.c` 的 `case 74` 先
+  `fvp_vm_prim_group_move()` 记录（`fvm.exe` 无 gfx 时保持旧行为），有 gfx 上下文时再动树。
+- **新测试 12 条**（`tests/test_prim_hit.c` 第 8 节），用**命中矩形**观察父链偏移，最值钱的两条：
+  ① `a` 无父 ⇒ 只解链、返回 0（`0x438E47`）；② `b` 的父 = **a 的父**（`0x438E59`）——
+  移到组 7 之后，命中矩形从 `[100,110)` 变回 `[0,10)`；若实现成"父 = a 自己"这条会失败。
+- **门禁**：`test_prim_hit` **59 passed / 0 failed**（原 47 + 新 12）；`compare.py` **PASS**
+  （冻结基线 sha256 一致）；`verify_render_determinism` **PASS**（61 帧 / 6 项，渲染顺序未变）。
+- **自我踩坑记录（已修正）**：写新测试时忘了给祖先组设 `GFX_F_DRAW=1`、忘了复位第 4 节留下的
+  prim 0 偏移 (100,50)——都是测试数据准备错误，不是实现错误。
+- **诚实负面**：脏标记未落；`children[]` 顺序与兄弟链顺序只做到"间接证明"（基线窗口内没调用
+  该命令 ⇒ 无回归），不等于顺序语义已被证实；**本轮没跑全量 `run_all`**。
+
 ## [未发布] — 2026-12-04（五百八十三续）：`PrimGroupMove` 实际动作 + prim 链结构收口（五字段）
 
 第 453 轮：

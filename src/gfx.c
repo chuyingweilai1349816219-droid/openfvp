@@ -4165,6 +4165,59 @@ int gfx_prim_group_out(Gfx *g, int child)
     return 0;
 }
 
+/* PrimGroupMove(74) → 原版 0x438E20(a,b)：把 b 插到同组里 a 的紧后面。
+ * 逐条对应见 gfx.h 的声明注释；这里只说明**与原版的差异**：
+ *   原版维护 int16 兄弟链（+0x0A 父 / +0x0E 前驱 / +0x10 后继 / +0x2A 首子 /
+ *   +0x2C 末子），我们用 `children[]` 数组 + `parent`；数组顺序等价于兄弟链顺序，
+ *   所以"插到 a 之后"= 在数组里 a 的下一位插入。
+ *   原版最后 `orb $0x40, prim[b]+0x06` 是"这帧重算"的脏标记；我们每帧重算，
+ *   因此不落这个标记（差异记录在此）。 */
+int gfx_prim_group_move(Gfx *g, int after, int child)
+{
+    GfxPrim *pa;
+    GfxPrim *pc;
+    GfxPrim *par;
+    int at = -1;
+    int i;
+
+    if (g == NULL || after < 1 || after >= GFX_PRIM_MAX || child < 1 ||
+        child >= GFX_PRIM_MAX || after == child) {
+        return 0;
+    }
+    pa = &g->prim[after];
+    pc = &g->prim[child];
+    /* 0x438E47：a 的父是 0xFFFF ⇒ 原版只做了"解链"就返回 */
+    if (pa->parent < 0 || pa->parent >= GFX_PRIM_MAX) {
+        prim_detach(g, pc);
+        return 0;
+    }
+    par = &g->prim[pa->parent];
+    /* 0x438E2A call 0x437290(b)：先把 b 从原父解链 */
+    prim_detach(g, pc);
+    /* 0x438E59：b 的父 = a 的父 */
+    pc->parent = pa->parent;
+    for (i = 0; i < par->nchildren; i++) {
+        if (par->children[i] == after) {
+            at = i;
+            break;
+        }
+    }
+    /* 先追加（复用容量增长逻辑），再把 b 挪到 a 的下一位（= 0x438E6F/0x438E94） */
+    if (prim_append_child(g, par, child) != 0) {
+        pc->parent = -1;
+        return 0;
+    }
+    if (at >= 0 && at + 1 < par->nchildren - 1) {
+        int j;
+
+        for (j = par->nchildren - 1; j > at + 1; --j) {
+            par->children[j] = par->children[j - 1];
+        }
+        par->children[at + 1] = child;
+    }
+    return 1;
+}
+
 /* ----------------------------------------------------------------------- */
 /* 命中测试 PrimHit(76) —— 语义见 docs/render-model.md §8                 */
 /*                                                                         */

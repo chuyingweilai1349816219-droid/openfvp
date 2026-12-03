@@ -218,6 +218,47 @@ int main(void)
     CHECK(gfx_prim_group_in(g, 31, 30) == 0, "31 -> 30（成环）");
     CHECK(gfx_prim_hit(g, 30, 1, 0, 0) == 0, "环状链安全返回 0");
 
+
+    /* ---- 8. PrimGroupMove(74) = 原版 0x438E20(a,b)：把 b 插到同组里 a 的紧后面，
+     *        并且 **b 的父 = a 的父**（不是 a 自己）。用命中矩形观察父链偏移。---- */
+    /* 组 6（type1）在 (100,0)，组 7（type1）在 (0,50)，sprite 8 尺寸 10x10 */
+    /* 先把根组偏移复位（第 4 节把 prim 0 的 x/y 记成了 100/50） */
+    set(g, 0, GFX_F_X, 0);
+    set(g, 0, GFX_F_Y, 0);
+    set(g, 0, GFX_F_DRAW, 1);
+    set(g, 6, GFX_F_TYPE, 1);
+    set(g, 6, GFX_F_X, 100);
+    set(g, 6, GFX_F_Y, 0);
+    set(g, 6, GFX_F_DRAW, 1);
+    (void)gfx_prim_group_in(g, 6, 0);
+    set(g, 7, GFX_F_TYPE, 1);
+    set(g, 7, GFX_F_X, 0);
+    set(g, 7, GFX_F_Y, 50);
+    set(g, 7, GFX_F_DRAW, 1);
+    (void)gfx_prim_group_in(g, 7, 0);
+    set(g, 8, GFX_F_TYPE, 4);
+    set(g, 8, GFX_F_GRAPH, 2);         /* 槽 2 = 50x60，图头 (0,0) */
+    set(g, 8, GFX_F_W, 10);
+    set(g, 8, GFX_F_H, 10);
+    set(g, 8, GFX_F_DRAW, 1);
+    CHECK(gfx_prim_group_in(g, 8, 6) == 0, "prim8 -> 组6");
+    /* 在组 6 里：命中矩形 = 根(0,0) + 组6(100,0) + sprite(0,0) = [100,110) x [0,10) */
+    CHECK(gfx_prim_hit(g, 8, 1, 100, 0) == 1, "组6 内：命中");
+    CHECK(gfx_prim_hit(g, 8, 1, 0, 0) == 0, "组6 内：左上不命中");
+
+    /* 移到"7 的后面"：父变成 7 的父 = 根 0 */
+    CHECK(gfx_prim_group_move(g, 7, 8) == 1, "group_move(7,8) 成功");
+    /* 父换成根 ⇒ 偏移只剩根(0,0) ⇒ 命中矩形 = [0,10) x [0,10) */
+    CHECK(gfx_prim_hit(g, 8, 1, 0, 0) == 1, "移后：父 = 根 ⇒ (0,0) 命中");
+    CHECK(gfx_prim_hit(g, 8, 1, 100, 0) == 0, "移后：不再是组6 的子 ⇒ 100,0 不命中");
+
+    /* 参数拒绝路径 */
+    CHECK(gfx_prim_group_move(NULL, 7, 8) == 0, "NULL gfx");
+    CHECK(gfx_prim_group_move(g, 7, 7) == 0, "a == b");
+    CHECK(gfx_prim_group_move(g, 0, 8) == 0, "a = 0 非法");
+    CHECK(gfx_prim_group_move(g, GFX_PRIM_MAX, 8) == 0, "a 越界");
+    (void)gfx_prim_group_out(g, 6);
+    CHECK(gfx_prim_group_move(g, 6, 8) == 0, "a 无父 ⇒ 原版只解链、返回 0");
     gfx_destroy(g);
     printf("test_prim_hit: %d passed, %d failed\n", g_pass, g_fail);
     return g_fail == 0 ? 0 : 1;

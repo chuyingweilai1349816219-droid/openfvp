@@ -298,6 +298,16 @@ void gfx_motion_clear(Gfx *g);
 /* Attachment: parent becomes a group (type 1), child is moved to the end of
  * the parent's child list (PrimGroupIn / PrimGroupOut). */
 int gfx_prim_group_in(Gfx *g, int child, int parent);
+
+/* PrimGroupMove(74)：把 child **插到同组里 after 的紧后面**（不是移到组首/组尾）。
+ * 原版 handler `0x43B980` → `0x438E20(a,b)`，四步：
+ *   0x438E2A call 0x437290(b)              ① 先把 b 解链
+ *   0x438E47 if (prim[a].parent == 0xFFFF) ② a 不在任何组里 ⇒ 只做①，返回
+ *   0x438E59 prim[b].parent = prim[a].parent   继承 a 的父
+ *   0x438E6B/6F/94 无后继：b.next=-1; a.next=b；有后继：b.next=a.next; a.next=b
+ *   0x438E62 prim[b]+0x0E = a              ④ 前驱兄弟
+ * 失败（id 越界 / a 无父 / a==b）返回 0，调用方保持"只记录"的旧行为。 */
+int gfx_prim_group_move(Gfx *g, int after, int child);
 int gfx_prim_group_out(Gfx *g, int child);
 
 /* Per-prim clip rectangle in canvas space (x,y,w,h); w<=0 disables it.
