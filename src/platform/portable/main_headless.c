@@ -312,6 +312,11 @@ int main(int argc, char **argv)
     /* --globals-log FILE [--globals-log-every N]：每 N 步把**有变化的**全局量
      * 写一行 "step=N gINDEX=value"。用途：回答"回想界面里的滚动/悬停到底
      * 存在哪个 global 上"（第 429 轮）。 */
+    /* --wheel-at STEP:DELTA（可重复）：在第 STEP 步之后给滚轮累加器加 DELTA
+     * （120 = 一格）。**外壳模型**：原版的滚轮来自窗口消息，headless 没有；
+     * 这里只用于验证"脚本侧滚轮分支"是否能被驱动（回想界面滚动）。 */
+    struct { unsigned long long step; int delta; int done; } wheel_at[8];
+    int wheel_at_n = 0;
     const char *globals_log = NULL;
     unsigned long long globals_log_every = 10000;
     int faithful_ops = 0; /* --faithful-ops：按 exe 字节执行 0x08/0x09 等（见 ref/exe-vm-ops.json） */
@@ -446,6 +451,18 @@ int main(int argc, char **argv)
             click_hold = (int)strtol(argv[++i], NULL, 0);
         } else if (strcmp(a, "--cursor-jitter") == 0) {
             cursor_jitter = 1;
+        } else if (strcmp(a, "--wheel-at") == 0 && i + 1 < argc) {
+            if (wheel_at_n < 8) {
+                const char *spec = argv[++i];
+                const char *colon = strchr(spec, ':');
+
+                if (colon != NULL) {
+                    wheel_at[wheel_at_n].step = strtoull(spec, NULL, 0);
+                    wheel_at[wheel_at_n].delta = atoi(colon + 1);
+                    wheel_at[wheel_at_n].done = 0;
+                    wheel_at_n += 1;
+                }
+            }
         } else if (strcmp(a, "--globals-log") == 0 && i + 1 < argc) {
             globals_log = argv[++i];
         } else if (strcmp(a, "--globals-log-every") == 0 && i + 1 < argc) {
@@ -829,6 +846,18 @@ int main(int argc, char **argv)
                 }
             }
             (void)fvp_vm_run(&vm, target);
+            /* --wheel-at：到点就给滚轮累加器加一格（外壳模型，见选项注释）。 */
+            {
+                int wi;
+
+                for (wi = 0; wi < wheel_at_n; ++wi) {
+                    if (!wheel_at[wi].done &&
+                        vm.steps >= wheel_at[wi].step) {
+                        fvp_vm_wheel_add(&vm, wheel_at[wi].delta);
+                        wheel_at[wi].done = 1;
+                    }
+                }
+            }
             /* --globals-log：每 N 步把**变化了的**全局量写一行（第 429 轮新增）。
              * 只记变化，才能在一大段运行里看出"哪个 global 在被 UI 改"。 */
             if (globals_log != NULL &&

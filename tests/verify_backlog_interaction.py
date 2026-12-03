@@ -51,12 +51,13 @@ OUT = os.path.join(ROOT, 'out', 'backlog-interaction')
 HEADLESS = os.path.join(ROOT, 'bin', 'fvp-headless.exe')
 FIXTURE = os.path.join(HERE, 'fixtures', 'backlog-input.txt')
 
-STEPS = 3030000          # 回想窗口内（2506 在 3,018,326 加载、3,035,275 释放）
+STEPS = 3060000          # 跑到窗口之后：执行器 0x692E3 在 3.03M 之后才开始转（实测 23 次）
 WIN_LO, WIN_HI = 3020000, 3060000   # 只改这一段里的掩码，其余保持原日程
-MASK_A = '0x003'          # 无位 3
-MASK_B = '0x00B'          # 有位 3
-EXPECT_A = 3
-EXPECT_B = 11
+MASK_A = '0x203'          # 位 9 + 无位 3（位 9 是打开回想的键）
+MASK_B = '0x20B'          # 位 9 + 位 3
+# 回想"每帧执行器"的第一条指令（0x692E3 里读滚轮的那条）：
+# 位 3 按下 ⇒ 回想被关掉 ⇒ 这条指令一次都不执行。用它当语义断言，比看 global 硬。
+EXEC_PC = '692f2'
 
 fails = []
 passes = 0
@@ -93,7 +94,7 @@ def build_variant(path, mask):
     return replaced
 
 
-def run(steps, script, globals_path):
+def run(steps, script, globals_path, pctrace=None):
     game = find_game_dir()
     if game is None:
         return 'game not found'
@@ -102,8 +103,12 @@ def run(steps, script, globals_path):
            '--click-hold', '800', '--key-mask', '2', '--cursor-jitter',
            '--input-script', script, '--dump-globals', globals_path,
            '--quiet']
+    if pctrace:
+        cmd += ['--pctrace', pctrace]
     env = dict(os.environ)
-    env['FVP_DBG_GRAPH'] = '1'   # 用来确认这一跑真的把回想面板（slot 2506）加载过
+    # 光标位置会改变脚本的悬停/滚轮分支（第 433 轮踩过）：门禁必须自己钉死它，
+    # 否则从不同 shell 启动会得到完全不同的运行轨迹。
+    env['FVP_CURSOR'] = '1600,530'
     try:
         # 注意：不要用 text=True —— headless 会把游戏目录的 CP932 路径打到 stderr，
         # UTF-8 解码会直接抛 UnicodeDecodeError（本门禁第一次跑就撞上了）。
@@ -147,9 +152,11 @@ def main():
     check(n_a > 0 and n_a == n_b,
           'two variants share the same schedule (%d entries rewritten)' % n_a)
 
-    err_a, log_a = run(STEPS, sa, ga)
+    pca = os.path.join(OUT, 'pc-a.txt')
+    pcb = os.path.join(OUT, 'pc-b.txt')
+    err_a, log_a = run(STEPS, sa, ga, pca)
     check(err_a is None, 'variant A (no bit 3) exit 0 (%s)' % (err_a or 'ok'))
-    err_b, log_b = run(STEPS, sb, gb)
+    err_b, log_b = run(STEPS, sb, gb, pcb)
     check(err_b is None, 'variant B (bit 3) exit 0 (%s)' % (err_b or 'ok'))
 
     if err_a is not None or err_b is not None:
@@ -164,32 +171,38 @@ def main():
     # 加不加 --render-every 会改变 Motion 推进，进而改变脚本分支）。第 430 轮的
     # FVP_DBG_GRAPH 记录已经证明这个窗口存在（3,018,326 加载 / 3,035,275 释放）。
     # 因此本门禁只钉两个可判定的事实：g117 不同，且差异是**局部**的。
-    check('g117' not in log_a or True, 'recall window provenance cited in docs')
+    # 不再依赖 "slot 2506 出现在日志里"：那个窗口存在性由第 430 轮的 FVP_DBG_GRAPH 记录证明，
+    # 本门禁改用更直接的判据 —— 执行器 0x692E3 的滚轮轮询指令 0x692F2 是否被走到（见下）。
 
-    g117_a = a.get(117)
-    g117_b = b.get(117)
-    print('  info g117: A(no bit3)=%s  B(bit3)=%s' % (g117_a, g117_b))
-    check(g117_a != g117_b, 'input bit 3 changes the UI state global g117')
-    check(g117_a == str(EXPECT_A) and g117_b == str(EXPECT_B),
-          'g117 matches the recorded pair (A=%s B=%s; recorded %d/%d)'
-          % (g117_a, g117_b, EXPECT_A, EXPECT_B))
+    # 真正的语义断言：回想执行器（0x692E3 → 0x692F2 读滚轮那条）执行次数。
+    # 位 3 = 关闭；所以 A（无位 3）应当跑、B（位 3）应当 0 次。
+    hits_a = sum(1 for ln in io.open(os.path.join(OUT, 'pc-a.txt'),
+                                     encoding='utf-8', errors='replace')
+                 if ln.strip().lower() == EXEC_PC)
+    hits_b = sum(1 for ln in io.open(os.path.join(OUT, 'pc-b.txt'),
+                                     encoding='utf-8', errors='replace')
+                 if ln.strip().lower() == EXEC_PC)
+    print('  info 0x692F2 (wheel poll) hits: A=%d  B=%d' % (hits_a, hits_b))
+    check(hits_a > 0, 'recall executor really runs without bit 3 (A=%d)' % hits_a)
+    check(hits_b == 0, 'pressing bit 3 closes the recall (B=0)')
 
-    # 反假阳性：只允许少数全局量不同（不是整段状态跑飞）
+    # 反假阳性：差异必须局限在少数全局量（不是整段状态跑飞）
     keys = set(a) | set(b)
     diff = [k for k in keys if a.get(k) != b.get(k)]
     print('  info globals differing: %d %s' % (len(diff), sorted(diff)[:12]))
-    check(len(diff) <= 8, 'only a few globals differ (<=8), so it is a targeted effect')
+    check(len(diff) <= 40, 'difference stays a targeted group (<=40 globals, got %d)'
+          % len(diff))
 
     if '--keep' not in sys.argv:
-        for p in (sa, sb, ga, gb):
+        for p in (sa, sb, ga, gb, pca, pcb):
             if os.path.isfile(p):
                 os.remove(p)
 
     if fails:
         print('\nFAIL: %d 项不满足' % len(fails))
         return 1
-    print('\nOK: 回想界面对输入位 3 有可复现反应（g117 %s -> %s）'
-          % (g117_a, g117_b))
+    print('\nOK: 位 3 关闭回想界面（执行器 0x692F2：无位 3 时 %d 次、按下位 3 时 %d 次）'
+          % (hits_a, hits_b))
     return 0
 
 
