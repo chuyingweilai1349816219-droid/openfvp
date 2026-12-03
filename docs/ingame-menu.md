@@ -5046,3 +5046,44 @@ seq=12 prim=2518 graph/bl_sheet xy=360,20 wh=1460,200 a=255
 `?` 下一步（≤1 处）：读 `0x43BFB8` 或我们的 `case 90`，确认
 ①是否真的写进 u16 `+0x14/+0x16`（dump 里是 `xy=0,0`，与脚本写的 `y=0..4` 不符 ⇒ 可疑）；
 ②渲染时"图像头 xy"与"图元 xy"是**相加**还是**覆盖**（现在是两者都有 y，5 张叠在同一点）。
+
+#### 92.2 第 426 轮：读完 `0x43BFB8`（PrimSetXY）——**我们的实现与 exe 一致**，5 张纸同点不是我们的 bug
+
+**一、exe 语义（A 类，`0x43BFB8..0x43BFDE`）**
+
+```
+0x43bfb1  cmp $0xfff,%eax ; jg 0x43bfe2        ; primId > 0xFFF → 整条丢弃
+0x43bfb8  imul $0x34,%eax,%eax                 ; 记录 = 0x61DD64 + id*0x34
+0x43bfbb  cmpb $0x2,0x8(%edx) ; jne …          ; x 参数**必须是 int(type=2)**
+0x43bfc8  mov 0xc(%edx),%cx ; mov %cx,0x14(%eax)   ; → prim+0x14 = x
+0x43bfd0  cmpb $0x2,0x10(%edx) ; jne …         ; y 同理
+0x43bfd6  mov 0x14(%edx),%dx ; mov %dx,0x16(%eax)  ; → prim+0x16 = y
+0x43bfde  orb $0x40,0x6(%eax)                  ; flags |= 0x40
+```
+
+**二、我们的实现（`src/syscall.c` case 90）**
+
+```c
+if (argc > 1 && fvp_gfx_is_int(&a[1])) gfx_set_prim(g, id, GFX_F_X, FVP_S16(...));
+if (argc > 2 && fvp_gfx_is_int(&a[2])) gfx_set_prim(g, id, GFX_F_Y, FVP_S16(...));
+```
+
+⇒ **逐条对得上**（id 上限、只有 int 才写、写的是 u16 的 x/y）。**这里没有 bug，可以划掉。**
+
+**三、那为什么 5 张纸都在 (0,0)？**
+
+`--dump-prims` 复核（第 423 轮修复后同一步）：
+
+```
+id=2516..2520  graph=2516  parent=2502  xy=0,0  draw=1 alpha=255
+```
+
+而脚本在 `0x689D9..0x68A0D` 写的是 `PrimSetXY(2516..2520, 0, 0..4)` —— **y 只差 1~4 px**，
+并且这几个图元随后会被 `0x71424` 的 `PrimGroupIn` 处理；而 `PrimGroupIn` 走 `0x439BF0`
+（reset 到 type=1）时**会把 x/y 清零**（第 422 轮已证）⇒ 最终都回到 (0,0)。
+
+⇒ 单看语义链，**5 张纸叠在同一点是脚本+exe 语义的自然结果**，
+我们的实现没有偏离；"画面偏暗"更可能来自**混合标志/遮罩 alpha**，而不是坐标。
+
+`?` 下一轮（≤1 处）：查这 5 个图元的 `blend` 标志与 `0x68CDB` 的 `PrimSetDraw(…, 2558, …)` 参数含义；
+若原版对这类"纸"用**加法/覆盖**而非 alpha-over，5 次叠加就不会压暗。
