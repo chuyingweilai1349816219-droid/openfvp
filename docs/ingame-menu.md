@@ -4322,3 +4322,51 @@ FVP_DEBUG_TEXT 的 textprint 计数：0
 
 `?` 仍未做：跳过态在**绘制路径**上的效果（正文瞬间全显）——当前 typewriter 默认关闭，
 效果等价"已全显"，所以先只做状态与门禁；等 `--typewriter` 打开时再接进 `draw_text_window` 的裁剪预算。
+
+### 75 第 409 轮：把 `TextSkip` 的跳过态接进**绘制路径**，两个外壳每帧喂输入位掩码
+
+**一、绘制路径**
+
+`draw_text_window()` 的逐字预算原来是：
+
+```c
+if (g->typewriter_on && tw->shown_chars < tw->total_chars) { budget = tw->shown_chars; … }
+```
+
+改为走新 helper：
+
+```c
+if (g->typewriter_on && (uint32_t)gfx_text_shown_chars(g, idx) < tw->total_chars) {
+    budget = gfx_text_shown_chars(g, idx);
+```
+
+而 `gfx_text_shown_chars()` 的语义：**跳过态（`TextSkip` 模式位 ∩ 输入位）→ 直接返回 `total_chars`（全显）**，
+否则返回 `shown_chars`。⇒ typewriter 打开时，按住跳过键会让窗口**立刻全显**（对应 exe `0x4310AC` 置
+`tw+0x5D8=1` 的语义）。
+
+**二、两个外壳每帧喂输入位掩码**
+
+| 外壳 | 喂入值 |
+|---|---|
+| `fvp-headless.exe` | `fvp_vm_synth_click_mask(&vm, 0)` |
+| `fvp.exe` | `vm.frame_click_mask` |
+
+（对应 exe 的 `engine+0x43c`；`0x4310A4 test %edx,0x43c(%ecx)` 就是拿它做交运算。）
+
+**三、门禁扩到 11 项**
+
+`tests/test_textskip.c` 新增 3 项（`gfx_text_total_chars` 也补了 getter）：
+
+```
+ok   无输入时 shown_chars == 0（空窗口）
+ok   跳过态下 shown_chars 提升到 total（全显）
+ok   松开后回到 shown_chars 语义
+test_textskip: 11 passed, 0 failed
+```
+
+**四、回归全绿**
+
+`tests/compare.py` **PASS**（冻结基线未动）、`verify_sprite_anchor` **16/16**、
+`verify_win32_shell` **9/9**、`run_all --only test_textskip` **PASS**。
+
+`?` 仍缺：`--typewriter` 下的"按住跳过 → 文本瞬间全显"还没有**像素级**对比门禁（现在只有状态级单测）。

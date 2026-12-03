@@ -3087,9 +3087,11 @@ static void draw_text_window(Gfx *g, int idx, const int *origin,
     if (!text_visible(tw) || g->tw_hidden[idx]) {
         return;
     }
-    /* 逐字显示：只把前 shown_chars 个字符交给排版。关闭时 budget 无限。 */
-    if (g->typewriter_on && tw->shown_chars < tw->total_chars) {
-        budget = tw->shown_chars;
+    /* 逐字显示：只把前 shown_chars 个字符交给排版。关闭时 budget 无限。
+     * 跳过态（TextSkip 模式位 ∩ 输入位，A 类 0x431084..0x4310AC）→ 直接全显。 */
+    if (g->typewriter_on &&
+        (uint32_t)gfx_text_shown_chars(g, idx) < tw->total_chars) {
+        budget = gfx_text_shown_chars(g, idx);
         clipped = 1;
         if (budget <= 0) {
             return; /* 还没开始显示 */

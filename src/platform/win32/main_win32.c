@@ -5813,7 +5813,11 @@ int WINAPI WinMain(HINSTANCE inst, HINSTANCE prev, LPSTR cmdline, int show)
             if (gmenu.active) {
                 draw_game_menu(gfx, &gmenu);
             }
-            canvas = gfx_canvas(gfx, &cw, &ch);
+            /* TextSkip 消费端：把本帧输入位掩码喂给 gfx（A 类 0x4310A4）。 */
+        if (gfx_set_input_mask != NULL) {
+            gfx_set_input_mask(gfx, (unsigned)vm.frame_click_mask);
+        }
+        canvas = gfx_canvas(gfx, &cw, &ch);
             render_ms = (now_sec() - r0) * 1000.0;
         }
         /* ---- 开场序列（--opening，脚本 0x58096..0x584CB）----

@@ -4,6 +4,21 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-03（五百四十四续）：TextSkip 跳过态接入绘制路径（单测 11 项）
+
+第 409 轮（实现阶段第 72 轮）：
+
+- **绘制路径**：`draw_text_window()` 的逐字预算从 `tw->shown_chars` 改为
+  `gfx_text_shown_chars(g, idx)` —— **跳过态（模式位 ∩ 输入位）→ 直接 `total_chars`（全显）**，
+  否则跟随 `shown_chars`。对应 exe `0x4310AC` 置 `tw+0x5D8=1` 的效果。
+- **两个外壳每帧喂输入位掩码**（对应 `engine+0x43c`，`0x4310A4` 的交运算）：
+  headless 用 `fvp_vm_synth_click_mask()`、桌面壳用 `vm.frame_click_mask`。
+- **单测扩到 11 项**：新增 `gfx_text_total_chars()` getter 与三项断言
+  （空窗口 shown=0；跳过态 shown 提升到 total；松开回落）。`test_textskip: 11 passed, 0 failed`。
+- **回归**：`tests/compare.py` **PASS**（冻结基线未动）；`verify_sprite_anchor` **16/16**；
+  `verify_win32_shell` **9/9**；`run_all --only test_textskip` **PASS**。
+- `?` 仍缺：`--typewriter` 下"按住跳过 → 瞬间全显"的**像素级**门禁（当前只有状态级单测）。
+
 ## [未发布] — 2026-12-03（五百四十三续）：TextSkip(127) 消费端实现（8 项单测）；UI 派发层评估后暂不做
 
 第 408 轮（实现阶段第 71 轮）：

@@ -809,6 +809,10 @@ int main(int argc, char **argv)
                 }
             }
             (void)fvp_vm_run(&vm, target);
+            /* TextSkip 消费端：把当前输入位掩码喂给 gfx（A 类 0x4310A4）。 */
+            if (gfx != NULL && gfx_set_input_mask != NULL) {
+                gfx_set_input_mask(gfx, (unsigned)fvp_vm_synth_click_mask(&vm, 0));
+            }
             if (cursor_jitter) {
                 /* 原版每帧都收到鼠标移动消息，脚本的 hover 判定（0x59767 处比较
                  * cx/cy）才每帧重算一次。headless 的光标是固定的，脚本就只在

@@ -68,7 +68,18 @@ int main(void)
               gfx_text_skip_active(g, GFX_TEXT_MAX) == 0,
           "越界层号返回 0（不崩）");
 
-    /* 6) 输入掩码读取 */
+    /* 6) gfx_text_shown_chars：跳过态 → 全显；否则跟随 shown_chars */
+    gfx_set_input_mask(g, 0x00u);
+    gfx_text_set_skip_mode(g, 3, 0x1);
+    check(gfx_text_shown_chars(g, 3) == 0, "无输入时 shown_chars == 0（空窗口）");
+    gfx_set_input_mask(g, 0x80u);   /* 位 7，属于 0x90 */
+    check(gfx_text_skip_active(g, 3) == 1 &&
+              gfx_text_shown_chars(g, 3) == (int)gfx_text_total_chars(g, 3),
+          "跳过态下 shown_chars 提升到 total（全显）");
+    gfx_set_input_mask(g, 0x00u);
+    check(gfx_text_shown_chars(g, 3) == 0, "松开后回到 shown_chars 语义");
+
+    /* 7) 输入掩码读取 */
     gfx_set_input_mask(g, 0x1234u);
     check(gfx_input_mask(g) == 0x1234u, "gfx_input_mask 往返一致");
 

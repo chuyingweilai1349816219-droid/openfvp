@@ -1154,3 +1154,12 @@ MISSING              0
 - 新门禁 `tests/test_textskip.c`（8 项）已接入 `run_all`，`--only test_textskip` PASS。
 - `?` 待办：跳过态接进 `draw_text_window` 的逐字预算（typewriter 关闭时无差别）。
 
+
+### 第 409 轮：跳过态接进绘制路径；两壳每帧喂输入位掩码
+
+- `draw_text_window()` 的逐字预算改走 `gfx_text_shown_chars()`：跳过态 → `total_chars`（全显）。
+- `fvp-headless` 喂 `fvp_vm_synth_click_mask()`、`fvp.exe` 喂 `vm.frame_click_mask`（对应 `engine+0x43c`）。
+- `test_textskip` 扩到 **11 项**（新增 shown/total 语义 3 项）；`compare.py` PASS、
+  `verify_sprite_anchor` 16/16、`verify_win32_shell` 9/9。
+- `?` 仍缺：`--typewriter` 下"按住跳过 → 瞬间全显"的像素级门禁（现仅状态级单测）。
+
