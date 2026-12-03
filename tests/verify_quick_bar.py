@@ -91,6 +91,11 @@ def runtime_check():
     try:
         img = read_bmp(shot)
     except Exception as e:
+        # numpy/Pillow 缺失属于环境问题：SKIP 而不是 FAIL（与 system_menu 一致）。
+        msg = str(e)
+        if 'numpy' in msg or 'PIL' in msg or 'No module' in msg:
+            print('SKIP: 缺 numpy/Pillow（%s），本门禁需要读截图' % msg)
+            return None
         return ['screenshot unreadable: %s' % e]
     for name, x, y in BUTTONS:
         box = img[y:y + 40, x:x + 40]

@@ -1204,3 +1204,13 @@ MISSING              0
   `verify_system_menu`、`verify_quick_bar`、`verify_hoshimemo_dialogue`、`verify_exe_frames`。
 - `?` 下一轮从最便宜的 `verify_exe_frames` / `verify_straightline_*` 开始分类处理。
 
+
+### 第 414 轮：再修 5 个门禁（红 10 → 2）
+
+- 修：`verify_exe_frames`（行数/字节改下限）、`verify_straightline_sequences` + `verify_straightline_tables`
+  （基线违反自身 rule：`0x36086` 含 pushfloat；重建 63→62 / 26→25，门禁改读 JSON 计数）、
+  `verify_system_menu` + `verify_quick_bar`（缺 numpy 改 SKIP，非引擎回归）。
+- 仍红 2 个，均已定量：`verify_multigame`（悬停像素 93.9% 在行带内）、
+  `verify_hoshimemo_dialogue`（`--scene` 回放与实时帧差 0.12%，10311 B）。
+- `?` 下一步：这两个按 bbox / 差异行列定位，判断是渲染缺口还是回放未恢复。
+

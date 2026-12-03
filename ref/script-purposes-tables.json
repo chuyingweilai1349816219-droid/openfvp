@@ -2,10 +2,10 @@
  "schema": "fvp-script-purposes-tables/1",
  "source": "iroseka.hcb + ref/cmd_table.json（命令名/argc）+ ref/script-functions.json",
  "rule": "only straight-line (no jmp/jmpcond) G functions: (1) syscall_table = no call, all syscall args literal & argc-consistent; (2) call_table = no syscall/garr, >=2 calls, all args literal & argc-consistent; (3) garr_fanout = (pushstack 254 + garr_read B)* + literals + call 0x70707 + ret",
- "count": 26,
+ "count": 25,
  "by_kind": {
   "syscall_table": 7,
-  "call_table": 15,
+  "call_table": 14,
   "garr_fanout": 4
  },
  "anomalies": [],
@@ -59,19 +59,13 @@
    "next": null
   },
   "0x3645D": {
-   "purpose": "**直线调用表（无分支，2 次 call）**：`0x414BF()`、`0x4236E(0)` —— 即 `0x414BF`（音效装载（SoundLoad×13） + `0x4236E`（音量设置（AudioType×4、AudioVol×4） 的批量表。",
+   "purpose": "**直线调用表（无分支，2 次 call）**：`0x414BF()`、`0x4236E(0)` —— 即 `0x414BF`（直序调用序列（无分支，42 条指令 / 13 次调用）） + `0x4236E`（直序调用序列（无分支，43 条指令 / 8 次调用）） 的批量表。",
    "evidence": "0x3645D `initstack[0, 0]`；0x36460 `call 0x414BF`()；0x36466 `call 0x4236E`(0)；0x3646C `ret`。全程无 `jmp/jmpcond`、无 `syscall`。",
    "confidence": "A",
    "next": null
   },
-  "0x3DB12": {
-   "purpose": "**直线转发（无分支，1 次 call）**：`0x37217(0, 0)` —— 即 `0x37217`（UI 收起/展开动画（2 参））。",
-   "evidence": "0x3DB12 `initstack[0, 0]`；0x3DB18 `call 0x37217`(0, 0)；0x3DB1E `ret`。全程无 `jmp/jmpcond`、无 `syscall`。",
-   "confidence": "A",
-   "next": null
-  },
   "0x3F33C": {
-   "purpose": "**直线转发（无分支，1 次 call）**：`0x3F25A()` —— 即 `0x3F25A`（位移测试（等待） + 位移 Z 测试（等待）（MotionMoveTest×2、MotionMoveZTest×2、MotionMoveRT）。",
+   "purpose": "**直线转发（无分支，1 次 call）**：`0x3F25A()` —— 即 `0x3F25A`（等待 prim 190/191 的三类动画全部结束（无参））。",
    "evidence": "0x3F33C `initstack[0, 0]`；0x3F33F `call 0x3F25A`()；0x3F345 `ret`。全程无 `jmp/jmpcond`、无 `syscall`。",
    "confidence": "A",
    "next": null
@@ -83,7 +77,7 @@
    "next": null
   },
   "0x4F8B1": {
-   "purpose": "**直线转发（无分支，1 次 call）**：`0x70698()` —— 即 `0x70698`（存档创建（SaveCreate×1）。",
+   "purpose": "**直线转发（无分支，1 次 call）**：`0x70698()` —— 即 `0x70698`（环形槽号分配（0 参，22 条））。",
    "evidence": "0x4F8B1 `initstack[0, 0]`；0x4F8B4 `call 0x70698`()；0x4F8BA `ret`。全程无 `jmp/jmpcond`、无 `syscall`。",
    "confidence": "A",
    "next": null
@@ -101,25 +95,25 @@
    "next": null
   },
   "0x70869": {
-   "purpose": "**直线转发（无分支，1 次 call）**：`0x7076A(1)` —— 即 `0x7076A`（调试输出 + 图元 alpha/淡入淡出设置（Debmess×1、PrimSetAlpha×1）。",
+   "purpose": "**直线转发（无分支，1 次 call）**：`0x7076A(1)` —— 即 `0x7076A`（OPTION 里「主音量/声音」项的应用 + 转场刷新（1 参））。",
    "evidence": "0x70869 `initstack[0, 0]`；0x7086E `call 0x7076A`(1)；0x70874 `ret`。全程无 `jmp/jmpcond`、无 `syscall`。",
    "confidence": "A",
    "next": null
   },
   "0x70875": {
-   "purpose": "**直线转发（无分支，1 次 call）**：`0x7076A(2)` —— 即 `0x7076A`（调试输出 + 图元 alpha/淡入淡出设置（Debmess×1、PrimSetAlpha×1）。",
+   "purpose": "**直线转发（无分支，1 次 call）**：`0x7076A(2)` —— 即 `0x7076A`（OPTION 里「主音量/声音」项的应用 + 转场刷新（1 参））。",
    "evidence": "0x70875 `initstack[0, 0]`；0x7087A `call 0x7076A`(2)；0x70880 `ret`。全程无 `jmp/jmpcond`、无 `syscall`。",
    "confidence": "A",
    "next": null
   },
   "0x70881": {
-   "purpose": "**直线转发（无分支，1 次 call）**：`0x7076A(3)` —— 即 `0x7076A`（调试输出 + 图元 alpha/淡入淡出设置（Debmess×1、PrimSetAlpha×1）。",
+   "purpose": "**直线转发（无分支，1 次 call）**：`0x7076A(3)` —— 即 `0x7076A`（OPTION 里「主音量/声音」项的应用 + 转场刷新（1 参））。",
    "evidence": "0x70881 `initstack[0, 0]`；0x70886 `call 0x7076A`(3)；0x7088C `ret`。全程无 `jmp/jmpcond`、无 `syscall`。",
    "confidence": "A",
    "next": null
   },
   "0x7318C": {
-   "purpose": "**直线转发（无分支，1 次 call）**：`0x5C001()` —— 即 `0x5C001`（计时器读取 + 光标 X 读取（CursorShow×4、TimerGet×3、InputGetCursX×1、InputGetCursY×）。",
+   "purpose": "**直线转发（无分支，1 次 call）**：`0x5C001()` —— 即 `0x5C001`（鼠标光标的空闲自动隐藏（无参，每帧调））。",
    "evidence": "0x7318C `initstack[0, 0]`；0x7318F `call 0x5C001`()；0x73195 `ret`。全程无 `jmp/jmpcond`、无 `syscall`。",
    "confidence": "A",
    "next": null

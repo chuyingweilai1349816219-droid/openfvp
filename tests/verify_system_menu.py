@@ -94,6 +94,12 @@ def runtime_check():
     try:
         img = read_bmp(SHOT)
     except Exception as e:
+        # numpy/Pillow 缺失属于**环境**问题，不是引擎回归：SKIP 而不是 FAIL
+        # （与 verify_portrait_placement.py 的做法一致）。
+        msg = str(e)
+        if 'numpy' in msg or 'PIL' in msg or 'No module' in msg:
+            print('SKIP: 缺 numpy/Pillow（%s），本门禁需要读截图' % msg)
+            return None
         return ['screenshot unreadable: %s' % e]
     for name in ORDER:
         x, y, w, h = rects[name]

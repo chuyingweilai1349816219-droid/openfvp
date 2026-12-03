@@ -2,7 +2,7 @@
  "schema": "fvp-script-purposes-sequences/1",
  "source": "iroseka.hcb（完全没有 jmp/jmpcond 的 G 函数）",
  "rule": "no jmp/jmpcond at all; operands limited to literals / pushglobal / pushstack(args) / arithmetic; garr_*/pushtemp/copystack/pushfloat/poplocal excluded",
- "count": 63,
+ "count": 62,
  "functions": [
   "0x004CE",
   "0x0E4ED",
@@ -17,7 +17,6 @@
   "0x321EA",
   "0x322B3",
   "0x35CF2",
-  "0x36086",
   "0x360B3",
   "0x3646D",
   "0x3695E",
@@ -2220,44 +2219,6 @@
      "PrimSetWH",
      [
       "<ret>"
-     ]
-    ]
-   ]
-  },
-  "0x36086": {
-   "purpose": "**直序调用序列（无分支，18 条指令 / 3 次调用）**：1) `FloatToInt((arg1 * float(1.875)))`；2) `FloatToInt((arg2 * float(1.6875)))`；3) `V3DMotion(<ret>, arg3, arg4, arg5, arg6)`。",
-   "evidence": "0x36086 `initstack[6, 0]`；函数体 0x36086..0x360AD（18 条，**无 jmp/jmpcond**）；逐条：0x36091 `FloatToInt((arg1 * float(1.875)))`；0x3609D `FloatToInt((arg2 * float(1.6875)))`；0x360A9 `V3DMotion(<ret>, arg3, arg4, arg5, arg6)`；`ret`。",
-   "confidence": "A",
-   "next": null,
-   "instr": 18,
-   "calls": 3,
-   "steps": [
-    [
-     "0x36091",
-     "syscall",
-     "FloatToInt",
-     [
-      "(arg1 * float(1.875))"
-     ]
-    ],
-    [
-     "0x3609D",
-     "syscall",
-     "FloatToInt",
-     [
-      "(arg2 * float(1.6875))"
-     ]
-    ],
-    [
-     "0x360A9",
-     "syscall",
-     "V3DMotion",
-     [
-      "<ret>",
-      "arg3",
-      "arg4",
-      "arg5",
-      "arg6"
      ]
     ]
    ]
