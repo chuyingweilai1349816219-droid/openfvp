@@ -1307,3 +1307,17 @@ MISSING              0
   且第 374 轮桌面壳曾截到完整 BACKLOG（说明引擎能画）。
 - `?` 下一步：拿第 374 轮那张 BACKLOG 帧的图元状态与本轮 headless dump 对比。
 
+
+### 第 423 轮：修好"回想界面全黑" —— 根图元未被当作组
+
+- 诊断：`FVP_DBG_TREE=1` 在**渲染时刻**打印走树：树是连好的（root 8 子、767 有 7、2504 有 4），
+  但 `tree d=0 id=0 type=0` ⇒ `walk_tree()` 只在 `type==1` 递归，根 type=0 直接返回。
+- 修复（`src/gfx.c`）：`if (p->type == 1 || pid == 0)`。
+- 效果：3,025,000/3,030,000/3,033,000 三帧平均亮度 7.57 → **89.6–90.0**、非黑 215 → **1080/1080**，
+  能看到 BACKLOG 标题栏、翻页箭头与历史台词。
+- 基线：`tests/render-hash-baseline.json` 重建（61 帧不变、指纹变，属修复后的正确序列）。
+- 新门禁 `tests/verify_backlog_render.py`（已接入 run_all，三次 exit 0）。
+- 回归全绿：compare / text_prims / frame_map / sprite_anchor / prim_tree / win32_shell /
+  render_determinism / ingame_menu / system_menu / quick_bar / multigame。
+- `?` 面板底板 `bl_sheet` 仍显示为黑色区，待查合成/混合。
+

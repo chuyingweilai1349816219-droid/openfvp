@@ -2307,10 +2307,19 @@ static void walk_tree(Gfx *g, int pid, int depth, const GfxXf *parent)
         return;
     }
     p = &g->prim[pid];
+    /* 诊断 FVP_DBG_TREE=1：把**渲染时刻**的走树结果打出来（与 --dump-prims 的
+     * "导出时刻"可能不是同一瞬间；第 423 轮就是被这个差异绕住的）。 */
+    if (getenv("FVP_DBG_TREE") != NULL) {
+        fprintf(stderr, "  tree d=%d id=%d type=%u graph=%d draw=%d z=%u\n", depth,
+                pid, (unsigned)p->type, p->graph, p->draw, (unsigned)p->z);
+    }
     if (!p->draw) {
         return;
     }
-    if (p->type == 1) {
+    /* 根图元 0 是引擎自己的容器：它的 type 可能是 0（脚本从没把它设成组型），
+     * 但挂在它下面的子图元必须被走进去 —— 否则整棵树一次都不遍历，
+     * 渲染退化成"只画孤儿"，UI 面板会整片消失（第 423 轮定位）。 */
+    if (p->type == 1 || pid == 0) {
         xf = *parent;
         if (g->group_xform) {
             xf.tx += xf.sx * (double)p->x;
@@ -3452,6 +3461,15 @@ void gfx_render(Gfx *g)
     g->stats.frames_total += 1u;
     memset(g->text_bound, 0, sizeof g->text_bound);
     xf_identity(&xf);
+    if (getenv("FVP_DBG_TREE") != NULL) {
+        fprintf(stderr,
+                "render tree: root0 nchildren=%d, prim767.parent=%d nch=%d, "
+                "prim2504.parent=%d nch=%d, prim2500.parent=%d, prim2506.parent=%d\n",
+                g->prim[0].nchildren, g->prim[767].parent,
+                g->prim[767].nchildren, g->prim[2504].parent,
+                g->prim[2504].nchildren, g->prim[2500].parent,
+                g->prim[2506].parent);
+    }
     /* 场景回放（scene_strict）：孤儿精灵在原版里是按 id 升序、且**排在图元树
      * 之前**画的（实时侧的兜底就是这一遍）。放在 walk_tree 之前画，才能和实时
      * 帧同序 —— 否则孤儿会被画到树之后，全屏底图把画面盖白。

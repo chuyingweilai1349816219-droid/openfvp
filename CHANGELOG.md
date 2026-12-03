@@ -4,6 +4,30 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-03（五百五十七续之一）：修好"回想界面全黑" —— 根图元没被当作组，整棵树从未遍历
+
+第 423 轮（实现阶段第 86 轮，**关键修复**）：
+
+- **根因**：`walk_tree()` 只在 `p->type == 1` 时递归子图元，而**根图元 0 的 type 是 0**
+  （脚本从没把它设成组型）⇒ 整棵图元树**一次都没遍历**，渲染退化成"只画孤儿兜底"，
+  回想（BACKLOG）面板整片消失。
+- **诊断手段**：新增 `FVP_DBG_TREE=1` —— 在**渲染时刻**打印走树结果与关键图元 children 数：
+  `render tree: root0 nchildren=8, prim767 nch=7, prim2504 nch=4` 与 `tree d=0 id=0 type=0`
+  同时出现 ⇒ 树是连好的，入口判断错了。
+- **修复**（`src/gfx.c` 一行）：`if (p->type == 1 || pid == 0)`（根图元恒当组）。
+- **效果**：3,025,000 / 3,030,000 / 3,033,000 三帧，平均亮度 **7.57 → 89.6–90.0**，
+  非黑行 **215 → 1080/1080**；画面出现 **BACKLOG 标题栏、右侧翻页箭头、历史台词**
+  （「そうしてぼくは長い長い旅に出る。」「夢だ。」）。
+- **基线更新（有据）**：`tests/render-hash-baseline.json` 重建（61 帧、帧数不变、指纹变）——
+  旧基线是"整棵树没画"的产物，新基线才是修复后的正确序列。
+- **新门禁** `tests/verify_backlog_render.py`（已接入 `run_all`）：窗口内帧 mean ≥40、非黑 ≥90%、
+  与窗口前帧不同；三次运行 exit 0（实测 mean 90.0 / 139.9）。
+- **回归全绿**：`compare.py` PASS、`verify_text_prims` 11/11、`verify_frame_map` 7/7、
+  `verify_sprite_anchor` 16/16、`verify_prim_tree` PASS、`verify_win32_shell` 9/9、
+  `verify_render_determinism` 6/6、`verify_ingame_menu` PASS、`verify_system_menu`/`verify_quick_bar` PASS、
+  `verify_multigame` PASS(3 games)。
+- `?` 面板底板 `bl_sheet` 仍显示为黑色区（文字与边框正常），下一步查合成/混合。
+
 ## [未发布] — 2026-12-03（五百五十七续）：更正第 421 轮 —— `--legacy-frames` A/B 不成立
 
 第 422 轮（实现阶段第 85 轮）：

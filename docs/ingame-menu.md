@@ -4905,3 +4905,54 @@ id=768 type=1 parent=0   xy=0,0
 `?` 下一轮（用已有证据，不再猜）：
 ①查 `prim 291 bad graph -1` 的来源（谁把 291 设成 type=4 却没给 graph）；
 ②把第 374 轮那张 BACKLOG 帧的图元状态与本轮 headless dump 对比（z 排序 / 背景 draw）。
+
+### 90 第 423 轮：**根因找到并修好** —— `walk_tree()` 没把根图元当组，整棵图元树从未被遍历
+
+**一、怎么找到的（渲染时刻诊断）**
+
+新增两个诊断：`FVP_DBG_TREE=1`（打印**渲染时刻**的走树结果与关键图元的 children 数）、
+`FVP_DBG_RENDER`（打印每个 sprite 的 xy/wh/alpha）。同一 run 一次性 dump：
+
+```
+render tree: root0 nchildren=8, prim767.parent=0 nch=7, prim2504.parent=767 nch=4,
+             prim2500.parent=2504, prim2506.parent=2500
+  tree d=0 id=0 type=0 graph=-1 draw=1 z=0          ← 走树只到根，且 **type=0**
+```
+
+⇒ 树是**连好的**（root 有 8 个子组、767 有 7 个、2504 有 4 个），
+但 `walk_tree()` 只在 `p->type == 1` 时递归子图元，而**根图元 0 的 type 是 0**
+⇒ 整个遍历在根就返回了，一帧只画"孤儿兜底"那一小撮（窗口遮罩 + 点击提示 22 个字形）。
+
+**二、修复（一行，`src/gfx.c`）**
+
+```c
+/* 根图元 0 是引擎自己的容器：它的 type 可能是 0（脚本从没把它设成组型），
+ * 但挂在它下面的子图元必须被走进去 —— 否则整棵树一次都不遍历，
+ * 渲染退化成"只画孤儿"，UI 面板会整片消失（第 423 轮定位）。 */
+if (p->type == 1 || pid == 0) {
+```
+
+**三、修后效果（3,025,000 / 3,030,000 / 3,033,000 三帧）**
+
+| 指标 | 修前 | 修后 |
+|---|---:|---:|
+| 平均亮度 | 7.57 | **89.6 / 90.0 / 89.8** |
+| 非黑行 | 215 / 1080 | **1080 / 1080** |
+| 画面 | 几乎全黑 | **BACKLOG 标题栏 + 右侧翻页箭头 + 历史台词**（「そうしてぼくは長い長い旅に出る。」「夢だ。」） |
+
+⇒ 第 418–422 轮追的"回想界面全黑"到此**结案**：不是遮罩、不是图槽、不是采样、不是补间，
+是**走树入口的类型判断**。
+
+**四、连带影响与门禁**
+
+- `tests/render-hash-baseline.json` **重建**（61 帧、帧数不变、只有指纹变）：渲染结果本来就该变，
+  这是**修复后**的帧序列；旧基线是"整棵树没画"的产物；
+- 新增门禁 **`tests/verify_backlog_render.py`**（接入 `run_all`）：窗口内帧平均亮度 ≥40、
+  非黑行 ≥90%、与窗口前帧不同 —— 三次运行 **exit 0**（实测 mean 90.0 / 139.9，非黑 100%）；
+- 其它像素/结构门禁全部复跑通过：`compare.py` **PASS**、`verify_text_prims` **11/11**、
+  `verify_frame_map` **7/7**、`verify_sprite_anchor` **16/16**、`verify_prim_tree` **PASS**、
+  `verify_win32_shell` **9/9**、`verify_render_determinism` **6/6**、`verify_ingame_menu` **PASS**、
+  `verify_system_menu`/`verify_quick_bar` **PASS**、`verify_multigame` **PASS (3 games)**。
+
+`?` 仍未做的：面板底板（`bl_sheet`）在图里显示为黑色区，只有文字与边框正常 —— 下一步查
+`bl_sheet` 的合成/混合（可能是 alpha 通道或 blend 标志）。

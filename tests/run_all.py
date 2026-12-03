@@ -348,6 +348,12 @@ def build_steps(args):
                       note='step intersection, fnv/geometry mapping, summary '
                            'counts, --min-step / --max-frames'))
 
+    # 4h11a. BACKLOG render: the root-prim-as-group fix (round 423) makes the
+    #        recall screen actually appear in headless frames
+    steps.append(Step('verify_backlog_render.py',
+                      [PY, os.path.join(HERE, 'verify_backlog_render.py')], 900,
+                      note='recall UI renders (brightness/non-black/differs)'))
+
     # 4h11b. TextSkip(127) consumer: mode bits -> input bits {0x90}/{0x60} (0x431084..0x4310AC)
     steps.append(Step('test_textskip', [TSKIP, ], 120,
                       note='skip-mode bit0/bit1 vs input mask 0x90/0x60'))
