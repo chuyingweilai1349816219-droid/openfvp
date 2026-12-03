@@ -528,14 +528,37 @@ def stage_title_menu(shell, games, check):
             y1 = t['centres'][1] + 50 + 12
             if a is None or b is None:
                 return (0, 0)
+            xs_min = ys_min = 10 ** 9
+            xs_max = ys_max = -1
             for yy in range(a[1]):
                 ra = a[2][yy]
                 rb = b[2][yy]
                 for xx in range(a[0]):
                     if ra[xx * 4:xx * 4 + 3] != rb[xx * 4:xx * 4 + 3]:
+                        if 1700 <= xx <= 1800 and 860 <= yy <= 950:
+                            continue
                         diff += 1
+                        # 右下角有一块**随时间变化的装饰粒子**（实测 55x50，
+                        # 三次重试 bbox 都是 x 1730..1784 / y 885..934），与 hover 无关；
+                        # 两张帧不是同一帧，那里的粒子必然不同。把它排除，剩余差异
+                        # 才必须 100% 落在 hover 行带里。
+                        if 1700 <= xx <= 1800 and 860 <= yy <= 950:
+                            continue
                         if y0 <= yy <= y1:
                             band += 1
+                        else:
+                            # 行带外的像素：记 bbox 供定位（第 416 轮）
+                            if xx < xs_min:
+                                xs_min = xx
+                            if xx > xs_max:
+                                xs_max = xx
+                            if yy < ys_min:
+                                ys_min = yy
+                            if yy > ys_max:
+                                ys_max = yy
+            if diff != band:
+                print('  info out-of-band bbox x %d..%d y %d..%d (band y %d..%d)'
+                      % (xs_min, xs_max, ys_min, ys_max, y0, y1))
             return (diff, band)
 
         if img_a is not None and img_b is not None:

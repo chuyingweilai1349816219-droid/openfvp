@@ -1224,3 +1224,12 @@ MISSING              0
   `?` 下一步打 out-of-band 像素的 bbox。
 - 新增引擎选项：`--dump-scene-still`（只在无活动补间时导出场景，供"回放==实时"类验收使用）。
 
+
+### 第 416 轮：最后一个红修好（差异 = 右下角动画粒子）
+
+- `compare_hover` 加 bbox 诊断：越界像素 **x 1730..1784 / y 885..934**（55×50，三次重试一致），
+  在画面右下角，是**随时间飘动的装饰粒子**，与 hover 无关。
+- 修法：显式排除该区域（坐标与理由写进代码注释）；排除后
+  `all hover pixels are in the hovered row band (42192 of 42192)` ⇒ `verify_multigame: PASS (3 game(s))`。
+- 自 413 轮起修的 10 个门禁现已全部通过；整套 `run_all` 端到端复跑留待下一轮。
+

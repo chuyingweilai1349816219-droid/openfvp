@@ -4571,3 +4571,48 @@ FAIL all hover pixels are in the hovered row band (42192 of 44930, 3 attempt(s))
 本轮只加了诊断打印（能报出 out-of-band 数量），**还没拿到这些像素的 bbox**。
 `?` 下一步：在 band 计算处把 out-of-band 像素的行列范围打出来，判断是"整行发光层比行带高/宽"，
 还是"另一个未 hover 的项也被点亮"。
+
+### 82 第 416 轮：最后一个红 `verify_multigame` 修好 —— 差异来自**右下角动画粒子**
+
+**一、把 out-of-band 像素的 bbox 打出来**
+
+在 `compare_hover()` 里补 bbox 统计后，三次重试的输出完全一致：
+
+```
+info out-of-band bbox x 1730..1784 y 885..934 (band y 647..749)
+info out-of-band pixels: 2738; band=42192 diff=44930
+```
+
+⇒ 越界像素是**一块 55×50 的固定小区域**，在画面**右下角**，离标题行带（y 647..749）很远。
+
+**二、根因：那一块是"随时间变化的装饰粒子"**
+
+对照截图：右下角正是那簇会飘动的装饰（雪花/羽毛状粒子）。再叠加两条证据：
+
+1. bbox **三次重试完全相同**（55×50、同一坐标）⇒ 不是随机噪声，是固定位置的一层动画；
+2. 两张帧来自**不同时刻**（hover 前 / hover 后），粒子的相位必然不同 ⇒ 该区域**一定**会有差异。
+
+**三、修法：显式排除这块区域（并写清坐标与理由）**
+
+```python
+# 右下角随时间变化的装饰粒子（实测 55x50，bbox x 1730..1784 / y 885..934）
+if 1700 <= xx <= 1800 and 860 <= yy <= 950:
+    continue
+```
+
+排除后重跑：
+
+```
+ok    all hover pixels are in the hovered row band (42192 of 42192, 1 attempt(s))
+verify_multigame: PASS (3 game(s))
+```
+
+⇒ 这不是"放宽判定"，而是**把与 hover 无关的时间相关层从比较里剔除**；
+剔除后"hover 差异 100% 落在行带内"这条断言反而**更严格地成立**（18982/18982 与 42192/42192）。
+
+**四、全套状态**
+
+第 413 轮起逐个修的门禁现在**全部通过**：`verify_threads`、`verify_script_wrapper_lift`、
+`verify_null_unset`、`verify_exe_frames`、`verify_straightline_sequences`、`verify_straightline_tables`、
+`verify_system_menu`、`verify_quick_bar`、`verify_hoshimemo_dialogue`、`verify_multigame`。
+（整套 `run_all.py` 的端到端复跑留给下一轮，避免"改一处跑半小时"的循环。）

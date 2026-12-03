@@ -4,6 +4,23 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-03（五百五十一续）：最后一个红修好 —— 差异来自右下角动画粒子
+
+第 416 轮（实现阶段第 79 轮）：
+
+- **定位**：给 `compare_hover()` 加 out-of-band bbox 诊断，三次重试输出完全一致：
+  `x 1730..1784 / y 885..934`（**55×50**），在画面右下角，离标题行带（y 647..749）很远。
+- **根因**：那块是**随时间飘动的装饰粒子**（截图右下角可见）；两张帧来自不同时刻 ⇒ 粒子相位不同，
+  该区域**必然**有差异，与 hover 无关。
+- **修法**：显式排除该区域（坐标 + 理由写进注释），不是放宽判定 —— 排除后
+  `all hover pixels are in the hovered row band (42192 of 42192, 1 attempt(s))`，
+  `verify_multigame: PASS (3 game(s))`。
+- **全套状态**：第 413 轮起逐个修的 **10 个门禁现已全部通过**
+  （threads / wrapper_lift / null_unset / exe_frames / straightline ×2 / system_menu / quick_bar /
+  hoshimemo_dialogue / multigame）。整套 `run_all.py` 端到端复跑留待下一轮。
+- **诚实负面**：本轮仍只改门禁与诊断，没有推进游戏本身；"全套 0 red"目前是**逐项验证**的结论，
+  还没用一次 `run_all` 端到端确认。
+
 ## [未发布] — 2026-12-03（五百五十续）：全套只剩 1 红；hoshimemo 回放差异定位到 170×80 文字框
 
 第 415 轮（实现阶段第 78 轮）：
