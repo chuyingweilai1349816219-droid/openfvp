@@ -41,11 +41,11 @@ OUT = os.path.join(ROOT, 'out', 'title-items')
 STEPS = 300000
 
 ITEMS = (
-    # prim, resource, rect (x,y,w,h), probe point (cx,cy)
-    (1501, 'graph/title_start',    (1445, 495, 340, 80), (1600, 530)),
-    (1508, 'graph/title_continue', (1495, 595, 290, 80), (1600, 620)),
-    (1522, 'graph/title_option',   (1560, 795, 225, 90), (1600, 830)),
-    (1529, 'graph/title_end',      (1645, 895, 140, 80), (1700, 920)),
+    # prim, resource, rect (x,y,w,h), probe point (cx,cy), expected g101
+    (1501, 'graph/title_start',    (1445, 495, 340, 80), (1600, 530), 1),
+    (1508, 'graph/title_continue', (1495, 595, 290, 80), (1600, 620), 2),
+    (1522, 'graph/title_option',   (1560, 795, 225, 90), (1600, 830), 4),
+    (1529, 'graph/title_end',      (1645, 895, 140, 80), (1700, 920), 5),
 )
 DISABLED = (1515, 'graph/title_album')
 
@@ -59,12 +59,14 @@ def check(cond, msg):
     return cond
 
 
-def run(cx, cy, dbg_primhit):
+def run(cx, cy, dbg_primhit, dump_globals=None):
     os.makedirs(OUT, exist_ok=True)
     cmd = [HEADLESS, os.path.join(find_game_dir(), 'iroseka.hcb'),
            '--steps', str(STEPS), '--typed-bool', '--click', '2000',
            '--click-hold', '800', '--click-mask', '0x10', '--cursor-jitter',
            '--quiet']
+    if dump_globals is not None:
+        cmd += ['--dump-globals', dump_globals]
     env = dict(os.environ)
     env['FVP_CURSOR'] = '%d,%d' % (cx, cy)
     if dbg_primhit:
@@ -75,6 +77,16 @@ def run(cx, cy, dbg_primhit):
     except Exception as e:  # pragma: no cover
         return None, 'launch failed: %s' % e
     return r.stderr.decode('utf-8', 'replace'), None
+
+
+def g101_of(path):
+    if not os.path.isfile(path):
+        return None
+    for line in open(path, encoding='utf-8', errors='replace'):
+        p = line.split()
+        if len(p) >= 2 and p[0] == '101':
+            return p[1]
+    return None
 
 
 def hits_of(err):
@@ -96,18 +108,28 @@ def main():
         return 0
 
     print('== 1. 四个可点项：探针命中 id 与矩形必须与预期一致 ==')
-    for pid, name, rect, (cx, cy) in ITEMS:
+    for pid, name, rect, (cx, cy), want_g101 in ITEMS:
         err, bad = run(cx, cy, True)
         check(bad is None, 'prim %d 探针 (%d,%d) 跑通%s'
               % (pid, cx, cy, '' if bad is None else '：' + bad))
         if err is None:
-            continue
-        hits = hits_of(err)
-        check(pid in hits, 'prim %d（%s）命中（命中集 %r）' % (pid, name,
-                                                              sorted(hits)))
-        if pid in hits:
-            check(hits[pid] == rect, 'prim %d 矩形 == %r（实际 %r）'
-                  % (pid, rect, hits[pid]))
+            hits = hits_of(err)
+            check(pid in hits, 'prim %d（%s）命中（命中集 %r）' % (pid, name,
+                                                                  sorted(hits)))
+            if pid in hits:
+                check(hits[pid] == rect, 'prim %d 矩形 == %r（实际 %r）'
+                      % (pid, rect, hits[pid]))
+
+    print('== 1b. 点第 N 项 ⇒ g101 == N（项号与 prim 的对应） ==')
+    for pid, name, _rect, (cx, cy), want in ITEMS:
+        gfile = os.path.join(OUT, 'g-%d.txt' % pid)
+        _err, bad = run(cx, cy, False, dump_globals=gfile)
+        check(bad is None, 'prim %d 的 g101 探针跑通%s'
+              % (pid, '' if bad is None else '：' + bad))
+        got = g101_of(gfile)
+        check(got == str(want),
+              'prim %d（%s）选中项号 g101 == %d（实际 %r）'
+              % (pid, name, want, got))
 
     print('== 2. 第三项 1515 是脚本主动置空（GraphLoad type=0），不是缺陷 ==')
     err, bad = run(1700, 730, False)
@@ -124,7 +146,7 @@ def main():
     g = r.stderr.decode('utf-8', 'replace')
     check(('slot=%d type=0 (ignored)' % DISABLED[0]) in g,
           'prim %d 收到 GraphLoad type=0（脚本主动置空）' % DISABLED[0])
-    for pid, name, _rect, _pt in ITEMS:
+    for pid, name, _rect, _pt, _g in ITEMS:
         check(('slot=%d name=%s' % (pid, name)) in g,
               'prim %d 加载了 %s' % (pid, name))
 
