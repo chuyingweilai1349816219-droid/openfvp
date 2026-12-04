@@ -4,6 +4,31 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-04（五百八十七续）：外壳时间模型落地，脚本侧 `TimerGet` 首次非零
+
+第 458 轮（从"纯分析"转回"落地"）：
+
+- **原版时间语义（A 类）**：`0x45d2ec = timeGetTime`；帧函数里 `0x43F633` 取 t0、
+  `0x43EF8E` 取 t1、`0x43EF94` 算 `delta = t1 − t0`；主循环 `0x442651` 的
+  `0x4426C7 call 0x43F570` 是"队列空 ⇒ 调一次 Frame()"，唯一的 `Sleep(10)` 在
+  `0x4426DD`（不在前台分支）。⇒ **一帧 = 消息泵空一轮调一次 Frame()，帧时间 = 两次
+  `timeGetTime()` 之差**，没有固定帧率。
+- **实现（显式外壳模型）**：`src/vm.h` 新增 `frame_ms` / `frame_every` / `clock_*` 字段；
+  `src/vm.c` 新增 `frame_clock_tick()` —— 每 `frame_every` 步把 `virtual_ms += frame_ms`
+  并唤醒到期定时线程；headless 新增 `--frame-every N`（0 = 关闭，帧长复用已有
+  `--frame-ms`，默认 16）。**默认关闭 ⇒ 冻结基线一个字节不动**。
+- **实测**：`--frame-every 200` 跑到 400k 步 → `clock frames=1999 virtual_ms=31984`；
+  `FVP_DBG_TIMER=1` 下出现 **5104 条非零 `timer-get`**（首条 `step=16534 id=5 value=1`），
+  而不给参数时 **0 条** —— 第一次让脚本里的计时等待拥有可推进的时钟，不再只能靠输入。
+- **新门禁 `tests/verify_frame_clock.py`**（已接入 `run_all`）：`virtual_ms == frames*16`、
+  脚本侧 `TimerGet` 非零、默认路径零条 `timer-get`；三条全过。
+  `compare.py` **PASS**（冻结基线 sha256 一致）。
+- **文档**：`docs/render-model.md` 新增「时间推进与外壳的"一帧"」一节（原版地址表 + 外壳模型
+  + 差距 + 可复算命令）。
+- **诚实负面**：桌面壳 `fvp.exe` **还没接**这个时钟，两个壳的"一帧"仍未统一；`N 步/帧`
+  的换算是外壳选择（原版是墙钟）；400k 步内 `TimerGet` 只到 1%（该死等还没到点，长窗口未验）；
+  本轮**未跑全量 `run_all`**（只跑 `compare.py` + 新门禁）。
+
 ## [未发布] — 2026-12-04（五百八十六续）：`prim+0x0C` 的写点找到（只有一处，写 0xFFFF）
 
 第 457 轮：

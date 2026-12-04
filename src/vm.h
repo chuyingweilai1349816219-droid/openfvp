@@ -703,6 +703,26 @@ uint64_t parts_motion_test_calls; /* PartsMotionTest(69) 调用次数 */
     /* 虚拟时钟（毫秒）。timeline_on = 0 时不会推进，ThreadSleep/Wait 保持旧行为。 */
     uint64_t virtual_ms;
     int timeline_on;
+    /* 每帧毫秒数（外壳模型，默认 0 = 关闭）。
+     *
+     * 原版的时间推进是**真实墙钟**：帧函数里
+     *   0x43F633  t0 = timeGetTime()
+     *   0x43EF8E  t1 = timeGetTime()
+     *   0x43EF94  delta = t1 - t0
+     * 然后把 delta 累加进转场（`0x43713E add %eax,0x101060`）与线程等待
+     * （`0x445459 sub %edx,0x80C`）。一帧 = 消息泵空一轮调用一次 Frame()
+     * （`0x4426C7 call 0x43F570`），没有任何 sleep 或固定帧率。
+     *
+     * 本引擎没有把渲染循环跑成真实墙钟（headless 是尽量快、桌面壳另有一套
+     * 步进），所以这里给外壳一个**显式模型**：每一个"所有线程都让出"的轮次
+     * 视为一帧，虚拟时钟前进 frame_ms 毫秒。frame_ms = 0（默认）⇒ 行为与
+     * 以前完全一致（冻结基线不受影响）。
+     * 这不是原版语义，是外壳模型，差距写在 docs/render-model.md。 */
+    uint64_t frame_ms;
+    uint64_t frame_every; /* 每多少步算一帧（0 = 关闭；外壳模型） */
+    uint64_t clock_last_step; /* 上一次推进时钟时的 steps，防同一步重复推进 */
+    uint64_t clock_frames; /* 诊断：推进过多少帧 */
+    uint64_t clock_ms_total; /* 诊断：累计推进了多少毫秒 */
     /* 协程槽：ThreadStart(136)/ThreadExit(132) 的 threadNo 0..31 指的就是这 32
      * 个槽（docs/vm-commands.md §5：threadNo==0 先重置全部 32 个槽）。主线程不在
      * 槽里。threads_on == 0（默认）时这两个命令仍是空桩，已验收的基线不变。 */

@@ -2421,8 +2421,17 @@ void fvp_syscall(FvpVM *vm, FvpThread *t, uint16_t cid)
         if (argc >= 1) {
             int id = (int)args[0].i;
             int opt = (argc >= 2) ? (int)args[1].i : 0;
+            int tv = fvp_vm_timer_get(vm, id, opt);
 
-            t->temp = fvp_make_int(fvp_vm_timer_get(vm, id, opt));
+            /* 诊断 FVP_DBG_TIMER=1：把**非零**的 TimerGet 打出来。
+             * 用途：证明外壳时间模型（--frame-every）真的驱动了脚本可见的
+             * "已过毫秒"——原版这条命令读的是 timeGetTime 推导的进度
+             * （docs/vm-commands.md §5），零值就是"时钟没走"。 */
+            if (tv != 0 && getenv("FVP_DBG_TIMER") != NULL) {
+                fprintf(stderr, "timer-get: step=%llu id=%d opt=%d value=%d\n",
+                        (unsigned long long)vm->steps, id, opt, tv);
+            }
+            t->temp = fvp_make_int(tv);
             return;
         }
         t->temp = fvp_make_int(0);

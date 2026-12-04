@@ -62,6 +62,9 @@ static void usage(FILE *f, const char *argv0)
     fprintf(f, "  --pause-every N   start a no-input window every N steps\n");
     fprintf(f, "  --pause-len N     length of that window in steps "
                "(reading pause shell model)\n");
+    fprintf(f, "  --frame-every N   shell clock model: advance the virtual clock by "
+               "--frame-ms every N VM steps (0 = off; the original takes "
+               "frame time from timeGetTime)\n");
     fprintf(f, "  --screenshot-text-dir DIR  save a BMP per frame that "
                "actually drew text\n");
     fprintf(f, "  --screenshot-text-max N  cap those BMPs (default 12)\n");
@@ -267,6 +270,11 @@ int main(int argc, char **argv)
     int cmp_matrix = 0; /* --cmp-matrix：只换 0x22..0x27 的类型对矩阵 */
     int64_t key_mask = 0; /* --key-mask：InputGetState(34) 的固定掩码 */
     int cursor_jitter = 0; /* --cursor-jitter：每块 VM 后把光标 ±1px，模拟鼠标移动 */
+    /* --frame-ms M / --frame-every N：外壳时间模型（见 src/vm.h 的字段注释）。
+     * 原版每帧的时间来自真实墙钟 timeGetTime 前后之差；headless 尽量快地跑，
+     * 没有真实帧长，所以给一个显式模型：每 N 步算一帧、每帧 M 毫秒。
+     * 默认 0/0 = 关闭（冻结基线不受影响）。 */
+    uint64_t clock_frame_every = 0;
     int jitter_x = 0;      /* 光标基准 x（jitter 用；在 FVP_CURSOR 解析后赋值） */
     int click_hold = 1;    /* --click-hold N：合成点击持续 N 步（模拟一帧宽度） */
     int click_mask_alt = -1; /* --click-mask-alt N：交替掩码（-1 = 关闭） */
@@ -400,6 +408,8 @@ int main(int argc, char **argv)
             pause_every = strtol(argv[++i], NULL, 0);
         } else if (strcmp(a, "--pause-len") == 0 && i + 1 < argc) {
             pause_len = strtol(argv[++i], NULL, 0);
+        } else if (strcmp(a, "--frame-every") == 0 && i + 1 < argc) {
+            clock_frame_every = strtoull(argv[++i], NULL, 0);
         } else if (strcmp(a, "--screenshot-text-dir") == 0 && i + 1 < argc) {
             shot_text_dir = argv[++i];
         } else if (strcmp(a, "--shot-text-from-step") == 0 && i + 1 < argc) {
@@ -571,6 +581,18 @@ int main(int argc, char **argv)
      * 脚本里等时间的循环就永远等不到（CHANGELOG 六十二续的候选 3）。 */
     if (getenv("FVP_NO_TIMELINE") == NULL) {
         vm.timeline_on = 1;
+    }
+    /* 外壳时间模型（--frame-ms / --frame-every）：原版每帧的时间来自真实墙钟
+     * （帧函数 timeGetTime 之差），headless 没有真实帧长，所以按"每 N 步一帧、
+     * 每帧 M 毫秒"显式给。默认 0/0 = 关闭，冻结基线一个字节不动。
+     * 语义与差距见 src/vm.h 的字段注释。 */
+    if (clock_frame_every > 0u) {
+        /* 帧长复用已有的 --frame-ms（补间换算用的同一个值，默认 16 ms ≈ 60 fps）。 */
+        vm.frame_ms = (frame_ms > 0) ? (uint64_t)frame_ms : 16u;
+        vm.frame_every = clock_frame_every;
+        fprintf(stderr, "fvp-headless: frame clock %llu ms / %llu steps\n",
+                (unsigned long long)vm.frame_ms,
+                (unsigned long long)vm.frame_every);
     }
     /* 光标默认放画面中央（原版靠鼠标，headless 没有鼠标）：PrimHit 需要坐标，
      * 放在 (0,0) 时菜单项永远不命中，脚本停在标题（CHANGELOG 五十九续）。 */
@@ -1121,6 +1143,16 @@ int main(int argc, char **argv)
             printf("headless: frames=%llu texts_total=%llu "
                    "text_prims_total=%llu\n", fr, tx, tp);
         }
+    }
+    /* 外壳时间模型（--frame-ms / --frame-every）：把推进过的帧数与毫秒报出来，
+     * 门禁用它断言"给了参数就真的走了时钟"。默认 0/0 时这一行恒为 0。 */
+    if (vm.frame_every > 0u) {
+        printf("headless: clock frames=%llu virtual_ms=%llu "
+               "(frame %llu ms / %llu steps)\n",
+               (unsigned long long)vm.clock_frames,
+               (unsigned long long)vm.virtual_ms,
+               (unsigned long long)vm.frame_ms,
+               (unsigned long long)vm.frame_every);
     }
 
     if (shot != NULL) {

@@ -334,6 +334,14 @@ def build_steps(args):
                            '40 distinct handlers, 0x28..0xFF never registered; '
                            'matches src/hcb.c fvp_opname[40]'))
 
+    # 4h4c. shell frame clock model (--frame-every): virtual clock really advances
+    vfc = os.path.join(HERE, 'verify_frame_clock.py')
+    steps.append(Step('verify_frame_clock.py', [PY, '-X', 'utf8', vfc], 900,
+                      note='--frame-every advances the virtual clock every N '
+                           'steps (frames*16ms == virtual_ms), script-side '
+                           'TimerGet becomes non-zero, and the default path '
+                           'emits no timer-get at all'))
+
     # 4h5. pctrace-hits.py tool gate (pc histogram over a --pctrace file)
     vph = os.path.join(HERE, 'verify_pctrace_hits.py')
     steps.append(Step('verify_pctrace_hits.py', [PY, '-X', 'utf8', vph], 120,

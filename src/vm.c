@@ -2800,6 +2800,47 @@ void fvp_vm_start_at(FvpVM *vm, unsigned int pc)
     vm->cur = t;
 }
 
+
+
+/* 时间模型 B（外壳模型，`vm->frame_every > 0` 时生效）：每 frame_every 步
+ * 视为过了一帧，虚拟时钟前进 frame_ms 毫秒，并唤醒到期的定时线程。
+ *
+ * 为什么需要它：原版一帧的时间来自真实墙钟（帧函数里 timeGetTime 前后两次
+ * 之差：0x43F633 / 0x43EF8E / 0x43EF94），一帧 = 消息泵空一轮调用一次
+ * Frame()（0x4426C7）。我们的 VM 以"步"为单位；若帧长恒 0，脚本里
+ * `TimerSet(0,ms)` + `TimerGet(0,100) >= 100` 这种**纯计时等待**永远等不到，
+ * 只能靠输入退出 —— 这正是 0x23890 那个等待助手在桌面上卡住的机制。
+ *
+ * 这是**外壳模型**，不是原版语义：原版时间与步数无固定比例。默认
+ * frame_every = 0 ⇒ 不推进，冻结基线不受影响。 */
+static void frame_clock_tick(FvpVM *vm)
+{
+    size_t i;
+
+    if (vm->frame_every == 0u || vm->frame_ms == 0u) {
+        return;
+    }
+    if (vm->steps == vm->clock_last_step) {
+        return;
+    }
+    if (vm->steps % vm->frame_every != 0u) {
+        return;
+    }
+    vm->clock_last_step = vm->steps;
+    vm->virtual_ms += vm->frame_ms;
+    vm->clock_frames += 1u;
+    vm->clock_ms_total += vm->frame_ms;
+    for (i = 0; i < vm->nthreads; ++i) {
+        FvpThread *t = vm->threads[i];
+
+        if (t->alive && t->timed && t->wake_ms <= vm->virtual_ms) {
+            t->timed = 0;
+            t->blocked = 0;
+            t->wait = 0;
+        }
+    }
+}
+
 /* 时间模型：当所有线程都被定时阻塞时，把虚拟时钟推到最早的
  * 唤醒时刻并叫醒到期线程。返回 1 = 推进成功，0 = 没有可推进的目标（应结束）。 */
 static int timeline_advance(FvpVM *vm)
@@ -2844,6 +2885,8 @@ uint64_t fvp_vm_run(FvpVM *vm, uint64_t max_steps)
         FvpThread *t = vm->threads[0];
         size_t i;
         int stepped = 0;
+        /* 外壳时间模型（frame_every/frame_ms）：按步数量化推进虚拟时钟。 */
+        frame_clock_tick(vm);
         if (fvp_dbg_set_steps != NULL) {
             fvp_dbg_set_steps(vm->steps);
         }
@@ -2876,6 +2919,7 @@ uint64_t fvp_vm_run(FvpVM *vm, uint64_t max_steps)
         vm->nthreads += 1u;
         vm->cur = t;
         if (t->blocked) {
+
             if (vm->timeline_on && t->timed) {
                 /* 这个线程在等虚拟时钟。如果轮了一圈都没人跑，就推进时钟。 */
                 blocked_run += 1;
