@@ -1636,6 +1636,8 @@ handler `0x43A340`（两部作品合计 454 次）：
 - 关闭时（默认）：`vm.virtual_ms` 恒 0 ⇒ `TimerGet` 恒 0，冻结基线一个字节不动。
 - 打开后：脚本侧的 `TimerGet` 会返回**非零**进度（原版这条读的就是墙钟推导的
   已过毫秒，`docs/vm-commands.md` §5），计时等待因此可以自己走完，而不只靠输入。
+  实测到 `max=617`：等待助手的退出条件 `0x238E2 pushint8 100 / ge`
+  （即 `TimerGet(0,100) >= 100`）确实能被满足。
 - 可复算：`python tests/verify_frame_clock.py`（断言 `virtual_ms == frames*16`、
   脚本侧 `TimerGet` 非零、默认路径零条 `timer-get`）。
 
