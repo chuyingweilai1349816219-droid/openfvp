@@ -358,6 +358,14 @@ def build_steps(args):
                            'identical to injecting derived bit2, and moving the '
                            'cursor off the item selects nothing'))
 
+    # 4h4f. title items one by one: rects 1501/1508/1522/1529 + 1515 blanked by script
+    vti = os.path.join(HERE, 'verify_title_items.py')
+    steps.append(Step('verify_title_items.py', [PY, '-X', 'utf8', vti], 900,
+                      note='four title items hit their own prim at their own '
+                           'rect (1501 start / 1508 continue / 1522 option / '
+                           '1529 end), and the third slot 1515 is blanked by the '
+                           'script itself via GraphLoad(type=0), not a shell bug'))
+
     # 4h5. pctrace-hits.py tool gate (pc histogram over a --pctrace file)
     vph = os.path.join(HERE, 'verify_pctrace_hits.py')
     steps.append(Step('verify_pctrace_hits.py', [PY, '-X', 'utf8', vph], 120,
