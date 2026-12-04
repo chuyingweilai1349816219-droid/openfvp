@@ -350,6 +350,14 @@ def build_steps(args):
                            'non-zero (7396 lines), while the default path emits '
                            'none'))
 
+    # 4h4e. end-to-end click hit (raw mouse-left bit + cursor -> script PrimHit)
+    vch = os.path.join(HERE, 'verify_click_hit.py')
+    steps.append(Step('verify_click_hit.py', [PY, '-X', 'utf8', vch], 900,
+                      note='raw bit 0x10 + cursor on a title item makes the '
+                           'script\'s own PrimHit select it (g101=1), globals '
+                           'identical to injecting derived bit2, and moving the '
+                           'cursor off the item selects nothing'))
+
     # 4h5. pctrace-hits.py tool gate (pc histogram over a --pctrace file)
     vph = os.path.join(HERE, 'verify_pctrace_hits.py')
     steps.append(Step('verify_pctrace_hits.py', [PY, '-X', 'utf8', vph], 120,
