@@ -4,6 +4,21 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-04（五百九十三续）：全量套件 190 通过 / 0 失败（覆盖 458–459 的落地）
+
+第 465 轮（只做验证与记录，不改代码）：
+
+- **全量 `run_all` 结果：190 passed / 0 failed / 4 skipped（1790.6 s，OVERALL PASS）**。
+  4 个 SKIP 都是环境性跳过（Pillow 缺失 / 本地素材缺失），不是失败。
+- **覆盖范围（说清楚，不含糊）**：这轮跑的是 194 步版本，包含
+  `verify_frame_clock.py`（PASS 8.1s）、`verify_wall_clock.py`（PASS 12.6s）、
+  `verify_exe_vm_opcodes.py`、`test_inputbits` 等 —— 即**第 458/459 轮那两处 `src/` 改动**
+  （`--frame-every` 时间模型、桌面 `--wall-clock`）有全量回归证据。
+- **未被这轮覆盖的**：第 463/464 轮新增的两个门禁（`verify_click_hit.py`、
+  `verify_title_items.py`）是在这轮起跑之后才加的，**只做过单体验证（PASS）**，
+  没进这轮全量 ⇒ 已另起一轮 196 步的全量套件来补这个证据（下轮汇报）。
+- 这也说明"全量通过"必须连**门禁版本**一起说：同一句话在门禁集合变化后就换了含义。
+
 ## [未发布] — 2026-12-04（五百九十二续）：标题 5 项逐项落点，第 3 项是脚本主动置空
 
 第 464 轮（运行时探针 + 新门禁）：
