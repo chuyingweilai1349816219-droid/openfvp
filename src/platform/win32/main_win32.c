@@ -234,6 +234,12 @@ typedef struct Options {
      * 脚本的等待循环用 `syscall 34 / test` 判断"按下"；桌面壳 key_mask 是常量，状态永远同一值。
      * 外壳模型：只在命令行显式打开时生效。 */
     int key_follow_click;
+    /* --wall-clock：每帧把**真实经过的毫秒**推进 VM 虚拟时钟（默认开）。
+     * 原版就是这样：帧函数 `0x43F633 t0 = timeGetTime()`、
+     * `0x43EF8E t1 = timeGetTime()`、`0x43EF94 delta = t1 - t0`。
+     * 打开后脚本里的 `TimerGet` 才有非零值，`0x23890` 那种计时等待才能
+     * 靠时间自己走完，而不是只能等输入。--no-wall-clock 关闭（诊断用）。 */
+    int wall_clock;
     /* --auto-click MS：每 MS 毫秒注入一次合成点击（与 --no-input 一起用，
      * 让"推进对话"这件事可确定性复现）。 */
     int auto_click_ms;
@@ -586,6 +592,8 @@ static const wchar_t *usage_text(void)
             L"  --save-encoding ENC  存档字符串编码 cp932|gbk（默认跟随脚本编码）\n"
             L"  --motion             启用动画补间（默认关闭：保持像素基准）\n"
             L"  --timeline           虚拟时钟随帧推进（ThreadSleep/Wait 按毫秒唤醒）\n"
+        L"  --wall-clock         每帧把真实经过的毫秒推进虚拟时钟，并唤醒到期线程\n"
+        L"                       （原版 frames 用 timeGetTime 之差；默认关）\n"
            L"  --font FILE         加载 GFXF 字体图集（可重复；默认自动找 exe 目录 gfx-font-*.bin）\n"
            L"  --no-feed-text      关闭壳的临时文本桥（等 syscall 层接好 gfx 后用）\n"
             L"  --no-threads        关闭协程槽 0..31（A/B 用；默认开启，本作脚本行为中立）\n"
@@ -817,6 +825,11 @@ static void defaults(Options *o)
     o->sprite_anchor = -1;
     o->start_story = 0;
     o->key_follow_click = 0;
+    /* 默认关：打开后每帧把**真实经过的毫秒**推进 VM 虚拟时钟（原版就是这么做的：
+     * 帧函数 0x43F633 t0 = timeGetTime() / 0x43EF8E t1 / 0x43EF94 delta = t1 - t0）。
+     * 之所以不默认开：桌面壳现有的门禁（标题/立绘/回想截图）都建立在"时间不走"
+     * 的既有行为上，先做成显式开关，等那些门禁改成时间无关再谈默认值。 */
+    o->wall_clock = 0;
     o->click_mask = 0;
     o->click_mask_n = 0;
     o->click_mask_idx = 0;
@@ -1186,6 +1199,10 @@ static int parse_args(int argc, wchar_t **argv, Options *o)
         o->pctrace_path[PATH_CAP - 1] = 0;
     } else if (wcscmp(a, L"--faithful-ops") == 0) {
         o->faithful_ops = 1;
+    } else if (wcscmp(a, L"--no-wall-clock") == 0) {
+        o->wall_clock = 0;
+    } else if (wcscmp(a, L"--wall-clock") == 0) {
+        o->wall_clock = 1;
     } else if (wcscmp(a, L"--legacy-frames") == 0) {
         o->legacy_frames = 1;
     } else if (wcscmp(a, L"--exe-cmp") == 0) {
@@ -4924,6 +4941,21 @@ int WINAPI WinMain(HINSTANCE inst, HINSTANCE prev, LPSTR cmdline, int show)
         frame_dt = now - last_frame_time;
         if (opts.timeline && frame_dt > 0.0) {
             vm.virtual_ms += (uint64_t)(frame_dt * 1000.0);
+        }
+        /* --wall-clock：与上面 --timeline 的区别是**同时唤醒到期线程**（原版
+         * 0x43EF94 的 delta 会喂给线程等待，0x445459 sub %edx,0x80C）。
+         * 上限 250 ms 与下面的 frame_dt 夹取一致，避免一次卡顿把时钟推飞。 */
+        if (opts.wall_clock && frame_dt > 0.0) {
+            double ms = frame_dt * 1000.0;
+            unsigned long long ms_i;
+
+            if (ms > 250.0) {
+                ms = 250.0;
+            }
+            ms_i = (unsigned long long)ms;
+            if (ms_i > 0u) {
+                fvp_vm_clock_add(&vm, (uint64_t)ms_i);
+            }
         }
         if (frame_dt < 0.0) {
             frame_dt = 0.0;

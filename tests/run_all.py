@@ -342,6 +342,14 @@ def build_steps(args):
                            'TimerGet becomes non-zero, and the default path '
                            'emits no timer-get at all'))
 
+    # 4h4d. desktop shell wall clock (--wall-clock): real frame ms -> virtual clock
+    vwc = os.path.join(HERE, 'verify_wall_clock.py')
+    steps.append(Step('verify_wall_clock.py', [PY, '-X', 'utf8', vwc], 900,
+                      note='fvp.exe --wall-clock feeds real frame time into the '
+                           'virtual clock so script-side TimerGet becomes '
+                           'non-zero (7396 lines), while the default path emits '
+                           'none'))
+
     # 4h5. pctrace-hits.py tool gate (pc histogram over a --pctrace file)
     vph = os.path.join(HERE, 'verify_pctrace_hits.py')
     steps.append(Step('verify_pctrace_hits.py', [PY, '-X', 'utf8', vph], 120,

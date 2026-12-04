@@ -1029,6 +1029,16 @@ int fvp_vm_timer_set(FvpVM *vm, int id, int ms);
 int fvp_vm_timer_get(FvpVM *vm, int id, int opt);
 void fvp_vm_timer_suspend(FvpVM *vm, int on);
 
+/* 外壳推进时钟：把虚拟时钟前移 ms 毫秒，并唤醒到期的定时线程。
+ *
+ * 这是给**桌面壳**用的 —— 原版每帧的时间就是真实墙钟：帧函数
+ *   `0x43F633 t0 = timeGetTime()` → `0x43EF8E t1 = timeGetTime()` →
+ *   `0x43EF94 delta = t1 - t0`，
+ * 桌面壳因此可以照抄"本帧实测耗时"直接推进，不需要 headless 那种
+ * `--frame-every` 的步数换算。调用者负责只传真实经过的毫秒（0 可以传，等于不推进）。
+ * headless 用的是 frame_clock_tick（步数量化），两者写的是同一个 virtual_ms。 */
+void fvp_vm_clock_add(FvpVM *vm, uint64_t ms);
+
 /* Stack helpers (shared with syscall.c). */
 void fvp_thread_push(FvpThread *t, FvpValue v);
 FvpValue fvp_thread_pop(FvpThread *t);

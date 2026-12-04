@@ -1639,8 +1639,14 @@ handler `0x43A340`（两部作品合计 454 次）：
 - 可复算：`python tests/verify_frame_clock.py`（断言 `virtual_ms == frames*16`、
   脚本侧 `TimerGet` 非零、默认路径零条 `timer-get`）。
 
-**未落地（诚实负面）**：桌面壳 `fvp.exe` 还没有接这个时钟；两个壳的"一帧"仍未统一。
-下一步是把 `timeGetTime` 的实测差值喂进同一个字段，让桌面壳与 headless 共用一套语义。
+**桌面壳（第 459 轮补上）**：`fvp.exe --wall-clock` 每帧把实测经过的毫秒交给
+`fvp_vm_clock_add()`（加 `virtual_ms` + 唤醒到期定时线程），与原版
+`0x43EF94 delta = t1 - t0` 是同一条动作；默认关（现有桌面门禁都建立在"时间不走"的
+行为上）。实测：打开后脚本侧 `TimerGet` 出现 7396 条非零，不打开时 0 条。
+可复算：`python tests/verify_wall_clock.py`。
+
+**仍未统一（诚实负面）**：headless 用 `--frame-every`（步数换算）、桌面壳用真实墙钟；
+两者写同一个 `virtual_ms`，但"一帧对应多少步 / 多少毫秒"的定义仍不同。
 ## 2.2 附：站立立绘落点（2026-12-03 默认改为 `chain`）
 
 本节原先记录的「底边中点锚」是**早期出图拟合的旧版式**，**已不是默认**。

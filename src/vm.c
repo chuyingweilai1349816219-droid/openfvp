@@ -3144,6 +3144,29 @@ void fvp_vm_timer_suspend(FvpVM *vm, int on)
     vm->timer_suspended = on ? 1 : 0;
 }
 
+/* 桌面壳用：真实墙钟的毫秒差分直接推进虚拟时钟（原版帧函数里
+ * 0x43EF94 delta = t1 - t0 的等价动作，见 vm.h 的声明注释）。 */
+void fvp_vm_clock_add(FvpVM *vm, uint64_t ms)
+{
+    size_t i;
+
+    if (vm == NULL || ms == 0u) {
+        return;
+    }
+    vm->virtual_ms += ms;
+    vm->clock_frames += 1u;
+    vm->clock_ms_total += ms;
+    for (i = 0; i < vm->nthreads; ++i) {
+        FvpThread *t = vm->threads[i];
+
+        if (t->alive && t->timed && t->wake_ms <= vm->virtual_ms) {
+            t->timed = 0;
+            t->blocked = 0;
+            t->wait = 0;
+        }
+    }
+}
+
 void fvp_vm_add_text(FvpVM *vm, const FvpValue *layer, FvpStr *text)
 {
     if (vm->ntext == vm->text_cap) {

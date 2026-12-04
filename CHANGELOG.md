@@ -4,6 +4,26 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-04（五百八十八续）：桌面壳墙钟 `--wall-clock`，脚本侧 TimerGet 7396 条非零
+
+第 459 轮：
+
+- **新 API `fvp_vm_clock_add(vm, ms)`**（`src/vm.h` / `src/vm.c`）：把虚拟时钟前移 ms
+  并**唤醒到期定时线程** —— 与原版帧函数 `0x43F633 t0 = timeGetTime()` /
+  `0x43EF8E t1` / `0x43EF94 delta = t1 − t0` 是同一条动作（delta 的消费端是
+  `0x445459 sub %edx,0x80C`）。
+- **桌面壳接线**：`fvp.exe --wall-clock` / `--no-wall-clock`（**默认关**）；主循环已有的
+  `frame_dt` 夹到 ≤250 ms 后交给新 API。
+- **实测（可复算 `python tests/verify_wall_clock.py`）**：`--run-seconds 6 --title-menu`
+  下默认 **0 条** `timer-get`，打开 `--wall-clock` 后 **7396 条非零**
+  （首条 `step=40003 id=5 opt=100 value=1`）⇒ 桌面壳第一次让脚本看见"走过的时间"。
+- **新门禁 `tests/verify_wall_clock.py`**（已接入 `run_all`）；`docs/render-model.md`
+  补上桌面壳这一段。
+- **诚实负面**：默认**不开**墙钟（现有桌面门禁都建立在"时间不走"的行为上，改默认值需先改
+  那些门禁）；headless 用"每 N 步一帧"、桌面用真实墙钟，两者写同一个 `virtual_ms` 但
+  "一帧 = 多少步/毫秒"的定义**仍不统一**；"计时等待真的自己走完"未验证（`TimerGet` 只到 1%）；
+  全量套件是在本轮改动**之前**启动的，不能当本轮回归证据 ⇒ 提交后重跑。
+
 ## [未发布] — 2026-12-04（五百八十七续）：外壳时间模型落地，脚本侧 `TimerGet` 首次非零
 
 第 458 轮（从"纯分析"转回"落地"）：
