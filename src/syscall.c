@@ -1540,7 +1540,9 @@ static int fvp_sys_snd(FvpVM *vm, FvpThread *t, const FvpValue *a, uint32_t argc
         }
         sl = &b->audio[arg0];
         b->stats.states += 1;
-        t->temp = fvp_make_int(fvp_snd_state(b, sl));
+        /* 返回值是**布尔**：原版 handler 0x439D60 在“在播”时只写类型字节 1
+         * （0x439DA8 movb $1,0x814），否则什么都不写（= 类型 0）。第 482 轮修。 */
+        t->temp = fvp_vm_make_bool(vm, fvp_snd_state(b, sl));
         ev.kind = FVP_SND_EV_STATE;
         ev.slot = arg0;
         ev.ok = t->temp.i != 0;
@@ -1972,8 +1974,10 @@ void fvp_syscall(FvpVM *vm, FvpThread *t, uint16_t cid)
     /* 18 FlagGet(flagIdx 0..0x7FF): 返回全局 flag 位图的一位（bool）。
      * 位图位置/长度见 docs/save-format.md §3.5；save.bin 里那 256 字节就是它。 */
     case 18:
-        t->temp = fvp_make_int(
-            fvp_flag_get(vm->flags, argc > 0 ? (int)args[0].i : -1));
+        /* 返回值是**布尔**：原版 handler 0x43A280 在“置位”时写类型 1（0x43A2C0）、
+         * 清零时写类型 0（0x43A2CC），不是 int。第 482 轮修。 */
+        t->temp = fvp_vm_make_bool(
+            vm, fvp_flag_get(vm->flags, argc > 0 ? (int)args[0].i : -1));
         return;
     /* 19 FlagSet(flagIdx, on): arg2 为假（int 0）则清位，否则置位。 */
     case 19:

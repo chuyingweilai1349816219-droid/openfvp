@@ -444,6 +444,14 @@ def build_steps(args):
                            'PrimExitGroup(72) writes engine+0x651D64 which the parent walk '
                            '0x43B8D0 stops at (0x43B90E)'))
 
+    # 4h4g10. command return-type audit (A1-4 closed)
+    vcr = os.path.join(HERE, 'verify_command_returns.py')
+    steps.append(Step('verify_command_returns.py', [PY, '-X', 'utf8', vcr], 600,
+                      note='thread+0x814 is the return Variant type byte (1 = bool): only '
+                           'AudioState(3)/DissolveWait(15)/FlagGet(18)/MotionMoveS2Test(56)/'
+                           'PrimHit(76)/TextPrint(123) return bool; three movb $0 stores are '
+                           'thread resets; PrimHit/AudioState/FlagGet now use fvp_vm_make_bool'))
+
     # 4h4h. globals dump formats: both shells parse through scripts/read_globals.py
     vgf = os.path.join(HERE, 'verify_globals_format.py')
     steps.append(Step('verify_globals_format.py', [PY, '-X', 'utf8', vgf], 1200,

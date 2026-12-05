@@ -1151,3 +1151,45 @@ python fvp/work/vm_stats.py 48 54 95 # 指定 id 的脚本参数统计
 python fvp/work/vm_cmd.py 77 48 42   # 指定 id 的 handler 静态分析
 python fvp/work/vm_scan.py show 0x445940 120   # VM syscall 分发
 ```
+
+### 命令返回值（Variant 类型）审计 —— bool 命令只有 6 条（第 482 轮，A1-4 关闭）
+
+第 473 轮修 `PrimHit` 时只知道它一处。本轮把所有命令的返回类型一次扫清（A 类：
+`ref/exe-command-returns.json`）：
+
+* 约定：`thread+0x814` = 返回 Variant 的**类型字节**、`thread+0x818` = 值；
+  类型 0 = false/null、1 = true(bool)、2 = int、5 = float、6 = str/其它。
+* 三个 `movb $0,0x814` 是**线程状态复位**（伴随 `+0x810 让出` / `+0x808 状态` / `+0x820 计数`），
+  不是命令返回值，必须排除：`0x441D7B`、`0x4447BF`、`0x444A10`。
+
+**本作里返回 bool（类型 1）的命令恰好 6 条**：
+
+| 命令 | handler | 证据（写类型 1 的指令） |
+|---|---|---|
+| `AudioState(3)` | `0x439D60` | `0x439DA8 movb $1,0x814(%esi)`（在播时才写；否则保持类型 0） |
+| `DissolveWait(15)` | `0x437520` | `0x437545 movb $1,0x814(%eax)` |
+| `FlagGet(18)` | `0x43A280` | `0x43A2C0` 写 1、`0x43A2CC` 写 0 |
+| `MotionMoveS2Test(56)` | `0x43B0D0` | `0x43B10C movb $1,0x814(%esi)` |
+| `PrimHit(76)` | `0x43B9C0` | `0x43BA05 movb $1,0x814(%edi)` |
+| `TextPrint(123)` | `0x43CB60` | `0x43CB96 movb $1,0x814(%eax)` |
+
+本引擎对应修复：
+
+| 命令 | 状态 |
+|---|---|
+| `PrimHit(76)` | 第 473 轮改 `fvp_vm_make_bool`（原来推 int，`--typed-bool` 下 `eq(0,false)` 恒假） |
+| `AudioState(3)` | **第 482 轮改** `fvp_vm_make_bool`（原来 `fvp_make_int`） |
+| `FlagGet(18)` | **第 482 轮改** `fvp_vm_make_bool` |
+| `DissolveWait(15)` / `MotionMoveS2Test(56)` | 早已按 legacy/faithful 分叉，类型正确 |
+| `TextPrint(123)` | 我们没写返回值；本作 48 个调用点里 **0** 个读它（脚本不读）⇒ 已知缺口 |
+
+**为什么这很重要**：`--typed-bool` 下 `int 1` 与 `bool true` 在忠实 eq 矩阵里**不相等**，
+所以任何"返回 int 的布尔命令"都会让 `命令; pushtrue; neq` 之类的门控恒真/恒假 ——
+第 473 轮的 `PrimHit`、以及本轮的 `AudioState`/`FlagGet` 都是这一类。
+冻结基线（`fvm.exe` legacy 口径）不受影响：`tests/compare.py` 仍 PASS。
+
+可复算：`python tests/verify_command_returns.py`；证据 `ref/exe-command-returns.json`（25 条命令的
+返回写点表），提取器 `scripts/extract-exe-command-returns.py`（`--check`）。
+`?` 遗留：`44/47/59` 等 `*Test` 命令没有写类型 1 的指令，它们要么返回 int 0/1、要么不设返回，
+需要逐个 handler 读 `0x814/0x818` 的写法。
+

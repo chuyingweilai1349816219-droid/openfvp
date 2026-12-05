@@ -4,6 +4,32 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-06（六百〇九）：命令返回值审计（A1-4 关闭）+ AudioState/FlagGet 修 bool
+
+第 482 轮（阶段 A：A1 收尾）：
+
+- **A1-4 关闭**：把所有命令的返回 Variant 类型一次扫清（`ref/exe-command-returns.json`）：
+  - 约定 `thread+0x814` = 返回**类型字节**、`+0x818` = 值；0=false/null、1=bool、2=int、
+    5=float、6=str；三个 `movb $0,0x814` 是**线程状态复位**（`0x441D7B`/`0x4447BF`/`0x444A10`），
+    必须排除，否则会把"线程让出"误算成某条命令的返回值；
+  - **本作返回 bool 的命令恰好 6 条**：`AudioState(3)` `DissolveWait(15)` `FlagGet(18)`
+    `MotionMoveS2Test(56)` `PrimHit(76)` `TextPrint(123)`。
+- **修两条真 bug**（和 473 轮的 `PrimHit` 同类）：
+  - `AudioState(3)` 原来推 `int`，改为 `fvp_vm_make_bool`（原版 `0x439DA8` 只写类型 1）；
+  - `FlagGet(18)` 原来推 `int`，改为 `fvp_vm_make_bool`（原版 `0x43A2C0/0x43A2CC` 写 1/0）。
+  `--typed-bool` 下 `int 1` 与 `bool true` 在忠实 eq 矩阵里不相等，这两条会让
+  `命令; pushtrue; neq` 之类门控恒真/恒假。
+- **没受影响**：`DissolveWait(15)` / `MotionMoveS2Test(56)` 早就是 legacy/faithful 分叉；
+  `TextPrint(123)` 我们没写返回值，但脚本 48 个调用点里 **0** 个读它（已知缺口）。
+- **基线核对**：`tests/compare.py` PASS（legacy 口径逐字节不变）；
+  `verify_text_prims.py` / `verify_render_determinism.py` 都仍 PASS（渲染序列没移位）；
+  `test_snd_gain` 61/61 PASS。
+- **新证据/门禁**：`scripts/extract-exe-command-returns.py`（`--check`）+
+  `tests/verify_command_returns.py`（bool 集合 + 复位排除 + 源码走 `fvp_vm_make_bool` + TextPrint 0 读者），
+  已接入 `run_all`；`docs/vm-commands.md` 追加本节。
+- **诚实负面**：`44/47/59` 等 `*Test` 命令没有写类型 1 的指令，它们要么返回 int 0/1、
+  要么根本不设返回 —— 需要逐个 handler 读 `0x814/0x818` 的写法，本轮未做。
+
 ## [未发布] — 2026-12-06（六百〇八）：图元链字段纠正 + 退出组边界（A3-1 / A3-2 关闭）
 
 第 481 轮（阶段 A：A3 收尾）：

@@ -1,0 +1,422 @@
+{
+ "schema": "fvp-exe-command-returns/1",
+ "_round": 482,
+ "_date": "2026-12-06",
+ "_doc": "命令返回值 Variant 类型审计（A1-4）：thread+0x814 = 返回类型字节、+0x818 = 值；三个 movb $0 是线程状态复位不是返回值。In this title 返回 bool（类型 1）的命令只有 6 条：3/15/18/56/76/123。",
+ "convention": {
+  "type_field": "thread+0x814（1 字节 Variant 类型）",
+  "value_field": "thread+0x818",
+  "types": {
+   "0": "false / null",
+   "1": "true (bool)",
+   "2": "int",
+   "5": "float",
+   "6": "str / 其它"
+  },
+  "thread_reset_sites": [
+   {
+    "pc": "0x441D7B",
+    "instr": "movb   $0x0,0x814(%eax)"
+   },
+   {
+    "pc": "0x4447BF",
+    "instr": "movb   $0x0,0x814(%esi)"
+   },
+   {
+    "pc": "0x444A10",
+    "instr": "movb   $0x0,0x814(%ecx)"
+   }
+  ],
+  "thread_reset_note": "这三处伴随 +0x810 让出 / +0x808 状态 / +0x820 计数，是线程让出或返回时的复位，不是命令返回值。"
+ },
+ "bool_commands": [
+  3,
+  15,
+  18,
+  56,
+  76,
+  123
+ ],
+ "commands": [
+  {
+   "id": 3,
+   "name": "AudioState",
+   "handler": "0x439D60",
+   "returns": [
+    {
+     "type": 1,
+     "pc": "0x439DA8",
+     "instr": "movb   $0x1,0x814(%esi)"
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "name": "DissolveWait",
+   "handler": "0x437520",
+   "returns": [
+    {
+     "type": 1,
+     "pc": "0x437545",
+     "instr": "movb   $0x1,0x814(%eax)"
+    }
+   ]
+  },
+  {
+   "id": 18,
+   "name": "FlagGet",
+   "handler": "0x43A270",
+   "returns": [
+    {
+     "type": 1,
+     "pc": "0x43A2C0",
+     "instr": "movb   $0x1,0x814(%edi)"
+    },
+    {
+     "type": 0,
+     "pc": "0x43A2CC",
+     "instr": "movb   $0x0,0x814(%edi)"
+    }
+   ]
+  },
+  {
+   "id": 24,
+   "name": "IntToText",
+   "handler": "0x4375E0",
+   "returns": [
+    {
+     "type": 5,
+     "pc": "0x43767A",
+     "instr": "movb   $0x5,0x814(%esi)"
+    }
+   ]
+  },
+  {
+   "id": 25,
+   "name": "HistoryGet",
+   "handler": "0x43A490",
+   "returns": [
+    {
+     "type": 2,
+     "pc": "0x43A4B1",
+     "instr": "movb   $0x2,0x814(%edi)"
+    },
+    {
+     "type": 5,
+     "pc": "0x43A54B",
+     "instr": "movb   $0x5,0x814(%edi)"
+    },
+    {
+     "type": 5,
+     "pc": "0x43A595",
+     "instr": "movb   $0x5,0x814(%edi)"
+    },
+    {
+     "type": 0,
+     "pc": "0x43A5BB",
+     "instr": "movb   $0x0,0x814(%edi)"
+    },
+    {
+     "type": 2,
+     "pc": "0x43A5C7",
+     "instr": "movb   $0x2,0x814(%edi)"
+    }
+   ]
+  },
+  {
+   "id": 29,
+   "name": "InputGetCursX",
+   "handler": "0x4376F0",
+   "returns": [
+    {
+     "type": 2,
+     "pc": "0x437703",
+     "instr": "movb   $0x2,0x814(%eax)"
+    }
+   ]
+  },
+  {
+   "id": 30,
+   "name": "InputGetCursY",
+   "handler": "0x437720",
+   "returns": [
+    {
+     "type": 2,
+     "pc": "0x437733",
+     "instr": "movb   $0x2,0x814(%eax)"
+    }
+   ]
+  },
+  {
+   "id": 31,
+   "name": "InputGetDown",
+   "handler": "0x437750",
+   "returns": [
+    {
+     "type": 2,
+     "pc": "0x437763",
+     "instr": "movb   $0x2,0x814(%eax)"
+    }
+   ]
+  },
+  {
+   "id": 32,
+   "name": "InputGetEvent",
+   "handler": "0x437780",
+   "returns": [
+    {
+     "type": 6,
+     "pc": "0x4377B5",
+     "instr": "movb   $0x6,0x814(%esi)"
+    }
+   ]
+  },
+  {
+   "id": 33,
+   "name": "InputGetRepeat",
+   "handler": "0x437860",
+   "returns": [
+    {
+     "type": 2,
+     "pc": "0x437873",
+     "instr": "movb   $0x2,0x814(%eax)"
+    }
+   ]
+  },
+  {
+   "id": 34,
+   "name": "InputGetState",
+   "handler": "0x437890",
+   "returns": [
+    {
+     "type": 2,
+     "pc": "0x4378A3",
+     "instr": "movb   $0x2,0x814(%eax)"
+    }
+   ]
+  },
+  {
+   "id": 35,
+   "name": "InputGetUp",
+   "handler": "0x4378C0",
+   "returns": [
+    {
+     "type": 2,
+     "pc": "0x4378D3",
+     "instr": "movb   $0x2,0x814(%eax)"
+    }
+   ]
+  },
+  {
+   "id": 36,
+   "name": "InputGetWheel",
+   "handler": "0x4378F0",
+   "returns": [
+    {
+     "type": 2,
+     "pc": "0x437903",
+     "instr": "movb   $0x2,0x814(%eax)"
+    }
+   ]
+  },
+  {
+   "id": 56,
+   "name": "MotionMoveS2Test",
+   "handler": "0x43B0D0",
+   "returns": [
+    {
+     "type": 1,
+     "pc": "0x43B10C",
+     "instr": "movb   $0x1,0x814(%esi)"
+    }
+   ]
+  },
+  {
+   "id": 60,
+   "name": "MotionPause",
+   "handler": "0x43AB60",
+   "returns": [
+    {
+     "type": 2,
+     "pc": "0x43ABB4",
+     "instr": "movb   $0x2,0x814(%eax)"
+    }
+   ]
+  },
+  {
+   "id": 76,
+   "name": "PrimHit",
+   "handler": "0x43B9C0",
+   "returns": [
+    {
+     "type": 1,
+     "pc": "0x43BA05",
+     "instr": "movb   $0x1,0x814(%edi)"
+    }
+   ]
+  },
+  {
+   "id": 92,
+   "name": "Rand",
+   "handler": "0x437A20",
+   "returns": [
+    {
+     "type": 2,
+     "pc": "0x437A34",
+     "instr": "movb   $0x2,0x814(%esi)"
+    }
+   ]
+  },
+  {
+   "id": 95,
+   "name": "SaveData",
+   "handler": "0x43D710",
+   "returns": [
+    {
+     "type": 5,
+     "pc": "0x43D813",
+     "instr": "movb   $0x5,0x814(%ebx)"
+    },
+    {
+     "type": 5,
+     "pc": "0x43D861",
+     "instr": "movb   $0x5,0x814(%ebp)"
+    },
+    {
+     "type": 5,
+     "pc": "0x43D8AF",
+     "instr": "movb   $0x5,0x814(%ebp)"
+    }
+   ]
+  },
+  {
+   "id": 114,
+   "name": "TextFontCount",
+   "handler": "0x43DAF0",
+   "returns": [
+    {
+     "type": 2,
+     "pc": "0x43DB03",
+     "instr": "movb   $0x2,0x814(%ecx)"
+    }
+   ]
+  },
+  {
+   "id": 115,
+   "name": "TextFontGet",
+   "handler": "0x437AC0",
+   "returns": [
+    {
+     "type": 2,
+     "pc": "0x437AD3",
+     "instr": "movb   $0x2,0x814(%eax)"
+    }
+   ]
+  },
+  {
+   "id": 116,
+   "name": "TextFontName",
+   "handler": "0x43DB30",
+   "returns": [
+    {
+     "type": 5,
+     "pc": "0x43DB79",
+     "instr": "movb   $0x5,0x814(%edi)"
+    },
+    {
+     "type": 0,
+     "pc": "0x43DBB6",
+     "instr": "movb   $0x0,0x814(%edi)"
+    }
+   ]
+  },
+  {
+   "id": 121,
+   "name": "TextPause",
+   "handler": "0x43C9C0",
+   "returns": [
+    {
+     "type": 2,
+     "pc": "0x43CA1B",
+     "instr": "movb   $0x2,0x814(%eax)"
+    }
+   ]
+  },
+  {
+   "id": 123,
+   "name": "TextPrint",
+   "handler": "0x43CA90",
+   "returns": [
+    {
+     "type": 1,
+     "pc": "0x43CB96",
+     "instr": "movb   $0x1,0x814(%eax)"
+    }
+   ]
+  },
+  {
+   "id": 138,
+   "name": "TimerGet",
+   "handler": "0x43CEC0",
+   "returns": [
+    {
+     "type": 2,
+     "pc": "0x43CF27",
+     "instr": "movb   $0x2,0x814(%edi)"
+    },
+    {
+     "type": 2,
+     "pc": "0x43CF41",
+     "instr": "movb   $0x2,0x814(%edi)"
+    },
+    {
+     "type": 2,
+     "pc": "0x43CF6B",
+     "instr": "movb   $0x2,0x814(%edi)"
+    },
+    {
+     "type": 2,
+     "pc": "0x43CF7F",
+     "instr": "movb   $0x2,0x814(%edi)"
+    }
+   ]
+  },
+  {
+   "id": 143,
+   "name": "V3DMotionPause",
+   "handler": "0x43D070",
+   "returns": [
+    {
+     "type": 2,
+     "pc": "0x43D0AB",
+     "instr": "movb   $0x2,0x814(%eax)"
+    }
+   ]
+  }
+ ],
+ "engine_status": {
+  "fixed_round_473": [
+   76
+  ],
+  "fixed_round_482": [
+   3,
+   18
+  ],
+  "already_faithful": [
+   15,
+   56
+  ],
+  "not_implemented_but_unread": [
+   123
+  ]
+ },
+ "textprint_script_usage": {
+  "sites": 48,
+  "reads_return": 0,
+  "note": "脚本不读 TextPrint 的返回值 ⇒ 我们不实现也无人受害"
+ },
+ "open": [
+  "44/47/59 等 *Test 命令没有 `movb $1,0x814` 写点：它们要么返回 int 0/1（类型 2），要么根本不设返回值 —— 需要逐个 handler 读它的 0x814/0x818 写法",
+  "0x43B5F0 等辅助函数的返回值与本表无关（不是命令 handler）"
+ ]
+}
