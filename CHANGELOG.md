@@ -4,6 +4,30 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-05（六百续）：**桌面壳早就进正文了** —— 是我把 dump 格式读错了
+
+第 472 轮（更正 + 工具 + 门禁；不改引擎行为）：
+
+- **更正一个错误结论**：前几轮我说"桌面壳进不了正文（`g163` 恒 0）"是**解析错误**造成的。
+  两个壳的 `--dump-globals` 格式不同：
+  - 桌面 `fvp.exe`：`index type value`（type 0=int 1=float 2=str 3=null 4=bool），例 `163 0 2000`；
+  - headless：`index value`，例 `163 2000`。
+
+  我按"第 2 列是值"去读桌面 dump，把 `163 0 2000` 读成 `g163=0`。
+- **实测真相**：`fvp.exe --wall-clock --click-xy 1600,530 --click-mask 0x10 --auto-click 120`
+  在 **`step=1314600` 就把 `g163` 写成 `2000`**（`FVP_DBG_GWATCH=163`），
+  即**桌面壳用真实点击 + 真实墙钟同样进入了剧情态**，和 headless 一致。
+- **新工具 `scripts/read_globals.py`**：`parse_globals()` 自动识别两种格式（字符串行跳过），
+  以后库内脚本不再各写一份 split。
+- **新门禁 `tests/verify_globals_format.py`**（已接入 `run_all`，8 条断言全过）：
+  ① 合成样例上两种格式解析出同一个值；② 真实点击下 **两个壳的 `g163` 都等于 2000**
+  （桌面 `g101` 也有值）—— 这条同时把"桌面可交互"钉成回归。
+- **`docs/reverse-backlog.md` 的 A1-3 关闭**（写明原因与修复）；A1 只剩"正文推进用哪个位/边沿"
+  与"`TextSkip` 的脚本侧 mode"。
+- **全量套件（196 步版本）**：**191 passed / 1 failed / 4 skipped**；唯一失败项
+  `verify_title_bg_anim.py` 报"外壳没跑起来"（当时我在并发重编 `bin/fvp.exe`，文件被占用），
+  **单独重跑已 PASS**（~43 fps、结束帧与静态逐字节相同）。属环境性失败，非回归。
+
 ## [未发布] — 2026-12-05（五百九十九续）：把"静态分析做完"定义成清单（阶段 A 开工）
 
 第 471 轮（按用户 2026-12-05 指令「把静态分析做完然后重构引擎」调整主线）：

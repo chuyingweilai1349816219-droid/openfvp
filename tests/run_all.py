@@ -375,6 +375,14 @@ def build_steps(args):
                            'then enters the story (g163=2000, 2 text lines); '
                            'off-item and no-bit1 controls both stay at zero'))
 
+    # 4h4h. globals dump formats: both shells parse through scripts/read_globals.py
+    vgf = os.path.join(HERE, 'verify_globals_format.py')
+    steps.append(Step('verify_globals_format.py', [PY, '-X', 'utf8', vgf], 1200,
+                      note='desktop writes "index type value" while headless '
+                           'writes "index value"; read_globals.parse_globals '
+                           'handles both, and with a real click both shells '
+                           'reach the story state (g163=2000)'))
+
     # 4h5. pctrace-hits.py tool gate (pc histogram over a --pctrace file)
     vph = os.path.join(HERE, 'verify_pctrace_hits.py')
     steps.append(Step('verify_pctrace_hits.py', [PY, '-X', 'utf8', vph], 120,

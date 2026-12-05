@@ -1178,8 +1178,8 @@ static void fvp_step(FvpVM *vm, FvpThread *t)
                 const char *gw = getenv("FVP_DBG_GWATCH");
 
                 if (gw != NULL && (int)strtol(gw, NULL, 0) == (int)ins->w &&
-                    vm->globals_set[ins->w] &&
-                    (vm->globals[ins->w].type != (uint8_t)FVP_INT ||
+                    (!vm->globals_set[ins->w] ||
+                     vm->globals[ins->w].type != (uint8_t)FVP_INT ||
                      vm->globals[ins->w].i != v.i)) {
                     fprintf(stderr, "gwatch: step=%llu g%u=%lld (was %lld)\n",
                             (unsigned long long)vm->steps, (unsigned)ins->w,

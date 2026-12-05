@@ -43,7 +43,7 @@
 |---|---|---|---|
 | A1-1 | 正文里"推进一句"用哪个位/哪种边沿 | 等待助手 `0x23890` 会用 `InputGetState` 的 `test(1)/test(3)/test(2)` 短路；`g163=2000` 是剧情态标记（`0x3EC4B/0x3EC4E`） | 正文主循环的 `test` 常量清单（在 `0x59087` 之外，先定位"对话推进"函数：读 `g163==2000` 之后的调用链） |
 | A1-2 | 自动/跳过（`TextSkip(127)`）的输入条件 | `0x4310A4 test %edx,0x43c` 已读，`edx` = `mode&1→0x90`、`mode&2→0x60` | `0x431084..0x4310AA` 已读；缺"谁调 `TextSkip` 并给什么 mode"（脚本侧） |
-| A1-3 | **桌面壳进正文**（`g163` 恒 0） | 桌面 `g101` 会 1↔0 交替（`FVP_DBG_GWATCH`，29 次），说明选中可达；headless + 帧时钟可到 `g163=2000` | `FVP_DBG_GWATCH=163` 看桌面是否写过；若从未写，对比两壳的 `0x3EC40` 调用前置（`g75/g76`） |
+| A1-3 | ~~**桌面壳进正文**（`g163` 恒 0）~~ **已关闭（第 472 轮）** | **实际桌面壳早就进正文了**：`fvp.exe --wall-clock --click-xy 1600,530 --click-mask 0x10 --auto-click 120` 在 `step=1314600` 就把 `g163` 写成 **2000**（`FVP_DBG_GWATCH=163`）。此前"`g163` 恒 0"是**解析错误**：桌面 dump 是 `index type value` 三列，我按"第 2 列是值"读成了 type=0 | 已修：`scripts/read_globals.py` 统一解析 + `tests/verify_globals_format.py` 门禁 |
 
 ### A2 回想 / 系统菜单（M3）
 
