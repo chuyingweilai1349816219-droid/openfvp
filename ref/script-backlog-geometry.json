@@ -1,0 +1,311 @@
+{
+ "schema": "fvp-script-backlog-geometry/1",
+ "_round": 477,
+ "_date": "2026-12-06",
+ "_doc": "回想 5 行的几何来源（A2-3）：每行一个组 2530+slot，组内挂行底图 2516+slot（graph bl_sheet）、行文字 2539+slot（type=5，层 20..24，位置固定 582,40）、人名板 2551+slot（graph 2507，固定 100,20）；Y 表 garr924[i] = 210×(4-i)（行距 210 px），经 garr925 应用到组上。",
+ "row_pitch_px": 210,
+ "y_table": {
+  "garr": 924,
+  "formula": "garr924[i] = 210 * (4 - i), i = 0..4",
+  "fill_sites": [
+   "0x6869B ge（循环 4..0）",
+   "0x686A3 pushint16 210",
+   "0x686AF garr_write 924"
+  ],
+  "filled_from": "0x685E4(false)（0x686C4 调用，界面搭建时）",
+  "applied_to_row_bg": "0x69B9F：0x69BB3..0x69BBF PrimSetXY(prim, 0, garr924[row-1])",
+  "applied_to_group": "0x69919：0x6992A..0x6994E PrimSetXY(2530+slot, 0, garr925[slot])",
+  "y_to_group_copy": "0x6977B：0x6982C..0x69833 garr925[slot] = garr924[slot]"
+ },
+ "rows": {
+  "count": 5,
+  "groups": "2530..2534（parent 2503 → 2504 → 767）",
+  "row_bg": {
+   "prims": "2516..2520",
+   "graph": "bl_sheet（2516）",
+   "setup": "0x69B9F(prim, 2516, row1) ×5 @0x6898E..0x689CA"
+  },
+  "row_text": {
+   "prims": "2539..2543",
+   "type": 5,
+   "layers": "20..24",
+   "xy": [
+    582,
+    40
+   ],
+   "setup": "0x699A0(prim, 20+slot, 582, 40) @0x68A10..0x68A56"
+  },
+  "name_plate": {
+   "prims": "2551..2555",
+   "graph": "2507",
+   "xy": [
+    100,
+    20
+   ],
+   "wh": [
+    200,
+    200
+   ],
+   "setup": "0x69A3E(prim, 2507, 26+slot, 100, 20) @0x68A88..0x68AD8"
+  },
+  "arrow_up": {
+   "prims": {
+    "show": 2559,
+    "hide": 2525
+   },
+   "g918": 10
+  },
+  "arrow_down": {
+   "prims": {
+    "show": 2560,
+    "hide": 2526
+   },
+   "g918": 20
+  }
+ },
+ "tables": {
+  "garr924": "行 Y 表（210×(4-i)）",
+  "garr925": "每槽当前 Y（= garr924[slot]，0x6977B 写）",
+  "garr926": "每槽历史索引（0x69C2E/0x6977B 写）",
+  "garr927": "每槽台词文本（0x69C2E/0x69BDC 写）",
+  "garr928": "每槽人名（0x69C2E/0x69BDC 写）",
+  "garr929": "槽 → 历史索引的稳定映射（0x69C2E 写）"
+ },
+ "runtime": {
+  "shell": "bin/fvp-headless.exe",
+  "config": "--steps 3400000 --typed-bool --exe-cmp --click 2000 --click-hold 800 --key-mask 2 --quiet --input-script out/adv/in9pure.txt --render-every 3380000 --dump-prims out/adv/prims_backlog_exe.txt",
+  "rows": [
+   {
+    "prim": "2516..2520",
+    "kind": "row background (graph bl_sheet)",
+    "dump": "type=4 graph=2516 parent=2502；y = 840,630,420,210,0（2516..2520）"
+   },
+   {
+    "prim": "2539..2543",
+    "kind": "row text（PrimSetText 582,40，层 20..24）",
+    "dump": "type=5 tw=20..24 xy=582,40 parent=2530..2534 draw=1"
+   },
+   {
+    "prim": "2551..2555",
+    "kind": "name plate（graph 2507，100,20）",
+    "dump": "type=4 graph=2507 xy=100,20 wh=200x200 draw=1"
+   },
+   {
+    "prim": "2530..2534",
+    "kind": "row groups（Y = garr925[slot]）",
+    "dump": "type=1 xy=(0,840)(0,630)(0,420)(0,210)(0,0) ⇒ 行距 210"
+   }
+  ],
+  "conclusion": "5 行 = 5 个组（2530..2534），每组挂行底图 2516+slot、行文字 2539+slot、人名板 2551+slot；Y 表 garr924[i]=210×(4-i) ⇒ 行距 210 px；运行期（--exe-cmp）组 y = 840/630/420/210/0，与公式逐值一致。",
+  "polarity_finding": {
+   "what": "默认（legacy）比较极性下这 5 行会全叠在 y=0：填表循环的退出判据是 0x6869B 的 0x25 比较（exe 语义 = a>=b），legacy 口径算 a<=b ⇒ `4 >= 0` 被判假、循环一次都不跑（pctrace：0x686AF=0）。",
+   "evidence": [
+    "0x68699 pushint8 0 / 0x6869B op 0x25 / 0x6869C jmpcond 0x686BE",
+    "加 --exe-cmp 后 pctrace 0x686AF 正常执行、组 y 变成 840..0"
+   ],
+   "implication": "--exe-cmp 才是忠实口径；默认口径的这个偏差是已知的外壳/回归口径差异。"
+  }
+ },
+ "open": [
+  "0x69CDC（鼠标 Y → 行号 + 滑块 Y）的 arg 1/0/2 分支细节",
+  "legacy 口径下 0x25/0x27 极性与 exe 相反带来的其它偏差（本处已量化）"
+ ],
+ "sites": [
+  {
+   "pc": "0x68695",
+   "instr": "copystack 0"
+  },
+  {
+   "pc": "0x6869B",
+   "instr": "ge"
+  },
+  {
+   "pc": "0x686A3",
+   "instr": "pushint16 210"
+  },
+  {
+   "pc": "0x686AF",
+   "instr": "garr_write 924"
+  },
+  {
+   "pc": "0x689CF",
+   "instr": "pushint16 2520"
+  },
+  {
+   "pc": "0x689D6",
+   "instr": "garr_read 924"
+  },
+  {
+   "pc": "0x689E3",
+   "instr": "garr_read 924"
+  },
+  {
+   "pc": "0x689F0",
+   "instr": "garr_read 924"
+  },
+  {
+   "pc": "0x689FD",
+   "instr": "garr_read 924"
+  },
+  {
+   "pc": "0x68A0A",
+   "instr": "garr_read 924"
+  },
+  {
+   "pc": "0x69BB3",
+   "instr": "pushstack 252"
+  },
+  {
+   "pc": "0x69BB7",
+   "instr": "pushstack 254"
+  },
+  {
+   "pc": "0x69BBC",
+   "instr": "garr_read 924"
+  },
+  {
+   "pc": "0x69BBF",
+   "instr": "syscall 90"
+  },
+  {
+   "pc": "0x68A10",
+   "instr": "pushint16 2539"
+  },
+  {
+   "pc": "0x68A13",
+   "instr": "pushint8 20"
+  },
+  {
+   "pc": "0x68A15",
+   "instr": "pushint16 582"
+  },
+  {
+   "pc": "0x68A18",
+   "instr": "pushint8 40"
+  },
+  {
+   "pc": "0x68A1A",
+   "instr": "call 0x699a0"
+  },
+  {
+   "pc": "0x68A4C",
+   "instr": "pushint16 2543"
+  },
+  {
+   "pc": "0x68A4F",
+   "instr": "pushint8 24"
+  },
+  {
+   "pc": "0x68A88",
+   "instr": "pushint16 2551"
+  },
+  {
+   "pc": "0x68A8B",
+   "instr": "pushint16 2507"
+  },
+  {
+   "pc": "0x68A8E",
+   "instr": "pushint8 26"
+  },
+  {
+   "pc": "0x68A90",
+   "instr": "pushint8 100"
+  },
+  {
+   "pc": "0x68A92",
+   "instr": "pushint8 20"
+  },
+  {
+   "pc": "0x68A94",
+   "instr": "call 0x69a3e"
+  },
+  {
+   "pc": "0x68ACC",
+   "instr": "pushint16 2555"
+  },
+  {
+   "pc": "0x68AD2",
+   "instr": "pushint8 30"
+  },
+  {
+   "pc": "0x6992A",
+   "instr": "pushstack 0"
+  },
+  {
+   "pc": "0x6992C",
+   "instr": "garr_read 925"
+  },
+  {
+   "pc": "0x69936",
+   "instr": "pushint16 2530"
+  },
+  {
+   "pc": "0x6993C",
+   "instr": "pushint8 1"
+  },
+  {
+   "pc": "0x6993E",
+   "instr": "syscall 79"
+  },
+  {
+   "pc": "0x69947",
+   "instr": "pushint8 0"
+  },
+  {
+   "pc": "0x6994B",
+   "instr": "garr_read 925"
+  },
+  {
+   "pc": "0x6994E",
+   "instr": "syscall 90"
+  },
+  {
+   "pc": "0x69956",
+   "instr": "pushint16 2530"
+  },
+  {
+   "pc": "0x6995E",
+   "instr": "syscall 79"
+  },
+  {
+   "pc": "0x6982C",
+   "instr": "pushstack 0"
+  },
+  {
+   "pc": "0x6982E",
+   "instr": "pushstack 2"
+  },
+  {
+   "pc": "0x69830",
+   "instr": "garr_read 924"
+  },
+  {
+   "pc": "0x69833",
+   "instr": "garr_write 925"
+  },
+  {
+   "pc": "0x685F5",
+   "instr": "pushstack 0"
+  },
+  {
+   "pc": "0x685F8",
+   "instr": "garr_write 925"
+  },
+  {
+   "pc": "0x68618",
+   "instr": "garr_write 926"
+  },
+  {
+   "pc": "0x68638",
+   "instr": "garr_write 927"
+  },
+  {
+   "pc": "0x68658",
+   "instr": "garr_write 928"
+  },
+  {
+   "pc": "0x68678",
+   "instr": "garr_write 929"
+  }
+ ]
+}

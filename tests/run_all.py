@@ -401,6 +401,14 @@ def build_steps(args):
                            'index (0..g920-5); runtime -240 -> g921 93, -120 then +120 -> 95, '
                            'pctrace shows 0x692F2/0x6939A and no close path'))
 
+    # 4h4g5. backlog 5-row geometry (A2-3 closed)
+    vbg = os.path.join(HERE, 'verify_backlog_geometry.py')
+    steps.append(Step('verify_backlog_geometry.py', [PY, '-X', 'utf8', vbg], 900,
+                      note='recall 5 rows: groups 2530..2534 carry Y = garr924[i] = '
+                           '210*(4-i) (pitch 210 px), row bg 2516..2520, text 2539..2543 at '
+                           '(582,40) layer 20..24, name plates 2551..2555 at (100,20); '
+                           'verified with --exe-cmp (legacy polarity stacks the rows at y=0)'))
+
     # 4h4h. globals dump formats: both shells parse through scripts/read_globals.py
     vgf = os.path.join(HERE, 'verify_globals_format.py')
     steps.append(Step('verify_globals_format.py', [PY, '-X', 'utf8', vgf], 1200,
