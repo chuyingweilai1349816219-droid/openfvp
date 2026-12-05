@@ -1,0 +1,387 @@
+{
+ "schema": "fvp-script-backlog-wheel/1",
+ "_round": 476,
+ "_date": "2026-12-06",
+ "_doc": "回想（BACKLOG）界面的滚轮差分（A2-2）：g930 累加 InputGetWheel、每格 120 步进、g921 是 5 行窗口首行索引、g931/g932 是\"向下到底\"的两次计数；主循环 0x68D79 每帧调 0x692E3(false)=按键、0x692E3(true)=滚轮。",
+ "executor": {
+  "fn": "0x692E3",
+  "instr": 405,
+  "argc": 1,
+  "arg_true": "滚轮累加 + 滚轮驱动的行移动（0x68E72 调用）",
+  "arg_false": "按键处理（0x68DF3 调用）；返回 9999 = 要求关界面",
+  "callers": [
+   "0x68DF3 (arg=false)",
+   "0x68E72 (arg=true)"
+  ],
+  "caller_fn": "0x68D79（回想主循环，118 条）"
+ },
+ "wheel_diff": {
+  "accumulate": "0x692EF pushglobal g930 / 0x692F2 syscall 36 / 0x692F6 add / 0x692F7 popglobal g930",
+  "step": 120,
+  "step_sites": [
+   "0x6934C pushint8 120 / 0x6934E sub（向上）",
+   "0x693AC pushint8 120 / 0x693AE add（向下）"
+  ],
+  "up_branch": "g930 > 0（0x69311..0x69317）",
+  "up_guard": "garr926[garr929[4]] < g920-1（0x69325..0x6932F）",
+  "up_action": "g921 += 1（0x6933A）→ call 0x6977B（重排 5 行）→ call 0x69CDC(2)",
+  "down_branch": "g930 < 0（0x69375..0x6937B）",
+  "down_guard": "garr926[garr929[0]] > 0（0x69382..0x6938F）",
+  "down_action": "g921 -= 1（0x6939A）→ call 0x6977B → call 0x69CDC(2)",
+  "close": "向下到底且 g931==true 或 g932==true → 0x693DC call 0x415AE(5,false,false) + 0x693E8 ret2 9999（关界面）；否则置 g931=true（0x693EE）",
+  "state": {
+   "g920": "历史条数（0x686C0 里 g920 = HistoryGet(...)）",
+   "g921": "5 行窗口首行历史索引（0..g920-5）",
+   "g930": "滚轮累加器（只在 arg==true 的调用里累加）",
+   "g931/g932": "向下到底的两次计数（都真才关界面）",
+   "g933": "关界面标志（0x692FA）",
+   "g918": "当前选中行/箭头：1..5 = 行，10 = 上箭头，20 = 下箭头"
+  }
+ },
+ "rows": {
+  "count": 5,
+  "first_row_prim": "2510 + garr929[行] + (g918-1)（0x69419..0x69426）",
+  "other_families": {
+   "2516/2517": "0x69404/0x6940E（行号注记）",
+   "2551": "0x6944A（行高亮/遮罩族）",
+   "2525/2559": "上箭头隐藏/显示对（0x694DD/0x694D5）",
+   "2526/2560": "下箭头隐藏/显示对（0x6953B/0x69533）"
+  }
+ },
+ "runtime": {
+  "shell": "bin/fvp-headless.exe",
+  "config": "--steps 3600000 --typed-bool --click 2000 --click-hold 800 --key-mask 2 --quiet --input-script out/adv/in9pure.txt --dump-globals <f>",
+  "env": {
+   "FVP_CURSOR": "1600,530"
+  },
+  "metric": "g921（5 行窗口的首行历史索引；g920=100 条历史 ⇒ g921 ∈ [0,95]）",
+  "runs": [
+   {
+    "id": "none",
+    "wheel": [],
+    "g921": 95,
+    "note": "不注入滚轮：界面停在最底部（首行索引 95 = 100-5）"
+   },
+   {
+    "id": "down120",
+    "wheel": [
+     "3200000:-120"
+    ],
+    "g921": 94,
+    "note": "向下一格（-120）⇒ g921 减 1"
+   },
+   {
+    "id": "down240",
+    "wheel": [
+     "3200000:-240"
+    ],
+    "g921": 93,
+    "note": "两格 ⇒ 减 2"
+   },
+   {
+    "id": "down480",
+    "wheel": [
+     "3200000:-480"
+    ],
+    "g921": 91,
+    "note": "四格 ⇒ 减 4（每格 120 步进）"
+   },
+   {
+    "id": "down120up120",
+    "wheel": [
+     "3200000:-120",
+     "3250000:120"
+    ],
+    "g921": 95,
+    "note": "先下一格再上一格 ⇒ 回到 95"
+   },
+   {
+    "id": "down120up240",
+    "wheel": [
+     "3200000:-120",
+     "3250000:240"
+    ],
+    "g921": 95,
+    "note": "向上两格但只到顶（95）⇒ 上界 = g920-5"
+   }
+  ],
+  "pctrace": {
+   "config": "同上（down240）",
+   "counts": {
+    "0x692E3": 4,
+    "0x692F2": 551,
+    "0x692F7": 551,
+    "0x6933A(g921+=1)": 0,
+    "0x6939A(g921-=1)": 2,
+    "0x68E14(loop)": 551,
+    "0x68E43(close)": 0
+   },
+   "note": "只注入位 9 时回想不再被 CONFIRM 点击关掉：主循环转 551 圈、每圈读一次 InputGetWheel（551 次）；-240 恰好让 g921-=1 走 2 次。"
+  }
+ },
+ "open": [
+  "5 行的 Y 坐标/每行高度（A2-3）本轮未读：下一个读 0x686C0（建表）与 0x69B66/0x69B9F/0x69A70（几何辅助）里的常量来源"
+ ],
+ "sites": [
+  {
+   "pc": "0x68D89",
+   "instr": "pushint8 0"
+  },
+  {
+   "pc": "0x68D8B",
+   "instr": "popglobal 930"
+  },
+  {
+   "pc": "0x68DF2",
+   "instr": "pushfalse"
+  },
+  {
+   "pc": "0x68DF3",
+   "instr": "call 0x692e3"
+  },
+  {
+   "pc": "0x68E71",
+   "instr": "pushtrue"
+  },
+  {
+   "pc": "0x68E72",
+   "instr": "call 0x692e3"
+  },
+  {
+   "pc": "0x68E1E",
+   "instr": "pushglobal 157"
+  },
+  {
+   "pc": "0x68E30",
+   "instr": "syscall 31"
+  },
+  {
+   "pc": "0x68E34",
+   "instr": "pushint8 3"
+  },
+  {
+   "pc": "0x68E43",
+   "instr": "call 0x68ba7"
+  },
+  {
+   "pc": "0x692E6",
+   "instr": "pushstack 254"
+  },
+  {
+   "pc": "0x692EF",
+   "instr": "pushglobal 930"
+  },
+  {
+   "pc": "0x692F2",
+   "instr": "syscall 36"
+  },
+  {
+   "pc": "0x692F6",
+   "instr": "add"
+  },
+  {
+   "pc": "0x692F7",
+   "instr": "popglobal 930"
+  },
+  {
+   "pc": "0x692FA",
+   "instr": "pushglobal 933"
+  },
+  {
+   "pc": "0x6930D",
+   "instr": "pushint16 9999"
+  },
+  {
+   "pc": "0x69311",
+   "instr": "pushglobal 930"
+  },
+  {
+   "pc": "0x69316",
+   "instr": "gt"
+  },
+  {
+   "pc": "0x69317",
+   "instr": "jmpcond 0x69375"
+  },
+  {
+   "pc": "0x6931C",
+   "instr": "pushint8 4"
+  },
+  {
+   "pc": "0x6931E",
+   "instr": "garr_read 929"
+  },
+  {
+   "pc": "0x69325",
+   "instr": "garr_read 926"
+  },
+  {
+   "pc": "0x69328",
+   "instr": "pushglobal 920"
+  },
+  {
+   "pc": "0x69337",
+   "instr": "pushint8 1"
+  },
+  {
+   "pc": "0x69339",
+   "instr": "add"
+  },
+  {
+   "pc": "0x6933A",
+   "instr": "popglobal 921"
+  },
+  {
+   "pc": "0x6933D",
+   "instr": "call 0x6977b"
+  },
+  {
+   "pc": "0x69342",
+   "instr": "pushint8 2"
+  },
+  {
+   "pc": "0x69344",
+   "instr": "call 0x69cdc"
+  },
+  {
+   "pc": "0x69349",
+   "instr": "pushglobal 930"
+  },
+  {
+   "pc": "0x6934C",
+   "instr": "pushint8 120"
+  },
+  {
+   "pc": "0x6934E",
+   "instr": "sub"
+  },
+  {
+   "pc": "0x69375",
+   "instr": "pushglobal 930"
+  },
+  {
+   "pc": "0x6937A",
+   "instr": "lt"
+  },
+  {
+   "pc": "0x6937B",
+   "instr": "jmpcond 0x693f2"
+  },
+  {
+   "pc": "0x69380",
+   "instr": "pushint8 0"
+  },
+  {
+   "pc": "0x69382",
+   "instr": "garr_read 929"
+  },
+  {
+   "pc": "0x6938C",
+   "instr": "pushint8 0"
+  },
+  {
+   "pc": "0x6938E",
+   "instr": "gt"
+  },
+  {
+   "pc": "0x69397",
+   "instr": "pushint8 1"
+  },
+  {
+   "pc": "0x69399",
+   "instr": "sub"
+  },
+  {
+   "pc": "0x6939A",
+   "instr": "popglobal 921"
+  },
+  {
+   "pc": "0x693A2",
+   "instr": "pushint8 2"
+  },
+  {
+   "pc": "0x693A4",
+   "instr": "call 0x69cdc"
+  },
+  {
+   "pc": "0x693AC",
+   "instr": "pushint8 120"
+  },
+  {
+   "pc": "0x693AE",
+   "instr": "add"
+  },
+  {
+   "pc": "0x693CC",
+   "instr": "pushglobal 931"
+  },
+  {
+   "pc": "0x693D1",
+   "instr": "pushglobal 932"
+  },
+  {
+   "pc": "0x693D6",
+   "instr": "logor"
+  },
+  {
+   "pc": "0x693DC",
+   "instr": "pushint8 5"
+  },
+  {
+   "pc": "0x693E0",
+   "instr": "call 0x415ae"
+  },
+  {
+   "pc": "0x693E8",
+   "instr": "ret2"
+  },
+  {
+   "pc": "0x693EE",
+   "instr": "pushtrue"
+  },
+  {
+   "pc": "0x693EF",
+   "instr": "popglobal 931"
+  },
+  {
+   "pc": "0x69404",
+   "instr": "pushint16 2516"
+  },
+  {
+   "pc": "0x6940E",
+   "instr": "pushint16 2517"
+  },
+  {
+   "pc": "0x69419",
+   "instr": "pushint16 2510"
+  },
+  {
+   "pc": "0x6944A",
+   "instr": "pushint16 2551"
+  },
+  {
+   "pc": "0x694D5",
+   "instr": "pushint16 2559"
+  },
+  {
+   "pc": "0x694DD",
+   "instr": "pushint16 2525"
+  },
+  {
+   "pc": "0x694FF",
+   "instr": "pushint8 2"
+  },
+  {
+   "pc": "0x69501",
+   "instr": "call 0x69cdc"
+  },
+  {
+   "pc": "0x69533",
+   "instr": "pushint16 2560"
+  },
+  {
+   "pc": "0x6953B",
+   "instr": "pushint16 2526"
+  }
+ ]
+}

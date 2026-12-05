@@ -393,6 +393,14 @@ def build_steps(args):
                            'ref/exe-engine-objects.json; prim field offsets '
                            'cross-checked against the command handlers'))
 
+    # 4h4g4. backlog wheel diff (A2-2 closed)
+    vbw = os.path.join(HERE, 'verify_backlog_wheel.py')
+    steps.append(Step('verify_backlog_wheel.py', [PY, '-X', 'utf8', vbw], 1200,
+                      note='recall executor 0x692E3: g930 += InputGetWheel (only in the '
+                           'arg=true call), 120 per notch, g921 is the first visible row '
+                           'index (0..g920-5); runtime -240 -> g921 93, -120 then +120 -> 95, '
+                           'pctrace shows 0x692F2/0x6939A and no close path'))
+
     # 4h4h. globals dump formats: both shells parse through scripts/read_globals.py
     vgf = os.path.join(HERE, 'verify_globals_format.py')
     steps.append(Step('verify_globals_format.py', [PY, '-X', 'utf8', vgf], 1200,
