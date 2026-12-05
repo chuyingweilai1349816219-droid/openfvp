@@ -4441,10 +4441,11 @@ int gfx_prim_hit(Gfx *g, int prim_id, int ignore_draw, int cx, int cy)
                 ih = g->slot[p->graph].tex->img.h;
             }
             fprintf(stderr,
-                    "[primhit] id=%d hit=%d cursor=(%d,%d) acc=(%d,%d) "
-                    "prim_xy=(%d,%d) wh_set=%d wh=%u,%u img=(%d,%d,%d,%d) "
-                    "type=%u draw=%u\n",
-                    prim_id, r, cx, cy, accx, accy, p->x, p->y,
+                    "[primhit] id=%d flag=%d hit=%d cursor=(%d,%d) "
+                    "acc=(%d,%d) prim_xy=(%d,%d) wh_set=%d wh=%u,%u "
+                    "img=(%d,%d,%d,%d) type=%u draw=%u\n",
+                    prim_id, ignore_draw ? 1 : 0, r, cx, cy, accx, accy,
+                    p->x, p->y,
                     (int)p->wh_set, (unsigned)p->w, (unsigned)p->h, ix, iy,
                     iw, ih, (unsigned)p->type, (unsigned)p->draw);
         }
