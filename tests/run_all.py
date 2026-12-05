@@ -375,6 +375,24 @@ def build_steps(args):
                            'then enters the story (g163=2000, 2 text lines); '
                            'off-item and no-bit1 controls both stay at zero'))
 
+    # 4h4g2. which input bits advance the dialogue text (A1 closed)
+    vab = os.path.join(HERE, 'verify_advance_bits.py')
+    steps.append(Step('verify_advance_bits.py', [PY, '-X', 'utf8', vab], 1200,
+                      note='0x3AB0D wait loop: advance = InputGetDown bits '
+                           '2/8/10 or wheel-down (0x3AFAC..0x3AFD5), landing '
+                           '0x3B01B; CTRL bit1 early-return via 0x3D55C; UP bit9 '
+                           'opens the script menu (0x3CD9C). Static 61-assert '
+                           'check plus runtime positive/negative probes'))
+
+    # 4h4g3. every-frame UI subsystem block (A2-1 first slice)
+    vus = os.path.join(HERE, 'verify_ui_subsystems.py')
+    steps.append(Step('verify_ui_subsystems.py', [PY, '-X', 'utf8', vus], 600,
+                      note='0x43F600 per-frame block: 11 inline objects (alpha tween, '
+                           'frame anim, move/rotate/scale/z tweens, lip-sync frames, '
+                           'prim flag sweep, snow x2) with pool sizes from '
+                           'ref/exe-engine-objects.json; prim field offsets '
+                           'cross-checked against the command handlers'))
+
     # 4h4h. globals dump formats: both shells parse through scripts/read_globals.py
     vgf = os.path.join(HERE, 'verify_globals_format.py')
     steps.append(Step('verify_globals_format.py', [PY, '-X', 'utf8', vgf], 1200,

@@ -3,10 +3,10 @@
  "anchor": "bottom",
  "frames": {
   "mio-2280000": {
-   "sha256": "53796a1a9a78e41463cc63972d0f584d1e32c55d3556e1087002bfe99d73c10b",
+   "sha256": "2f122d1fa8bf4290696d5c73a1ed79db9757e55b96a55999f26c2a23d398bc15",
    "bytes": 6220854,
    "desc": "CHR_澪_基_夏制服L img(786,728) prim(0,0) 1250x1972 s0.6",
-   "chain_sha256": "2633edd0693f1045a31cf0900e02caeab7baf8fdf91632eabfda5bf2c1253420"
+   "chain_sha256": "50b791eb03ecab03f40ac0e75d37e37d94fba500d2a1a8215875a8f5b5901d4b"
   },
   "shinku-6420000": {
    "sha256": "fea41bf1c90b98e27165223d9dee4c90f40623e2bd8857288ef9948749739e5c",

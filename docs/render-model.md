@@ -1709,6 +1709,96 @@ PrimHit 就能命中并设 `g101=1`；而且与"直接注入派生位 `0x004`"�
 特定的位保持窗口 —— `tests/verify_title_advance.py` 在 500k 步注入 2000 步才出
 2 行正文，而周期点击（2000 步周期 / 800 步保持）只选中不推进。
 
+### 正文推进的输入语义（2026-12-05，A1 结项：地址 + 指令 + 运行期对照）
+
+每行台词之后脚本都会等一次输入：`0x3B216`（4 条 thunk：`initstack` / `call 0x3AB0D` / `ret`，
+全脚本 **51,079** 个调用点）→ `0x3AB0D`（`initstack argc=0 locals=20`，**677** 条）。
+后者把 `InputGetState/Down/Up/Wheel`、光标、`TimerGet`、`AudioState`、`PrimHit` 各读一遍，
+**返回即进入下一行**。它真正认的输入只有三组（证据 `ref/script-advance-bits.json`）：
+
+| 组 | 地址 | 指令 | 结论 |
+|---|---|---|---|
+| 取按下沿 | `0x3ADE2` / `0x3ADE6` | `syscall 31`（`InputGetDown`）/ `copystack 0` | 局部 0 = `InputGetDown`，全函数唯一写点 |
+| **推进** | `0x3AFAC..0x3AFBB` | `pushstack 0; pushint8 2/8/10; test` ×3 + `logor` | **位 2（CONFIRM）/ 位 8（SPACE）/ 位 10（DOWN）** 的按下沿 |
+| 推进（滚轮） | `0x3AFBD..0x3AFC4` | `syscall 36`（`InputGetWheel`）/ `pushint8 0` / `lt` | **滚轮向下**（`< 0`）同样算推进 |
+| 打开回想 | `0x3AF6B..0x3AF81` | `pushstack 0; pushint8 9; test` + `wheel > 0` → `call 0x3CD9C` | **位 9（UP）** 或滚轮向上 = 开脚本菜单，不是推进 |
+| 提前返回 | `0x3ADEE..0x3AE1A` | `syscall 31; pushint8 1; test` → `call 0x3D55C` | **位 1（CTRL）** 按下沿（快捷栏高亮切换）也能让循环返回 |
+
+推进还有两道闸门（缺一不可）：
+
+| 地址 | 指令 | 含义 |
+|---|---|---|
+| `0x3AFC5..0x3AFC9` | `pushglobal g34; pushtrue; neq` | `g34 != true`（正文等待态，不是暂停/配置态） |
+| `0x3AFCB..0x3AFD4` | `pushint8 52; pushint8 1; syscall 76`（`PrimHit`）+ `neq` | 光标**不在 prim 52 上** |
+| `0x3AF9E..0x3AFA7` | `pushint8 64; pushint8 1; syscall 76` + `pushfalse; eq` | 光标在 prim 64 上时**不走**推进判定 |
+
+prim 52/64 是快捷栏按钮：`0x3D55C`（200 条，callers=2）按 `global[134..139]` 六路切换 prim 对
+`(52/53, 55/56, 58/59, 61/62, 64/65+85…)` —— 所以 `PrimHit(52/64)` 的作用是"这一下点击属于快捷栏"。
+
+落地：`0x3AFFB pushglobal g120` 为真 → `0x3B011 pushglobal g123` 为假 → `0x3B01B jmp 0x3B16D`
+（返回）；`g120` 为假则 `0x3B005 pushint8 1 / call 0x3D788`（按钮闪烁 + 计时）后继续循环。
+`g123` 由 `0x3BBC2` 的 11 个 `PrimHit` 分支写成 true（系统菜单按钮命中）⇒ 那时不该推进而是进菜单。
+
+**`test` 的语义是位号不是掩码**：`test(a,b) = (a & (1 << b)) != 0`（exe handler `0x444e40`，
+`src/vm.c` 的 `case 0x1f`）。所以 `pushint8 9` 是**第 9 位 = UP**，与"注入 `0x200` 能把回想界面
+打开"（第 374/378/379 轮）互为印证；若把 `9` 当掩码（SHIFT|CANCEL）就解释不了实测。
+
+配套的两件也一起钉死了：
+
+* `0x23890`（80 条）= **可被打断的定时等待**：`slot253` 毫秒（`-1` = 不设计时器）、
+  `slot254` 模式。定时到 100% 就返回（`0x238E2 pushint8 100 / ge`）；跳过模式 `g1566==1`
+  直接返回（`0x238F0..0x238FA`）；模式 0 用 `0x2390F..0x23920` 的
+  `test 1 | test 3 | test 2`（CTRL|CANCEL|CONFIRM）打断，模式 `-1` 只认 `test 1`（`0x2393A`）。
+* `0x23FDB`（16 条）= **跳过/快进开关**：`arg==1` → `g1566=1`、`g129=true`（`0x23FE8..0x23FF1`），
+  否则清零（`0x23FF6..0x23FFC`）。
+
+运行期对照（`--steps 3000000 --typed-bool --click 2000 --click-hold 800 --key-mask 2
+--pause-every 10000 --pause-len 6000 --quiet --text-out-steps`，光标固定 1600,530；
+**必须用 python 起子进程给 argv** —— PowerShell 原生调用会把 `0x0D,0x0B,...` 拆成多个参数，
+实测会得到错误的 42 行）：
+
+| 点击掩码（轮播） | 台词行数 | 结论 |
+|---|---:|---|
+| `0x0D,0x0B,0x0F,0x104`（基线） | 117 | 正文连续推进 |
+| `0x09,0x0B,0x0B,0x100`（去掉位 2） | **0** | 连正文都进不去 ⇒ 位 2 是必要条件 |
+| `0x0C,0x0A,0x0E,0x104`（去掉位 0） | 117 | 位 0（SHIFT）不必要 |
+| `0x0D,0x09,0x0D,0x104`（去掉位 1） | 119 | 位 1（CTRL）不必要 |
+| `0x05,0x03,0x07,0x104`（去掉位 3） | 117 | 位 3（CANCEL）不必要 |
+| `0x0D,0x0B,0x0F,0x04`（去掉位 8） | 118 | 位 8（SPACE）被位 2 覆盖 |
+| **单一 `0x04`（CONFIRM）** | **118** | **单键即可推进全书 = 主路径** |
+| 单一 `0x100`（SPACE）/ `0x10`（鼠标左）/ `0x80`（RETURN） | 118 / 118 / 118 | 同上（都归一到位 2） |
+| 单一 `0x02`（CTRL）/ `0x08`（CANCEL） | 0 / 0 | 连标题都确认不了 |
+| 单一 `0x400`（DOWN）/ `0x200`（UP） | 0 / 0 | 方向键在标题被当成选择移动，进不了正文 |
+
+pctrace 把"到底走哪条返回路径"钉死（同一命令 + `--pctrace`，只给位 2）：
+
+| 地址 | 含义 | 执行次数 |
+|---|---|---:|
+| `0x3AFAC` | 推进判定入口 | **452** |
+| `0x3B01B` | 推进落地（`jmp 0x3B16D` = 返回） | **92** |
+| `0x3AE15` | CTRL 旁路（`call 0x3D55C`） | **0** |
+
+⇒ 真实点击走的是**位 2 门控**，CTRL 旁路在点击流里根本没用上。
+
+**顺带修掉一个真 bug（这才是静态与运行期先前对不上的原因）**：`PrimHit`（syscall 76）的
+返回值以前推的是 **int**（`syscall.c` 里 `fvp_make_int(hit ? 1 : 0)`，而它上面的注释自己写着
+"返回 bool —— 静态分析 `0x43B9C0` 命中后把类型字节置 1"）。在 `--typed-bool` 下
+`PrimHit(id); pushfalse; eq`（脚本写的"没命中"）就变成 `int 0 ≠ bool false` ⇒ **恒判"没命中"**
+⇒ `0x3AFA7` 每次都跳到 `0x3B020`，推进判定整段被跳过（pctrace 实测 `0x3AFAC` 执行 **0** 次，
+单键只能到首行 2 行）。改成 `fvp_vm_make_bool(vm, hit)`（typed_bool 下真=int 1、假=NULL，
+与 `eq/neq` 的忠实矩阵自洽）之后，单键即可推进全书、pctrace 走 `0x3AFAC → 0x3B01B`。
+冻结基线（`fvm.exe` 的 legacy 数值 eq 口径）逐字节不变 —— `tests/compare.py` 复跑 PASS。
+
+**诚实负面**：位 10（DOWN）静态上与位 2/8 并列，但单给方向键时标题先把它当选择移动吃掉，
+运行期没法单独证明它推进正文 —— `?` 下一个要读的是 `0x5AAEC` 里读 `InputGetState` 位 9..12 的那几支；
+另外 `PrimHit` 这一处修好只说明"命令返回值类型要逐个对静态"，同类嫌疑（`AudioState(3)` 的
+handler `0x439D60` 只写线程 `+0x814` 字节、脚本却用 `pushtrue; neq` 比较）已记进
+`docs/reverse-backlog.md` 的 A1 组，待逐个审计。
+可复算：`python tests/verify_advance_bits.py`（静态 61 条断言 + 正例/反例/主路径 pctrace 三段运行）。
+
+**外壳修复**：`--text-out-steps` 以前要求同时给 `--text-out` 才写文件（`text_sink` 先判
+`sink->f`），单独用时永远是空文件 —— 第 473 轮改成两路 sink 各自独立，并补进 `--help`。
+
 ### 已知边界：`timeGetTime` 的另一套时钟（2026-12-04，A 类）
 
 `.text` 里 `timeGetTime`（`0x45d2ec`）共 **7** 个调用点。除帧函数的

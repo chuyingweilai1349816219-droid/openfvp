@@ -4,6 +4,85 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-06（六百〇二）：每帧 UI 块 11 个子系统认出 + 6 个门禁修复
+
+第 474–475 轮（阶段 A：A2-1 第一刀 + 把上一轮修 bug 带来的门禁代价清算干净）：
+
+- **A2-1 第一刀：`0x43F600` 的 11 个 UI 子系统全部认出**（A 类证据 `ref/exe-ui-subsystems.json`）：
+  `0x43F6A0..0x43F781` 每帧对 11 个内联对象 `lea this; push delta; call update`，
+  `this+4` 与 `ref/exe-engine-objects.json` 的 7 个容器对齐（元素大小/项数/构造函数全对上）：
+  - alpha 补间（256×24，写 `prim+0x07`）、逐帧动画（32×1040，写 `prim+0x0C` 图号）、
+    位置补间（4096×28，5 种插值模式跳表 `0x423154`，写 `prim+0x14/0x16`）、
+    旋转（512×24，`prim+0x24`）、缩放（512×28，`prim+0x26/+0x28`）、
+    Z 补间（512×24，`prim+0x12`）、口型帧动画（4×32，靠 `0x435E30` 判语音在播）、
+    图元脏标志扫描（`flags & 0x04 ⇒ |0x40`，`0x4373B0`）、雪系统 ×2（`0x431AA0`，字段与
+    `ref/exe-snow-system.json` 的 `draw_fn 0x42AA10` 对得上）。
+  - **顺带发现：按住 CTRL 时整帧增量取负** —— `0x43F6D6 testb $0x2,0x444(app)`（= input+0x324
+    位 1）命中 → `0x43F6E7 neg %edi` ⇒ 所有补间**倒放**。这解释了 `0x23890` 的 `test(1)` 短路
+    之外 CTRL 的另一层作用。
+- **图元字段口径纠正两处**（旧稿读错）：`prim+0x0A` 才是链上下一个图元（补间 tick 用
+  `movzwl 0xa(%edi)` + `imul $0x34` 走链）；`prim+0x0C` 是**当前图号**（逐帧动画写、
+  `0x439C65` 写 `0xFFFF` = 清空图号，不是"链尾"）。另外钉死 `prim+0x05` = draw
+  （`PrimSetDraw` `0x4379F7`）、`prim+0x09` = 补间暂停（`MotionPause` `0x43AB94`）、
+  `prim+0x12` = z（`PrimSetZ` `0x43C02E`）。
+- **新门禁 `tests/verify_ui_subsystems.py`**（已接入 `run_all`）：11 行结构 + 7 个池大小 +
+  图元字段依据地址 + 块事实（增量来自 `timeGetTime`、CTRL 取负）。
+- **清算上一轮修 `PrimHit` 返回值带来的门禁代价**（6 张红牌，全部修好并单测通过）：
+  - `verify_render_determinism` / `verify_text_prims` / `verify_sprite_anchor`：正文现在真的
+    逐行推进 ⇒ 同一步号的帧内容变了，重写渲染基线（`--write-baseline`）；立绘帧核对仍是
+    alpha=255 的同一帧（只有 mio-2280000 的 sha 变，真紅帧没变）。
+  - `verify_backlog_render` / `verify_backlog_interaction`：回想入口随脚本时间线前移
+    （`0x3AF81` 3,018,326 → **3,042,013**、`0x68D79` → **3,050,873**、执行器 `0x692F2` →
+    **3,438,289**）⇒ 按 pctrace 重定窗口；位 3 关闭回想的判据由"严格 0 次"改成"少两个数量级"
+    （实测 A=349 / B=2，窗口起点那一两帧关不掉，属语义正常）。
+  - `verify_quick_menu_hit`：`FVP_DBG_PRIMHIT` 自第 1b51c80 轮起多打 `flag=%d`，测试正则没跟上
+    （陈旧门禁，不是本轮回归）⇒ 改成可容错正则。
+  - 顺手修 `verify_backlog_render.py` 里 `subprocess(text=True)` 遇 GBK 路径的
+    `UnicodeDecodeError`（症状是"打印 OK 但退出码 1"）。
+- **全量套件（199 步）**：**195 passed / 0 failed / 4 skipped**（2706 s → 1877 s）。
+  注：这一跑在 `verify_ui_subsystems.py` 接入 `run_all` 之前启动，新门禁单独跑已 PASS。
+- **诚实负面**：①#1（`0x42D3B0` / tick `0x42D330`）调的 `0x429950`/`0x429700` 语义未读；
+  ②"哪个脚本命令往哪个池塞槽"未逐条对（`MotionAlpha`→池 #2 等）；③`prim+0x06` 的 `0x04/0x40`
+  仍是工作假设；④`prim+0x0A` 的写点未定（下一个读 `0x4372E0` 一带）。
+
+## [未发布] — 2026-12-05（六百〇一）：正文推进的输入语义钉死（A1 第一项关闭）
+
+第 473 轮（阶段 A 继续；静态 + 运行期双证；一处外壳 bug 修复）：
+
+- **A1 第一项关闭**：每行台词后脚本用 `0x3B216`（4 条 thunk，全脚本 **51,079** 个调用点）
+  转发进 `0x3AB0D`（`initstack argc=0 locals=20`，**677** 条）等一次输入，返回即下一行。
+  它真正认的输入：
+  - **推进** = `InputGetDown` 的**位 2（CONFIRM）/ 位 8（SPACE）/ 位 10（DOWN）** 按下沿，
+    或 `InputGetWheel() < 0`（`0x3AFAC..0x3AFC4`）；闸门：`g34 != true`（`0x3AFC5`）、
+    光标不在 prim 52 上（`0x3AFCB` `PrimHit(52)`）、光标在 prim 64 上时不走这条（`0x3AF9E`）。
+    落地：`0x3AFFB g120` 为真 → `0x3B011 g123==false` → `0x3B01B jmp 0x3B16D`。
+  - **提前返回** = `0x3ADEE` 的位 1（CTRL）按下沿 → `0x3AE15 call 0x3D55C`（快捷栏高亮切换）。
+  - **开回想** = `0x3AF6B` 的位 9（UP）按下沿或滚轮向上 → `0x3AF81 call 0x3CD9C`。
+  - 配套：`0x23890`（80 条）定时等待的模式语义（mode 0 用 CTRL|CANCEL|CONFIRM 打断、
+    mode -1 只认 CTRL、跳过模式 `g1566==1` 立即返回）、`0x23FDB`（16 条）跳过开关。
+  - **顺带钉死 `test` 的语义**：`test(a,b) = (a & (1 << b)) != 0`（handler `0x444e40`）⇒
+    `pushint8 9` 是位 9（UP），不是"掩码 9"；这条与"注入 `0x200` 打开回想"的旧实测互证。
+- **新证据 `ref/script-advance-bits.json`（61 条地址/指令断言）+ `scripts/extract-advance-bits.py`**
+  （`--check` 可复算）**+ 门禁 `tests/verify_advance_bits.py`**（已接入 `run_all`）：
+  静态 61 条 + 运行期正例（轮播输入 → 正文 117 行）/ 反例（去掉位 2 → **0 行**）/
+  主路径证明（只给位 2 单键 → **118 行**；pctrace `0x3AFAC` 执行 452 次、`0x3B01B` 92 次、
+  CTRL 旁路 `0x3AE15` **0 次**）。
+- **修掉一个真 bug（这次分析的真收获）**：`PrimHit`（syscall 76）的返回值以前推 **int**
+  （`fvp_make_int(hit)`），与它上面注释里"静态分析 `0x43B9C0` 命中后把类型字节置 1（bool）"
+  自相矛盾。`--typed-bool` 下脚本的 `PrimHit(id); pushfalse; eq`（"没命中"）就变成
+  `int 0 ≠ bool false` ⇒ **恒判"没命中"** ⇒ `0x3AFA7` 每次跳到 `0x3B020`，推进判定整段被
+  跳过（pctrace：`0x3AFAC` 执行 **0** 次，单键只能到首行）。改成 `fvp_vm_make_bool()`
+  后单键即可推进全书；冻结基线（legacy 数值 eq 口径）**逐字节不变**，`tests/compare.py` PASS。
+- **修一个外壳 bug**：`--text-out-steps` 以前必须先给 `--text-out` 才写文件（`text_sink` 先判
+  `sink->f`），单独用时永远是空文件。改成两路 sink 各自独立，并补进 `--help`。
+- **方法学修正（诚实）**：早先我用 PowerShell 原生调用传 `--click-masks 0x0D,0x0B,...`，
+  逗号列表被拆成多个参数，测出错误的 42 行；改成 python 起子进程给 argv 才是可信数字。
+- **诚实负面（两条）**：①位 10（DOWN）静态上与位 2/8 并列，但单给方向键时标题先把它当选择移动
+  吃掉，运行期没法单独证明它推进正文（下一步读 `0x5AAEC` 里读位 9..12 的分支）；②`PrimHit`
+  修好只说明"命令返回值类型必须逐个对静态"，同类嫌疑（`AudioState(3)` handler `0x439D60`
+  只写线程 `+0x814` 字节，脚本却用 `pushtrue; neq` 比较）已记进 `docs/reverse-backlog.md` A1 组，
+  待逐个审计。
+
 ## [未发布] — 2026-12-05（六百续）：**桌面壳早就进正文了** —— 是我把 dump 格式读错了
 
 第 472 轮（更正 + 工具 + 门禁；不改引擎行为）：

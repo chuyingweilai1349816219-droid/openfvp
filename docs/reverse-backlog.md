@@ -32,6 +32,8 @@
 | 标题命中在脚本 | `0x59087`（采光标 + `PrimHit` 测 5 项）、`0x59F13`（悬停/选中刷新）、`g101` |
 | 5 项矩形与项号 | `tests/verify_title_items.py`（1501/1508/1522/1529；1515 由脚本置空） |
 | 点击 → 选中 → 正文 | `tests/verify_click_hit.py`、`tests/verify_click_to_story.py` |
+| **每帧 UI 子系统 11 个** | `0x43F6A0..0x43F781`：alpha 补间(256×24)/逐帧动画(32×1040)/位置补间(4096×28,5 模式)/旋转(512×24)/缩放(512×28)/Z 补间(512×24)/口型帧动画(4×32)/图元脏标志扫描/雪×2；CTRL 命中 `0x43F6D6` 时 `0x43F6E7 neg` 倒放。证据 `ref/exe-ui-subsystems.json` + `tests/verify_ui_subsystems.py` |
+| **正文推进的输入语义** | `0x3B216`(51,079 调用点)→`0x3AB0D`(677 条)：推进 = `InputGetDown` 位 2/8/10 或滚轮向下（`0x3AFAC..0x3AFD5`）→ `0x3B01B` 返回；CTRL 位 1 提前返回（`0x3ADEE`→`0x3D55C`）；UP 位 9/滚轮向上 = 开回想（`0x3AF81 call 0x3CD9C`）。证据 `ref/script-advance-bits.json` + `tests/verify_advance_bits.py` |
 | 帧时钟（外壳模型） | `--frame-every` + `tests/verify_frame_clock.py`；桌面 `--wall-clock` + `tests/verify_wall_clock.py` |
 | 媒体对象与脚本时钟无关 | 6 个 `timeGetTime` 消费点 = 自研 WINMM 播放对象（`quartz.dll` 0 次） |
 
@@ -41,15 +43,16 @@
 
 | # | 未知 | 已知 | 下一步地址 |
 |---|---|---|---|
-| A1-1 | 正文里"推进一句"用哪个位/哪种边沿 | 等待助手 `0x23890` 会用 `InputGetState` 的 `test(1)/test(3)/test(2)` 短路；`g163=2000` 是剧情态标记（`0x3EC4B/0x3EC4E`） | 正文主循环的 `test` 常量清单（在 `0x59087` 之外，先定位"对话推进"函数：读 `g163==2000` 之后的调用链） |
+| A1-1 | ~~正文里"推进一句"用哪个位/哪种边沿~~ **已关闭（第 473 轮）** | **推进 = `InputGetDown` 位 2（CONFIRM）/ 位 8（SPACE）/ 位 10（DOWN）的按下沿，或滚轮向下**（`0x3AFAC..0x3AFD5`，被 `g34 != true` 与 `PrimHit(52)` 两道闸门拦；光标在 prim 64 上时不走这条）；**本地返回** = `0x3AFFB g120` 为真 → `0x3B011 g123==false` → `0x3B01B jmp 0x3B16D`。另有 `0x3ADEE` 的位 1（CTRL）按下沿提前返回（`call 0x3D55C` 快捷栏高亮）。全脚本 `0x3B216` 有 51,079 个调用点 | 已落地：`ref/script-advance-bits.json`（61 条地址/指令断言）+ `scripts/extract-advance-bits.py` + `tests/verify_advance_bits.py`；遗留 `?` = 位 10 在运行期没能单独驱动推进（方向键先被标题/回想拿走），下一步读 `0x5AAEC` 读 `InputGetState` 位 9..12 的那几支 |
 | A1-2 | 自动/跳过（`TextSkip(127)`）的输入条件 | `0x4310A4 test %edx,0x43c` 已读，`edx` = `mode&1→0x90`、`mode&2→0x60` | `0x431084..0x4310AA` 已读；缺"谁调 `TextSkip` 并给什么 mode"（脚本侧） |
+| A1-4 | **命令返回值类型审计**（布尔类）—— 第 473 轮发现 `PrimHit` 推 int 导致 `≈"没命中"恒真` | `PrimHit`：静态 `0x43B9C0` 命中后类型字节置 1（bool）；本项目以前推 int，`--typed-bool` 下 `eq(int 0, bool false)` 不等 ⇒ 推进判定被跳过（pctrace `0x3AFAC` 0 次）。已修成 `fvp_vm_make_bool()`，冻结基线不变 | 逐个审计其余"语义为布尔"的命令：`AudioState(3)`（handler `0x439D60` 只写线程 `+0x814` 字节，脚本在 `0x3B08B..0x3B091` 用 `pushtrue; neq` 比较）、`InputGetCursIn(28)`、`*Test` 家族；先读派发器怎么把返回值装成 Variant（`0x43F963` 一带） |
 | A1-3 | ~~**桌面壳进正文**（`g163` 恒 0）~~ **已关闭（第 472 轮）** | **实际桌面壳早就进正文了**：`fvp.exe --wall-clock --click-xy 1600,530 --click-mask 0x10 --auto-click 120` 在 `step=1314600` 就把 `g163` 写成 **2000**（`FVP_DBG_GWATCH=163`）。此前"`g163` 恒 0"是**解析错误**：桌面 dump 是 `index type value` 三列，我按"第 2 列是值"读成了 type=0 | 已修：`scripts/read_globals.py` 统一解析 + `tests/verify_globals_format.py` 门禁 |
 
 ### A2 回想 / 系统菜单（M3）
 
 | # | 未知 | 已知 | 下一步地址 |
 |---|---|---|---|
-| A2-1 | `0x43F600` 的 11 个 UI 子系统语义 | 各自 this 偏移与调用顺序已列（`0x42D3B0/0x426780/0x426C10/0x426E90/0x427050/0x427300/0x427700/0x428740/0x427860/0x431AA0×2`） | 逐个读 11 个函数入口（先 `0x426780`，最短） |
+| A2-1 | `0x43F600` 的 11 个 UI 子系统语义 | **已认出 11 个对象**：`0x43F6A0..0x43F781` 逐个 `lea this; push delta; call update`，`this+4` 对上 `ref/exe-engine-objects.json` 的 7 个容器（256×24 / 32×1040 / 4096×28 / 512×24 / 512×28 / 512×24 / 4×32）+ 4 个内联对象；语义 = alpha 补间、逐帧动画、位置补间、旋转、缩放、Z、口型帧动画、图元脏标志扫描、雪×2（`ref/exe-ui-subsystems.json`） | 剩两件：①#1（`0x42D3B0`/tick `0x42D330`）调的 `0x429950`/`0x429700` 语义；②各脚本命令往哪个池塞槽（`MotionAlpha`→池 #2 等）逐条对上 |
 | A2-2 | 回想滚轮的脚本差分（`g929`） | 执行器 `0x692E3` 里 `g930 += wheel`、步长 120、`g921` 是偏移 | `0x6938C` 的 `garr 929/926` 条件 + `g929` 的写点 |
 | A2-3 | 回想 5 行文本的几何来源 | 5 槽 + 行表 `garr924..929`、`0x69B9F/0x699A0/0x69A3E/0x69B66` | 逐实参核对（582/40、100/20 等常量来源） |
 
@@ -57,7 +60,7 @@
 
 | # | 未知 | 已知 | 下一步地址 |
 |---|---|---|---|
-| A3-1 | `prim+0x0C` proxy 链是否真未被使用 | 唯一 16 位写点 `0x439C65` 写 `0xFFFF`；读点 `0x438AB0`（链式复制 x/y/+0x07）、`0x43B610`（命中前走链） | 运行时验证：在 `gfx` 侧加"若有 prim 的链非 sentinel"计数（需先有字段），或读 32 位写/整块 memcpy |
+| A3-1 | `prim+0x0C` proxy 链是否真未被使用 | **字段口径已纠正（第 475 轮）**：链上下一个图元是 `prim+0x0A`（补间 tick `0x42287D`/`0x422A09` 用 `movzwl 0xa(%edi)` + `imul $0x34` 走链）；`prim+0x0C` 是**当前图号**（逐帧动画 tick `0x422B04` 写，`0x439C65` 写 `0xFFFF` = 清空图号）。旧稿"`+0x0C` = 代理链"来自 `0x439C65` 的 0xFFFF 写点，是把"清图号"误读成"链尾" | 下一个要读：`0x4372E0` 一带（PrimGroupIn）找 `prim+0x0A` 的写点；运行时计数待做 |
 | A3-2 | `engine+0x651D64` 语义 | 写点 `0x43B977`（`PrimExitGroup(72)`）；命中链用它判"链尾有效" | 读 `0x43B8E7..0x43B916` 已做；缺"为何要设这个边界"的调用者语境 |
 | A3-3 | **`g81` 的语义与写点** | 唯一写点 `0x578D0`（函数 `0x577C8`，795 条，arg1 1..5 分发，配套忙标志 `g1593..g1597`）；标题循环用它当"可以取输入了"的闸门（`0x5974C`） | `0x577C8` 全部 795 条，确认 arg1==3 分支为何设 `g81`（本轮已读到 `0x578BF..0x578D0`） |
 | A3-4 | `0x4415A0` 四字段 | `ScreenToClient` + `x*0x60/0x68`、`y*0x64/0x6C`；配合 `0x4417C0` 反推"后备缓冲 / 客户区" | 逐字段确认：读 `0x442Fxx/0x4430xx` 里对 `+0x60/+0x64/+0x68/+0x6C` 的写点 |

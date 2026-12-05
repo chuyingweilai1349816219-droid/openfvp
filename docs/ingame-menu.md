@@ -5452,3 +5452,59 @@ bit 10: 1 次                          ← 翻页/滚动
 
 `?` 下一轮（明确）：在桌面壳里用 `--dump-globals` 对比「`--pick 0` 启动」与「headless 同 bit 注入」两条路的
 `g101/g102/g236/g10/g74`，先确认**脚本是否真的进了标题循环**（可对比 `pc` 轨迹：`--pctrace` 看 0x59087 有没有命中）。
+
+## 附三十三：每帧 UI 子系统块 —— `0x43F600` 的 11 个内联对象（第 475 轮，A2-1 第一刀）
+
+`0x43F600` 里 `0x43F6A0..0x43F781` 是**每帧 UI 更新块**（A 类：`ref/exe-ui-subsystems.json`）：
+
+1. 增量：`0x43F633 call *0x45d2ec`（`timeGetTime`）→ `0x43F639 mov %eax,%ebp`；
+2. **按住 CTRL 时倒放**：`0x43F6D6 testb $0x2,0x444(%ecx)`（`app+0x444` = 输入对象 `+0x324`，
+   即归一化 state 的位 1）命中 → `0x43F6E7 neg %edi`，本帧增量为负；`0x43F6E9` 记 `engine+0xFD8`；
+3. 其它每帧动作：`0x43F6A0..0x43F6B7` 对 `app+0x98..0x118`（步长 4）的 32 个对象 `call 0x431040`；
+   `0x43F6CB 0x436EC0(engine+0x6A65FC, app+0x6A7E6C)`；之后 `0x42A6C0(d3d)` / `0x438D20(engine, delta, 0)`
+   （图元树渲染）/ `0x42C4B0(d3d)`；最后 `0x43F7B1 mov %ebx,0x454(app)` 清滚轮、
+   `0x43F7BC mov %ebx,0x448(app)` 清 repeat；
+4. **11 个内联对象**逐个 `lea this,%ecx; push delta; call update`：
+
+| # | `this` | update | tick | 池（项数×元素） | 语义（每条都给写点） |
+|---|---|---|---|---|---|
+| 1 | `engine+0x651D70` | `0x42D3B0` | `0x42D330` | 8×16（内联） | 8 槽渐变：按 `0x8` 经过 / `0xC` 时长算 0..255 → `0x429950(idx,alpha)`；结束 `0x429700(idx)`（`?` 见下） |
+| 2 | `engine+0x651E04` | `0x426780` | `0x422840` | 256×24 | **alpha 补间** → `prim+0x07`（0x422929/0x42293B/0x42294B） |
+| 3 | `engine+0x65380C` | `0x426C10` | `0x4229D0` | 32×1040 | **逐帧动画** → `prim+0x0C`（当前图号；0x422A9E/0x422B04/0x422B1E） |
+| 4 | `engine+0x65BA54` | `0x426E90` | `0x422BA0` | 4096×28 | **位置补间**（5 种插值模式，`jmp *0x423154`）→ `prim+0x14/0x16`（0x42313A/0x423143） |
+| 5 | `engine+0x679A5C` | `0x427050` | `0x4231E0` | 512×24 | **旋转补间** → `prim+0x24`（如 0x4232EE） |
+| 6 | `engine+0x67CE64` | `0x427300` | `0x4235D0` | 512×28 | **缩放补间**（两分量各自插值）→ `prim+0x26/+0x28`（如 0x42373D/0x423743） |
+| 7 | `engine+0x680A6C` | `0x427700` | `0x423C10` | 512×24 | **Z 补间** → `prim+0x12`（如 0x423D1E） |
+| 8 | `engine+0x683E74` | `0x428740` | `0x4283A0` | 4×32 | **语音联动口型帧动画**：`0x6` 声道 → `app+0x6A7E34` 表 → `0x435E30`（与 AudioState 同一个"在播吗"）→ 在播就按 `0xE`/`0x16` 帧表写 `prim+0x0C` |
+| 9 | `engine+0x683F04` | `0x427860` | `0x4373B0` | 内联 | **全图元脏标志扫描**：图元数组 0x61DD98..0x651D64 步长 0x34，`flags & 0x04` ⇒ 置 `0x40` |
+| 10 | `engine+0x683F1C` | `0x431AA0` | `0x4248C0` | 内联 | **雪系统**（第一层）：字段偏移与 `ref/exe-snow-system.json`（draw_fn `0x42AA10`）完全对上 |
+| 11 | `engine+0x688F64` | `0x431AA0` | `0x4248C0` | 内联 | **雪系统**（第二层），同一个 update 的第二个实例 |
+
+容器口径：`this+4` = 元素数组首址（`0x448833` 容器构造约定），所以 #2..#8 的容器基址就是
+`ref/exe-engine-objects.json` 里的 `engine+0x651E08 / 0x653810 / 0x65BA58 / 0x679A60 / 0x67CE68 /
+0x680A70 / 0x683E78`；每帧"结束的槽退回自由栈"（`decw 顶; mov id,数组[顶]`）也在每个 update 里。
+
+### 图元字段交叉核对（本轮把旧稿两处纠正）
+
+| 字段 | 含义 | 依据 |
+|---|---|---|
+| `prim+0x05` | **draw 开关** | `PrimSetDraw`（命令 79）handler `0x4379D0` 写 `engine+0x61DD69` = 基址+5 |
+| `prim+0x06` | flags：位 `0x04` = z 变过、位 `0x40` = 待重排 | `PrimSetZ` `0x43C021/0x43C025` 同时置 `0x04|0x40`；`0x4373B0` 把 `0x04` 升级成 `0x40` |
+| `prim+0x07` | **alpha** | `PrimSetAlpha`（77）`0x4379BD` 写基址+7 |
+| `prim+0x09` | **补间暂停标志** | `MotionPause`（60）handler `0x43AB60` → `0x43AB94` 写 0/1；所有补间 tick 开头 `cmpb $0,0x9(prim)` 就是"暂停就跳过" |
+| `prim+0x0A` | 链上下一个图元 id | tick `0x42287D` / `0x422A09` 用 `movzwl 0xa(%edi)` + `imul $0x34` 走链（写点 `?`：读 `0x4372E0` 一带） |
+| `prim+0x0C` | **当前图号**（旧稿记成"代理链"） | 逐帧动画 tick `0x422B04` 写；`0x439C65 mov %ax,0xc(%esi)` 写 `0xFFFF` = 清空图号 |
+| `prim+0x12` | **z** | `PrimSetZ`（91）`0x43BFF0` 夹到 [100,10000] 后 `0x43C02E` 写 |
+| `prim+0x14/0x16`、`0x24`、`0x26/0x28` | x/y、angle、scale_x/scale_y | `ref/exe-prim-setters.json` |
+
+### 还差什么（诚实负面）
+
+* #1 的 `0x429950` / `0x429700` 语义未读（下一个要读的地址就是它们）；
+* `prim+0x0A` 的写点未定（`?` 读 `0x4372E0` 一带的 PrimGroupIn），所以"链"到底谁维护还差一步；
+* `prim+0x06` 的 `0x04/0x40` 仍是工作假设（"z 变过 / 待重排"），证据是 `0x43C021` 同时置两位；
+* 11 个对象都是**每帧无条件调用**（除 #1 有 `app+0x6521C4 == 0` 的前置），与脚本命令的触发关系
+  （哪个命令往哪个池里塞槽）本轮未逐条追。
+
+可复算：`python tests/verify_ui_subsystems.py`（11 行结构 + 池大小 + 图元字段依据 + 块事实）；
+证据 `ref/exe-ui-subsystems.json`，提取器 `scripts/extract-exe-ui-subsystems.py`（`--check` 可复算）。
+

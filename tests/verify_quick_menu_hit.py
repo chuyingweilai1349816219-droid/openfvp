@@ -102,7 +102,7 @@ def main():
         if m:
             icons[m.group(4)] = int(m.group(1))
     check(len(icons) >= 11, 'fc_* 图元 ≥ 11 个（实际 %d）' % len(icons))
-    base = re.findall(r'primhit\] id=(\d+) hit=1[^\n]*img=\((\d+),(\d+),'
+    base = re.findall(r'primhit\] id=(\d+)(?: flag=\d+)? hit=1[^\n]*img=\((\d+),(\d+),'
                       r'(\d+),(\d+)\)', dbgtext)
     check(len(base) > 0, '命中的图元带 img 偏移记录（实际 %d 条）' % len(base))
     in_corner = [b for b in base
@@ -112,7 +112,9 @@ def main():
           '命中的图元是右下角 40x40 的 fc_ 按钮（实际 %d 条）' % len(in_corner))
 
     # 3. 点图标中心 → PrimHit 命中
-    check('id=55 hit=1' in dbgtext,
+    #    注：`FVP_DBG_PRIMHIT` 第 1b51c80 轮起多打了 `flag=%d`，这里用可容错的正则，
+    #    不要求固定格式（否则格式一改门禁就假红）。
+    check(re.search(r'id=55(?: flag=\d+)? hit=1', dbgtext) is not None,
           '点击 fc_qload_1 中心后 PrimHit 命中（id=55 hit=1）')
 
     # 4. 汇总行

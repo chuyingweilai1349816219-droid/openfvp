@@ -2868,7 +2868,14 @@ void fvp_syscall(FvpVM *vm, FvpThread *t, uint16_t cid)
                         fprintf(stderr, "\n");
                     }
                 }
-                t->temp = fvp_make_int(hit ? 1 : 0);
+                /* 返回值是**布尔**（原版 0x43B9C0 命中后把类型字节置 1 = bool）。
+                 * 第 473 轮修：以前这里推 `fvp_make_int(hit)`，于是脚本的
+                 * `PrimHit(id); pushfalse; eq`（"没命中"）在 `--typed-bool` 下
+                 * 变成 "int 0 ≠ bool false" ⇒ 恒判"未命中"，把 0x3AFA7 的推进
+                 * 判定整段跳过去了（pctrace 实测 0x3AFAC 执行 0 次）。
+                 * 用 fvp_vm_make_bool 走引擎统一的布尔表示（typed_bool 下
+                 * 真 = int 1、假 = NULL），与 eq/neq 的忠实矩阵自洽。 */
+                t->temp = fvp_vm_make_bool(vm, hit ? 1 : 0);
             }
         }
         return;

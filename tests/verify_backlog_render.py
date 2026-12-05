@@ -42,8 +42,13 @@ INPUT_SCRIPT = os.path.join(ROOT, 'out', 'in378c.txt')
 FONTS = [os.path.join(ROOT, 'bin', 'gfx-font-%d.bin' % n)
          for n in (30, 32, 34, 56, 61)]
 
-IN_WINDOW = 3030000     # 回想窗口内（2506 在 3,018,326 加载、3,035,275 释放）
-BEFORE = 3010000        # 窗口之前
+# 回想窗口的步号（第 473 轮按 pctrace 重定）：
+# 修掉 `PrimHit` 返回值类型（int → bool）之后正文会真正逐行推进，脚本时间线整体前移，
+# 回想入口从 3,018,326 挪到 3,042,013（`0x3AF81`）→ 3,050,873（`0x68D79` 首次调用，
+# 全程 23 次）。所以窗口内取 3,100,000，窗口前取 3,040,000。
+# 复算：`--input-script out/in378c.txt --pctrace` 里 grep `3af81` / `68d79` 的首行号。
+IN_WINDOW = 3100000     # 回想窗口内（3,050,873 起 0x68D79 被调用）
+BEFORE = 3040000        # 窗口之前（3,042,013 之前 = 菜单还没打开）
 MIN_MEAN = 40.0
 MIN_NONBLACK = 0.90
 
@@ -110,12 +115,14 @@ def run_shell(steps, shot, pctrace=None, dump_prims=None):
         cmd += ['--dump-prims', dump_prims]
     cmd.append('--quiet')
     try:
-        r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True,
-                           timeout=600)
+        # 子进程 stderr 里带 GBK 的游戏目录名，用 text=True 会炸 UnicodeDecodeError
+        # （第 473 轮实测：测试打印 OK 但退出码 1）⇒ 收字节再替换解码。
+        r = subprocess.run(cmd, cwd=ROOT, capture_output=True, timeout=600)
     except Exception as e:  # pragma: no cover
         return 'launch failed: %s' % e
     if r.returncode != 0:
-        return 'exit %d: %s' % (r.returncode, (r.stderr or '')[-200:])
+        tail = (r.stderr or b'').decode('utf-8', 'replace')[-200:]
+        return 'exit %d: %s' % (r.returncode, tail)
     return None
 
 

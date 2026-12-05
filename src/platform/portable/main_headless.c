@@ -33,6 +33,7 @@ static void usage(FILE *f, const char *argv0)
     fprintf(f, "  --enc cp932|gbk   script text encoding (default cp932)\n");
     fprintf(f, "  --steps N         instruction budget (default 200000)\n");
     fprintf(f, "  --text-out FILE   write the text lines as they appear\\n");
+    fprintf(f, "  --text-out-steps FILE  same lines, prefixed with the VM step number\\n");
     fprintf(f, "  --pctrace FILE    write one executed pc per line (diagnostics)\\n");
     fprintf(f, "  --screenshot FILE write the canvas as a 32-bit BMP\n");
     fprintf(f, "  --savebin FILE    seed globals from a save/save.bin\n");
@@ -211,11 +212,16 @@ static void text_sink(void *ud, int layer, const char *text, int clear)
     TextSink *sink = (TextSink *)ud;
 
     (void)clear;
-    if (sink == NULL || sink->f == NULL || text == NULL) {
+    /* 两路 sink 各自独立：早期实现要求 --text-out 同时在场才写 steps，
+     * 于是只给 --text-out-steps 时文件永远是空的（第 473 轮实测发现）。
+     * 现在任一路给到就写对应文件。 */
+    if (sink == NULL || text == NULL) {
         return;
     }
-    fprintf(sink->f, "[%d] %s\r\n", layer, text);
-    if (sink->steps != NULL) {
+    if (sink->f != NULL) {
+        fprintf(sink->f, "[%d] %s\r\n", layer, text);
+    }
+    if (sink->steps != NULL && sink->vm != NULL) {
         fprintf(sink->steps, "%llu\t[%d] %s\n",
                 (unsigned long long)sink->vm->steps, layer, text);
     }
