@@ -366,6 +366,15 @@ def build_steps(args):
                            '1529 end), and the third slot 1515 is blanked by the '
                            'script itself via GraphLoad(type=0), not a shell bug'))
 
+    # 4h4g. real click -> title selection -> story (three-way control)
+    vcs = os.path.join(HERE, 'verify_click_to_story.py')
+    steps.append(Step('verify_click_to_story.py', [PY, '-X', 'utf8', vcs],
+                      1200,
+                      note='a real raw-bit mouse click on the title item selects '
+                           'it (g101=1); adding a constant InputGetState bit1 '
+                           'then enters the story (g163=2000, 2 text lines); '
+                           'off-item and no-bit1 controls both stay at zero'))
+
     # 4h5. pctrace-hits.py tool gate (pc histogram over a --pctrace file)
     vph = os.path.join(HERE, 'verify_pctrace_hits.py')
     steps.append(Step('verify_pctrace_hits.py', [PY, '-X', 'utf8', vph], 120,
