@@ -435,6 +435,15 @@ def build_steps(args):
                            'close); readers 0x578BF (self guard), 0x5974C (title loop skips '
                            'input while set), 0x5C0E6 (quit condition); busy flags g1593..g1599'))
 
+    # 4h4g9. prim chain fields + exit-group boundary (A3-1/A3-2 closed)
+    vpc = os.path.join(HERE, 'verify_prim_chain.py')
+    steps.append(Step('verify_prim_chain.py', [PY, '-X', 'utf8', vpc], 600,
+                      note='prim+0x0A = parent id, 0x0E/0x10 = next/prev sibling, '
+                           '0x2A/0x2C = first/last child (PrimGroupIn 0x43D6D0, PrimGroupOut '
+                           '0x437960, insert 0x438E20); prim+0x0C is the graph id; '
+                           'PrimExitGroup(72) writes engine+0x651D64 which the parent walk '
+                           '0x43B8D0 stops at (0x43B90E)'))
+
     # 4h4h. globals dump formats: both shells parse through scripts/read_globals.py
     vgf = os.path.join(HERE, 'verify_globals_format.py')
     steps.append(Step('verify_globals_format.py', [PY, '-X', 'utf8', vgf], 1200,

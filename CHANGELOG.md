@@ -4,6 +4,29 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-06（六百〇八）：图元链字段纠正 + 退出组边界（A3-1 / A3-2 关闭）
+
+第 481 轮（阶段 A：A3 收尾）：
+
+- **A3-1 关闭（字段口径彻底纠正）**：旧稿把 `prim+0x0C` 当"代理链"，错了。
+  真正的链字段（`PrimGroupIn` handler `0x43D6D0` → `0x43D640` 为决定性证据）：
+  - `prim+0x0A` = **父图元 id**（`0x43D678 mov %bx,0xa(%eax)`；出组时
+    `0x437301/0x43731E` 写回 `0xFFFF`）；
+  - `prim+0x0E` / `+0x10` = 下一个 / 上一个兄弟（`0x43D688` / `0x43D680`、`0x438E62`/`0x438E5D`）；
+  - `prim+0x2A` / `+0x2C` = 第一个 / 最后一个子图元（`0x43D68C` / `0x43D690`）；
+  - `prim+0x0C` = 当前图号（逐帧动画 `0x422B04` 写，`0x439C65` 写 `0xFFFF` = 清空）。
+  链在本作被大量使用（`PrimGroupIn` **174** / `PrimGroupOut` **23** / `PrimHit` **211**，
+  `ref/command-usage.json` 现算）⇒ "`+0x0C` 代理链本作未使用"这个旧疑问不成立。
+- **A3-2 关闭**：`engine+0x651D64` = **退出组边界**：`PrimExitGroup`(72) handler `0x43B960`
+  在 `0x43B977 mov %eax,0x651d64(%ecx)` 写入（arg 0..0xFFF）；父链遍历 `0x43B8D0` 在
+  `0x43B90E cmp 0x651d64(%ecx),%ebx` 命中即停（`0x43B906` 父 id==0 也算边界），
+  然后 `0x43B953 call 0x43B5F0` 用累积的父坐标做矩形命中 ⇒ 命中测试/补间只在组内累积偏移。
+- **新证据/门禁**：`ref/exe-prim-chain.json`（25 条指令断言）+
+  `scripts/extract-exe-prim-chain.py`（`--check`）+ `tests/verify_prim_chain.py`
+  （静态 + usage 计数现算对照），已接入 `run_all`；`docs/render-model.md` 追加本节。
+- **诚实负面**：`0x43B5F0` 的矩形判定细节（子矩形如何叠加 sc/alpha）未逐条读；
+  `engine+0x651D64` 的初值（启动时是否清 0）未核对。
+
 ## [未发布] — 2026-12-06（六百〇七）：`g81` 语义与写点（A3-3 关闭）
 
 第 480 轮（阶段 A：A3 残留单点）：

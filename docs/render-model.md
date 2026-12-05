@@ -1901,3 +1901,44 @@ sprite prim=104 name=graph_bs/CHR_澪_基_夏制服L xy=0,0 wh=750,1183
 
 可复算：`python tests/verify_cursor_transform.py`；证据 `ref/exe-cursor-transform.json`（28 条指令断言）。
 
+### 图元链字段与"退出组边界"（2026-12-06 第 481 轮，A3-1 / A3-2 关闭）
+
+旧稿把 `prim+0x0C` 当成"代理链"，第 475 轮已纠正为"当前图号"；本轮把**真正的链字段**读全
+（`PrimGroupIn` handler `0x43D6D0` → `0x43D640` 是决定性证据）：
+
+| 字段 | 含义 | 写点 |
+|---|---|---|
+| `prim+0x0A` | **父图元 id**（`0xFFFF` = 无父） | `PrimGroupIn` `0x43D678 mov %bx,0xa(%eax)`；出组时 `0x437301/0x43731E` 写回 `0xFFFF` |
+| `prim+0x0E` | 下一个兄弟（`0xFFFF` = 无） | `0x43D688`、`0x438E62` |
+| `prim+0x10` | 上一个兄弟 | `0x43D680`、`0x438E5D/0x438E90` |
+| `prim+0x2A` | 第一个子图元 | `0x43D68C mov %di,0x2a(%ecx)`、`0x439C4C` |
+| `prim+0x2C` | 最后一个子图元 | `0x43D690`、`0x439C50` |
+| `prim+0x0C` | 当前图号（**不是**链） | 逐帧动画 tick `0x422B04`；`0x439C65` 写 `0xFFFF` = 清空 |
+
+链维护三个入口：入组 `PrimGroupIn`(73) `0x43D6D0`（先 `0x43D658 call 0x437290` 从原父链摘掉，
+再挂父的 `0x2A/0x2C`）、出组 `PrimGroupOut`(75) `0x437960 → 0x437290`、插到兄弟位 `0x438E20`。
+
+**父链遍历** `0x43B8D0`（命中测试与偏移累积）：
+
+```
+0x43B8FB  movzwl 0xa(%ebp),%eax      ; 父 id
+0x43B900  cmp    $0xffff,%ax         ; 0xFFFF = 链尾
+0x43B906  test   %ax,%ax             ; 父 id == 0 也算边界（dl = 1）
+0x43B90E  cmp    0x651d64(%ecx),%ebx ; 命中 engine+0x651D64 也停
+0x43B92D/0x43B93B add 0x14/0x16      ; 累积父图元的 x/y
+0x43B953  call   0x43B5F0            ; 用累积坐标做矩形命中
+```
+
+**`engine+0x651D64` = 退出组边界**（A3-2）：`PrimExitGroup`(72) handler `0x43B960` 在
+`0x43B977 mov %eax,0x651d64(%ecx)` 写入（arg 0..0xFFF，`0x43B970 cmp $0xfff`）；
+父链遍历遇到它就停止继承外层偏移 ⇒ 命中测试/补间**只在组内累积**。
+读点还有 `0x42287D / 0x422A09`（补间 tick 的父链有效性检查）。
+
+**本作真的在用链**（`ref/command-usage.json` 现算）：`PrimGroupIn` **174**、`PrimGroupOut` **23**、
+`PrimExitGroup` **2**、`PrimHit` **211** ⇒ "`prim+0x0C` 代理链本作未使用"这个旧疑问**不成立**：
+真正没被用的是"把 `+0x0C` 当链"这个读法。
+
+可复算：`python tests/verify_prim_chain.py`；证据 `ref/exe-prim-chain.json`（25 条指令断言），
+提取器 `scripts/extract-exe-prim-chain.py`（`--check`）。
+`?` 遗留：`0x43B5F0` 的矩形判定细节（子矩形如何叠加 sc/alpha）、`engine+0x651D64` 的初值未核对。
+
