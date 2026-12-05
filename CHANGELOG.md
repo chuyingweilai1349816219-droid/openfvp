@@ -4,6 +4,32 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-06（六百一十）：动作命令→补间池（A2-1 关闭）—— **阶段 A 完成**
+
+第 483 轮（阶段 A 最后一项）：
+
+- **A2-1 关闭**：第 475 轮认出 `0x43F600` 的 11 个每帧 UI 子系统；本轮把"**哪个脚本命令往哪个池
+  塞槽**"对上（判据：handler 里 `add $池,%ecx` / `lea 池(%reg),%ecx`）：
+  - `MotionAlpha/Stop/Test`(42/43/44) → alpha 池 `0x651E04`（256×24，tick `0x422840`）；
+  - `MotionAnim`(45/46/47) → frame anim `0x65380C`（32×1040，`0x4229D0`）；
+  - `MotionMove`(48/49/50) → move `0x65BA54`（4096×28，`0x422BA0`）；
+  - `MotionMoveR`(51/52/53) → rotate `0x679A5C`（512×24，`0x4231E0`）；
+  - `MotionMoveS2`(54/55/56) → scale `0x67CE64`（512×28，`0x4235D0`）；
+  - `MotionMoveZ`(57/58/59) → z `0x680A6C`（512×24，`0x423C10`）；
+  - `LipAnim/LipSync`(38/39) → lip-sync `0x683E74`（4×32，`0x4283A0`）。
+- **子系统 #1 语义收口**：`0x42D3B0` / tick `0x42D330` = **8 槽「矩形裁剪的 alpha 贴图」**：
+  `slot+0x01` → prim_alt（`engine+0x61D064`，64×52），prim_alt`+0x00` → sprite id
+  （`engine+0x101064`，`0x429979 imul $0x51c`），矩形裁剪后 `0x4242E0`/`0x424340` 带 alpha blit、
+  `0x437330` 刷新；`0x429950`（每帧）/`0x429700`（收尾）两个辅助函数读清。
+- **新证据/门禁**：`ref/exe-motion-pools.json` + `scripts/extract-exe-motion-pools.py`（`--check`）+
+  `tests/verify_motion_pools.py`（20 条命令→池 + 池身份 + 子系统 #1 的 17 条指令），已接入 `run_all`；
+  `docs/ingame-menu.md` 追加附三十六。
+- **阶段 A 到此完成**：A1（正文可读）4 项全关、A2（回想/系统菜单）3 项全关、A3（残留单点）4 项全关；
+  全量套件上一跑 200 passed / 0 failed / 5 skipped。
+- **诚实负面**：prim_alt`+0x20` 的阈值语义、`0x4242E0` 与 `0x424340` 两个 blit 变体的差别、
+  `*Test` 家族（44/47/59 等）的返回写法仍未逐条读 —— 都记在 `docs/reverse-backlog.md` 与
+  `ref/exe-motion-pools.json` 的 `open` 里，作为阶段 B 的可选补读项。
+
 ## [未发布] — 2026-12-06（六百〇九）：命令返回值审计（A1-4 关闭）+ AudioState/FlagGet 修 bool
 
 第 482 轮（阶段 A：A1 收尾）：

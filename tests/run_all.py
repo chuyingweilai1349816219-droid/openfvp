@@ -452,6 +452,14 @@ def build_steps(args):
                            'PrimHit(76)/TextPrint(123) return bool; three movb $0 stores are '
                            'thread resets; PrimHit/AudioState/FlagGet now use fvp_vm_make_bool'))
 
+    # 4h4g11. motion commands -> tween pools (A2-1 closed)
+    vmp = os.path.join(HERE, 'verify_motion_pools.py')
+    steps.append(Step('verify_motion_pools.py', [PY, '-X', 'utf8', vmp], 600,
+                      note='20 Motion*/Lip* commands each add their pool address into ecx: '
+                           'alpha 0x651E04, frame 0x65380C, move 0x65BA54, rotate 0x679A5C, '
+                           'scale 0x67CE64, z 0x680A6C, lip-sync 0x683E74; subsystem #1 is an '
+                           '8-slot clipped alpha blit (0x42D330 -> 0x429950/0x429700)'))
+
     # 4h4h. globals dump formats: both shells parse through scripts/read_globals.py
     vgf = os.path.join(HERE, 'verify_globals_format.py')
     steps.append(Step('verify_globals_format.py', [PY, '-X', 'utf8', vgf], 1200,

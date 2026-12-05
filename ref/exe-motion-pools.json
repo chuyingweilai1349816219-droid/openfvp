@@ -1,0 +1,559 @@
+{
+ "schema": "fvp-exe-motion-pools/1",
+ "_round": 483,
+ "_date": "2026-12-06",
+ "_doc": "脚本动作命令与每帧补间池的对应（A2-1 收尾）：Motion* 的 Start/Stop/Test 都在自己的 handler 里把池地址加进 ecx；LipAnim/LipSync 用口型池。子系统 #1（0x42D3B0 / tick 0x42D330）不是补间池，而是 8 槽\"矩形裁剪 alpha 贴图\"，辅助函数 0x429950 / 0x429700。",
+ "pools": {
+  "0x651E04": {
+   "name": "alpha",
+   "container": "engine+0x651E08",
+   "count": 256,
+   "elemsize": 24,
+   "tick": "0x422840"
+  },
+  "0x65380C": {
+   "name": "frame",
+   "container": "engine+0x653810",
+   "count": 32,
+   "elemsize": 1040,
+   "tick": "0x4229D0"
+  },
+  "0x65BA54": {
+   "name": "move",
+   "container": "engine+0x65BA58",
+   "count": 4096,
+   "elemsize": 28,
+   "tick": "0x422BA0"
+  },
+  "0x679A5C": {
+   "name": "rotate",
+   "container": "engine+0x679A60",
+   "count": 512,
+   "elemsize": 24,
+   "tick": "0x4231E0"
+  },
+  "0x67CE64": {
+   "name": "scale",
+   "container": "engine+0x67CE68",
+   "count": 512,
+   "elemsize": 28,
+   "tick": "0x4235D0"
+  },
+  "0x680A6C": {
+   "name": "z",
+   "container": "engine+0x680A70",
+   "count": 512,
+   "elemsize": 24,
+   "tick": "0x423C10"
+  },
+  "0x683E74": {
+   "name": "lipsync",
+   "container": "engine+0x683E78",
+   "count": 4,
+   "elemsize": 32,
+   "tick": "0x4283A0"
+  }
+ },
+ "commands": [
+  {
+   "id": 38,
+   "name": "LipAnim",
+   "handler": "0x43A6E0",
+   "argc": 8,
+   "pools": [
+    "0x683E74"
+   ],
+   "pool_names": [
+    "lipsync"
+   ],
+   "evidence": [
+    {
+     "pc": "0x43A712",
+     "instr": "lea    0x683e74(%ebx),%ecx",
+     "pool": "0x683E74"
+    },
+    {
+     "pc": "0x43A7ED",
+     "instr": "lea    0x683e74(%ebx),%ecx",
+     "pool": "0x683E74"
+    },
+    {
+     "pc": "0x43A817",
+     "instr": "lea    0x683e74(%ebx),%ecx",
+     "pool": "0x683E74"
+    }
+   ]
+  },
+  {
+   "id": 39,
+   "name": "LipSync",
+   "handler": "0x43A830",
+   "argc": 2,
+   "pools": [
+    "0x683E74"
+   ],
+   "pool_names": [
+    "lipsync"
+   ],
+   "evidence": [
+    {
+     "pc": "0x43A848",
+     "instr": "add    $0x683e74,%ecx",
+     "pool": "0x683E74"
+    }
+   ]
+  },
+  {
+   "id": 42,
+   "name": "MotionAlpha",
+   "handler": "0x43A8B0",
+   "argc": 6,
+   "pools": [
+    "0x651E04"
+   ],
+   "pool_names": [
+    "alpha"
+   ],
+   "evidence": [
+    {
+     "pc": "0x43A97A",
+     "instr": "add    $0x651e04,%ecx",
+     "pool": "0x651E04"
+    }
+   ]
+  },
+  {
+   "id": 43,
+   "name": "MotionAlphaStop",
+   "handler": "0x43A990",
+   "argc": 1,
+   "pools": [
+    "0x651E04"
+   ],
+   "pool_names": [
+    "alpha"
+   ],
+   "evidence": [
+    {
+     "pc": "0x43A9AC",
+     "instr": "add    $0x651e04,%ecx",
+     "pool": "0x651E04"
+    }
+   ]
+  },
+  {
+   "id": 44,
+   "name": "MotionAlphaTest",
+   "handler": "0x43A9C0",
+   "argc": 1,
+   "pools": [
+    "0x651E04"
+   ],
+   "pool_names": [
+    "alpha"
+   ],
+   "evidence": [
+    {
+     "pc": "0x43A9ED",
+     "instr": "add    $0x651e04,%ecx",
+     "pool": "0x651E04"
+    }
+   ]
+  },
+  {
+   "id": 45,
+   "name": "MotionAnim",
+   "handler": "0x43AA10",
+   "argc": 4,
+   "pools": [
+    "0x65380C"
+   ],
+   "pool_names": [
+    "frame"
+   ],
+   "evidence": [
+    {
+     "pc": "0x43AA89",
+     "instr": "add    $0x65380c,%ecx",
+     "pool": "0x65380C"
+    },
+    {
+     "pc": "0x43AAB3",
+     "instr": "add    $0x65380c,%ecx",
+     "pool": "0x65380C"
+    },
+    {
+     "pc": "0x43AACC",
+     "instr": "add    $0x65380c,%ecx",
+     "pool": "0x65380C"
+    }
+   ]
+  },
+  {
+   "id": 46,
+   "name": "MotionAnimStop",
+   "handler": "0x43AAE0",
+   "argc": 1,
+   "pools": [
+    "0x65380C"
+   ],
+   "pool_names": [
+    "frame"
+   ],
+   "evidence": [
+    {
+     "pc": "0x43AAFC",
+     "instr": "add    $0x65380c,%ecx",
+     "pool": "0x65380C"
+    }
+   ]
+  },
+  {
+   "id": 47,
+   "name": "MotionAnimTest",
+   "handler": "0x43AB10",
+   "argc": 1,
+   "pools": [
+    "0x65380C"
+   ],
+   "pool_names": [
+    "frame"
+   ],
+   "evidence": [
+    {
+     "pc": "0x43AB3D",
+     "instr": "add    $0x65380c,%ecx",
+     "pool": "0x65380C"
+    }
+   ]
+  },
+  {
+   "id": 48,
+   "name": "MotionMove",
+   "handler": "0x43ABD0",
+   "argc": 8,
+   "pools": [
+    "0x65BA54"
+   ],
+   "pool_names": [
+    "move"
+   ],
+   "evidence": [
+    {
+     "pc": "0x43AC94",
+     "instr": "lea    0x65ba54(%ebp),%ecx",
+     "pool": "0x65BA54"
+    }
+   ]
+  },
+  {
+   "id": 49,
+   "name": "MotionMoveStop",
+   "handler": "0x43ACB0",
+   "argc": 1,
+   "pools": [
+    "0x65BA54"
+   ],
+   "pool_names": [
+    "move"
+   ],
+   "evidence": [
+    {
+     "pc": "0x43ACCC",
+     "instr": "add    $0x65ba54,%ecx",
+     "pool": "0x65BA54"
+    }
+   ]
+  },
+  {
+   "id": 50,
+   "name": "MotionMoveTest",
+   "handler": "0x43ACE0",
+   "argc": 1,
+   "pools": [
+    "0x65BA54"
+   ],
+   "pool_names": [
+    "move"
+   ],
+   "evidence": [
+    {
+     "pc": "0x43AD0D",
+     "instr": "add    $0x65ba54,%ecx",
+     "pool": "0x65BA54"
+    }
+   ]
+  },
+  {
+   "id": 51,
+   "name": "MotionMoveR",
+   "handler": "0x43AE50",
+   "argc": 6,
+   "pools": [
+    "0x679A5C"
+   ],
+   "pool_names": [
+    "rotate"
+   ],
+   "evidence": [
+    {
+     "pc": "0x43AED7",
+     "instr": "add    $0x679a5c,%ecx",
+     "pool": "0x679A5C"
+    }
+   ]
+  },
+  {
+   "id": 52,
+   "name": "MotionMoveRStop",
+   "handler": "0x43AEF0",
+   "argc": 1,
+   "pools": [
+    "0x679A5C"
+   ],
+   "pool_names": [
+    "rotate"
+   ],
+   "evidence": [
+    {
+     "pc": "0x43AF0C",
+     "instr": "add    $0x679a5c,%ecx",
+     "pool": "0x679A5C"
+    }
+   ]
+  },
+  {
+   "id": 53,
+   "name": "MotionMoveRTest",
+   "handler": "0x43AF20",
+   "argc": 1,
+   "pools": [
+    "0x679A5C"
+   ],
+   "pool_names": [
+    "rotate"
+   ],
+   "evidence": [
+    {
+     "pc": "0x43AF4D",
+     "instr": "add    $0x679a5c,%ecx",
+     "pool": "0x679A5C"
+    }
+   ]
+  },
+  {
+   "id": 54,
+   "name": "MotionMoveS2",
+   "handler": "0x43AF70",
+   "argc": 8,
+   "pools": [
+    "0x67CE64"
+   ],
+   "pool_names": [
+    "scale"
+   ],
+   "evidence": [
+    {
+     "pc": "0x43B07E",
+     "instr": "add    $0x67ce64,%ecx",
+     "pool": "0x67CE64"
+    }
+   ]
+  },
+  {
+   "id": 55,
+   "name": "MotionMoveS2Stop",
+   "handler": "0x43B0A0",
+   "argc": 1,
+   "pools": [
+    "0x67CE64"
+   ],
+   "pool_names": [
+    "scale"
+   ],
+   "evidence": [
+    {
+     "pc": "0x43B0BC",
+     "instr": "add    $0x67ce64,%ecx",
+     "pool": "0x67CE64"
+    }
+   ]
+  },
+  {
+   "id": 56,
+   "name": "MotionMoveS2Test",
+   "handler": "0x43B0D0",
+   "argc": 1,
+   "pools": [
+    "0x67CE64"
+   ],
+   "pool_names": [
+    "scale"
+   ],
+   "evidence": [
+    {
+     "pc": "0x43B0FD",
+     "instr": "add    $0x67ce64,%ecx",
+     "pool": "0x67CE64"
+    }
+   ]
+  },
+  {
+   "id": 57,
+   "name": "MotionMoveZ",
+   "handler": "0x43AD30",
+   "argc": 6,
+   "pools": [
+    "0x680A6C"
+   ],
+   "pool_names": [
+    "z"
+   ],
+   "evidence": [
+    {
+     "pc": "0x43ADB7",
+     "instr": "add    $0x680a6c,%ecx",
+     "pool": "0x680A6C"
+    }
+   ]
+  },
+  {
+   "id": 58,
+   "name": "MotionMoveZStop",
+   "handler": "0x43ADD0",
+   "argc": 1,
+   "pools": [
+    "0x680A6C"
+   ],
+   "pool_names": [
+    "z"
+   ],
+   "evidence": [
+    {
+     "pc": "0x43ADEC",
+     "instr": "add    $0x680a6c,%ecx",
+     "pool": "0x680A6C"
+    }
+   ]
+  },
+  {
+   "id": 59,
+   "name": "MotionMoveZTest",
+   "handler": "0x43AE00",
+   "argc": 1,
+   "pools": [
+    "0x680A6C"
+   ],
+   "pool_names": [
+    "z"
+   ],
+   "evidence": [
+    {
+     "pc": "0x43AE2D",
+     "instr": "add    $0x680a6c,%ecx",
+     "pool": "0x680A6C"
+    }
+   ]
+  }
+ ],
+ "subsystem_1": {
+  "update": "0x42D3B0（8 槽 × 16B，自由栈 0x80/top 0x90）",
+  "tick": "0x42D330",
+  "blit_helpers": [
+   "0x429950（每帧按进度 alpha 裁剪贴图）",
+   "0x429700（结束时同族收尾）"
+  ],
+  "detail": "tick 读 slot+0x01 作 prim_alt 索引（engine+0x61D064，64×52）→ prim_alt+0x00 是 sprite id（→ engine+0x101064 表，1308 字节）→ 矩形裁剪后走 0x4242E0/0x424340 带 alpha blit → 0x437330 刷新；slot+0x08/0x0C = 经过/时长，进度 = elapsed*255/duration。",
+  "sites": [
+   {
+    "fn": "0x42D330",
+    "pc": "0x42D333",
+    "instr": "cmpb   $0x0,(%esi)"
+   },
+   {
+    "fn": "0x42D330",
+    "pc": "0x42D339",
+    "instr": "movzbl 0x1(%esi),%ecx"
+   },
+   {
+    "fn": "0x42D330",
+    "pc": "0x42D345",
+    "instr": "cmpb   $0x0,0x61d4f3(%ecx,%eax,1)"
+   },
+   {
+    "fn": "0x42D330",
+    "pc": "0x42D363",
+    "instr": "add    %edx,0x8(%esi)"
+   },
+   {
+    "fn": "0x42D330",
+    "pc": "0x42D37D",
+    "instr": "movzbl 0x2(%esi),%edx"
+   },
+   {
+    "fn": "0x42D330",
+    "pc": "0x42D383",
+    "instr": "call   0x429950"
+   },
+   {
+    "fn": "0x42D330",
+    "pc": "0x42D397",
+    "instr": "call   0x429700"
+   },
+   {
+    "fn": "0x429950",
+    "pc": "0x429970",
+    "instr": "movswl (%esi),%ecx"
+   },
+   {
+    "fn": "0x429950",
+    "pc": "0x429979",
+    "instr": "imul   $0x51c,%ecx,%ecx"
+   },
+   {
+    "fn": "0x429950",
+    "pc": "0x429986",
+    "instr": "mov    %eax,0x2c(%esp)"
+   },
+   {
+    "fn": "0x429950",
+    "pc": "0x4299f8",
+    "instr": "mov    (%edx),%ecx"
+   },
+   {
+    "fn": "0x429950",
+    "pc": "0x429b32",
+    "instr": "cmp    $0xff,%edx"
+   },
+   {
+    "fn": "0x429950",
+    "pc": "0x429b50",
+    "instr": "call   0x4242e0"
+   },
+   {
+    "fn": "0x429950",
+    "pc": "0x429b72",
+    "instr": "call   0x424340"
+   },
+   {
+    "fn": "0x429950",
+    "pc": "0x429b94",
+    "instr": "call   0x437330"
+   },
+   {
+    "fn": "0x429700",
+    "pc": "0x429711",
+    "instr": "movswl 0x20(%esi),%eax"
+   },
+   {
+    "fn": "0x429700",
+    "pc": "0x429738",
+    "instr": "cmp    %dl,0x508(%eax)"
+   }
+  ]
+ },
+ "open": [
+  "prim_alt+0x20 的\"阈值\"语义未单独确认（现在只看到 arg <= 它时跳过）",
+  "0x4242E0 / 0x424340 两个 blit 变体的差别（alpha=255 快速路径之外）未逐条读"
+ ]
+}

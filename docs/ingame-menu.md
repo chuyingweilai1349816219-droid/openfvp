@@ -5631,3 +5631,32 @@ A2-3 还剩"5 行的 Y 坐标/行高常量来源"没读（下一个地址：`0x6
 可复算：`python tests/verify_g81.py`；证据 `ref/script-g81.json`（44 条地址/指令断言），
 提取器 `scripts/extract-script-g81.py`（`--check`）。
 
+### 附三十六：动作命令 → 每帧补间池（第 483 轮，A2-1 关闭）
+
+附三十三认出了 `0x43F600` 每帧块里的 7 个补间池；本轮把"**哪个脚本命令往哪个池里塞槽**"
+对上（A 类：`ref/exe-motion-pools.json`）。判据是每个 handler 自己把池地址加进 `ecx`
+（`add $0x651e04,%ecx` / `lea 0x65ba54(%reg),%ecx`），Start/Stop/Test 三兄弟同族同池：
+
+| 命令族 | id | 池（容器 / 项数×元素 / tick） |
+|---|---|---|
+| `MotionAlpha` / `Stop` / `Test` | 42/43/44 | alpha `0x651E04`（engine+0x651E08，256×24，`0x422840`） |
+| `MotionAnim` / `Stop` / `Test` | 45/46/47 | frame anim `0x65380C`（32×1040，`0x4229D0`） |
+| `MotionMove` / `Stop` / `Test` | 48/49/50 | move `0x65BA54`（4096×28，`0x422BA0`） |
+| `MotionMoveR` / `Stop` / `Test` | 51/52/53 | rotate `0x679A5C`（512×24，`0x4231E0`） |
+| `MotionMoveS2` / `Stop` / `Test` | 54/55/56 | scale `0x67CE64`（512×28，`0x4235D0`） |
+| `MotionMoveZ` / `Stop` / `Test` | 57/58/59 | z `0x680A6C`（512×24，`0x423C10`） |
+| `LipAnim` / `LipSync` | 38/39 | lip-sync `0x683E74`（4×32，`0x4283A0`） |
+
+**子系统 #1**（`0x42D3B0` / tick `0x42D330`）不是补间池，而是**8 槽「矩形裁剪的 alpha 贴图」**：
+
+* `slot+0x01` = prim_alt 索引 → `engine+0x61D064`（64 项 × 52 字节）；
+* prim_alt`+0x00` = sprite id → `engine+0x101064`（1308 字节/项，`0x429979 imul $0x51c`）；
+* prim_alt`+0x14/+0x16/+0x18/+0x1A` = 矩形、`+0x20` = 阈值（`arg <= 阈值` 直接跳过）；
+* `0x429950` 做矩形裁剪后走 `0x4242E0` / `0x424340`（带 alpha 的 blit，
+  `0x429B32 cmp $0xff,%edx` 区分 alpha=255 快速路径），最后 `0x437330` 刷新；
+  `0x429700` 是同族收尾；tick 用 `slot+0x08`（经过）/`slot+0x0C`（时长）算 0..255 进度。
+
+可复算：`python tests/verify_motion_pools.py`（20 条命令→池 + 池身份 + 子系统 #1 的 17 条指令）；
+提取器 `scripts/extract-exe-motion-pools.py`（`--check`）。
+`?` 遗留：prim_alt`+0x20` 阈值语义、`0x4242E0`/`0x424340` 两个 blit 变体的差别未逐条读。
+
