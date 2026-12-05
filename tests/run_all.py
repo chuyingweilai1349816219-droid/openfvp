@@ -409,6 +409,15 @@ def build_steps(args):
                            '(582,40) layer 20..24, name plates 2551..2555 at (100,20); '
                            'verified with --exe-cmp (legacy polarity stacks the rows at y=0)'))
 
+    # 4h4g6. TextSkip(127) full chain (A1-2 closed)
+    vts = os.path.join(HERE, 'verify_textskip.py')
+    steps.append(Step('verify_textskip.py', [PY, '-X', 'utf8', vts], 900,
+                      note='TextSkip(127): handler 0x43CDD0 stores mode 0..3 into tw+0x5D7; '
+                           'consumer 0x431084..0x4310AC maps bit0->0x90 (mouse-left|RETURN), '
+                           'bit1->0x60 (mouse-right|ESC) and latches tw+0x5D8 on press edges; '
+                           'script has 4 call sites; runtime wheel-down -> g159 -> '
+                           'TextSkip(0,0) -> clear (13/13/13)'))
+
     # 4h4h. globals dump formats: both shells parse through scripts/read_globals.py
     vgf = os.path.join(HERE, 'verify_globals_format.py')
     steps.append(Step('verify_globals_format.py', [PY, '-X', 'utf8', vgf], 1200,

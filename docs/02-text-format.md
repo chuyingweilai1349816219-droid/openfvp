@@ -270,3 +270,38 @@ mov  0x98(%edx,%ecx,4),%ecx ; ecx = 设置对象->文本层表[层号]（每层 
 `src/textattr.c` 的 `fvp_textattr_reset()` 已按这张表改正（原来 12×12、字体号 0 是照
 文档抄的，与 exe 不一致），门禁第 5 节会把 C 里的默认值和 exe 的常量逐项对比。
 `tests/test_textattr.c` 也加了对应断言（默认 16×12、-2/-2、间距/阴影/skip 全 0）。
+
+### 第 478 轮：TextSkip(127) 的脚本侧 4 个调用点 + 运行期链路（A1-2 关闭）
+
+此前已读掉"消费端按 mode 位拼输入掩码"，本轮补齐**谁调、给什么 mode**，并把整条链在运行期走通。
+
+| 调用点 | 所在函数 | 实参 | 含义 |
+|---|---|---|---|
+| `0x39FE5` | `0x39F27`（文字窗初始化/重设） | `(0, 3)` | 窗口 0：mode 3 ⇒ 掩码 `0x90 | 0x60 = 0xF0`（鼠标左 / RETURN / 鼠标右 / ESC 都算"跳过推进"） |
+| `0x5BB0F` | `0x5AAEC`（主循环） | `(0, false)` | `g159 == true` 时一次性发 `TextSkip(0, 0)`（只按时间推进），随后 `0x5BB13` 清 g159 |
+| `0x7100C` | `0x70F4A`（字号 + `PrimSetText`） | `(garr1345[arg1], 0)` | mode 来自 OPTION 第 9 列 |
+| `0x710FF` | `0x7103F`（同上） | `(garr1345[arg1], 0)` | 同上 |
+
+**g159（跳过请求）**：`0x3AFE7` 置真 —— 就在对话等待循环的**滚轮向下**分支（`0x3AFDA syscall 36 /
+lt 0` 命中后）；`0x5BB13` 清零。另有一个 4 条的 setter `0x3A764`
+（`initstack[0,0] / pushtrue / popglobal g159 / ret`）**没有任何调用点**（死代码）。
+
+**引擎侧（复核，A 类）**：handler `0x43CDD0` 的 arg0 是文字窗口号 `0..31`
+（`0x43CDE0 cmp $0x1f`、`0x43CDEF mov 0x98(%edx,%ecx,4),%ecx`），arg1 是 mode `0..3`
+（`0x43CDFF`）→ `0x43CE06 mov %al,0x5d7(%ecx)`；消费端 `0x431084..0x4310AC` 拼掩码后
+`test %edx,0x43c(%ecx)`（按下边沿）→ `movb $1,0x5d8`（跳过闩锁），
+打字机 `0x4335BE cmpb $0,0x5d8` 消费它 ⇒ 整行直接全显。
+
+**运行期**（headless 3M 步、只给位 2 的点击、`--wheel-burst 1500000:-120:2:150000`）：
+
+| 指令 | 次数 | 含义 |
+|---|---:|---|
+| `0x39FE5` | 99 | `TextSkip(0,3)`：每次文字窗重建都设一次 |
+| `0x3AFE7` | **13** | 滚轮向下把 `g159` 置真 |
+| `0x5BB0F` | **13** | 主循环发 `TextSkip(0,0)` |
+| `0x5BB13` | **13** | 清 `g159` |
+
+不注入滚轮时后三条都是 **0**（g159 永远不为真）⇒ 运行期正反对照都成立。
+可复算：`python tests/verify_textskip.py`；证据 `ref/exe-textskip.json`，
+提取器 `scripts/extract-textskip.py`（`--check`）。
+
