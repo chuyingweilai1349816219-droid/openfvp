@@ -1171,6 +1171,24 @@ static void fvp_step(FvpVM *vm, FvpThread *t)
     case 0x15: { /* popglobal */
         FvpValue v = fvp_thread_pop(t);
         if (ins->w < FVP_GLOBAL_COUNT) {
+            /* FVP_DBG_GWATCH=101 之类：盯住单个全局量的每一次写入。
+             * 用途：回答"这个 global 到底有没有被写过、什么时候写过"
+             * （桌面壳只能退出时 dump 一次快照，看不出中间过程）。 */
+            {
+                const char *gw = getenv("FVP_DBG_GWATCH");
+
+                if (gw != NULL && (int)strtol(gw, NULL, 0) == (int)ins->w &&
+                    vm->globals_set[ins->w] &&
+                    (vm->globals[ins->w].type != (uint8_t)FVP_INT ||
+                     vm->globals[ins->w].i != v.i)) {
+                    fprintf(stderr, "gwatch: step=%llu g%u=%lld (was %lld)\n",
+                            (unsigned long long)vm->steps, (unsigned)ins->w,
+                            (long long)v.i,
+                            vm->globals[ins->w].type == (uint8_t)FVP_INT
+                                ? (long long)vm->globals[ins->w].i
+                                : -1LL);
+                }
+            }
             vm->globals[ins->w] = v;
             vm->globals_set[ins->w] = 1u;
             if (getenv("FVP_DBG_POPGLOBAL") != NULL &&
