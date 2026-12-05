@@ -5598,3 +5598,36 @@ A2-3 还剩"5 行的 Y 坐标/行高常量来源"没读（下一个地址：`0x6
 可复算：`python tests/verify_backlog_geometry.py`（静态 49 条 + 运行期三件图元 + 行距阶梯）。
 证据 `ref/script-backlog-geometry.json`，提取器 `scripts/extract-backlog-geometry.py`（`--check`）。
 
+## 附三十五：`g81` = 系统菜单确认框打开锁（第 480 轮，A3-3 关闭）
+
+旧的记录只写了"`g81` 唯一写点在 `0x578D0`，标题循环拿它当可以取输入的闸门"。本轮把
+**两写三读** 全部钉死，语义可以一句话概括：**`g81` = 确认框正在打开/已打开**的锁。
+
+| 方向 | 地址 | 指令 | 含义 |
+|---|---|---|---|
+| 置真 | `0x578D0` | `popglobal g81`（前面 `0x578CF pushtrue`） | `0x577C8` 的 **arg1 == 3** 分支 |
+| 防重入 | `0x578BF..0x578C9` | `pushglobal g81 / pushtrue / eq / jmpcond 0x578CF`，真则 `ret` | 已在打开中就直接返回，不重入 |
+| 置真后 | `0x578D3..0x578D6` | `pushint8 1 / pushfalse / call 0x24093` | 暂停（冻结输入/时间） |
+| 置真后 | `0x578DB/0x578DD` | `pushint8 3 / syscall 17` | `ExitMode(3)` |
+| 公共体 | `0x578E0..0x57932` | `InputFlash`、`g156 = true`、`call 0x57383(3)`、五个 `MotionAlpha` | 确认框资产装配 + prim 93/137/94/95/97 淡入 |
+| 清零 | `0x57F54` | `popglobal g81`（前面 `0x57F53 pushfalse`） | 确认框关闭：`0x57F4F/0x57F50 g156 = false` 之后，随后恢复 prim 93/137/94/95/96… |
+
+三个读点：
+
+| 地址 | 函数 | 行为 |
+|---|---|---|
+| `0x578BF` | `0x577C8` | 防重入（真 → `ret`） |
+| `0x5974C` | `0x59087`（标题循环） | `g81 == true` → `0x59756 jmp 0x5973B` **回环跳过取输入** |
+| `0x5C0E6` | `0x5C079`（第二循环线程） | 退出判定里 `g81 != true` 参与 `logand` |
+
+动作分发 `0x577C8(arg1 1..7)` 每个动作一个忙标志 `g1593..g1599`（arg1==3 用 `g1595`；
+如 `0x5780D pushglobal g1595`）。判据是"忙标志 == true 才进 body，否则 `ret2 1`"——
+调用方拿到 1 才执行动作（exit → `0x23D43`，见附二十二的第 118 轮结论）。
+
+**诚实负面**：我们的合成输入还没走通"打开脚本侧环形菜单（位 0）→ 光标到第 8 项
+（prim 141..164 之一）→ 按确认位 → 确认框"，所以运行期 `FVP_DBG_GWATCH=81` 一直无输出。
+下一步就是这条：先把环形菜单驱动起来，再验证 `g81` 置真/清零与标题循环的输入封锁。
+
+可复算：`python tests/verify_g81.py`；证据 `ref/script-g81.json`（44 条地址/指令断言），
+提取器 `scripts/extract-script-g81.py`（`--check`）。
+

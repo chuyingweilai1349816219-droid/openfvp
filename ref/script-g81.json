@@ -1,0 +1,300 @@
+{
+ "schema": "fvp-script-g81/1",
+ "_round": 480,
+ "_date": "2026-12-06",
+ "_doc": "`g81` 的语义与写点（A3-3）：g81 = \"系统菜单确认框打开中\"的锁。写点只有两处：0x578D0 置真（0x577C8 的 arg1==3 分支，先做防重入检查）、0x57F54 清（关闭时恢复 prim）。读点三处：0x578BF 防重入、0x5974C 标题循环跳过取输入、0x5C0E6 第二循环线程的退出判定。",
+ "semantics": {
+  "name": "系统菜单确认框打开锁（防重入 + 封锁标题输入）",
+  "set": {
+   "pc": "0x578D0",
+   "fn": "0x577C8",
+   "branch": "arg1 == 3",
+   "guard": "0x578BF..0x578C9：g81 == true 时直接 ret（防重入）",
+   "side_effects": [
+    "0x578D3..0x578D6 call 0x24093(1,false)（暂停）",
+    "0x578DB pushint8 3 / 0x578DD syscall 17 ExitMode(3)"
+   ]
+  },
+  "clear": {
+   "pc": "0x57F54",
+   "context": "确认框关闭：0x57F4F/0x57F50 g156=false 之后，随后 0x57F57.. 恢复 prim 93/137/94/95/96"
+  },
+  "readers": [
+   {
+    "pc": "0x578BF",
+    "role": "自身防重入（真 → ret）"
+   },
+   {
+    "pc": "0x5974C",
+    "role": "标题循环 0x59087：真 → 0x59756 jmp 0x5973B 跳过取输入"
+   },
+   {
+    "pc": "0x5C0E6",
+    "role": "第二循环线程 0x5C079 退出判定（g81 != true 参与 logand）"
+   }
+  ]
+ },
+ "dispatch": {
+  "fn": "0x577C8",
+  "argc": 1,
+  "instr": 795,
+  "actions": "arg1 1..7，每个动作一个忙标志 g1593..g1599",
+  "busy_flags": [
+   {
+    "pc": "0x577D5",
+    "flag": "g1593"
+   },
+   {
+    "pc": "0x577F1",
+    "flag": "g1594"
+   },
+   {
+    "pc": "0x5780D",
+    "flag": "g1595"
+   },
+   {
+    "pc": "0x57829",
+    "flag": "g1596"
+   },
+   {
+    "pc": "0x57845",
+    "flag": "g1597"
+   },
+   {
+    "pc": "0x57861",
+    "flag": "g1598"
+   },
+   {
+    "pc": "0x5787D",
+    "flag": "g1599"
+   }
+  ],
+  "arg1_eq_3_body": [
+   "0x578E0 syscall 27 InputFlash",
+   "0x578E3/0x578E4 g156 = true",
+   "0x578E9 call 0x57383(arg1)（确认框资产装配）",
+   "0x578EE..0x57932 五个 MotionAlpha 淡入 prim 93/137/94/95/97"
+  ],
+  "contract": "忙标志 == true 才进 body；否则 ret2 1（调用方拿到 1 才执行动作，exit → 0x23D43，见 docs/ingame-menu.md 第 118 轮结论）"
+ },
+ "writer_count": 2,
+ "reader_count": 3,
+ "writers": [
+  {
+   "pc": "0x578D0"
+  },
+  {
+   "pc": "0x57F54"
+  }
+ ],
+ "readers": [
+  {
+   "pc": "0x578BF"
+  },
+  {
+   "pc": "0x5974C"
+  },
+  {
+   "pc": "0x5C0E6"
+  }
+ ],
+ "runtime": {
+  "shell": "bin/fvp-headless.exe",
+  "config": "--steps 3000000 --typed-bool --click 2000 --click-hold 800 --pause-every 10000 --pause-len 6000 --quiet --dump-globals <f> --click-masks <m>，并设 FVP_DBG_GWATCH=81",
+  "runs": [
+   {
+    "masks": "0x02,0x03,0x01,0x00",
+    "g81": null,
+    "note": "注入 CTRL 按下沿（0x02）：g81 一次都没被写（GWATCH 无输出）"
+   },
+   {
+    "masks": "0x04",
+    "g81": null,
+    "note": "只给确认位点击：g81 也没被写"
+   }
+  ],
+  "conclusion": "静态写点只有两处（开/关），但我们的合成输入**没有走通**\"打开脚本侧环形菜单 → 选第 8 项退出 → 确认框\"这条路，所以运行期 g81 一直是未设置。要补运行期证据，下一步是：先用位 0（SHIFT，环形菜单开启键）打开 `0x54C68` 菜单，再把光标移到第 8 项（prim 141..164 之一）并按确认位。"
+ },
+ "open": [
+  "运行期没走通\"环形菜单第 8 项 → 确认框\"，要先驱动 0x54C68 菜单",
+  "0x577C8 的 795 条里，动作 1/2/4..7 的分支体（动作 1 = undo、2 = title）本轮没逐段读"
+ ],
+ "sites": [
+  {
+   "pc": "0x578B5",
+   "instr": "pushstack [254]"
+  },
+  {
+   "pc": "0x578B7",
+   "instr": "pushint8 [3]"
+  },
+  {
+   "pc": "0x578B9",
+   "instr": "eq []"
+  },
+  {
+   "pc": "0x578BA",
+   "instr": "jmpcond [358624]"
+  },
+  {
+   "pc": "0x578BF",
+   "instr": "pushglobal [81]"
+  },
+  {
+   "pc": "0x578C2",
+   "instr": "pushtrue []"
+  },
+  {
+   "pc": "0x578C3",
+   "instr": "eq []"
+  },
+  {
+   "pc": "0x578C4",
+   "instr": "jmpcond [358607]"
+  },
+  {
+   "pc": "0x578C9",
+   "instr": "ret []"
+  },
+  {
+   "pc": "0x578CF",
+   "instr": "pushtrue []"
+  },
+  {
+   "pc": "0x578D0",
+   "instr": "popglobal [81]"
+  },
+  {
+   "pc": "0x578D3",
+   "instr": "pushint8 [1]"
+  },
+  {
+   "pc": "0x578D5",
+   "instr": "pushfalse []"
+  },
+  {
+   "pc": "0x578D6",
+   "instr": "call [147603]"
+  },
+  {
+   "pc": "0x578DB",
+   "instr": "pushint8 [3]"
+  },
+  {
+   "pc": "0x578DD",
+   "instr": "syscall [17]"
+  },
+  {
+   "pc": "0x578E0",
+   "instr": "syscall [27]"
+  },
+  {
+   "pc": "0x578E3",
+   "instr": "pushtrue []"
+  },
+  {
+   "pc": "0x578E4",
+   "instr": "popglobal [156]"
+  },
+  {
+   "pc": "0x578E7",
+   "instr": "pushstack [254]"
+  },
+  {
+   "pc": "0x578E9",
+   "instr": "call [357251]"
+  },
+  {
+   "pc": "0x578EE",
+   "instr": "pushint8 [93]"
+  },
+  {
+   "pc": "0x578F9",
+   "instr": "syscall [42]"
+  },
+  {
+   "pc": "0x578FC",
+   "instr": "pushint16 [137]"
+  },
+  {
+   "pc": "0x57908",
+   "instr": "syscall [42]"
+  },
+  {
+   "pc": "0x5790B",
+   "instr": "pushint8 [94]"
+  },
+  {
+   "pc": "0x57916",
+   "instr": "syscall [42]"
+  },
+  {
+   "pc": "0x57919",
+   "instr": "pushint8 [95]"
+  },
+  {
+   "pc": "0x57924",
+   "instr": "syscall [42]"
+  },
+  {
+   "pc": "0x57927",
+   "instr": "pushint8 [97]"
+  },
+  {
+   "pc": "0x57932",
+   "instr": "syscall [42]"
+  },
+  {
+   "pc": "0x57F4F",
+   "instr": "pushfalse []"
+  },
+  {
+   "pc": "0x57F50",
+   "instr": "popglobal [156]"
+  },
+  {
+   "pc": "0x57F53",
+   "instr": "pushfalse []"
+  },
+  {
+   "pc": "0x57F54",
+   "instr": "popglobal [81]"
+  },
+  {
+   "pc": "0x57F57",
+   "instr": "pushint8 [93]"
+  },
+  {
+   "pc": "0x5974C",
+   "instr": "pushglobal [81]"
+  },
+  {
+   "pc": "0x5974F",
+   "instr": "pushtrue []"
+  },
+  {
+   "pc": "0x59750",
+   "instr": "eq []"
+  },
+  {
+   "pc": "0x59756",
+   "instr": "jmp [366395]"
+  },
+  {
+   "pc": "0x5C0E6",
+   "instr": "pushglobal [81]"
+  },
+  {
+   "pc": "0x5C0E9",
+   "instr": "pushtrue []"
+  },
+  {
+   "pc": "0x5C0EA",
+   "instr": "neq []"
+  },
+  {
+   "pc": "0x5C0EB",
+   "instr": "logand []"
+  }
+ ]
+}

@@ -427,6 +427,14 @@ def build_steps(args):
                            'canvas size and app+0x68/0x6C the on-screen display size; '
                            'the shell mapping keeps a unit test (offset subtraction diverges)'))
 
+    # 4h4g8. g81 = system-menu confirm lock (A3-3 closed)
+    vg81 = os.path.join(HERE, 'verify_g81.py')
+    steps.append(Step('verify_g81.py', [PY, '-X', 'utf8', vg81], 900,
+                      note='g81 semantics: writers 0x578D0 (set, only in the 0x577C8 '
+                           'arg1==3 branch after a re-entry guard) and 0x57F54 (clear on '
+                           'close); readers 0x578BF (self guard), 0x5974C (title loop skips '
+                           'input while set), 0x5C0E6 (quit condition); busy flags g1593..g1599'))
+
     # 4h4h. globals dump formats: both shells parse through scripts/read_globals.py
     vgf = os.path.join(HERE, 'verify_globals_format.py')
     steps.append(Step('verify_globals_format.py', [PY, '-X', 'utf8', vgf], 1200,
