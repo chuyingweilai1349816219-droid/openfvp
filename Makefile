@@ -84,6 +84,10 @@ bin/test_gamemenu$(EXE): tests/test_gamemenu.c src/gamemenu.c src/gamemenu.h | b
 bin/test_snd_gain$(EXE): tests/test_snd_gain.c src/syscall.c src/snd.c src/vm.h $(GFX_OBJ) | bin
 	$(CC) $(CFLAGS) -Isrc -o $@ tests/test_snd_gain.c src/syscall.c src/snd.c src/fvp.c src/encoding.c src/hcb.c src/vm.c src/save.c src/save_vm.c src/flags.c src/textattr.c src/thumb.c src/timer.c src/history.c src/gamemenu.c $(LDFLAGS) -lm
 
+# 客户区 → 画布坐标映射（第 479 轮，A3-4）。只在 Windows 工具链下有 win32_window.c 可用。
+bin/test_win32_mapping$(EXE): tests/test_win32_mapping.c src/platform/win32/win32_window.c src/platform/win32/win32_window.h | bin
+	$(CC) $(CFLAGS) -Isrc -Isrc/platform/win32 -o $@ tests/test_win32_mapping.c src/platform/win32/win32_window.c -mwindows -lgdi32 -luser32 -lwinmm -lshell32 -lole32 -lm $(LDFLAGS)
+
 
 
 

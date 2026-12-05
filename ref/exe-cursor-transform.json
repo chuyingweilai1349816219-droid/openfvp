@@ -1,0 +1,158 @@
+{
+ "schema": "fvp-exe-cursor-transform/1",
+ "_round": 479,
+ "_date": "2026-12-06",
+ "_doc": "`0x4415A0` 的四个字段逐字段确认（A3-4）：正向 0x4415A0（客户区 → 画布，ScreenToClient + x*0x60/0x68 + y*0x64/0x6C + 画布边界判定）与反向 0x4417C0（画布 → 客户区 → 屏幕，ClientToScreen + SetCursorPos）是同一对比例的正反用。",
+ "fields": {
+  "app+0x60": "画布（后备缓冲）宽 —— 正向乘、反向除",
+  "app+0x64": "画布（后备缓冲）高",
+  "app+0x68": "画布在客户区里的实际显示宽（等比适配后）—— 正向除、反向乘",
+  "app+0x6C": "画布在客户区里的实际显示高",
+  "app+0x70": "居中偏移 x（letterbox；0x441A69/0x441AA3 写）",
+  "app+0x74": "居中偏移 y（0x441A7E/0x441A8E 写）"
+ },
+ "forward": {
+  "pc": "0x4415A0",
+  "returns": "bool（是否落在画布内）",
+  "steps": [
+   "0x4415AF ScreenToClient(hwnd=app+0x10, pt)",
+   "0x4415BE imul app+0x60 / 0x4415C2 idiv app+0x68（x）",
+   "0x4415D0 imul app+0x64 / 0x4415D5 idiv app+0x6C（y）",
+   "0x4415E7 cmp app+0x60 / 0x4415F0 cmp app+0x64（边界）"
+  ]
+ },
+ "inverse": {
+  "pc": "0x4417C0",
+  "args": "(x, y) 画布坐标",
+  "steps": [
+   "0x4417CA imul app+0x68 / 0x4417D3 idiv app+0x60（sx）",
+   "0x4417DD imul app+0x6C / 0x4417E6 idiv app+0x64（sy）",
+   "0x4417F3 ClientToScreen",
+   "0x441803 SetCursorPos"
+  ]
+ },
+ "set_sites": {
+  "no_scale": "0x441951..0x44195E：0x60/0x64 原样拷进 0x68/0x6C",
+  "aspect_fit": "0x441A37..0x441AA3：按窗宽高比等比适配写入 0x68/0x6C，居中偏移写 0x70/0x74"
+ },
+ "iat": {
+  "0x45d234": "ScreenToClient",
+  "0x45d24c": "ClientToScreen",
+  "0x45d248": "SetCursorPos"
+ },
+ "open": "0x4415A0 / 0x4417C0 都没有加减 0x70/0x74 的居中偏移 ⇒ 只有\"客户区 == 画布显示区\"（无黑边）时映射才严格正确；黑边情形下的偏移应该由 Present/渲染路径处理，下一个要读的是 Present 段（0x42A6C0 / 0x42C4B0 附近）对 app+0x70/0x74 的使用",
+ "sites": [
+  {
+   "pc": "0x4415a0",
+   "instr": "mov    0x481368,%eax"
+  },
+  {
+   "pc": "0x4415a5",
+   "instr": "mov    0x10(%eax),%ecx"
+  },
+  {
+   "pc": "0x4415af",
+   "instr": "call   *0x45d234"
+  },
+  {
+   "pc": "0x4415bb",
+   "instr": "mov    0x60(%ecx),%eax"
+  },
+  {
+   "pc": "0x4415be",
+   "instr": "imul   (%esi),%eax"
+  },
+  {
+   "pc": "0x4415c2",
+   "instr": "idivl  0x68(%ecx)"
+  },
+  {
+   "pc": "0x4415cd",
+   "instr": "mov    0x64(%ecx),%eax"
+  },
+  {
+   "pc": "0x4415d0",
+   "instr": "imul   0x4(%esi),%eax"
+  },
+  {
+   "pc": "0x4415d5",
+   "instr": "idivl  0x6c(%ecx)"
+  },
+  {
+   "pc": "0x4415e7",
+   "instr": "cmp    0x60(%ecx),%esi"
+  },
+  {
+   "pc": "0x4415f0",
+   "instr": "cmp    0x64(%ecx),%eax"
+  },
+  {
+   "pc": "0x4417c4",
+   "instr": "mov    0x481368,%esi"
+  },
+  {
+   "pc": "0x4417ca",
+   "instr": "mov    0x68(%esi),%eax"
+  },
+  {
+   "pc": "0x4417d3",
+   "instr": "idivl  0x60(%esi)"
+  },
+  {
+   "pc": "0x4417dd",
+   "instr": "mov    0x6c(%esi),%eax"
+  },
+  {
+   "pc": "0x4417e6",
+   "instr": "idivl  0x64(%esi)"
+  },
+  {
+   "pc": "0x4417f3",
+   "instr": "call   *0x45d24c"
+  },
+  {
+   "pc": "0x441803",
+   "instr": "call   *0x45d248"
+  },
+  {
+   "pc": "0x441951",
+   "instr": "mov    0x60(%esi),%eax"
+  },
+  {
+   "pc": "0x441954",
+   "instr": "mov    0x64(%esi),%ecx"
+  },
+  {
+   "pc": "0x44195b",
+   "instr": "mov    %eax,0x68(%esi)"
+  },
+  {
+   "pc": "0x44195e",
+   "instr": "mov    %ecx,0x6c(%esi)"
+  },
+  {
+   "pc": "0x441a37",
+   "instr": "mov    0x60(%esi),%ecx"
+  },
+  {
+   "pc": "0x441a3a",
+   "instr": "mov    0x64(%esi),%ebp"
+  },
+  {
+   "pc": "0x441a66",
+   "instr": "mov    %edi,0x68(%esi)"
+  },
+  {
+   "pc": "0x441a7b",
+   "instr": "mov    %ecx,0x6c(%esi)"
+  },
+  {
+   "pc": "0x441a8b",
+   "instr": "mov    %ebx,0x6c(%esi)"
+  },
+  {
+   "pc": "0x441aa0",
+   "instr": "mov    %ecx,0x68(%esi)"
+  }
+ ]
+}

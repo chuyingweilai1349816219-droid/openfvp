@@ -418,6 +418,15 @@ def build_steps(args):
                            'script has 4 call sites; runtime wheel-down -> g159 -> '
                            'TextSkip(0,0) -> clear (13/13/13)'))
 
+    # 4h4g7. cursor transform fields (A3-4 closed)
+    vct = os.path.join(HERE, 'verify_cursor_transform.py')
+    steps.append(Step('verify_cursor_transform.py', [PY, '-X', 'utf8', vct], 600,
+                      note='0x4415A0 forward (ScreenToClient + x*app+0x60/app+0x68 + '
+                           'y*app+0x64/app+0x6C + canvas bounds) and 0x4417C0 inverse '
+                           '(ClientToScreen + SetCursorPos) prove app+0x60/0x64 are the '
+                           'canvas size and app+0x68/0x6C the on-screen display size; '
+                           'the shell mapping keeps a unit test (offset subtraction diverges)'))
+
     # 4h4h. globals dump formats: both shells parse through scripts/read_globals.py
     vgf = os.path.join(HERE, 'verify_globals_format.py')
     steps.append(Step('verify_globals_format.py', [PY, '-X', 'utf8', vgf], 1200,

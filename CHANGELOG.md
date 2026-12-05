@@ -4,6 +4,30 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号语义化。
 
+## [未发布] — 2026-12-06（六百〇六）：光标映射四字段确认（A3-4 关闭）
+
+第 479 轮（阶段 A：A3 残留单点）：
+
+- **A3-4 关闭**：把 `0x4415A0` 的"正向"和 `0x4417C0` 的"反向"两个函数一起读，四个字段口径唯一：
+  - `app+0x60` / `app+0x64` = **画布（后备缓冲）宽/高**（正向乘、反向除）；
+  - `app+0x68` / `app+0x6C` = **画布在客户区里的显示宽/高**（等比适配后；正向除、反向乘）；
+  - `app+0x70` / `app+0x74` = **居中偏移**（letterbox）。
+  正向 `0x4415A0`：`0x4415AF ScreenToClient` → `0x4415BE/B2`、`0x4415D0/D5` 两对乘除 →
+  `0x4415E7/F0` 判"是否落在画布内"返回 bool；反向 `0x4417C0`：`0x4417CA/D3`、`0x4417DD/E6` →
+  `0x4417F3 ClientToScreen` → `0x441803 SetCursorPos`（移动系统光标）。
+  设置点 `0x441951..0x44195E`（不缩放时 0x60/0x64 原样拷进 0x68/0x6C）与
+  `0x441A37..0x441AA3`（等比适配 + 居中偏移）。
+- **新单元测试 `tests/test_win32_mapping.c`**（10 条断言：中心、左上、右下、左右夹取）：
+  钉住本壳 `fvp_win32_client_to_canvas()` 的映射（含四舍五入：799/800×1920 → 1918）。
+- **诚实记录一个有意外壳差异**：原版两个映射函数都**不减/不加**居中偏移 `0x70/0x74`，
+  只有"客户区 == 画布显示区"（无黑边）时映射才严格正确；本壳减了 `dest` 左上偏移
+  （有黑边时更正确）。这条差异写进了 `ref/exe-cursor-transform.json` 的 `open` 与 docs。
+- **新证据/门禁**：`ref/exe-cursor-transform.json`（28 条指令断言）+
+  `scripts/extract-exe-cursor-transform.py`（`--check`）+ `tests/verify_cursor_transform.py`
+  （静态 + 单测 + 差异两侧都在场），已接入 `run_all`；Makefile 加
+  `bin/test_win32_mapping$(EXE)` 目标。
+- **诚实负面**：`0x70/0x74` 居中偏移到底由谁消费（Present 路径 `0x42A6C0` / `0x42C4B0`）仍标 `?`。
+
 ## [未发布] — 2026-12-06（六百〇五）：TextSkip 全链钉死（A1-2 关闭）
 
 第 478 轮（阶段 A：M2 正文可读收尾）：
